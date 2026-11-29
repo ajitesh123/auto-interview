@@ -107,6 +107,18 @@ import ColdCallingPicker from './blog/ColdCallingPicker'
 import SalesTrainingRoiCalculator from './blog/SalesTrainingRoiCalculator'
 import AiSdrVsHumanCalculator from './blog/AiSdrVsHumanCalculator'
 import SdrRampCalculator from './blog/SdrRampCalculator'
+import HindiVoicePicker from './blog/HindiVoicePicker'
+import {
+  HindiVoiceStats,
+  HindiVoiceLangMatrix,
+  HindiVoiceAccuracy,
+  HindiVoiceBenchmarksDisagree,
+  HindiVoicePhoneGap,
+  HindiVoiceCostFigure,
+  HindiVoicePlatformTable,
+  HindiVoiceEngines,
+  HindiVoiceFlow,
+} from './blog/HindiVoiceFigures'
 import {
   SdrRampStats,
   SdrRampByRole,
@@ -205,6 +217,16 @@ export const components: MDXComponents = {
   SalesTrainingRoiCalculator,
   AiSdrVsHumanCalculator,
   SdrRampCalculator,
+  HindiVoicePicker,
+  HindiVoiceStats,
+  HindiVoiceLangMatrix,
+  HindiVoiceAccuracy,
+  HindiVoiceBenchmarksDisagree,
+  HindiVoicePhoneGap,
+  HindiVoiceCostFigure,
+  HindiVoicePlatformTable,
+  HindiVoiceEngines,
+  HindiVoiceFlow,
   SdrRampStats,
   SdrRampByRole,
   SdrRampTraceTable,
