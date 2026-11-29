@@ -220,6 +220,10 @@ export const lesson: Lesson = {
     },
   ],
   related: [
+    {
+      label: 'Quantization: GGUF, Q4_K_M and memory (with a fit calculator)',
+      href: '/learn-ai/quantization-explained',
+    },
     { label: 'Previous: How voice AI agents work', href: '/learn-ai/voice-ai-agents' },
     { label: 'Next: Your first AI automation in n8n', href: '/learn-ai/n8n-ai-automation' },
     { label: 'ChatGPT vs Claude vs Gemini', href: '/learn-ai/choosing-an-ai-model' },

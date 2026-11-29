@@ -12,6 +12,8 @@ import SpotTheMistake from './SpotTheMistake'
 import AiFeatureCost from './AiFeatureCost'
 import InstructionFileChecker from './InstructionFileChecker'
 import PermissionRuleTester from './PermissionRuleTester'
+import QuantFitCalculator from './QuantFitCalculator'
+import QuantSizeTable from './QuantSizeTable'
 import { LessonVisualBlock, WorkflowBlock } from './LessonVisuals'
 import { ROUNDS as SPOT_ROUNDS } from '@/data/learnAi/dataAnalysisPractice'
 import { MOE_MODELS, activePct, weightsGB } from '@/data/learnAi/moeModels'
@@ -19,6 +21,7 @@ import { PRICED_MODELS, PRICE_CHECKED } from '@/data/learnAi/aiFeatureCost'
 import { CHECKED as IF_CHECKED } from '@/data/learnAi/instructionFile'
 import { CHECKED as PR_CHECKED, TEST_CALLS as PR_CALLS } from '@/data/learnAi/permissionRules'
 import { rolesForLesson } from '@/data/learnAi/roleLessons'
+import { QUANT_CHECKED } from '@/data/learnAi/quantization'
 import { ROLE_HUBS } from '@/data/roleHubs'
 import { AiPrompt } from '@/components/ai/AiPrompt'
 import { tutorPrompt } from '@/data/aiPrompts'
@@ -668,6 +671,19 @@ export default function LessonPage({
                     sub="Paste your Claude Code settings, or load the risky and fixed files from the worked example. See which checks fail, then try any tool call and watch the order Claude Code decides in."
                   />
                   <PermissionRuleTester />
+                </Section>
+              )}
+
+              {lesson.widget === 'quant-fit-calculator' && (
+                <Section id="tool">
+                  <SectionHead
+                    id="tool-title"
+                    k={`Calculator · real Hugging Face file sizes · KV cache from config.json · ${QUANT_CHECKED} · no AI`}
+                    title="Will this model fit your machine?"
+                    sub="Pick a model, a quant type and a context length. Memory = the real file size plus the KV cache; the bar shows both against your memory."
+                  />
+                  <QuantFitCalculator />
+                  <QuantSizeTable />
                 </Section>
               )}
 

@@ -81,6 +81,11 @@ export const PLAN: { slug: string; track: Track['id']; title: string }[] = [
   },
   { slug: 'voice-ai-agents', track: 'build', title: 'How voice AI agents work' },
   { slug: 'run-llm-locally', track: 'build', title: 'Open models: run an LLM on your laptop' },
+  {
+    slug: 'quantization-explained',
+    track: 'build',
+    title: 'Quantization: GGUF, Q4_K_M and memory',
+  },
   { slug: 'n8n-ai-automation', track: 'automate', title: 'Your first AI automation in n8n' },
   { slug: 'vibe-coding', track: 'automate', title: 'Vibe coding: apps without code' },
   { slug: 'claude-code', track: 'automate', title: 'Claude Code for beginners' },

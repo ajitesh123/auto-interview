@@ -416,6 +416,16 @@ export const LESSON_EXTRA_ROLES: Record<string, { hub: string; why: string }[]> 
       why: 'Lets you explain to a team why long inputs cost more and how models read text.',
     },
   ],
+  'quantization-explained': [
+    {
+      hub: 'ai-engineer',
+      why: 'Sizing GPU memory for a model (weights plus KV cache at your context) is a common system-design question.',
+    },
+    {
+      hub: 'fde',
+      why: 'On-prem customers ask which model fits their hardware. Know how quant type and context change the answer.',
+    },
+  ],
   'run-llm-locally': [
     {
       hub: 'ai-engineer',

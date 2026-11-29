@@ -101,7 +101,6 @@ export const LEARN_AI_BACKLOG: string[] = [
   'Open-weight vs closed models: what "open weights" and model licences mean',
   'AI agent security for teams: permissions, approvals and audit logs',
   'AI in cybersecurity: how defenders and attackers use models',
-  'Quantization explained: 4-bit, GGUF and MXFP4, and why model files shrink',
   'AI for PowerPoint and Word: Copilot, Gemini and the Claude and ChatGPT add-ins',
   'Python in Excel (=PY) for non-coders: when a formula is not enough',
   'AI that works across your apps: ChatGPT Work and Claude Cowork, with approvals (gap found 12 Nov: ChatGPT Work launched 9 Jul 2026)',

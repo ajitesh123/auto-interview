@@ -130,4 +130,5 @@ export interface Lesson<T extends string = TrackId> {
     | 'ai-feature-cost'
     | 'instruction-file-checker'
     | 'permission-rule-tester'
+    | 'quant-fit-calculator'
 }

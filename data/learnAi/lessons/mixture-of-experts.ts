@@ -297,6 +297,10 @@ DeepSeek-V3    671B  → ~335.5 GB
     },
   ],
   related: [
+    {
+      label: 'Quantization: what Q4_K_M means and the KV cache',
+      href: '/learn-ai/quantization-explained',
+    },
     { label: 'Previous: The papers that built modern AI', href: '/learn-ai/key-ai-papers' },
     { label: 'Next: How ChatGPT and Claude are trained', href: '/learn-ai/how-llms-are-trained' },
     { label: 'Transformers and attention', href: '/learn-ai/transformers-explained' },

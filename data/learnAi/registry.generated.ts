@@ -34,17 +34,18 @@ import { lesson as l30 } from './lessons/n8n-ai-automation'
 import { lesson as l31 } from './lessons/openai-codex'
 import { lesson as l32 } from './lessons/prompt-engineering'
 import { lesson as l33 } from './lessons/prompt-injection'
-import { lesson as l34 } from './lessons/reasoning-models'
-import { lesson as l35 } from './lessons/run-llm-locally'
-import { lesson as l36 } from './lessons/tokens-and-context-window'
-import { lesson as l37 } from './lessons/tool-calling'
-import { lesson as l38 } from './lessons/transformers-explained'
-import { lesson as l39 } from './lessons/vibe-coding'
-import { lesson as l40 } from './lessons/voice-ai-agents'
-import { lesson as l41 } from './lessons/what-is-ai'
-import { lesson as l42 } from './lessons/what-is-an-api'
-import { lesson as l43 } from './lessons/what-is-an-llm'
-import { lesson as l44 } from './lessons/what-is-mcp'
+import { lesson as l34 } from './lessons/quantization-explained'
+import { lesson as l35 } from './lessons/reasoning-models'
+import { lesson as l36 } from './lessons/run-llm-locally'
+import { lesson as l37 } from './lessons/tokens-and-context-window'
+import { lesson as l38 } from './lessons/tool-calling'
+import { lesson as l39 } from './lessons/transformers-explained'
+import { lesson as l40 } from './lessons/vibe-coding'
+import { lesson as l41 } from './lessons/voice-ai-agents'
+import { lesson as l42 } from './lessons/what-is-ai'
+import { lesson as l43 } from './lessons/what-is-an-api'
+import { lesson as l44 } from './lessons/what-is-an-llm'
+import { lesson as l45 } from './lessons/what-is-mcp'
 
 export const LESSON_LIST: Lesson[] = [
   l0,
@@ -92,4 +93,5 @@ export const LESSON_LIST: Lesson[] = [
   l42,
   l43,
   l44,
+  l45,
 ]
