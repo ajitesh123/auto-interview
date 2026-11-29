@@ -28,7 +28,7 @@ structuredData:
 > - **The 4 Structural Shifts:** > &gt; 1. **Information Loss Eliminated:** Replacing intermediate text tokens with **Neural Audio Codecs (RVQ-VAE)** preserves vocal prosody, laughter, and emotional tone.
 >   &gt; 2. **Latency Collapsed:** Turnaround latency fell from **1,200ms+** toward the **200ms to 300ms** gap of natural human conversation.
 >   &gt; 3. **Full-Duplex Interruption:** Hardware-grade **Acoustic Echo Cancellation (AEC)** and neural VAD let callers interrupt the agent mid-sentence.
->   &gt; 4. **Unit Economics Deflated:** Fragmented third-party cloud bills (**\$0.084 \to \$0.140/min**) gave way to unified voice agent platforms with a single per-minute price.
+>   &gt; 4. **Unit Economics Deflated:** Fragmented third-party cloud bills (**\$0.084 to \$0.140/min**) gave way to unified voice agent platforms with a single per-minute price.
 
 ---
 
@@ -36,7 +36,7 @@ structuredData:
 
 In 2023, developers built voice applications by chaining three disconnected machine learning services:
 
-```\text
+```text
 The 2023 Cascaded Modular Pipeline:
 
 [Caller Speaks Audio] ──► [Conformer STT: 180ms] ──► [GPT-4 Text LLM: 750ms] ──► [ElevenLabs TTS: 250ms] ──► [Audio Out]
@@ -86,7 +86,7 @@ While streaming Conformer decoders execute within 60ms to 80ms, the network seri
 
 In vocal tract acoustics, speech sounds are defined by resonant formant frequencies ($F_1, F_2, F_3$).
 
-```\text
+```text
 The Source-Filter Acoustic Production Model:
 
 Glottal Pulse Train (Pitch F0) ──► Vocal Tract Filter H(z) ──► Speech Waveform s(n)
@@ -106,12 +106,12 @@ By operating directly on continuous acoustic latents rather than discrete text, 
 
 Human vocal perception evaluates naturalness not only on response speed, but on the continuous smooth transition of acoustic formants.
 
-```\text
+```text
 The Vocal Tract Formant Frequency Spectrum:
 
-- Formant F1 (300 Hz - 900 Hz): Corresponds \to vertical jaw displacement.
-- Formant F2 (900 Hz - 3,000 Hz): Corresponds \to horizontal tongue advancement.
-- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds \to lip rounding and vocal timbre.
+- Formant F1 (300 Hz - 900 Hz): Corresponds to vertical jaw displacement.
+- Formant F2 (900 Hz - 3,000 Hz): Corresponds to horizontal tongue advancement.
+- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds to lip rounding and vocal timbre.
 ```
 
 In 2023 cascaded systems, stitching separate TTS audio chunks caused unnatural phase clicks and formant discontinuities.
@@ -122,7 +122,7 @@ Modern neural speech foundation models maintain continuous formant trajectories 
 
 The foundational breakthrough of 2024 to 2026 was the development of **Neural Audio Codecs (RVQ-VAE)**.
 
-```\text
+```text
 Residual Vector Quantization (RVQ) Multi-Codebook Hierarchy:
 
 Continuous Audio Waveform x(t)
@@ -136,7 +136,7 @@ Continuous Audio Waveform x(t)
 └────────────────────────────────────────────────────────────────────────┘
               │
               ▼
-[Quantized Latent Vector z_q = \sum_{k=1}^K e_{k, j_k} Fed \to Transformer]
+[Quantized Latent Vector z_q = \sum_{k=1}^K e_{k, j_k} Fed to Transformer]
 ```
 
 By quantizing audio into continuous acoustic vectors rather than phonetic text characters, neural networks process speech directly without losing vocal inflection.
@@ -147,7 +147,7 @@ By quantizing audio into continuous acoustic vectors rather than phonetic text c
 
 To achieve Time-to-First-Token (TTFT) under **&lt;120ms**, modern voice platforms deploy three critical GPU memory optimizations:
 
-```\text
+```text
 The GPU Kernel Latency Optimization Stack:
 
 1. FlashAttention-3:
@@ -159,7 +159,7 @@ The GPU Kernel Latency Optimization Stack:
    - Enables 500+ concurrent enterprise phone calls on a single NVIDIA L40S GPU node.
 
 3. Speculative Decoding:
-   - A high-speed draft model predicts upcoming words \in parallel with the target model,
+   - A high-speed draft model predicts upcoming words in parallel with the target model,
      accelerating generation speed by 40%.
 ```
 
@@ -167,7 +167,7 @@ The GPU Kernel Latency Optimization Stack:
 
 Carrier telephone protocols dramatically impact transcription accuracy:
 
-```\text
+```text
 The Telephony Audio Codec Spectrum:
 
 1. Narrowband G.711 μ-law (8kHz PSTN Telephony):
@@ -183,7 +183,7 @@ The Telephony Audio Codec Spectrum:
 
 In natural human dialogue, the average gap between conversational turns is **200ms to 300ms**.
 
-```\text
+```text
 The Conversational Latency Thresholds:
 
 under 200ms:                Biological Human Conversational Tempo (Maximum Trust)
@@ -219,7 +219,7 @@ The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar
 
 To maintain high conversational accuracy while streaming audio in real time, modern models deploy **Inner Monologue Joint Attention**:
 
-```\text
+```text
 Inner Monologue Joint Attention Architecture:
 
 [Streaming Ingress Audio Latents]
@@ -227,7 +227,7 @@ Inner Monologue Joint Attention Architecture:
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Multimodal Transformer Attention Core                                 │
-│ - Dual-Stream Processing: Generates \text thoughts \in hidden space      │
+│ - Dual-Stream Processing: Generates \text thoughts in hidden space      │
 │   while concurrently generating continuous acoustic latents            │
 │ - Bypasses sequential decoding hops with zero latency penalty          │
 └────────────────────────────────────────────────────────────────────────┘
@@ -244,7 +244,7 @@ This dual-stream architecture allows the model to perform complex reasoning with
 
 Deploying real-time Voice-to-Voice models across cellular telephone lines requires managing packet arrival variance:
 
-```\text
+```text
 Full-Duplex Telephony Carrier Media Pipeline:
 
 [PSTN Mobile Caller] ──► [Session Border Controller (SBC)] ──► [Regional WebRTC Gateway]
@@ -275,7 +275,7 @@ This dynamic buffering prevents stuttering on mobile 4G/5G connections while mai
 
 In modern neural speech synthesis, generating continuous 24kHz audio waveforms from intermediate latents requires an adversarial neural vocoder:
 
-```\text
+```text
 HiFi-GAN Parallel Adversarial Vocoder Architecture:
 
 Input Acoustic Latent Vector Matrix
@@ -283,13 +283,13 @@ Input Acoustic Latent Vector Matrix
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 1. Transposed Convolution Upsampling Blocks (Rates: 8x, 8x, 2x, 2x)    │
-│    - Upsamples temporal sampling rate from 100 Hz \to 24,000 Hz \in under 8ms │
+│    - Upsamples temporal sampling rate from 100 Hz to 24,000 Hz in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                      │
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Multi-Receptive Field Fusion (MRF) Modules                          │
-│    - Evaluates parallel residual blocks with kernel sizes k \in ``{3,7,11}``│
+│    - Evaluates parallel residual blocks with kernel sizes k in ``{3,7,11}``│
 │    - Multi-Period Discriminator (MPD) + Multi-Scale Discriminator (MSD)│
 └────────────────────────────────────────────────────────────────────────┘
                      │
@@ -317,7 +317,7 @@ Applying real-time Wiener acoustic filtering isolates human vocal formants while
 
 In 2023, background noise from cellular lines caused frequent transcription errors and hallucinated responses.
 
-```\text
+```text
 The Neural Wiener Filtering & Denoising Pipeline:
 
 Noisy Microphone Audio y(t) = s(t) + n(t)
@@ -325,7 +325,7 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Deep Noise Suppression (DNS) Recurrent Neural Network                  │
-│ - Computes Ideal Ratio Mask (IRM) \to isolate speech from noise \in under 8ms │
+│ - Computes Ideal Ratio Mask (IRM) to isolate speech from noise in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
@@ -335,7 +335,7 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
-[Clean Speech Signal Fed \to Multimodal Reasoning Core]
+[Clean Speech Signal Fed to Multimodal Reasoning Core]
 ```
 
 The Ideal Ratio Mask (IRM) $\mathbf{M}(m, k)$ suppresses ambient acoustic noise by up to **24 dB**:
@@ -350,7 +350,7 @@ Applying this neural mask enables 2026 voice agents to maintain robust comprehen
 
 Achieving seamless human conversation requires resilient **Full-Duplex Barge-In**:
 
-```\text
+```text
 Full-Duplex Interruption Architecture:
 
 [AI Voice Agent Speaking Audio Output via Carrier SIP Trunk]
@@ -373,7 +373,7 @@ Full-Duplex Interruption Architecture:
                           ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 3. Instant Playback Buffer Flush (under 35ms)                               │
-│    - Flushes in-flight audio playback buffer \in under 20ms                  │
+│    - Flushes in-flight audio playback buffer in under 20ms                  │
 │    - Truncates GPU generation KV-cache instantly                       │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -384,7 +384,7 @@ Modern DSP filters isolate the user's voice even while the AI is vocalizing at f
 
 ## 6. Mathematical Formulations of the 2023-2026 Inflection
 
-```\text
+```text
 Core Mathematical Formulations:
 
 1. Short-Time Fourier Transform (STFT):
@@ -475,7 +475,7 @@ Teams can keep existing CRM webhook endpoints and business logic while moving th
 
 Between 2023 and 2026, the cost of operating enterprise voice AI fell sharply as component prices dropped and platforms bundled the stack:
 
-```\text
+```text
 Illustrative Voice AI Component Costs:
 
 - 2023 (Fragmented APIs): Deepgram ($0.006) + GPT-4 ($0.060) + ElevenLabs ($0.030) + Twilio ($0.020) = $0.116 / min
@@ -572,7 +572,7 @@ Yes. Modern voice agents integrate directly with CRM webhooks (Salesforce, HubSp
 Tough Tongue AI runs AI voice agents for calls and meetings and AI sales roleplay practice. It streams speech in and out so the agent can be interrupted mid-sentence. Test it on recordings of your own Hindi, English and Hinglish callers before going live.
 
 **What did 2023 voice pipelines cost?**
-2023 cascaded stacks cost roughly **\$0.084 \to \$0.140 per minute** across fragmented multi-vendor invoices. Check current pricing directly with any platform you evaluate, including Tough Tongue AI.
+2023 cascaded stacks cost roughly **\$0.084 to \$0.140 per minute** across fragmented multi-vendor invoices. Check current pricing directly with any platform you evaluate, including Tough Tongue AI.
 
 **How long does it take to deploy a modern voice agent compared to older systems?**
 On Tough Tongue AI, you configure the agent's instructions, voice and tools in the web app, then test it in practice calls before connecting it to phone lines.

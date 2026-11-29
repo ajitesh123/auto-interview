@@ -24,22 +24,22 @@ export default function TermsConditionsPage() {
     <DomainLayout currentPath="/terms-conditions">
       <div className="mx-auto max-w-4xl px-6 py-20">
         <header className="mb-16">
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.071em] text-[#171717]">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
             LEGAL &amp; AGREEMENTS
           </p>
-          <h1 className="mb-4 text-4xl font-normal tracking-tight text-[#171717] sm:text-5xl">
+          <h1 className="mb-4 text-4xl font-normal tracking-tight text-fg sm:text-5xl">
             Terms &amp; Conditions
           </h1>
-          <p className="text-sm text-[#666666]">Last updated: August 2026</p>
+          <p className="text-sm text-fg-2">Last updated: August 2026</p>
         </header>
 
-        <div className="space-y-8 text-sm leading-relaxed text-[#4d4d4d]">
+        <div className="space-y-8 text-sm leading-relaxed text-fg-2">
           {/* Section 1 */}
           <div
             className="rounded-[6px] bg-white p-8"
             style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
           >
-            <h2 className="mb-4 text-xl font-normal tracking-tight text-[#171717]">
+            <h2 className="mb-4 text-xl font-normal tracking-tight text-fg">
               1. Acceptance of Terms
             </h2>
             <p>
@@ -54,7 +54,7 @@ export default function TermsConditionsPage() {
             className="rounded-[6px] bg-white p-8"
             style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
           >
-            <h2 className="mb-4 text-xl font-normal tracking-tight text-[#171717]">
+            <h2 className="mb-4 text-xl font-normal tracking-tight text-fg">
               2. Platform Use &amp; Intellectual Property
             </h2>
             <p className="mb-3">
@@ -76,7 +76,7 @@ export default function TermsConditionsPage() {
             className="rounded-[6px] bg-white p-8"
             style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
           >
-            <h2 className="mb-4 text-xl font-normal tracking-tight text-[#171717]">
+            <h2 className="mb-4 text-xl font-normal tracking-tight text-fg">
               3. Disclaimer of Warranties
             </h2>
             <p>
@@ -92,11 +92,11 @@ export default function TermsConditionsPage() {
             className="rounded-[6px] bg-white p-8"
             style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
           >
-            <h2 className="mb-4 text-xl font-normal tracking-tight text-[#171717]">
+            <h2 className="mb-4 text-xl font-normal tracking-tight text-fg">
               4. Contact Information
             </h2>
             <p className="mb-2">For inquiries regarding our terms, reach out at:</p>
-            <p className="font-mono text-xs text-[#171717]">
+            <p className="font-mono text-xs text-fg">
               Email: contact@autointerviewai.com | Phone: +91 7972238133
             </p>
           </div>
@@ -105,7 +105,7 @@ export default function TermsConditionsPage() {
           <div className="pt-4 text-center">
             <Link
               href="/about"
-              className="inline-flex items-center justify-center rounded-[6px] bg-[#171717] px-6 py-2.5 text-sm font-medium !text-white transition-colors hover:bg-[#383838]"
+              className="inline-flex items-center justify-center rounded-full bg-signal px-6 py-2.5 text-sm font-medium !text-white transition-colors hover:bg-signal-strong"
             >
               ← Back to About
             </Link>

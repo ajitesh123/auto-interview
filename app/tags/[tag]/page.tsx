@@ -1,7 +1,7 @@
 import { slug } from 'github-slugger'
 import { allCoreContent, sortPosts } from 'pliny/utils/contentlayer'
 import siteMetadata from '@/data/siteMetadata'
-import ListLayout from '@/layouts/ListLayoutWithTags'
+import ListLayout, { tagLabel } from '@/layouts/ListLayoutWithTags'
 import { allBlogs } from 'contentlayer/generated'
 import tagData from 'app/tag-data.json'
 import { genPageMetadata } from 'app/seo'
@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { tag: tagParam } = await params
   const rawTag = decodeURI(tagParam)
   const normalizedTag = slug(rawTag)
-  const displayTitle = rawTag.charAt(0).toUpperCase() + rawTag.slice(1)
+  const displayTitle = tagLabel(rawTag)
   const tagCounts = tagData as Record<string, number>
   const postCount = tagCounts[rawTag] || tagCounts[normalizedTag] || 0
   const isThinTag = postCount < 4
@@ -53,8 +53,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
   const targetSlug = slug(rawTag)
 
   // Capitalize first letter for display title
-  const title =
-    rawTag.length > 0 ? rawTag[0].toUpperCase() + rawTag.split('-').join(' ').slice(1) : 'Topics'
+  const title = rawTag.length > 0 ? tagLabel(rawTag) : 'Topics'
 
   // Match posts by slugified tag comparison
   const filteredPosts = allCoreContent(
@@ -71,5 +70,12 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
     redirect('/blog')
   }
 
-  return <ListLayout posts={filteredPosts} title={title} />
+  return (
+    <ListLayout
+      posts={filteredPosts}
+      title={title}
+      activeTag={targetSlug}
+      intro={`Every post tagged "${tagLabel(rawTag)}", newest first.`}
+    />
+  )
 }

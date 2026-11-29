@@ -6,9 +6,9 @@ import { genPageMetadata } from 'app/seo'
 const POSTS_PER_PAGE = 10
 
 export const metadata = genPageMetadata({
-  title: 'Blog - Auto Interview AI | Job Preparation & Career Advice',
+  title: 'Blog: Interview, Career, Voice AI and Sales Training Guides',
   description:
-    'Expert guides on resume building, ATS optimization, interview preparation, product management, and career development. Free resources to help you land your dream job.',
+    'Guides for job seekers (interview questions, resumes, salary, AI skills) and for sales teams (voice AI, AI calling costs and rules, sales roleplay and training). Free, updated weekly.',
   keywords:
     'job preparation blog, resume tips, interview guides, ATS optimization, career advice, product management, software engineering interviews, job search strategies, career development, mock interviews, resume builder, cover letter generator',
 })
@@ -26,8 +26,11 @@ export default async function BlogPage() {
       posts={initialDisplayPosts}
       initialDisplayPosts={initialDisplayPosts}
       pagination={pagination}
-      title="All Posts"
+      title="Interview, career, voice AI and sales training guides"
+      intro="Two kinds of posts live here: interview and career guides for job seekers, and voice AI, AI calling and sales roleplay guides from the Tough Tongue AI team. Start with the shelf that fits you."
       totalCount={posts.length}
+      showStartHere
+      railSource={posts}
     />
   )
 }

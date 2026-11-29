@@ -155,7 +155,7 @@ async def openai_realtime_call():
  }
  }))
 
- async for message \in ws:
+ async for message in ws:
  event = json.loads(message)
  if event['type'] == 'response.audio.delta':
  audio_chunk = base64.b64decode(event['delta'])
@@ -177,7 +177,7 @@ async def gemini_live_call():
  async with client.aio.live.connect(model=model, config=config) as session:
  await session.send('Hello, how can I help you today?', end_of_turn=True)
 
- async for response \in session.receive():
+ async for response in session.receive():
  if response.data:
  yield response.data # PCM audio chunks returned
 ```
@@ -249,7 +249,7 @@ async def connect_with_retry():
  backoff = 1
  max_retries = 5
 
- for attempt \in range(max_retries):
+ for attempt in range(max_retries):
  try:
  url = 'wss://api.openai.com/v1/realtime'
  async with websockets.connect(url) as ws:
@@ -260,7 +260,7 @@ async def connect_with_retry():
  await asyncio.sleep(backoff)
  backoff *= 2
 
- raise ConnectionError('Failed \to connect after 5 attempts')
+ raise ConnectionError('Failed to connect after 5 attempts')
 ```
 
 This backoff pattern prevents your infrastructure from overwhelming the API during widespread outages. You must also clear any stale audio buffers upon reconnection. Replaying old audio out of context will completely ruin the user experience.
@@ -281,7 +281,7 @@ Telephony-focused voice agent platforms can also handle interruptions at the SIP
 
 ```python
 async def handle_events(ws, audio_player):
- async for message \in ws:
+ async for message in ws:
  event = json.loads(message)
 
  if event['type'] == 'input_audio_buffer.speech_started':
@@ -291,7 +291,7 @@ async def handle_events(ws, audio_player):
  print('User interrupted, stopped playback')
 
  elif event['type'] == 'response.audio.delta':
- # Append new audio \to the playback queue
+ # Append new audio to the playback queue
  audio_player.append(base64.b64decode(event['delta']))
 ```
 
@@ -358,7 +358,7 @@ async def parallel_deepgram_stream(audio_queue):
  await ws.send(chunk)
 
  async def receiver():
- async for message \in ws:
+ async for message in ws:
  data = json.loads(message)
  if data.get('is_final'):
  transcript = data['channel']['alternatives'][0]['transcript']
@@ -385,7 +385,7 @@ This specific routing trick cuts the API round trip time down to just **10-20ms*
 
 Running inference inside India is the other option. When the model runs in an Indian region, the API round trip to an Indian SIP call is short and you avoid international internet transit entirely.
 
-Moshi offers a similar benefit if you deploy it locally. Running Moshi on an A100 GPU instance in Mumbai gives you local latency with the added benefit of full data sovereignty. The infrastructure cost sits around \$**2** \to \$**3** per hour on major cloud providers like AWS or GCP.
+Moshi offers a similar benefit if you deploy it locally. Running Moshi on an A100 GPU instance in Mumbai gives you local latency with the added benefit of full data sovereignty. The infrastructure cost sits around \$**2** to \$**3** per hour on major cloud providers like AWS or GCP.
 
 Google Gemini Live provides an underrated advantage in this exact scenario. Google operates a fully featured Mumbai region named asia-south1. If you route your Gemini Live API calls through this specific region your round trip time to Indian SIP networks drops significantly.
 

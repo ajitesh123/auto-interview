@@ -35,7 +35,7 @@ structuredData:
 
 ## 1. The 50-Year Visual Telephony Timeline
 
-```\text
+```text
 The Chronological Timeline of Telephony & Voice Interfaces:
 
 1970s: DTMF Touch-Tone Keypads Replace Human Switchboard Operators
@@ -93,7 +93,7 @@ While 1990s HMM Viterbi decoders required 1,500ms to evaluate search graphs, mod
 
 In speech science, the vocal tract acts as an acoustic resonance cavity characterized by formant frequencies ($F_1, F_2, F_3$).
 
-```\text
+```text
 The Source-Filter Acoustic Production Model:
 
 Glottal Pulse Train (Pitch F0) ──► Vocal Tract Filter H(z) ──► Speech Waveform s(n)
@@ -113,7 +113,7 @@ By calculating energy ratios across frequency bands, early telephony DSP process
 
 Before artificial intelligence, telecommunications automation relied on hardware-level signal frequencies.
 
-```\text
+```text
 The Dual-Tone Multi-Frequency (DTMF) Frequency Matrix:
 
           1209 Hz     1336 Hz     1477 Hz
@@ -133,7 +133,7 @@ In the late 1990s, **VoiceXML** introduced directed grammar speech recognition (
 
 A persistent challenge throughout 50 years of telephony engineering has been environmental acoustic background noise:
 
-```\text
+```text
 The Neural Wiener Filtering & Denoising Pipeline:
 
 Noisy Microphone Audio y(t) = s(t) + n(t)
@@ -141,7 +141,7 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Deep Noise Suppression (DNS) Recurrent Neural Network                  │
-│ - Computes Ideal Ratio Mask (IRM) \to isolate speech from noise \in under 8ms │
+│ - Computes Ideal Ratio Mask (IRM) to isolate speech from noise in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
@@ -151,7 +151,7 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
-[Clean Speech Signal Fed \to Multimodal Reasoning Core]
+[Clean Speech Signal Fed to Multimodal Reasoning Core]
 ```
 
 The Ideal Ratio Mask (IRM) $\mathbf{M}(m, k)$ suppresses ambient acoustic energy by up to **24 dB**:
@@ -166,7 +166,7 @@ Applying this mask in real time enables autonomous voice agents to maintain robu
 
 The launch of Apple Siri in October 2011 marked the beginning of large-scale cloud-based natural language processing.
 
-```\text
+```text
 Virtual Assistant Architecture:
 
 [Wake Word: "Hey Siri"] ──► [Cloud ASR (DNN-HMM)] ──► [Intent Slot-Filler] ──► [Device API]
@@ -202,7 +202,7 @@ The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar
 
 In speech synthesis, generating continuous 24kHz audio waveforms from intermediate spectrograms requires an adversarial neural vocoder:
 
-```\text
+```text
 HiFi-GAN Parallel Adversarial Vocoder Architecture:
 
 Input Mel-Spectrogram Matrix (80 channels)
@@ -210,13 +210,13 @@ Input Mel-Spectrogram Matrix (80 channels)
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 1. Transposed Convolution Upsampling Blocks (Rates: 8x, 8x, 2x, 2x)    │
-│    - Upsamples temporal sampling rate from 100 Hz \to 24,000 Hz \in under 8ms │
+│    - Upsamples temporal sampling rate from 100 Hz to 24,000 Hz in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                      │
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Multi-Receptive Field Fusion (MRF) Modules                          │
-│    - Evaluates parallel residual blocks with kernel sizes k \in ``{3,7,11}``│
+│    - Evaluates parallel residual blocks with kernel sizes k in ``{3,7,11}``│
 │    - Multi-Period Discriminator (MPD) + Multi-Scale Discriminator (MSD)│
 └────────────────────────────────────────────────────────────────────────┘
                      │
@@ -234,7 +234,7 @@ $$
 
 Carrier telephone protocols dramatically impact transcription accuracy:
 
-```\text
+```text
 The Telephony Audio Codec Spectrum:
 
 1. Narrowband G.711 μ-law (8kHz PSTN Telephony):
@@ -250,7 +250,7 @@ The Telephony Audio Codec Spectrum:
 
 With the advent of transformer language models, developers stitched together modular pipelines:
 
-```\text
+```text
 The Cascaded Modular Pipeline:
 
 [16kHz Caller Audio] ──► [Conformer STT: 120ms] ──► [GPT-4 LLM: 600ms] ──► [TTS Vocoder: 150ms] ──► [Audio Out]
@@ -258,7 +258,7 @@ The Cascaded Modular Pipeline:
 - Structural Failure: Strips vocal pitch (F0), laughter, and emotion at \text boundaries.
 ```
 
-While superior to touch-tone IVR, cascaded voicebots suffered from compounding latency, fragmented multi-vendor API bills (**\$0.084 \to \$0.140/min**), and frequent conversational collisions.
+While superior to touch-tone IVR, cascaded voicebots suffered from compounding latency, fragmented multi-vendor API bills (**\$0.084 to \$0.140/min**), and frequent conversational collisions.
 
 ---
 
@@ -266,7 +266,7 @@ While superior to touch-tone IVR, cascaded voicebots suffered from compounding l
 
 From legacy copper PRI lines to 5G WebRTC carrier streaming, managing packet arrival variance has remained essential:
 
-```\text
+```text
 The Telephony Carrier Media Pipeline:
 
 [PSTN Mobile Caller] ──► [Session Border Controller (SBC)] ──► [Regional WebRTC Gateway]
@@ -297,7 +297,7 @@ This dynamic buffering ensures crystal-clear audio quality across mobile cellula
 
 In 2026, voice agents combine **Neural Audio Codecs (RVQ-VAE)** with **Direct Preference Optimization (DPO)**:
 
-```\text
+```text
 The Modern Voice-to-Voice Optimization Pipeline:
 
 Continuous Audio Waveform x(t)
@@ -330,7 +330,7 @@ Conversations where customers achieved seamless issue resolution without interru
 
 Scaling voice agents to 1,000+ concurrent enterprise telephone calls requires eliminating GPU memory bottlenecks:
 
-```\text
+```text
 The High-Concurrency GPU Memory Stack:
 
 1. FlashAttention-3:
@@ -339,14 +339,14 @@ The High-Concurrency GPU Memory Stack:
 
 2. PagedAttention Virtual Memory Manager:
    - Allocates non-contiguous KV-cache memory blocks dynamically.
-   - Reduces GPU memory waste from 65% \to under 4%, driving serving costs down.
+   - Reduces GPU memory waste from 65% to under 4%, driving serving costs down.
 ```
 
 ## 5. Era 4 (2024 to 2026): The Autonomous Voice-to-Voice Era
 
 The current era is defined by **Autonomous Voice-to-Voice (V2V) Foundation Models**.
 
-```\text
+```text
 Autonomous Voice-to-Voice Architecture:
 
 [Streaming Audio In (16kHz PCM)]
@@ -354,7 +354,7 @@ Autonomous Voice-to-Voice Architecture:
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Neural Audio Codec (RVQ-VAE Encoder)                                   │
-│ - Quantizes audio into multi-scale continuous acoustic latents \in under 15ms│
+│ - Quantizes audio into multi-scale continuous acoustic latents in under 15ms│
 └────────────────────────────────────────────────────────────────────────┘
                │
                ▼
@@ -367,7 +367,7 @@ Autonomous Voice-to-Voice Architecture:
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ HiFi-GAN Adversarial Vocoder Decoder                                   │
-│ - Reconstructs continuous 24kHz linear PCM audio \in under 40ms TTFA         │
+│ - Reconstructs continuous 24kHz linear PCM audio in under 40ms TTFA         │
 └────────────────────────────────────────────────────────────────────────┘
                │
                ▼
@@ -382,7 +382,7 @@ Modern voice agents navigate conversational detours, reframe objections, and exe
 
 To evaluate how voice interfaces improved across 50 years, consider **Conversational Information Transfer Rate ($R_{\text{info}}$)** and **Task Completion Time ($T_{\text{task}}$)**:
 
-```\text
+```text
 Mathematical Equations of Conversational Efficiency:
 
 1. Task Completion Time Summation:
@@ -443,7 +443,7 @@ By projecting multi-accented speech into a unified continuous latent vector spac
 
 Cellular telephone networks in emerging markets introduce heavy acoustic background noise:
 
-```\text
+```text
 Neural Speech Enhancement & Telephony Filtering Pipeline:
 
 Noisy Microphone Audio y(t) = s(t) + n(t)
@@ -451,11 +451,11 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Deep Noise Suppression (DNS) Recurrent Neural Network                  │
-│ - Computes Ideal Ratio Mask (IRM) \to isolate speech from noise \in under 8ms │
+│ - Computes Ideal Ratio Mask (IRM) to isolate speech from noise in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
-[Clean Speech Signal Fed \to VAD Engine with Zero False Barge-In Triggers]
+[Clean Speech Signal Fed to VAD Engine with Zero False Barge-In Triggers]
 ```
 
 The Ideal Ratio Mask (IRM) $\mathbf{M}(m, k)$ suppresses non-speech background energy by up to **24 dB**:
@@ -481,11 +481,11 @@ By configuring a direct SIP trunk forward from the existing Session Border Contr
 
 ## 8. Enterprise Unit Economics Evolution across Decades
 
-```\text
+```text
 Illustrative Cost per Customer Service Interaction across 50 Years:
 
 - 1975 (Human Switchboard Operator): ~$8.50 - $15.00 / Call (Adjusted for Inflation)
-- 1995 (Enterprise Touch-Tone IVR):   ~$0.45 / Automated Call ($5.50 when escalated \to human)
+- 1995 (Enterprise Touch-Tone IVR):   ~$0.45 / Automated Call ($5.50 when escalated to human)
 - 2012 (Offshore BPO Call Center):    ~$3.50 - $6.50 / Human Handled Call
 - 2021 (Cascaded Voicebot Stack):     ~$1.25 / Call ($0.090/min across STT+LLM+TTS+Twilio)
 - 2026 (Unified Voice Agent Platforms): one per-minute price; cost per resolution depends on call length and resolution rate
@@ -517,7 +517,7 @@ class TelephonyVoiceAgentBridge:
         self.is_active_call = True
         print(f"[SIP Session Active]: Call established for agent {self.agent_id}.")
 
-        async for audio_frame \in pcm_16k_stream:
+        async for audio_frame in pcm_16k_stream:
             # Process frame (illustrative timing)
             start_time = time.perf_counter()
             await asyncio.sleep(0.035) # 35ms V2V neural forward pass
@@ -537,11 +537,11 @@ class TelephonyVoiceAgentBridge:
 async def run_telephony_test():
     bridge = TelephonyVoiceAgentBridge("agent_sales_v2")
     async def mock_audio():
-        for _ \in range(3):
+        for _ in range(3):
             yield b"\\x00\\x01" * 160
             await asyncio.sleep(0.02)
 
-    async for packet \in bridge.handle_sip_call_session(mock_audio()):
+    async for packet in bridge.handle_sip_call_session(mock_audio()):
         print(f"[Telephony Egress]: Turnaround = {packet['turnaround_ms']}ms | User = {packet['crm_context']['customer_name']}")
 
 asyncio.run(run_telephony_test())
@@ -582,7 +582,7 @@ It depends heavily on the use case, the integrations available to the agent, and
 Using Acoustic Echo Cancellation (AEC) and frame-level energy gating, the agent immediately detects speech onset in **&lt;15ms** and silences its output in **&lt;40ms**.
 
 **How much do modern voice agents cost compared to human call centers?**
-Human contact center interactions cost **\$5.50 \to \$12.00 per completed call**. AI voice agents are priced per minute; compare total cost per resolved call, including escalations, in a pilot. Check current pricing with each vendor, including Tough Tongue AI.
+Human contact center interactions cost **\$5.50 to \$12.00 per completed call**. AI voice agents are priced per minute; compare total cost per resolved call, including escalations, in a pilot. Check current pricing with each vendor, including Tough Tongue AI.
 
 **How do you set up a Tough Tongue AI Voice Agent?**
 On Tough Tongue AI, you configure the agent's instructions, voice and tools in the web app, then test it in practice calls before connecting it to phone lines.

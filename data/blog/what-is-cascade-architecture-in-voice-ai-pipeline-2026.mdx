@@ -64,7 +64,7 @@ While Conformer CTC decoders achieve processing times under 80ms, the required n
 
 In the early era of conversational AI, building a voice agent required stitching together three independent specialized APIs:
 
-```\text
+```text
 The Modular Cascaded Voice AI Pipeline:
 
 [Caller Speaks via PSTN / SIP Phone Line]
@@ -94,7 +94,7 @@ The Modular Cascaded Voice AI Pipeline:
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼ (Synthesized 24kHz Audio Stream)
-[Carrier SIP Gateway Delivers Spoken Audio back \to Caller Phone]
+[Carrier SIP Gateway Delivers Spoken Audio back to Caller Phone]
 ```
 
 ### Why Cascade Architecture Made Sense in 2022
@@ -128,11 +128,11 @@ This mathematical regularization ensures the ASR stage remains resilient to back
 
 The fundamental engineering flaw of cascaded voice architectures is **additive latency compounding**.
 
-```\text
+```text
 The Latency Compounding Cascade:
 
 1. Acoustic Voice Activity Detection (VAD End-of-Turn):  30ms - 60ms
-2. Network Ingress \to STT Provider:                     25ms - 50ms
+2. Network Ingress to STT Provider:                     25ms - 50ms
 3. STT Transcription Processing Delay:                  80ms - 140ms
 4. Network Transit: STT Provider -> Orchestration Server: 25ms - 50ms
 5. LLM Time-to-First-Token (TTFT) Inference:            180ms - 350ms
@@ -177,7 +177,7 @@ The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar
 
 Beyond latency compounding, cascaded architectures suffer from four structural engineering vulnerabilities:
 
-```\text
+```text
 The Four Structural Vulnerabilities of Cascades:
 
 1. Acoustic Information Loss (The Text Bottleneck):
@@ -203,7 +203,7 @@ The Four Structural Vulnerabilities of Cascades:
 
 In enterprise telephone operations, cascaded pipelines frequently experience three catastrophic edge-case failures:
 
-```\text
+```text
 The Three Classic Cascaded Failure Modes:
 
 1. The Echo-Loop Barge-In Glitch:
@@ -212,13 +212,13 @@ The Three Classic Cascaded Failure Modes:
      feeding it back into the LLM as user input, creating an infinite self-conversation loop.
 
 2. The Phonetic Hallucination Cascade:
-   - Cause: Cellular line static causes ASR \to misrecognize "cancel membership" as "counsel mentorship".
+   - Cause: Cellular line static causes ASR to misrecognize "cancel membership" as "counsel mentorship".
    - Failure: The LLM generates a long, unprompted explanation about career advisory services,
      causing immediate customer confusion and brand damage.
 
 3. The Cold-Start GPU Latency Spike:
    - Cause: Serverless STT or TTS workers experience a container cold start during traffic surges.
-   - Failure: TTFA jumps from 60ms \to 2,400ms, causing the caller \to assume the call dropped and hang up.
+   - Failure: TTFA jumps from 60ms to 2,400ms, causing the caller to assume the call dropped and hang up.
 ```
 
 In native Voice-to-Voice models, end-to-end continuous latent modeling eliminates discrete text boundary errors, preventing phonetic hallucination cascades and self-echo loops natively.
@@ -231,7 +231,7 @@ $$
 P(\text{System Available}) = \prod_{i=1}^{N} P(\text{Service}_i) = P_{\text{STT}} \cdot P_{\text{LLM}} \cdot P_{\text{TTS}}
 $$
 
-```\text
+```text
 Reliability Compounding Across 3 Chained APIs:
 
 If STT Reliability  = 99.5% (43.8 hours downtime/year)
@@ -258,7 +258,7 @@ Even if each individual service maintains an acceptable median latency ($P_{50} 
 
 In cascaded architectures, the orchestration server must relay audio streams between the carrier SIP trunk and the three independent AI services:
 
-```\text
+```text
 High-Concurrency Cascaded Media Relay:
 
 [PSTN Mobile Caller] ──► [Carrier SIP Gateway] ──► [WebRTC SFU / Media Server Node]
@@ -273,7 +273,7 @@ High-Concurrency Cascaded Media Relay:
                                                               ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Cascaded Stage Dispatcher: Asynchronous Multi-Vendor API Workers       │
-│ - Manages WebSocket pools \to STT, LLM, and TTS endpoints               │
+│ - Manages WebSocket pools to STT, LLM, and TTS endpoints               │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -303,7 +303,7 @@ This allows the multimodal neural network to attend directly over acoustic inton
 
 The limitations of cascaded pipelines led speech scientists to pioneer **Native Voice-to-Voice (V2V)** foundation models (such as **Google Gemini Live** and **Kyutai Moshi**).
 
-```\text
+```text
 The Unified Voice-to-Voice Architecture:
 
 [Streaming Audio In (16kHz PCM)]
@@ -324,7 +324,7 @@ The Unified Voice-to-Voice Architecture:
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Neural Audio Codec Decoder (HiFi-GAN Neural Vocoder)                   │
-│ - Reconstructs continuous 24kHz linear PCM audio waveform \in under 40ms     │
+│ - Reconstructs continuous 24kHz linear PCM audio waveform in under 40ms     │
 └────────────────────────────────────────────────────────────────────────┘
                │
                ▼
@@ -339,7 +339,7 @@ By eliminating intermediate text serialization, native Voice-to-Voice engines pr
 
 When a component in a cascaded pipeline experiences a network timeout or API error, the orchestration layer must recover without dropping the telephone call.
 
-```\text
+```text
 The Cascaded Circuit Breaker & Fallback Architecture:
 
 [Stage 1: STT Layer] ──(Timeout > 250ms)──► [Fallback STT: Secondary Regional Cluster]
@@ -363,8 +363,8 @@ Teams can keep existing CRM webhook definitions and REST API business logic whil
 
 Despite the rise of native Voice-to-Voice models, cascaded pipelines remain essential in specific enterprise scenarios:
 
-```\text
-When \to Deploy Cascaded Architecture \in Enterprise:
+```text
+When to Deploy Cascaded Architecture in Enterprise:
 
 1. Regulatory Audit & Compliance Logging (BFSI & Healthcare):
    - When financial regulators require immutable, certified \text transcripts
@@ -380,7 +380,7 @@ When \to Deploy Cascaded Architecture \in Enterprise:
 
 4. The Hybrid Pattern:
    - Deploying a native V2V model for the low-latency voice conversation,
-     while streaming audio asynchronously \to a parallel cascaded pipeline for QA scoring.
+     while streaming audio asynchronously to a parallel cascaded pipeline for QA scoring.
 ```
 
 ---
@@ -419,7 +419,7 @@ Latency figures below are illustrative estimates, not measurements; results depe
 
 When evaluating operational expenditures for **250,000 monthly customer calls (875,000 calling minutes)**, price every option the same way:
 
-```\text
+```text
 Monthly Cost Example: Cascaded Multi-Vendor Stack
 
 Option A: Cascaded Multi-Vendor Stack (Deepgram + GPT-4o mini + Cartesia + LiveKit):
@@ -531,7 +531,7 @@ Tough Tongue AI runs AI voice agents for calls and meetings and AI sales rolepla
 On Tough Tongue AI, you configure the agent's instructions, voice and tools in the web app, then test it in practice calls before connecting it to phone lines.
 
 **What is the cost difference between cascaded multi-vendor stacks and Tough Tongue AI?**
-Cascaded multi-vendor API stacks cost roughly **\$0.084 \to \$0.140 per minute** across fragmented invoices. Check Tough Tongue AI's current pricing on its website and compare total cost per resolved call.
+Cascaded multi-vendor API stacks cost roughly **\$0.084 to \$0.140 per minute** across fragmented invoices. Check Tough Tongue AI's current pricing on its website and compare total cost per resolved call.
 
 **How does Tough Tongue AI handle Indian telephony and Hinglish?**
 Tough Tongue AI runs AI voice agents for calls and meetings and AI sales roleplay practice. It streams speech in and out so the agent can be interrupted mid-sentence. Test it on recordings of your own Hindi, English and Hinglish callers before going live.

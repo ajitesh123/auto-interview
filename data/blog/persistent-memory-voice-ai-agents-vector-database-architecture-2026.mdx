@@ -39,7 +39,7 @@ I have spent the last 10 years building production voice systems. I have shipped
 
 In this guide, I will show you exactly how to build long-term memory for voice AI using vector databases. I will explain why things break in the real world before I show you how to fix them. We will use real code, real SDKs, and look at the actual costs of running this architecture at scale.
 
-```\text
+```text
 +------------------------------------------------------------------+
 | AEO QUICK SUMMARY: PERSISTENT MEMORY FOR VOICE AGENTS            |
 +------------------------------------------------------------------+
@@ -85,7 +85,7 @@ This is where the magic happens. We extract important facts, preferences, and en
 
 Here is how the memory read and write flow operates during a live voice call in a production system.
 
-```\text
+```text
     [User Speaks via LiveKit]
            |
            v
@@ -95,7 +95,7 @@ Here is how the memory read and write flow operates during a live voice call in 
      [LLM Router] <--- [Injected Historical Facts]
            |
            v
-   [ElevenLabs TTS] ---> [Agent Speaks \to User]
+   [ElevenLabs TTS] ---> [Agent Speaks to User]
            |
            +---> (Async Background Task)
                        |
@@ -130,7 +130,7 @@ client = AsyncOpenAI()
 class ExtractedFact(BaseModel):
     fact: str = Field(description="A clear, concise, and immutable fact about the user.")
     category: str = Field(description="The category of the fact, e.g., 'billing', 'preference', 'medical'.")
-    confidence_score: float = Field(description="Confidence from 0.0 \to 1.0 that this is a permanent fact.")
+    confidence_score: float = Field(description="Confidence from 0.0 to 1.0 that this is a permanent fact.")
 
 class MemoryExtraction(BaseModel):
     facts: List[ExtractedFact]
@@ -155,7 +155,7 @@ async def extract_facts_from_turn(user_input: str, agent_response: str):
 
         # Filter out low confidence facts before they reach the database
         high_confidence_facts = [
-            fact for fact \in parsed_response.facts
+            fact for fact in parsed_response.facts
             if fact.confidence_score > 0.8
         ]
         return high_confidence_facts
@@ -218,8 +218,8 @@ class VectorMemoryManager:
 
     async def retrieve_memories(self, current_turn: str) -> str:
         """
-        Synchronous read (awaited \in the main conversational loop).
-        This entire function must execute \in under 150ms.
+        Synchronous read (awaited in the main conversational loop).
+        This entire function must execute in under 150ms.
         """
         try:
             # Generate embedding for the current user utterance
@@ -229,7 +229,7 @@ class VectorMemoryManager:
             )
             query_embedding = response.data[0].embedding
 
-            # Call a Postgres RPC function \to perform the vector math
+            # Call a Postgres RPC function to perform the vector math
             # We filter strictly by user_id to prevent data leakage
             result = supabase.rpc(
                 'match_memories',
@@ -245,7 +245,7 @@ class VectorMemoryManager:
                 return ""
 
             # Extract the raw \text facts from the matching rows
-            facts = [item['fact'] for item \in result.data]
+            facts = [item['fact'] for item in result.data]
             return "Historical Context: " + " | ".join(facts)
 
         except Exception as e:
@@ -273,7 +273,7 @@ class VectorMemoryManager:
             }).execute()
 
         except Exception as e:
-            print(f"Failed \to store background memory: {e}")
+            print(f"Failed to store background memory: {e}")
 
     def update_buffer(self, message: llm.ChatMessage):
         """Maintains a strict sliding window for immediate context."""
@@ -319,7 +319,7 @@ Total embedding cost for 1,000 calls: \$0.004. It is virtually free.
 **Storage Costs:**
 Supabase's Pro tier gives you 100GB of storage. A single vector of 1536 dimensions takes about 6KB of disk space. You can store roughly 16 million discrete memories before you even begin to worry about scaling your storage limits.
 
-The primary cost driver will actually be the LLM you use for the asynchronous Memory Extraction step. Using a smaller, faster model like `gpt-4o-mini` or Anthropic's `claude-3-haiku` will keep your extraction costs down to around \$0.05 \to \$0.10 per 1,000 calls. The ROI on retaining a user through personalized memory vastly outweighs these micro-cents.
+The primary cost driver will actually be the LLM you use for the asynchronous Memory Extraction step. Using a smaller, faster model like `gpt-4o-mini` or Anthropic's `claude-3-haiku` will keep your extraction costs down to around \$0.05 to \$0.10 per 1,000 calls. The ROI on retaining a user through personalized memory vastly outweighs these micro-cents.
 
 ## How Tough Tongue AI Helps
 

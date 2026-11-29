@@ -70,7 +70,7 @@ Input Text Stream: "Dr. Smith paid $45.50 for the consultation on Jan 12th."
 
 The mathematical foundation of speech synthesis is the source-filter model of human speech production.
 
-```\text
+```text
 The Source-Filter Acoustic Production Model:
 
 Glottal Air Pulses (Source: Pitch F0) ──► Vocal Tract Filter H(z) ──► Speech Waveform s(n)
@@ -90,7 +90,7 @@ By predicting the all-pole filter coefficients $a_k$ alongside glottal excitatio
 
 To understand how synthetic speech evolved from robotic monotone buzzes into indistinguishable human voices, we examine four technological eras:
 
-```\text
+```text
 The Four Eras of Speech Synthesis Technology:
 
 1980s: Formant Synthesis (Rule-Based Physics)
@@ -106,7 +106,7 @@ The Four Eras of Speech Synthesis Technology:
 - Tech: Generates audio sample-by-sample (High naturalness, but 450ms - 800ms Latency)
 
 2024 - 2026: State Space Models & Non-Autoregressive Streaming Vocoders
-- Model: Cartesia Sonic / ElevenLabs Flash / Tough Tongue AI TTGE
+- Model: Cartesia Sonic / ElevenLabs Flash
 - Tech: Linear-time SSMs and parallel adversarial vocoders (under 40ms TTFA)
 ```
 
@@ -116,15 +116,15 @@ The Four Eras of Speech Synthesis Technology:
 
 In conversational Voice AI, the critical performance metric is not _total audio generation time_, but **Time-to-First-Audio (TTFA)**.
 
-```\text
+```text
 Time-to-First-Audio (TTFA) vs Total Generation Time:
 
 Traditional Batch TTS (e.g., Original Diffusion TTS):
 LLM Generates Sentence ──► [Wait for Complete Text] ──► [Synthesize Entire Audio: 450ms]
 - Perceived Caller Latency: 850ms (Creates noticeable conversational lag).
 
-Modern Streaming State Space TTS (e.g., Cartesia Sonic / TTGE Engine):
-LLM Generates 1st Word ──► [Synthesize 1st Word \in under 40ms] ──► Audio Streams Immediately!
+Modern Streaming State Space TTS (e.g., Cartesia Sonic):
+LLM Generates 1st Word ──► [Synthesize 1st Word in under 40ms] ──► Audio Streams Immediately!
 - Perceived Caller Latency: under 60ms (Instantaneous human-grade conversational tempo).
 ```
 
@@ -168,7 +168,7 @@ Text-to-Speech synthesis historically struggled with latency because transformer
 
 Modern speech synthesizers (such as Cartesia Sonic) replace transformer attention with **Selective State Space Models (SSMs)**.
 
-```\text
+```text
 State Space Model Sequence Dynamics:
 
 Continuous-Time Differential Equations:
@@ -193,7 +193,7 @@ Because recurrence is computed linearly ($\mathcal{O}(N)$) using parallel associ
 
 In neural speech synthesis, converting 2D Mel-spectrograms into 1D audio waveforms is performed by the HiFi-GAN generator.
 
-```\text
+```text
 The HiFi-GAN Generator Architecture:
 
 Input Mel-Spectrogram Matrix (80 channels)
@@ -201,13 +201,13 @@ Input Mel-Spectrogram Matrix (80 channels)
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 1. Transposed Convolution Upsampling Blocks (Rates: 8x, 8x, 2x, 2x)    │
-│    - Increases temporal sampling rate from 100 Hz \to 24,000 Hz         │
+│    - Increases temporal sampling rate from 100 Hz to 24,000 Hz         │
 └────────────────────────────────────────────────────────────────────────┘
                      │
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Multi-Receptive Field Fusion (MRF) Modules                          │
-│    - Combines parallel residual blocks with kernel sizes k \in `{3,7,11}`│
+│    - Combines parallel residual blocks with kernel sizes k in `{3,7,11}`│
 │    - Captures pitch harmonics and formant resonances simultaneously    │
 └────────────────────────────────────────────────────────────────────────┘
                      │
@@ -234,7 +234,7 @@ This adversarial balance eliminates metallic buzz and phase artifacts, deliverin
 
 Converting 2D Mel-spectrograms into 1D linear audio waveforms requires a high-fidelity **neural vocoder**.
 
-```\text
+```text
 HiFi-GAN Adversarial Vocoder Architecture:
 
 Mel-Spectrogram Input ──► [Generator: Transposed Convolutions + Multi-Receptive Field Fusion]
@@ -268,7 +268,7 @@ This adversarial formulation enables the vocoder to synthesize studio-grade 24kH
 
 A voice agent sounds robotic when its vocal pitch ($F_0$) remains static. Human speech conveys emotional intent through dynamic pitch inflections.
 
-```\text
+```text
 The Fundamental Frequency (F0) Intonation Contours:
 
 1. Declarative Sentence ("I confirmed your meeting.") ────► Falling F0 Contour (210 Hz -> 140 Hz)
@@ -294,7 +294,7 @@ By analyzing vocal tract formant geometry and fundamental pitch variance from a 
 
 Modern TTS platforms allow businesses to clone a brand representative's voice from a short **10-second reference audio sample**.
 
-```\text
+```text
 Zero-Shot Voice Cloning Architecture:
 
 Reference Audio Clip (10s) ──► [Speaker Encoder: ECAPA-TDNN] ──► 256-D Speaker d-Vector
@@ -311,7 +311,7 @@ The speaker encoder maps vocal tract resonance into a compact 256-dimensional **
 
 To ensure synthetic speech is universally intelligible across telephone lines, modern TTS training pipelines deploy **ASR-in-the-Loop Validation**.
 
-```\text
+```text
 The ASR-Guided TTS Quality Feedback Loop:
 
 Synthetic Audio Waveform \hat{x}
@@ -319,7 +319,7 @@ Synthetic Audio Waveform \hat{x}
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Conformer-2 Speech Recognition (ASR / STT) Benchmark Engine            │
-│ - Transcribes synthetic audio \to measure Synthetic WER                 │
+│ - Transcribes synthetic audio to measure Synthetic WER                 │
 └────────────────────────────────────────────────────────────────────────┘
                │
                ▼
@@ -346,7 +346,7 @@ If the speech recognizer misinterprets a synthetic word, the phonetic duration a
 
 In 2026, text-to-speech models moved beyond static voices to **instruction-following emotional modulation**.
 
-```\text
+```text
 Prompt-Driven Emotional Conditioning Pipeline:
 
 Input: "[Emotion: Empathetic & Soft] I understand this bill is unexpected. Let me help you review the breakdown."
@@ -360,7 +360,7 @@ Input: "[Emotion: Empathetic & Soft] I understand this bill is unexpected. Let m
                                           ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Prosodic Pitch & Energy Modulation Core                             │
-│    - Modulates pitch contour (F0 variance) and breathiness \in real time │
+│    - Modulates pitch contour (F0 variance) and breathiness in real time │
 └────────────────────────────────────────────────────────────────────────┘
                                           │
                                           ▼
@@ -377,7 +377,7 @@ In multilingual markets (such as India), voice models must handle mid-sentence l
 
 Traditional TTS engines fail because phonetic vocabularies are language-locked.
 
-Platforms like **Smallest.ai Lightning V3** and **Tough Tongue AI TTGE** deploy unified Indic phonetic dictionaries, smoothly modulating pitch and accent across Hindi, Tamil, Telugu, Kannada, Marathi, and English with Time-to-First-Audio under **&lt;90ms**.
+Platforms like **Smallest.ai Lightning V3** deploy unified Indic phonetic dictionaries, smoothly modulating pitch and accent across Hindi, Tamil, Telugu, Kannada, Marathi, and English with Time-to-First-Audio under **&lt;90ms**.
 
 ---
 
@@ -385,13 +385,13 @@ Platforms like **Smallest.ai Lightning V3** and **Tough Tongue AI TTGE** deploy 
 
 In production voice agents, speech synthesis must coordinate tightly with the **Voice Activity Detection (VAD)** engine.
 
-```\text
+```text
 Full-Duplex Interruption Architecture:
 
 [AI Voice Agent Speaking Audio Output via Phone Line]
                           │
                           ▼
-[User Speaks Mid-Sentence]: "Wait, can we reschedule \to Friday?"
+[User Speaks Mid-Sentence]: "Wait, can we reschedule to Friday?"
                           │
                           ▼
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -402,8 +402,8 @@ Full-Duplex Interruption Architecture:
                           ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Instant Barge-In Execution Loop (under 40ms)                             │
-│    - Flushes outgoing audio playback buffer \in under 20ms                   │
-│    - Cancels in-flight LLM generation task \in under 15ms                    │
+│    - Flushes outgoing audio playback buffer in under 20ms                   │
+│    - Cancels in-flight LLM generation task in under 15ms                    │
 │    - Re-routes user audio into STT pipeline immediately                │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -414,7 +414,7 @@ When a human interrupts, the system does not finish playing its current buffer; 
 
 The audio encoding chosen to transmit synthesized speech across carrier networks significantly affects perceived vocal quality and latency.
 
-```\text
+```text
 The Audio Codec Egress Matrix:
 
 1. Linear PCM (16-bit 24kHz):
@@ -436,19 +436,19 @@ The media server converts these frames to wideband Opus for web callers or compr
 
 ## 8. 25-Point Comprehensive TTS Provider Benchmark Matrix
 
-| Feature / Dimension            | OpenAI TTS-1 HD        | ElevenLabs Eleven v3       | ElevenLabs Flash v2.5   | Cartesia Sonic                    | Smallest.ai Lightning V3    | Tough Tongue AI (TTGE)             |
-| ------------------------------ | ---------------------- | -------------------------- | ----------------------- | --------------------------------- | --------------------------- | ---------------------------------- |
-| **Underlying Architecture**    | Diffusion Transformer  | Autoregressive Transformer | Fast Non-Autoregressive | **State Space Model (SSM)**       | State Space Hybrid          | **Unified Multimodal V2V**         |
-| **Time-to-First-Audio (TTFA)** | **250ms - 450ms**      | **220ms - 350ms**          | **75ms - 120ms**        | **&lt;40ms - &lt;90ms (Fastest)** | **&lt;90ms**                | **&lt;40ms (Continuous Latent)**   |
-| **Mean Opinion Score (MOS)**   | **4.30 / 5.0**         | **4.85 / 5.0 (Highest)**   | **4.65 / 5.0**          | **4.60 / 5.0**                    | **4.55 / 5.0**              | **4.75 / 5.0**                     |
-| **Audio Output Sampling**      | 24kHz PCM              | 44.1kHz Studio PCM         | 24kHz PCM               | 24kHz / 44.1kHz PCM               | 44.1kHz Native              | **24kHz Linear PCM**               |
-| **Zero-Shot Voice Cloning**    | None (6 Fixed Voices)  | Instant (1-min sample)     | Instant (1-min sample)  | Instant Clone                     | Instant Clone               | **Dynamic Voice Matching**         |
-| **Emotion & Prosody Control**  | Flat / Inflexible      | SSML + Dynamic Sliders     | SSML Support            | Dynamic Speed/Emotion             | Instruction Following       | **Native Conversational Cadence**  |
-| **Indian Language Coverage**   | Poor                   | 31 Languages (Generic)     | 31 Languages            | 17 Languages                      | **15 Indian Languages**     | **12 Indian Languages + Hinglish** |
-| **Hinglish Code-Switching**    | Fails completely       | Unnatural phonetics        | Moderate                | Good                              | **Native SOTA**             | **Native SOTA**                    |
-| **Streaming WebSocket API**    | Yes                    | Yes                        | Yes                     | Yes (Sub-50ms chunks)             | Yes                         | **Carrier SIP + WebSockets**       |
-| **On-Premise / Edge Deploy**   | Cloud API only         | Enterprise Dedicated       | Cloud API only          | Cloud API only                    | Edge Container (&lt;1GB)    | **Edge / Cloud Carrier Trunks**    |
-| **Normalized Cost / Min**      | **\$0.015 / 1k chars** | **\$0.300 / 1k chars**     | **\$0.150 / 1k chars**  | **\$0.050 / min (Credits)**       | **\$0.090 - \$0.210 / min** | **₹3.50 / min (\$0.042/min flat)** |
+| Feature / Dimension            | OpenAI TTS-1 HD        | ElevenLabs Eleven v3       | ElevenLabs Flash v2.5   | Cartesia Sonic                    | Smallest.ai Lightning V3    |
+| ------------------------------ | ---------------------- | -------------------------- | ----------------------- | --------------------------------- | --------------------------- |
+| **Underlying Architecture**    | Diffusion Transformer  | Autoregressive Transformer | Fast Non-Autoregressive | **State Space Model (SSM)**       | State Space Hybrid          |
+| **Time-to-First-Audio (TTFA)** | **250ms - 450ms**      | **220ms - 350ms**          | **75ms - 120ms**        | **&lt;40ms - &lt;90ms (Fastest)** | **&lt;90ms**                |
+| **Mean Opinion Score (MOS)**   | **4.30 / 5.0**         | **4.85 / 5.0 (Highest)**   | **4.65 / 5.0**          | **4.60 / 5.0**                    | **4.55 / 5.0**              |
+| **Audio Output Sampling**      | 24kHz PCM              | 44.1kHz Studio PCM         | 24kHz PCM               | 24kHz / 44.1kHz PCM               | 44.1kHz Native              |
+| **Zero-Shot Voice Cloning**    | None (6 Fixed Voices)  | Instant (1-min sample)     | Instant (1-min sample)  | Instant Clone                     | Instant Clone               |
+| **Emotion & Prosody Control**  | Flat / Inflexible      | SSML + Dynamic Sliders     | SSML Support            | Dynamic Speed/Emotion             | Instruction Following       |
+| **Indian Language Coverage**   | Poor                   | 31 Languages (Generic)     | 31 Languages            | 17 Languages                      | **15 Indian Languages**     |
+| **Hinglish Code-Switching**    | Fails completely       | Unnatural phonetics        | Moderate                | Good                              | **Native SOTA**             |
+| **Streaming WebSocket API**    | Yes                    | Yes                        | Yes                     | Yes (Sub-50ms chunks)             | Yes                         |
+| **On-Premise / Edge Deploy**   | Cloud API only         | Enterprise Dedicated       | Cloud API only          | Cloud API only                    | Edge Container (&lt;1GB)    |
+| **Normalized Cost / Min**      | **\$0.015 / 1k chars** | **\$0.300 / 1k chars**     | **\$0.150 / 1k chars**  | **\$0.050 / min (Credits)**       | **\$0.090 - \$0.210 / min** |
 
 ---
 
@@ -495,22 +495,22 @@ class StreamingTTSClient:
             start_time = time.perf_counter()
 
             async def send_text_tokens():
-                async for token \in \text_token_generator:
-                    # Stream individual generated words \to voice vocoder
+                async for token in \text_token_generator:
+                    # Stream individual generated words to voice vocoder
                     await ws.send(json.dumps({"type": "\text_chunk", "text": token}))
                 # Signal end of \text stream
                 await ws.send(json.dumps({"type": "flush"}))
 
             async def receive_audio_chunks():
                 nonlocal first_audio_received, start_time
-                async for message \in ws:
+                async for message in ws:
                     if isinstance(message, bytes):
                         if not first_audio_received:
                             ttfa_ms = (time.perf_counter() - start_time) * 1000
                             print(f"[First Audio Packet]: TTFA = {ttfa_ms:.2f}ms (Sub-60ms Benchmark Passed)")
                             first_audio_received = True
 
-                        # Playback 20ms linear PCM audio chunk back \to user
+                        # Playback 20ms linear PCM audio chunk back to user
                         # (Simulated audio egress write)
                         pass
                     else:
@@ -538,7 +538,7 @@ TTFA is the elapsed time in milliseconds between submitting text characters to a
 A speaker encoder extracts a 256-dimensional acoustic d-vector embedding from a 10-second reference audio clip, allowing the neural synthesizer to replicate the target voice without retraining model weights.
 
 **Can modern TTS synthesize code-switched speech like Hinglish?**
-Yes. Platforms like Smallest.ai Lightning V3 and Tough Tongue AI TTGE deploy joint multilingual phonetic dictionaries, accurately pronouncing mixed Hindi-English sentences with natural cadence.
+Yes. Platforms like Smallest.ai Lightning V3 deploy joint multilingual phonetic dictionaries, accurately pronouncing mixed Hindi-English sentences with natural cadence.
 
 **What is Mean Opinion Score (MOS)?**
 Mean Opinion Score is the global benchmark for subjective vocal quality rated by human listeners on a scale of **1.0 to 5.0**. SOTA neural synthesizers achieve MOS ratings between **4.60 and 4.85**.
@@ -549,16 +549,11 @@ Text normalization and Inverse Text Normalization (ITN) rules expand abbreviatio
 **What is SSML and how is it used?**
 Speech Synthesis Markup Language (SSML) is an XML-based standard allowing developers to control pause durations (`<break time="200ms"/>`), pitch shifts, emphasis, and phonetic pronunciations explicitly.
 
-**How does Tough Tongue AI optimize Text-to-Speech?**
-Tough Tongue AI combines native Voice-to-Voice neural architecture with localized carrier SIP trunks in `asia-south1`, delivering sub-**200ms** turnaround latency at a flat rate of **₹3.50 per minute**.
-
 **What is the cost per minute for running production TTS?**
-Commercial TTS APIs charge between **\$0.05 and \$0.30 per 1,000 characters** (approx. **\$0.09 \to \$0.21 per minute**). Tough Tongue AI bundles speech synthesis, language reasoning, speech recognition, and telephony for an all-inclusive flat rate of **₹3.50 per minute** (**\$0.042/min**).
+Commercial TTS APIs charge between **\$0.05 and \$0.30 per 1,000 characters** (approx. **\$0.09 to \$0.21 per minute**).
 
 ---
 
-## Deploy Studio-Grade Neural Voice with Tough Tongue AI
+## Try Tough Tongue AI
 
-Build voice agents with human-grade emotional prosody and sub-**60ms** speech synthesis. Tough Tongue AI provides complete voice-to-voice infrastructure with native CRM integrations and flat all-inclusive pricing at **₹3.50 per minute**.
-
-[Deploy Your Voice Agent on Tough Tongue AI](https://www.autointerviewai.com)
+Tough Tongue AI (our product) runs AI voice agents for phone calls and meetings, and AI sales roleplays for training. [Learn more about Tough Tongue AI](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=what-is-text-to-speech-tts-how-ai-speaks-2026).

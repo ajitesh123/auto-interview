@@ -55,7 +55,7 @@ This mathematical formulation allowed the US military and telecommunications res
 
 The origin of computational speech recognition began in the post-war laboratories of AT&T Bell Labs.
 
-```\text
+```text
 The Early Analog Speech Recognition Systems:
 
 1. 1952: Bell Labs "Audrey" (Automatic Digit Recognizer)
@@ -66,7 +66,7 @@ The Early Analog Speech Recognition Systems:
 2. 1962: IBM "Shoebox" (Seattle World's Fair)
    - Hardware: Transistorized desk unit.
    - Capability: Recognized 16 spoken words (Digits 0-9 plus commands "plus", "minus", "total").
-   - Action: Instructed an electric adding machine \to print arithmetic calculations.
+   - Action: Instructed an electric adding machine to print arithmetic calculations.
 ```
 
 Early systems lacked digital memory; they relied directly on physical RLC electrical resonance circuits to identify vocal formants.
@@ -77,7 +77,7 @@ Early systems lacked digital memory; they relied directly on physical RLC electr
 
 In the statistical era of speech recognition (1970s to 2000s), speech was modeled as a doubly stochastic process:
 
-```\text
+```text
 The Hidden Markov Model (HMM) Acoustic State Topology:
 
 State q_1 (Onset) ──(a_{12})──► State q_2 (Steady-State Formant) ──(a_{23})──► State q_3 (Offset)
@@ -102,7 +102,7 @@ $$
 
 In 2016, DeepMind introduced WaveNet, fundamentally transforming neural speech synthesis.
 
-```\text
+```text
 WaveNet Dilated Causal Convolution Receptive Field:
 
 Layer 4 (Dilation d=8):  o   o   o   o   o   o   o   o   o   o   o   o   o   o   o   o
@@ -124,10 +124,10 @@ $$
 
 In speech systems, knowing when a human has stopped speaking is as critical as recognizing words:
 
-```\text
+```text
 The Evolution of Voice Activity Detection:
 
-1980s: Energy Threshold Gating: E = sum x^2(n) > E_{\text{threshold}} (Sensitive \to noise)
+1980s: Energy Threshold Gating: E = sum x^2(n) > E_{\text{threshold}} (Sensitive to noise)
 1990s: Statistical Likelihood Ratio Tests (LRT) on Spectral Subbands
 2010s: WebRTC GMM-Based VAD (Gaussian Mixture Models on 10ms frames)
 2020s: Deep Recurrent Neural VAD (Silero VAD ONNX models with 99.2% accuracy)
@@ -140,16 +140,16 @@ Modern Voice-to-Voice foundation models eliminate discrete silence timers entire
 
 In the late 1980s and 1990s, speech recognition transitioned from academic research laboratories into enterprise commercial software.
 
-```\text
+```text
 The Commercial PC Speech Recognition Race:
 
 1. 1986: IBM Tangora (Thomas J. Watson Research Center)
    - Architecture: 20,000-word vocabulary statistical HMM running on custom IBM PC accelerator boards.
-   - Requirement: Isolated speech (Users had \to pause 250ms between every spoken word).
+   - Requirement: Isolated speech (Users had to pause 250ms between every spoken word).
 
 2. 1990: Dragon Dictate (Dragon Systems by Jim and Janet Baker)
    - Breakthrough: First commercially available continuous speech recognition on consumer PCs.
-   - Limitation: Required 45 minutes of user voice enrollment training \to adapt acoustic models.
+   - Limitation: Required 45 minutes of user voice enrollment training to adapt acoustic models.
 
 3. 1996: Nuance Communications & Bell Labs IVR
    - Architecture: VoiceXML telephony speech recognition servers for airline and banking call centers.
@@ -162,7 +162,7 @@ These early commercial systems were severely constrained by the CPU clock speeds
 
 A major catalyst for speech recognition advancement was the establishment of standardized evaluation benchmarks by DARPA and NIST.
 
-```\text
+```text
 The Standardized Speech Benchmark Milestones:
 
 1. 1986: TIMIT Acoustic-Phonetic Continuous Speech Corpus
@@ -170,7 +170,7 @@ The Standardized Speech Benchmark Milestones:
    - Provided gold-standard time-aligned phonetic transcriptions for training acoustic models.
 
 2. 1991: Wall Street Journal (WSJ) Corpus (NIST Benchmark)
-   - Expanded vocabulary from 1,000 words (Resource Management) \to 20,000 words.
+   - Expanded vocabulary from 1,000 words (Resource Management) to 20,000 words.
    - Evaluated continuous read speech across statistical trigram language models.
 ```
 
@@ -180,7 +180,7 @@ By establishing open, standardized acoustic corpora, NIST allowed international 
 
 In the 1970s, the Defense Advanced Research Projects Agency (DARPA) funded the Speech Understanding Research (SUR) program, initiating the transition from rule-based acoustic templates to **statistical probability distributions**.
 
-```\text
+```text
 The Statistical Speech Recognition Pipeline:
 
 [Continuous Speech Audio] ──► [Mel-Frequency Cepstral Coefficients (MFCCs)]
@@ -212,7 +212,7 @@ The introduction of **Hidden Markov Models (HMMs)** and the **Baum-Welch expecta
 
 In neural speech synthesis, generating continuous 24kHz audio waveforms evolved from slow autoregressive sample generation to real-time parallel adversarial architectures.
 
-```\text
+```text
 HiFi-GAN Parallel Adversarial Vocoder Architecture:
 
 Input Mel-Spectrogram Matrix (80 channels)
@@ -220,13 +220,13 @@ Input Mel-Spectrogram Matrix (80 channels)
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 1. Transposed Convolution Upsampling Blocks (Rates: 8x, 8x, 2x, 2x)    │
-│    - Upsamples temporal sampling rate from 100 Hz \to 24,000 Hz \in under 8ms │
+│    - Upsamples temporal sampling rate from 100 Hz to 24,000 Hz in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                      │
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Multi-Receptive Field Fusion (MRF) Modules                          │
-│    - Evaluates parallel residual blocks with kernel sizes k \in ``{3,7,11}``│
+│    - Evaluates parallel residual blocks with kernel sizes k in ``{3,7,11}``│
 │    - Multi-Period Discriminator (MPD) + Multi-Scale Discriminator (MSD)│
 └────────────────────────────────────────────────────────────────────────┘
                      │
@@ -246,7 +246,7 @@ This adversarial formulation enables the vocoder to synthesize studio-grade 24kH
 
 Between 2010 and 2016, the speech recognition field underwent a massive breakthrough with the adoption of **Deep Neural Networks (DNNs)**.
 
-```\text
+```text
 The Deep Learning Speech Revolution:
 
 1. 2011: Apple Siri Launch
@@ -254,7 +254,7 @@ The Deep Learning Speech Revolution:
 
 2. 2012: Deep Neural Network (DNN-HMM) Hybrid Models
    - Replaced Gaussian Mixture Models with deep feed-forward and recurrent neural networks,
-     cutting Word Error Rates (WER) by over 30% \in a single year.
+     cutting Word Error Rates (WER) by over 30% in a single year.
 
 3. 2016: DeepMind WaveNet
    - Replaced concatenative robotic audio stitching with autoregressive dilated causal convolutions,
@@ -267,7 +267,7 @@ The Deep Learning Speech Revolution:
 
 The invention of the **Transformer** (Vaswani et al.) and **Conformer** (Gulati et al.) architectures unified speech processing into end-to-end neural models.
 
-```\text
+```text
 End-to-End Speech Models:
 
 1. Connectionist Temporal Classification (CTC Loss):
@@ -286,7 +286,7 @@ End-to-End Speech Models:
 
 The culmination of speech engineering in 2026 combines **Neural Audio Codecs (RVQ-VAE)** with **Selective State Space Models (SSMs)**:
 
-```\text
+```text
 The 2026 Neural Voice-to-Voice Architecture:
 
 Continuous Audio Waveform x(t)
@@ -325,12 +325,12 @@ By projecting multi-accented speech into a unified continuous latent vector spac
 
 The final frontier arrived in 2024 to 2026 with the collapse of the cascaded pipeline into **Native Voice-to-Voice (V2V)** foundation models.
 
-```\text
+```text
 The Unified Multimodal Speech Paradigm:
 
 [Continuous Audio In] ──► [Neural Audio Codec (RVQ-VAE)] ──► [Multimodal Transformer] ──► [Neural Vocoder] ──► [Audio Out]
 - Eliminates intermediate \text conversions.
-- Response Latency drops from 1,200ms \to under 180ms.
+- Response Latency drops from 1,200ms to under 180ms.
 - Preserves native human laughter, emotional tone, and instant full-duplex interruptions.
 ```
 
@@ -342,7 +342,7 @@ Foundation models (such as **Google Gemini Live** and **Kyutai Moshi**) process 
 
 To understand how each technological era advanced the state of the art, we examine their governing mathematical equations:
 
-```\text
+```text
 The 5 Historical Mathematical Formulations:
 
 1. 1952 (Formant Energy Ratio):
@@ -393,7 +393,7 @@ Conversations where callers experienced seamless resolution without interruption
 
 In the Indian telecommunications market, speech recognition followed a unique technological trajectory:
 
-```\text
+```text
 The 30-Year Evolution of Indian Telephony Interfaces:
 
 1. 1995 - 2005: Dual-Tone Multi-Frequency (DTMF) Touch-Tone IVR
@@ -402,10 +402,10 @@ The 30-Year Evolution of Indian Telephony Interfaces:
 
 2. 2006 - 2018: Directed Dialogue Speech IVR (Nuance / Uniphore)
    - Limited keyword grammar recognition on Indian accents.
-   - High caller drop-off due \to regional dialect misrecognition.
+   - High caller drop-off due to regional dialect misrecognition.
 
 3. 2019 - 2023: Cascaded Conversational Chatbots with Voice Wrappers
-   - Transcribed telephony audio \to text, passed \to chat engines.
+   - Transcribed telephony audio to text, passed to chat engines.
    - High latency (1,500ms - 2,500ms) caused poor adoption on cellular lines.
 
 4. 2024 - 2026: Native Voice-to-Voice Multilingual Foundation Models
@@ -423,7 +423,7 @@ With platforms like Tough Tongue AI, businesses configure a voice agent's instru
 
 The economics of speech technology have experienced an historic deflationary curve over 74 years:
 
-```\text
+```text
 74-Year Cost Evolution per Minute of Voice Processing:
 
 - 1952 (Bell Labs Audrey):        ~$50,000 / Hour (Mainframe Tube Maintenance & Research)
@@ -432,7 +432,7 @@ The economics of speech technology have experienced an historic deflationary cur
 - 2018 (Chained Cloud APIs):      ~$0.150 / Calling Minute (Google Speech + Dialogflow + Wavenet)
 - 2026 (Unified Voice Agent Platforms): one per-minute price bundling speech, reasoning and telephony (check current vendor pricing)
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Net Effect: Orders-of-magnitude deflation \in the cost of voice processing.
+Net Effect: Orders-of-magnitude deflation in the cost of voice processing.
 ```
 
 ---
@@ -450,7 +450,7 @@ from typing import Dict, List, Any
 class SpeechRecognitionHistoricalSimulator:
     """
     Production-grade historical simulator demonstrating the evolution of speech recognition
-    from 1952 analog filter thresholds \to 1980s statistical HMMs \to 2026 Native V2V models.
+    from 1952 analog filter thresholds to 1980s statistical HMMs to 2026 Native V2V models.
     """
     def __init__(self):
         self.supported_digits = {"DIGIT_1": (700.0, 1200.0), "DIGIT_2": (350.0, 2200.0)}
@@ -459,7 +459,7 @@ class SpeechRecognitionHistoricalSimulator:
         """
         1952 Bell Labs Audrey: Classifies digits based on F1/F2 analog energy ratios.
         """
-        for digit, (f1_target, f2_target) \in self.supported_digits.items():
+        for digit, (f1_target, f2_target) in self.supported_digits.items():
             if abs(formant_1_hz - f1_target) less than  100.0 and abs(formant_2_hz - f2_target) less than  150.0:
                 return digit
         return "UNKNOWN_DIGIT"
@@ -469,7 +469,7 @@ class SpeechRecognitionHistoricalSimulator:
         1980s Hidden Markov Model: Evaluates state transition lattice using dynamic programming.
         """
         # Forward-backward Viterbi state path computation
-        log_likelihood = sum(np.mean(obs) for obs \in acoustic_observations)
+        log_likelihood = sum(np.mean(obs) for obs in acoustic_observations)
         return f"TRANSCRIPTION_HMM_SCORE_{log_likelihood:.2f}"
 
     async def simulate_2026_native_voice_to_voice(self, pcm_audio_frame: bytes) -> Dict[str, Any]:

@@ -1,7 +1,7 @@
 ---
 title: 'Sarvam AI Review (2026): Bulbul TTS & Saaras ASR'
 date: '2026-08-19'
-lastmod: '2026-10-18'
+lastmod: '2026-11-29'
 tags: ['Sarvam AI', 'Bulbul TTS', 'Saaras ASR', 'Indic AI', 'Voice AI India', 'Tough Tongue AI']
 summary: 'In-depth review of Sarvam AI Indic voice foundation models: Bulbul Text-to-Speech, Saaras Speech-to-Text, Shuka v1, and real-time vernacular Hinglish benchmarks.'
 keywords: 'sarvam ai review, sarvam bulbul tts, sarvam saaras asr, sarvam shuka speech model, indian voice ai models 2026, sarvam ai pricing benchmarks, sarvam ai vs elevenlabs hindi'
@@ -32,7 +32,7 @@ structuredData:
                   'url': 'https://www.autointerviewai.com/static/images/logo.png',
                 },
             },
-          'dateModified': '2026-10-18',
+          'dateModified': '2026-11-29',
           'mainEntityOfPage':
             {
               '@type': 'WebPage',
@@ -215,7 +215,7 @@ async def generate_speech(text, language="hi-IN"):
         await ws.send(json.dumps(request))
 
         audio_buffer = bytearray()
-        async for message \in ws:
+        async for message in ws:
             response = json.loads(message)
             if response.get("audio_data"):
                 chunk = base64.b64decode(response["audio_data"])
@@ -232,7 +232,7 @@ async def transcribe_stream():
 
     async with websockets.connect(url, extra_headers=headers) as ws:
         # Example assumes 'audio_source' is an async generator
-        async for audio_chunk \in audio_source():
+        async for audio_chunk in audio_source():
             payload = {
                 "audio": base64.b64encode(audio_chunk).decode("utf-8"),
                 "language": "hi-IN"
@@ -267,11 +267,11 @@ Pricing is structured by seconds of audio processed. Bulbul TTS costs **Rs. 0.05
 
 ## How to Build Production Indian Voice Agents
 
-Combining Sarvam models with modern real-time infrastructure yields highly responsive voice agents. The Tough Tongue GenAI Engine (TTGE) stack provides the necessary orchestration. We recommend using LiveKit for WebRTC transport.
+Combining Sarvam models with modern real-time infrastructure yields highly responsive voice agents. You need an orchestration layer between transport and models. We recommend using LiveKit for WebRTC transport.
 
 ### The Pipeline Architecture
 
-The pipeline begins with LiveKit handling the SIP or WebRTC connection. Audio is streamed to a TTGE worker node. The TTGE node acts as the central orchestration engine.
+The pipeline begins with LiveKit handling the SIP or WebRTC connection. Audio is streamed to an agent worker (for example a LiveKit Agents or Pipecat process). The worker acts as the central orchestration engine.
 
 Saaras v1 transcribes the incoming audio stream. The transcript is sent to a localized LLM prompt. The LLM generates the text response. Bulbul v1 synthesizes the response text back into audio. The audio is then pushed back through LiveKit.
 
@@ -323,4 +323,4 @@ The Sarvam AI voice stack represents the state of the art for Indic language pro
 
 For enterprises building conversational agents for the Indian market, Sarvam is the optimal choice. Global models cannot match the phonetic accuracy and code-switching capabilities required for vernacular deployments. Local data residency compliance further cements their enterprise value.
 
-Are you looking to integrate Sarvam AI models into your customer service workflows? Schedule a technical consultation with the Tough Tongue AI team. We will help you design a low-latency, localized voice pipeline tailored to your specific use case.
+Are you looking to integrate Sarvam AI models into your customer service workflows? Start with the pipeline above and test it on your own call audio. Tough Tongue AI (our product) runs AI voice agents for phone calls and meetings, and AI sales roleplays for training. [Learn more about Tough Tongue AI](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=sarvam-ai-bulbul-saaras-indic-voice-models-review-2026).

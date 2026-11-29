@@ -48,7 +48,7 @@ structuredData:
 >
 > - **What is AI Cold Calling?** AI cold calling is the deployment of autonomous, full-duplex conversational voice agents that execute outbound telephone calls, navigate live prospect conversations, dynamically neutralize sales objections, and book qualified meetings directly into CRMs.
 > - **The Human vs AI Metric Comparison:**
->   - **Human SDR Benchmark:** 40 to 60 calls per day | 4 to 6 live connects | \$5,500 \to \$8,000 monthly cost.
+>   - **Human SDR Benchmark:** 40 to 60 calls per day | 4 to 6 live connects | \$5,500 to \$8,000 monthly cost.
 >   - **Autonomous Voice Agent:** Many concurrent calls, limited mainly by your lead list and compliance rules | Priced per minute (check current vendor pricing).
 > - **The 2026 Compliance Standard:** Outbound voice systems must implement programmatic **TCPA consent verification**, automated **National DNC registry scrubbing**, and **STIR/SHAKEN A-level cryptographic caller ID attestation**.
 
@@ -58,7 +58,7 @@ structuredData:
 
 Executing automated outbound phone calls at scale requires a multi-stage carrier telephony pipeline:
 
-```\text
+```text
 The Outbound Voice AI Engineering Pipeline:
 
 CRM Lead Database ──► Automated DNC & TCPA Compliance Scrub
@@ -72,7 +72,7 @@ CRM Lead Database ──► Automated DNC & TCPA Compliance Scrub
                                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Dual-Engine Answering Machine Detection (AMD under 1,200ms)              │
-│    - Human Connect: Short "Hello?" -> Launches AI Hook \in under 150ms       │
+│    - Human Connect: Short "Hello?" -> Launches AI Hook in under 150ms       │
 │    - Voicemail: Long audio -> Leaves automated custom voicemail        │
 └────────────────────────────────────────────────────────────────────────┘
                                │
@@ -119,7 +119,7 @@ While streaming Conformer decoders execute within 60ms to 80ms, the VAD frame ga
 
 In telephone sales conversations, vocal authority and naturalness depend on smooth formant resonances ($F_1, F_2, F_3$).
 
-```\text
+```text
 The Source-Filter Acoustic Production Model:
 
 Glottal Pulse Train (Pitch F0) ──► Vocal Tract Filter H(z) ──► Speech Waveform s(n)
@@ -139,12 +139,12 @@ By operating directly on continuous acoustic latents rather than discrete text, 
 
 In outbound cold calling, prospects evaluate the caller's credibility within the first three seconds based on acoustic formant smoothness.
 
-```\text
+```text
 The Vocal Tract Formant Frequency Spectrum:
 
-- Formant F1 (300 Hz - 900 Hz): Corresponds \to vertical jaw displacement.
-- Formant F2 (900 Hz - 3,000 Hz): Corresponds \to horizontal tongue advancement.
-- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds \to lip rounding and vocal timbre.
+- Formant F1 (300 Hz - 900 Hz): Corresponds to vertical jaw displacement.
+- Formant F2 (900 Hz - 3,000 Hz): Corresponds to horizontal tongue advancement.
+- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds to lip rounding and vocal timbre.
 ```
 
 In cascaded systems, stitching separate TTS audio chunks causes unnatural phase clicks and formant discontinuities, signaling to the prospect that an automated bot is calling.
@@ -155,7 +155,7 @@ Modern neural speech foundation models maintain continuous formant trajectories 
 
 Outbound voice agents deploy distinct cognitive reframing strategies based on prospect objection categories:
 
-```\text
+```text
 The 4 Core Objection Neutralization Protocols:
 
 1. Time Constraint Objection: "I am walking into a meeting."
@@ -163,8 +163,8 @@ The 4 Core Objection Neutralization Protocols:
      and propose a calendar invite with zero pressure.
 
 2. Information Gatekeeping: "Just send an email."
-   - Protocol: Agree \to send email, ask one targeted qualifying question regarding current telephony
-     stack \to personalize the material.
+   - Protocol: Agree to send email, ask one targeted qualifying question regarding current telephony
+     stack to personalize the material.
 
 3. Existing Vendor Lock-In: "We already use vendor X."
    - Protocol: Validate vendor choice, highlight a specific differentiator,
@@ -179,7 +179,7 @@ The 4 Core Objection Neutralization Protocols:
 
 When a human prospect answers an unsolicited call, their default reaction is defensive.
 
-```\text
+```text
 Autonomous Objection Handling Architecture:
 
 [Prospect Speaks Defensive Objection]: "I'm extremely busy, send me an email."
@@ -192,7 +192,7 @@ Autonomous Objection Handling Architecture:
 └────────────────────────────────────────────────────────────────────────┘
                                     │
                                     ▼
-[AI Reframes Dynamically]: "Understood Sarah, I'll keep this \to 20
+[AI Reframes Dynamically]: "Understood Sarah, I'll keep this to 20
 seconds. We helped CloudTech cut their telephony latency by 65% last month.
 Would Thursday at 2 PM work for a brief 5-minute review?"
 ```
@@ -205,7 +205,7 @@ Because the agent responds at a natural conversational pace, the prospect percei
 
 When prospects answer mobile phones, narrowband cellular compression can mute higher vocal overtones:
 
-```\text
+```text
 The Super-Resolution BWE Pipeline:
 
 Narrowband 8kHz Audio (300 Hz - 3,400 Hz)
@@ -214,11 +214,11 @@ Narrowband 8kHz Audio (300 Hz - 3,400 Hz)
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Conformer-Based Super-Resolution Upsampler                             │
 │ - Reconstructs missing high-frequency harmonics (3,400 Hz - 12,000 Hz) │
-│ - Restores broadcast-grade clarity \in under 6ms GPU inference time          │
+│ - Restores broadcast-grade clarity in under 6ms GPU inference time          │
 └────────────────────────────────────────────────────────────────────────┘
                     │
                     ▼
-[High-Fidelity Audio Feed \to Multimodal Sales Reasoning Engine]
+[High-Fidelity Audio Feed to Multimodal Sales Reasoning Engine]
 ```
 
 ### India-Specific TRAI 160-Series Compliance & Hinglish Calling:
@@ -233,7 +233,7 @@ In the Indian enterprise sales market, outbound voice operations must navigate s
 
 Operating outbound voice agents requires rigorous compliance across global jurisdictions:
 
-```\text
+```text
 Global Compliance Gateways:
 
 1. United States (FCC & TCPA):
@@ -271,7 +271,7 @@ The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar
 
 Managing thousands of concurrent outbound dialing channels requires high-efficiency memory and codec management:
 
-```\text
+```text
 The High-Concurrency Outbound GPU Stack:
 
 1. FlashAttention-3:
@@ -289,7 +289,7 @@ The High-Concurrency Outbound GPU Stack:
 
 ## 4. Mathematical Modeling of Outbound Telephony Economics
 
-```\text
+```text
 The Mathematical Formulations:
 
 1. Prospect Engagement Decay Function:
@@ -313,7 +313,7 @@ When turnaround latency $\\tau_{\text{latency}}$ exceeds **600ms**, the prospect
 
 Deploying real-time Voice-to-Voice models across cellular telephone lines requires managing packet arrival variance:
 
-```\text
+```text
 Full-Duplex Telephony Carrier Media Pipeline:
 
 [PSTN Mobile Caller] ──► [Session Border Controller (SBC)] ──► [Regional WebRTC Gateway]
@@ -344,7 +344,7 @@ This dynamic buffering prevents stuttering on mobile 4G/5G connections while mai
 
 In modern neural speech synthesis, generating continuous 24kHz audio waveforms from intermediate latents requires an adversarial neural vocoder:
 
-```\text
+```text
 HiFi-GAN Parallel Adversarial Vocoder Architecture:
 
 Input Acoustic Latent Vector Matrix
@@ -352,13 +352,13 @@ Input Acoustic Latent Vector Matrix
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 1. Transposed Convolution Upsampling Blocks (Rates: 8x, 8x, 2x, 2x)    │
-│    - Upsamples temporal sampling rate from 100 Hz \to 24,000 Hz \in under 8ms │
+│    - Upsamples temporal sampling rate from 100 Hz to 24,000 Hz in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                      │
                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Multi-Receptive Field Fusion (MRF) Modules                          │
-│    - Evaluates parallel residual blocks with kernel sizes k \in ``{3,7,11}``│
+│    - Evaluates parallel residual blocks with kernel sizes k in ``{3,7,11}``│
 │    - Multi-Period Discriminator (MPD) + Multi-Scale Discriminator (MSD)│
 └────────────────────────────────────────────────────────────────────────┘
                      │
@@ -386,7 +386,7 @@ Applying real-time Wiener acoustic filtering isolates prospect vocal formants wh
 
 When prospects answer calls from noisy environments (cars, airports, bustling offices), background acoustic static can degrade speech recognition:
 
-```\text
+```text
 The Neural Wiener Filtering & Denoising Pipeline:
 
 Noisy Microphone Audio y(t) = s(t) + n(t)
@@ -394,7 +394,7 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Deep Noise Suppression (DNS) Recurrent Neural Network                  │
-│ - Computes Ideal Ratio Mask (IRM) \to isolate speech from noise \in under 8ms │
+│ - Computes Ideal Ratio Mask (IRM) to isolate speech from noise in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
@@ -404,7 +404,7 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
-[Clean Speech Signal Fed \to Multimodal Reasoning Core]
+[Clean Speech Signal Fed to Multimodal Reasoning Core]
 ```
 
 The Ideal Ratio Mask (IRM) $\mathbf{M}(m, k)$ suppresses ambient acoustic noise by up to **24 dB**:
@@ -427,7 +427,7 @@ By eliminating long pauses and robotic delays, low-latency voice agents maximize
 
 Outbound sales calls frequently involve prospect interruptions:
 
-```\text
+```text
 Full-Duplex Interruption Architecture:
 
 [AI Agent Vocalizing Pitch via Carrier SIP Trunk]
@@ -493,7 +493,7 @@ By pre-training multimodal foundation transformers on over 1,000,000 hours of in
 
 ## 7. Enterprise Economics: Human SDR vs Autonomous Voice Agent
 
-```\text
+```text
 Comparative Unit Economics for 50,000 Monthly Outbound Dials (fill in your numbers):
 
 1. Human SDR Team (Requires 35 SDRs):
@@ -531,7 +531,7 @@ class OutboundCampaignOrchestrator:
         """
         Verifies phone number against National & Internal DNC suppression lists.
         """
-        return phone_number not \in self.dnc_suppression_list
+        return phone_number not in self.dnc_suppression_list
 
     async def execute_outbound_call(self, lead_record: Dict[str, Any]) -> Dict[str, Any]:
         phone = lead_record.get("phone", "")
@@ -560,7 +560,7 @@ async def run_outbound_batch():
         {"name": "DNC Record", "phone": "+15551234567", "company": "BlockedCorp"}
     ]
 
-    for lead \in leads:
+    for lead in leads:
         res = await orchestrator.execute_outbound_call(lead)
         print(f"[Campaign Lead]: Status = {res['status']} | Phone = {res['phone']}")
 

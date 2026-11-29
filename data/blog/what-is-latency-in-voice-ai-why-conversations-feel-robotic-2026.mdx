@@ -28,8 +28,8 @@ structuredData:
 
 To understand why latency determines the success or failure of a voice agent, we must examine the neurology of human speech.
 
-```\text
-The Cognitive Latency Spectrum \in Human Conversation:
+```text
+The Cognitive Latency Spectrum in Human Conversation:
 
 0ms - 100ms:   Subconscious Gestural Agreement (Nods, "mm-hmm" backchannel interjections)
 200ms - 350ms: Biological Human Turn-Taking Gap (Standard Conversational Tempo)
@@ -78,12 +78,12 @@ While streaming Conformer decoders execute within 60ms to 80ms, the network seri
 
 Human vocal perception evaluates speech naturalness not only on speed, but on the smooth transition of acoustic formants.
 
-```\text
+```text
 The Vocal Tract Formant Frequency Spectrum:
 
-- Formant F1 (300 Hz - 900 Hz): Corresponds \to vertical jaw displacement.
-- Formant F2 (900 Hz - 3,000 Hz): Corresponds \to horizontal tongue positioning.
-- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds \to lip rounding and vocal timbre.
+- Formant F1 (300 Hz - 900 Hz): Corresponds to vertical jaw displacement.
+- Formant F2 (900 Hz - 3,000 Hz): Corresponds to horizontal tongue positioning.
+- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds to lip rounding and vocal timbre.
 ```
 
 When a system experiences computational jitter, formant transitions stutter, creating metallic phase artifacts.
@@ -94,7 +94,7 @@ Modern neural speech foundation models maintain continuous formant trajectories 
 
 In enterprise voice systems, conversational turnaround delay is the sum of seven sequential computational and network phases:
 
-```\text
+```text
 The 7 Millisecond Latency Epochs:
 
 Epoch 1: Voice Activity Detection (VAD End-of-Turn Gating) ──► 15ms - 35ms
@@ -114,10 +114,10 @@ Total Cumulative Turnaround Latency: 240ms - 480ms (Cascades) vs under 180ms (Na
 
 When conversational latency hovers between **600ms and 1,000ms**, voice agents suffer from the catastrophic **Collision Loop**:
 
-```\text
-The Conversational Collision Loop \in High-Latency Systems:
+```text
+The Conversational Collision Loop in High-Latency Systems:
 
-[T = 0ms]:    User Finishes Speaking: "Can you send the quote \to my email?"
+[T = 0ms]:    User Finishes Speaking: "Can you send the quote to my email?"
 [T = 400ms]:  AI System Is Still Processing... (Dead Silence on Phone Line)
 [T = 650ms]:  User Assumes AI Did Not Hear: "Hello? Did you get that?"
 [T = 700ms]:  AI Finally Starts Speaking Its First Answer: "Yes, I am sending..."
@@ -137,7 +137,7 @@ Cellular telephone lines compress audio to 8kHz, discarding frequencies above 3,
 
 To restore acoustic naturalness without introducing processing delay, modern voice engines deploy **Neural Bandwidth Extension (BWE)** models:
 
-```\text
+```text
 The Super-Resolution BWE Pipeline:
 
 Narrowband 8kHz Audio (300 Hz - 3,400 Hz)
@@ -146,11 +146,11 @@ Narrowband 8kHz Audio (300 Hz - 3,400 Hz)
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Conformer-Based Super-Resolution Upsampler                             │
 │ - Reconstructs missing high-frequency harmonics (3,400 Hz - 12,000 Hz) │
-│ - Operates \in under 6ms GPU inference time                                  │
+│ - Operates in under 6ms GPU inference time                                  │
 └────────────────────────────────────────────────────────────────────────┘
                     │
                     ▼
-[Synthesized Wideband Audio Stream Passed \to Multimodal Reasoning Core]
+[Synthesized Wideband Audio Stream Passed to Multimodal Reasoning Core]
 ```
 
 By predicting the missing acoustic spectrum in real time, neural bandwidth extension restores studio vocal quality to legacy phone calls with negligible latency overhead.
@@ -161,7 +161,7 @@ Over cellular telephone networks, UDP audio packets experience variable arrival 
 
 Media servers deploy **Adaptive Jitter Buffers** to eliminate packet stutter:
 
-```\text
+```text
 The Adaptive Jitter Buffer Pipeline:
 
 Incoming Out-of-Order UDP Packets
@@ -174,7 +174,7 @@ Incoming Out-of-Order UDP Packets
 └────────────────────────────────────────────────────────────────────────┘
                 │
                 ▼
-[Synchronized Linear 16kHz PCM Audio Feed \to Neural Voice Engine]
+[Synchronized Linear 16kHz PCM Audio Feed to Neural Voice Engine]
 ```
 
 ### Jitter Buffer Mathematical Formulation
@@ -213,7 +213,7 @@ The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar
 
 To achieve Time-to-First-Token (TTFT) under **&lt;120ms**, modern voice platforms deploy three critical GPU memory optimizations:
 
-```\text
+```text
 The GPU Kernel Latency Optimization Stack:
 
 1. FlashAttention-3:
@@ -225,7 +225,7 @@ The GPU Kernel Latency Optimization Stack:
    - Enables 500+ concurrent enterprise phone calls on a single NVIDIA L40S GPU node.
 
 3. Speculative Decoding:
-   - A high-speed draft model predicts upcoming words \in parallel with the target model,
+   - A high-speed draft model predicts upcoming words in parallel with the target model,
      accelerating generation speed by 40%.
 ```
 
@@ -233,7 +233,7 @@ The GPU Kernel Latency Optimization Stack:
 
 The audio codec selected for carrier transport directly affects encoding and decoding latency:
 
-```\text
+```text
 Codec Transit & Buffering Performance:
 
 - Wideband Opus Codec: 5ms - 10ms frame encoding latency | 48kHz full-band audio.
@@ -244,7 +244,7 @@ Codec Transit & Buffering Performance:
 
 In neural speech synthesis, generating continuous 24kHz audio waveforms from intermediate spectrograms introduces latency in traditional diffusion models.
 
-```\text
+```text
 HiFi-GAN Parallel Waveform Generation Architecture:
 
 Mel-Spectrogram Input (80 channels)
@@ -252,13 +252,13 @@ Mel-Spectrogram Input (80 channels)
                 ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 1. Transposed Convolution Upsampling Blocks (Rates: 8x, 8x, 2x, 2x)    │
-│    - Upsamples frame rate from 100 Hz \to 24,000 Hz \in under 8ms             │
+│    - Upsamples frame rate from 100 Hz to 24,000 Hz in under 8ms             │
 └────────────────────────────────────────────────────────────────────────┘
                 │
                 ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Multi-Receptive Field Fusion (MRF) Modules                          │
-│    - Evaluates parallel residual blocks with kernel sizes k \in ``{3,7,11}``│
+│    - Evaluates parallel residual blocks with kernel sizes k in ``{3,7,11}``│
 │    - Multi-Period Discriminator (MPD) + Multi-Scale Discriminator (MSD)│
 └────────────────────────────────────────────────────────────────────────┘
                 │
@@ -276,7 +276,7 @@ This adversarial formulation enables the vocoder to synthesize studio-grade 24kH
 
 ## 5. Architectural Latency Showdown: Cascaded Pipelines vs Native V2V
 
-```\text
+```text
 Latency Comparison across System Paradigms:
 
 1. Traditional Batch Cascaded Pipeline (Whisper + GPT-4 + ElevenLabs):
@@ -297,7 +297,7 @@ By eliminating intermediate text conversions and multi-vendor network hops, nati
 
 In native Voice-to-Voice models (such as Gemini Live), speech is tokenized directly using **Neural Audio Codecs (RVQ-VAE)**.
 
-```\text
+```text
 Residual Vector Quantization (RVQ) Multi-Codebook Hierarchy:
 
 Continuous Audio Embedding z
@@ -327,7 +327,7 @@ This hierarchical multi-scale quantization enables multimodal transformers to pr
 
 Cellular telephone lines frequently contain environmental noise that degrades speech recognition accuracy:
 
-```\text
+```text
 Neural Speech Enhancement & Filtering Pipeline:
 
 Noisy Microphone Audio y(t) = s(t) + n(t)
@@ -345,7 +345,7 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
-[Clean Speech Signal Fed \to Acoustic Conformer Encoder (under 10ms Overhead)]
+[Clean Speech Signal Fed to Acoustic Conformer Encoder (under 10ms Overhead)]
 ```
 
 The Ideal Ratio Mask (IRM) $\mathbf{M}(m, k)$ isolates vocal formants while suppressing ambient background noise by up to **24 dB**:
@@ -360,7 +360,7 @@ Additionally, shallow fusion beam search evaluates the top $B = 8$ acoustic hypo
 
 To achieve natural turn-taking, an AI voice agent must support **full-duplex barge-in**:
 
-```\text
+```text
 Full-Duplex Interruption Architecture:
 
 [AI Voice Agent Speaking Audio Output via Carrier SIP Trunk]
@@ -383,7 +383,7 @@ Full-Duplex Interruption Architecture:
                           ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 3. Instant Barge-In Truncation Loop (under 35ms)                            │
-│    - Flushes audio playback buffer \in under 20ms                            │
+│    - Flushes audio playback buffer in under 20ms                            │
 │    - Truncates in-flight generation KV-cache                           │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -445,7 +445,7 @@ Conversations where response times remained within the optimal **200ms to 350ms 
 
 When building voice AI applications for the Indian market, routing calls through US-based cloud regions adds **180ms to 240ms of unavoidable speed-of-light fiber transit delay**.
 
-```\text
+```text
 Telephony Carrier Routing Architecture:
 
 Standard Multi-Vendor Architecture:
@@ -453,7 +453,7 @@ Standard Multi-Vendor Architecture:
 - Inherent Trans-Oceanic Network Penalty: +240ms (Robs the conversational latency budget).
 
 Co-Located Regional Architecture:
-[Indian Mobile Caller] ──► [Local SIP Trunk \in Mumbai] ──► [GPU Inference in an Indian Region]
+[Indian Mobile Caller] ──► [Local SIP Trunk in Mumbai] ──► [GPU Inference in an Indian Region]
 - Regional transit is short, so the trans-oceanic penalty disappears.
 ```
 
@@ -469,7 +469,7 @@ By pre-training multimodal foundation transformers on over 1,000,000 hours of in
 
 Longer pauses give callers more reasons to hang up or talk over the agent, so latency feeds directly into lead qualification and abandonment. The size of the effect varies by audience and use case, so measure it yourself:
 
-```\text
+```text
 How to Measure Latency vs Outcomes on Your Own Calls:
 
 1. Log turnaround latency (end of caller speech to first agent audio) for every turn.
@@ -506,7 +506,7 @@ class VoiceLatencyProfiler:
 
     async def simulate_streaming_voice_session(self):
         print("[Starting Latency Audit Session]...")
-        for turn \in range(5):
+        for turn in range(5):
             t_user_stops = time.perf_counter()
             await asyncio.sleep(0.175) # Simulated turnaround (illustrative)
             t_ai_speaks = time.perf_counter()
@@ -546,7 +546,7 @@ Yes. Faster responses convey confidence and attentiveness, and long pauses push 
 Acoustic Echo Cancellation (AEC) subtracts the agent's outgoing audio from the microphone stream, allowing frame-level energy gating to detect human interruptions and silence output in **&lt;40ms**.
 
 **What is the cost difference between low-latency cascaded stacks and Tough Tongue AI?**
-Optimized cascaded stacks cost roughly **\$0.084 \to \$0.140 per minute** across fragmented third-party invoices. Check Tough Tongue AI's current pricing on its website and compare total cost per resolved call.
+Optimized cascaded stacks cost roughly **\$0.084 to \$0.140 per minute** across fragmented third-party invoices. Check Tough Tongue AI's current pricing on its website and compare total cost per resolved call.
 
 **What is the setup time for deploying a low-latency voice agent?**
 On Tough Tongue AI, you configure the agent's instructions, voice and tools in the web app, then test it in practice calls before connecting it to phone lines.

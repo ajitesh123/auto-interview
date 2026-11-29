@@ -135,8 +135,8 @@ Modern voice isolation models achieve processing in under 10ms per audio frame, 
 **Without noise cancellation:**
 
 ```
-Caller: "I want \to know about your plans"
-STT transcribes: "I want \to know horn honking about your plans
+Caller: "I want to know about your plans"
+STT transcribes: "I want to know horn honking about your plans
                    excuse me plans"
 Agent: "I am sorry, I did not quite catch that. Could you
         repeat your question?"
@@ -146,8 +146,8 @@ Agent: "I am sorry, I did not quite catch that. Could you
 **With noise cancellation:**
 
 ```
-Caller: "I want \to know about your plans"
-STT transcribes: "I want \to know about your plans"
+Caller: "I want to know about your plans"
+STT transcribes: "I want to know about your plans"
 Agent: "Of course! We have three plans available..."
 [Clean, productive conversation]
 ```
@@ -157,18 +157,18 @@ Agent: "Of course! We have three plans available..."
 **Without noise cancellation:**
 
 ```
-TV \in background: "...and the stock market rose 2% today..."
+TV in background: "...and the stock market rose 2% today..."
 VAD: [detects speech - triggers]
 STT transcribes: "stock market rose 2% today"
 Agent: "I can help with stock market information. Are you
-        interested \in our financial services?"
+        interested in our financial services?"
 Caller: "What? No, I asked about restaurant plans!"
 ```
 
 **With noise cancellation:**
 
 ```
-TV \in background: [filtered out]
+TV in background: [filtered out]
 Caller: "Tell me about restaurant plans"
 STT transcribes: "Tell me about restaurant plans"
 Agent: "Great choice! Our restaurant plan includes..."

@@ -76,7 +76,7 @@ When a user refreshes the page:
 
 - The browser abruptly terminates the TCP/WebSocket signaling connection.
 - The media server registers an `on_disconnect` or `peer_connection_closed` event.
-- Because maintaining idle audio pipelines is computationally expensive—often costing \$0.05 \to \$0.15 per minute in GPU-backed TTS/STT resources—default server configurations immediately execute a garbage collection routine, destroying the room and terminating the LLM context window.
+- Because maintaining idle audio pipelines is computationally expensive—often costing \$0.05 to \$0.15 per minute in GPU-backed TTS/STT resources—default server configurations immediately execute a garbage collection routine, destroying the room and terminating the LLM context window.
 
 ### 2. Ephemeral ICE Candidates and Network Handoffs
 
@@ -150,7 +150,7 @@ export function useVoiceSessionResumption(
   const pcRef = useRef<RTCPeerConnection | null>(null)
   const wsRef = useRef<WebSocket | null>(null)
 
-  // Persist session state \to localStorage on every conversational turn
+  // Persist session state to localStorage on every conversational turn
   const persistSession = useCallback((state: SessionState) => {
     localStorage.setItem(
       'voice_session',
@@ -161,7 +161,7 @@ export function useVoiceSessionResumption(
     )
   }, [])
 
-  // Attempt \to rehydrate a previous session on mount
+  // Attempt to rehydrate a previous session on mount
   const rehydrate = useCallback(async (): Promise<SessionState | null> => {
     const raw = localStorage.getItem('voice_session')
     if (!raw) return null
@@ -249,7 +249,7 @@ app = FastAPI()
 redis_client = redis.Redis(host="localhost", port=6379, decode_responses=True)
 
 SESSION_TTL_SECONDS = 180  # 3-minute window for reconnection
-JWT_SECRET = "your-signing-secret"  # Use env var \in production
+JWT_SECRET = "your-signing-secret"  # Use env var in production
 
 class RehydrateRequest(BaseModel):
     sessionToken: str
@@ -326,11 +326,11 @@ function attachIceRestartHandler(pc: RTCPeerConnection, signalingWs: WebSocket, 
       restartAttempts++
       console.log(`[ICE] Initiating restart attempt ${restartAttempts}/${maxRetries}`)
 
-      // Create a new offer with iceRestart: true \to generate fresh candidates
+      // Create a new offer with iceRestart: true to generate fresh candidates
       const offer = await pc.createOffer({ iceRestart: true })
       await pc.setLocalDescription(offer)
 
-      // Send the new SDP offer \to the media server via signaling channel
+      // Send the new SDP offer to the media server via signaling channel
       signalingWs.send(
         JSON.stringify({
           type: 'ice_restart_offer',

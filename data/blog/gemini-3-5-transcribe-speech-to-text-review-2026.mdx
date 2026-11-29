@@ -1,7 +1,7 @@
 ---
 title: 'Gemini 3.5 Transcribe Review (2026): ASR & FLEURS Benchmarks'
 date: '2026-08-28'
-lastmod: '2026-10-18'
+lastmod: '2026-11-29'
 tags: ['Gemini 3.5 Transcribe', 'Speech to Text', 'Google AI', 'ASR', 'Voice AI', 'Tough Tongue AI']
 summary: 'Google Gemini 3.5 Transcribe review: 5.5% FLEURS streaming WER, Nova-3 benchmarks, token pricing, neural disfluency filtering, and voice AI performance for 2026.'
 keywords: 'gemini 3.5 transcribe review, gemini transcribe vs deepgram nova 3, best speech to text 2026, gemini transcribe fleurs benchmark, gemini transcribe pricing, google speech to text api 2026, asr research 2026, artificial analysis stt'
@@ -13,7 +13,7 @@ structuredData:
     - '@type': 'Article'
       headline: 'Gemini 3.5 Transcribe Review (2026): ASR & FLEURS Benchmarks'
       datePublished: '2026-08-28'
-      dateModified: '2026-10-18'
+      dateModified: '2026-11-29'
       author:
         '@type': 'Person'
         name: 'Ajitesh Abhishek'
@@ -78,7 +78,7 @@ Gemini 3.5 Transcribe solves this by unifying acoustic feature extraction with a
 
 The model builds upon Google's Universal Speech Model (USM) lineage, scaling the acoustic encoder across massive multi-corpus pre-training.
 
-```\text
+```text
 [Raw Audio PCM (16kHz / 24kHz Mono)]
                  │
                  ▼
@@ -87,7 +87,7 @@ The model builds upon Google's Universal Speech Model (USM) lineage, scaling the
 │  - 128-channel Log-Mel Filterbanks (25ms window, 10ms hop)  │
 │  - Multi-Head Self-Attention + Rotary Embeddings (RoPE)     │
 │  - SpecAugment Masking & 8kHz Telephony Low-Pass Defense    │
-│  - Temporal Subsampling (4x Frame Compression \to 25Hz)      │
+│  - Temporal Subsampling (4x Frame Compression to 25Hz)      │
 └─────────────────────────────────────────────────────────────┘
                  │ (Acoustic Latent Vectors)
                  ▼
@@ -161,7 +161,7 @@ The test suite covers diverse linguistic typologies, including Latin alphabets (
 
 Google exposes Gemini 3.5 Transcribe through two distinct endpoints designed for specific latency profiles.
 
-```\text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    Gemini 3.5 Transcribe                    │
 ├──────────────────────────────┬──────────────────────────────┤
@@ -208,7 +208,7 @@ Gemini 3.5 Transcribe accepts custom phrase sets with weighted probability multi
 {
   "speech_contexts": [
     {
-      "phrases": ["Tough Tongue AI", "TTGE", "Kubernetes", "gRPC", "BidiGenerateContent"],
+      "phrases": ["Tough Tongue AI", "Kubernetes", "gRPC", "BidiGenerateContent"],
       "boost": 15.0
     }
   ]
@@ -269,10 +269,10 @@ async def stream_audio_transcription(audio_generator):
     )
 
     async with client.aio.live.connect(model="gemini-3.5-transcribe-live", config=config) as session:
-        print("Connected \to Gemini 3.5 Transcribe Live WebSocket")
+        print("Connected to Gemini 3.5 Transcribe Live WebSocket")
 
         async def send_pcm_chunks():
-            async for chunk \in audio_generator:
+            async for chunk in audio_generator:
                 await session.send(input={
                     "data": chunk,
                     "mime_type": "audio/pcm;rate=16000"
@@ -280,10 +280,10 @@ async def stream_audio_transcription(audio_generator):
                 await asyncio.sleep(0.02)
 
         async def receive_transcripts():
-            async for response \in session.receive():
+            async for response in session.receive():
                 server_content = response.server_content
                 if server_content and server_content.model_turn:
-                    for part \in server_content.model_turn.parts:
+                    for part in server_content.model_turn.parts:
                         if part.text:
                             print(f"[Transcript]: {part.text}", end="", flush=True)
 
@@ -314,8 +314,6 @@ Gemini 3.5 Transcribe Live costs **\$0.0090/min**, which is **44% cheaper than G
 
 ---
 
-## High-Performance Voice AI with Tough Tongue AI
+## Try Tough Tongue AI
 
-Modern voice applications require accurate speech recognition paired with ultra-low-latency execution. Tough Tongue AI (TTGE) integrates state-of-the-art ASR models directly with high-pickup Indian and global telephony trunks, delivering sub-**200ms** total conversation latency at **₹3.50/min** all-in.
-
-[Explore Tough Tongue AI Architecture](https://www.autointerviewai.com)
+Tough Tongue AI (our product) runs AI voice agents for phone calls and meetings, and AI sales roleplays for training. [Learn more about Tough Tongue AI](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=gemini-3-5-transcribe-speech-to-text-review-2026).

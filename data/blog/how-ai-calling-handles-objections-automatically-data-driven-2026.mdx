@@ -82,7 +82,7 @@ Here is the cognitive routing matrix that top-tier AI agents use to process obje
 flowchart TD
     A[Prospect Raises Objection] --> B{AI NLP Intent Recognition}
     B -->|Too Busy| C[Acknowledge Time Limit]
-    B -->|Send Email| D[Agree \to Send Info]
+    B -->|Send Email| D[Agree to Send Info]
     B -->|Use Competitor| E[Validate Competitor Quality]
     B -->|Not Interested| F[Accept Rejection Gracefully]
 
@@ -96,7 +96,7 @@ flowchart TD
     I --> K
     J --> K
 
-    K --> L[Pass Conversational Turn Back \to Prospect]
+    K --> L[Pass Conversational Turn Back to Prospect]
 
     style B fill:#bbf,stroke:#333,stroke-width:2px
     style K fill:#f96,stroke:#333,stroke-width:2px
@@ -108,11 +108,11 @@ flowchart TD
 
 **The Prompt Logic Matrix:**
 
-```\text
+```text
 IF PROSPECT SAYS: "I am busy" or "I don't have time"
 THEN DO NOT ARGUE.
 1. Validate their time.
-2. State the value prop \in ONE sentence.
+2. State the value prop in ONE sentence.
 3. Ask a qualifying yes/no question.
 ```
 
@@ -129,11 +129,11 @@ THEN DO NOT ARGUE.
 
 **The Prompt Logic Matrix:**
 
-```\text
+```text
 IF PROSPECT SAYS: "Send me an email" or "Send me some info"
 THEN DO NOT just agree and hang up.
-1. Agree \to send the email.
-2. Pivot \to a qualifying question \to "customize" the email.
+1. Agree to send the email.
+2. Pivot to a qualifying question to "customize" the email.
 ```
 
 **The AI Execution:**
@@ -149,7 +149,7 @@ THEN DO NOT just agree and hang up.
 
 **The Prompt Logic Matrix:**
 
-```\text
+```text
 IF PROSPECT SAYS: "We use [Competitor]"
 THEN DO NOT bash the competitor.
 1. Acknowledge that they use a good tool.
@@ -170,7 +170,7 @@ THEN DO NOT bash the competitor.
 
 **The Prompt Logic Matrix:**
 
-```\text
+```text
 IF PROSPECT SAYS: "Not interested"
 THEN DO NOT push aggressively.
 1. Accept the rejection gracefully.

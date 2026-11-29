@@ -55,7 +55,7 @@ Imagine you are a chef in a kitchen. A waiter asks you to make a vegan burger. Y
 
 An AI agent using the ReAct pattern does the exact same thing. It is a loop that looks like this:
 
-```\text
+```text
 +----------+      +---------+      +------+      +---------+      +--------+
 |   User   | ---> |  Agent  | ---> | Tool | ---> |  Agent  | ---> |  User  |
 | Question |      | Reasons |      | Runs |      | Observes|      | Speaks |
@@ -82,8 +82,8 @@ The naive way is to use regex or keyword matching on the user transcript to trig
 ```python
 # The Naive Approach (Do not do this)
 def handle_user_input(transcript):
-    if "inventory" \in transcript.lower() or "\in stock" \in transcript.lower():
-        # Try \to parse out the size and color manually... good luck!
+    if "inventory" in transcript.lower() or "in stock" in transcript.lower():
+        # Try to parse out the size and color manually... good luck!
         size = extract_size_somehow(transcript)
         color = extract_color_somehow(transcript)
         result = check_inventory(size, color)
@@ -116,7 +116,7 @@ from livekit.plugins import openai, deepgram, silero
 class StoreInventoryTools(llm.FunctionContext):
 
     @llm.ai_callable(
-        description="Check if a specific shoe is \in stock. Always call this before confirming availability."
+        description="Check if a specific shoe is in stock. Always call this before confirming availability."
     )
     def check_shoe_inventory(
         self,
@@ -148,11 +148,11 @@ async def main():
         fnc_ctx=fnc_ctx, # <-- This is where the magic happens
         system_prompt=(
             "You are a helpful shoe store assistant. You must ALWAYS use "
-            "the check_shoe_inventory tool \to check stock before making promises."
+            "the check_shoe_inventory tool to check stock before making promises."
         )
     )
 
-    # Note: Connecting \to the LiveKit room is omitted for brevity,
+    # Note: Connecting to the LiveKit room is omitted for brevity,
     # but the agent will automatically use the tools during conversation.
     print("Agent initialized with tools.")
 

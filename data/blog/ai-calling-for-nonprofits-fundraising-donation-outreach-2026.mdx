@@ -83,13 +83,13 @@ graph LR
     B --> C[AI Agent Calls Donor]
     C --> D{Donor Response}
 
-    D -->|Wants \to Donate| E[Trigger Secure SMS API]
+    D -->|Wants to Donate| E[Trigger Secure SMS API]
     E --> F[Donor Receives Payment Link]
     F --> G[Transaction Complete]
 
     D -->|Needs More Info| H[AI Sends Automated Email Brochure]
 
-    D -->|Major Gift $10k+| I[Live Patch \to Development Officer]
+    D -->|Major Gift $10k+| I[Live Patch to Development Officer]
 
     G --> J[(CRM Automatically Updated)]
     H --> J

@@ -1,19 +1,20 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-'use client'
-
-import { usePathname } from 'next/navigation'
 import { slug } from 'github-slugger'
 import { formatDate } from 'pliny/utils/formatDate'
 import { CoreContent } from 'pliny/utils/contentlayer'
 import type { Blog } from 'contentlayer/generated'
 import Link from '@/components/Link'
-import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import tagData from 'app/tag-data.json'
 import GlassNav from '@/components/domain/GlassNav'
 import SiteFooter from '@/components/domain/SiteFooter'
-import FloatingNav from '@/components/FloatingNav'
-import CTABanner from '@/components/CTABanner'
+import MockInterviewButton from '@/components/ai/MockInterviewButton'
+import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
+
+// Blog index, blog pages 2..n and tag pages (Signal Paper, server component).
+// Nov 29 2026 audit: was a client component on raw hex whose header called the whole blog
+// "Voice AI & calling intelligence" although it also holds the interview and career guides.
+// Now: honest header, a "Start here" shelf for each of the two audiences, curated topic chips
+// and whole-card post links.
 
 interface PaginationProps {
   totalPages: number
@@ -25,118 +26,274 @@ interface ListLayoutProps {
   initialDisplayPosts?: CoreContent<Blog>[]
   pagination?: PaginationProps
   totalCount?: number
+  /** First path segment for pagination links: 'blog' for the blog index. */
+  basePath?: string
+  /** Slug of the tag being shown on a tag page. */
+  activeTag?: string
+  /** Show the two "Start here" shelves (blog page 1 only). */
+  showStartHere?: boolean
+  /** Short line under the H1. */
+  intro?: string
+  /** All published posts, newest first: feeds the two "latest" rails on blog page 1. */
+  railSource?: CoreContent<Blog>[]
 }
 
-function Pagination({ totalPages, currentPage }: PaginationProps) {
-  const pathname = usePathname()
-  const basePath = pathname.split('/')[1]
-  const prevPage = currentPage - 1 > 0
-  const nextPage = currentPage + 1 <= totalPages
+// Topics people actually browse; tag pages with fewer than 4 posts are noindex, so only
+// tags with 4+ posts appear here.
+const TOPICS = [
+  'voice-ai',
+  'ai-calling',
+  'sales-training',
+  'sales-roleplay',
+  'sdr-training',
+  'cold-calling',
+  'objection-handling',
+  'ai-meeting-assistant',
+  'conversational-ai',
+  'interview-preparation',
+  'interview-prep',
+  'career',
+  'product-management',
+]
 
-  // Generate page numbers to display
-  const getPageNumbers = () => {
-    const pages: (number | string)[] = []
-    const maxVisiblePages = 5
+const CAREER_LINKS = [
+  { href: '/interview-questions', label: 'Interview questions by role' },
+  { href: '/tell-me-about-yourself', label: 'Tell me about yourself: answer builder' },
+  { href: '/star-method', label: 'STAR method answer checker' },
+  { href: '/ats-resume-checker', label: 'ATS resume checker' },
+  { href: '/salary-negotiation', label: 'Salary negotiation script' },
+  { href: '/learn-ai', label: 'Learn AI for work: free lessons' },
+]
 
-    if (totalPages <= maxVisiblePages) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i)
-      }
-    } else {
-      const start = Math.max(1, currentPage - 2)
-      const end = Math.min(totalPages, currentPage + 2)
+const SALES_LINKS = [
+  { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
+  {
+    href: '/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026',
+    label: 'What AI calling really costs',
+  },
+  {
+    href: '/blog/ai-calling-compliance-guide-2026-fcc-tcpa-global-regulations',
+    label: 'Is AI cold calling legal? Rules by country',
+  },
+  {
+    href: '/blog/best-sales-roleplay-software-platforms-2026',
+    label: 'Best AI sales roleplay software',
+  },
+  {
+    href: '/blog/ai-roleplay-objection-handling-scripts-scenarios-results-2026',
+    label: 'Objection handling scripts to practise',
+  },
+  { href: '/blog/best-sales-training-platforms-2026', label: 'Best sales training platforms' },
+]
 
-      if (start > 1) {
-        pages.push(1)
-        if (start > 2) pages.push('...')
-      }
+// Audience label. Sales/voice tags win (e.g. 'ivr-replacement', 'sdr-hiring' are not career);
+// brand tags are ignored ('auto-interview-ai' would match /interview/).
+const SALES_TAG = /voice|calling|sales|sdr|ivr|telephony|roleplay|contact-cent|agent|lms|meeting/i
+const CAREER_TAG =
+  /^(interview|resume|cv|career|mock-interview|job|salary|placement|product-management|pm-)|-(interview|interviews|resume|career|jobs?)$/i
+const BRAND_TAGS = new Set(['auto-interview-ai', 'tough-tongue-ai'])
 
-      for (let i = start; i <= end; i++) {
-        pages.push(i)
-      }
+export function isSalesPost(tags: string[] | undefined) {
+  return (tags || []).map((x) => slug(x)).some((x) => !BRAND_TAGS.has(x) && SALES_TAG.test(x))
+}
 
-      if (end < totalPages) {
-        if (end < totalPages - 1) pages.push('...')
-        pages.push(totalPages)
-      }
+export function isCareerPost(tags: string[] | undefined) {
+  const t = (tags || []).map((x) => slug(x)).filter((x) => !BRAND_TAGS.has(x))
+  return !t.some((x) => SALES_TAG.test(x)) && t.some((x) => CAREER_TAG.test(x))
+}
+
+const ACRONYMS: Record<string, string> = {
+  ai: 'AI',
+  sdr: 'SDR',
+  ivr: 'IVR',
+  stt: 'STT',
+  tts: 'TTS',
+  llm: 'LLM',
+  pm: 'PM',
+  ats: 'ATS',
+  cv: 'CV',
+  sip: 'SIP',
+  lms: 'LMS',
+  b2b: 'B2B',
+  dpdp: 'DPDP',
+  saas: 'SaaS',
+  gst: 'GST',
+  uae: 'UAE',
+  uk: 'UK',
+  us: 'US',
+}
+
+export function tagLabel(t: string) {
+  const s = t
+    .split('-')
+    .map((w) => ACRONYMS[w.toLowerCase()] ?? w)
+    .join(' ')
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+function pageHref(basePath: string, page: number) {
+  return page === 1 ? `/${basePath}` : `/${basePath}/page/${page}`
+}
+
+function Pagination({ totalPages, currentPage, basePath }: PaginationProps & { basePath: string }) {
+  const prevPage = currentPage > 1
+  const nextPage = currentPage < totalPages
+
+  const pages: (number | string)[] = []
+  if (totalPages <= 5) {
+    for (let i = 1; i <= totalPages; i++) pages.push(i)
+  } else {
+    const start = Math.max(1, currentPage - 2)
+    const end = Math.min(totalPages, currentPage + 2)
+    if (start > 1) {
+      pages.push(1)
+      if (start > 2) pages.push('…')
     }
-
-    return pages
+    for (let i = start; i <= end; i++) pages.push(i)
+    if (end < totalPages) {
+      if (end < totalPages - 1) pages.push('…')
+      pages.push(totalPages)
+    }
   }
 
-  const pageNumbers = getPageNumbers()
+  const pill =
+    'inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-small font-medium transition-colors duration-fast'
+  const idle = `${pill} bg-surface text-fg ring-1 ring-inset ring-border hover:ring-border-strong hover:text-signal-strong`
+  const off = `${pill} bg-muted text-fg-3`
 
   return (
-    <div className="flex items-center justify-center">
-      <nav className="flex items-center space-x-1 sm:space-x-2">
-        <div className="flex items-center space-x-1 sm:space-x-2">
-          {!prevPage && (
-            <button
-              className="cursor-auto rounded-[6px] border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1.5 text-xs font-medium text-[#a0a0a0] disabled:opacity-50 sm:px-4 sm:text-sm"
-              disabled={!prevPage}
-            >
-              <span className="hidden sm:inline">Previous</span>
-              <span className="sm:hidden">Prev</span>
-            </button>
-          )}
-          {prevPage && (
-            <Link
-              href={
-                currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`
-              }
-              rel="prev"
-              className="rounded-[6px] border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#f5f5f5] sm:px-4 sm:text-sm"
-            >
-              <span className="hidden sm:inline">Previous</span>
-              <span className="sm:hidden">Prev</span>
-            </Link>
-          )}
-        </div>
+    <nav aria-label="Pagination" className="flex flex-wrap items-center justify-center gap-2">
+      {prevPage ? (
+        <Link
+          href={pageHref(basePath, currentPage - 1)}
+          rel="prev"
+          className={idle}
+          aria-label="Newer posts"
+        >
+          ← <span className="ml-1 hidden sm:inline">Newer</span>
+        </Link>
+      ) : (
+        <span className={off} aria-hidden="true">
+          ←
+        </span>
+      )}
+      {pages.map((p, i) =>
+        p === '…' ? (
+          <span key={`gap-${i}`} className="px-1 text-small text-fg-3">
+            …
+          </span>
+        ) : p === currentPage ? (
+          <span key={p} aria-current="page" className={`${pill} bg-fg text-bg`}>
+            {p}
+          </span>
+        ) : (
+          <Link
+            key={p}
+            href={pageHref(basePath, p as number)}
+            className={idle}
+            aria-label={`Page ${p}`}
+          >
+            {p}
+          </Link>
+        )
+      )}
+      {nextPage ? (
+        <Link
+          href={pageHref(basePath, currentPage + 1)}
+          rel="next"
+          className={idle}
+          aria-label="Older posts"
+        >
+          <span className="mr-1 hidden sm:inline">Older</span> →
+        </Link>
+      ) : (
+        <span className={off} aria-hidden="true">
+          →
+        </span>
+      )}
+    </nav>
+  )
+}
 
-        <div className="flex items-center space-x-1">
-          {pageNumbers.map((page, index) => (
-            <div key={index}>
-              {page === '...' ? (
-                <span className="px-2 py-1.5 text-xs font-medium text-[#888888] sm:px-3 sm:text-sm">
-                  ...
-                </span>
-              ) : (
-                <Link
-                  href={page === 1 ? `/${basePath}/` : `/${basePath}/page/${page}`}
-                  className={`rounded-[6px] px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
-                    page === currentPage
-                      ? 'bg-[#171717] text-white'
-                      : 'border border-[#ebebeb] bg-white text-[#171717] hover:bg-[#f5f5f5]'
-                  }`}
-                >
-                  {page}
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="flex items-center space-x-1 sm:space-x-2">
-          {!nextPage && (
-            <button
-              className="cursor-auto rounded-[6px] border border-[#ebebeb] bg-[#f5f5f5] px-3 py-1.5 text-xs font-medium text-[#a0a0a0] disabled:opacity-50 sm:px-4 sm:text-sm"
-              disabled={!nextPage}
-            >
-              Next
-            </button>
-          )}
-          {nextPage && (
+function Shelf({
+  kicker,
+  title,
+  links,
+  children,
+}: {
+  kicker: string
+  title: string
+  links: { href: string; label: string }[]
+  children: React.ReactNode
+}) {
+  return (
+    <section className="flex flex-col rounded-xl border border-border bg-surface p-5 md:p-6">
+      <p className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+        {kicker}
+      </p>
+      <h2 className="mt-2 text-h3 font-semibold text-fg">{title}</h2>
+      <ul className="mt-4 divide-y divide-border border-y border-border">
+        {links.map((l) => (
+          <li key={l.href}>
             <Link
-              href={`/${basePath}/page/${currentPage + 1}`}
-              rel="next"
-              className="rounded-[6px] border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#f5f5f5] sm:px-4 sm:text-sm"
+              href={l.href}
+              className="group flex min-h-11 items-center justify-between gap-3 py-2.5 text-small font-medium text-fg transition-colors duration-fast hover:text-signal-strong"
             >
-              Next
+              <span className="min-w-0">{l.label}</span>
+              <span
+                aria-hidden="true"
+                className="shrink-0 text-fg-3 transition-transform duration-fast group-hover:translate-x-0.5 group-hover:text-signal-strong motion-reduce:transition-none"
+              >
+                →
+              </span>
             </Link>
-          )}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-5">{children}</div>
+    </section>
+  )
+}
+
+function PostCard({ post, compact = false }: { post: CoreContent<Blog>; compact?: boolean }) {
+  const { path, date, title, summary, tags } = post
+  const kind = isCareerPost(tags) ? 'Career' : isSalesPost(tags) ? 'Voice AI & sales' : 'Guide'
+  const shownTags = (tags || []).filter((t) => !BRAND_TAGS.has(slug(t))).slice(0, 2)
+  return (
+    <li className="min-w-0">
+      <article className="group relative flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast focus-within:ring-2 focus-within:ring-signal-strong hover:border-border-strong hover:shadow-e2 md:p-6">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-fg-3">
+          <span className="font-medium text-fg-2">{kind}</span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
         </div>
-      </nav>
-    </div>
+        <h3 className="mt-2 text-h4 font-semibold leading-snug text-fg">
+          <Link
+            href={`/${path}`}
+            className="transition-colors duration-fast after:absolute after:inset-0 after:rounded-xl focus:outline-none group-hover:text-signal-strong"
+          >
+            {title}
+          </Link>
+        </h3>
+        {summary && (
+          <p className={`mt-2 text-small text-fg-2 ${compact ? 'line-clamp-2' : 'line-clamp-3'}`}>
+            {summary}
+          </p>
+        )}
+        {!compact && shownTags.length > 0 && (
+          <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+            {shownTags.map((t) => (
+              <span
+                key={t}
+                className="inline-flex h-6 items-center rounded-full bg-muted px-2.5 text-caption font-medium text-fg-2"
+              >
+                {tagLabel(t)}
+              </span>
+            ))}
+          </div>
+        )}
+      </article>
+    </li>
   )
 }
 
@@ -146,163 +303,182 @@ export default function ListLayoutWithTags({
   initialDisplayPosts = [],
   pagination,
   totalCount,
+  basePath = 'blog',
+  activeTag,
+  showStartHere = false,
+  intro,
+  railSource,
 }: ListLayoutProps) {
-  const pathname = usePathname()
   const tagCounts = tagData as Record<string, number>
-  const tagKeys = Object.keys(tagCounts)
-  const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])
+  const topics = TOPICS.filter((t) => (tagCounts[t] || 0) >= 4)
+  const careerRail = railSource ? railSource.filter((p) => isCareerPost(p.tags)).slice(0, 3) : []
+  const salesRail = railSource ? railSource.filter((p) => isSalesPost(p.tags)).slice(0, 3) : []
+  const railPaths = new Set([...careerRail, ...salesRail].map((p) => p.path))
+  // On blog page 1 the rails already show the newest posts; the grid below skips them.
+  const displayPosts = (initialDisplayPosts.length > 0 ? initialDisplayPosts : posts).filter(
+    (p) => !railPaths.has(p.path)
+  )
+  const total = totalCount !== undefined ? totalCount : posts.length
+  const newest = (initialDisplayPosts.length > 0 ? initialDisplayPosts : posts)[0]?.date
 
-  const displayPosts = initialDisplayPosts.length > 0 ? initialDisplayPosts : posts
+  const kicker = activeTag
+    ? `Topic · ${total} ${total === 1 ? 'post' : 'posts'}`
+    : `Blog · ${total} posts${
+        pagination && pagination.currentPage > 1
+          ? ` · Page ${pagination.currentPage} of ${pagination.totalPages}`
+          : ''
+      }`
 
-  const featuredReport = posts.find((post) => post.tags?.includes('hiring-index'))
+  const chip =
+    'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3.5 text-small font-medium transition-colors duration-fast'
 
   return (
-    <div className="min-h-screen bg-[#fafafa]">
-      <FloatingNav />
+    <div className="min-h-screen bg-bg">
       <GlassNav currentPath="/blog" />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:px-8">
-        {/* Page Header */}
-        <div className="mb-12 pt-4 text-center">
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.071em] text-[#171717]">
-            VOICE AI & CALLING INTELLIGENCE
+      <main className="mx-auto w-full max-w-[1200px] px-5 pb-16 pt-10 md:px-8 md:pt-14">
+        <header className="max-w-3xl">
+          <p className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+            {kicker}
           </p>
-          <h1 className="text-3xl font-normal tracking-[-1.5px] text-[#171717] sm:text-4xl lg:text-5xl">
-            {title}
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-[#666666] sm:text-lg">
-            Discover architectural breakdowns, telephony benchmarks, and conversational AI
-            strategies to scale your voice agents.
-          </p>
-        </div>
+          <h1 className="mt-3 font-serif text-h1 font-medium text-fg">{title}</h1>
+          {intro && <p className="mt-4 max-w-[60ch] text-body-lg text-fg-2">{intro}</p>}
+          {newest && !showStartHere && (
+            <p className="mt-3 text-caption text-fg-3">
+              Newest on this page:{' '}
+              <time dateTime={newest}>{formatDate(newest, siteMetadata.locale)}</time>
+            </p>
+          )}
+        </header>
 
-        {/* Platform Highlight Banner */}
-        <div className="mx-auto mb-12 max-w-4xl">
-          <CTABanner className="my-0" />
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-4">
-          {/* Sidebar - Categories */}
-          <aside className="order-2 lg:order-1 lg:col-span-1">
-            <div
-              className="rounded-[8px] border border-[#ebebeb] bg-white p-5 lg:sticky lg:top-24"
-              style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.04)' }}
+        {showStartHere && (
+          <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6">
+            <Shelf
+              kicker="Interview and career"
+              title="Preparing for an interview?"
+              links={CAREER_LINKS}
             >
-              <h3
-                className="mb-4 text-[11px] font-normal uppercase text-[#171717]"
-                style={{ fontFamily: 'var(--font-mono)', letterSpacing: '0.071em' }}
+              <MockInterviewButton label="Free mock interview" caption />
+            </Shelf>
+            <Shelf
+              kicker="Voice AI and sales training"
+              title="Running sales calls or training reps?"
+              links={SALES_LINKS}
+            >
+              <a
+                href="https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=blog-index"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-5 py-2 text-center text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
               >
-                Categories
-              </h3>
-              <nav className="space-y-1">
-                <Link
-                  href="/blog"
-                  className={`block rounded-[6px] px-3 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                    pathname.startsWith('/blog') && !pathname.includes('/tags/')
-                      ? 'bg-[#171717] !text-white'
-                      : 'text-[#666666] hover:bg-[#f5f5f5] hover:text-[#171717]'
-                  }`}
-                >
-                  All Posts ({totalCount !== undefined ? totalCount : posts.length})
-                </Link>
-                {sortedTags.slice(0, 14).map((t) => {
-                  const currentTag = pathname.includes('/tags/')
-                    ? decodeURI(pathname.split('/tags/')[1] || '')
-                    : ''
-                  const isActive = currentTag === slug(t)
-                  return (
-                    <Link
-                      key={t}
-                      href={`/tags/${slug(t)}`}
-                      className={`block rounded-[6px] px-3 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                        isActive
-                          ? 'bg-[#171717] !text-white'
-                          : 'text-[#666666] hover:bg-[#f5f5f5] hover:text-[#171717]'
-                      }`}
-                      aria-label={`View posts tagged ${t}`}
-                    >
-                      {t} ({tagCounts[t]})
-                    </Link>
-                  )
-                })}
-              </nav>
-            </div>
-          </aside>
-
-          {/* Main Content */}
-          <div className="order-1 lg:order-2 lg:col-span-3">
-            <div className="space-y-4 sm:space-y-6">
-              {displayPosts.map((post) => {
-                const { path, date, title, summary, tags } = post
-                return (
-                  <article
-                    key={path}
-                    className="group rounded-[8px] border border-[#ebebeb] bg-white p-6 transition-all hover:border-[#171717]/30 hover:shadow-sm sm:p-8"
-                    style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.04)' }}
-                  >
-                    <div className="flex flex-col space-y-3">
-                      {/* Date & Tags Row */}
-                      <div className="flex flex-wrap items-center gap-2">
-                        <time
-                          dateTime={date}
-                          className="font-mono text-[11px] text-[#888888]"
-                          suppressHydrationWarning
-                        >
-                          {formatDate(date, siteMetadata.locale)}
-                        </time>
-                        {tags && tags.length > 0 && <span className="text-[#d4d4d4]">·</span>}
-                        <div className="flex flex-wrap gap-1.5">
-                          {tags?.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="inline-flex items-center rounded-[4px] bg-[#f5f5f5] px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.071em] text-[#666666]"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Title */}
-                      <h2 className="text-xl font-normal leading-[1.3] tracking-tight text-[#171717] sm:text-2xl">
-                        <Link
-                          href={`/${path}`}
-                          className="!text-[#171717] transition-colors hover:!text-black"
-                        >
-                          {title}
-                        </Link>
-                      </h2>
-
-                      {/* Summary */}
-                      <p className="text-sm leading-relaxed text-[#666666]">{summary}</p>
-
-                      {/* Read More Link */}
-                      <div className="pt-2">
-                        <Link
-                          href={`/${path}`}
-                          className="inline-flex items-center text-xs font-medium text-[#171717] transition-transform group-hover:translate-x-1"
-                        >
-                          Read article &rarr;
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                )
-              })}
-            </div>
-
-            {/* Pagination */}
-            {pagination && pagination.totalPages > 1 && (
-              <div className="mt-12 flex justify-center">
-                <Pagination
-                  currentPage={pagination.currentPage}
-                  totalPages={pagination.totalPages}
-                />
-              </div>
-            )}
+                See Tough Tongue AI (our product) →
+              </a>
+            </Shelf>
           </div>
-        </div>
+        )}
+
+        {/* Topics: scroll sideways on phones, wrap on desktop */}
+        <nav aria-label="Blog topics" className="mt-10">
+          <p className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            Browse by topic
+          </p>
+          <ul className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+            <li>
+              <Link
+                href="/blog"
+                aria-current={!activeTag ? 'page' : undefined}
+                className={`${chip} ${
+                  !activeTag
+                    ? 'bg-fg text-bg'
+                    : 'bg-surface text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong'
+                }`}
+              >
+                All posts
+              </Link>
+            </li>
+            {topics.map((t) => {
+              const active = activeTag === slug(t)
+              return (
+                <li key={t}>
+                  <Link
+                    href={`/tags/${slug(t)}`}
+                    aria-current={active ? 'page' : undefined}
+                    className={`${chip} ${
+                      active
+                        ? 'bg-fg text-bg'
+                        : 'bg-surface text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong'
+                    }`}
+                  >
+                    {tagLabel(t)}
+                    <span className={`ml-1.5 tabular-nums ${active ? 'text-bg/70' : 'text-fg-3'}`}>
+                      {tagCounts[t]}
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+
+        {railSource && (
+          <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-8">
+            {[
+              {
+                id: 'rail-career',
+                title: 'Latest for job seekers',
+                posts: careerRail,
+                more: { href: '/interview-questions', label: 'All interview questions' },
+              },
+              {
+                id: 'rail-sales',
+                title: 'Latest on voice AI and sales',
+                posts: salesRail,
+                more: { href: '/tags/voice-ai', label: 'All voice AI posts' },
+              },
+            ].map((rail) => (
+              <section key={rail.id} aria-labelledby={rail.id} className="min-w-0">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 id={rail.id} className="text-h3 font-semibold text-fg">
+                    {rail.title}
+                  </h2>
+                  <Link
+                    href={rail.more.href}
+                    className="shrink-0 text-small font-medium text-signal-strong hover:underline"
+                  >
+                    {rail.more.label} →
+                  </Link>
+                </div>
+                <ul className="mt-4 grid gap-4">
+                  {rail.posts.map((post) => (
+                    <PostCard key={post.path} post={post} compact />
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+
+        <section aria-labelledby="posts-heading" className="mt-12">
+          <h2 id="posts-heading" className="text-h3 font-semibold text-fg">
+            {activeTag ? 'All posts on this topic' : railSource ? 'All posts' : 'Latest posts'}
+          </h2>
+          <ul className="mt-4 grid gap-4 md:grid-cols-2 md:gap-6">
+            {displayPosts.map((post) => (
+              <PostCard key={post.path} post={post} />
+            ))}
+          </ul>
+
+          {pagination && pagination.totalPages > 1 && (
+            <div className="mt-12">
+              <Pagination
+                currentPage={pagination.currentPage}
+                totalPages={pagination.totalPages}
+                basePath={basePath}
+              />
+            </div>
+          )}
+        </section>
       </main>
+
+      <MockInterviewCTA />
 
       <SiteFooter />
     </div>

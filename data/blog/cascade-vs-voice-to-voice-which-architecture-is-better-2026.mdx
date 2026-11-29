@@ -26,7 +26,7 @@ structuredData:
 >
 > - **The Core Verdict:** For real-time conversational applications (such as inbound sales, customer support, and cold calling), **Native Voice-to-Voice (V2V)** is usually the better fit, because it removes the text hops between services, keeps paralinguistic cues (laughter, sighs, pitch inflections), and handles interruptions more naturally.
 > - **When Cascade Still Wins:** Cascaded pipelines (STT $\rightarrow$ LLM $\rightarrow$ TTS) remain the right choice when regulatory compliance requires strict text transcript auditing before actions execute, or when on-premise data sovereignty mandates private local speech recognition engines.
-> - **Enterprise Economics:** Cascaded multi-vendor stacks cost roughly **\$0.084 \to \$0.140 per minute** across fragmented invoices. Unified voice agent platforms bundle the stack into a single per-minute price; compare current quotes.
+> - **Enterprise Economics:** Cascaded multi-vendor stacks cost roughly **\$0.084 to \$0.140 per minute** across fragmented invoices. Unified voice agent platforms bundle the stack into a single per-minute price; compare current quotes.
 
 ---
 
@@ -57,7 +57,7 @@ This bypasses text alignment lattices entirely, allowing the model to generate c
 
 In enterprise voice AI, two competing engineering paradigms define how human speech is processed and synthesized:
 
-```\text
+```text
 The Two Fundamental Voice AI Architectures:
 
 1. Cascaded Modular Pipeline (STT -> LLM -> TTS):
@@ -79,7 +79,7 @@ The Two Fundamental Voice AI Architectures:
 
 To prevent background cellular noise from derailing cascaded speech recognition, models apply **SpecAugment** data augmentation:
 
-```\text
+```text
 The SpecAugment Spectrogram Masking Scheme:
 
 Log-Mel Spectrogram Matrix L \in \mathbb{R}^{T     imes 128}
@@ -91,7 +91,7 @@ Log-Mel Spectrogram Matrix L \in \mathbb{R}^{T     imes 128}
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
-[Masked Spectrogram Fed \to Conformer-2 Multi-Head Attention Encoder]
+[Masked Spectrogram Fed to Conformer-2 Multi-Head Attention Encoder]
 ```
 
 By zeroing out random horizontal and vertical strips on the spectrogram, the acoustic model learns invariant representations:
@@ -106,7 +106,7 @@ This ensures high recognition accuracy even when prospects call from busy city s
 
 In human conversation, a response delay between **200ms and 350ms** feels natural. Delays exceeding **500ms** create awkward pauses, while delays over **800ms** trigger frequent conversational collisions.
 
-```\text
+```text
 Illustrative Latency Budget (typical ranges, not measurements of any vendor):
 
 Component / Stage                       Cascaded Pipeline (Optimized)    Native V2V (Design Target)
@@ -132,7 +132,7 @@ Native Voice-to-Voice models eliminate the multiple network serialization hops b
 
 In real-world mobile calls, background ambient acoustic energy corrupts speech intelligibility.
 
-```\text
+```text
 The Neural Wiener Filtering & Denoising Pipeline:
 
 Noisy Microphone Audio y(t) = s(t) + n(t)
@@ -150,7 +150,7 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
-[Clean Speech Signal \hat{s}(t) Fed \to Neural Codec RVQ Encoder]
+[Clean Speech Signal \hat{s}(t) Fed to Neural Codec RVQ Encoder]
 ```
 
 The enhancement network estimates an Ideal Ratio Mask (IRM) $\mathbf{M}(m, k)$ across time frame $m$ and frequency bin $k$:
@@ -165,8 +165,8 @@ Applying this mask to the input spectrogram isolates human vocal formants while 
 
 The most profound difference between the two architectures is **paralinguistic fidelity**.
 
-```\text
-The Paralinguistic Information Loss Problem \in Cascades:
+```text
+The Paralinguistic Information Loss Problem in Cascades:
 
 Spoken Input: [Frustrated Tone, Sarcastic Pitch F0, Sigh] "Oh wonderful, my flight was delayed again."
                                   │
@@ -174,7 +174,7 @@ Spoken Input: [Frustrated Tone, Sarcastic Pitch F0, Sigh] "Oh wonderful, my flig
 Text Boundary: "Oh wonderful, my flight was delayed again."
                                   │
                                   ▼ (LLM Reads Literal Text Only)
-Synthesized Response: [Cheerfully] "I'm so glad \to hear that! How else can I assist you?"
+Synthesized Response: [Cheerfully] "I'm so glad to hear that! How else can I assist you?"
 ─────────────────────────────────────────────────────────────────────────────────────
 RESULT: Complete Customer Frustration & Brand Reputational Damage.
 ```
@@ -189,7 +189,7 @@ The model detects the acoustic biomarkers of frustration (vocal tension, falling
 
 When deploying Voice AI across enterprise telephone lines, managing packet arrival variance is critical for preventing audio pops:
 
-```\text
+```text
 Full-Duplex Telephony Carrier Media Pipeline:
 
 [PSTN Mobile Caller] ──► [Session Border Controller (SBC)] ──► [Regional WebRTC Gateway]
@@ -220,7 +220,7 @@ This dynamic buffering prevents stuttering on mobile 4G/5G connections while ens
 
 In speech synthesis, both cascaded systems and native Voice-to-Voice models rely on high-fidelity acoustic generation:
 
-```\text
+```text
 The Linear State Space Synthesis & Adversarial Vocoder Pipeline:
 
 Continuous Sequence Dynamics:
@@ -245,11 +245,11 @@ In native Voice-to-Voice models, the vocoder operates directly on transformer la
 
 When a customer speaks while an AI agent is vocalizing, how fast the system stops speaking determines whether the interaction feels natural.
 
-```\text
+```text
 Barge-In Mechanism Comparison:
 
 1. Cascaded Pipeline Interruption:
-   User Speaks ──► [VAD Detects Audio] ──► [API Cancel Request \to LLM] ──► [Flush Audio Buffer \in TTS]
+   User Speaks ──► [VAD Detects Audio] ──► [API Cancel Request to LLM] ──► [Flush Audio Buffer in TTS]
    - Barge-In Latency: 180ms - 350ms (Agent talks over caller for nearly a third of a second).
 
 2. Native Voice-to-Voice Interruption:
@@ -263,12 +263,12 @@ Barge-In Mechanism Comparison:
 
 Human speech is characterized by vocal tract resonant peaks called **formants** ($F_1, F_2, F_3$).
 
-```\text
+```text
 Acoustic Formant Resonance Spectrum:
 
-- Formant F1 (300 Hz - 900 Hz): Corresponds \to jaw opening and vowel openness.
-- Formant F2 (900 Hz - 3,000 Hz): Corresponds \to tongue advancement.
-- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds \to lip rounding and vocal timbre.
+- Formant F1 (300 Hz - 900 Hz): Corresponds to jaw opening and vowel openness.
+- Formant F2 (900 Hz - 3,000 Hz): Corresponds to tongue advancement.
+- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds to lip rounding and vocal timbre.
 ```
 
 In cascaded pipelines, narrowband G.711 $\mu$-law compression truncates all frequencies above 3,400 Hz, muting higher formants.
@@ -289,7 +289,7 @@ Conversations leading to successful sales bookings are rewarded, training the mo
 
 Cellular telephone networks encode audio using legacy G.711 or AMR narrowband codecs, discarding all frequencies above 3,400 Hz.
 
-```\text
+```text
 The Super-Resolution Neural Bandwidth Extension Pipeline:
 
 Narrowband 8kHz Audio (300 Hz - 3,400 Hz)
@@ -298,11 +298,11 @@ Narrowband 8kHz Audio (300 Hz - 3,400 Hz)
 ┌────────────────────────────────────────────────────────────────────────┐
 │ UNet / Conformer Super-Resolution Generator                            │
 │ - Predicts high-frequency spectral envelope (3,400 Hz - 12,000 Hz)     │
-│ - Reconstructs missing fricative consonants ('s', 'f', 'th') \in under 8ms   │
+│ - Reconstructs missing fricative consonants ('s', 'f', 'th') in under 8ms   │
 └────────────────────────────────────────────────────────────────────────┘
                     │
                     ▼
-[Synthesized Wideband 24kHz Audio Stream Fed \to Multimodal V2V Core]
+[Synthesized Wideband 24kHz Audio Stream Fed to Multimodal V2V Core]
 ```
 
 By predicting the missing high-frequency harmonics using transposed convolutions and temporal feature alignment, neural bandwidth extension restores broadcast-grade vocal clarity to legacy telephone calls with sub-**8ms** computational overhead.
@@ -321,7 +321,7 @@ Teams can keep existing CRM webhook endpoints and business logic while moving th
 
 ## 5. The Enterprise Decision Framework: When to Choose Which Architecture
 
-```\text
+```text
 Enterprise Architectural Decision Flowchart:
 
 Is real-time conversational tempo (under 250ms) and emotional rapport critical?
@@ -364,7 +364,7 @@ In native Voice-to-Voice models, the acoustic latent space preserves $R \ge 4,80
 
 Managing GPU memory across 500+ concurrent enterprise phone calls requires partitioning key-value caches into non-contiguous memory blocks.
 
-```\text
+```text
 The PagedAttention Memory Architecture:
 
 Physical GPU VRAM Memory Pool
@@ -373,7 +373,7 @@ Physical GPU VRAM Memory Pool
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Virtual Block Table (Block Size: 16 Tokens)                            │
 │ - Allocates memory on-demand without pre-allocating contiguous buffers │
-│ - Reduces GPU memory waste from 65% \to under 4%                        │
+│ - Reduces GPU memory waste from 65% to under 4%                        │
 └────────────────────────────────────────────────────────────────────────┘
               │
               ▼
@@ -437,7 +437,7 @@ Independent, like-for-like latency and resolution figures across these systems a
 
 Architecture choices show up in business metrics, but the size of the effect depends on your use case, call mix and integrations. Run a pilot and compare architectures on:
 
-```\text
+```text
 Pilot Metrics by Use Case:
 
 1. B2B Outbound Sales Calling:
@@ -454,7 +454,7 @@ Pilot Metrics by Use Case:
 
 When evaluating operational expenditures for **250,000 monthly customer calls (875,000 calling minutes)**, price out each option the same way:
 
-```\text
+```text
 Monthly TCO Example: Cascaded Multi-Vendor Stack
 
 Option A: Cascaded Multi-Vendor Stack (Deepgram + GPT-4o mini + Cartesia + Twilio):
@@ -492,17 +492,17 @@ class HybridVoiceRouter:
     async def route_conversational_turn(self, audio_chunk: bytes, current_intent: str) -> Dict[str, Any]:
         start = time.perf_counter()
 
-        if current_intent \in self.compliance_sensitive_intents:
-            # Route \to Cascaded Pipeline for strict \text auditing
-            print("[Routing \to Cascade]: Compliance-critical turn requiring \text audit trail.")
+        if current_intent in self.compliance_sensitive_intents:
+            # Route to Cascaded Pipeline for strict \text auditing
+            print("[Routing to Cascade]: Compliance-critical turn requiring \text audit trail.")
             await asyncio.sleep(0.08) # STT
             await asyncio.sleep(0.12) # LLM
             await asyncio.sleep(0.05) # TTS
             mode = "cascaded_pipeline"
             latency_ms = (time.perf_counter() - start) * 1000
         else:
-            # Route \to Native Voice-to-Voice for human-grade fluidity
-            print("[Routing \to Native V2V]: Real-time turn requiring low latency.")
+            # Route to Native Voice-to-Voice for human-grade fluidity
+            print("[Routing to Native V2V]: Real-time turn requiring low latency.")
             await asyncio.sleep(0.04) # Native V2V forward pass
             mode = "native_voice_to_voice"
             latency_ms = (time.perf_counter() - start) * 1000
@@ -540,7 +540,7 @@ When STT converts sound into text, it discards vocal pitch, emotional volume, he
 Because the three stages are chained sequentially, an outage at any single provider (STT, LLM, or TTS) crashes the entire phone call. Native V2V models operate as a single unified high-availability engine.
 
 **How does Tough Tongue AI compare in cost to cascaded pipelines?**
-Cascaded multi-vendor stacks cost roughly **\$0.084 \to \$0.140 per minute** across fragmented invoices. Check Tough Tongue AI's current pricing on its website and compare total cost per resolved call.
+Cascaded multi-vendor stacks cost roughly **\$0.084 to \$0.140 per minute** across fragmented invoices. Check Tough Tongue AI's current pricing on its website and compare total cost per resolved call.
 
 **Can I migrate from a cascaded pipeline to Tough Tongue AI without rewriting my tools?**
 Ask the Tough Tongue AI team how your existing webhooks and tools map onto its voice agents. In general, keeping business logic behind APIs makes switching the voice layer much easier.

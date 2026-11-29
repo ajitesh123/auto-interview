@@ -121,7 +121,7 @@ from livekit.agents.multimodal import MultimodalAgent
 from livekit.plugins.openai.realtime import RealtimeModel
 
 async def entrypoint(ctx: JobContext):
-    # Connect \to the room and grab audio
+    # Connect to the room and grab audio
     await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
 
     # Initialize the multimodal agent directly with the Realtime API
@@ -160,11 +160,11 @@ LiveKit includes a native SIP bridge. This bridge allows you to connect LiveKit 
 You simply configure the LiveKit CLI to map inbound SIP numbers to specific LiveKit dispatch rules. For example:
 
 ```bash
-# Create a SIP Trunk \in LiveKit pointing \to your provider (e.g. Plivo)
+# Create a SIP Trunk in LiveKit pointing to your provider (e.g. Plivo)
 lk sip trunk create --name "Plivo-Inbound" --numbers "+1234567890"
 
-# Create a dispatch rule that sends incoming calls \to a dynamically named Room
-lk sip dispatch create --name "Support-Routing" --rule "Dispatch \to Room: support_{sip.call_id}"
+# Create a dispatch rule that sends incoming calls to a dynamically named Room
+lk sip dispatch create --name "Support-Routing" --rule "Dispatch to Room: support_{sip.call_id}"
 ```
 
 When a call hits the SIP trunk, LiveKit automatically creates the Room, transcodes the G.711 audio from the phone network into Opus for WebRTC, and triggers a webhook to wake up your Python agent worker.
@@ -201,7 +201,7 @@ async def entrypoint(ctx: JobContext):
         text="You are a helpful customer support agent for Acme Corp. Keep your answers brief."
     )
 
-    # Subscribe \to the room's audio (the human participant)
+    # Subscribe to the room's audio (the human participant)
     await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
 
     # Instantiate the cascading pipeline with specific providers
@@ -213,7 +213,7 @@ async def entrypoint(ctx: JobContext):
         chat_ctx=initial_ctx,
     )
 
-    # Bind the pipeline \to the LiveKit room and begin processing
+    # Bind the pipeline to the LiveKit room and begin processing
     assistant.start(ctx.room)
 
     # Trigger the initial greeting natively
@@ -312,7 +312,7 @@ async def main():
     tts = CartesiaTTSService(api_key="CARTESIA_KEY", voice_id="sonic-english")
 
     # Construct the explicit, linear frame pipeline
-    # The order here is absolutely critical \to functionality
+    # The order here is absolutely critical to functionality
     pipeline = Pipeline([
         transport.input(),
         stt,
@@ -321,7 +321,7 @@ async def main():
         transport.output()
     ])
 
-    # Wrap the pipeline \in a task and execute it asynchronously with the runner
+    # Wrap the pipeline in a task and execute it asynchronously with the runner
     runner = PipelineRunner()
     task = PipelineTask(pipeline)
 
@@ -365,7 +365,7 @@ class BusinessLogicProcessor(FrameProcessor):
             })
 
         # CRITICAL: Always push the frame downstream, whether modified or not.
-        # Failing \to await this will permanently deadlock your pipeline.
+        # Failing to await this will permanently deadlock your pipeline.
         await self.push_frame(frame, direction)
 ```
 

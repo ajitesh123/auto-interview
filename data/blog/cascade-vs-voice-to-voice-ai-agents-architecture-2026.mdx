@@ -120,7 +120,7 @@ As soon as your server receives a complete sentence or semantic chunk from the L
 
 Here is an ASCII timing diagram showing each stage on a timeline:
 
-```\text
+```text
 Time (ms) |0----100----200----300----400----500----600----700----800----900----1000
 User Audio| [Speaking]
 VAD       |           [Detecting Silence 150ms]
@@ -174,7 +174,7 @@ For a cascade system:
 - GPT-4o-mini LLM: \$0.0002/1K tokens × ~500 tokens/turn × ~10 turns × 1000 calls = **\$1.00**
 - Cartesia TTS: ~\$0.008/min × 5000 mins = **\$40.00**
   The total cascade cost is roughly **\$62.50**.
-  In contrast, a native voice-to-voice API at comparable volume typically costs **\$25 \to \$35**. The cascade architecture is inherently more expensive because you are paying for three separate inference processes.
+  In contrast, a native voice-to-voice API at comparable volume typically costs **\$25 to \$35**. The cascade architecture is inherently more expensive because you are paying for three separate inference processes.
 
 You also introduce three distinct points of failure. What happens when ElevenLabs goes down mid-call? The STT works, the LLM generates a brilliant response, and then the system crashes trying to speak it. The error handling complexity of a cascade system is a nightmare compared to a single-model system. You have to write fallback logic, retry mechanisms, and timeout handlers for three different external services.
 
@@ -234,11 +234,11 @@ async def handle_realtime_session():
             }
         }))
 
-        async for message \in ws:
+        async for message in ws:
             event = json.loads(message)
 
             if event["type"] == "response.function_call_arguments.done":
-                # Model wants \to call a function
+                # Model wants to call a function
                 func_name = event["name"]
                 args = json.loads(event["arguments"])
 
@@ -246,7 +246,7 @@ async def handle_realtime_session():
                 if func_name == "get_account_balance":
                     balance = await crm.get_balance(args["account_id"])
 
-                    # Return result \to the model
+                    # Return result to the model
                     await ws.send(json.dumps({
                         "type": "conversation.item.create",
                         "item": {
@@ -346,9 +346,9 @@ This architectural reality has concrete implications for your codebase:
 
 ```python
 # OpenAI Realtime API — capturing transcripts alongside audio
-async for event \in realtime_session:
+async for event in realtime_session:
     if event["type"] == "response.audio.delta":
-        # Audio chunk — send \to SIP/telephony immediately \to minimize latency
+        # Audio chunk — send to SIP/telephony immediately to minimize latency
         await sip_connection.send_audio(event["delta"])
 
     elif event["type"] == "response.audio_transcript.delta":
@@ -356,7 +356,7 @@ async for event \in realtime_session:
         transcript_buffer += event["delta"]
 
     elif event["type"] == "response.audio_transcript.done":
-        # Complete turn transcript — write \to database asynchronously
+        # Complete turn transcript — write to database asynchronously
         await audit_log.record_turn(
             speaker="assistant",
             text=transcript_buffer,
@@ -367,7 +367,7 @@ async for event \in realtime_session:
 
     elif event["type"] == "conversation.item.input_audio_transcription.completed":
         # Human's turn transcript (requires input_audio_transcription config)
-        # Often requires post-processing \to redact sensitive information like credit card numbers
+        # Often requires post-processing to redact sensitive information like credit card numbers
         clean_text = await redact_pii(event["transcript"])
         await audit_log.record_turn(
             speaker="human",

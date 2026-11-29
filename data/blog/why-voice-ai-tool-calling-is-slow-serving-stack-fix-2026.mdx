@@ -73,9 +73,9 @@ When engineering teams encounter a 3.5-second delay during a calendar lookup or 
 In reality, benchmarking reveals a completely different distribution of latency:
 
 ```
-[Total Tool Calling Latency: 3,800ms \in Legacy Systems]
-├── LLM Token Generation (Deciding \to call tool): 250ms (6.5%)
-├── Network RTT \to External CRM / API: 1,400ms (36.8%)
+[Total Tool Calling Latency: 3,800ms in Legacy Systems]
+├── LLM Token Generation (Deciding to call tool): 250ms (6.5%)
+├── Network RTT to External CRM / API: 1,400ms (36.8%)
 ├── Blocking Server Wait & Schema Validation: 1,200ms (31.6%)
 └── TTS Audio Synthesis & WebRTC Buffer Re-fill: 950ms (25.1%)
 ```
@@ -138,7 +138,7 @@ While the caller listens to this natural 1.5-second audio phrase, the background
 ```
 [LLM Emits Tool Call Token]
      ├──(Branch 1: Immediate Audio)----> [TTS: "Let me check our calendar..."] ----> [Caller Hears Audio]
-     └──(Branch 2: Parallel I/O)-------> [HTTP GET /api/calendar/slots]     ----> [Payload Returned \in 1.2s]
+     └──(Branch 2: Parallel I/O)-------> [HTTP GET /api/calendar/slots]     ----> [Payload Returned in 1.2s]
                                                                                        │
 [Seamless Audio Merge Without Dead Air] <--- [TTS: "We have 3:30 PM available!"] <─────┘
 ```
@@ -154,7 +154,7 @@ from dataclasses import dataclass
 from typing import Optional, Any
 
 TOOL_TIMEOUT_MS = 1200  # Hard budget: 1.2 seconds max for any external API
-FILLER_DELAY_MS = 300   # Start filler audio if tool hasn't returned \in 300ms
+FILLER_DELAY_MS = 300   # Start filler audio if tool hasn't returned in 300ms
 
 @dataclass
 class ToolResult:
@@ -180,7 +180,7 @@ async def execute_tool_with_filler(
     FILLER_MAP = {
         "check_calendar": "Let me pull up our booking schedule for you...",
         "lookup_pricing": "I'm checking our current pricing tiers \right now...",
-        "query_crm": "Let me look up your account details \in our system...",
+        "query_crm": "Let me look up your account details in our system...",
         "default": "One moment while I check that for you...",
     }
 
@@ -208,7 +208,7 @@ async def execute_tool_with_filler(
             phrase = FILLER_MAP.get(tool_name, FILLER_MAP["default"])
             await tts_engine.speak_async(phrase)  # Non-blocking TTS stream
 
-    # Execute both branches concurrently — filler + tool \in parallel
+    # Execute both branches concurrently — filler + tool in parallel
     tool_data, _ = await asyncio.gather(run_tool(), maybe_play_filler())
 
     elapsed_ms = (time.perf_counter_ns() - start) / 1_000_000
@@ -241,7 +241,7 @@ By keeping active tool schemas under 500 tokens and using strict JSON validation
 Here is a concrete before-and-after example showing how **flattening Pydantic schemas** eliminates unnecessary LLM token overhead:
 
 ```python
-# BAD: Deeply nested schema — generates 800+ tokens \in the LLM system prompt
+# BAD: Deeply nested schema — generates 800+ tokens in the LLM system prompt
 from pydantic import BaseModel
 from typing import Optional
 

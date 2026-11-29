@@ -81,7 +81,7 @@ import re
 from typing import Dict, Any
 
 class PHIRedactionHandler:
-    """Sanitizes Protected Health Information (PHI) from transcripts \in real-time."""
+    """Sanitizes Protected Health Information (PHI) from transcripts in real-time."""
 
     # Regex patterns for Medical Record Numbers (MRN), SSN, DOB, and Phone Numbers
     PATTERNS = {
@@ -94,7 +94,7 @@ class PHIRedactionHandler:
     @classmethod
     def sanitize_transcript(cls, text: str) -> str:
         sanitized_text = \text
-        for \phi_type, pattern \in cls.PATTERNS.items():
+        for \phi_type, pattern in cls.PATTERNS.items():
             sanitized_text = re.sub(pattern, f"[REDACTED_{\phi_type}]", sanitized_text, flags=re.IGNORECASE)
         return sanitized_text
 
@@ -262,9 +262,9 @@ You are Sarah, a virtual medical receptionist at Springfield Medical Group.
 ## Critical rules:
 - Always verify patient identity before accessing any account information
 - If a patient describes an emergency, immediately say "If this is a
-  medical emergency, please hang up and call 911" and transfer \to staff
+  medical emergency, please hang up and call 911" and transfer to staff
 - Never guess at medical information. If unsure, say "Let me have our
-  clinical team get back \to you on that"
+  clinical team get back to you on that"
 - Record the call only after obtaining consent
 ```
 

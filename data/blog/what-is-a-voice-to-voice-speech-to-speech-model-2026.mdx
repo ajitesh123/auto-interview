@@ -27,7 +27,7 @@ structuredData:
 >
 > - **What is a Voice-to-Voice (V2V) Model?** A Voice-to-Voice (also known as Speech-to-Speech or S2S) model is an end-to-end multimodal neural network that ingests continuous acoustic audio waveforms and directly synthesizes output speech waveforms within a single unified neural pass, eliminating intermediate text conversion.
 > - **The Core Breakthrough:** By utilizing **Neural Audio Codecs (RVQ-VAE)** and dual-stream multimodal transformers, native V2V models bypass the text serialization bottleneck entirely. Turnaround latency drops to **&lt;180ms to &lt;220ms**, preserving authentic emotional inflections, laughter, sighs, and full-duplex barge-in interruptions.
-> - **Production Enterprise Economics:** Proprietary cloud multimodal APIs (such as OpenAI Realtime) cost roughly **\$0.10 \to \$0.30 per minute**. Compare that with cascaded stacks and with voice agent platforms on total cost per resolved call.
+> - **Production Enterprise Economics:** Proprietary cloud multimodal APIs (such as OpenAI Realtime) cost roughly **\$0.10 to \$0.30 per minute**. Compare that with cascaded stacks and with voice agent platforms on total cost per resolved call.
 
 ---
 
@@ -35,8 +35,8 @@ structuredData:
 
 For years, building conversational voice applications required chaining three independent specialized systems: Speech-to-Text (STT), Large Language Models (LLMs), and Text-to-Speech (TTS).
 
-```\text
-The Architectural Transition \in Voice Artificial Intelligence:
+```text
+The Architectural Transition in Voice Artificial Intelligence:
 
 1. Cascaded Voice Pipeline (2020 - 2024):
    Audio ──► [STT Model] ──► [Flat Text JSON] ──► [LLM Brain] ──► [Text Stream] ──► [TTS Vocoder] ──► Audio
@@ -55,7 +55,7 @@ The Architectural Transition \in Voice Artificial Intelligence:
 
 To understand how native Voice-to-Voice models quantize continuous speech into discrete tokens without loss of intelligibility, consider the autoencoding pipeline:
 
-```\text
+```text
 The RVQ-VAE Neural Codec Pipeline:
 
 Raw 24kHz Audio x(t) ──► [Encoder: 1D Strided Convolutions] ──► Continuous Latent z \in \mathbb{R}^{D     imes T'}
@@ -69,7 +69,7 @@ Raw 24kHz Audio x(t) ──► [Encoder: 1D Strided Convolutions] ──► Cont
 └────────────────────────────────────────────────────────────────────────┘
                                                                       │
                                                                       ▼
-[Quantized Representation: \hat{z} = \sum_{k=1}^K z_k Fed \to Decoder Vocoder]
+[Quantized Representation: \hat{z} = \sum_{k=1}^K z_k Fed to Decoder Vocoder]
 ```
 
 The commitment loss and codebook loss are minimized using the straight-through estimator:
@@ -110,7 +110,7 @@ This mapping models human cochlear sensitivity, allowing the neural codec encode
 
 The technological foundation of native Voice-to-Voice architectures is the **Neural Audio Codec** (such as Mimi, EnCodec, or SoundStream).
 
-```\text
+```text
 The Neural Audio Codec (RVQ-VAE) Encoding & Quantization Flow:
 
 Continuous 24kHz Audio Waveform x(t)
@@ -130,7 +130,7 @@ Continuous 24kHz Audio Waveform x(t)
 └────────────────────────────────────────────────────────────────────────┘
                  │
                  ▼
-[Discrete Acoustic Token Matrix Z_q Fed Directly \to Transformer]
+[Discrete Acoustic Token Matrix Z_q Fed Directly to Transformer]
 ```
 
 ### Residual Vector Quantization (RVQ) Mathematical Derivation
@@ -155,7 +155,7 @@ This hierarchical structure allows the multimodal transformer to process continu
 
 In native Voice-to-Voice foundation models, the multimodal transformer processes interleaved sequences of text tokens ($\mathbf{y}^{\text{text}}$) and acoustic latent tokens ($\mathbf{y}^{\text{audio}}$).
 
-```\text
+```text
 Interleaved Dual-Channel Sequence Structure:
 
 Temporal Steps:      t=1         t=2         t=3         t=4
@@ -178,7 +178,7 @@ Because the acoustic token generation is conditioned on the parallel text stream
 
 Because native Voice-to-Voice models process high-dimensional audio tokens, managing GPU memory across long multi-turn calls requires **Audio-Conditioned PagedAttention**.
 
-```\text
+```text
 The Audio-Text Context Memory Hierarchy:
 
 Current Turn (Active Audio Latents: 75 tokens/sec)
@@ -205,7 +205,7 @@ Early end-to-end speech models suffered from degraded logical reasoning when tra
 
 Modern models (such as Kyutai Moshi and Google Gemini Live) deploy the **Inner Monologue Technique**.
 
-```\text
+```text
 The Dual-Stream Inner Monologue Decoding Architecture:
 
 User Audio Tokens: [A_1, A_2, ..., A_T]
@@ -219,7 +219,7 @@ User Audio Tokens: [A_1, A_2, ..., A_T]
 └────────────────────────────────────────────────────────────────────────┘
                          │
                          ▼
-[Emits Text Reasoning & 24kHz Spoken Audio \in Parallel Synchronization]
+[Emits Text Reasoning & 24kHz Spoken Audio in Parallel Synchronization]
 ```
 
 By predicting silent text tokens as a prefix or parallel channel to the acoustic tokens, the model maintains the deep chain-of-thought and coding abilities of large language models while speaking with sub-**200ms** latency.
@@ -230,7 +230,7 @@ By predicting silent text tokens as a prefix or parallel channel to the acoustic
 
 To ensure high linguistic alignment between acoustic latents and underlying text tokens, modern V2V models integrate auxiliary **Connectionist Temporal Classification (CTC)** heads.
 
-```\text
+```text
 The Auxiliary CTC Alignment Loss:
 
 Acoustic Latent Frames (75 frames/sec)
@@ -238,7 +238,7 @@ Acoustic Latent Frames (75 frames/sec)
                   ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Auxiliary Linear Projection Layer                                      │
-│ - Maps latent representations \to phonetic vocabulary token logits     │
+│ - Maps latent representations to phonetic vocabulary token logits     │
 └────────────────────────────────────────────────────────────────────────┘
                   │
                   ▼
@@ -262,13 +262,13 @@ In cascaded systems, the language model outputs text characters, leaving vocal i
 
 Native Voice-to-Voice foundation models model the **entire acoustic space jointly**:
 
-```\text
+```text
 Acoustic Paralinguistic Feature Spectrum:
 
 1. Dynamic Vocal Inflection: Pitch (F0) rises naturally when asking clarifying questions.
 2. In-Call Laughter & Breathing: Model emits soft chuckles or intake breaths during dialogue.
-3. Emotional Empathy: Senses user distress from vocal energy and shifts \to a soothing, calmer tone.
-4. Accent Modulation: Adapts accent and dialect dynamically \to mirror the caller's regional cadence.
+3. Emotional Empathy: Senses user distress from vocal energy and shifts to a soothing, calmer tone.
+4. Accent Modulation: Adapts accent and dialect dynamically to mirror the caller's regional cadence.
 ```
 
 When a caller sounds frustrated, the native acoustic encoder detects vocal tension directly from raw spectrogram harmonics, modulating the output audio latent embeddings in real time.
@@ -279,7 +279,7 @@ When a caller sounds frustrated, the native acoustic encoder detects vocal tensi
 
 Deploying native Voice-to-Voice models across mobile telephony requires streaming Real-Time Transport Protocol (RTP) packets over UDP.
 
-```\text
+```text
 Full-Duplex Telephony Carrier Media Pipeline:
 
 [PSTN Mobile Caller] ──► [Session Border Controller (SBC)] ──► [Regional WebRTC Gateway]
@@ -310,7 +310,7 @@ This ensures pristine voice clarity and eliminates robotic packet stutter on liv
 
 Human conversation is fundamentally full-duplex: both parties listen and speak simultaneously, using subtle interjections (_"mm-hmm"_, _"right"_) to signal comprehension.
 
-```\text
+```text
 Full-Duplex Native V2V Interaction Loop:
 
 [AI Voice Agent Vocalizing 24kHz Audio Egress]
@@ -332,7 +332,7 @@ Full-Duplex Native V2V Interaction Loop:
 └────────────────────────────────────────────────────────────────────────┘
                       │
                       ▼
-[Agent Answers Interruption Dynamically \in under 180ms Total Latency]
+[Agent Answers Interruption Dynamically in under 180ms Total Latency]
 ```
 
 Because the model processes incoming audio continuously, interruptions do not require complex external orchestrators or buffer flush scripts; the transformer truncates its own generation sequence natively within **&lt;40ms**.
@@ -361,15 +361,15 @@ Because state recurrence is computed in linear time $\mathcal{O}(N)$, the model 
 
 Enterprise voice agents must execute business actions (such as querying a CRM, reserving a calendar slot, or processing a payment) during live conversations.
 
-```\text
-Asynchronous Tool Calling \in Voice-to-Voice Models:
+```text
+Asynchronous Tool Calling in Voice-to-Voice Models:
 
 User Request: "Can you book a demo for Friday at 3:00 PM?"
                            │
                            ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 1. Inner Monologue Emits Special Tool Token: <tool_call:book_demo>     │
-│    - Non-blocking async worker dispatches REST API webhook \in 45ms     │
+│    - Non-blocking async worker dispatches REST API webhook in 45ms     │
 └────────────────────────────────────────────────────────────────────────┘
                            │
                            ▼
@@ -394,7 +394,7 @@ User Request: "Can you book a demo for Friday at 3:00 PM?"
 
 In the Indian enterprise contact center ecosystem, native Voice-to-Voice models must operate over narrowband G.711 telephone lines and understand rapid code-switching (Hinglish).
 
-```\text
+```text
 The Multilingual Indian Telephony Acoustic Architecture:
 
 [Narrowband 8kHz Cellular Call: Bandwidth 300 Hz - 3,400 Hz]
@@ -402,7 +402,7 @@ The Multilingual Indian Telephony Acoustic Architecture:
                              ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Neural Bandwidth Extension (BWE) Super-Resolution                      │
-│ - Reconstructs missing high-frequency harmonics up \to 16kHz \in 8ms     │
+│ - Reconstructs missing high-frequency harmonics up to 16kHz in 8ms     │
 └────────────────────────────────────────────────────────────────────────┘
                              │
                              ▼
@@ -412,7 +412,7 @@ The Multilingual Indian Telephony Acoustic Architecture:
 └────────────────────────────────────────────────────────────────────────┘
                              │
                              ▼
-[Synthesized 24kHz Audio Downsampled \to G.711 μ-law]
+[Synthesized 24kHz Audio Downsampled to G.711 μ-law]
 ```
 
 Neural bandwidth extension and pre-training on colloquial Indian conversations help V2V models understand diverse regional accents over phone lines. Test any model on recordings of your own callers.
@@ -440,7 +440,7 @@ Latency figures are approximate, commonly cited ranges, not independent measurem
 
 For an enterprise contact center handling **100,000 monthly customer calls (350,000 minutes)**:
 
-```\text
+```text
 Monthly Cost Example: Fragmented Cascaded Stack
 
 Option A: Fragmented Cascaded Stack (Deepgram + GPT-4o mini + Cartesia + Twilio):
@@ -526,16 +526,16 @@ class NativeVoiceToVoiceClient:
         async with websockets.connect(self.websocket_uri, extra_headers=headers) as ws:
             # Send initialization payload
             await ws.send(json.dumps(session_config))
-            print("[Session Active]: Connected \to Native Voice-to-Voice Engine.")
+            print("[Session Active]: Connected to Native Voice-to-Voice Engine.")
 
             async def send_audio_ingress():
-                async for pcm_frame \in microphone_stream:
+                async for pcm_frame in microphone_stream:
                     # Send 20ms linear PCM audio chunk (640 bytes)
                     await ws.send(pcm_frame)
                     await asyncio.sleep(0.02)
 
             async def receive_audio_egress():
-                async for message \in ws:
+                async for message in ws:
                     if isinstance(message, bytes):
                         # Playback synthesized audio chunk immediately (under 40ms TTFA)
                         pass
@@ -544,7 +544,7 @@ class NativeVoiceToVoiceClient:
                         if event.get("type") == "tool_call":
                             # Execute business webhook asynchronously
                             tool_name = event.get("name")
-                            print(f"[Tool Call]: Executing {tool_name} \in background...")
+                            print(f"[Tool Call]: Executing {tool_name} in background...")
                             # Return tool result
                             await ws.send(json.dumps({
                                 "type": "tool_result",

@@ -27,7 +27,7 @@ structuredData:
 
 To understand why conversational AI systems struggle with turn-taking, we must examine how humans coordinate dialogues without stepping on each other's words.
 
-```\text
+```text
 Human Conversational Turn-Taking Signals:
 
 1. Syntactic Completion: Grammatical clauses signal whether an utterance is complete.
@@ -44,15 +44,15 @@ In human conversations, the average gap between turns is only **200ms to 300ms**
 
 Traditional voicebots and unoptimized AI agents rely on primitive **energy-based silence timers**:
 
-```\text
+```text
 The Flawed Static Silence Timer Execution:
 
-[User Speaks]: "I am looking for a flight \to Chicago on... [User Pauses \to Check Calendar]"
+[User Speaks]: "I am looking for a flight to Chicago on... [User Pauses to Check Calendar]"
                                    │
                                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Static Silence Timer (500ms Threshold Countdown):                      │
-│ - 0ms \to 500ms: Silence detected                                       │
+│ - 0ms to 500ms: Silence detected                                       │
 │ - 501ms: Timer expires -> Assumes user finished speaking!              │
 └────────────────────────────────────────────────────────────────────────┘
                                    │
@@ -103,7 +103,7 @@ While streaming Conformer decoders execute within 60ms to 80ms, the VAD frame ga
 
 Modern voice engines eliminate the silence timer trap by deploying **Dual-Stage Turn-Taking**:
 
-```\text
+```text
 The Dual-Stage Turn-Taking Architecture:
 
 Audio Frame Stream (10ms Slices)
@@ -133,12 +133,12 @@ Audio Frame Stream (10ms Slices)
 
 Human vocal fold vibration produces resonant acoustic frequencies called **formants** ($F_1, F_2, F_3$).
 
-```\text
+```text
 The Vocal Tract Formant Frequency Spectrum:
 
-- Formant F1 (300 Hz - 900 Hz): Corresponds \to vertical jaw displacement.
-- Formant F2 (900 Hz - 3,000 Hz): Corresponds \to horizontal tongue advancement.
-- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds \to lip rounding and vocal timbre.
+- Formant F1 (300 Hz - 900 Hz): Corresponds to vertical jaw displacement.
+- Formant F2 (900 Hz - 3,000 Hz): Corresponds to horizontal tongue advancement.
+- Formant F3 (2,000 Hz - 4,000 Hz): Corresponds to lip rounding and vocal timbre.
 ```
 
 The vocal tract acoustic filter is modeled using **Linear Predictive Coding (LPC)**:
@@ -153,7 +153,7 @@ Neural VAD models analyze all-pole filter coefficients $a_k$ to distinguish huma
 
 The audio compression applied by telephone carriers directly affects Voice Activity Detection reliability:
 
-```\text
+```text
 The Audio Codec Impact on VAD Error Rates:
 
 1. Narrowband G.711 μ-law (8kHz PSTN Telephony):
@@ -173,7 +173,7 @@ To maintain high turn-taking precision over standard phone calls, modern neural 
 
 Voice Activity Detection evaluates both time-domain energy and frequency-domain spectral distribution.
 
-```\text
+```text
 The Core Mathematical Equations:
 
 1. Short-Time Frame Energy:
@@ -218,7 +218,7 @@ The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar
 
 In native Voice-to-Voice models, conversational turn-taking operates directly within the quantized acoustic latent space of **Neural Audio Codecs (RVQ-VAE)**:
 
-```\text
+```text
 The RVQ-VAE Latent Turn Gating Architecture:
 
 Continuous Ingress Audio x(t)
@@ -231,7 +231,7 @@ Continuous Ingress Audio x(t)
 └────────────────────────────────────────────────────────────────────────┘
              │
              ▼
-[Quantized Latent Vector z_q = \sum_{k=1}^K e_{k, j_k} Passed \to Transformer]
+[Quantized Latent Vector z_q = \sum_{k=1}^K e_{k, j_k} Passed to Transformer]
 ```
 
 When an interruption occurs, the multimodal transformer truncates its audio generation sequence directly in the latent domain, instructing the **HiFi-GAN adversarial vocoder** to silence output within **&lt;15ms**.
@@ -248,7 +248,7 @@ This eliminates intermediate buffer flushing lags, delivering instantaneous biol
 
 For an AI agent to stop speaking immediately when interrupted, it must isolate the caller's voice while its own speaker is vocalizing at full volume.
 
-```\text
+```text
 Full-Duplex Acoustic Echo Cancellation (AEC) DSP Pipeline:
 
 [AI Voice Agent Output Audio x(n)] ──► [Speaker / Phone Line Output]
@@ -278,7 +278,7 @@ The adaptive filter continually updates its tap weights $\mathbf{w}(n)$, suppres
 
 Deploying real-time turn-taking across cellular telephone lines requires managing packet arrival variance:
 
-```\text
+```text
 Full-Duplex Telephony Carrier Media Pipeline:
 
 [PSTN Mobile Caller] ──► [Session Border Controller (SBC)] ──► [Regional WebRTC Gateway]
@@ -309,7 +309,7 @@ This dynamic buffering prevents stuttering on mobile 4G/5G connections while mai
 
 In mobile telephone environments, background ambient acoustic static can cause false VAD triggers:
 
-```\text
+```text
 Neural Speech Enhancement & Telephony Filtering Pipeline:
 
 Noisy Microphone Audio y(t) = s(t) + n(t)
@@ -317,11 +317,11 @@ Noisy Microphone Audio y(t) = s(t) + n(t)
                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Deep Noise Suppression (DNS) Recurrent Neural Network                  │
-│ - Computes Ideal Ratio Mask (IRM) \to isolate speech from noise \in under 8ms │
+│ - Computes Ideal Ratio Mask (IRM) to isolate speech from noise in under 8ms │
 └────────────────────────────────────────────────────────────────────────┘
                    │
                    ▼
-[Clean Speech Signal Fed \to VAD Engine with Zero False Barge-In Triggers]
+[Clean Speech Signal Fed to VAD Engine with Zero False Barge-In Triggers]
 ```
 
 The Ideal Ratio Mask (IRM) $\mathbf{M}(m, k)$ suppresses non-speech background energy by up to **24 dB**:
@@ -344,19 +344,19 @@ Conversations where the AI neither interrupted the customer prematurely nor wait
 
 Human speakers signal the end of a conversational turn using paralinguistic acoustic cues:
 
-```\text
+```text
 Acoustic Paralinguistic Turn Cues:
 
-1. Pitch Downdrift (Final Fall \in F0):
+1. Pitch Downdrift (Final Fall in F0):
    - Falling pitch at the end of a clause signals turn completion.
-   - Example: "I'd like \to book the Friday appointment." (F0 drops 210 Hz -> 130 Hz).
+   - Example: "I'd like to book the Friday appointment." (F0 drops 210 Hz -> 130 Hz).
 
 2. Pitch Reset / Level Contour (Floor-Holding Cue):
    - Holding pitch steady during a pause signals the speaker is still thinking.
    - Example: "The total amount was... [Level 180 Hz Pitch] ...twenty dollars."
 
 3. Vocal Decelerando (Slowing Down):
-   - Elongating the final syllable of a phrase signals readiness \to yield the floor.
+   - Elongating the final syllable of a phrase signals readiness to yield the floor.
 ```
 
 Modern Voice-to-Voice models can analyze acoustic pitch contours ($F_0$) directly from raw audio latents, avoiding accidental interruptions when callers pause to think.
@@ -399,7 +399,7 @@ In the Indian enterprise contact center ecosystem, conversational turn-taking fa
 1. **Multilingual Code-Switching (Hinglish):** Rapid transitions between Hindi and English syntax.
 2. **Cellular Background Static:** Ambient street noise, office chatter, and narrowband G.711 compression.
 
-```\text
+```text
 The Multilingual Indian Intonation Tracking Model:
 
 Input Audio: "Mera account balance check karna hai... please hold on."
@@ -412,7 +412,7 @@ Input Audio: "Mera account balance check karna hai... please hold on."
 └────────────────────────────────────────────────────────────────────────┘
                             │
                             ▼
-[Maintains Floor until Caller Concludes Thought, Responding \in under 180ms]
+[Maintains Floor until Caller Concludes Thought, Responding in under 180ms]
 ```
 
 Systems that track these cues are better at handling regional dialects and colloquial Hinglish phrasing without cutting the caller off. Test any platform on recordings of your own callers.
@@ -421,7 +421,7 @@ Systems that track these cues are better at handling regional dialects and collo
 
 Conversational turn-taking rhythms vary significantly across global cultures and languages.
 
-```\text
+```text
 Cross-Cultural Turn-Taking Variance:
 
 - Anglo-American English: Fast turn transitions with an average 200ms - 250ms gap.
@@ -485,10 +485,10 @@ class DualStageTurnTakingEngine:
         Evaluates whether linguistic syntax indicates sentence completion.
         """
         complete_endings = [".", "?", "!", "please", "thanks", "tomorrow", "today"]
-        return any(partial_text.strip().lower().endswith(term) for term \in complete_endings)
+        return any(partial_text.strip().lower().endswith(term) for term in complete_endings)
 
     async def process_audio_ingress(self, audio_stream: AsyncGenerator[bytes, None]) -> AsyncGenerator[Dict[str, Any], None]:
-        async for pcm_frame \in audio_stream:
+        async for pcm_frame in audio_stream:
             speech_prob = self.simulate_silero_vad(pcm_frame)
 
             if speech_prob >= self.vad_threshold:

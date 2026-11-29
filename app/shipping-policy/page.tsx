@@ -15,21 +15,21 @@ export default function ShippingPolicyPage() {
     <DomainLayout currentPath="/shipping-policy">
       <div className="mx-auto max-w-4xl px-6 py-20">
         <header className="mb-16">
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.071em] text-[#171717]">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
             FULFILLMENT
           </p>
-          <h1 className="mb-4 text-4xl font-normal tracking-tight text-[#171717] sm:text-5xl">
+          <h1 className="mb-4 text-4xl font-normal tracking-tight text-fg sm:text-5xl">
             Shipping &amp; Delivery Policy
           </h1>
-          <p className="text-sm text-[#666666]">Last updated: August 2026</p>
+          <p className="text-sm text-fg-2">Last updated: August 2026</p>
         </header>
 
-        <div className="space-y-8 text-sm leading-relaxed text-[#4d4d4d]">
+        <div className="space-y-8 text-sm leading-relaxed text-fg-2">
           <div
             className="rounded-[6px] bg-white p-8"
             style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
           >
-            <h2 className="mb-4 text-xl font-normal tracking-tight text-[#171717]">
+            <h2 className="mb-4 text-xl font-normal tracking-tight text-fg">
               1. Digital Service Fulfillment
             </h2>
             <p>
@@ -43,7 +43,7 @@ export default function ShippingPolicyPage() {
             className="rounded-[6px] bg-white p-8"
             style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
           >
-            <h2 className="mb-4 text-xl font-normal tracking-tight text-[#171717]">
+            <h2 className="mb-4 text-xl font-normal tracking-tight text-fg">
               2. Download Access &amp; Availability
             </h2>
             <p className="mb-3">
@@ -51,7 +51,7 @@ export default function ShippingPolicyPage() {
               wait times. If you experience an issue downloading a file, please check your network
               connection or contact our support team.
             </p>
-            <p className="font-mono text-xs text-[#171717]">
+            <p className="font-mono text-xs text-fg">
               Support Phone: +91 7972238133 | Email: contact@autointerviewai.com
             </p>
           </div>
@@ -59,7 +59,7 @@ export default function ShippingPolicyPage() {
           <div className="pt-4 text-center">
             <Link
               href="/about"
-              className="inline-flex items-center justify-center rounded-[6px] bg-[#171717] px-6 py-2.5 text-sm font-medium !text-white transition-colors hover:bg-[#383838]"
+              className="inline-flex items-center justify-center rounded-full bg-signal px-6 py-2.5 text-sm font-medium !text-white transition-colors hover:bg-signal-strong"
             >
               ← Back to About
             </Link>

@@ -101,9 +101,9 @@ Every AI voice agent call passes through this pipeline. Each stage is a potentia
 
 ```mermaid
 flowchart LR
-    A["📞 Call Connects"] --> B["🎙️ STT - Speech \to Text"]
+    A["📞 Call Connects"] --> B["🎙️ STT - Speech to Text"]
     B --> C["🧠 LLM - Generate Response"]
-    C --> D["🔊 TTS - Text \to Speech"]
+    C --> D["🔊 TTS - Text to Speech"]
     D --> E["📞 Audio Playback"]
 
     B -.->|"FAIL #1: Latency"| F["⚠️ Queue buildup at 100+ concurrent"]
@@ -111,7 +111,7 @@ flowchart LR
     C -.->|"FAIL #3: Model Drift"| H["⚠️ New objections over time"]
     C -.->|"FAIL #4: Hallucinations"| I["⚠️ Unseen questions"]
     A -.->|"FAIL #5: Telephony"| J["⚠️ SIP exhaustion, codec mismatch"]
-    C -.->|"FAIL #6: State Mgmt"| K["⚠️ Context loss \in long calls"]
+    C -.->|"FAIL #6: State Mgmt"| K["⚠️ Context loss in long calls"]
     E -.->|"FAIL #7: Observability"| L["⚠️ Nobody is watching"]
 
     style A fill:#6366f1,stroke:#4f46e5,color:#fff

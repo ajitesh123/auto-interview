@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
+import MockInterviewButton from '@/components/ai/MockInterviewButton'
+import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import {
   CHECKED_ON,
   FREE_RESOURCE_COUNT,
@@ -53,25 +55,25 @@ function ResourceCard({ r }: { r: FreeResource }) {
   const body = (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded bg-[#f5f5f5] px-2 py-0.5 font-mono text-[10px] uppercase text-[#171717]">
+        <span className="rounded bg-muted px-2 py-0.5 font-mono text-[10px] uppercase text-fg">
           {r.format}
         </span>
         {r.official && (
-          <span className="rounded bg-[#EEF1FF] px-2 py-0.5 text-[10px] font-medium text-[#1E33B3]">
+          <span className="rounded bg-signal-tint px-2 py-0.5 text-[10px] font-medium text-signal-ink">
             From the source
           </span>
         )}
       </div>
-      <div className="mt-2 text-sm font-medium text-[#171717] group-hover:underline">
+      <div className="mt-2 text-sm font-medium text-fg group-hover:underline">
         {r.title}
         {!internal && <span aria-hidden="true"> ↗</span>}
       </div>
-      <p className="mt-1 text-xs leading-relaxed text-[#666666]">{r.why}</p>
-      <p className="mt-2 text-[11px] text-[#999999]">{r.publisher}</p>
+      <p className="mt-1 text-xs leading-relaxed text-fg-2">{r.why}</p>
+      <p className="mt-2 text-[11px] text-fg-3">{r.publisher}</p>
     </>
   )
   const cls =
-    'group block rounded-xl border border-[#ebebeb] bg-white p-4 transition hover:border-[#171717]'
+    'group block rounded-xl border border-border bg-surface p-4 transition hover:border-border-strong'
   return internal ? (
     <Link href={r.url} className={cls}>
       {body}
@@ -123,31 +125,32 @@ export default function FreeResources() {
         />
       ))}
 
-      <div className="min-h-screen bg-[#fafafa] px-4 pb-32 pt-28 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-bg px-4 pb-8 pt-28 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl space-y-14">
-          <nav className="flex items-center space-x-2 text-xs font-medium text-[#666666]">
-            <Link href="/" className="transition-colors hover:text-[#171717]">
+          <nav className="flex items-center space-x-2 text-xs font-medium text-fg-2">
+            <Link href="/" className="transition-colors hover:text-fg">
               Home
             </Link>
             <span>/</span>
-            <span className="font-semibold text-[#171717]">Free resources</span>
+            <span className="font-semibold text-fg">Free resources</span>
           </nav>
 
           <header className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#ebebeb] bg-white px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.071em] text-[#171717] shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#3B5BFF]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.071em] text-fg shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-signal" />
               <span>{FREE_RESOURCE_COUNT} resources</span>
-              <span className="text-[#999999]">•</span>
-              <span className="font-semibold text-[#3B5BFF]">Checked {CHECKED_ON}</span>
+              <span className="text-fg-3">•</span>
+              <span className="font-semibold text-signal-strong">Checked {CHECKED_ON}</span>
             </div>
-            <h1 className="text-4xl font-normal leading-[1.08] tracking-tight text-[#171717] sm:text-5xl">
+            <h1 className="font-serif text-h1 font-medium text-fg sm:text-display">
               Free interview prep resources, checked by hand
             </h1>
-            <p className="max-w-3xl text-lg font-light leading-relaxed text-[#666666]">
+            <p className="max-w-3xl text-lg leading-relaxed text-fg-2">
               Practice cases from McKinsey and Bain, MBA casebooks, Harvard resume templates, coding
               lists, statistics textbooks and campus placement guides. We link to the original
               source wherever possible, never re-host files, and check every link is free to use.
             </p>
+            <MockInterviewButton caption />
           </header>
 
           <nav aria-label="Sections" className="flex flex-wrap gap-2">
@@ -155,7 +158,7 @@ export default function FreeResources() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="rounded-full border border-[#ebebeb] bg-white px-3 py-1.5 text-xs font-medium text-[#171717] hover:border-[#171717]"
+                className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-fg hover:border-border-strong"
               >
                 {s.title.split(':')[0]}
               </a>
@@ -165,13 +168,13 @@ export default function FreeResources() {
           {FREE_RESOURCE_SECTIONS.map((s, i) => (
             <section key={s.id} id={s.id} className="scroll-mt-28 space-y-5">
               <div className="space-y-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#3B5BFF]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-signal-strong">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h2 className="text-2xl font-normal tracking-tight text-[#171717] sm:text-3xl">
+                <h2 className="text-2xl font-normal tracking-tight text-fg sm:text-3xl">
                   {s.title}
                 </h2>
-                <p className="max-w-3xl text-sm leading-relaxed text-[#666666]">{s.intro}</p>
+                <p className="max-w-3xl text-sm leading-relaxed text-fg-2">{s.intro}</p>
               </div>
               <div className="grid gap-3 md:grid-cols-2">
                 {s.items.map((r) => (
@@ -184,7 +187,7 @@ export default function FreeResources() {
                     <Link
                       key={o.href}
                       href={o.href}
-                      className="font-medium text-[#3B5BFF] hover:underline"
+                      className="font-medium text-signal-strong hover:underline"
                     >
                       {o.label} →
                     </Link>
@@ -194,35 +197,21 @@ export default function FreeResources() {
             </section>
           ))}
 
-          <section className="rounded-2xl bg-[#0E1424] p-8 text-white">
-            <h2 className="text-2xl font-normal tracking-tight">
-              Reading is half of it. Say it out loud.
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">
-              Practise your answers with a free AI mock interviewer and get feedback on every
-              answer.
-            </p>
-            <Link
-              href="/free-mock-interview"
-              className="mt-5 inline-flex items-center rounded-md bg-[#3B5BFF] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#2F4BE0]"
-            >
-              Start a free mock interview
-            </Link>
-          </section>
-
           <section className="space-y-4">
-            <h2 className="text-2xl font-normal tracking-tight text-[#171717]">Questions</h2>
+            <h2 className="text-2xl font-normal tracking-tight text-fg">Questions</h2>
             {FAQS.map((f) => (
-              <details key={f.q} className="rounded-xl border border-[#ebebeb] bg-white p-4">
-                <summary className="cursor-pointer text-sm font-medium text-[#171717]">
-                  {f.q}
-                </summary>
-                <p className="mt-2 text-sm leading-relaxed text-[#4d4d4d]">{f.a}</p>
+              <details key={f.q} className="rounded-xl border border-border bg-surface p-4">
+                <summary className="cursor-pointer text-sm font-medium text-fg">{f.q}</summary>
+                <p className="mt-2 text-sm leading-relaxed text-fg-2">{f.a}</p>
               </details>
             ))}
           </section>
         </div>
       </div>
+      <MockInterviewCTA
+        title="Reading is half of it. Say it out loud."
+        body="Pick a role, answer real interview questions out loud with an AI interviewer, and see where your answers need work."
+      />
     </DomainLayout>
   )
 }

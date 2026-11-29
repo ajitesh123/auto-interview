@@ -157,20 +157,20 @@ export default function CommunitiesPage() {
         {/* Header */}
         <header className="mb-16 max-w-3xl">
           <div className="mb-4 inline-flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.071em] text-[#171717]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
               COMMUNITIES
             </span>
             <span
-              className="coming-soon-pulse rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase text-[#666666]"
+              className="coming-soon-pulse rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase text-fg-2"
               style={{ boxShadow: '0 0 0 1px #ebebeb' }}
             >
               Coming Soon
             </span>
           </div>
-          <h1 className="mb-4 text-4xl font-normal tracking-tight text-[#171717] sm:text-5xl md:text-6xl">
+          <h1 className="mb-4 text-4xl font-normal tracking-tight text-fg sm:text-5xl md:text-6xl">
             Role-specific peer networks.
           </h1>
-          <p className="text-lg leading-relaxed text-[#4d4d4d]">
+          <p className="text-lg leading-relaxed text-fg-2">
             Connect with ambitious candidates in your exact domain. Discuss interview problems,
             exchange direct company referrals, and prepare together.
           </p>
@@ -186,27 +186,27 @@ export default function CommunitiesPage() {
             >
               <div className="mb-5 flex items-start justify-between">
                 <div
-                  className="flex h-10 w-10 items-center justify-center rounded-[6px] bg-[#fafafa] text-[#171717]"
+                  className="flex h-10 w-10 items-center justify-center rounded-[6px] bg-bg text-fg"
                   style={{ boxShadow: '0 0 0 1px #ebebeb' }}
                 >
                   {comm.icon}
                 </div>
                 <span
-                  className="rounded-full px-2 py-0.5 font-mono text-[10px] uppercase text-[#666666]"
+                  className="rounded-full px-2 py-0.5 font-mono text-[10px] uppercase text-fg-2"
                   style={{ boxShadow: '0 0 0 1px #ebebeb' }}
                 >
                   Soon
                 </span>
               </div>
-              <h2 className="mb-2 text-[20px] font-normal tracking-[-0.5px] text-[#171717]">
+              <h2 className="mb-2 text-[20px] font-normal tracking-[-0.5px] text-fg">
                 {comm.title}
               </h2>
-              <p className="mb-6 flex-grow text-sm leading-relaxed text-[#4d4d4d]">{comm.desc}</p>
+              <p className="mb-6 flex-grow text-sm leading-relaxed text-fg-2">{comm.desc}</p>
               <div className="flex flex-wrap gap-1.5">
                 {comm.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded bg-[#fafafa] px-2 py-1 font-mono text-[10px] text-[#666666]"
+                    className="rounded bg-bg px-2 py-1 font-mono text-[10px] text-fg-2"
                     style={{ boxShadow: '0 0 0 1px #ebebeb' }}
                   >
                     #{tag}
@@ -222,26 +222,26 @@ export default function CommunitiesPage() {
           className="mt-16 rounded-[6px] bg-white p-8 text-center sm:p-12"
           style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
         >
-          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.071em] text-[#171717]">
+          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
             EARLY ACCESS
           </p>
-          <h3 className="mb-3 text-2xl font-normal tracking-tight text-[#171717]">
+          <h3 className="mb-3 text-2xl font-normal tracking-tight text-fg">
             Be first in line when role communities open.
           </h3>
-          <p className="mx-auto mb-8 max-w-lg text-sm text-[#666666]">
+          <p className="mx-auto mb-8 max-w-lg text-sm text-fg-2">
             While we finalize the invite-only community platform, explore our free CV templates and
             expert domain resources.
           </p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/cv-templates"
-              className="inline-flex items-center justify-center rounded-[6px] bg-[#171717] px-6 py-3 text-sm font-medium !text-white transition-colors hover:bg-[#383838]"
+              className="inline-flex items-center justify-center rounded-full bg-signal px-6 py-3 text-sm font-medium !text-white transition-colors hover:bg-signal-strong"
             >
               Explore CV Templates
             </Link>
             <Link
               href="/resources"
-              className="inline-flex items-center justify-center rounded-[6px] bg-white px-6 py-3 text-sm font-medium !text-[#171717] transition-colors hover:bg-[#fafafa]"
+              className="inline-flex items-center justify-center rounded-[6px] bg-white px-6 py-3 text-sm font-medium !text-fg transition-colors hover:bg-muted"
               style={{ boxShadow: '0 0 0 1px #ebebeb' }}
             >
               Browse Domain Resources
@@ -250,12 +250,10 @@ export default function CommunitiesPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-20 border-t border-[#ebebeb] pt-12">
+        <div className="mt-20 border-t border-border pt-12">
           <div className="mb-8">
-            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.071em] text-[#171717]">
-              FAQ
-            </p>
-            <h3 className="text-2xl font-normal tracking-tight text-[#171717]">Communities FAQs</h3>
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.071em] text-fg">FAQ</p>
+            <h3 className="text-2xl font-normal tracking-tight text-fg">Communities FAQs</h3>
           </div>
           <div className="space-y-4">
             {faqs.map((faq) => (
@@ -264,8 +262,8 @@ export default function CommunitiesPage() {
                 className="rounded-[6px] bg-white p-6"
                 style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
               >
-                <h4 className="mb-2 text-base font-medium text-[#171717]">{faq.q}</h4>
-                <p className="text-sm leading-relaxed text-[#4d4d4d]">{faq.a}</p>
+                <h4 className="mb-2 text-base font-medium text-fg">{faq.q}</h4>
+                <p className="text-sm leading-relaxed text-fg-2">{faq.a}</p>
               </div>
             ))}
           </div>

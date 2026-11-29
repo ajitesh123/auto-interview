@@ -18,7 +18,6 @@ import {
   Flow,
   Insight,
 } from './viz'
-import QuoteAnimation from './QuoteAnimation'
 import CTABanner from './CTABanner'
 import PracticeQuestion from './blog/PracticeQuestion'
 import KeyFacts from './blog/KeyFacts'
@@ -197,7 +196,6 @@ export const components: MDXComponents = {
   PullQuote,
   Flow,
   Insight,
-  QuoteAnimation,
   CTABanner,
   PracticeQuestion,
   KeyFacts,

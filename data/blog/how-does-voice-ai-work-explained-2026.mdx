@@ -37,8 +37,8 @@ For the whole picture, with a latency budget that adds up and a cost-per-minute 
 
 To understand how Voice AI operates in production, we must track the exact millisecond lifecycle of a single conversational turn over a live telephone connection.
 
-```\text
-The Millisecond Turnaround Lifecycle of Modern Voice AI (TTGE Engine):
+```text
+The Millisecond Turnaround Lifecycle of Modern Voice AI:
 
 [User Finishes Speaking: t = 0ms]
                │
@@ -55,7 +55,7 @@ The Millisecond Turnaround Lifecycle of Modern Voice AI (TTGE Engine):
 [150ms - 190ms]: State Space Model (SSM) Synthesizes First Audio Chunk (TTFA = 40ms)
                │
                ▼
-[190ms - 220ms]: RTP Packet Ingress \to Caller Phone via Regional SIP Trunk (asia-south1)
+[190ms - 220ms]: RTP Packet Ingress to Caller Phone via Regional SIP Trunk (asia-south1)
                │
                ▼
 [Caller Hears AI Response: Total Elapsed Latency = 220ms (Human-Grade Rhythm)]
@@ -69,7 +69,7 @@ Every millisecond counts. If any single component in the pipeline delays executi
 
 The voice conversation begins when physical soundwaves strike the caller's telephone microphone, generating an analog electrical voltage.
 
-```\text
+```text
 Acoustic Ingestion & VAD Frame Classification:
 
 Microphone Diaphragm ──► 16kHz PCM Sampling (16-bit) ──► 30ms Audio Frames
@@ -78,7 +78,7 @@ Microphone Diaphragm ──► 16kHz PCM Sampling (16-bit) ──► 30ms Audio 
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Silero Neural VAD / Energy Threshold Filter                            │
 │ - Calculates Frame Root-Mean-Square (RMS) Energy & Speech Probability  │
-│ - Detects Speech Onset within 15ms | Detects Speech Endpoint \in 30ms   │
+│ - Detects Speech Onset within 15ms | Detects Speech Endpoint in 30ms   │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -126,7 +126,7 @@ This mathematical regularization forces the Conformer neural encoder to learn re
 
 Once speech frames are detected, the audio stream is passed to an acoustic neural encoder.
 
-```\text
+```text
 The Streaming Automatic Speech Recognition Pipeline:
 
 Streaming Audio Frame (16kHz PCM)
@@ -146,7 +146,7 @@ Streaming Audio Frame (16kHz PCM)
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 3. Connectionist Temporal Classification (CTC) Streaming Decoder       │
-│    - Emits partial \text tokens every 40ms \to 60ms                      │
+│    - Emits partial \text tokens every 40ms to 60ms                      │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -160,7 +160,7 @@ They emit **streaming partial transcripts** every **40ms to 60ms**, allowing the
 
 To train acoustic neural networks to map continuous audio spectrograms to discrete text tokens without manual time-alignment, speech scientists deploy specialized loss functions.
 
-```\text
+```text
 The Acoustic Alignment Decision Lattice:
 
 Audio Frames T = (t_1, t_2, ..., t_T)
@@ -199,7 +199,7 @@ In streaming applications, CTC decoders achieve **under 60ms latency** by elimin
 
 The streaming text tokens enter the cognitive reasoning core: a high-throughput Small Language Model (SLM) optimized for voice inference (such as **GPT-4o mini** or **Claude 3.5 Haiku**).
 
-```\text
+```text
 Cognitive Reasoning and Real-Time Tool Execution:
 
 Partial Text Stream: "Can I book a demo for Friday at 2 PM?"
@@ -213,13 +213,13 @@ Partial Text Stream: "Can I book a demo for Friday at 2 PM?"
                                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Dynamic Tool Calling (REST API Webhook Execution)                   │
-│    - Checks Google Calendar / CRM availability \in 45ms                 │
+│    - Checks Google Calendar / CRM availability in 45ms                 │
 └────────────────────────────────────────────────────────────────────────┘
                                    │
                                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 3. Speculative Token Streaming                                         │
-│    - Streams first generated response words directly \to voice vocoder  │
+│    - Streams first generated response words directly to voice vocoder  │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -237,7 +237,7 @@ Language models maintain low Time-to-First-Token (TTFT) through three critical e
 
 As soon as the language model generates its first few words, the Text-to-Speech engine begins synthesizing speech waveforms.
 
-```\text
+```text
 Neural Speech Synthesis Pipeline:
 
 LLM Text Tokens: "I have confirmed your demo for Friday at 2:00 PM."
@@ -257,7 +257,7 @@ LLM Text Tokens: "I have confirmed your demo for Friday at 2:00 PM."
                                 ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 3. HiFi-GAN Neural Vocoder (24kHz Audio Waveform Output)               │
-│    - Emits first audio packet \in under 40ms Time-to-First-Audio (TTFA)      │
+│    - Emits first audio packet in under 40ms Time-to-First-Audio (TTFA)      │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -269,7 +269,7 @@ Traditional diffusion-based speech models required **350ms to 600ms** to generat
 
 Transmitting high-fidelity audio over the public internet requires navigating the constraints of the User Datagram Protocol (UDP).
 
-```\text
+```text
 The Low-Latency WebRTC Audio Streaming Architecture:
 
 [WebRTC Client Application (Browser / Mobile App)]
@@ -284,11 +284,11 @@ The Low-Latency WebRTC Audio Streaming Architecture:
                         ▼ (De-jittered Linear PCM Stream)
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. High-Throughput Neural Voice Worker (NVIDIA L40S / H100 GPU)        │
-│    - Sub-200ms Unified Voice Inference Core (TTGE Engine)              │
+│    - Native Voice-to-Voice Model (e.g. Gemini Live, GPT Realtime)      │
 └────────────────────────────────────────────────────────────────────────┘
                         │
                         ▼ (Synthesized 24kHz Linear PCM Audio Stream)
-[Audio Egress RTP Packetization] ──► [WebRTC Output Stream \to User]
+[Audio Egress RTP Packetization] ──► [WebRTC Output Stream to User]
 ```
 
 ### Packet Loss Concealment (PLC) and Clock Drift
@@ -307,7 +307,7 @@ This linear predictive coding (LPC) interpolation prevents audible pops and sile
 
 Converting 2D Mel-spectrograms into 1D linear audio waveforms requires a high-fidelity **neural vocoder**.
 
-```\text
+```text
 HiFi-GAN Adversarial Vocoder Architecture:
 
 Mel-Spectrogram Input ──► [Generator: Transposed Convolutions + Multi-Receptive Field Fusion]
@@ -339,7 +339,7 @@ This adversarial formulation enables the vocoder to synthesize studio-grade 24kH
 
 The hallmark of true human-like conversation is the ability to handle interruptions naturally.
 
-```\text
+```text
 Full-Duplex Interruption Architecture:
 
 [AI Voice Agent Speaking Audio Output via Speaker/Phone Line]
@@ -357,8 +357,8 @@ Full-Duplex Interruption Architecture:
                              ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 2. Instant Barge-In Execution Loop (under 40ms)                             │
-│    - Clears outgoing audio playback buffer \in under 20ms                    │
-│    - Cancels in-flight LLM generation \in under 15ms                         │
+│    - Clears outgoing audio playback buffer in under 20ms                    │
+│    - Cancels in-flight LLM generation in under 15ms                         │
 │    - Routes new user speech into ASR pipeline immediately              │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -371,7 +371,7 @@ When an interruption occurs, the agent does not finish its canned sentence; it i
 
 Understanding the physics and computational complexity of the voice pipeline requires exploring its governing mathematical equations:
 
-```\text
+```text
 The Core Pipeline Mathematical Equations:
 
 1. End-to-End Latency Compounding Summation:
@@ -394,7 +394,7 @@ $$
 
 In unoptimized systems, if $\tau_{\text{VAD}} = 200\text{ms}$, $\tau_{\text{ASR}} = 300\text{ms}$, $\tau_{\text{LLM}} = 500\text{ms}$, $\tau_{\text{TTS}} = 300\text{ms}$, and network transit $\tau_{\text{SIP}} = 80\text{ms}$, total delay reaches **1,460ms**, leading to immediate caller frustration.
 
-In optimized streaming engines (like Tough Tongue AI), streaming concurrency collapses these steps into overlapping parallel executions, driving $\tau_{\text{total}} less than  200\text{ms}$.
+In optimized streaming engines, streaming concurrency collapses these steps into overlapping parallel executions, driving $\tau_{\text{total}} less than  200\text{ms}$.
 
 ---
 
@@ -415,9 +415,9 @@ Combined with **PagedAttention** (which partitions key-value caches into non-con
 
 ### Residual Vector Quantization (RVQ) in Native Voice-to-Voice Models
 
-In native Voice-to-Voice (V2V) models (such as Tough Tongue AI TTGE and Gemini Live), speech is tokenized directly using **Neural Audio Codecs (RVQ-VAE)**.
+In native Voice-to-Voice (V2V) models (such as Gemini Live and GPT Realtime), speech is tokenized directly using **Neural Audio Codecs (RVQ-VAE)**.
 
-```\text
+```text
 Residual Vector Quantization (RVQ) Multi-Codebook Hierarchy:
 
 Continuous Audio Embedding z
@@ -447,7 +447,7 @@ This multi-scale quantization enables multimodal transformers to process continu
 
 Enterprise architects in 2026 must evaluate two primary architectural paradigms:
 
-```\text
+```text
 The Architecture Comparison:
 
 1. Cascaded Architecture (Modular / Decoupled):
@@ -457,7 +457,7 @@ The Architecture Comparison:
    - Limitation: Discards emotional prosody and pitch inflection during \text conversion.
 
 2. Native Voice-to-Voice Architecture (Unified / End-to-End):
-   Audio ──► [Continuous Audio Latent Transformer (TTGE / Gemini Live)] ──► Audio
+   Audio ──► [Continuous Audio Latent Transformer (Gemini Live / GPT Realtime)] ──► Audio
    - End-to-End Latency: under 200ms
    - Benefit: 100% native emotional resonance, laughs, whispers, and accent fidelity.
    - Limitation: Unified model coupling.
@@ -469,7 +469,7 @@ By operating directly in this quantized audio latent domain, modern speech found
 
 ## 9. 25-Point Systems Architecture & Provider Comparison Matrix
 
-| Component / Layer               | Traditional IVR Bot              | Standard Cascaded Pipeline  | High-Performance Cascaded   | Native Voice-to-Voice (TTGE)            |
+| Component / Layer               | Traditional IVR Bot              | Standard Cascaded Pipeline  | High-Performance Cascaded   | Native Voice-to-Voice                   |
 | ------------------------------- | -------------------------------- | --------------------------- | --------------------------- | --------------------------------------- |
 | **Voice Activity Detection**    | Static Silence Timer (800ms)     | Energy Threshold VAD        | Silero Neural VAD (30ms)    | **Continuous Latent Gating (&lt;15ms)** |
 | **ASR Speech Recognition**      | VoiceXML Grammars                | Whisper Batch (1,200ms)     | Deepgram Nova-3 (120ms)     | **Unified Audio Encoder**               |
@@ -480,8 +480,8 @@ By operating directly in this quantized audio latent domain, modern speech found
 | **Emotional Intonation**        | Flat Pre-recorded audio          | Flat Synthetic Pitch        | SSML Prosody Tagging        | **100% Native Empathy & Tone**          |
 | **Multilingual Code-Switching** | Fails on language mix            | High Phonetic Errors        | Partial Hinglish Support    | **Native Multilingual & Accents**       |
 | **Real-Time CRM Tool Calling**  | Rigid DB queries                 | Sync REST APIs              | Async Function Calling      | **Native Multi-Tool Webhooks**          |
-| **Carrier Telephony Protocol**  | Copper T1 / PRI                  | SIP Trunking                | SIP & WebRTC Media Relay    | **Regional Carrier SIP (asia-south1)**  |
-| **All-In Cost per Minute**      | **\$0.015 / min** (Telecom only) | **\$0.250 - \$0.500 / min** | **\$0.084 - \$0.140 / min** | **₹3.50 / min (\$0.042/min flat)**      |
+| **Carrier Telephony Protocol**  | Copper T1 / PRI                  | SIP Trunking                | SIP & WebRTC Media Relay    | **Carrier SIP Trunking**                |
+| **All-In Cost per Minute**      | **\$0.015 / min** (Telecom only) | **\$0.250 - \$0.500 / min** | **\$0.084 - \$0.140 / min** | Varies by provider                      |
 
 ---
 
@@ -505,7 +505,7 @@ class ProductionVoiceAIPipeline:
 
     async def simulate_streaming_asr(self, audio_stream: AsyncGenerator[bytes, None]) -> AsyncGenerator[str, None]:
         # Emits partial transcript tokens every 50ms
-        async for chunk \in audio_stream:
+        async for chunk in audio_stream:
             await asyncio.sleep(0.05) # 50ms ASR frame decoding
             yield "Customer asks about appointment availability for Friday"
 
@@ -513,14 +513,14 @@ class ProductionVoiceAIPipeline:
         # Streams generated response tokens with 70ms TTFT
         tokens = ["I ", "have ", "openings ", "this ", "Friday ", "at ", "2:00 PM."]
         await asyncio.sleep(0.07) # 70ms TTFT
-        for token \in tokens:
+        for token in tokens:
             yield token
             await asyncio.sleep(0.02) # 20ms inter-token latency
 
     async def synthesize_ssm_audio(self, \text_token_stream: AsyncGenerator[str, None]) -> AsyncGenerator[bytes, None]:
         # Synthesizes linear PCM audio chunks using State Space Model (under 40ms TTFA)
         await asyncio.sleep(0.04) # 40ms TTFA
-        async for token \in \text_token_stream:
+        async for token in \text_token_stream:
             # Emits 20ms linear PCM audio chunk
             yield b"\x00\x01\x02\x03" * 80
 
@@ -559,19 +559,14 @@ Yes. Voice AI models execute real-time REST API webhooks (function calling) to d
 **What is the difference between TTS and Neural Vocoders?**
 The acoustic Text-to-Speech (TTS) model converts text into intermediate frequency spectrograms. The **neural vocoder** (such as HiFi-GAN) synthesizes those spectrograms into audible soundwaves.
 
-**How does Tough Tongue AI achieve sub-200ms turnaround latency?**
-Tough Tongue AI combines native Voice-to-Voice neural architecture with localized carrier SIP trunks in `asia-south1`, eliminating intermediate text serialization and cross-continental network lag.
-
 **What is the cost per minute for running production Voice AI?**
-Tough Tongue AI provides enterprise voice-to-voice calling infrastructure for **₹3.50 per minute** (**\$0.042/min** all-inclusive), delivering over **75% in operational savings** compared to human call centers.
+It varies by provider and architecture: add up STT, LLM, TTS and telephony per-minute rates for a cascade, or compare all-in per-minute pricing for a managed platform, using your own call volumes and durations.
 
 **How long does it take to deploy a production voice agent?**
-Using Tough Tongue AI, businesses can build, test, and deploy enterprise-ready voice agents in **&lt;2 minutes** via straightforward web dashboard configuration.
+A managed platform configured through a web dashboard is usually far faster to launch than a custom cascade you assemble and host yourself.
 
 ---
 
-## Experience Sub-200ms Voice AI with Tough Tongue AI
+## Try Tough Tongue AI
 
-Build enterprise-grade voice agents that talk with biological human cadence. Tough Tongue AI provides carrier-grade voice-to-voice infrastructure with sub-**200ms** turnaround latency, native CRM integrations, and all-inclusive pricing at **₹3.50 per minute**.
-
-[Deploy Your Voice Agent on Tough Tongue AI](https://www.autointerviewai.com)
+Tough Tongue AI (our product) runs AI voice agents for phone calls and meetings, and AI sales roleplays for training. [Learn more about Tough Tongue AI](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=how-does-voice-ai-work-explained-2026).

@@ -98,7 +98,7 @@ class AnsweringMachineDetector:
 
     def detect_beep_tone(self, pcm_data: bytes, sample_rate: int = 16000) -> bool:
         """
-        Uses Fast Fourier Transform (FFT) \to detect 1000Hz voicemail beep tones.
+        Uses Fast Fourier Transform (FFT) to detect 1000Hz voicemail beep tones.
         """
         samples = np.frombuffer(pcm_data, dtype=np.int16)
         if len(samples) less than  512:
