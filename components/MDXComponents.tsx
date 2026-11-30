@@ -108,6 +108,16 @@ import SalesTrainingRoiCalculator from './blog/SalesTrainingRoiCalculator'
 import AiSdrVsHumanCalculator from './blog/AiSdrVsHumanCalculator'
 import SdrRampCalculator from './blog/SdrRampCalculator'
 import HindiVoicePicker from './blog/HindiVoicePicker'
+import VoiceLatencyCalculator from './blog/VoiceLatencyCalculator'
+import {
+  VoiceLatencyStats,
+  VoiceLatencyHumanGaps,
+  VoiceLatencyBudgetTable,
+  VoiceLatencyTurnDefaults,
+  VoiceLatencyMeasured,
+  VoiceLatencyS2S,
+  VoiceLatencyMeasureFlow,
+} from './blog/VoiceLatencyFigures'
 import {
   HindiVoiceStats,
   HindiVoiceLangMatrix,
@@ -218,6 +228,14 @@ export const components: MDXComponents = {
   AiSdrVsHumanCalculator,
   SdrRampCalculator,
   HindiVoicePicker,
+  VoiceLatencyCalculator,
+  VoiceLatencyStats,
+  VoiceLatencyHumanGaps,
+  VoiceLatencyBudgetTable,
+  VoiceLatencyTurnDefaults,
+  VoiceLatencyMeasured,
+  VoiceLatencyS2S,
+  VoiceLatencyMeasureFlow,
   HindiVoiceStats,
   HindiVoiceLangMatrix,
   HindiVoiceAccuracy,

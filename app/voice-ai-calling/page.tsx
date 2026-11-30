@@ -592,7 +592,7 @@ export default function VoiceAiCallingPage() {
               slugs={[
                 'solving-end-of-turn-detection-voice-ai-agent-2026',
                 'voice-activity-detection-vad-end-of-turn-tuning-2026',
-                'global-ai-calling-latency-report-us-eu-apac-2026',
+                'what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026',
                 'how-to-test-measure-ai-calling-audio-quality-latency-2026',
               ]}
             />
