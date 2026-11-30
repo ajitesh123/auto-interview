@@ -801,7 +801,7 @@ export default function NoticePeriodCalculatorPage() {
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {[
-                ['/job-offer-comparison', 'Before you resign', 'Compare the offers side by side'],
+                ['/gratuity-calculator', 'Before you resign', 'Work out your gratuity'],
                 ['/salary-negotiation', 'Before you accept', 'Ask for buyout in the offer'],
                 [
                   '/interview-prep-plan',

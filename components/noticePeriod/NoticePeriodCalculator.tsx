@@ -645,6 +645,12 @@ export default function NoticePeriodCalculator() {
                         ? `Service at your last day passes the ${i.fixedTerm ? '1-year (fixed-term)' : '5-year'} line (${fmtDate(r.gratuityLine)}).`
                         : `You complete ${i.fixedTerm ? '1 year (fixed-term)' : '5 years'} on ${fmtDate(r.gratuityLine)}: ${plural(diffDays(r.lwdWithLeave, r.gratuityLine), 'day')} after your last day${r.gratuityGapEarly ? ` (${plural(r.gratuityGapEarly, 'day')} if released early)` : ''}. Some courts count 4 years and 240 days as 5; ask HR in writing before you rely on either.`}
                     </p>
+                    <a
+                      href="/gratuity-calculator"
+                      className="mt-2 inline-block text-small font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal"
+                    >
+                      Work out the amount on the new wage rule
+                    </a>
                   </>
                 ) : (
                   <p className="mt-2 text-small text-fg-2">

@@ -161,6 +161,12 @@ const STAGES: Stage[] = [
         tag: 'Switching jobs',
       },
       {
+        href: '/gratuity-calculator',
+        title: 'Gratuity calculator',
+        body: 'Gratuity on the Labour Code wage rule vs basic + DA, fixed-term pay after 1 year, the tax-free part and a claim email.',
+        tag: 'Switching jobs',
+      },
+      {
         href: '/star-method',
         title: 'STAR answer builder',
         body: 'Write a "tell me about a time" story and see how long it runs out loud.',
