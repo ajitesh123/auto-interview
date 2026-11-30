@@ -11,6 +11,7 @@ import { ROLE_CONCEPTS } from '@/data/roleConcepts'
 import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 import { ROLE_INTERVIEW_TIPS, interviewTipsPath } from '@/data/roleInterviewTips'
 import { HOME_FAQS } from './homeFaqs'
+import HeroQuestionDemo from './HeroQuestionDemo'
 
 /* Every number on this page is counted from the site's own data files at build time. */
 const HUBS = ROLE_HUB_LIST.map((hub) => {
@@ -234,35 +235,31 @@ export default function DomainHomePage() {
             </div>
           </div>
 
-          {/* Pick your role: the first action, Interview Warmup style */}
+          {/* Right column: the question bank shown working, then "pick your role" (the first
+              action, Interview Warmup style) */}
           <div className="animate-fade-rise-delay lg:col-span-5">
             <div className="rounded-2xl border border-border bg-surface p-2 shadow-e2">
-              <div className="flex items-center justify-between px-4 pb-2 pt-3">
-                <h2 className="text-small font-semibold text-fg">Pick your role</h2>
-                <span className="text-caption text-fg-3">{HUBS.length} guides</span>
+              <HeroQuestionDemo />
+              <div className="border-t border-border px-4 pb-3 pt-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-small font-semibold text-fg">Or pick your role</h2>
+                  <span className="text-caption text-fg-3">{HUBS.length} guides</span>
+                </div>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {HUBS.map((h) => (
+                    <li key={h.slug}>
+                      <Link
+                        href={`/${h.slug}`}
+                        aria-label={`${h.short} ${h.questions} questions${h.short !== h.name ? `, ${h.name}` : ''}`}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-border px-3 text-caption font-medium text-fg transition-colors duration-fast hover:border-signal hover:bg-signal-tint hover:text-signal-strong"
+                      >
+                        {h.short}
+                        <span className="tabular-nums text-fg-3">{h.questions}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="divide-y divide-border">
-                {HUBS.map((h) => (
-                  <li key={h.slug}>
-                    <Link
-                      href={`/${h.slug}`}
-                      className="group flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-4 py-2.5 text-small transition-colors duration-fast hover:bg-signal-tint"
-                    >
-                      <span className="font-medium text-fg group-hover:text-signal-strong">
-                        {h.name}
-                      </span>
-                      <span className="flex items-center gap-2 text-caption text-fg-3">
-                        <span className="whitespace-nowrap tabular-nums">
-                          {h.questions} questions
-                        </span>
-                        <span className="text-signal-strong">
-                          <Arrow />
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>

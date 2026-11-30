@@ -633,6 +633,54 @@
   }
 }
 
+/* Homepage hero question demo (components/domain/HeroQuestionDemo): radios switch panels,
+   the opened panel ticks its criteria in turn. Final state is the base style. */
+.hq-panel {
+  display: none;
+}
+.hq:has(#hq-r0:checked) .hq-p0,
+.hq:has(#hq-r1:checked) .hq-p1,
+.hq:has(#hq-r2:checked) .hq-p2 {
+  display: block;
+  animation: cta-q 320ms var(--ease-out) both;
+}
+@supports not selector(:has(*)) {
+  .hq-p0 {
+    display: block;
+  }
+}
+@keyframes hq-tick {
+  from {
+    background-color: rgb(var(--surface));
+    border-color: rgb(var(--border-strong));
+    color: transparent;
+    transform: scale(0.85);
+  }
+  to {
+    transform: none;
+  }
+}
+.hq-tick {
+  animation: hq-tick 360ms var(--ease-out) both;
+}
+@keyframes hq-seg {
+  from {
+    background-color: rgb(var(--border));
+  }
+}
+.hq-seg {
+  animation: hq-seg 360ms var(--ease-standard) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hq-tick,
+  .hq-seg,
+  .hq:has(#hq-r0:checked) .hq-p0,
+  .hq:has(#hq-r1:checked) .hq-p1,
+  .hq:has(#hq-r2:checked) .hq-p2 {
+    animation: none;
+  }
+}
+
 /* Practice loop (components/ai/MockLoopSteps): one 9 s cycle, the three bars fill in turn */
 .loop-fill {
   transform-origin: left center;

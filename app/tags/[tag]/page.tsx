@@ -7,6 +7,7 @@ import tagData from 'app/tag-data.json'
 import { genPageMetadata } from 'app/seo'
 import { Metadata } from 'next'
 import { redirect } from 'next/navigation'
+import { TAG_POSTS_PER_PAGE } from '@/lib/tagPages'
 
 export async function generateMetadata({
   params,
@@ -70,9 +71,17 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
     redirect('/blog')
   }
 
+  // Big tags (voice-ai has 170+ posts) are paginated like /blog, so the first page stays light.
+  const firstPage = filteredPosts.slice(0, TAG_POSTS_PER_PAGE)
+  const totalPages = Math.ceil(filteredPosts.length / TAG_POSTS_PER_PAGE)
+
   return (
     <ListLayout
       posts={filteredPosts}
+      initialDisplayPosts={firstPage}
+      pagination={totalPages > 1 ? { currentPage: 1, totalPages } : undefined}
+      totalCount={filteredPosts.length}
+      basePath={`tags/${targetSlug}`}
       title={title}
       activeTag={targetSlug}
       intro={`Every post tagged "${tagLabel(rawTag)}", newest first.`}

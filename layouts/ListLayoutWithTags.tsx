@@ -322,7 +322,11 @@ export default function ListLayoutWithTags({
   const newest = (initialDisplayPosts.length > 0 ? initialDisplayPosts : posts)[0]?.date
 
   const kicker = activeTag
-    ? `Topic · ${total} ${total === 1 ? 'post' : 'posts'}`
+    ? `Topic · ${total} ${total === 1 ? 'post' : 'posts'}${
+        pagination && pagination.currentPage > 1
+          ? ` · Page ${pagination.currentPage} of ${pagination.totalPages}`
+          : ''
+      }`
     : `Blog · ${total} posts${
         pagination && pagination.currentPage > 1
           ? ` · Page ${pagination.currentPage} of ${pagination.totalPages}`
