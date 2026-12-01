@@ -92,6 +92,15 @@ import {
   AtsClaimsTable,
 } from './blog/AtsCheckerFigures'
 import FreeNoteTakerFit from './blog/FreeNoteTakerFit'
+import PaidMeetingCost from './blog/PaidMeetingCost'
+import {
+  PaidMeetingStats,
+  CrmEntryFigure,
+  CoachingFigure,
+  PaidMeetingTable,
+  BuiltInTable,
+  PaidMeetingExample,
+} from './blog/PaidMeetingFigures'
 import {
   FreeNoteTakerStats,
   FreeNoteTakerCapFigure,
@@ -306,6 +315,13 @@ export const components: MDXComponents = {
   MockInterviewButton,
   MockInterviewCTA,
   FreeNoteTakerFit,
+  PaidMeetingCost,
+  PaidMeetingStats,
+  CrmEntryFigure,
+  CoachingFigure,
+  PaidMeetingTable,
+  BuiltInTable,
+  PaidMeetingExample,
   FreeNoteTakerStats,
   FreeNoteTakerCapFigure,
   FreeNoteTakerExample,

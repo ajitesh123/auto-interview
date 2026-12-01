@@ -32,6 +32,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 export const SITE_UPDATES: SiteUpdate[] = [
   {
     date: '2026-12-01',
+    kind: 'guide',
+    for: 'sales',
+    title: 'Best AI meeting assistants: 16 paid tools priced',
+    href: '/blog/best-ai-meeting-assistant-tough-tongue-ai-2026',
+    body: 'Enter your team size and needs (CRM sync, call coaching, no bot) to see each tool’s yearly cost, and what Zoom, Meet and Teams already include.',
+  },
+  {
+    date: '2026-12-01',
     kind: 'role',
     for: 'jobs',
     title: 'Management consulting interview prep',

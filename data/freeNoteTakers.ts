@@ -579,7 +579,7 @@ export const CONSENT: Rule[] = [
   },
   {
     where: 'India',
-    rule: 'Where consent is the basis, it must come with a notice and be specific and informed (DPDP Act 2023, s.5–6).',
+    rule: 'Where consent is the basis, it must come with a notice and be specific and informed (DPDP Act 2023, s.5–6); these duties phase in under the DPDP Rules notified in November 2025.',
     quote: '"free, specific, informed, unconditional and unambiguous"',
     url: 'https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf',
     label: 'DPDP Act 2023, s.6',
