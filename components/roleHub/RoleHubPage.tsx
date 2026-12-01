@@ -695,17 +695,20 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 sub={hub.hiring.intro}
               >
                 <Figure
-                  label={`New ${hub.shortName} hires · ${hub.hiring.companies.length} rows · ${hub.hiring.sourceLabel}`}
-                  title={`${/people/i.test(hires[0].name) ? `Employers with ${hires[0].name.toLowerCase()}` : hires[0].name}: the most new ${hub.shortName} hires (${hires[0].count.toLocaleString('en-US')})`}
-                  sub={`People who started in the title recently (next: ${hires
-                    .slice(1, 3)
-                    .map((c) => `${c.name} ${c.count.toLocaleString('en-US')}`)
-                    .join(', ')}).`}
-                  source={[{ label: hub.hiring.sourceLabel }]}
+                  label={`${hub.hiring.countLabel ?? `New ${hub.shortName} hires`} · ${hub.hiring.companies.length} rows · ${hub.hiring.sourceLabel}`}
+                  title={`${/people/i.test(hires[0].name) ? `Employers with ${hires[0].name.toLowerCase()}` : hires[0].name}: the most ${hub.hiring.countLabel ? hub.hiring.countLabel.toLowerCase() : `new ${hub.shortName} hires`} (${hires[0].count.toLocaleString('en-US')})`}
+                  sub={
+                    hub.hiring.figureSub ??
+                    `People who started in the title recently (next: ${hires
+                      .slice(1, 3)
+                      .map((c) => `${c.name} ${c.count.toLocaleString('en-US')}`)
+                      .join(', ')}).`
+                  }
+                  source={[{ label: hub.hiring.sourceLabel, url: hub.hiring.sourceUrl }]}
                   updated={hub.hiring.asOf}
                   note={`How we counted: ${hub.hiring.method}`}
                   table={{
-                    head: ['Employer', 'Type', 'New hires'],
+                    head: ['Employer', 'Type', hub.hiring.countLabel ?? 'New hires'],
                     rows: hub.hiring.companies.map((c) => [c.name, c.segment, c.count]),
                   }}
                   className="!my-0"
@@ -929,19 +932,22 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                     written: g.questions.filter((q) => !q.source).length,
                   }))
                   const rep = mix.reduce((a, m) => a + m.reported, 0)
+                  const anyOfficial = hub.questionGroups.some((g) =>
+                    g.questions.some((q) => q.official)
+                  )
                   const size = (m: (typeof mix)[number]) => m.reported + m.written
                   const most = Math.max(...mix.map(size))
                   const tops = mix.filter((m) => size(m) === most)
                   if (rep === 0) return null
                   return (
                     <Figure
-                      label={`Question bank · ${totalQuestions} questions · ${rep} reported by candidates`}
+                      label={`Question bank · ${totalQuestions} questions · ${rep} ${anyOfficial ? 'reported or published by firms' : 'reported by candidates'}`}
                       title={
                         tops.length === 1
                           ? `${tops[0].label} is the biggest set: ${most} of ${totalQuestions} questions`
                           : `${tops.map((t) => t.label).join(' and ')} are the biggest sets: ${most} questions each`
                       }
-                      sub="Reported questions come from candidates’ write-ups (linked on each question); practice questions are ones we wrote to cover gaps."
+                      sub={`Reported questions come from candidates’ write-ups${anyOfficial ? ' or the firms’ own practice cases' : ''} (linked on each question); practice questions are ones we wrote to cover gaps.`}
                       source={[{ label: 'Sources linked on each question below' }]}
                       updated={`Updated ${hub.lastUpdated}`}
                       table={{
@@ -1008,7 +1014,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                                 splitAsked(q.q).askedAt
                                   ? `Asked at ${splitAsked(q.q).askedAt} · via ${splitAsked(q.q).via}`
                                   : q.source
-                                    ? `Reported · ${q.source.label}`
+                                    ? `${q.official ? 'Published' : 'Reported'} · ${q.source.label}`
                                     : undefined,
                                 q.reportedAt,
                               ].filter((t): t is string => !!t)}
@@ -1016,6 +1022,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                               lookFor={q.lookFor}
                               criteria={toCriteria(q.lookFor, q.criteria)}
                               source={q.source}
+                              official={q.official}
                               defaultOpen={gi === 0 && qi === 0}
                             />
                           )

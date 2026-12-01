@@ -549,6 +549,7 @@ export function QuestionItem({
   criteria = [],
   tags = [],
   source,
+  official,
   defaultOpen,
 }: {
   slug: string
@@ -561,6 +562,8 @@ export function QuestionItem({
   tags?: string[]
   /** Where the question was reported; shown as a link under the answer. */
   source?: { label: string; url?: string }
+  /** The source is the firm's own published case */
+  official?: boolean
   defaultOpen?: boolean
 }) {
   const { store, rate, isDue } = usePractice(slug)
@@ -666,7 +669,7 @@ export function QuestionItem({
             </div>
             {source?.url && (
               <p className="mt-3 text-caption text-fg-3">
-                Reported by a candidate on{' '}
+                {official ? 'Published by the firm on' : 'Reported by a candidate on'}{' '}
                 <a
                   href={source.url}
                   target="_blank"
@@ -675,7 +678,9 @@ export function QuestionItem({
                 >
                   {source.label}
                 </a>
-                . We link the page so you can read the full account.
+                {official
+                  ? '. We link the page so you can try the full case.'
+                  : '. We link the page so you can read the full account.'}
               </p>
             )}
           </div>

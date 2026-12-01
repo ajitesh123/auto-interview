@@ -546,5 +546,57 @@
       ["Data club", "Secretary, college data club: 14 workshops, 220 members", "2020–21"],
       ["Fest", "Finance head, college fest: tracked a ₹6L budget in a shared sheet", "2019–20"]
     ]
+  },
+  "management-consultant": {
+    "education": [
+      [
+        "MBA (2025–27)",
+        "Deccan Institute of Management (fictional)",
+        "3.6 / 4.3",
+        "Consulting club"
+      ],
+      ["B.Com", "Konkan University (fictional)", "86%", "Top 2% of batch"],
+      ["Class XII", "CBSE", "94.2%", ""],
+      ["Class X", "CBSE", "95.0%", ""]
+    ],
+    "labels": [
+      ["Fill rate", "Beat plan", "Pilot"],
+      ["Sizing", "Recommendation"]
+    ],
+    "internship": [
+      "Sahyadri Dairy (fictional)",
+      "Operations Intern",
+      "May '22 – Jul '22",
+      [
+        "Cost",
+        "Mapped milk-collection routes for 18 villages; a new route plan cut transport cost 9%"
+      ]
+    ],
+    "cocurricular": [
+      ["Case comp.", "National finalist (2nd of 210 teams), cost case for a D2C brand", "2025"],
+      [
+        "Practice",
+        "45 live cases logged with feedback; firm practice cases from McKinsey, Bain and Oliver Wyman",
+        "2026"
+      ],
+      ["Teardown", "5-year margin teardown of a listed FMCG company from annual reports", "2025"]
+    ],
+    "extracurricular": [
+      ["Mentoring", "Mentor 6 first-year students preparing for guesstimate rounds", "2026"],
+      [
+        "Volunteering",
+        "Ran the inventory model for a city book bank serving 1,200 students",
+        "2022"
+      ],
+      ["Sport", "College cricket team vice-captain; inter-university quarter-finals", "2021"]
+    ],
+    "por": [
+      ["Consulting club", "Coordinator: 24 case sessions, 150 members, casebook editor", "2025–26"],
+      [
+        "Council",
+        "General Secretary, 2,400-student council; sponsorship up 40% to ₹6 lakh",
+        "2022–23"
+      ]
+    ]
   }
 }

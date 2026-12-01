@@ -9,6 +9,7 @@ import growth from './growth'
 import productManager from './product-manager'
 import strategyAndOperations from './strategy-and-operations'
 import dataAnalyst from './data-analyst'
+import managementConsultant from './management-consultant'
 
 export const ROLE_HUB_LIST: RoleHub[] = [
   aipm,
@@ -21,6 +22,7 @@ export const ROLE_HUB_LIST: RoleHub[] = [
   productManager,
   strategyAndOperations,
   dataAnalyst,
+  managementConsultant,
 ]
 
 export const ROLE_HUBS: Record<string, RoleHub> = Object.fromEntries(

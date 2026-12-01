@@ -2,7 +2,7 @@
    Source of truth: the git history of this repo (commit dates in IST). Add an entry only
    when something a visitor can use went live. No counts of users, no claims. Newest first. */
 
-export type UpdateKind = 'tool' | 'lesson' | 'guide' | 'rebuilt'
+export type UpdateKind = 'tool' | 'lesson' | 'guide' | 'rebuilt' | 'role'
 export type UpdateFor = 'jobs' | 'learn' | 'sales'
 
 export type SiteUpdate = {
@@ -20,6 +20,7 @@ export const KIND_LABEL: Record<UpdateKind, string> = {
   lesson: 'New lesson',
   guide: 'Rewritten guide',
   rebuilt: 'Rebuilt',
+  role: 'New role guide',
 }
 
 export const FOR_LABEL: Record<UpdateFor, string> = {
@@ -29,6 +30,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 }
 
 export const SITE_UPDATES: SiteUpdate[] = [
+  {
+    date: '2026-12-01',
+    kind: 'role',
+    for: 'jobs',
+    title: 'Management consulting interview prep',
+    href: '/management-consultant',
+    body: 'Practise the firms’ own cases and the questions candidates report from MBB, Big 4, Kearney and ZS, with pay by firm and a one-page CV template.',
+  },
   {
     date: '2026-11-30',
     kind: 'tool',

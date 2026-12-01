@@ -196,7 +196,7 @@ export default function WhatsNewPage() {
                           <span className="flex flex-wrap items-center gap-2">
                             <span
                               className={`inline-flex h-6 items-center rounded-full px-2.5 text-caption font-medium ${
-                                u.kind === 'tool' || u.kind === 'lesson'
+                                u.kind === 'tool' || u.kind === 'lesson' || u.kind === 'role'
                                   ? 'bg-signal-tint text-signal-ink'
                                   : 'bg-muted text-fg-2'
                               }`}

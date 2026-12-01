@@ -9,6 +9,8 @@ export interface HubQuestion {
   criteria?: string[]
   /** Where the question was reported, when it is not already written as "(Asked at X, per Y)" in `q` */
   source?: { label: string; url?: string }
+  /** true when the source is the firm's own published practice case, not a candidate report */
+  official?: boolean
   /** Month the question was reported, e.g. "Mar 2026" */
   reportedAt?: string
   /** Interview round, e.g. "Founder call", "Take-home", "Onsite" */
@@ -156,6 +158,12 @@ export interface RoleHub {
     companies: HiringCompany[]
     method: string
     sourceLabel: string
+    /** Optional link for the source line under the chart */
+    sourceUrl?: string
+    /** What the counts are (default "New hires"), e.g. "Offers" */
+    countLabel?: string
+    /** Sentence under the chart title (default: "People who started in the title recently ...") */
+    figureSub?: string
     asOf: string
   }
   questionGroups: HubQuestionGroup[]

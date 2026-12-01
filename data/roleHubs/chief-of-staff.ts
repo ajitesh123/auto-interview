@@ -682,7 +682,7 @@ const chiefOfStaff: RoleHub = {
   related: [
     { label: 'Founder’s Office hub', href: '/founders-office' },
     { label: 'AI Product Manager hub', href: '/aipm' },
-    { label: 'Growth Manager hub', href: '/growth' },
+    { label: 'Management Consultant hub', href: '/management-consultant' },
     { label: 'Strategy & Operations hub', href: '/strategy-and-operations' },
   ],
   faqs: [

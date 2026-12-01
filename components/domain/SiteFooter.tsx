@@ -38,6 +38,7 @@ export const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: '/founders-office', label: "Founder's Office" },
       { href: '/chief-of-staff', label: 'Chief of Staff' },
       { href: '/strategy-and-operations', label: 'Strategy & Operations' },
+      { href: '/management-consultant', label: 'Management Consultant' },
     ],
   },
   {
