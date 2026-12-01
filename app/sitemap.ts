@@ -209,6 +209,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'why-should-we-hire-you',
     'notice-period-calculator',
     'gratuity-calculator',
+    'whats-new',
     'linkedin-headline-checker',
     'ats-resume-checker',
     'find-jobs',

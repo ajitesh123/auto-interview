@@ -87,6 +87,7 @@ export const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: 'Company',
     links: [
       { href: '/about', label: 'About' },
+      { href: '/whats-new', label: "What's new" },
       { href: '/contact-policy', label: 'Contact' },
       { href: '/privacy-policy', label: 'Privacy policy' },
       { href: '/terms-conditions', label: 'Terms & conditions' },

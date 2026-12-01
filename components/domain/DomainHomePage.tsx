@@ -12,6 +12,7 @@ import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 import { ROLE_INTERVIEW_TIPS, interviewTipsPath } from '@/data/roleInterviewTips'
 import { HOME_FAQS } from './homeFaqs'
 import HeroQuestionDemo from './HeroQuestionDemo'
+import { FOR_LABEL, KIND_LABEL, SITE_UPDATES, formatUpdateDate } from '@/data/whatsNew'
 
 /* Every number on this page is counted from the site's own data files at build time. */
 const HUBS = ROLE_HUB_LIST.map((hub) => {
@@ -157,6 +158,10 @@ const TOOLS = [
     body: 'Write it part by part, in the right format for email, PDF or a Naukri box, with 10 checks.',
   },
 ]
+
+/* The three newest tools, lessons or guides for job seekers and learners (rebuilds and sales
+   guides are left to /whats-new; sales has its own section below). */
+const RECENT = SITE_UPDATES.filter((u) => u.kind !== 'rebuilt' && u.for !== 'sales').slice(0, 3)
 
 const SALES = [
   {
@@ -387,6 +392,50 @@ export default function DomainHomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ===== RECENTLY SHIPPED (from data/whatsNew.ts) ===== */}
+      <section aria-labelledby="new-title" className="border-t border-border py-16 md:py-20">
+        <div className={container}>
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className={kicker}>
+                New on the site · {SITE_UPDATES.length} additions since{' '}
+                {formatUpdateDate(SITE_UPDATES[SITE_UPDATES.length - 1].date)}
+              </p>
+              <h2 id="new-title" className="mt-3 text-h2 font-semibold text-fg">
+                Recently added
+              </h2>
+            </div>
+            <Link
+              href="/whats-new"
+              className="group inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong"
+            >
+              Everything that&rsquo;s new <Arrow />
+            </Link>
+          </div>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            {RECENT.map((u) => (
+              <li key={u.href} className="flex">
+                <Link href={u.href} className={`${card} flex w-full flex-col p-5 md:p-6`}>
+                  <span className="flex items-center gap-2 font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+                    <time dateTime={u.date}>{formatUpdateDate(u.date)}</time>
+                    <span aria-hidden="true">·</span>
+                    {KIND_LABEL[u.kind]}
+                  </span>
+                  <span className="mt-3 flex items-start justify-between gap-3 text-h4 font-semibold text-fg group-hover:text-signal-strong">
+                    {u.title}
+                    <span className="pt-1 text-signal-strong">
+                      <Arrow />
+                    </span>
+                  </span>
+                  <span className="mt-2 text-small text-fg-2">{u.body}</span>
+                  <span className="mt-auto pt-4 text-caption text-fg-3">{FOR_LABEL[u.for]}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

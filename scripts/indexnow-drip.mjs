@@ -115,6 +115,8 @@ function toUrls(files) {
   each(/^data\/coverLetterBuilder\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/cover-letter`, t))
   // Notice period calculator: data/noticePeriod/* -> /notice-period-calculator
   each(/^data\/noticePeriod\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/notice-period-calculator`, t))
+  // What's new log: data/whatsNew.ts -> /whats-new
+  each(/^data\/whatsNew\.ts$/, (m, t) => add(`${ORIGIN}/whats-new`, t))
   // Gratuity calculator: data/gratuity/* -> /gratuity-calculator
   each(/^data\/gratuity\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/gratuity-calculator`, t))
   // Why should we hire you builder: data/wswhy/* -> /why-should-we-hire-you

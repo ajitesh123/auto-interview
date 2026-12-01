@@ -14,6 +14,11 @@ import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
 
+/* Many older posts name a cover image that was never added to /public. Use an image only when
+   the file exists, for the hero, the share card (og/twitter) and the BlogPosting schema. */
+const heroExists = (src?: string) =>
+  !!src && (/^https?:\/\//.test(src) || fs.existsSync(path.join(process.cwd(), 'public', src)))
+
 const defaultLayout = 'PostLayout'
 const layouts = {
   PostLayout,
@@ -43,7 +48,10 @@ export async function generateMetadata({
   const authors = authorDetails.map((author) => author.name)
   let imageList = [siteMetadata.socialBanner]
   if (post.images) {
-    imageList = typeof post.images === 'string' ? [post.images] : post.images
+    const own = (typeof post.images === 'string' ? [post.images] : post.images).filter((img) =>
+      heroExists(img)
+    )
+    if (own.length) imageList = own
   }
   const ogImages = imageList.map((img) => {
     return {
@@ -119,8 +127,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   const mainContent = coreContent(post)
   // Show a hero image only when the file exists: many older posts point to images that were
   // never added, which rendered as a large broken box at the top of the post.
-  const heroExists = (src?: string) =>
-    !!src && (/^https?:\/\//.test(src) || fs.existsSync(path.join(process.cwd(), 'public', src)))
   const imgs = mainContent.images as unknown
   mainContent.images = (Array.isArray(imgs) ? imgs : imgs ? [imgs] : []).filter((src: string) =>
     heroExists(src)
@@ -183,10 +189,28 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
       datePublished: post.date,
       dateModified: post.lastmod || post.date,
       description: post.summary,
-      image: post.images?.[0] ?? siteMetadata.socialBanner,
+      image: (mainContent.images as string[] | undefined)?.[0] ?? siteMetadata.socialBanner,
       url: `${siteMetadata.siteUrl}/${post.path}`,
     }
     nodes.unshift(articleNode)
+  }
+  {
+    // Keep only images whose file exists; make relative paths absolute; fall back to the banner.
+    const toUrl = (v: unknown): string | undefined =>
+      typeof v === 'string'
+        ? v
+        : v && typeof v === 'object' && typeof (v as { url?: unknown }).url === 'string'
+          ? ((v as { url: string }).url as string)
+          : undefined
+    const raw = articleNode['image']
+    const list = (Array.isArray(raw) ? raw : raw ? [raw] : [])
+      .map(toUrl)
+      .filter(Boolean) as string[]
+    const ok = list
+      .map((u) => u.replace(siteMetadata.siteUrl, '').split('?')[0])
+      .filter((u) => heroExists(u))
+      .map((u) => (/^https?:\/\//.test(u) ? u : siteMetadata.siteUrl + u))
+    articleNode['image'] = ok[0] ?? siteMetadata.siteUrl + siteMetadata.socialBanner
   }
   articleNode['author'] = enhancedAuthors
   const citations = extractCitations(post.body.raw)

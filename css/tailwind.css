@@ -855,3 +855,14 @@
     display: none;
   }
 }
+
+/* /whats-new: CSS-only audience filter. Radios in .wn hide the other audiences' rows and any
+   day left empty. Without :has() every row shows. */
+.wn:has(#wn-jobs:checked) .wn-item:not([data-for='jobs']),
+.wn:has(#wn-learn:checked) .wn-item:not([data-for='learn']),
+.wn:has(#wn-sales:checked) .wn-item:not([data-for='sales']),
+.wn:has(#wn-jobs:checked) .wn-day:not(:has([data-for='jobs'])),
+.wn:has(#wn-learn:checked) .wn-day:not(:has([data-for='learn'])),
+.wn:has(#wn-sales:checked) .wn-day:not(:has([data-for='sales'])) {
+  display: none;
+}

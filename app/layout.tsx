@@ -9,6 +9,7 @@ import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import SectionContainer from '@/components/SectionContainer'
 import siteMetadata from '@/data/siteMetadata'
+import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import { ThemeProviders } from './theme-providers'
 import { Metadata } from 'next'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/react'
@@ -187,26 +188,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@type': 'WebSite',
               '@id': 'https://www.autointerviewai.com/#website',
               name: 'Auto Interview AI',
-              alternateName: [
-                'Tough Tongue AI',
-                'Autointerviewai',
-                'Auto Interview AI Platform',
-                'AI Sales Roleplay & Career Intelligence',
-              ],
+              alternateName: ['Autointerviewai', 'autointerviewai.com'],
               url: 'https://www.autointerviewai.com/',
               publisher: {
                 '@id': 'https://www.autointerviewai.com/#organization',
               },
-              description:
-                'Auto Interview AI & Tough Tongue AI — Enterprise Voice AI Calling, B2B Sales Objection Simulator, Automated SDR Onboarding, and Executive Career Intelligence across USA, India, and Global Markets.',
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: {
-                  '@type': 'EntryPoint',
-                  urlTemplate: 'https://www.autointerviewai.com/blog?q={search_term_string}',
-                },
-                'query-input': 'required name=search_term_string',
-              },
+              description: `Free interview prep: reported interview questions for ${ROLE_HUB_LIST.length} roles, salary data, one-page CV templates, Learn AI lessons, free job-search tools and a free AI mock interview by Tough Tongue AI. Plus guides on voice AI and AI sales training.`,
             }),
           }}
         />
@@ -240,7 +227,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 availableLanguage: ['English', 'Hindi'],
               },
               description:
-                'Global leader in Voice AI calling systems, B2B sales roleplay simulation, real-time cold call objection handling, and automated SDR ramp readiness.',
+                'Auto Interview AI is the free interview-prep, learning and blog site of Tough Tongue AI, which makes AI voice agents for calls and meetings and AI sales roleplay for training teams.',
               areaServed: [
                 { '@type': 'Country', name: 'United States' },
                 { '@type': 'Country', name: 'India' },
@@ -254,16 +241,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 'Cold Calling Practice',
                 'Objection Handling Simulation',
                 'MEDDPICC Sales Methodology',
-                'USA TCPA Compliance',
-                'India TRAI DLT & DPDP Compliance',
                 'Applicant Tracking Systems',
                 'Interview Preparation',
-              ],
-              sameAs: [
-                'https://www.linkedin.com/in/ajiteshnandan/',
-                'https://x.com/ajiteshleo',
-                'https://github.com/ajitesh123',
-                'https://www.youtube.com/@ajiteshleo',
               ],
             }),
           }}
@@ -279,31 +258,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@id': 'https://www.autointerviewai.com/#software',
               name: 'Auto Interview AI & Tough Tongue AI',
               alternateName: ['Tough Tongue AI', 'Autointerviewai', 'AI Sales Roleplay Platform'],
-              operatingSystem: 'Web, iOS, Android',
+              operatingSystem: 'Web',
               applicationCategory: 'BusinessApplication',
               applicationSubCategory: 'SalesTrainingSoftware, CommunicationSoftware',
               url: 'https://www.autointerviewai.com/',
               image: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
               description:
-                'Real-time Voice AI calling simulator, cold call objection handling sandbox, automated SDR onboarding certification, and ATS career tools.',
+                'Voice AI roleplay for practising interviews and sales calls (Tough Tongue AI), plus free in-browser career tools: resume keyword and ATS checks, answer builders, salary and notice-period calculators.',
               author: {
                 '@id': 'https://www.autointerviewai.com/#organization',
               },
               featureList: [
-                'Real-time voice sales roleplay',
-                'A.D.D. objection handling framework (Acknowledge, Deflect, Differentiate)',
-                'Automated SDR onboarding and live outbound dial gating',
-                'MEDDPICC, BANT, and Challenger sales rubric scoring',
-                'USA TCPA / STIR-SHAKEN and India TRAI DLT / DPDP compliance',
-                'One-page CV and resume templates',
-                'Programmatic interview questions library and behavioral answer playbooks',
+                'Voice mock interviews and sales call roleplay (Tough Tongue AI)',
+                `Reported interview questions with model answers for ${ROLE_HUB_LIST.length} roles`,
+                'One-page CV and resume Word templates',
+                'Free resume keyword checker and ATS resume checker',
+                'Free answer builders: tell me about yourself, why should we hire you, STAR',
+                'Free salary, notice period and gratuity calculators',
               ],
               offers: {
                 '@type': 'Offer',
                 price: '0',
                 priceCurrency: 'USD',
-                description:
-                  'Free interactive practice tier with transparent SaaS pricing for enterprise teams.',
+                description: 'Free to start; the career tools on this site are free.',
                 seller: {
                   '@id': 'https://www.autointerviewai.com/#organization',
                 },
@@ -321,12 +298,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@type': 'Person',
               '@id': 'https://www.autointerviewai.com/#founder',
               name: 'Ajitesh Abhishek',
-              jobTitle: 'Founder & Lead AI Architect (Ex-Google PM)',
+              jobTitle: 'Founder',
               worksFor: {
                 '@id': 'https://www.autointerviewai.com/#organization',
               },
               description:
-                'Founder of Auto Interview AI & Tough Tongue AI. Former Google Product Manager, IIT Delhi and Kellogg School of Management alumnus. Expert in Voice AI latency, conversational intelligence, B2B sales enablement, and career automation.',
+                'Founder of Auto Interview AI & Tough Tongue AI. Former Product Manager at Google Cloud; studied engineering at IIT Delhi and an MBA at the Kellogg School of Management.',
               url: 'https://www.autointerviewai.com/about',
               image: 'https://www.autointerviewai.com/static/images/avatar.png',
               sameAs: [
