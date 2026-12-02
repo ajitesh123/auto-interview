@@ -1,6 +1,6 @@
 import Link from 'next/link'
+import type React from 'react'
 import DomainLayout from './DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import { ROLE_HUB_LIST, ROLE_HUBS } from '@/data/roleHubs'
 import { LESSONS, TRACKS, TOTAL_MINUTES } from '@/data/learnAi'
@@ -11,8 +11,7 @@ import { ROLE_CONCEPTS } from '@/data/roleConcepts'
 import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 import { ROLE_INTERVIEW_TIPS, interviewTipsPath } from '@/data/roleInterviewTips'
 import { HOME_FAQS } from './homeFaqs'
-import PracticeDeck from '@/components/lessonCards/PracticeDeck'
-import { deckFor } from '@/components/lessonCards/deck'
+import HomeLessonHero from './HomeLessonHero'
 import { reportedSummary } from '@/components/roleHub/questionUtils'
 import { FOR_LABEL, KIND_LABEL, SITE_UPDATES, formatUpdateDate } from '@/data/whatsNew'
 
@@ -45,15 +44,6 @@ const firmList = (firms: string[]) =>
   firms.length <= 1
     ? firms.join('')
     : `${firms.slice(0, -1).join(', ')} and ${firms[firms.length - 1]}`
-/* Homepage deck: two real cards each from four popular roles, interleaved. */
-const HOME_DECK = (() => {
-  const decks = ['aipm', 'founders-office', 'data-analyst', 'product-manager'].map((slug) =>
-    ROLE_HUBS[slug] ? deckFor(ROLE_HUBS[slug], 2, true) : []
-  )
-  const out: ReturnType<typeof deckFor> = []
-  for (let k = 0; k < 2; k++) for (const d of decks) if (d[k]) out.push(d[k])
-  return out
-})()
 const LEARN_HOURS = Math.round(TOTAL_MINUTES / 60)
 
 /* The questions cycling in the closing mock-interview panel: the shortest real question
@@ -66,9 +56,9 @@ const CTA_QUESTIONS = ['ai-engineer', 'aipm', 'strategy-and-operations', 'fde']
   .filter((q): q is string => Boolean(q))
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong'
+const kicker = 'text-small font-semibold text-signal-strong'
 const card =
-  'group relative rounded-xl border border-border bg-surface transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2'
+  'group relative rounded-3xl bg-surface ring-1 ring-border transition-[transform,box-shadow] duration-base ease-out hover:-translate-y-1 hover:shadow-lift'
 
 const STEPS = [
   {
@@ -224,125 +214,58 @@ function Arrow() {
 export default function DomainHomePage() {
   return (
     <DomainLayout currentPath="/">
-      {/* ===== HERO: answer + the one CTA on the left, "pick your role" on the right ===== */}
-      <section className="border-b border-border">
-        <div className={`${container} grid gap-10 py-12 md:py-20 lg:grid-cols-12 lg:gap-12`}>
-          <div className="lg:col-span-7 lg:pt-6">
-            <p className={`animate-fade-rise ${kicker}`}>
-              Free · No sign-up to read · Updated December 2026
-            </p>
-            <h1 className="animate-fade-rise mt-4 max-w-[14ch] text-[clamp(2.5rem,1.6rem+3.6vw,4rem)] font-bold leading-[1] tracking-[-0.035em] text-fg">
-              Learn interviews by doing them.
-            </h1>
-            <p className="animate-fade-rise-delay mt-5 max-w-[46ch] text-body-lg text-fg-2">
-              Real questions for {HUBS.length} roles. Try one now, see what interviewers listen for,
-              then practise out loud with an AI interviewer.
-            </p>
-            <div className="animate-fade-rise-delay-2 mt-8 flex flex-wrap items-start gap-3">
-              <MockInterviewButton />
-              <a
-                href="#roles"
-                className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-              >
-                Find your role
-              </a>
-            </div>
-            <ul
-              aria-label="Role guides"
-              className="animate-fade-rise-delay-2 mt-8 flex max-w-xl flex-wrap gap-2"
-            >
-              {HUBS.map((h, k) => (
-                <li key={h.slug}>
-                  <Link
-                    href={`/${h.slug}`}
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-caption font-semibold transition-transform duration-fast hover:-translate-y-0.5 ${
-                      [
-                        'bg-sun-soft text-fg',
-                        'bg-signal-tint text-signal-ink',
-                        'bg-leaf-soft text-leaf-ink',
-                        'bg-surface text-fg ring-1 ring-border',
-                      ][k % 4]
-                    }`}
-                  >
-                    {h.short}
-                    <span className="tabular-nums opacity-60">{h.questions}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="animate-fade-rise-delay-2 mt-10 hidden max-w-2xl grid-cols-2 gap-x-4 gap-y-5 border-t border-border pt-6 sm:grid sm:grid-cols-4">
-              {[
-                { v: String(HUBS.length), l: 'role guides', href: '#roles' },
-                { v: String(TOTAL_QUESTIONS), l: 'questions with model answers', href: '#roles' },
-                { v: String(TOOLS.length), l: 'free tools and templates', href: '#tools-title' },
-                { v: String(LESSONS.length), l: 'Learn AI lessons', href: '/learn-ai' },
-              ].map((s) => (
-                <Link
-                  key={s.l}
-                  href={s.href}
-                  className="group flex flex-col rounded-lg transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4"
-                >
-                  <span className="text-h2 font-semibold tabular-nums text-fg transition-colors duration-fast group-hover:text-signal-strong">
-                    {s.v}
-                  </span>
-                  <span className="mt-1 text-caption text-fg-3 underline decoration-transparent underline-offset-4 transition-colors duration-fast group-hover:decoration-border-strong">
-                    {s.l}&nbsp;<span aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Right column: the question bank shown working, then "pick your role" (the first
-              action, Interview Warmup style) */}
-          <div className="animate-fade-rise-delay lg:col-span-5 lg:pt-4">
-            <PracticeDeck cards={HOME_DECK} title="Try a card" compact />
-          </div>
-        </div>
-      </section>
+      <HomeLessonHero />
 
       {/* ===== THE PATH: four things to do, each a real page ===== */}
       <section aria-labelledby="path-title" className="py-16 md:py-24">
         <div className={container}>
           <div className="max-w-2xl">
             <p className={kicker}>Your prep path · 4 steps</p>
-            <h2 id="path-title" className="mt-3 text-h2 font-semibold text-fg">
-              From job post to offer, in the order that works
+            <h2
+              id="path-title"
+              className="mt-2 text-[clamp(1.9rem,1.3rem+2vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg"
+            >
+              Four steps to the offer.
             </h2>
           </div>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s.n} className="relative">
-                <Link href={s.href} className={`${card} flex h-full flex-col p-5 md:p-6`}>
-                  <span className="flex items-center gap-3">
-                    <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-full font-mono text-caption font-semibold ${
-                        i === STEPS.length - 1
-                          ? 'bg-signal text-white'
-                          : 'bg-signal-tint text-signal-ink'
-                      }`}
-                    >
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s, i) => {
+              const tone = [
+                'bg-surface ring-1 ring-border text-fg',
+                'bg-sun text-fg',
+                'bg-leaf-soft ring-1 ring-leaf/30 text-fg',
+                'bg-signal text-white',
+              ][i % 4]
+              const tilt = ['-1.5deg', '1deg', '-1deg', '1.5deg'][i % 4]
+              return (
+                <li key={s.n}>
+                  <Link
+                    href={s.href}
+                    style={{ '--r': tilt } as React.CSSProperties}
+                    className={`group flex h-full min-h-[236px] flex-col rounded-[22px] p-6 shadow-lift transition-transform duration-base ease-out [rotate:var(--r)] hover:-translate-y-1.5 hover:[rotate:0deg] ${tone}`}
+                  >
+                    <span className="text-[2.75rem] font-bold leading-none tracking-[-0.04em] opacity-90">
                       {s.n}
                     </span>
-                    <span className="text-h4 font-semibold text-fg">{s.title}</span>
-                  </span>
-                  <span className="mt-3 flex-1 text-small text-fg-2">{s.body}</span>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong">
-                    {s.cta} <Arrow />
-                  </span>
-                </Link>
-              </li>
-            ))}
+                    <span className="mt-4 text-h3 font-bold">{s.title}</span>
+                    <span
+                      className={`mt-2 flex-1 text-small ${i === 3 ? 'text-white/85' : 'text-fg-2'}`}
+                    >
+                      {s.body}
+                    </span>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-small font-semibold">
+                      {s.cta} <Arrow />
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
           </ol>
         </div>
       </section>
 
       {/* ===== ROLE GUIDES ===== */}
-      <section
-        id="roles"
-        aria-labelledby="roles-title"
-        className="scroll-mt-24 border-t border-border bg-surface py-16 md:py-24"
-      >
+      <section id="roles" aria-labelledby="roles-title" className="scroll-mt-24 py-16 md:py-24">
         <div className={container}>
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
@@ -350,22 +273,31 @@ export default function DomainHomePage() {
                 Role guides · {HUBS.length} roles · {TOTAL_QUESTIONS} questions · {TOTAL_REPORTED}{' '}
                 {ANY_OFFICIAL ? 'reported or published' : 'reported'}
               </p>
-              <h2 id="roles-title" className="mt-3 text-h2 font-semibold text-fg">
-                Everything for one role, on one page
+              <h2
+                id="roles-title"
+                className="mt-2 text-[clamp(1.9rem,1.3rem+2vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg"
+              >
+                Pick your role.
               </h2>
             </div>
-            <p className="max-w-md text-small text-fg-2">
-              What the job involves, interview questions with model answers, pay with sources, and
-              the rest of the kit: salary, resume (CV) and cover letter pages where we have them.
-            </p>
           </div>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:gap-5">
-            {HUBS.map((h) => (
-              <li key={h.slug} className={`${card} flex flex-col p-5 md:p-6`}>
+            {HUBS.map((h, idx) => (
+              <li
+                key={h.slug}
+                className={`group relative flex flex-col rounded-3xl p-5 transition-[transform,box-shadow] duration-base ease-out hover:-translate-y-1 hover:shadow-lift md:p-6 ${
+                  [
+                    'bg-sun-soft',
+                    'bg-signal-tint',
+                    'bg-leaf-soft',
+                    'bg-surface ring-1 ring-border',
+                  ][idx % 4]
+                }`}
+              >
                 <div className="flex items-start justify-between gap-3">
                   <Link
                     href={`/${h.slug}`}
-                    className="text-h4 font-semibold text-fg after:absolute after:inset-0 after:rounded-xl group-hover:text-signal-strong"
+                    className="text-h3 font-bold text-fg after:absolute after:inset-0 after:rounded-3xl group-hover:text-signal-strong"
                   >
                     {h.name}
                   </Link>
@@ -374,12 +306,14 @@ export default function DomainHomePage() {
                   </span>
                 </div>
                 <p className="mt-1.5 text-small text-fg-2">
-                  <span className="tabular-nums">{h.questions} interview questions</span> with model
-                  answers
+                  <span className="tabular-nums">{h.questions} questions</span> with model answers
                 </p>
                 {h.reported > 0 ? (
                   <div className="mt-3">
-                    <div className="h-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+                    <div
+                      className="h-1.5 overflow-hidden rounded-full bg-white/80"
+                      aria-hidden="true"
+                    >
                       <div
                         className="home-rep-bar h-full rounded-full bg-signal"
                         style={{ width: `${Math.round((h.reported / h.questions) * 100)}%` }}
@@ -406,13 +340,13 @@ export default function DomainHomePage() {
                   </p>
                 )}
                 {h.kit.length > 0 && (
-                  <div className="relative z-10 mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
+                  <div className="relative z-10 mt-4 flex flex-wrap gap-2 pt-1">
                     {h.kit.map((k) => (
                       <Link
                         key={k.href}
                         href={k.href}
                         aria-label={`${h.short} ${k.label.toLowerCase()}`}
-                        className="inline-flex min-h-[32px] items-center rounded-full bg-muted px-3 text-caption font-medium text-fg-2 transition-colors duration-fast hover:bg-signal-tint hover:text-signal-ink"
+                        className="inline-flex min-h-[32px] items-center rounded-full bg-white/80 px-3 text-caption font-medium text-fg ring-1 ring-black/5 transition-colors duration-fast hover:bg-white hover:text-signal-ink"
                       >
                         {k.label}
                       </Link>
@@ -430,8 +364,11 @@ export default function DomainHomePage() {
         <div className={container}>
           <div className="max-w-2xl">
             <p className={kicker}>Free tools · no sign-up · calculators run in your browser</p>
-            <h2 id="tools-title" className="mt-3 scroll-mt-24 text-h2 font-semibold text-fg">
-              Tools for the parts people get stuck on
+            <h2
+              id="tools-title"
+              className="mt-2 scroll-mt-24 text-[clamp(1.9rem,1.3rem+2vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg"
+            >
+              Free tools for the hard parts.
             </h2>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -459,7 +396,10 @@ export default function DomainHomePage() {
                 New on the site · {SITE_UPDATES.length} additions since{' '}
                 {formatUpdateDate(SITE_UPDATES[SITE_UPDATES.length - 1].date)}
               </p>
-              <h2 id="new-title" className="mt-3 text-h2 font-semibold text-fg">
+              <h2
+                id="new-title"
+                className="mt-2 text-[clamp(1.9rem,1.3rem+2vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg"
+              >
                 Recently added
               </h2>
             </div>
@@ -495,45 +435,51 @@ export default function DomainHomePage() {
       </section>
 
       {/* ===== LEARN ===== */}
-      <section
-        aria-labelledby="learn-title"
-        className="border-t border-border bg-surface py-16 md:py-24"
-      >
+      <section aria-labelledby="learn-title" className="py-16 md:py-24">
         <div className={container}>
           <div className="max-w-2xl">
             <p className={kicker}>Free courses · no sign-up · progress saved on your device</p>
-            <h2 id="learn-title" className="mt-3 text-h2 font-semibold text-fg">
-              Learn what the interview will test
+            <h2
+              id="learn-title"
+              className="mt-2 text-[clamp(1.9rem,1.3rem+2vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg"
+            >
+              Learn what they’ll test.
             </h2>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6">
-            <Link href="/learn-ai" className={`${card} flex flex-col p-6 md:p-8`}>
-              <span className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <Link
+              href="/learn-ai"
+              className="group flex flex-col rounded-[28px] bg-signal p-7 text-white shadow-lift transition-transform duration-base ease-out hover:-translate-y-1 md:p-9"
+            >
+              <span className="text-small font-semibold text-white/80">
                 {LESSONS.length} lessons · {TRACKS.length} tracks · about {LEARN_HOURS} hours
               </span>
-              <span className="mt-3 text-h2 font-semibold text-fg group-hover:text-signal-strong">
+              <span className="mt-3 text-[2.5rem] font-bold leading-none tracking-[-0.04em]">
                 Learn AI
               </span>
-              <span className="mt-3 text-body text-fg-2">
+              <span className="mt-4 text-body text-white/85">
                 From what an LLM is to prompts, RAG, agents, evals and voice agents. Each lesson has
                 a worked example and something to try.
               </span>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong">
+              <span className="mt-7 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-small font-semibold text-signal-ink">
                 Start lesson 1 <Arrow />
               </span>
             </Link>
-            <Link href="/paul-graham" className={`${card} flex flex-col p-6 md:p-8`}>
-              <span className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <Link
+              href="/paul-graham"
+              className="group flex flex-col rounded-[28px] bg-sun p-7 text-fg shadow-lift transition-transform duration-base ease-out hover:-translate-y-1 md:p-9"
+            >
+              <span className="text-small font-semibold text-sun-ink">
                 {PG_LESSONS.length} lessons · from the original essays
               </span>
-              <span className="mt-3 text-h2 font-semibold text-fg group-hover:text-signal-strong">
+              <span className="mt-3 text-[2.5rem] font-bold leading-none tracking-[-0.04em]">
                 Paul Graham and YC
               </span>
-              <span className="mt-3 text-body text-fg-2">
+              <span className="mt-4 text-body text-fg/80">
                 The essays founders and startup hires are expected to know, each read for what to do
                 with it, plus a YC application challenge.
               </span>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong">
+              <span className="mt-7 inline-flex w-fit items-center gap-1.5 rounded-full bg-fg px-5 py-2.5 text-small font-semibold text-white">
                 Read the course <Arrow />
               </span>
             </Link>
@@ -577,7 +523,10 @@ export default function DomainHomePage() {
         <div className={`${container} grid gap-8 lg:grid-cols-12`}>
           <div className="lg:col-span-4">
             <p className={kicker}>FAQ · {HOME_FAQS.length} questions</p>
-            <h2 id="faq-title" className="mt-3 text-h2 font-semibold text-fg">
+            <h2
+              id="faq-title"
+              className="mt-2 text-[clamp(1.9rem,1.3rem+2vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg"
+            >
               Questions people ask first
             </h2>
           </div>

@@ -979,3 +979,14 @@ p.font-serif.text-display {
   letter-spacing: -0.03em;
   font-style: normal;
 }
+
+/* Lesson Cards labels (Dec 2026): the old mono all-caps kickers become friendly sentence-case
+   labels everywhere, in one rule, so every page reads the same. */
+.font-mono.uppercase.text-kicker {
+  font-family: var(--font-display);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}

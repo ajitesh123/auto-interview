@@ -80,7 +80,8 @@ export default function MitraBuddy() {
     }
   }, [path])
 
-  if (HIDE_ON.some((p) => path.startsWith(p))) return null
+  // The homepage hero has its own Mitra; once per page means no floating one there.
+  if (path === '/' || HIDE_ON.some((p) => path.startsWith(p))) return null
   const lifted = STICKY_BAR.some((p) => path.startsWith(p))
 
   const quiet = () => {
