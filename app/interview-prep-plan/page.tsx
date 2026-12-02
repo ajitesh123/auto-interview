@@ -400,30 +400,6 @@ export default function InterviewPrepPlanPage() {
               </ol>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Spread it out and say it out loud.</strong> Spaced
-                sessions and practice tests are the study methods researchers rate highest; reading
-                notes is not.
-              </li>
-              <li>
-                <strong className="font-semibold">Short on time?</strong> Keep the pitch, the job
-                post, three STAR stories and one mock interview; drop the rest first.
-              </li>
-              <li>
-                <strong className="font-semibold">Time adds up:</strong> at 1 h on weekdays and 2 h
-                on weekends, four weeks gives about {hours(H28.loudMinutes)} hours of out-loud
-                practice; one week gives {hours(H7.loudMinutes)}.
-              </li>
-              <li>
-                <strong className="font-semibold">Keep the last day light</strong> and arrive 10–15
-                minutes early (5–10 on video).
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -449,6 +425,29 @@ export default function InterviewPrepPlanPage() {
             intro="A one-week example loads first. Change the date, rounds and time to yours; the plan rebuilds as you go and your ticks are saved on this device."
           >
             <PrepPlanner />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">Spread it out and say it out loud.</strong>{' '}
+                  Spaced sessions and practice tests are the study methods researchers rate highest;
+                  reading notes is not.
+                </li>
+                <li>
+                  <strong className="font-semibold">Short on time?</strong> Keep the pitch, the job
+                  post, three STAR stories and one mock interview; drop the rest first.
+                </li>
+                <li>
+                  <strong className="font-semibold">Time adds up:</strong> at 1 h on weekdays and 2
+                  h on weekends, four weeks gives about {hours(H28.loudMinutes)} hours of out-loud
+                  practice; one week gives {hours(H7.loudMinutes)}.
+                </li>
+                <li>
+                  <strong className="font-semibold">Keep the last day light</strong> and arrive
+                  10–15 minutes early (5–10 on video).
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

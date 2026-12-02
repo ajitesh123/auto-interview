@@ -382,29 +382,6 @@ export default function SalaryNegotiationPage() {
               </ol>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Asking usually pays:</strong> of US workers who
-                asked for more pay the last time they were hired, 66% got more (Pew, 2023).
-              </li>
-              <li>
-                <strong className="font-semibold">Thank, give one reason, say one number,</strong>{' '}
-                then stop. No range, no apology, no rent or EMI.
-              </li>
-              <li>
-                <strong className="font-semibold">If base is stuck,</strong> ask for the gap as a
-                joining or sign-on bonus, a notice buyout or a written review date.
-              </li>
-              <li>
-                <strong className="font-semibold">Price the role, not your old pay:</strong> the
-                average salary increase in India was 9% in 2026 (Aon); a new job is priced on the
-                new role.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -430,6 +407,28 @@ export default function SalaryNegotiationPage() {
             intro="A fictional sample is loaded so you can see the result. Change the numbers to yours; the number to say, the scripts and the checks update as you type."
           >
             <NegotiationBuilder />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">Asking usually pays:</strong> of US workers who
+                  asked for more pay the last time they were hired, 66% got more (Pew, 2023).
+                </li>
+                <li>
+                  <strong className="font-semibold">Thank, give one reason, say one number,</strong>{' '}
+                  then stop. No range, no apology, no rent or EMI.
+                </li>
+                <li>
+                  <strong className="font-semibold">If base is stuck,</strong> ask for the gap as a
+                  joining or sign-on bonus, a notice buyout or a written review date.
+                </li>
+                <li>
+                  <strong className="font-semibold">Price the role, not your old pay:</strong> the
+                  average salary increase in India was 9% in 2026 (Aon); a new job is priced on the
+                  new role.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

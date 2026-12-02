@@ -58,11 +58,11 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
           {/* Main Content */}
           <main className="min-w-0 max-w-[800px] flex-1">
             {/* Semantic HTML5 article element for better SEO */}
-            <article className="overflow-hidden rounded-xl border border-border bg-surface p-5 text-left sm:p-10 lg:p-12">
+            <article className="overflow-hidden rounded-3xl bg-surface p-5 text-left shadow-lift ring-1 ring-border sm:p-10 lg:p-12">
               {/* Article Header - Left Aligned Editorial Style */}
               <header className="mb-6 border-b border-border pb-6 text-left sm:mb-8 sm:pb-8">
                 {/* Breadcrumbs / Category */}
-                <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-fg-2">
+                <div className="mb-3 flex items-center gap-2 text-small font-semibold text-signal-strong">
                   <Link href="/blog" className="transition-colors hover:text-fg">
                     Blog
                   </Link>
@@ -73,7 +73,9 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                 </div>
 
                 {/* Title */}
-                <h1 className="text-left font-serif text-h1 font-medium text-fg">{title}</h1>
+                <h1 className="text-left text-[clamp(1.9rem,1.3rem+2.2vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em] text-fg">
+                  {title}
+                </h1>
 
                 {/* Subtitle / Summary */}
                 {summary && (
@@ -130,7 +132,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                         {tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full border border-border bg-bg px-2 py-0.5 font-mono text-caption uppercase tracking-wider text-fg-2"
+                            className="rounded-full bg-muted px-2.5 py-0.5 text-caption font-medium text-fg-2"
                           >
                             {tag}
                           </span>
@@ -141,13 +143,10 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                 </div>
               </header>
 
-              {/* Call To Action: demo for voice/sales posts, practice for interview-prep posts */}
-              {isVoiceOrSalesPost ? (
-                <div className="mb-8">
-                  <CTABanner />
-                </div>
-              ) : (
-                <div className="mb-8 flex flex-col gap-3 rounded-xl bg-signal-tint px-5 py-4 ring-1 ring-inset ring-signal/15 sm:flex-row sm:items-center sm:justify-between">
+              {/* Interview-prep posts: a light practice strip. Voice/sales posts: the product banner
+                  now comes after the article (Dec 2026: answer first, product second). */}
+              {!isVoiceOrSalesPost && (
+                <div className="mb-8 flex flex-col gap-3 rounded-2xl bg-sun-soft px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-small text-fg">
                     <span className="font-semibold">Practise out loud, free.</span>{' '}
                     <span className="text-fg-2">
@@ -177,6 +176,12 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                 {children}
               </section>
 
+              {isVoiceOrSalesPost && (
+                <div className="mb-8 mt-4">
+                  <CTABanner />
+                </div>
+              )}
+
               {/* Sitewide Interactive Tools Discovery Suite */}
               <InteractiveToolsBanner />
 
@@ -192,7 +197,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
               {/* Article Footer */}
               <footer className="pt-8">
                 {/* Author (E-E-A-T): who wrote it and how to reach them */}
-                <aside className="mb-8 rounded-xl border border-border bg-surface p-5 md:p-6">
+                <aside className="mb-8 rounded-3xl bg-bg p-5 ring-1 ring-border md:p-6">
                   <h3 className="mb-4 font-mono text-kicker uppercase tracking-[0.08em] text-fg-2">
                     About the author
                   </h3>

@@ -290,30 +290,6 @@ export default function AtsResumeCheckerPage() {
               </p>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">
-                  One column, plain headings, text you can select.
-                </strong>{' '}
-                That covers most of what {N_SOURCES} ATS and parser help pages warn about.
-              </li>
-              <li>
-                <strong className="font-semibold">Contact details in the body,</strong> not in
-                Word’s header, a text box or an icon.
-              </li>
-              <li>
-                <strong className="font-semibold">Under {PARSE_LIMIT_MB} MB.</strong> Greenhouse
-                does not parse larger files even though it accepts the upload.
-              </li>
-              <li>
-                <strong className="font-semibold">There is no official “ATS score”.</strong> After
-                uploading to a real portal, review the fields it filled in.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -339,6 +315,29 @@ export default function AtsResumeCheckerPage() {
             intro="Use the same file you would upload to a careers page. The checker reads it inside this tab, shows you the text, and flags what to fix with the help page that says so."
           >
             <AtsFileChecker />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">
+                    One column, plain headings, text you can select.
+                  </strong>{' '}
+                  That covers most of what {N_SOURCES} ATS and parser help pages warn about.
+                </li>
+                <li>
+                  <strong className="font-semibold">Contact details in the body,</strong> not in
+                  Word’s header, a text box or an icon.
+                </li>
+                <li>
+                  <strong className="font-semibold">Under {PARSE_LIMIT_MB} MB.</strong> Greenhouse
+                  does not parse larger files even though it accepts the upload.
+                </li>
+                <li>
+                  <strong className="font-semibold">There is no official “ATS score”.</strong> After
+                  uploading to a real portal, review the fields it filled in.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

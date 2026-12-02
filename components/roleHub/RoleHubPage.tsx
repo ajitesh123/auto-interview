@@ -72,20 +72,35 @@ function Chapter({
       aria-labelledby={`${id}-title`}
       className={`scroll-mt-28 py-14 md:py-20 ${n === 1 ? 'pt-8 md:pt-10' : 'border-t border-border'}`}
     >
-      <header data-reveal className="max-w-2xl">
-        <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
-          Step {n} of {total} · {meta}
+      <header data-reveal className="flex max-w-3xl items-start gap-4 md:gap-5">
+        <span
+          aria-hidden="true"
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-[1.6rem] font-bold leading-none shadow-lift md:h-16 md:w-16 md:text-[1.9rem] ${
+            ['bg-sun text-fg', 'bg-signal text-white', 'bg-leaf text-white', 'bg-fg text-white'][
+              (n - 1) % 4
+            ]
+          }`}
+        >
+          {n}
+        </span>
+        <div className="min-w-0">
+          <div className="text-small font-semibold text-fg-3">
+            Step {n} of {total} · {meta}
+          </div>
+          <h2
+            id={`${id}-title`}
+            className="mt-1 text-[clamp(1.6rem,1.2rem+1.6vw,2.4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-fg"
+          >
+            {title}
+          </h2>
+          {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
         </div>
-        <h2 id={`${id}-title`} className="mt-3 text-h2 font-semibold text-fg">
-          {title}
-        </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
       </header>
       <div className="mt-8 space-y-12">{children}</div>
       {next && (
         <a
           href={`#${next.id}`}
-          className="group mt-12 flex items-center justify-between gap-4 rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+          className="group mt-12 flex items-center justify-between gap-4 rounded-3xl bg-surface px-6 py-5 shadow-lift ring-1 ring-border transition-transform duration-base ease-out hover:-translate-y-1"
         >
           <span className="min-w-0">
             <span className="block font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
@@ -116,7 +131,7 @@ function Block({
   return (
     <div id={id} className="scroll-mt-32 space-y-5">
       <div data-reveal className="max-w-2xl">
-        <h3 className="text-h3 font-semibold text-fg">{title}</h3>
+        <h3 className="text-h3 font-bold tracking-[-0.01em] text-fg">{title}</h3>
         {sub && <p className="mt-2 text-body text-fg-2">{sub}</p>}
       </div>
       {children}
@@ -126,8 +141,8 @@ function Block({
 
 function Callout({ kicker, children }: { kicker: string; children: ReactNode }) {
   return (
-    <div data-reveal className="rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-      <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-ink">
+    <div data-reveal className="rounded-3xl bg-sun-soft p-6">
+      <div className="inline-flex rounded-full bg-sun px-3 py-0.5 text-caption font-bold text-fg">
         {kicker}
       </div>
       <div className="mt-2 text-body leading-relaxed text-fg">{children}</div>
@@ -251,8 +266,19 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
     ...hub.expectationLabels,
   }
   const totalQuestions = hub.questionGroups.reduce((n, g) => n + g.questions.length, 0)
+  // Rahul, Nov 14 2026: never publish anything Apollo returned. Hiring counts, milestones and
+  // images built from Apollo people search are dropped here until a non-Apollo source replaces them.
+  const fromApollo = (t?: string) => /apollo/i.test(t ?? '')
+  const hiringShown = !fromApollo(hub.hiring.sourceLabel) && !fromApollo(hub.hiring.method)
   const hires = [...hub.hiring.companies].sort((a, b) => b.count - a.count)
   const story = hub.story
+    ? {
+        ...hub.story,
+        milestones: hub.story.milestones.filter(
+          (m) => !fromApollo(m.sourceLabel) && m.sourceUrl !== '#hiring'
+        ),
+      }
+    : undefined
   const pay = typicalPay(hub)
   const medians = hub.pay.tables
     .map((t) => ({ t, m: t.rows.find((r) => /median/i.test(r.band)) }))
@@ -286,8 +312,8 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
     },
     {
       id: 'pay',
-      label: 'Pay and who is hiring',
-      w: words(hub.pay.intro, hub.hiring.intro) + 250,
+      label: hiringShown ? 'Pay and who is hiring' : 'Pay',
+      w: words(hub.pay.intro, hiringShown ? hub.hiring.intro : '') + 250,
       show: true,
     },
     {
@@ -625,7 +651,12 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
               n={ch('pay').n}
               total={chapters.length}
               meta={ch('pay').meta}
-              title={hub.pay.title ?? `What a ${hub.shortName} earns, and who is hiring`}
+              title={
+                hub.pay.title ??
+                (hiringShown
+                  ? `What a ${hub.shortName} earns, and who is hiring`
+                  : `What a ${hub.shortName} earns`)
+              }
               intro={hub.pay.intro}
               next={nextOf('pay')}
             >
@@ -676,39 +707,41 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 </p>
               </div>
 
-              <Block
-                id="hiring"
-                title={hub.hiring.title ?? 'Who is hiring the most in 2025–26'}
-                sub={hub.hiring.intro}
-              >
-                <Figure
-                  label={`${hub.hiring.countLabel ?? `New ${hub.shortName} hires`} · ${hub.hiring.companies.length} rows · ${hub.hiring.sourceLabel}`}
-                  title={`${/people/i.test(hires[0].name) ? `Employers with ${hires[0].name.toLowerCase()}` : hires[0].name}: the most ${hub.hiring.countLabel ? hub.hiring.countLabel.toLowerCase() : `new ${hub.shortName} hires`} (${hires[0].count.toLocaleString('en-US')})`}
-                  sub={
-                    hub.hiring.figureSub ??
-                    `People who started in the title recently (next: ${hires
-                      .slice(1, 3)
-                      .map((c) => `${c.name} ${c.count.toLocaleString('en-US')}`)
-                      .join(', ')}).`
-                  }
-                  source={[{ label: hub.hiring.sourceLabel, url: hub.hiring.sourceUrl }]}
-                  updated={hub.hiring.asOf}
-                  note={`How we counted: ${hub.hiring.method}`}
-                  table={{
-                    head: ['Employer', 'Type', hub.hiring.countLabel ?? 'New hires'],
-                    rows: hub.hiring.companies.map((c) => [c.name, c.segment, c.count]),
-                  }}
-                  className="!my-0"
+              {hiringShown && (
+                <Block
+                  id="hiring"
+                  title={hub.hiring.title ?? 'Who is hiring the most in 2025–26'}
+                  sub={hub.hiring.intro}
                 >
-                  <BarList
-                    rows={hub.hiring.companies.map((c) => ({
-                      label: c.name,
-                      value: c.count,
-                      note: c.segment,
-                    }))}
-                  />
-                </Figure>
-              </Block>
+                  <Figure
+                    label={`${hub.hiring.countLabel ?? `New ${hub.shortName} hires`} · ${hub.hiring.companies.length} rows · ${hub.hiring.sourceLabel}`}
+                    title={`${/people/i.test(hires[0].name) ? `Employers with ${hires[0].name.toLowerCase()}` : hires[0].name}: the most ${hub.hiring.countLabel ? hub.hiring.countLabel.toLowerCase() : `new ${hub.shortName} hires`} (${hires[0].count.toLocaleString('en-US')})`}
+                    sub={
+                      hub.hiring.figureSub ??
+                      `People who started in the title recently (next: ${hires
+                        .slice(1, 3)
+                        .map((c) => `${c.name} ${c.count.toLocaleString('en-US')}`)
+                        .join(', ')}).`
+                    }
+                    source={[{ label: hub.hiring.sourceLabel, url: hub.hiring.sourceUrl }]}
+                    updated={hub.hiring.asOf}
+                    note={`How we counted: ${hub.hiring.method}`}
+                    table={{
+                      head: ['Employer', 'Type', hub.hiring.countLabel ?? 'New hires'],
+                      rows: hub.hiring.companies.map((c) => [c.name, c.segment, c.count]),
+                    }}
+                    className="!my-0"
+                  >
+                    <BarList
+                      rows={hub.hiring.companies.map((c) => ({
+                        label: c.name,
+                        value: c.count,
+                        note: c.segment,
+                      }))}
+                    />
+                  </Figure>
+                </Block>
+              )}
             </Chapter>
 
             {/* 4. Get the interview */}

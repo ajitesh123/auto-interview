@@ -350,25 +350,6 @@ export default function SalaryCalculatorPage() {
               </dl>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">CTC is not salary.</strong> Employer PF and
-                gratuity sit inside most CTCs but never reach your bank account each month.
-              </li>
-              <li>
-                <strong className="font-semibold">The new regime wins for most offers.</strong> The
-                old regime needs about {inr(BE30)} of extra deductions to beat it at{' '}
-                {lakh(30 * 100000)}.
-              </li>
-              <li>
-                <strong className="font-semibold">Compare in-hand, not CTC.</strong> A bigger CTC
-                with more variable pay can pay less every month.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -397,6 +378,24 @@ export default function SalaryCalculatorPage() {
             intro="Change the CTC and the PF line to match your offer letter. Both tax regimes run at once and the cheaper one is shown."
           >
             <SalaryCalculator />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">CTC is not salary.</strong> Employer PF and
+                  gratuity sit inside most CTCs but never reach your bank account each month.
+                </li>
+                <li>
+                  <strong className="font-semibold">The new regime wins for most offers.</strong>{' '}
+                  The old regime needs about {inr(BE30)} of extra deductions to beat it at{' '}
+                  {lakh(30 * 100000)}.
+                </li>
+                <li>
+                  <strong className="font-semibold">Compare in-hand, not CTC.</strong> A bigger CTC
+                  with more variable pay can pay less every month.
+                </li>
+              </ul>
+            </div>
             <p className="max-w-prose text-small text-fg-2">
               Comparing offers with a joining bonus, variable pay, ESOPs or a notice buyout? Use the{' '}
               <Link href="/job-offer-comparison" className={link}>

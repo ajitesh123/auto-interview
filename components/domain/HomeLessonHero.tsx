@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import type React from 'react'
 
 /**
  * Homepage hero, the "Lesson Cards + Mitra" board Rahul approved (Dec 3, 2026): a huge headline,
@@ -11,7 +10,7 @@ import type React from 'react'
  */
 
 const card =
-  'lc-card relative flex h-[340px] w-[264px] shrink-0 snap-center flex-col rounded-[22px] p-5 shadow-lift transition-transform duration-base ease-out [rotate:var(--r)] hover:-translate-y-2 hover:[rotate:0deg] sm:h-[360px] sm:w-[280px]'
+  'lc-card relative flex h-[340px] w-[264px] shrink-0 snap-center flex-col rounded-[22px] p-5 shadow-lift transition-transform duration-base ease-out hover:-translate-y-2 sm:h-[360px] sm:w-[280px]'
 
 function OpenerCard() {
   const [pick, setPick] = useState<null | 0 | 1>(null)
@@ -20,10 +19,7 @@ function OpenerCard() {
     '“I am a passionate, hard-working team player who…”',
   ]
   return (
-    <div
-      className={`${card} bg-surface ring-1 ring-border`}
-      style={{ '--r': '-4deg' } as React.CSSProperties}
-    >
+    <div className={`${card} bg-surface ring-1 ring-border`}>
       <p className="text-caption font-medium text-fg-3">Pick the stronger opener</p>
       <p className="mt-2 text-h4 font-bold leading-snug text-fg">“Tell me about yourself.”</p>
       <div className="mt-4 space-y-2.5">
@@ -68,7 +64,7 @@ function PayCard() {
   const [g, setG] = useState(35)
   const [shown, setShown] = useState(false)
   return (
-    <div className={`${card} bg-sun text-fg`} style={{ '--r': '2deg' } as React.CSSProperties}>
+    <div className={`${card} bg-sun text-fg`}>
       <p className="text-caption font-medium">Guess the pay</p>
       <p className="mt-2 text-h3 font-bold leading-tight">Chief of Staff at Google India?</p>
       <input
@@ -126,10 +122,7 @@ const STAR = [
 function StarCard() {
   const [open, setOpen] = useState(2)
   return (
-    <div
-      className={`${card} bg-signal text-white`}
-      style={{ '--r': '-2deg' } as React.CSSProperties}
-    >
+    <div className={`${card} bg-signal text-white`}>
       <p className="text-caption font-medium text-white/80">Build a STAR answer</p>
       <div className="mt-3 space-y-2">
         {STAR.map(([k, t, tip], i) => (
@@ -155,10 +148,7 @@ function StarCard() {
 
 function SayCard() {
   return (
-    <div
-      className={`${card} bg-surface ring-1 ring-border`}
-      style={{ '--r': '3deg' } as React.CSSProperties}
-    >
+    <div className={`${card} bg-surface ring-1 ring-border`}>
       <p className="text-caption font-medium text-fg-3">Say it out loud</p>
       <p className="mt-2 text-h3 font-bold leading-tight text-fg">
         “Walk me through a project you’re proud of.”
@@ -189,10 +179,7 @@ function SayCard() {
 function AipmCard() {
   const [open, setOpen] = useState(false)
   return (
-    <div
-      className={`${card} bg-leaf-soft ring-1 ring-leaf/30`}
-      style={{ '--r': '-3deg' } as React.CSSProperties}
-    >
+    <div className={`${card} bg-leaf-soft ring-1 ring-leaf/30`}>
       <p className="text-caption font-medium text-leaf-ink">AI PM · asked a lot</p>
       <p className="mt-2 text-h4 font-bold leading-snug text-fg">
         “How would you measure an AI feature that is sometimes wrong?”
@@ -224,7 +211,76 @@ function AipmCard() {
   )
 }
 
-export default function HomeLessonHero() {
+export type RailRole = {
+  slug: string
+  name: string
+  short: string
+  question: string
+  company?: string
+  questions: number
+  pay?: string
+}
+
+const TONES = [
+  { box: 'bg-sun text-fg', sub: 'text-fg/70', chip: 'bg-white/70' },
+  { box: 'bg-signal text-white', sub: 'text-white/75', chip: 'bg-white/20' },
+  { box: 'bg-leaf-soft text-fg ring-1 ring-leaf/25', sub: 'text-fg-2', chip: 'bg-white/80' },
+  { box: 'bg-surface text-fg ring-1 ring-border', sub: 'text-fg-2', chip: 'bg-muted' },
+]
+
+function RoleCard({ r, i, hidden }: { r: RailRole; i: number; hidden?: boolean }) {
+  const t = TONES[i % TONES.length]
+  return (
+    <Link
+      href={`/${r.slug}`}
+      tabIndex={hidden ? -1 : undefined}
+      aria-hidden={hidden || undefined}
+      className={`flex h-[300px] w-[272px] shrink-0 flex-col rounded-[22px] p-5 shadow-lift transition-transform duration-base ease-out hover:-translate-y-1.5 ${t.box}`}
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span className="text-h3 font-bold leading-tight">{r.short}</span>
+        <span
+          className={`rounded-full px-2.5 py-1 text-caption font-semibold tabular-nums ${t.chip}`}
+        >
+          {r.questions} questions
+        </span>
+      </span>
+      <span className={`mt-1 text-caption ${t.sub}`}>{r.name}</span>
+      {r.question && (
+        <span className="mt-4 line-clamp-4 text-body font-semibold leading-snug">
+          “{r.question}”
+        </span>
+      )}
+      <span className={`mt-auto text-caption ${t.sub}`}>
+        {r.company ? `Asked at ${r.company}` : 'Practice question'}
+        {r.pay ? ` · ${r.pay}` : ''}
+      </span>
+      <span className="mt-2 text-small font-semibold">Open the guide →</span>
+    </Link>
+  )
+}
+
+function RoleRail({ roles }: { roles: RailRole[] }) {
+  return (
+    <div className="lc-rail group relative mt-10 md:mt-14" aria-label="Role guides">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-bg to-transparent md:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-bg to-transparent md:w-24" />
+      <div className="lc-rail-scroll overflow-x-auto pb-8 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="lc-marquee flex w-max gap-5 px-5 md:gap-6">
+          {roles.map((r, i) => (
+            <RoleCard key={r.slug} r={r} i={i} />
+          ))}
+          {/* second copy makes the loop seamless; hidden from screen readers and keyboard */}
+          {roles.map((r, i) => (
+            <RoleCard key={`${r.slug}-b`} r={r} i={i} hidden />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
   const [motion, setMotion] = useState(false)
   useEffect(() => {
     try {
@@ -263,7 +319,7 @@ export default function HomeLessonHero() {
             </a>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={motion ? '/static/mitra/idle.webp' : '/static/mitra/idle-still.webp'}
+              src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
               alt=""
               width={64}
               height={74}
@@ -277,7 +333,7 @@ export default function HomeLessonHero() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={motion ? '/static/mitra/idle.webp' : '/static/mitra/idle-still.webp'}
+            src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
             alt="Mitra, the Auto Interview owl"
             width={168}
             height={198}
@@ -286,8 +342,16 @@ export default function HomeLessonHero() {
         </div>
       </div>
 
+      <RoleRail roles={roles} />
+
+      <div className="mx-auto mt-14 w-full max-w-[1200px] px-5 md:mt-20 md:px-8">
+        <p className="text-small font-semibold text-signal-strong">Try a card · 30 seconds each</p>
+        <h2 className="mt-2 text-[clamp(1.9rem,1.3rem+2vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg">
+          Practise one thing right now.
+        </h2>
+      </div>
       <div
-        className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-10 pt-4 [perspective:1200px] [scrollbar-width:none] md:mt-14 md:gap-7 md:px-[max(2rem,calc((100vw-1200px)/2+2rem))] [&::-webkit-scrollbar]:hidden"
+        className="mx-auto mt-8 flex w-full max-w-[1200px] snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible md:px-8 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden"
         aria-label="Practice cards"
       >
         <OpenerCard />

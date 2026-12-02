@@ -283,7 +283,7 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
               How to answer &ldquo;{qData.questionText}&rdquo;
             </h1>
             <p className="mt-5 max-w-[60ch] text-body-lg text-fg-2">{qData.metaDescription}</p>
-            <div className="mt-6 rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
+            <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
               <div className={`${kicker} text-signal-ink`}>The short answer</div>
               <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg">
                 {SHORT[qData.slug] ??

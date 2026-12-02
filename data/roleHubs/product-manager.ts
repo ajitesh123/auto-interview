@@ -53,7 +53,7 @@ const productManager: RoleHub = {
   heroDescription:
     'The job that decides what gets built and why. How the role works at startups versus Big Tech, 30 questions (27 reported by candidates) with model answers and what the interviewer listens for, and pay from real job posts.',
   directAnswer:
-    'A Product Manager decides what a team builds next and proves it worked: they find the user problem, pick the metric, write the spec and ship with engineering and design. In Indian tech, 13,442 people started a Product Manager title since January 2025, about half at companies of 1,000+. Loops test product sense, metrics, estimation, strategy and behaviour, and Indian companies often add a take-home deck.',
+    'A Product Manager decides what a team builds next and proves it worked: they find the user problem, pick the metric, write the spec and ship with engineering and design. Loops test product sense, metrics, estimation, strategy and behaviour, and Indian companies often add a take-home deck.',
   lastUpdated: '2026-11-06',
   story: {
     summary:
@@ -133,8 +133,8 @@ const productManager: RoleHub = {
     'Every PM answer runs on the same spine: who is the user, what problem hurts most, what you would build first and why, and which metric proves it worked. Say that structure out loud before you go deep.',
   whatTheRoleIs: [
     'A Product Manager decides what the team builds next and makes sure it works for users and the business. A typical week: talk to users or read their feedback, check the metric you own, write or refine a spec, unblock engineers and designers, and say no to good ideas that are not the most important one.',
-    'The title covers a ladder. Searches for strict titles in Indian tech since January 2025 return 13,442 for Product Manager, 2,663 for Senior Product Manager and 1,742 for Associate Product Manager. APM is the usual entry point from college; most PMs move in from engineering, analytics, consulting or design after 2–4 years.',
-    'In India it is a large-company job as much as a startup one. Of the new Product Managers with a known employer size, 6,434 joined companies of more than 1,000 people and 1,860 joined companies of 50 or fewer. At a startup you will also do analytics, support and sales calls; at a large company you usually own one part of one product.',
+    'The title covers a ladder: Associate Product Manager, Product Manager, Senior Product Manager and up. APM is the usual entry point from college; most PMs move in from engineering, analytics, consulting or design after 2–4 years.',
+    'In India it is a large-company job as much as a startup one. At a startup you will also do analytics, support and sales calls; at a large company you usually own one part of one product.',
   ],
   expectationLabels: {
     nav: 'Consumer vs B2B',

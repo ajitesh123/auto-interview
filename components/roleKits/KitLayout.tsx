@@ -107,40 +107,71 @@ export function KitShell({
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">{crumb}</span>
           </nav>
-          <header className="mt-8 max-w-3xl">
-            <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
-              {kicker}
-            </div>
-            <h1 className="mt-4 font-serif text-display font-medium text-fg">{h1}</h1>
-            <div className="mt-6 rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-              <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-ink">
-                The short answer
+          <div className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <header className="lg:col-span-7">
+              <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+                {kicker}
               </div>
-              <p className="speakable-direct-answer mt-2 text-body-lg leading-relaxed text-fg">
-                {directAnswer}
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={primary.href}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
-              >
-                {primary.label} <ArrowRightIcon />
-              </a>
-              <Link
-                href={`/${hub.slug}`}
-                className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
-              >
-                Full {hub.shortName} interview guide
-              </Link>
-            </div>
-            <div className="mt-5">
-              <MockInterviewButton
-                label={`Practise the ${hub.shortName} interview`}
-                role={hub.roleName}
+              <h1 className="mt-3 text-[clamp(2rem,1.3rem+2.6vw,3.25rem)] font-bold leading-[1.04] tracking-[-0.035em] text-fg">
+                {h1}
+              </h1>
+              <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
+                <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-ink">
+                  The short answer
+                </div>
+                <p className="speakable-direct-answer mt-2 text-body-lg leading-relaxed text-fg">
+                  {directAnswer}
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href={primary.href}
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
+                >
+                  {primary.label} <ArrowRightIcon />
+                </a>
+                <Link
+                  href={`/${hub.slug}`}
+                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+                >
+                  Full {hub.shortName} interview guide
+                </Link>
+              </div>
+              <div className="mt-5">
+                <MockInterviewButton
+                  label={`Practise the ${hub.shortName} interview`}
+                  role={hub.roleName}
+                />
+              </div>
+            </header>
+            {/* The thing you came for, shown before you read about it */}
+            <a
+              href={primary.href}
+              aria-label={primary.label}
+              className="group relative hidden lg:col-span-5 lg:block"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 rotate-[3deg] rounded-[22px] bg-sun"
               />
-            </div>
-          </header>
+              <span className="relative block rotate-[-1.5deg] rounded-[22px] bg-surface p-7 shadow-lift ring-1 ring-border transition-transform duration-base ease-out group-hover:-translate-y-1 group-hover:rotate-0">
+                <span className="block text-h3 font-bold text-fg">{hub.roleName}</span>
+                <span className="mt-1 block text-caption text-fg-3">{crumb} · one page</span>
+                <span aria-hidden="true" className="mt-5 block space-y-2.5">
+                  {[92, 78, 85, 60, 88, 70, 82, 54].map((w, i) => (
+                    <span
+                      key={i}
+                      className={`block h-2.5 rounded-full ${i === 0 || i === 4 ? 'bg-fg/70' : 'bg-muted'}`}
+                      style={{ width: `${w}%` }}
+                    />
+                  ))}
+                </span>
+                <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-signal px-4 py-2 text-small font-semibold text-white">
+                  {primary.label} <ArrowRightIcon />
+                </span>
+              </span>
+            </a>
+          </div>
           <div className="mt-8">
             <KitStrip hub={hub} current={kind} />
           </div>

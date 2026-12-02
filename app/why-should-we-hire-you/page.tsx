@@ -418,26 +418,6 @@ export default function WhyShouldWeHireYouPage() {
               </p>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Match, proof, value.</strong> Their biggest need
-                and your strength for it; one or two results with a number; what you would do first.
-              </li>
-              <li>
-                <strong className="font-semibold">30 to 60 seconds to start.</strong> Robert Walters
-                says 30 to 60 seconds; none of the five sources we opened that give a length asks
-                for more than about two minutes.
-              </li>
-              <li>
-                <strong className="font-semibold">No adjectives, no comparisons.</strong> Skip
-                &ldquo;hard-working&rdquo;, &ldquo;quick learner&rdquo; and &ldquo;better than other
-                candidates&rdquo;; show the thing you did instead.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -463,6 +443,26 @@ export default function WhyShouldWeHireYouPage() {
             intro="Pick where you are, paste the 2 to 4 things the job post asks for most, then write each part. Not sure where to start? Load a sample and edit it."
           >
             <WswhyBuilder />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">Match, proof, value.</strong> Their biggest need
+                  and your strength for it; one or two results with a number; what you would do
+                  first.
+                </li>
+                <li>
+                  <strong className="font-semibold">30 to 60 seconds to start.</strong> Robert
+                  Walters says 30 to 60 seconds; none of the five sources we opened that give a
+                  length asks for more than about two minutes.
+                </li>
+                <li>
+                  <strong className="font-semibold">No adjectives, no comparisons.</strong> Skip
+                  &ldquo;hard-working&rdquo;, &ldquo;quick learner&rdquo; and &ldquo;better than
+                  other candidates&rdquo;; show the thing you did instead.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

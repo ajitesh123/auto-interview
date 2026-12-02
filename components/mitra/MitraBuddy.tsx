@@ -123,7 +123,9 @@ export default function MitraBuddy() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={animate && shown ? '/static/mitra/idle.webp' : '/static/mitra/idle-still.webp'}
+          src={
+            animate && shown ? '/static/mitra/stand-sm.webp' : '/static/mitra/stand-sm-still.webp'
+          }
           alt=""
           width={64}
           height={74}

@@ -11,7 +11,8 @@ import { ROLE_CONCEPTS } from '@/data/roleConcepts'
 import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 import { ROLE_INTERVIEW_TIPS, interviewTipsPath } from '@/data/roleInterviewTips'
 import { HOME_FAQS } from './homeFaqs'
-import HomeLessonHero from './HomeLessonHero'
+import HomeLessonHero, { type RailRole } from './HomeLessonHero'
+import { deckFor } from '@/components/lessonCards/deck'
 import { reportedSummary } from '@/components/roleHub/questionUtils'
 import { FOR_LABEL, KIND_LABEL, SITE_UPDATES, formatUpdateDate } from '@/data/whatsNew'
 
@@ -44,6 +45,49 @@ const firmList = (firms: string[]) =>
   firms.length <= 1
     ? firms.join('')
     : `${firms.slice(0, -1).join(', ')} and ${firms[firms.length - 1]}`
+/* Hero rail (Rahul, Dec 3: "first chief of staff, then FDE, then AI engineer... that moves"):
+   one straight card per role with a real reported question and the role's typical pay. */
+const RAIL_ORDER = [
+  'chief-of-staff',
+  'fde',
+  'ai-engineer',
+  'aipm',
+  'founders-office',
+  'product-manager',
+  'data-analyst',
+  'gtm-engineer',
+  'growth',
+  'strategy-and-operations',
+  'management-consultant',
+]
+const railPay = (slug: string) => {
+  const hub = ROLE_HUBS[slug]
+  if (!hub) return undefined
+  if (hub.pay.headline) return hub.pay.headline
+  const india = hub.pay.tables
+    .find((t) => /^India/.test(t.region))
+    ?.rows.find((r) => /median/i.test(r.band))?.value
+  return india ? `India ${india}` : undefined
+}
+const RAIL: RailRole[] = [
+  ...RAIL_ORDER,
+  ...ROLE_HUB_LIST.map((h) => h.slug).filter((s) => !RAIL_ORDER.includes(s)),
+]
+  .filter((slug) => ROLE_HUBS[slug])
+  .map((slug) => {
+    const hub = ROLE_HUBS[slug]
+    const top = deckFor(hub, 1)[0]
+    const h = HUBS.find((x) => x.slug === slug)
+    return {
+      slug,
+      name: hub.roleName,
+      short: hub.shortName,
+      question: top?.q ?? '',
+      company: top?.company,
+      questions: h?.questions ?? 0,
+      pay: railPay(slug),
+    }
+  })
 const LEARN_HOURS = Math.round(TOTAL_MINUTES / 60)
 
 /* The questions cycling in the closing mock-interview panel: the shortest real question
@@ -214,7 +258,7 @@ function Arrow() {
 export default function DomainHomePage() {
   return (
     <DomainLayout currentPath="/">
-      <HomeLessonHero />
+      <HomeLessonHero roles={RAIL} />
 
       {/* ===== THE PATH: four things to do, each a real page ===== */}
       <section aria-labelledby="path-title" className="py-16 md:py-24">

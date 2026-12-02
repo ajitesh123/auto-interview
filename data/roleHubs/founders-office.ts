@@ -14,7 +14,7 @@ const foundersOffice: RoleHub = {
     hero: {
       mp4: '/static/images/roles/founders-office/hero.mp4',
       image: '/static/images/roles/founders-office/hero.webp',
-      alt: "Founder's Office role hub: 25 interview questions, real posted pay in rupees, and who is hiring",
+      alt: "Founder's Office role hub: 25 interview questions, real posted pay in rupees",
     },
     pay: {
       image: '/static/images/roles/founders-office/pay.webp',
@@ -30,7 +30,7 @@ const foundersOffice: RoleHub = {
   shortName: "Founder's Office",
   metaTitle: "Founder's Office Interview Guide 2026: Questions, Assignments & Pay",
   metaDescription:
-    "How to get a Founder's Office job: what the role really is, the take-home assignment, 25 interview questions with model answers, real posted pay in India and who is hiring.",
+    "How to get a Founder's Office job: what the role really is, the take-home assignment, 25 interview questions with model answers, real posted pay in India.",
   keywords: [
     "founder's office",
     'founders office role',
@@ -45,13 +45,13 @@ const foundersOffice: RoleHub = {
   heroDescription:
     "The generalist role that puts you next to a startup's founder. What you will actually do, how the take-home assignment works, 25 questions with model answers, and pay from real job posts.",
   directAnswer:
-    "A Founder's Office role is a generalist job working directly with a startup's founder on whatever matters most this quarter: a new city launch, a pricing test, an investor update, a broken process no one owns. In India it is mostly a small-startup job: of 3,611 people who started the title since January 2025, 2,205 joined companies with 50 people or fewer. Most hiring loops are a founder call, a take-home assignment and a deep-dive on your answer.",
+    "A Founder's Office role is a generalist job working directly with a startup's founder on whatever matters most this quarter: a new city launch, a pricing test, an investor update, a broken process no one owns. Most hiring loops are a founder call, a take-home assignment and a deep-dive on your answer.",
   lastUpdated: '2026-11-04',
   story: {
     summary:
       'Founder’s Office is an Indian startup title for a generalist who works directly with the founder. It spread with India’s startup boom, which peaked in 2021 with $41.4 billion raised and 42 new unicorns, and it is now seen as a “live MBA” for future founders and investors.',
     born: { when: '2021 boom', what: '$41.4B raised and 42 unicorns in India' },
-    rise: { when: '2025', what: '3,611 new Founder’s Office hires in India' },
+    rise: { when: 'Jul 2025', what: 'Outlook Business calls it a “live MBA”' },
     milestones: [
       {
         when: '2021',
@@ -92,7 +92,7 @@ const foundersOffice: RoleHub = {
     'Founders hire for judgement and speed. Your take-home should show how you prioritised, what you chose not to do, and a clear recommendation, not just analysis.',
   whatTheRoleIs: [
     "You are the founder's extra pair of hands and an extra brain. The work changes every few weeks: one month you size a new market, the next you fix why customers drop off, then you build the board deck. One YC startup's posting splits the job as 40% operations, 20% product, 20% sales, 10% coding and 10% data analysis.",
-    "It is overwhelmingly a startup job. Of the 3,611 people in India who started a Founder's Office title since January 2025, 61% joined companies with 50 people or fewer and only 5% joined companies with more than 1,000. Even big names hire very few: Razorpay 3, Cars24 2, PhysicsWallah 1 in the same period.",
+    'It is mostly a startup role, built around one founder’s priorities.',
     'The trade-off is clear. You get breadth, speed and direct access to decision-makers. You give up structure and a fixed scope, and part of the job is unglamorous: chasing updates, cleaning data, writing notes. Ask in your interview what the last person in the role actually shipped.',
   ],
   expectationLabels: {

@@ -700,7 +700,7 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
               {c.kicker} · Updated {fmtDate(c.lastUpdated)}
             </div>
             <h1 className="mt-4 font-serif text-h1 font-medium text-fg md:text-display">{c.h1}</h1>
-            <div className="mt-6 rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
+            <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
               <div className={`${kicker} text-signal-ink`}>The short answer</div>
               <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg md:text-body-lg">
                 {c.directAnswer}

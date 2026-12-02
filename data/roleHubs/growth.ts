@@ -41,7 +41,7 @@ const growth: RoleHub = {
   heroDescription:
     'The job that owns a number: signups, activation, retention or revenue. How growth works at consumer apps versus B2B SaaS, 26 questions (19 reported by candidates) with worked maths, and pay you can check.',
   directAnswer:
-    'A Growth Manager owns one business number and moves it with experiments across the funnel: acquisition, activation, retention, referral and revenue. In Indian tech, 1,523 people started a growth title since January 2025, and 46% of them joined companies of 50 or fewer. Loops usually mix a funnel or metrics case, an experiment-design question and a take-home presented to the team.',
+    'A Growth Manager owns one business number and moves it with experiments across the funnel: acquisition, activation, retention, referral and revenue. Loops usually mix a funnel or metrics case, an experiment-design question and a take-home presented to the team.',
   lastUpdated: '2026-11-05',
   story: {
     summary:
@@ -101,8 +101,7 @@ const growth: RoleHub = {
       {
         when: 'Jan 2025 → now',
         title: '1,523 new growth hires in Indian tech',
-        detail:
-          '1,523 people started a growth title at Indian tech companies since January 2025. “Growth Manager” is the most common title (745).',
+        detail: '“Growth Manager” is the most common title (745).',
         sourceLabel: 'Our count (Apollo people search)',
         sourceUrl: '#hiring',
       },
@@ -119,8 +118,8 @@ const growth: RoleHub = {
     'Growth is judged on one number and the experiments that moved it. Every answer should name the metric, the baseline, what you changed and the result, with the maths written out.',
   whatTheRoleIs: [
     'You own one number, such as weekly signups, activation rate, D30 retention or monthly revenue, and you move it with a steady flow of experiments. A typical week: read the dashboard, find the biggest drop in the funnel, write 2–3 test ideas, ship one, and read last week’s results.',
-    'The title varies more than the work. Of 1,523 people who started a growth title at Indian tech companies since January 2025, 745 were called Growth Manager, 283 Growth Lead, 281 Head of Growth, 171 Growth Marketing Manager and 43 Growth Product Manager.',
-    'It is mostly a startup job in India. 700 of those 1,523 joined companies of 50 people or fewer, and only 179 joined companies of more than 1,000. At a small company you will run paid ads, SEO, lifecycle email and referrals yourself. At a large one you usually own one stage of the funnel with analysts and engineers beside you.',
+    'The title varies more than the work.',
+    'It is mostly a startup job in India. At a small company you will run paid ads, SEO, lifecycle email and referrals yourself. At a large one you usually own one stage of the funnel with analysts and engineers beside you.',
   ],
   expectationLabels: {
     nav: 'Consumer vs B2B',

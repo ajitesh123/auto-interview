@@ -269,33 +269,6 @@ export default function ResumeKeywordCheckerPage() {
               </a>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">
-                  Recruiters search, the ATS rarely rejects.
-                </strong>{' '}
-                76.4% of recruiters in Jobscan&apos;s survey search and rank by skills from the job
-                post; 92% of 25 recruiters in an Enhancv survey said their system does not
-                auto-reject.
-              </li>
-              <li>
-                <strong className="font-semibold">
-                  Use the post&apos;s words for skills you really have.
-                </strong>{' '}
-                &ldquo;A/B testing&rdquo;, not only &ldquo;experiments&rdquo;; &ldquo;Power
-                BI&rdquo;, not only &ldquo;dashboards&rdquo;.
-              </li>
-              <li>
-                <strong className="font-semibold">
-                  Put each keyword in a bullet with a result,
-                </strong>{' '}
-                not only in a Skills list. Then practise saying it out loud.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -321,6 +294,32 @@ export default function ResumeKeywordCheckerPage() {
             intro="Paste both texts. Results update as you type; tap a sample to see a full report first."
           >
             <KeywordChecker kits={kits} />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">
+                    Recruiters search, the ATS rarely rejects.
+                  </strong>{' '}
+                  76.4% of recruiters in Jobscan&apos;s survey search and rank by skills from the
+                  job post; 92% of 25 recruiters in an Enhancv survey said their system does not
+                  auto-reject.
+                </li>
+                <li>
+                  <strong className="font-semibold">
+                    Use the post&apos;s words for skills you really have.
+                  </strong>{' '}
+                  &ldquo;A/B testing&rdquo;, not only &ldquo;experiments&rdquo;; &ldquo;Power
+                  BI&rdquo;, not only &ldquo;dashboards&rdquo;.
+                </li>
+                <li>
+                  <strong className="font-semibold">
+                    Put each keyword in a bullet with a result,
+                  </strong>{' '}
+                  not only in a Skills list. Then practise saying it out loud.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

@@ -332,30 +332,6 @@ export default function GratuityCalculatorPage() {
               </p>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Formula:</strong> wages ÷ 26 × 15 × years; a
-                part-year over 6 months counts as a year. Ceiling ₹20 lakh.
-              </li>
-              <li>
-                <strong className="font-semibold">Wages since 21 Nov 2025:</strong> basic + DA +
-                non-excluded allowances, and never less than half your total pay (employer PF
-                included in the total, gratuity and ESI left out).
-              </li>
-              <li>
-                <strong className="font-semibold">Who qualifies:</strong> 5 years’ service;
-                fixed-term staff after 1 year; no minimum on death or disablement.
-              </li>
-              <li>
-                <strong className="font-semibold">Tax:</strong> until CBDT aligns the rule, only the
-                basic + DA amount is surely tax-free; in our example {inr(R.taxable)} of{' '}
-                {inr(R.amount)} may be taxed.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -381,6 +357,29 @@ export default function GratuityCalculatorPage() {
             intro="An example loads first. Put in your dates and your payslip; the result, the working and the tax-free part update as you type, and are saved on this device."
           >
             <GratuityCalculator />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">Formula:</strong> wages ÷ 26 × 15 × years; a
+                  part-year over 6 months counts as a year. Ceiling ₹20 lakh.
+                </li>
+                <li>
+                  <strong className="font-semibold">Wages since 21 Nov 2025:</strong> basic + DA +
+                  non-excluded allowances, and never less than half your total pay (employer PF
+                  included in the total, gratuity and ESI left out).
+                </li>
+                <li>
+                  <strong className="font-semibold">Who qualifies:</strong> 5 years’ service;
+                  fixed-term staff after 1 year; no minimum on death or disablement.
+                </li>
+                <li>
+                  <strong className="font-semibold">Tax:</strong> until CBDT aligns the rule, only
+                  the basic + DA amount is surely tax-free; in our example {inr(R.taxable)} of{' '}
+                  {inr(R.amount)} may be taxed.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

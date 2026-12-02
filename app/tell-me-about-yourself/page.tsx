@@ -362,24 +362,6 @@ export default function TellMeAboutYourselfPage() {
               </p>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Three parts, about 60 to 90 seconds.</strong>{' '}
-                Present, past, future (or past first). No guide we opened goes past 2 minutes.
-              </li>
-              <li>
-                <strong className="font-semibold">Proof, not a CV tour.</strong> Pick one or two
-                things you did for this kind of job and give one number.
-              </li>
-              <li>
-                <strong className="font-semibold">Leave out the life story</strong> (family,
-                hometown, school marks) and end on why this role.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -405,6 +387,23 @@ export default function TellMeAboutYourselfPage() {
             intro="Pick where you are, add the role and a few skills from the job post, then write each part. Not sure where to start? Load a sample and edit it."
           >
             <TmayBuilder />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">Three parts, about 60 to 90 seconds.</strong>{' '}
+                  Present, past, future (or past first). No guide we opened goes past 2 minutes.
+                </li>
+                <li>
+                  <strong className="font-semibold">Proof, not a CV tour.</strong> Pick one or two
+                  things you did for this kind of job and give one number.
+                </li>
+                <li>
+                  <strong className="font-semibold">Leave out the life story</strong> (family,
+                  hometown, school marks) and end on why this role.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

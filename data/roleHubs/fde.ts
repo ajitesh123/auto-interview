@@ -6,7 +6,7 @@ const fde: RoleHub = {
     hero: {
       mp4: '/static/images/roles/fde/hero.mp4',
       image: '/static/images/roles/fde/hero.webp',
-      alt: 'Forward Deployed Engineer role hub: interview questions, pay in rupees, dollars, pounds and euros, and who is hiring',
+      alt: 'Forward Deployed Engineer role hub: interview questions, pay in rupees, dollars, pounds and euros',
     },
     pay: {
       mp4: '/static/images/roles/fde/pay.mp4',
@@ -23,7 +23,7 @@ const fde: RoleHub = {
   shortName: 'FDE',
   metaTitle: 'Forward Deployed Engineer Interview Guide 2026: Questions & Pay',
   metaDescription:
-    'FDE interview prep: what forward deployed engineers do, 28 questions with model answers, Palantir and AI-lab interview loops, pay in India, US and Europe, and who is hiring.',
+    'FDE interview prep: what forward deployed engineers do, 28 questions with model answers, Palantir and AI-lab interview loops, pay in India, US and Europe.',
   keywords: [
     'forward deployed engineer',
     'forward deployed engineer interview questions',

@@ -308,28 +308,6 @@ export default function JobOfferComparisonPage() {
               </a>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Compare in-hand, not CTC.</strong> CTC includes
-                employer PF, gratuity you get only after 5 years, a variable that average performers
-                receive at 60–80% (EY 2026) and one-time bonuses.
-              </li>
-              <li>
-                <strong className="font-semibold">
-                  A joining bonus is a loan until the clawback ends.
-                </strong>{' '}
-                Leave early and you usually repay the full amount; a tribunal has held that the
-                repayment does not reduce your taxable salary.
-              </li>
-              <li>
-                <strong className="font-semibold">Count equity separately.</strong> RSUs are taxed
-                when they vest; startup ESOPs pay nothing until a sale, so count a fraction.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -355,6 +333,27 @@ export default function JobOfferComparisonPage() {
             intro="The example is loaded so you can see a full result; overwrite it with your numbers. Equity, notice buyout and raises sit in each offer's “Equity, notice buyout, raises” panel."
           >
             <OfferComparer />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">Compare in-hand, not CTC.</strong> CTC includes
+                  employer PF, gratuity you get only after 5 years, a variable that average
+                  performers receive at 60–80% (EY 2026) and one-time bonuses.
+                </li>
+                <li>
+                  <strong className="font-semibold">
+                    A joining bonus is a loan until the clawback ends.
+                  </strong>{' '}
+                  Leave early and you usually repay the full amount; a tribunal has held that the
+                  repayment does not reduce your taxable salary.
+                </li>
+                <li>
+                  <strong className="font-semibold">Count equity separately.</strong> RSUs are taxed
+                  when they vest; startup ESOPs pay nothing until a sale, so count a fraction.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

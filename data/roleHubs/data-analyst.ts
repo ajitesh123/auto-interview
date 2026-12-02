@@ -39,7 +39,7 @@ const dataAnalyst: RoleHub = {
   heroDescription:
     'The person who turns a business question into a query, a number and a decision. 50 questions, 41 of them reported by candidates at Amazon, Meta, Flipkart, Swiggy, EY, Deloitte, ZS and Uber, each with a model answer and what the interviewer listens for, the rounds by company, and pay from 28 real job posts.',
   directAnswer:
-    'A data analyst answers business questions with data: they pull it with SQL, clean and explore it in Excel or Python, show it in Power BI or Tableau, and say what to do next. In India, 46,860 people started a “Data Analyst” title in the last 670 days, and 32,906 in the US. Almost every loop tests four things: SQL, Excel or a BI tool, a metric or product case, and how you explain numbers to people who are not analysts.',
+    'A data analyst answers business questions with data: they pull it with SQL, clean and explore it in Excel or Python, show it in Power BI or Tableau, and say what to do next. Almost every loop tests four things: SQL, Excel or a BI tool, a metric or product case, and how you explain numbers to people who are not analysts.',
   lastUpdated: '2026-11-09',
   story: {
     summary:
@@ -128,7 +128,7 @@ const dataAnalyst: RoleHub = {
   whatTheRoleIs: [
     'A data analyst turns business questions into answers. A typical week: write SQL to pull data, clean and join it, build or update a dashboard in Power BI, Tableau or Looker, dig into why a metric moved, and present what you found to a manager or a business team. Titles vary: Data Analyst, Business Analyst, MIS Analyst, Product Analyst, BI Analyst.',
     'In five job posts we opened (Trent, two Amazon teams, a Dice contract and Dexian), SQL, Python or R, and a BI tool appeared in all five; Tableau was named in four. Excel appeared in both Indian posts. Expect SQL to be tested hardest.',
-    'In India, hiring splits almost evenly between very large and small employers: 15,548 of the 46,617 new data analysts with a known employer size joined companies of more than 5,000 people, and 15,003 joined companies of 200 or fewer. Large companies include Big 4 and analytics services firms that hire whole campus batches.',
+    'Large companies include Big 4 and analytics services firms that hire whole campus batches.',
   ],
   expectationLabels: {
     nav: 'Product vs services',

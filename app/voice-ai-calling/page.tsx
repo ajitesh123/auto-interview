@@ -436,9 +436,9 @@ export default function VoiceAiCallingPage() {
             </aside>
           </header>
 
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
+          <div className="lc-rules-wrap mt-8">
+            <div className={`${kicker} text-signal-ink`}>In short</div>
+            <ul className="lc-rules mt-3">
               <li>
                 <strong className="font-semibold">Latency is the product.</strong> Speech-to-text,
                 the LLM’s first token and the first audio byte take 825 of Twilio’s 1,115 ms target.

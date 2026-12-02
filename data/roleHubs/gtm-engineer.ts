@@ -6,7 +6,7 @@ const gtmEngineer: RoleHub = {
     hero: {
       mp4: '/static/images/roles/gtm-engineer/hero.mp4',
       image: '/static/images/roles/gtm-engineer/hero.webp',
-      alt: 'GTM Engineer role hub: interview questions, pay in rupees, dollars, pounds and euros, and who is hiring',
+      alt: 'GTM Engineer role hub: interview questions, pay in rupees, dollars, pounds and euros',
     },
     pay: {
       mp4: '/static/images/roles/gtm-engineer/pay.mp4',
@@ -23,7 +23,7 @@ const gtmEngineer: RoleHub = {
   shortName: 'GTM Engineer',
   metaTitle: 'GTM Engineer Interview Guide 2026: Questions, Skills & Pay',
   metaDescription:
-    'GTM engineer interview prep: what the role is, the Clay-to-code stack, 24 questions with model answers, pay in India, US and Europe, who is hiring and a 30-day plan.',
+    'GTM engineer interview prep: what the role is, the Clay-to-code stack, 24 questions with model answers, pay in India, US and Europe and a 30-day plan.',
   keywords: [
     'gtm engineer',
     'what is a gtm engineer',
@@ -80,7 +80,7 @@ const gtmEngineer: RoleHub = {
   mustKnow:
     'You are judged on pipeline, not code. Every project you show should end with a number: accounts researched, replies, meetings booked, hours saved.',
   whatTheRoleIs: [
-    'GTM engineering grew out of sales operations and growth engineering. Clay popularised the title, and in 2025–26 it spread fast across B2B startups: our count shows 2,106 people started a GTM Engineer title since January 2025.',
+    'GTM engineering grew out of sales operations and growth engineering.',
     'Where a sales rep researches 30 accounts by hand, a GTM engineer builds a workflow that researches 3,000, scores them, writes a first draft of outreach and routes the best ones to the right rep. The job is to turn what top sellers do into a system.',
     'Job postings show two flavours. Some (Peec AI, early-stage startups) want a builder who lives in Clay, HubSpot and n8n with some Python. Others (Vercel, larger tech companies) want a full software engineer who ships production apps and AI agents for the revenue team.',
   ],

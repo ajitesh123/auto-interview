@@ -450,35 +450,6 @@ export default function NoticePeriodCalculatorPage() {
               </ol>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">
-                  Count from the next day, in calendar days,
-                </strong>{' '}
-                unless your letter says otherwise: 90 days from {fmtDate(BASE.resign, false)} ends{' '}
-                {fmtDate(CAL90.lwd)}.
-              </li>
-              <li>
-                <strong className="font-semibold">“Working days” adds weeks:</strong> 90 Mon–Fri
-                working days run {EXTRA_DAYS} days longer than 90 calendar days.
-              </li>
-              <li>
-                <strong className="font-semibold">
-                  Buyout ≈ monthly pay ÷ 30 × days not served;
-                </strong>{' '}
-                leave set-off and early release are the employer&apos;s call, so ask in writing.
-              </li>
-              <li>
-                <strong className="font-semibold">Final wages:</strong> India&apos;s Code on Wages
-                (in force 21 Nov 2025) says &ldquo;within two working days of … his
-                resignation&rdquo;; read from your last day, that is about{' '}
-                {fmtDate(R_SAMPLE.wagesDue, false)} in our example.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -504,6 +475,34 @@ export default function NoticePeriodCalculatorPage() {
             intro="An example loads first. Change the dates to yours; the result updates as you type and is saved on this device. It also writes your early-release email."
           >
             <NoticePeriodCalculator />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">
+                    Count from the next day, in calendar days,
+                  </strong>{' '}
+                  unless your letter says otherwise: 90 days from {fmtDate(BASE.resign, false)} ends{' '}
+                  {fmtDate(CAL90.lwd)}.
+                </li>
+                <li>
+                  <strong className="font-semibold">“Working days” adds weeks:</strong> 90 Mon–Fri
+                  working days run {EXTRA_DAYS} days longer than 90 calendar days.
+                </li>
+                <li>
+                  <strong className="font-semibold">
+                    Buyout ≈ monthly pay ÷ 30 × days not served;
+                  </strong>{' '}
+                  leave set-off and early release are the employer&apos;s call, so ask in writing.
+                </li>
+                <li>
+                  <strong className="font-semibold">Final wages:</strong> India&apos;s Code on Wages
+                  (in force 21 Nov 2025) says &ldquo;within two working days of … his
+                  resignation&rdquo;; read from your last day, that is about{' '}
+                  {fmtDate(R_SAMPLE.wagesDue, false)} in our example.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

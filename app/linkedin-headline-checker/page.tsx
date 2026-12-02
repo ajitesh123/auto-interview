@@ -345,27 +345,6 @@ export default function LinkedInHeadlineCheckerPage() {
               </p>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Role first, then skills, then one result.</strong>{' '}
-                University of Washington: a role, 1 to 3 skills and a result or aspiration.
-              </li>
-              <li>
-                <strong className="font-semibold">
-                  {LIMIT} characters, but the start matters most.
-                </strong>{' '}
-                Keep the role you want inside the first {PREVIEW} or so.
-              </li>
-              <li>
-                <strong className="font-semibold">Cut the filler.</strong> No
-                &ldquo;passionate&rdquo;, &ldquo;motivated&rdquo;, &ldquo;seeking
-                opportunities&rdquo;, emoji or Unicode bold letters.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -391,6 +370,28 @@ export default function LinkedInHeadlineCheckerPage() {
             intro="Copy the line under your name from your profile. Add the role you want recruiters to find you for and, if you have one open, a few skills from a job post."
           >
             <HeadlineChecker />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">
+                    Role first, then skills, then one result.
+                  </strong>{' '}
+                  University of Washington: a role, 1 to 3 skills and a result or aspiration.
+                </li>
+                <li>
+                  <strong className="font-semibold">
+                    {LIMIT} characters, but the start matters most.
+                  </strong>{' '}
+                  Keep the role you want inside the first {PREVIEW} or so.
+                </li>
+                <li>
+                  <strong className="font-semibold">Cut the filler.</strong> No
+                  &ldquo;passionate&rdquo;, &ldquo;motivated&rdquo;, &ldquo;seeking
+                  opportunities&rdquo;, emoji or Unicode bold letters.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

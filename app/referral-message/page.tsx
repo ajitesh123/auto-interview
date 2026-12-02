@@ -360,29 +360,6 @@ export default function ReferralMessagePage() {
               </ol>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Find the role yourself.</strong> Send the job ID,
-                the link and a view-only resume link in one message; never ask &ldquo;any
-                openings?&rdquo;.
-              </li>
-              <li>
-                <strong className="font-semibold">Keep it short:</strong> a note under {NOTE_FREE}{' '}
-                characters, a message under {DM_TARGET} words, one line of fit with a number.
-              </li>
-              <li>
-                <strong className="font-semibold">Follow up once</strong> after about{' '}
-                {FOLLOW_UP_WORKING_DAYS} working days, then ask someone else.
-              </li>
-              <li>
-                <strong className="font-semibold">It is worth asking:</strong> referred applicants
-                reached interview 40% of the time in Ashby&apos;s data, against 3% for inbound.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -408,6 +385,28 @@ export default function ReferralMessagePage() {
             intro="A sample is loaded so you can see the result. Change the details to yours; the messages and checks update as you type."
           >
             <ReferralBuilder />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">Find the role yourself.</strong> Send the job
+                  ID, the link and a view-only resume link in one message; never ask &ldquo;any
+                  openings?&rdquo;.
+                </li>
+                <li>
+                  <strong className="font-semibold">Keep it short:</strong> a note under {NOTE_FREE}{' '}
+                  characters, a message under {DM_TARGET} words, one line of fit with a number.
+                </li>
+                <li>
+                  <strong className="font-semibold">Follow up once</strong> after about{' '}
+                  {FOLLOW_UP_WORKING_DAYS} working days, then ask someone else.
+                </li>
+                <li>
+                  <strong className="font-semibold">It is worth asking:</strong> referred applicants
+                  reached interview 40% of the time in Ashby&apos;s data, against 3% for inbound.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

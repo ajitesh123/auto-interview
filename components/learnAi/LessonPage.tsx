@@ -361,21 +361,21 @@ export default function LessonPage({
             <div className={`${kicker} mt-6 text-signal-strong`}>
               Lesson {lesson.order} of {total} · Track {track.n}: {track.title}
             </div>
-            <h1 className="mt-3 max-w-[22ch] font-serif text-h1 font-medium text-fg md:max-w-[26ch]">
+            <h1 className="mt-3 max-w-[22ch] text-[clamp(1.9rem,1.3rem+2.2vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.03em] text-fg md:max-w-[26ch]">
               {lesson.h1}
             </h1>
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className="inline-flex h-7 items-center rounded-full bg-muted px-3 text-caption font-medium text-fg-2">
+              <span className="inline-flex h-7 items-center rounded-full bg-sun-soft px-3 text-caption font-semibold text-fg">
                 {lesson.level}
               </span>
-              <span className="inline-flex h-7 items-center rounded-full bg-muted px-3 text-caption font-medium text-fg-2">
+              <span className="inline-flex h-7 items-center rounded-full bg-signal-tint px-3 text-caption font-semibold text-signal-ink">
                 {lesson.minutes} min
               </span>
-              <span className="inline-flex h-7 items-center rounded-full bg-muted px-3 text-caption font-medium text-fg-2">
+              <span className="inline-flex h-7 items-center rounded-full bg-leaf-soft px-3 text-caption font-semibold text-leaf-ink">
                 {lesson.steps.length} steps
               </span>
               {lesson.videos.length > 0 && (
-                <span className="inline-flex h-7 items-center rounded-full bg-muted px-3 text-caption font-medium text-fg-2">
+                <span className="inline-flex h-7 items-center rounded-full bg-muted px-3 text-caption font-semibold text-fg-2">
                   {lesson.videos.length} video{lesson.videos.length > 1 ? 's' : ''}
                 </span>
               )}
@@ -384,7 +384,7 @@ export default function LessonPage({
               </span>
             </div>
 
-            <div className="mt-8 max-w-[72ch] rounded-xl border border-border bg-surface p-5 md:p-6">
+            <div className="lc-answer mt-8 max-w-[72ch] rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
               <div className={`${kicker} text-fg-3`}>The short answer</div>
               <p className="mt-2 text-body text-fg md:text-body-lg">{lesson.tldr}</p>
             </div>

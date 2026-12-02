@@ -548,26 +548,6 @@ export default function CoverLetterPage() {
               </p>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">One page, 3 to 5 paragraphs.</strong> Role and
-                reason; a story with a number; fit and first steps; a close that asks for a call.
-              </li>
-              <li>
-                <strong className="font-semibold">Match the format to where it goes.</strong> Email:
-                letter in the body with a subject line. Portal box: no greeting or signature. File:
-                PDF with your details and the date at the top.
-              </li>
-              <li>
-                <strong className="font-semibold">Specific beats polished.</strong> Name the
-                company, use the job post&apos;s skills inside your proof, and cut stock phrases
-                like &ldquo;esteemed organisation&rdquo;.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -593,6 +573,25 @@ export default function CoverLetterPage() {
             intro="Pick who you are and where the letter goes, then fill each part. The letter on the right updates as you type, with the right greeting, sign-off and layout. Stuck? Start from a sample and replace every line."
           >
             <CoverLetterBuilder />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">One page, 3 to 5 paragraphs.</strong> Role and
+                  reason; a story with a number; fit and first steps; a close that asks for a call.
+                </li>
+                <li>
+                  <strong className="font-semibold">Match the format to where it goes.</strong>{' '}
+                  Email: letter in the body with a subject line. Portal box: no greeting or
+                  signature. File: PDF with your details and the date at the top.
+                </li>
+                <li>
+                  <strong className="font-semibold">Specific beats polished.</strong> Name the
+                  company, use the job post&apos;s skills inside your proof, and cut stock phrases
+                  like &ldquo;esteemed organisation&rdquo;.
+                </li>
+              </ul>
+            </div>
             <p className="text-caption text-fg-3">
               Nothing you type leaves your browser. The checks are plain rules (word counts, phrase
               lists and the skill list from our{' '}

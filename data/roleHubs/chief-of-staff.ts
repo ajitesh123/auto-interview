@@ -33,7 +33,7 @@ const chiefOfStaff: RoleHub = {
   shortName: 'Chief of Staff',
   metaTitle: 'Chief of Staff Interview Guide 2026: Questions, Cases & Salary',
   metaDescription:
-    'How to become a Chief of Staff: what the job is at startups vs large companies, 25 interview questions with model answers, the case and take-home, salary in India and the US, and who is hiring.',
+    'How to become a Chief of Staff: what the job is at startups vs large companies, 25 interview questions with model answers, the case and take-home, salary in India and the US.',
   keywords: [
     'chief of staff',
     'chief of staff interview questions',
@@ -48,7 +48,7 @@ const chiefOfStaff: RoleHub = {
   heroDescription:
     'The job that runs a leader’s operating rhythm and their hardest projects. What it looks like at a startup versus a large company, the case round, 25 questions with model answers, and pay you can check.',
   directAnswer:
-    'A Chief of Staff is a senior generalist who multiplies one leader: they run the leadership rhythm (goals, weekly reviews, board prep) and take the cross-team projects nobody else owns. In Indian tech it is not only a startup job: of 457 people who started the title at tech companies since January 2025, 119 joined companies with more than 1,000 people. Most loops are a leader conversation, a case or take-home, and a presentation.',
+    'A Chief of Staff is a senior generalist who multiplies one leader: they run the leadership rhythm (goals, weekly reviews, board prep) and take the cross-team projects nobody else owns. Most loops are a leader conversation, a case or take-home, and a presentation.',
   lastUpdated: '2026-11-04',
   story: {
     summary:
@@ -91,8 +91,7 @@ const chiefOfStaff: RoleHub = {
     'You are hired on trust and follow-through. Every story you tell should show you ran something across teams, kept people aligned and got it done.',
   whatTheRoleIs: [
     'You make one leader more effective. Half the job is the operating rhythm: setting quarterly goals, running the weekly leadership meeting, tracking decisions, preparing board and investor material. The other half is projects: a reorg, a new market, a pricing change, a process that breaks every month.',
-    'In Indian tech, the title spreads across company sizes. Of 457 new Chiefs of Staff at tech employers since January 2025, 32% joined companies of 50 or fewer and 26% joined companies of 1,000+. Among 30 large Indian and global employers we checked, Razorpay had 5 new ones, Nykaa 4, Wipro 4, Swiggy 3 and Meesho 3.',
-    'At large companies you often serve a business-unit leader, not the CEO. Titles in our data read "Chief of Staff to CFO", "Chief of Staff to COO" and "Chief of Staff, CEO’s Office". Read the job post for whose staff you would be, because that decides your scope.',
+    'At large companies you often serve a business-unit leader, not the CEO. Job titles such as "Chief of Staff to CFO" or "Chief of Staff to COO" say whose rhythm you run. Read the job post for whose staff you would be, because that decides your scope.',
   ],
   expectationLabels: {
     nav: 'Startup vs large company',
@@ -704,7 +703,7 @@ const chiefOfStaff: RoleHub = {
     },
     {
       q: 'What is the difference between Chief of Staff and Founder’s Office?',
-      a: 'Founder’s Office is usually a junior, project-based role at a small startup. A Chief of Staff usually owns a leader’s whole operating rhythm, and the role is spread across company sizes: in our data, 26% of new Chiefs of Staff in Indian tech joined companies of 1,000+, against 5% for Founder’s Office.',
+      a: 'Founder’s Office is usually a junior, project-based role at a small startup.',
     },
     {
       q: 'Is Chief of Staff the same as an executive assistant?',

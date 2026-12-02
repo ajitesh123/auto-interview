@@ -339,25 +339,6 @@ export default function StarMethodPage() {
               </p>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">Keep it to 1 to 2 minutes</strong> (about{' '}
-                {wordsAt(std.min)} to {wordsAt(std.max)} words at {DEFAULT_WPM} a minute). Amazon
-                says its answers typically last 2 to 3.
-              </li>
-              <li>
-                <strong className="font-semibold">Spend about 60% on the Action</strong> and say
-                &ldquo;I&rdquo;, not &ldquo;we&rdquo;, for what you did.
-              </li>
-              <li>
-                <strong className="font-semibold">End with a number and a lesson.</strong> Then say
-                it out loud; a story that reads well can still run long when spoken.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -383,6 +364,24 @@ export default function StarMethodPage() {
             intro="Pick the question, write each part, and watch the live report. Not sure where to start? Load a sample and edit it."
           >
             <StarBuilder />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">Keep it to 1 to 2 minutes</strong> (about{' '}
+                  {wordsAt(std.min)} to {wordsAt(std.max)} words at {DEFAULT_WPM} a minute). Amazon
+                  says its answers typically last 2 to 3.
+                </li>
+                <li>
+                  <strong className="font-semibold">Spend about 60% on the Action</strong> and say
+                  &ldquo;I&rdquo;, not &ldquo;we&rdquo;, for what you did.
+                </li>
+                <li>
+                  <strong className="font-semibold">End with a number and a lesson.</strong> Then
+                  say it out loud; a story that reads well can still run long when spoken.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

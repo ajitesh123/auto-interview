@@ -325,27 +325,6 @@ export default function GuesstimatePracticePage() {
               </p>
             </aside>
           </header>
-
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>TL;DR</div>
-            <ul className="mt-3 space-y-2 text-body text-fg">
-              <li>
-                <strong className="font-semibold">The method:</strong> clarify the scope, write the
-                formula, state round assumptions, do the maths out loud, then sanity-check from a
-                second angle.
-              </li>
-              <li>
-                <strong className="font-semibold">What is scored:</strong> structure and reasoning,
-                not the exact number. Bain says it is “not looking for a single right answer”.
-              </li>
-              <li>
-                <strong className="font-semibold">What is different here:</strong> each question has
-                a published answer (RBI, IDC, PIB, BLS, company results), and after you check, the
-                tool shows the value each assumption would need to match it, and which are
-                plausible.
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* ---------- In-page nav ---------- */}
@@ -371,6 +350,27 @@ export default function GuesstimatePracticePage() {
             intro="Facts load filled; the guesses are yours. Type the number you would say in the room and the working updates as you type. Then check it against the published figure."
           >
             <GuesstimatePractice />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">The method:</strong> clarify the scope, write
+                  the formula, state round assumptions, do the maths out loud, then sanity-check
+                  from a second angle.
+                </li>
+                <li>
+                  <strong className="font-semibold">What is scored:</strong> structure and
+                  reasoning, not the exact number. Bain says it is “not looking for a single right
+                  answer”.
+                </li>
+                <li>
+                  <strong className="font-semibold">What is different here:</strong> each question
+                  has a published answer (RBI, IDC, PIB, BLS, company results), and after you check,
+                  the tool shows the value each assumption would need to match it, and which are
+                  plausible.
+                </li>
+              </ul>
+            </div>
           </Section>
 
           <Section

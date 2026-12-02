@@ -11,9 +11,9 @@ export default function KeyFacts({
   return (
     <aside
       aria-label={title}
-      className="my-8 rounded-xl bg-signal-tint px-5 py-4 ring-1 ring-inset ring-signal/15 md:px-6 [&_li]:my-1.5 [&_ul]:my-2"
+      className="my-8 rounded-3xl bg-sun-soft px-5 py-5 md:px-7 md:py-6 [&_li]:my-1.5 [&_ul]:my-2"
     >
-      <p className="not-prose font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+      <p className="not-prose inline-flex rounded-full bg-sun px-3 py-0.5 text-caption font-bold text-fg">
         {title}
       </p>
       <div className="text-fg [&>*:last-child]:mb-0">{children}</div>

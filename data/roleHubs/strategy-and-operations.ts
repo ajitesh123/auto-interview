@@ -52,7 +52,7 @@ const strategyAndOperations: RoleHub = {
   heroDescription:
     'The in-house consultant who also runs the fix. What S&O and BizOps teams do at startups and marketplaces, 37 questions (36 reported by candidates) with model answers and what the interviewer listens for, the take-home cases, and pay from real job posts.',
   directAnswer:
-    'A Strategy & Operations (S&O) or BizOps hire finds the business problem that matters most, sizes it with data, and then runs the fix with the teams who own it. In India, 1,450 people started a strict “Strategy & Operations” title since January 2025, and 5,341 a “Business Operations” title. Loops test cases, metrics root-cause, Excel or SQL, and almost always a take-home you present to a panel.',
+    'A Strategy & Operations (S&O) or BizOps hire finds the business problem that matters most, sizes it with data, and then runs the fix with the teams who own it. Loops test cases, metrics root-cause, Excel or SQL, and almost always a take-home you present to a panel.',
   lastUpdated: '2026-11-07',
   story: {
     summary:
@@ -133,7 +133,7 @@ const strategyAndOperations: RoleHub = {
   whatTheRoleIs: [
     'A Strategy & Operations hire is an in-house problem solver. A typical week: own a business metric (orders per city, onboarding time, cost per delivery), pull and model the data, write a recommendation, then run the change with operations, product, finance or sales. Titles vary: Strategy & Operations, BizOps, Business Operations, Strategy & Planning.',
     'The title spans several levels. US posts with stated pay ask for 1–3 years (Ramp’s international BizOps role) up to 15+ years (Stripe’s company-level S&O role). Most hires come from consulting, banking or analytics after 2–4 years; marketplaces also promote strong city or ops managers.',
-    'In India it is common at both large companies and startups. Of the 1,446 new S&O hires with a known employer size, 515 joined companies of more than 5,000 people (Google is one) and 473 joined companies of 200 or fewer. At a startup you also run operations day to day; at a large company you usually own one region, product line or planning cycle.',
+    'In India it is common at both large companies and startups. At a startup you also run operations day to day; at a large company you usually own one region, product line or planning cycle.',
   ],
   expectationLabels: {
     nav: 'Marketplace vs SaaS',

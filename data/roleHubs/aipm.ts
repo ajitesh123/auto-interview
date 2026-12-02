@@ -9,7 +9,7 @@ const aipm: RoleHub = {
     hero: {
       mp4: '/static/images/roles/aipm/hero.mp4',
       image: '/static/images/roles/aipm/hero.webp',
-      alt: 'AI Product Manager role hub: 30 interview questions, pay in rupees, dollars and euros, and who is hiring',
+      alt: 'AI Product Manager role hub: 30 interview questions, pay in rupees, dollars and euros',
     },
     pay: {
       mp4: '/static/images/roles/aipm/pay.mp4',
