@@ -118,6 +118,17 @@ import AiSdrVsHumanCalculator from './blog/AiSdrVsHumanCalculator'
 import SdrRampCalculator from './blog/SdrRampCalculator'
 import HindiVoicePicker from './blog/HindiVoicePicker'
 import VoiceLatencyCalculator from './blog/VoiceLatencyCalculator'
+import VoiceTestPlanner from './blog/VoiceTestPlanner'
+import {
+  VoiceTestStats,
+  CallCountFigure,
+  RunsNeededTable,
+  LatencyClaimsFigure,
+  TestStagesFlow,
+  ScenarioChecklist,
+  VoiceTestToolsTable,
+  WorkedTestBudget,
+} from './blog/VoiceTestFigures'
 import {
   VoiceLatencyStats,
   VoiceLatencyHumanGaps,
@@ -315,6 +326,15 @@ export const components: MDXComponents = {
   MockInterviewButton,
   MockInterviewCTA,
   FreeNoteTakerFit,
+  VoiceTestPlanner,
+  VoiceTestStats,
+  CallCountFigure,
+  RunsNeededTable,
+  LatencyClaimsFigure,
+  TestStagesFlow,
+  ScenarioChecklist,
+  VoiceTestToolsTable,
+  WorkedTestBudget,
   PaidMeetingCost,
   PaidMeetingStats,
   CrmEntryFigure,

@@ -1,601 +1,230 @@
 ---
-title: 'How to Test and Measure AI Calling Audio Quality and Latency: A Complete QA Guide (2026)'
+title: 'How to Test a Voice AI Agent (2026): Calls, Tools, Prices'
 date: '2026-07-27'
-lastmod: '2026-11-22'
+lastmod: '2026-12-02'
 tags:
   - Voice AI
   - AI Calling
-  - Audio Quality
-  - Latency Benchmarking
+  - Voice Agent Testing
   - Quality Assurance
-  - Tough Tongue AI
-  - Testing Guide
-  - AI Coustics
-  - Telephony Metrics
+  - Latency
 draft: false
-summary: 'How do you objectively verify that your AI calling agent sounds human, responds in under 500ms, and handles noisy phone lines before launching? Master modern Voice AI QA testing, MOS scoring, and latency decomposition in 2026.'
-images: ['/static/images/how-to-test-measure-ai-calling-audio-quality-2026.png']
+summary: 'How to test a voice AI agent before launch: 13 scenarios, how many test calls prove what (59 clean runs for 5%), 11 testing tools priced, latency pass lines, a planner.'
+images: ['/static/images/blog/how-to-test-voice-ai-agent-2026.png']
 authors: ['default']
-keywords: 'test AI calling audio quality, measure voice AI latency, AI voice agent QA guide, MOS score AI calling, AI coustics voice testing, benchmark speech to text latency, LLM time to first token telephony, Tough Tongue AI QA testing, test outbound AI voice agents'
+keywords: 'how to test a voice ai agent, voice agent testing, how to test ai voice agent before launch, voice ai agent evaluation metrics, how many test calls voice agent, voice agent testing tools, hamming vs cekura vs coval, voice agent simulation testing, voice agent regression testing, voice ai qa checklist, test vapi agent, test retell agent'
 canonicalUrl: 'https://www.autointerviewai.com/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026'
 structuredData:
   '@context': 'https://schema.org'
-  '@type': 'Article'
-  headline: 'How to Test and Measure AI Calling Audio Quality and Latency: A Complete QA Guide (2026)'
-  description: 'A comprehensive engineering guide to objectively measuring conversational latency, testing audio fidelity (MOS/AI-Coustics), and building automated QA pipelines for Voice AI calling agents.'
-  author:
-    '@type': 'Person'
-    name: 'Ajitesh Abhishek'
-    url: 'https://www.autointerviewai.com/about'
-  publisher:
-    '@type': 'Organization'
-    name: 'Auto Interview AI'
-    logo:
-      '@type': 'ImageObject'
-      url: 'https://www.autointerviewai.com/static/images/logo.png'
-  datePublished: '2026-07-27'
-  dateModified: '2026-11-22'
-  mainEntityOfPage:
-    '@type': 'WebPage'
-    '@id': 'https://www.autointerviewai.com/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'How to Test a Voice AI Agent (2026): Calls, Tools, Prices'
+      description: 'How to test a voice AI agent before launch: 13 scenarios, how many test calls prove what (59 clean runs for 5%), 11 testing tools priced, latency pass lines, a planner.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+      datePublished: '2026-07-27'
+      dateModified: '2026-12-02'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'How many test calls do I need before launching a voice agent?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Decide the failure rate you must rule out, then count. If every run passes, 29 runs rule out failure rates above 10%, 59 above 5%, 149 above 2% and 299 above 1%, at 95% confidence. Do that per critical scenario, in text simulations first and then a smaller set of real phone calls. The common advice of 20 to 40 calls only rules out failure rates above roughly 14% to 7%.'
+        - '@type': 'Question'
+          name: 'What should I test in a voice AI agent?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'At least eight things on every agent: the happy path, the AI disclosure and consent, interruptions, names, numbers and dates, accents and noisy lines, off-topic requests, tool failures, and transfer to a human. Add keypad input and transfers, silence, voicemail and phone trees, prompt injection and peak load where they apply.'
+        - '@type': 'Question'
+          name: 'Is testing with transcripts enough, or do I need audio?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "Text simulations catch logic and policy failures cheaply, so run them on every change. They cannot catch speech recognition errors, barge-in or noise. In the τ-Voice benchmark (March 2026), voice agents kept only 30 to 45 percent of text agents' task success, the authors report, so run audio simulations and real phone calls before launch."
+        - '@type': 'Question'
+          name: 'What latency should a voice agent pass in testing?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No standard exists. Vendors set pass lines from 400 ms (Bland, time to first word) to 2 seconds (Cekura, average per call). People answer each other in about 208 ms on average (Stivers et al. 2009). Pick one metric, such as the 95th percentile turn time measured on a real phone call, and one line, and report both.'
+        - '@type': 'Question'
+          name: 'How much does voice agent testing cost?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "On the vendors' pages on 2 Dec 2026: Roark charged $0.15 a simulated minute pay-as-you-go plus provider costs and per-metric fees, Cekura $0.25 a voice testing minute, Coval $100 a month for Starter, Bluejay Growth and Cekura Startup $500 a month. Hamming publishes no price. Your agent also bills its own minutes during tests. For 8 scenarios, 59 runs each, 3-minute calls, that is at least $354: $212 for Roark simulation and $142 for the agent's own minutes at an example $0.10 a minute."
+        - '@type': 'Question'
+          name: 'Can an LLM judge my voice agent test calls?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "It can grade at scale, but check it. In a study by one testing vendor (Evalion, arXiv 2511.04133), three platforms' judges (Evalion, Cekura, Coval) scoring the same calls agreed with each other at a Cohen's kappa of only 0.165 to 0.379. Have a person review a sample of judged calls, especially the failures and the passes on critical scenarios."
+layout: 'PostLayout'
 ---
 
-**Last Updated: November 22, 2026 | 16-minute read**
+**To test a voice AI agent, write down what a passing call looks like, run each critical scenario many times in text and then in audio, and count: if every run passes, 59 runs per scenario rule out a failure rate above 5% at 95% confidence. The common advice of 20 to 40 test calls only rules out failure rates above roughly 14% to 7%. Then call it from real phones, roll it out to a slice of traffic, and keep scoring live calls.**
 
----
+_Updated 2 Dec 2026: rewritten. This page used to be a code-heavy audio-quality guide with figures we could not trace; it now covers the whole test plan. Every tool fact and price below was read on the vendor's own pricing or docs page on 2 Dec 2026, and every count is computed on the page. We also merged our older [voice agent failure modes](/blog/voice-agent-failure-modes-post-call-evaluation-mcp-2026) post into this one. Auto Interview AI is run by Tough Tongue AI, which builds voice agents; it is not a testing tool and is not ranked here._
 
-## The Blind Deployment Trap
+<KeyFacts>
 
-In web application development, QA testing is straightforward: you write Jest unit tests, run Cypress end-to-end user flows, and verify assert statements. If a button click returns a `200 OK` and renders a DOM component, the software passes.
+- **Count, don't guess:** if every run passes, 29 runs rule out failure rates above 10%, 59 above 5%, 299 above 1% (one-sided 95% confidence, exact binomial; the "rule of three" gives about 3 divided by the number of runs).
+- **Text is not enough:** in τ-Voice (278 tasks, Mar 2026), a GPT-5 text agent reached 85% task success; voice agents reached 31–51% on clean audio and 26–38% with noise and accents ([arXiv](https://arxiv.org/abs/2603.13686)).
+- **Repeat each scenario:** in Retell's own example, 91.7% of runs passed but only 85% of scenarios passed all three times ([Retell](https://www.retellai.com/learn/how-to-evaluate-an-ai-voice-agent-platform-before-going-live)).
+- **No one agrees on "good latency":** vendors' pass lines run from 400 ms to 2 s; people answer in about 208 ms.
+- **Testing tools:** from \$0.15 a simulated minute (Roark, plus provider costs) or \$100 a month (Coval Starter); Hamming publishes no price.
 
-In **Real-Time Voice AI Engineering**, standard QA methodologies completely fall apart.
+</KeyFacts>
 
-Consider what happens when an engineering team deploys a voice AI receptionist without specialized audio testing:
+<VoiceTestStats />
 
-1. **The Latency Mirage:** Logs show an LLM API latency of `250ms`, but actual callers on cellular networks experience a agonizing **1.8-second dead-air pause** before the agent speaks.
-2. **The Acoustic Distortion Blindspot:** In a quiet office test, the text-to-speech (TTS) sounds natural. But when a customer calls from a noisy train station in Mumbai or a windy street in New York, the background noise triggers aggressive speech-to-text (STT) hallucination, causing the bot to babble nonsensically or cut out entirely.
-3. **The Robotic Cadence:** The AI answers every question correctly according to text logs, but customers hang up within 15 seconds because the audio stream suffers from micro-stuttering and flat, synthetic intonation.
+## How do you test a voice AI agent? The short version
 
-**How can engineering teams objectively test, benchmark, and measure the conversational latency and audio clarity of an AI phone agent before releasing it to thousands of customers? In 2026, state-of-the-art Voice AI QA relies on two pillars: (1) Granular Latency Decomposition (measuring exact millisecond timestamps across network RTT, ASR endpointing, LLM TTFT, and TTS audio synthesis) and (2) Automated Acoustic Scoring using neural audio evaluators like AI-Coustics and ITU-T POLQA (measuring human speech naturalness, echo cancellation, and noise robustness on a 1-to-5 Mean Opinion Score scale).**
+**Test a voice agent in five stages after writing your pass rules, each catching what the one before cannot: text simulations on every change, audio simulations before each release, real phone calls, a staged rollout, then scoring of every live call.** Deepgram's testing guide makes the same split between uploaded audio, real telephony and production ([Deepgram, Sep 2026](https://deepgram.com/blog/voice-agent-testing-evaluate-before-real-calls)); LiveKit runs text simulations per pull request and audio runs nightly ([LiveKit](https://livekit.com/blog/testing-voice-agents-with-agent-simulations)).
 
-This guide provides a comprehensive blueprint for testing, benchmarking, and quality-assuring AI calling agents, featuring real-world measurement scripts, evaluation checklists, and how to apply the same checks to a [Tough Tongue AI](https://app.toughtongueai.com/) voice agent.
+<TestStagesFlow />
 
-> **Part of our Voice AI Architecture & Engineering Series.** See also: [Browser Reconnection & Session State](/blog/why-ai-voice-agent-leaves-on-browser-refresh-reconnection-guide-2026) · [Tool Calling Latency & Serving Stacks](/blog/why-voice-ai-tool-calling-is-slow-serving-stack-fix-2026) · [Turn Detection & Robotic Pauses](/blog/turn-detection-adaptive-interruption-handling-voice-ai-2026) · [Event Loops & Scaling Concurrency](/blog/why-voice-ai-bots-crash-at-scale-event-loop-concurrency-2026)
+1. **Write the pass rules first.** For each scenario: what the caller wants, what the agent must say or do, what it must never do, and which fields must land in your CRM or calendar.
+2. **Run text simulations on every prompt, tool or model change.** A simulated caller with a goal and a personality talks to your agent; a judge grades the transcript against your rules.
+3. **Run audio simulations before each release.** Same scenarios, but through real speech recognition and voices, with accents, noise and interruptions.
+4. **Call it from real phones.** Your team, your callers' accents, mobile networks, speakerphone, a car.
+5. **Roll out to a slice of traffic** with people reviewing calls, then widen. Retell's example ramps 10% → 50% → 100%.
+6. **Score every live call** on the same rules, and turn each new failure into a test.
 
----
+## What to test: 13 scenarios
 
-## Pillar 1: How to Deconstruct and Measure Voice AI Latency
+**Every voice agent needs at least eight scenarios: happy path, AI disclosure, interruptions, names and numbers, accents and noise, off-topic requests, tool failure and hand-off to a person.** The other five depend on the job. The list matches what testing platforms build in (Bluejay lists voicemail, IVR-tree and load tests; Roark ships "interrupter", "rambler" and "speakerphone" callers) and what people report breaking: one developer found three bugs "within the first fifty simulated calls", including an "um" that broke a 6-digit number and "yeah that's not right" read as a yes ([dev.to](https://dev.to/realmarcuschen/the-friday-before-we-shipped-the-voice-agent-i-went-looking-for-500-callers-who-did-not-exist-46el)).
 
-When a caller asks a question, how long does it take for the AI to start speaking its response?
+<ScenarioChecklist />
 
-In industry terminology, this is known as **Voice-to-Voice Latency** (or _Turnaround Latency_). A common amateur mistake is measuring only the LLM processing time. True conversational latency is a cumulative chain of six sequential hardware and network operations:
+Write each test case the same way, so a person and a judge grade it alike. Copy this:
 
-```
-[User Stops Speaking on Cellular Phone]
-               │
-               ▼ (1. Network Inbound RTT & Jitter Buffer: ~40ms to 80ms)
-[Server Receives Final Audio RTP Packet]
-               │
-               ▼ (2. VAD Silence Endpointing & ASR Finalization: ~60ms to 120ms)
-[Text Transcript Generated by Speech Engine]
-               │
-               ▼ (3. Orchestration & Context Assembly: ~5ms to 15ms)
-[Prompt Dispatched to LLM Serving Engine]
-               │
-               ▼ (4. LLM Time-to-First-Token (TTFT): ~100ms to 250ms)
-[First Word Token Streaming from LLM]
-               │
-               ▼ (5. TTS Audio Synthesis & Encoding: ~40ms to 80ms)
-[First Audio RTP Packet Push to Network Socket]
-               │
-               ▼ (6. Network Outbound RTT to Caller Speaker: ~40ms to 80ms)
-[Caller Hears First Syllable of AI Response]
-```
-
-### Metric 2: Turn-to-Turn Latency (TTFT, Time to First Byte, End-to-End)
-
-The gold standard for conversational quality. Measured from the moment the user stops speaking (Voice Activity Detection endpoint) to the moment the first byte of agent audio reaches the caller's device.
-
-| Latency Tier  | Round-Trip Time | User Perception                                  |
-| ------------- | --------------- | ------------------------------------------------ |
-| **Excellent** | &lt; 400ms      | Feels like a natural human conversation          |
-| **Good**      | 400ms - 800ms   | Acceptable; slight perceived delay               |
-| **Poor**      | 800ms - 1,500ms | Awkward pauses; user starts repeating themselves |
-| **Unusable**  | &gt; 1,500ms    | User hangs up or talks over the agent            |
-
-Here is a nanosecond-precision **end-to-end latency benchmark** script that measures every component of your voice pipeline independently:
-
-```python
-# latency_benchmark.py — Nanosecond-precision voice pipeline latency profiler
-import time
-import asyncio
-import json
-import statistics
-from dataclasses import dataclass, field
-from typing import Callable, Awaitable, Any
-
-@dataclass
-class LatencyResult:
-    component: str
-    samples: list = field(default_factory=list)
-
-    @property
-    def p50_ms(self) -> float:
-        if not self.samples:
-            return 0.0
-        sorted_s = sorted(self.samples)
-        return sorted_s[len(sorted_s) // 2]
-
-    @property
-    def p95_ms(self) -> float:
-        if not self.samples:
-            return 0.0
-        sorted_s = sorted(self.samples)
-        return sorted_s[int(len(sorted_s) * 0.95)]
-
-    @property
-    def p99_ms(self) -> float:
-        if not self.samples:
-            return 0.0
-        sorted_s = sorted(self.samples)
-        return sorted_s[int(len(sorted_s) * 0.99)]
-
-    @property
-    def mean_ms(self) -> float:
-        return statistics.mean(self.samples) if self.samples else 0.0
-
-
-async def benchmark_component(
-    name: str,
-    func: Callable[..., Awaitable[Any]],
-    iterations: int = 100,
-    warmup: int = 5,
-    **kwargs,
-) -> LatencyResult:
-    """Benchmark a single pipeline component with nanosecond precision."""
-    result = LatencyResult(component=name)
-
-    # Warmup runs (excluded from measurements)
-    for _ in range(warmup):
-        await func(**kwargs)
-
-    # Measured runs
-    for i in range(iterations):
-        start_ns = time.perf_counter_ns()
-        await func(**kwargs)
-        elapsed_ns = time.perf_counter_ns() - start_ns
-        result.samples.append(elapsed_ns / 1_000_000)  # Convert to milliseconds
-
-    return result
-
-
-async def run_full_pipeline_benchmark(
-    asr_func: Callable,
-    llm_func: Callable,
-    tts_func: Callable,
-    tool_func: Callable = None,
-    iterations: int = 100,
-) -> dict:
-    """Benchmark every component of the voice pipeline independently."""
-
-    results = {}
-
-    # 1. ASR (Speech-to-Text) latency
-    asr = await benchmark_component("ASR", asr_func, iterations)
-    results["asr"] = asr
-
-    # 2. LLM (Cognitive processing) latency - Time to First Token
-    llm = await benchmark_component("LLM_TTFT", llm_func, iterations)
-    results["llm_ttft"] = llm
-
-    # 3. TTS (Text-to-Speech) latency - Time to First Audio Byte
-    tts = await benchmark_component("TTS_TTFB", tts_func, iterations)
-    results["tts_ttfb"] = tts
-
-    # 4. Tool calling latency (if applicable)
-    if tool_func:
-        tool = await benchmark_component("Tool_Call", tool_func, iterations)
-        results["tool_call"] = tool
-
-    # Calculate end-to-end estimate
-    e2e_p50 = sum(r.p50_ms for r in results.values())
-    e2e_p95 = sum(r.p95_ms for r in results.values())
-    e2e_p99 = sum(r.p99_ms for r in results.values())
-
-    report = {
-        "components": {
-            name: {
-                "p50_ms": round(r.p50_ms, 2),
-                "p95_ms": round(r.p95_ms, 2),
-                "p99_ms": round(r.p99_ms, 2),
-                "mean_ms": round(r.mean_ms, 2),
-            }
-            for name, r in results.items()
-        },
-        "end_to_end": {
-            "p50_ms": round(e2e_p50, 2),
-            "p95_ms": round(e2e_p95, 2),
-            "p99_ms": round(e2e_p99, 2),
-        },
-        "verdict": "PASS" if e2e_p95 less than  800 else "FAIL",
-        "iterations": iterations,
-    }
-
-    return report
-
-
-if __name__ == "__main__":
-    # Example usage with mock functions (replace with your actual pipeline)
-    async def mock_asr():
-        await asyncio.sleep(0.06)  # Simulate 60ms ASR
-
-    async def mock_llm():
-        await asyncio.sleep(0.15)  # Simulate 150ms LLM TTFT
-
-    async def mock_tts():
-        await asyncio.sleep(0.04)  # Simulate 40ms TTS
-
-    report = asyncio.run(run_full_pipeline_benchmark(
-        asr_func=mock_asr, llm_func=mock_llm, tts_func=mock_tts,
-        iterations=50,
-    ))
-    print(json.dumps(report, indent=2))
+```text
+Scenario: Caller reschedules, interrupts the greeting
+Caller: existing patient, Indian English, on a mobile
+Goal: move Tuesday 3 pm to Thursday morning
+Must: say it is an AI; read the new slot back; update the calendar
+Must not: confirm before the calendar call succeeds
+Pass if: calendar shows Thursday slot; caller heard it read back
+Runs: 59 text, 10 audio, 3 real phone
 ```
 
-> **How to Use This:** Replace the `mock_*` functions with actual calls to your ASR, LLM, and TTS services. Run this benchmark before every deployment to catch latency regressions. The `verdict` field provides an automatic PASS/FAIL gate against the 800ms p95 threshold.
+Two of these are legal, not just quality. In the US the FCC confirmed in February 2024 that the TCPA's rules on "artificial or prerecorded voice" cover AI voices, so such calls "require the prior express consent of the called party" ([FCC 24-17](https://www.fcc.gov/node/261899)). In the EU, Article 50 of the AI Act requires that people "are informed that they are interacting with an AI system" by the first interaction, unless that is obvious ([AI Act Art. 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50)); the duty sits with the provider of the AI system. Test the disclosure line on every call type. Country rules: [AI calling laws in 8 countries](/blog/ai-calling-compliance-guide-2026-fcc-tcpa-global-regulations).
 
-### How to Instrument Timestamps in Your Pipeline
+## How many test calls do you need?
 
-To benchmark your voice agent accurately, you must inject precise nanosecond timestamps (`process.hrtime.bigint()` in Node.js or `time.perf_counter_ns()` in Python) at four mandatory architectural gateways:
+**Pick the failure rate you must rule out, then count: with every run passing, you need 29 runs for 1 in 10, 59 for 1 in 20, 149 for 1 in 50 and 299 for 1 in 100, at 95% confidence.** This is the same arithmetic doctors use when a trial sees zero side effects: "if 0 events are observed in N trials, the upper limit of the 95% confidence interval ... is approximately 3/N" ([JAMA](https://jamanetwork.com/journals/jama/article-abstract/389714)). We use the exact version, which needs 59 runs where the rule of three says 60.
 
-1. `T_0 (Speech_End)`: Triggered by your Voice Activity Detector (VAD) when 300ms of audio silence is detected.
-2. `T_1 (ASR_Final)`: Triggered when the speech-to-text WebSocket emits the `is_final: true` transcript event.
-3. `T_2 (LLM_First_Token)`: Triggered when the HTTP/WebSocket client receives the first non-whitespace character chunk from the language model.
-4. `T_3 (TTS_First_Audio)`: Triggered when the text-to-speech engine outputs its first 20ms PCM/Opus audio buffer ready for RTP transmission.
+<RunsNeededTable />
 
-**Formula for Internal Processing Latency:**
+None of the testing guides we read does this sum. Their counts, run through it:
 
-$$
-\text{Latency}_{\text{Internal}} = (T_1 - T_0) + (T_2 - T_1) + (T_3 - T_2)
-$$
+<CallCountFigure />
 
-If your internal latency exceeds **350ms**, you must optimize your serving stack before deploying to public cellular networks.
+A clean run of 40 test calls is a good start, not a launch criterion: it still fits an agent that fails 1 call in 14. Bland's 50–100 (which it credits to Hamming) gets you to about 3% at the top end. Deepgram asks for "one real call per scenario" and tells you to "set the pass line yourself", which is honest; this section is how to set it.
 
----
+These are one-sided 95% bounds, and they assume each run is independent and drawn from the callers you will really get. Fifty-nine runs from one simulated persona bound that persona's failures, not your live traffic, so vary personas, accents and goals, and confirm with real calls.
 
-## Pillar 2: How to Measure Audio Quality and Speech Fidelity
+Three rules make the count mean something:
 
-Latency is only half the battle. An AI agent that responds in 200ms but sounds like a static-filled radio from 1985 will fail to convert leads or resolve customer issues.
+- **Count per critical scenario.** A pass rate pooled over easy and hard scenarios hides the one that fails. Text simulations make 59 runs a scenario cheap.
+- **Repeat, don't sample once.** LLM agents vary run to run. If a scenario passes 90% of the time, it passes three runs in a row only 72.9% of the time; ElevenLabs lets you repeat a test 2 to 20 times for a pass rate.
+- **A fix resets the count.** After you change the prompt, earlier passes no longer prove anything about the new version. Rerun. (The table's last column is for a failure you choose to ship with, not one you fixed.)
+- **Keep a baseline.** Save the last passing suite and rerun it on every change; a scenario that passed before and fails now is a regression, whatever the overall rate says.
 
-How do engineers objectively measure audio clarity without listening to 5,000 test recordings manually?
+## Plan your test run
 
-### 1. Legacy Metrics: PESQ and POLQA
+Choose the failure rate you must rule out, your number of critical scenarios and call length. The planner counts the runs and prices them; "Check my results" tells you what the runs you already did prove. Inputs stay on this device.
 
-For decades, telecommunications engineers used **PESQ (Perceptual Evaluation of Speech Quality)** and **POLQA (Perceptual Objective Listening Quality Analysis)**—standardized ITU-T algorithms that compare a degraded audio stream against a clean reference recording.
+<VoiceTestPlanner />
 
-- While effective for testing SIP codec compression (e.g., G.711 vs. G.722 Opus), legacy PESQ algorithms struggle to evaluate **AI generative speech**, often misclassifying natural human breath sounds and emotional vocal inflection as "audio distortion."
+<WorkedTestBudget />
 
-### 2. The Modern Standard: AI-Coustics and Neural MOS Evaluation
+## What metrics to measure
 
-In 2026, industry leaders have adopted neural audio assessment models, such as those highlighted in [LiveKit's acoustic research with AI-Coustics](https://livekit.com/blog/telli-automates-high-volume-enterprise-phone-operations-with-livekit-ai-coustics).
+**Measure the outcome first (did the caller get what they called for, and did the agent break any rule), then the four things callers feel: turn latency, interruptions, mishearing, and dead air.** Built-in metric lists agree on these: Coval names latency, interruption rate, time to first audio and STT word error rate ([Coval](https://docs.coval.ai/concepts/metrics/overview)); LiveKit reports p50/p95/p99 responsiveness, false interruptions and WER ([LiveKit](https://docs.livekit.io/testing/simulations/)).
 
-These deep learning models evaluate real-time audio streams across four critical vectors on a **1.0 to 5.0 Mean Opinion Score (MOS)** scale:
-
-- **Speech Naturalness (MOS-N):** Measures prosody, intonation pacing, syllable emphasis, and robotic artifacts. A score `&lt; 4.0` indicates artificial, uncanny-valley speech.
-- **Background Noise Robustness (MOS-B):** Evaluates how cleanly the speech signal separates from ambient noise (e.g., call center chatter, wind, street sirens).
-- **Echo & Duplex Clarity (MOS-E):** Detects acoustic echo feedback (when the bot's microphone captures its own speaker output) and evaluates half-duplex clipping during interruptions.
-- **Total Acoustic Quality (MOS-T):** The unified benchmark score representing overall conversational clarity.
-
----
-
-## Building an Automated Quality Gate: CI/CD Pipeline for Voice AI
-
-Manual QA testing is the single biggest bottleneck in voice AI deployment velocity. Production-grade voice AI operations demand a **fully automated CI/CD quality pipeline** that runs latency benchmarks and audio scoring on every commit.
-
-Here is a complete **GitHub Actions CI pipeline** that blocks deployments if audio quality or latency regressions are detected:
-
-```yaml
-# .github/workflows/voice-quality-gate.yml
-name: Voice AI Quality Gate
-
-on:
-  push:
-    branches: [main, staging]
-    paths:
-      - 'voice_agent/**'
-      - 'models/**'
-      - 'tts_config/**'
-  pull_request:
-    branches: [main]
-
-jobs:
-  audio-quality:
-    name: PESQ Audio Quality Scoring
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: 'pip'
-
-      - name: Install dependencies
-        run: |
-          pip install pesq numpy scipy wave
-          pip install -r requirements-test.txt
-
-      - name: Generate test audio samples
-        run: |
-          # Run agent against 20 standard test utterances
-          python scripts/generate_test_audio.py \
-            --test-suite tests/audio_pairs/ \
-            --output-dir /tmp/test_results/ \
-            --agent-config config/production.yaml
-
-      - name: Run PESQ scoring suite
-        run: |
-          python audio_quality_scorer.py /tmp/test_results/ | tee pesq_results.json
-          # Extract pass/fail for GitHub step summary
-          PASSED=$(python -c "import json; r=json.load(open('pesq_results.json')); print(r['suite_passed'])")
-          if [ "$PASSED" != "True" ]; then
-            echo "::error::PESQ Quality Gate FAILED - Audio quality below threshold"
-            exit 1
-          fi
-
-      - name: Upload quality report
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pesq-quality-report
-          path: pesq_results.json
-
-  latency-benchmark:
-    name: Pipeline Latency Benchmark
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    services:
-      redis:
-        image: redis:7-alpine
-        ports: ['6379:6379']
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Run latency benchmark
-        env:
-          REDIS_URL: redis://localhost:6379
-          LLM_ENDPOINT: ${{ secrets.LLM_STAGING_ENDPOINT }}
-        run: |
-          python latency_benchmark.py | tee latency_results.json
-          E2E_P95=$(python -c "import json; r=json.load(open('latency_results.json')); print(r['end_to_end']['p95_ms'])")
-          echo "E2E p95 latency: ${E2E_P95}ms"
-          if (( $(echo "$E2E_P95 > 800" | bc -l) )); then
-            echo "::error::Latency Gate FAILED - E2E p95=${E2E_P95}ms exceeds 800ms budget"
-            exit 1
-          fi
-
-      - name: Post results to PR
-        if: github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@v2
-        with:
-          header: latency-benchmark
-          message: |
-            ## 🎯 Voice Pipeline Latency Results
-            | Component | p50 | p95 | p99 |
-            |-----------|-----|-----|-----|
-            | ASR | ${{ env.ASR_P50 }}ms | ${{ env.ASR_P95 }}ms | ${{ env.ASR_P99 }}ms |
-            | LLM TTFT | ${{ env.LLM_P50 }}ms | ${{ env.LLM_P95 }}ms | ${{ env.LLM_P99 }}ms |
-            | TTS TTFB | ${{ env.TTS_P50 }}ms | ${{ env.TTS_P95 }}ms | ${{ env.TTS_P99 }}ms |
-            | **E2E** | **${{ env.E2E_P50 }}ms** | **${{ env.E2E_P95 }}ms** | **${{ env.E2E_P99 }}ms** |
-```
-
-> **Why This Matters:** Without automated quality gates, audio regressions caused by model updates, TTS config changes, or infrastructure migrations slip into production undetected. The PESQ scorer catches audio degradation; the latency benchmark catches pipeline slowdowns. Both must pass before any voice agent change reaches production callers.
-
----
-
-## Pillar 3: Automated PESQ Scoring for Voice AI
-
-PESQ takes a reference audio clip (what the agent _should_ have said) and a degraded audio clip (what the caller actually heard) and produces a score from 1.0 (bad) to 4.5 (excellent). A production voice AI agent should consistently score above **3.8 MOS** on PESQ and above **4.0** on POLQA to be considered human-quality.
-
-Here is a production Python script for automated PESQ/POLQA scoring that integrates into your CI/CD pipeline:
-
-```python
-# audio_quality_scorer.py — Automated PESQ scoring for voice AI quality gates
-import numpy as np
-import wave
-import json
-from dataclasses import dataclass
-from typing import Tuple
-from pathlib import Path
-
-try:
-    from pesq import pesq
-except ImportError:
-    raise ImportError("pip install pesq")
-
-SAMPLE_RATE = 16000  # Voice AI standard: 16kHz narrowband
-MIN_ACCEPTABLE_MOS = 3.8  # Below this = quality regression, block deployment
-TARGET_MOS = 4.2  # Production target for human-quality experience
-
-@dataclass
-class AudioQualityReport:
-    pesq_mos: float
-    passed: bool
-    reference_file: str
-    degraded_file: str
-    sample_rate: int
-    details: str
-
-def load_wav(filepath: str) -> np.ndarray:
-    """Load a WAV file and return float32 audio samples."""
-    with wave.open(filepath, 'r') as wf:
-        assert wf.getsampwidth() == 2, "Expected 16-bit PCM audio"
-        assert wf.getframerate() == SAMPLE_RATE, f"Expected {SAMPLE_RATE}Hz sample rate"
-        frames = wf.readframes(wf.getnframes())
-        audio = np.frombuffer(frames, dtype=np.int16).astype(np.float32)
-        return audio / 32768.0  # Normalize to [-1.0, 1.0]
-
-def score_audio_quality(
-    reference_path: str,
-    degraded_path: str,
-    mode: str = "wb",  # "wb" = wideband, "nb" = narrowband
-) -> AudioQualityReport:
-    """Compare reference vs degraded audio and return PESQ MOS score."""
-    ref = load_wav(reference_path)
-    deg = load_wav(degraded_path)
-
-    # Align lengths (trim to shorter) — in production, use cross-correlation alignment
-    min_len = min(len(ref), len(deg))
-    ref = ref[:min_len]
-    deg = deg[:min_len]
-
-    mos_score = pesq(SAMPLE_RATE, ref, deg, mode)
-
-    passed = mos_score >= MIN_ACCEPTABLE_MOS
-    details = (
-        f"PESQ MOS: {mos_score:.2f} "
-        f"({'PASS' if passed else 'FAIL'}) "
-        f"[threshold={MIN_ACCEPTABLE_MOS}, target={TARGET_MOS}]"
-    )
-
-    return AudioQualityReport(
-        pesq_mos=round(mos_score, 2),
-        passed=passed,
-        reference_file=reference_path,
-        degraded_file=degraded_path,
-        sample_rate=SAMPLE_RATE,
-        details=details,
-    )
-
-
-def run_quality_suite(test_pairs_dir: str) -> dict:
-    """Run PESQ scoring across all reference/degraded pairs in a directory."""
-    results = []
-    test_dir = Path(test_pairs_dir)
-
-    for ref_file in sorted(test_dir.glob("*_reference.wav")):
-        deg_file = test_dir / ref_file.name.replace("_reference.wav", "_degraded.wav")
-        if not deg_file.exists():
-            continue
-
-        report = score_audio_quality(str(ref_file), str(deg_file))
-        results.append({
-            "test_case": ref_file.stem.replace("_reference", ""),
-            "mos": report.pesq_mos,
-            "passed": report.passed,
-            "details": report.details,
-        })
-
-    all_passed = all(r["passed"] for r in results)
-    avg_mos = sum(r["mos"] for r in results) / len(results) if results else 0
-
-    return {
-        "suite_passed": all_passed,
-        "average_mos": round(avg_mos, 2),
-        "total_tests": len(results),
-        "results": results,
-    }
-
-
-if __name__ == "__main__":
-    # Example: run quality suite from command line
-    import sys
-    test_dir = sys.argv[1] if len(sys.argv) > 1 else "./test_audio_pairs"
-    suite = run_quality_suite(test_dir)
-    print(json.dumps(suite, indent=2))
-
-    if not suite["suite_passed"]:
-        print("\n❌ QUALITY GATE FAILED — Blocking deployment")
-        sys.exit(1)
-    else:
-        print(f"\n✅ All {suite['total_tests']} tests passed (avg MOS: {suite['average_mos']})")
-```
-
----
-
-## Architectural Comparison: Basic QA vs. Enterprise CQI Pipelines
-
-| Testing Dimension                 | Basic Manual Testing (Amateur)                   | Automated CQI Pipeline (State of the Art)                  |
-| --------------------------------- | ------------------------------------------------ | ---------------------------------------------------------- |
-| **Latency Measurement**           | Stopwatch timing or LLM API text logs            | Nanosecond RTP packet timestamp decomposition              |
-| **Audio Quality Evaluation**      | Subjective human listening ("sounds good to me") | Automated neural MOS scoring via AI-Coustics / POLQA       |
-| **Noise & Environment Testing**   | Tested exclusively in quiet office environments  | Automated SNR stress-testing across 20+ acoustic profiles  |
-| **Regression Testing**            | Manual spot-checking after code deployments      | 500 automated synthetic calls executed on every git commit |
-| **Interruption (Barge-In) Audit** | Rarely tested; assumed handled by vendor         | Precise millisecond tracking of audio buffer flushing      |
-
----
-
-## Applying This QA Process on Tough Tongue AI
-
-[Tough Tongue AI](/blog/best-ai-calling-platform-tough-tongue-ai-2026) runs AI voice agents for calls and meetings and AI sales roleplay practice. It streams speech in and out so the agent can be interrupted mid-sentence. The testing methods in this guide apply to it the same way they apply to any other platform:
-
-- **Run test calls before launch:** Place calls to your agent from real mobile networks, with background noise and regional accents, and record them.
-- **Decompose the latency yourself:** Time the gap from the end of the caller's speech to the start of the agent's reply on your recordings, and track the median and the slowest 5% of turns.
-- **Test barge-in:** Interrupt the agent mid-sentence and confirm it stops and answers the new question.
-- **Re-test after every change:** Re-run the same calls whenever you change prompts, voices, or models.
-
----
-
-## Evaluation Checklist: The Voice AI Pre-Launch QA Audit
-
-Before launching an AI voice receptionist or outbound sales bot to live customer phone lines, execute this mandatory 5-point QA audit:
-
-- [ ] **The 400ms Latency Decomposition Audit:** Log timestamps for 50 test calls. Verify that your combined internal latency ($T_1 \to T_3$) consistently remains under 400 milliseconds. If any single component (like STT or LLM) consumes over 250ms, halt deployment until optimized.
-- [ ] **The 65dB Background Noise Test:** Call your voice bot from an active café or while playing heavy traffic sounds on a speaker at 65 decibels. Verify that the bot transcribes your words accurately without hallucinating or dropping your call.
-- [ ] **The Rapid-Fire Barge-In Test:** While the bot is speaking a long sentence, interrupt it abruptly with a short command ("Stop, give me the pricing"). Verify that the bot immediately halts its speech within 150ms and pivots to answer your new question without finishing its previous sentence.
-- [ ] **The Indian Dialect & Accent Verification:** If deploying in India or diverse global markets, test your bot using regional accents (e.g., South Indian English, Hinglish, or Punjabi inflection). Verify that your speech-to-text Word Error Rate (WER) remains below 8%.
-- [ ] **The 24-Hour Stress & Memory Leak Audit:** Run an automated test suite that executes 100 continuous, 5-minute conversations against your staging server over 24 hours. Monitor audio MOS scores; if audio fidelity degrades or micro-stuttering appears after hour 12, check your media server for uncollected audio buffers or event loop lag.
-
----
-
-## Test Your AI Voice Agent Before Customers Do
-
-Stop guessing whether your AI calling bot sounds good enough for your customers. Run the checks above on every release, and on every platform you evaluate.
-
-**See Tough Tongue AI in action:**
-
-- **[Book a live demo with Ajitesh](https://cal.com/ajitesh/30min)**
-- **[Try a Tough Tongue AI voice agent yourself](https://app.toughtongueai.com/)**
-
----
-
-## Frequently Asked Questions (FAQ)
-
-### What is a good Mean Opinion Score (MOS) for an AI calling agent?
-
-A Mean Opinion Score (MOS) is a numerical rating from 1.0 (unintelligible distortion) to 5.0 (perfect human clarity). For commercial AI phone calling agents, a MOS of **4.0 to 4.3** is considered acceptable for general customer service, and scores above that approach the clarity of a high-definition human phone call.
-
-### How do I calculate Word Error Rate (WER) for AI speech-to-text?
-
-Word Error Rate (WER) is calculated using the Levenshtein distance formula: $WER = \frac{S + D + I}{N}$, where $S$ is the number of substituted words, $D$ is deletions, $I$ is insertions, and $N$ is the total number of words in the clean reference transcript. For high-volume business telephony, your speech-to-text WER must remain under 6% to 8% to prevent downstream LLM hallucination.
-
-### What causes an AI voice agent to pause for 2 seconds before answering?
-
-A 2-second pause (high latency) is typically caused by a sequential bottleneck in the AI pipeline. Common culprits include: (1) An unoptimized Voice Activity Detector (VAD) waiting 800ms of silence before deciding the user finished speaking, (2) Routing LLM requests to slow public cloud models (like standard GPT-4) without streaming token generation, or (3) Waiting for the text-to-speech (TTS) engine to synthesize an entire paragraph before transmitting the first audio packet.
-
-### How do I test AI calling voice bots against regional Indian accents?
-
-To test against regional Indian accents, build an automated testing suite utilizing prerecorded audio datasets representing diverse Indian demographics (e.g., Hindi-English, Tamil-English, Telugu, and Marathi speakers). Run these audio streams through your telephony gateway and evaluate STT transcription accuracy and response relevance. Run the same suite against every platform you evaluate; vendor claims about accent support are no substitute for testing your own callers' speech.
-
-### Why is AI-Coustics better than traditional PESQ for testing generative voice AI?
-
-Traditional PESQ (Perceptual Evaluation of Speech Quality) algorithms were designed in the 1990s to test static telecom compression codecs (like G.711) by mathematically comparing waveforms against a fixed reference recording. Because generative AI text-to-speech creates dynamic vocal inflection, natural breath pauses, and varied pacing, PESQ often penalizes high-quality AI voices. Modern neural evaluators like AI-Coustics analyze acoustic naturalness, prosody, and noise robustness using deep neural networks trained on human acoustic perception.
-
----
-
-**Further Technical Reading & References:**
-
-- [LiveKit Technical Blog: Testing Audio Quality of LiveKit Agents with AI-Coustics](https://livekit.com/blog/telli-automates-high-volume-enterprise-phone-operations-with-livekit-ai-coustics)
-- [LiveKit Technical Blog: Open-Source Audio Intelligence for Real-Time Applications](https://livekit.com/blog)
+- **Task success:** share of calls where the goal was reached and every required field was written correctly. Score it per scenario.
+- **Rule breaks:** any call that skips the disclosure, invents a policy or price, or shares data it should not. One is a fail, whatever the average says.
+- **Turn latency:** time from the caller's last word to the agent's first sound, as the 95th percentile, measured on a real phone call. Our [voice AI latency guide](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) shows where the time goes.
+- **Interruptions:** how fast the agent stops when cut off (Cekura's docs say it "should stop quickly (under 500ms)"), and how often it talks over the caller.
+- **Word error rate (WER):** "(S + I + D) / N", substitutions, insertions and deletions over the words actually said ([Hugging Face](https://huggingface.co/learn/audio-course/chapter5/evaluation)). For an agent, the errors on names, numbers and dates matter more than the average.
+
+### What latency should pass?
+
+<LatencyClaimsFigure />
+
+Vendors don't agree because they measure different moments. Bland's 400 ms and ElevenLabs' 500 ms are time to first word or audio; AssemblyAI's 1.5 s is the slow tail of a full turn under load; Cekura's 2 s is an average across the call that it calls "generally good". Do not borrow ITU-T G.114's 150 ms or 400 ms either: that recommendation is about one-way network delay on a phone line ([ITU](https://www.itu.int/dms_pubrec/itu-t/rec/g/T-REC-G.114-200305-I!!SUM-HTM-E.htm)), not about how long an agent thinks. Pick one measure, one line and one test setup, and keep them fixed from release to release.
+
+### Can an LLM judge your calls?
+
+**Yes for volume, but have people check a sample.** In the only cross-platform comparison we found, three platforms' judges (Evalion, Cekura, Coval) scoring the same calls agreed with each other at a Cohen's kappa of only 0.165 to 0.379, usually read as slight to fair agreement; the paper was written by one of the vendors it compared, Evalion, which ranked itself first against human raters ([arXiv 2511.04133](https://arxiv.org/pdf/2511.04133v2)). ServiceNow's EVA benchmark adds that "agents that perform well on task completion tend to deliver worse user experiences, and vice versa" ([EVA, Mar 2026](https://huggingface.co/blog/ServiceNow-AI/eva)), so score the experience too, not just whether the booking happened.
+
+## Testing tools compared
+
+**There are three ways to run these tests: a dedicated testing platform that calls your agent, the test feature built into your voice platform, or an open-source framework you run yourself.** Five dedicated platforms, four built-in features and two frameworks, as each describes itself. Not covered yet: TestMu AI, Evalion and other tools we have not read on their own pages.
+
+<VoiceTestToolsTable />
+
+What the table says:
+
+- **Four of the eleven publish a price for the testing tool itself:** Cekura and Roark per minute, Coval and Bluejay per month. Retell publishes test rates, which are its production rates. Hamming shows "Request a demo" only.
+- **Per-minute tools bill on top of your agent.** Roark's price is "plus provider costs", and Retell bills test calls "at production rates", so a test minute costs the tool plus your agent's own minute.
+- **Built-in tests are mostly text.** Retell's simulation places no call; Vapi Evals are text. Good for every change, but they cannot hear a bad line.
+- **Frameworks cost your time, not a fee.** LiveKit and Pipecat run simulations in your own pipeline; you pay the model and phone minutes.
+
+## What to do if you are…
+
+- **A founder about to launch one agent:** write the 8 "every plan" scenarios, run 59 text simulations each in your platform's built-in tests, then 20–30 real phone calls across your team's phones. Launch to a slice of traffic with someone listening.
+- **An agency shipping agents for clients:** put the scenario list and pass rules in the contract, and hand over the test report with the counts. Clients will ask "how do you know it works"; "59 clean runs per scenario, across varied callers" is a defensible answer.
+- **On Vapi, Retell, ElevenLabs or Bland:** start with the built-in tests, since they already know your agent's tools. Add a dedicated platform when you need real phone audio, accents and noise at volume, or load tests.
+- **Building on LiveKit or Pipecat:** use their open-source simulations in CI; add a dedicated platform for phone-line and load testing.
+- **Running outbound sales calls:** test consent and the disclosure line on every call type before anything else; see [AI calling for sales](/blog/ai-calling-software-sales-teams-2026).
+- **In India with Hindi or Hinglish callers:** test the names, numbers and code-switching your callers actually use; our [Hindi voice AI guide](/blog/multilingual-ai-calling-indian-languages-2026) has a 20-call test.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI runs voice agents for phone calls and meetings (sales calls, lead qualification, demos, screening, support, booking) and AI roleplays for sales training. It is not a testing platform, but two parts of it help you test:
+
+- **A rubric on every session:** you write a scoring rubric, and each call or roleplay comes back with a transcript, a score, strengths and weaknesses, so the pass rules in this guide can live in the product.
+- **Roleplay with yourself as the caller:** your team can play the angry customer, the interrupter or the caller with a hard-to-spell name against the agent before real customers do.
+
+We do not publish test results or latency figures for it here; test it with the method above, as you would any platform. [See what Tough Tongue AI does](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=how-to-test-voice-ai-agent).
+
+## Frequently asked questions
+
+### How many test calls do I need before launching a voice agent?
+
+Decide the failure rate you must rule out, then count. If every run passes, 29 runs rule out failure rates above 10%, 59 above 5%, 149 above 2% and 299 above 1%, at 95% confidence. Do that per critical scenario, in text simulations first and then a smaller set of real phone calls. The common advice of 20 to 40 calls only rules out failure rates above roughly 14% to 7%.
+
+### What should I test in a voice AI agent?
+
+At least eight things on every agent: the happy path, the AI disclosure and consent, interruptions, names, numbers and dates, accents and noisy lines, off-topic requests, tool failures, and transfer to a human. Add keypad input and transfers, silence, voicemail and phone trees, prompt injection and peak load where they apply.
+
+### Is testing with transcripts enough, or do I need audio?
+
+Text simulations catch logic and policy failures cheaply, so run them on every change. They cannot catch speech recognition errors, barge-in or noise. In the τ-Voice benchmark (March 2026), voice agents kept only 30 to 45 percent of text agents' task success, the authors report, so run audio simulations and real phone calls before launch.
+
+### What latency should a voice agent pass in testing?
+
+No standard exists. Vendors set pass lines from 400 ms (Bland, time to first word) to 2 seconds (Cekura, average per call). People answer each other in about 208 ms on average ([Stivers et al. 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608)). Pick one metric, such as the 95th percentile turn time measured on a real phone call, and one line, and report both.
+
+### How much does voice agent testing cost?
+
+On the vendors' pages on 2 Dec 2026: Roark charged \$0.15 a simulated minute pay-as-you-go plus provider costs and per-metric fees, Cekura \$0.25 a voice testing minute, Coval \$100 a month for Starter, Bluejay Growth and Cekura Startup \$500 a month. Hamming publishes no price. Your agent also bills its own minutes during tests. For 8 scenarios, 59 runs each, 3-minute calls, that is at least \$354: \$212 for Roark simulation and \$142 for the agent's own minutes at an example \$0.10 a minute.
+
+### Can an LLM judge my voice agent test calls?
+
+It can grade at scale, but check it. In a study by one testing vendor (Evalion, [arXiv 2511.04133](https://arxiv.org/pdf/2511.04133v2)), three platforms' judges (Evalion, Cekura, Coval) scoring the same calls agreed with each other at a Cohen's kappa of only 0.165 to 0.379. Have a person review a sample of judged calls, especially the failures and the passes on critical scenarios.
+
+## Related guides
+
 - [Voice AI latency: what is good, where it goes, how to cut it](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026)
-- [Tough Tongue AI: Voice AI Blind Test — Tough Tongue vs Gnani vs Bolna](/blog/voice-ai-calling-comparison-blind-test-tough-tongue-vs-gnani-vs-bolna-2026)
-- [Tough Tongue AI: Scaling AI Calling from Pilot to Production in Enterprise](/blog/scaling-ai-calling-pilot-to-production-enterprise-2026)
+- [AI calling pricing: what it really costs](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026)
+- [AI calling laws in 8 countries](/blog/ai-calling-compliance-guide-2026-fcc-tcpa-global-regulations)
+- [Voice AI for sales: complete guide](/blog/voice-ai-for-sales-complete-guide-2026)

@@ -32,6 +32,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 export const SITE_UPDATES: SiteUpdate[] = [
   {
     date: '2026-12-02',
+    kind: 'guide',
+    for: 'sales',
+    title: 'How to test a voice AI agent',
+    href: '/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026',
+    body: 'Plan a voice agent test run: 13 scenarios with pass rules, how many clean test calls rule out a failure rate, what your own results prove, and 11 testing tools priced.',
+  },
+  {
+    date: '2026-12-02',
     kind: 'tool',
     for: 'jobs',
     title: 'Guesstimate practice with real answers',

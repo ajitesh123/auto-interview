@@ -431,7 +431,7 @@ Regardless of whether you deploy on LiveKit or Pipecat, real-world conversationa
 - **VAD threshold drift**: Cutoffs on speakers with quiet cadence or regional accents.
 - **Hallucinated phone numbers**: STT transcribing `140` as `one forty` while the downstream CRM expects numeric digits.
 
-Leading engineering teams deploy an automated post-call telemetry loop using **Model Context Protocol (MCP)** tools like [Tough Tongue AI](file:///d:/auto-interview/data/blog/voice-agent-failure-modes-post-call-evaluation-mcp-2026.mdx). Every completed session audio file and transcript is pushed directly to an evaluation agent that parses turn latencies, flags conversational drift, and dynamically tunes your Silero VAD parameters for subsequent calls.
+Leading engineering teams deploy an automated post-call telemetry loop using **Model Context Protocol (MCP)** tools like Tough Tongue AI (see our [voice agent testing guide](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026)). Every completed session audio file and transcript is pushed directly to an evaluation agent that parses turn latencies, flags conversational drift, and dynamically tunes your Silero VAD parameters for subsequent calls.
 
 ---
 
