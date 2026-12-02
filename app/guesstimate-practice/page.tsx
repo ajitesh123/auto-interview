@@ -267,11 +267,8 @@ export default function GuesstimatePracticePage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Guesstimate questions with answers you can check
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                A guesstimate is a number you build from assumptions you say out loud: people ×
-                share × how often, divided by what one unit can serve. Pick a question, change each
-                assumption, watch the maths, then check your number against the one RBI, IDC or the
-                government published.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Pick a question, change each assumption and check your number against the real one.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -352,6 +349,12 @@ export default function GuesstimatePracticePage() {
             <GuesstimatePractice />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                A guesstimate is a number you build from assumptions you say out loud: people ×
+                share × how often, divided by what one unit can serve. Pick a question, change each
+                assumption, watch the maths, then check your number against the one RBI, IDC or the
+                government published.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">The method:</strong> clarify the scope, write

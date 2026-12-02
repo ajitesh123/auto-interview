@@ -282,11 +282,8 @@ export default function GratuityCalculatorPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Gratuity calculator
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                Gratuity is your last monthly wages ÷ 26 × 15 for every year of service, and a final
-                part-year over six months counts as a full year. Since 21 Nov 2025 the Labour Codes
-                count far more of your pay as “wages” (at least half of it), so most calculators
-                that use basic + DA show too little.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Enter your pay and dates. See your gratuity under the new Labour Codes.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -359,6 +356,12 @@ export default function GratuityCalculatorPage() {
             <GratuityCalculator />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                Gratuity is your last monthly wages ÷ 26 × 15 for every year of service, and a final
+                part-year over six months counts as a full year. Since 21 Nov 2025 the Labour Codes
+                count far more of your pay as “wages” (at least half of it), so most calculators
+                that use basic + DA show too little.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">Formula:</strong> wages ÷ 26 × 15 × years; a

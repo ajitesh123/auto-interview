@@ -487,12 +487,8 @@ export default function CoverLetterPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Cover letter builder, format and samples
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                A cover letter (covering letter) is a one-page note, usually {TARGET.attach.min} to{' '}
-                {TARGET.attach.max} words in 3 to 5 short paragraphs: the role and why you want it,
-                one story with a number, why this company, and a close that asks for a call. Build
-                yours below part by part; the format changes for an email, a PDF or a Naukri box,
-                and {R_STRONG.checks.length} checks tell you what to fix before you send it.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Build a one-page cover letter part by part, with checks before you send it.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -575,6 +571,13 @@ export default function CoverLetterPage() {
             <CoverLetterBuilder />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                A cover letter (covering letter) is a one-page note, usually {TARGET.attach.min} to{' '}
+                {TARGET.attach.max} words in 3 to 5 short paragraphs: the role and why you want it,
+                one story with a number, why this company, and a close that asks for a call. Build
+                yours below part by part; the format changes for an email, a PDF or a Naukri box,
+                and {R_STRONG.checks.length} checks tell you what to fix before you send it.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">One page, 3 to 5 paragraphs.</strong> Role and

@@ -289,12 +289,8 @@ export default function StarMethodPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 STAR method answer builder
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                The STAR method answers &ldquo;Tell me about a time&hellip;&rdquo; with one real
-                story: Situation, Task, Action, Result. Write yours in four boxes and see, as you
-                type, how long it runs out loud, whether the Action gets most of the time, and
-                whether you say &ldquo;I&rdquo;, give a number and say what you learned. Save 3 to 5
-                stories and see which questions they cover.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Write one story in four boxes. See how long it runs and what it misses.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -366,6 +362,13 @@ export default function StarMethodPage() {
             <StarBuilder />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                The STAR method answers &ldquo;Tell me about a time&hellip;&rdquo; with one real
+                story: Situation, Task, Action, Result. Write yours in four boxes and see, as you
+                type, how long it runs out loud, whether the Action gets most of the time, and
+                whether you say &ldquo;I&rdquo;, give a number and say what you learned. Save 3 to 5
+                stories and see which questions they cover.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">Keep it to 1 to 2 minutes</strong> (about{' '}

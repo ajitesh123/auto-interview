@@ -237,12 +237,8 @@ export default function AtsResumeCheckerPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 ATS resume checker: see what the parser reads
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                An ATS does not see your design. It pulls out plain text and files it into fields.
-                Drop your resume to see that text, line by line, and up to {CHECK_COUNT} checks for
-                what breaks it. Greenhouse’s own help page names columns, tables, headers and
-                footers, text boxes and images. This checker finds all of them in Word files, and
-                columns, images and scans in PDFs.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Drop your resume. See the plain text an ATS actually reads.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -317,6 +313,13 @@ export default function AtsResumeCheckerPage() {
             <AtsFileChecker />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                An ATS does not see your design. It pulls out plain text and files it into fields.
+                Drop your resume to see that text, line by line, and up to {CHECK_COUNT} checks for
+                what breaks it. Greenhouse’s own help page names columns, tables, headers and
+                footers, text boxes and images. This checker finds all of them in Word files, and
+                columns, images and scans in PDFs.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">

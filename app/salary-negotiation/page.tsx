@@ -320,11 +320,8 @@ export default function SalaryNegotiationPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Salary negotiation scripts, built from your offer
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                Type the offer, your ask and your walk-away. You get one precise number to say, the
-                counter email and the call script, and what to say when they reply &ldquo;this is
-                the max budget&rdquo;, &ldquo;send your payslips&rdquo; or &ldquo;we will revise in
-                6 months&rdquo;. Works in CTC and LPA for India and in base salary for the US.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Type the offer, your ask and your walk-away. Get the number to say and the email.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -409,6 +406,12 @@ export default function SalaryNegotiationPage() {
             <NegotiationBuilder />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                Type the offer, your ask and your walk-away. You get one precise number to say, the
+                counter email and the call script, and what to say when they reply &ldquo;this is
+                the max budget&rdquo;, &ldquo;send your payslips&rdquo; or &ldquo;we will revise in
+                6 months&rdquo;. Works in CTC and LPA for India and in base salary for the US.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">Asking usually pays:</strong> of US workers who

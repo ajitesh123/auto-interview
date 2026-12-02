@@ -316,12 +316,8 @@ export default function TellMeAboutYourselfPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 &ldquo;Tell me about yourself&rdquo; answer builder
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                Answer in three parts: who you are now, one or two things you have done that prove
-                you fit (with a number), and why this job. Keep it to 60 to 90 seconds, about{' '}
-                {wordsAt(std.min)} to {wordsAt(std.max)} spoken words. Write yours below and see, as
-                you type, how long it runs out loud and whether it slips into your life story or
-                your CV.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Write your answer in three parts and see how long it runs out loud.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -389,6 +385,13 @@ export default function TellMeAboutYourselfPage() {
             <TmayBuilder />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                Answer in three parts: who you are now, one or two things you have done that prove
+                you fit (with a number), and why this job. Keep it to 60 to 90 seconds, about{' '}
+                {wordsAt(std.min)} to {wordsAt(std.max)} spoken words. Write yours below and see, as
+                you type, how long it runs out loud and whether it slips into your life story or
+                your CV.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">Three parts, about 60 to 90 seconds.</strong>{' '}

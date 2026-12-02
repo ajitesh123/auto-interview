@@ -291,11 +291,8 @@ export default function SalaryCalculatorPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 CTC to in-hand salary calculator for India
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                A {lakh(12 * 100000)} CTC pays about {inr(W12.r.monthlyInHand)} a month in hand
-                under the new regime, with no income tax. A {lakh(20 * 100000)} CTC pays about{' '}
-                {inr(r20.monthlyInHand)}. Put in your offer to see your own number, or compare two
-                offers side by side.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Enter your CTC. See what lands in your account each month.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -380,6 +377,12 @@ export default function SalaryCalculatorPage() {
             <SalaryCalculator />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                A {lakh(12 * 100000)} CTC pays about {inr(W12.r.monthlyInHand)} a month in hand
+                under the new regime, with no income tax. A {lakh(20 * 100000)} CTC pays about{' '}
+                {inr(r20.monthlyInHand)}. Put in your offer to see your own number, or compare two
+                offers side by side.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">CTC is not salary.</strong> Employer PF and

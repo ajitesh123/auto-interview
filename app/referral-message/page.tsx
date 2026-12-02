@@ -304,11 +304,9 @@ export default function ReferralMessagePage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Referral message builder
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                Fill in the role, the job ID and one line on why you fit. You get a LinkedIn
-                connection note that fits {NOTE_FREE} characters, the message to send once they
-                accept, an email, a summary they can paste into the referral form and a follow-up,
-                each checked against what referrers say they need.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Fill in the role and why you fit. Get every message, from the first note to the
+                follow-up.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -387,6 +385,12 @@ export default function ReferralMessagePage() {
             <ReferralBuilder />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                Fill in the role, the job ID and one line on why you fit. You get a LinkedIn
+                connection note that fits {NOTE_FREE} characters, the message to send once they
+                accept, an email, a summary they can paste into the referral form and a follow-up,
+                each checked against what referrers say they need.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">Find the role yourself.</strong> Send the job

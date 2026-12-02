@@ -261,11 +261,8 @@ export default function JobOfferComparisonPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Job offer comparison calculator
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                Two offer letters, two different CTCs, and neither tells you what lands in your
-                account. Put in up to three offers and see monthly in-hand pay, the variable you
-                will realistically get, the joining bonus after tax and what leaving early costs,
-                notice buyout, ESOPs or RSUs, and rent. Year 1 and 3 years, in rupees.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Put in up to three offers. See what really lands in your account.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -335,6 +332,12 @@ export default function JobOfferComparisonPage() {
             <OfferComparer />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                Two offer letters, two different CTCs, and neither tells you what lands in your
+                account. Put in up to three offers and see monthly in-hand pay, the variable you
+                will realistically get, the joining bonus after tax and what leaving early costs,
+                notice buyout, ESOPs or RSUs, and rent. Year 1 and 3 years, in rupees.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">Compare in-hand, not CTC.</strong> CTC includes

@@ -300,11 +300,8 @@ export default function LinkedInHeadlineCheckerPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 LinkedIn headline checker
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                A good headline is the role you want, 1 to 3 skills and one result, in under {LIMIT}{' '}
-                characters, with the role in the first {PREVIEW} or so. Paste yours to see what a
-                recruiter&apos;s search and a phone screen see, and which of LinkedIn&apos;s own
-                overused words to cut.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Paste your headline. See what a recruiter’s search sees.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -372,6 +369,12 @@ export default function LinkedInHeadlineCheckerPage() {
             <HeadlineChecker />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                A good headline is the role you want, 1 to 3 skills and one result, in under {LIMIT}{' '}
+                characters, with the role in the first {PREVIEW} or so. Paste yours to see what a
+                recruiter&apos;s search and a phone screen see, and which of LinkedIn&apos;s own
+                overused words to cut.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">

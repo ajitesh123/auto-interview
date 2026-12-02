@@ -360,12 +360,8 @@ export default function WhyShouldWeHireYouPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 &ldquo;Why should we hire you?&rdquo; answer builder
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                Answer in three parts: the thing this job needs most and your strength for it, one
-                or two times you did it (with a number), and what you would do for them first. Keep
-                it to 30 to 60 seconds, about {wordsAt(30)} to {wordsAt(60)} spoken words. Write
-                yours below and see which of the job post&apos;s needs it covers, how long it runs
-                out loud, and whether it slips into clichés.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Write your answer in three parts and check it against the job post.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -445,6 +441,13 @@ export default function WhyShouldWeHireYouPage() {
             <WswhyBuilder />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                Answer in three parts: the thing this job needs most and your strength for it, one
+                or two times you did it (with a number), and what you would do for them first. Keep
+                it to 30 to 60 seconds, about {wordsAt(30)} to {wordsAt(60)} spoken words. Write
+                yours below and see which of the job post&apos;s needs it covers, how long it runs
+                out loud, and whether it slips into clichés.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">Match, proof, value.</strong> Their biggest need

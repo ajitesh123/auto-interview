@@ -357,11 +357,8 @@ export default function InterviewPrepPlanPage() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Interview prep plan
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                Enter your interview date, the rounds you face and the time you really have. You get
-                a day-by-day plan to tick off: groundwork first, then stories and timed drills said
-                out loud, mock interviews near the end and a light last day, with a calendar file
-                and a day-of checklist.
+              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
+                Enter your interview date and rounds. Get a day-by-day plan to tick off.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -427,6 +424,12 @@ export default function InterviewPrepPlanPage() {
             <PrepPlanner />
             <div className="lc-rules-wrap mt-8">
               <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                Enter your interview date, the rounds you face and the time you really have. You get
+                a day-by-day plan to tick off: groundwork first, then stories and timed drills said
+                out loud, mock interviews near the end and a light last day, with a calendar file
+                and a day-of checklist.
+              </p>
               <ul className="lc-rules mt-3">
                 <li>
                   <strong className="font-semibold">Spread it out and say it out loud.</strong>{' '}
