@@ -38,7 +38,7 @@ export default function FloatingNav() {
   return (
     <nav
       aria-label="Floating Controls"
-      className="animate-fade-rise fixed bottom-6 right-6 z-50 print:hidden"
+      className="animate-fade-rise fixed bottom-6 right-6 z-50 hidden md:block print:hidden"
     >
       {/* Signal Paper capsule: light surface, hairline, small lift */}
       <div className="flex items-center gap-1 rounded-full border border-border bg-surface px-2 py-1.5 text-fg-2 shadow-e2">

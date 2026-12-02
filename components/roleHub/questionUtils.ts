@@ -48,3 +48,48 @@ export function toCriteria(lookFor?: string, explicit?: string[]): string[] {
   return !awkward && out.length >= 2 && out.length <= 6 ? out : [cap(s)]
 }
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+
+/** A question counts as reported when it names where it was asked ("(Asked at X, per Y)") or carries a source. */
+export function isReported(q: { q: string; source?: { label: string } }) {
+  return Boolean(q.source || splitAsked(q.q).askedAt)
+}
+
+const PLATFORMS =
+  /^(glassdoor|ambitionbox|leetcode|reddit|blind|quora|linkedin|medium|youtube|indeed|igotanoffer|exponent|prepfully)\b/i
+
+/** The firm a reported question was asked at, or undefined when only the platform is known. */
+export function askedFirm(q: { q: string; source?: { label: string }; official?: boolean }) {
+  const at = splitAsked(q.q).askedAt
+  const raw =
+    at ??
+    (q.source && !PLATFORMS.test(q.source.label)
+      ? q.source.label
+          .split(/[,:(]/)[0]
+          .replace(
+            /\s+(practice case|Associate Consultant|Consultant|Business Analyst|Business Operations Associate|BTSA|Analyst|Associate)\b.*$/i,
+            ''
+          )
+          .trim()
+      : undefined)
+  return (
+    raw
+      ?.replace(/\s+in an? .*$/i, '')
+      .replace(/\s+(APM|PM|BA|SDE)$/, '')
+      .replace(/[:;.]+$/, '')
+      .trim() || undefined
+  )
+}
+
+/** Reported count and the firms named most often, for summary lines (homepage role cards). */
+export function reportedSummary(
+  qs: { q: string; source?: { label: string }; official?: boolean }[]
+) {
+  const rep = qs.filter(isReported)
+  const counts = new Map<string, number>()
+  for (const q of rep) {
+    const f = askedFirm(q)
+    if (f) counts.set(f, (counts.get(f) ?? 0) + 1)
+  }
+  const firms = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([f]) => f)
+  return { reported: rep.length, official: rep.some((q) => q.official), firms }
+}

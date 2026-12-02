@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
+import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import MockLoopSteps from '@/components/ai/MockLoopSteps'
 import MockInterviewPicker, { type MockOption } from '@/components/ai/MockInterviewPicker'
 
@@ -96,13 +97,16 @@ const FAQS = [
   },
 ]
 
+/* Every role guide, the three that match the interview types first, then the rest. */
+const FIRST = ['product-manager', 'management-consultant', 'ai-engineer']
 const GUIDES = [
-  { href: '/product-manager', label: 'Product Manager questions' },
-  { href: '/aipm', label: 'AI PM questions' },
-  { href: '/strategy-and-operations', label: 'Strategy & Operations questions' },
-  { href: '/founders-office', label: 'Founder’s Office questions' },
-  { href: '/ai-engineer', label: 'AI Engineer questions' },
-  { href: '/fde', label: 'FDE questions' },
+  ...[...ROLE_HUB_LIST]
+    .sort((a, b) => {
+      const ia = FIRST.indexOf(a.slug)
+      const ib = FIRST.indexOf(b.slug)
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib)
+    })
+    .map((h) => ({ href: `/${h.slug}`, label: `${h.roleName} questions` })),
   { href: '/interview-questions/behavioral', label: 'Behavioural questions' },
 ]
 

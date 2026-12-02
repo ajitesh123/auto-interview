@@ -6,6 +6,7 @@ import type { RoleConcepts, Concept } from '@/data/roleConcepts/types'
 import type { HubQuestion } from '@/data/roleHubs/types'
 import KitStrip from '@/components/roleKits/KitStrip'
 import { ArrowRightIcon } from '@/components/roleHub/icons'
+import { isReported } from '@/components/roleHub/questionUtils'
 import {
   Figure,
   BarList,
@@ -46,12 +47,15 @@ export function conceptStats(hub: RoleHub, c: RoleConcepts) {
     id: k.id,
     name: k.name,
     n: k.askedIn.filter((r) => lookup(r.group, r.i)).length,
-    reported: k.askedIn.filter((r) => lookup(r.group, r.i)?.source).length,
+    reported: k.askedIn.filter((r) => {
+      const q = lookup(r.group, r.i)
+      return q ? isReported(q) : false
+    }).length,
   }))
   return {
     totalQ: allQ.length,
     linked: linked.length,
-    linkedReported: linked.filter((x) => x.q.source).length,
+    linkedReported: linked.filter((x) => isReported(x.q)).length,
     perConcept,
     lookup,
   }
@@ -509,8 +513,8 @@ function ConceptCard({
         <details className="group mt-5 rounded-xl border border-border bg-surface" open={n <= 2}>
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-small font-semibold text-fg [&::-webkit-details-marker]:hidden">
             <span>
-              Where it was asked ({asked.filter((a) => a.q.source).length} reported,{' '}
-              {asked.filter((a) => !a.q.source).length} practice)
+              Where it was asked ({asked.filter((a) => isReported(a.q)).length} reported,{' '}
+              {asked.filter((a) => !isReported(a.q)).length} practice)
             </span>
             <span
               aria-hidden="true"

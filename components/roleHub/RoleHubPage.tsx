@@ -25,7 +25,7 @@ import {
   type ChapterMeta,
 } from './JourneyClient'
 import { tabLabel } from './payLabels'
-import { splitAsked, toCriteria } from './questionUtils'
+import { isReported, splitAsked, toCriteria } from './questionUtils'
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, SparkIcon } from './icons'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 
@@ -928,8 +928,8 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 {(() => {
                   const mix = hub.questionGroups.map((g) => ({
                     label: g.title,
-                    reported: g.questions.filter((q) => q.source).length,
-                    written: g.questions.filter((q) => !q.source).length,
+                    reported: g.questions.filter(isReported).length,
+                    written: g.questions.filter((q) => !isReported(q)).length,
                   }))
                   const rep = mix.reduce((a, m) => a + m.reported, 0)
                   const anyOfficial = hub.questionGroups.some((g) =>

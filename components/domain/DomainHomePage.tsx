@@ -12,6 +12,7 @@ import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 import { ROLE_INTERVIEW_TIPS, interviewTipsPath } from '@/data/roleInterviewTips'
 import { HOME_FAQS } from './homeFaqs'
 import HeroQuestionDemo from './HeroQuestionDemo'
+import { reportedSummary } from '@/components/roleHub/questionUtils'
 import { FOR_LABEL, KIND_LABEL, SITE_UPDATES, formatUpdateDate } from '@/data/whatsNew'
 
 /* Every number on this page is counted from the site's own data files at build time. */
@@ -31,9 +32,18 @@ const HUBS = ROLE_HUB_LIST.map((hub) => {
     short: hub.shortName,
     kit,
     questions: qs.length,
+    ...reportedSummary(qs),
   }
 })
 const TOTAL_QUESTIONS = HUBS.reduce((n, h) => n + h.questions, 0)
+const TOTAL_REPORTED = HUBS.reduce((n, h) => n + h.reported, 0)
+const ANY_OFFICIAL = HUBS.some((h) => h.official)
+
+/** "Meta, Google and Flipkart" from the firms named most often on a hub's reported questions. */
+const firmList = (firms: string[]) =>
+  firms.length <= 1
+    ? firms.join('')
+    : `${firms.slice(0, -1).join(', ')} and ${firms[firms.length - 1]}`
 const LEARN_HOURS = Math.round(TOTAL_MINUTES / 60)
 
 /* The questions cycling in the closing mock-interview panel: the shortest real question
@@ -321,7 +331,8 @@ export default function DomainHomePage() {
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className={kicker}>
-                Role guides · {HUBS.length} roles · {TOTAL_QUESTIONS} questions
+                Role guides · {HUBS.length} roles · {TOTAL_QUESTIONS} questions · {TOTAL_REPORTED}{' '}
+                {ANY_OFFICIAL ? 'reported or published' : 'reported'}
               </p>
               <h2 id="roles-title" className="mt-3 text-h2 font-semibold text-fg">
                 Everything for one role, on one page
@@ -350,6 +361,34 @@ export default function DomainHomePage() {
                   <span className="tabular-nums">{h.questions} interview questions</span> with model
                   answers
                 </p>
+                {h.reported > 0 ? (
+                  <div className="mt-3">
+                    <div className="h-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+                      <div
+                        className="home-rep-bar h-full rounded-full bg-signal"
+                        style={{ width: `${Math.round((h.reported / h.questions) * 100)}%` }}
+                      />
+                    </div>
+                    <p className="mt-2 text-caption text-fg-2">
+                      <span className="font-medium tabular-nums text-fg">
+                        {h.reported} {h.official ? 'reported or published' : 'reported'}
+                      </span>
+                      {h.firms.length > 0 && (
+                        <>
+                          {' '}
+                          · from{' '}
+                          {h.firms.length > 3
+                            ? `${h.firms.slice(0, 3).join(', ')} and ${h.firms.length - 3} more`
+                            : firmList(h.firms)}
+                        </>
+                      )}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="mt-3 text-caption text-fg-3">
+                    Practice questions written for this role
+                  </p>
+                )}
                 {h.kit.length > 0 && (
                   <div className="relative z-10 mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
                     {h.kit.map((k) => (
