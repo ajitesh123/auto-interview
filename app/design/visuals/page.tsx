@@ -100,7 +100,7 @@ export default function VisualsPage() {
           legend={[
             { label: 'Lowest to highest posted', kind: 'bar', color: '#94A8FF' },
             { label: 'Median midpoint', kind: 'dot', color: '#141D52' },
-            { label: 'Entry-level median', kind: 'ring', color: '#3B5BFF' },
+            { label: 'Entry-level median', kind: 'ring', color: '#4A6CF7' },
           ]}
           source="Sample data"
         >
@@ -121,7 +121,7 @@ export default function VisualsPage() {
           label="Sample · 2 series"
           title="Ramp time fell in every quarter after role-play practice began"
           legend={[
-            { label: 'Before', kind: 'bar', color: '#3B5BFF' },
+            { label: 'Before', kind: 'bar', color: '#4A6CF7' },
             { label: 'After', kind: 'bar', color: '#E07A1F' },
           ]}
           source="Sample data"
@@ -143,7 +143,7 @@ export default function VisualsPage() {
           label="Sample · weekly growth"
           title="7% a week turns 100 users into 225 in twelve weeks"
           legend={[
-            { label: '7% a week', kind: 'line', color: '#3B5BFF' },
+            { label: '7% a week', kind: 'line', color: '#4A6CF7' },
             { label: '5% a week', kind: 'line', color: '#E07A1F' },
             { label: '1% a week', kind: 'line', color: '#12A594' },
           ]}

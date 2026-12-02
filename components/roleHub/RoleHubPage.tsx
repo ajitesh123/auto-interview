@@ -28,6 +28,8 @@ import { tabLabel } from './payLabels'
 import { isReported, splitAsked, toCriteria } from './questionUtils'
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, SparkIcon } from './icons'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
+import PracticeDeck from '@/components/lessonCards/PracticeDeck'
+import { deckFor } from '@/components/lessonCards/deck'
 
 // Role hub = a learner journey (Signal Paper design, see the signal-paper-ui skill).
 // Six steps in the order a candidate needs them: understand → decide → get the interview →
@@ -381,7 +383,9 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 Free guide · {chapters.length} steps · about {totalMin} min · Updated{' '}
                 {fmtDate(hub.lastUpdated)}
               </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">{hub.heroTitle}</h1>
+              <h1 className="mt-4 text-display font-bold tracking-[-0.03em] text-fg">
+                {hub.heroTitle}
+              </h1>
               <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">{hub.heroDescription}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <MockInterviewButton caption={false} />
@@ -393,62 +397,45 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   <ArrowRightIcon />
                 </a>
               </div>
+              <dl
+                aria-label={`${hub.roleName} at a glance`}
+                className="mt-8 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3"
+              >
+                {pay && (
+                  <a
+                    href="#pay"
+                    className="lc-rise group rounded-2xl bg-sun-soft p-4 transition-transform duration-fast hover:-translate-y-0.5"
+                  >
+                    <dt className="text-caption font-medium text-sun-ink">Typical pay</dt>
+                    <dd className="mt-1 text-small font-semibold tabular-nums text-fg">{pay}</dd>
+                  </a>
+                )}
+                <div
+                  className="lc-rise rounded-2xl bg-signal-tint p-4"
+                  style={{ animationDelay: '80ms' }}
+                >
+                  <dt className="text-caption font-medium text-signal-ink">Practice</dt>
+                  <dd className="mt-1 text-small font-semibold text-fg">
+                    {totalQuestions} questions with answers
+                  </dd>
+                </div>
+                {story && (
+                  <div
+                    className="lc-rise rounded-2xl bg-leaf-soft p-4"
+                    style={{ animationDelay: '160ms' }}
+                  >
+                    <dt className="text-caption font-medium text-leaf-ink">Role started</dt>
+                    <dd className="mt-1 text-small font-semibold text-fg">{story.born.when}</dd>
+                  </div>
+                )}
+              </dl>
               <ResumeJourney slug={hub.slug} chapters={chapters} />
             </div>
 
-            {/* At a glance */}
-            <aside
-              aria-label={`${hub.roleName} at a glance`}
-              className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5"
-            >
-              <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
-                {hub.shortName} at a glance
-              </div>
-              <dl className="mt-4 divide-y divide-border">
-                {story && (
-                  <>
-                    <div className="grid grid-cols-[104px_1fr] gap-3 py-3">
-                      <dt className="text-small text-fg-3">Started</dt>
-                      <dd>
-                        <div className="text-small font-semibold text-fg">{story.born.when}</div>
-                        <div className="text-caption text-fg-2">{story.born.what}</div>
-                      </dd>
-                    </div>
-                    <div className="grid grid-cols-[104px_1fr] gap-3 py-3">
-                      <dt className="text-small text-fg-3">Took off</dt>
-                      <dd>
-                        <div className="text-small font-semibold text-fg">{story.rise.when}</div>
-                        <div className="text-caption text-fg-2">{story.rise.what}</div>
-                      </dd>
-                    </div>
-                  </>
-                )}
-                {pay && (
-                  <div className="grid grid-cols-[104px_1fr] gap-3 py-3">
-                    <dt className="text-small text-fg-3">Typical pay</dt>
-                    <dd>
-                      <div className="font-mono text-small font-semibold tabular-nums text-fg">
-                        {pay}
-                      </div>
-                      <a href="#pay" className="text-caption text-signal-strong hover:underline">
-                        By experience and country ↓
-                      </a>
-                    </dd>
-                  </div>
-                )}
-                <div className="grid grid-cols-[104px_1fr] gap-3 py-3">
-                  <dt className="text-small text-fg-3">Practice</dt>
-                  <dd>
-                    <div className="text-small font-semibold text-fg">
-                      {totalQuestions} questions with answers
-                    </div>
-                    <div className="text-caption text-fg-2">
-                      Plus what the interviewer is listening for
-                    </div>
-                  </dd>
-                </div>
-              </dl>
-            </aside>
+            {/* Lesson Cards: real questions to try right away (Dec 2026) */}
+            <div className="lg:col-span-5 lg:pt-2">
+              <PracticeDeck cards={deckFor(hub, 8)} title={`${hub.shortName} warm-up`} compact />
+            </div>
           </header>
         </div>
 

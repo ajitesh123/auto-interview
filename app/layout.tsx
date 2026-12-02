@@ -4,10 +4,11 @@ import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
 // Import necessary dependencies and components
-import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google'
+import { Outfit, JetBrains_Mono } from 'next/font/google'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import SectionContainer from '@/components/SectionContainer'
+import MitraBuddy from '@/components/mitra/MitraBuddy'
 import siteMetadata from '@/data/siteMetadata'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import { ThemeProviders } from './theme-providers'
@@ -15,11 +16,12 @@ import { Metadata } from 'next'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/react'
 
 // Initialize fonts — Geist Sans substitute (Inter) + Geist Mono substitute (JetBrains Mono)
-const inter = Inter({
+// Lesson Cards theme (Dec 2026): Outfit for everything, rounded and friendly
+const outfit = Outfit({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
-  weight: ['400', '500', '600'],
+  variable: '--font-sans',
+  weight: ['400', '500', '600', '700'],
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -27,15 +29,6 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
   variable: '--font-jetbrains-mono',
   weight: ['400', '500', '600'],
-})
-
-// Signal Paper display serif: H1/display, quotes and CTA headlines only
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-serif',
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
 })
 
 /**
@@ -126,7 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={siteMetadata.language}
-      className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable} scroll-smooth`}
+      className={`${outfit.variable} ${jetbrainsMono.variable} scroll-smooth`}
       suppressHydrationWarning // Suppress hydration warnings for client/server mismatch
     >
       {/* Favicon and PWA configurations */}
@@ -166,9 +159,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link rel="manifest" href={`${basePath}/static/favicons/site.webmanifest`} />
 
       {/* Theme and display configurations */}
-      <meta name="msapplication-TileColor" content="#fafafa" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#fafafa" />
+      <meta name="msapplication-TileColor" content="#F7F5F0" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F0" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#F7F5F0" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
 
       {/* Google Search Console Verification */}
@@ -372,6 +365,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="mb-auto">{children}</div>
             )}
           </SectionContainer>
+          <MitraBuddy />
           {process.env.NODE_ENV === 'production' && <VercelAnalytics />}
         </ThemeProviders>
       </body>

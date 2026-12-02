@@ -130,11 +130,9 @@ export default function LearnAiHub() {
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Learn AI, from your first prompt to building agents
               </h1>
-              <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-                Short lessons in a clear order: what LLMs and transformers are, how to get better
-                answers, how APIs, RAG, MCP and agents work, then real automations and coding with
-                n8n, Claude Code, Cursor and Codex. Each lesson has the best free videos, a hands-on
-                task and a quick check.
+              <p className="mt-5 max-w-[48ch] text-body-lg text-fg-2">
+                Short lessons in order, from how LLMs work to agents, MCP and Claude Code. Each one
+                has the best free videos, a hands-on task and a quick check.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {first && (

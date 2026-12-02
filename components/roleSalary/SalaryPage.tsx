@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import GuessPay from '@/components/lessonCards/GuessPay'
 import type { ReactNode } from 'react'
 import type { RoleHub } from '@/data/roleHubs'
 import { ROLE_KITS, KIT_PATHS } from '@/data/roleKits'
@@ -285,7 +286,7 @@ function CityChart({ s }: { s: RoleSalary }) {
         { label: 'Middle half (25th to 75th percentile)', kind: 'bar', color: '#94A8FF' },
         { label: 'Median, all levels', kind: 'dot', color: '#141D52' },
         ...(hasEntry
-          ? [{ label: 'Entry-level median', kind: 'ring' as const, color: '#3B5BFF' }]
+          ? [{ label: 'Entry-level median', kind: 'ring' as const, color: '#4A6CF7' }]
           : []),
       ]}
       source={[
@@ -555,6 +556,15 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
       : `${s.us.length} US ${s.roleName} job posts that state pay have a median midpoint of ${fmt('us', ls.median)} base, with ranges from ${fmt('us', ls.low)} to ${fmt('us', ls.high)}.${india && india.n >= 4 ? ` In India, ${s.india.length} posts have a median midpoint of ${fmt('india', india.median)} (about ${inr(inHand(india.median))} a month in hand).` : ''}`
 
   const rp = s.reported
+  // Guess-the-pay card: every third experience band with 20+ reports from the first reported set
+  const guessBands = (() => {
+    const rows = (rp?.sets[0]?.exp ?? []).filter((e) => e[4] >= 20)
+    const step = Math.max(1, Math.ceil(rows.length / 5))
+    return rows
+      .filter((_, k) => k % step === 0 || k === rows.length - 1)
+      .slice(0, 6)
+      .map((e) => ({ label: e[0], avg: e[1], n: e[4] }))
+  })()
   const reportedLead = rp
     ? `People already in the job report ${rp.sets
         .map(
@@ -665,31 +675,46 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
             <span className="text-fg-2">Salary</span>
           </nav>
 
-          <header className="mt-8 max-w-3xl">
-            <div className={`${kicker} text-signal-strong`}>
-              Salary ·{' '}
-              {rp
-                ? `Reported pay at ${new Set(rp.sets.flatMap((x) => x.companies.map((c) => c.slug))).size} known companies + ${total} job posts`
-                : `${total} job posts opened`}{' '}
-              · Updated {fmtDate(updated)}
-            </div>
-            <h1 className="mt-4 font-serif text-display font-medium text-fg">{s.h1}</h1>
-            <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">{answerFull}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={rp ? '#reported' : `#${regions[0]}`}
-                className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+          <div className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <header className="lg:col-span-7">
+              <div className={`${kicker} text-signal-strong`}>
+                Salary ·{' '}
+                {rp
+                  ? `Reported pay at ${new Set(rp.sets.flatMap((x) => x.companies.map((c) => c.slug))).size} known companies + ${total} job posts`
+                  : `${total} job posts opened`}{' '}
+                · Updated {fmtDate(updated)}
+              </div>
+              <h1
+                className={`mt-4 font-bold tracking-[-0.03em] text-fg ${s.h1.length > 60 ? 'text-h1' : 'text-display'}`}
               >
-                {rp ? 'See pay at companies you know' : 'See every posted offer'}
-              </a>
-              <Link
-                href="/salary-calculator"
-                className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-              >
-                CTC to in-hand calculator
-              </Link>
-            </div>
-          </header>
+                {s.h1}
+              </h1>
+              <p className="mt-4 max-w-[60ch] text-body text-fg-2">{answerFull}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={rp ? '#reported' : `#${regions[0]}`}
+                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                >
+                  {rp ? 'See pay at companies you know' : 'See every posted offer'}
+                </a>
+                <Link
+                  href="/salary-calculator"
+                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                >
+                  CTC to in-hand calculator
+                </Link>
+              </div>
+            </header>
+            {guessBands.length >= 3 && (
+              <div className="lg:col-span-5 lg:pt-2">
+                <GuessPay
+                  role={rp?.sets[0]?.label ?? s.roleName}
+                  bands={guessBands}
+                  source="AmbitionBox"
+                />
+              </div>
+            )}
+          </div>
 
           <div className="mt-8 max-w-3xl">
             <KitStrip hub={hub} current="salary" />

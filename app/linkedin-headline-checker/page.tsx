@@ -535,7 +535,7 @@ export default function LinkedInHeadlineCheckerPage() {
               )} checks; the rewrites pass ${STRONG_MIN === 10 ? 'all 10' : `${STRONG_MIN} or more`}`}
               sub="The rewrites were written to pass. What matters is what changed: the target role added, skills from job posts, one number."
               legend={[
-                { label: 'Before', color: '#3B5BFF' },
+                { label: 'Before', color: '#4A6CF7' },
                 { label: 'After', color: '#E07A1F' },
               ]}
               source="Auto Interview AI headline checker, run on fictional headlines"

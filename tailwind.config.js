@@ -26,12 +26,13 @@ module.exports = {
         14: '3.5rem',
       },
       fontFamily: {
-        sans: ['Inter', 'var(--font-inter)', ...fontFamily.sans],
-        display: ['Inter', 'var(--font-inter)', ...fontFamily.sans],
+        sans: ['var(--font-sans)', 'Outfit', ...fontFamily.sans],
+        display: ['var(--font-sans)', 'Outfit', ...fontFamily.sans],
         mono: ['JetBrains Mono', 'var(--font-jetbrains-mono)', ...fontFamily.mono],
-        inter: ['Inter', 'var(--font-inter)', 'sans-serif'],
-        'instrument-serif': ['Inter', 'var(--font-inter)', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Georgia', 'Cambria', 'serif'],
+        inter: ['var(--font-sans)', 'Outfit', 'sans-serif'],
+        'instrument-serif': ['var(--font-sans)', 'Outfit', 'sans-serif'],
+        // Lesson Cards: no serif any more; "font-serif" headings render in Outfit too
+        serif: ['var(--font-sans)', 'Outfit', ...fontFamily.sans],
       },
       fontSize: {
         display: [
@@ -77,19 +78,19 @@ module.exports = {
         // (worst pair dE 13.5), normal-vision (24.5) and 3:1 contrast; s1-s5 is the one-hue
         // ordinal ramp. Default is ONE series in viz-1; 2 and 3 only when series must differ.
         viz: {
-          1: '#3B5BFF',
+          1: '#4A6CF7',
           2: '#E07A1F',
           3: '#12A594',
           mute: '#A3A3A3',
           s1: '#94A8FF',
           s2: '#6680FF',
-          s3: '#3B5BFF',
+          s3: '#4A6CF7',
           s4: '#2439B5',
           s5: '#141D52',
         },
 
         // Vercel Monochrome Scale
-        'paper-white': '#fafafa',
+        'paper-white': '#F7F5F0',
         'pure-white': '#ffffff',
         hairline: '#ebebeb',
         ash: '#c9c9c9',
@@ -117,8 +118,8 @@ module.exports = {
 
         // Domain — now light theme
         domain: {
-          bg: '#fafafa',
-          fg: '#171717',
+          bg: '#F7F5F0',
+          fg: '#141414',
           muted: '#666666',
           border: '#ebebeb',
           card: '#ffffff',
@@ -127,9 +128,9 @@ module.exports = {
 
         // Clean Gray Scale
         gray: {
-          50: '#fafafa',
-          100: '#f5f5f5',
-          200: '#ebebeb',
+          50: '#F7F5F0',
+          100: '#EFECE5',
+          200: '#E4E1DA',
           300: '#c9c9c9',
           400: '#a8a8a8',
           500: '#8f8f8f',
@@ -154,10 +155,10 @@ module.exports = {
 
         // Signal blue: the single brand accent (matches Poster Kit visuals). Nov 2026.
         signal: {
-          DEFAULT: '#3B5BFF', // accent text/borders on white (5.1:1)
-          soft: '#9DB2FF', // accent on dark backgrounds
+          DEFAULT: '#4A6CF7', // Lesson Cards blue: accent and buttons (white text 4.6:1)
+          soft: '#A0B2FF', // accent on dark backgrounds
           tint: '#EEF1FF', // highlight backgrounds
-          ink: '#1E33B3', // text on tint
+          ink: '#2A44C9', // text on tint
           strong: v('accent-strong'), // links and hover on paper (Signal Paper)
           'on-ink': v('accent-on-ink'), // accent text on ink bands
         },
@@ -172,6 +173,10 @@ module.exports = {
           700: '#166534',
         },
 
+        // Lesson Cards companions: sun (yellow cards, highlights) and leaf (right answers, progress)
+        sun: { DEFAULT: v('sun'), soft: v('sun-soft'), ink: '#6B4E00' },
+        leaf: { DEFAULT: v('leaf'), soft: v('leaf-soft'), ink: '#1E7A42' },
+
         // Status colors
         success: { DEFAULT: '#297a3a', soft: v('success-soft'), strong: v('success') },
         warn: { DEFAULT: v('warn'), soft: v('warn-soft') },
@@ -182,9 +187,13 @@ module.exports = {
       },
       borderRadius: {
         nav: '2px',
-        card: '6px',
-        button: '6px',
+        card: '16px',
+        button: '9999px',
         pill: '9999px',
+        // Lesson Cards: rounder, friendlier cards everywhere
+        xl: '1rem',
+        '2xl': '1.25rem',
+        '3xl': '1.75rem',
       },
       boxShadow: {
         subtle: 'rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgb(250, 250, 250) 0px 0px 0px 2px',
@@ -192,6 +201,7 @@ module.exports = {
         'ghost-border': '0 0 0 1px #ebebeb',
         e1: '0 1px 2px rgb(14 20 36 / 0.06)',
         e2: '0 6px 16px -6px rgb(14 20 36 / 0.12), 0 2px 4px rgb(14 20 36 / 0.04)',
+        lift: '0 24px 48px -28px rgb(20 20 20 / 0.35)',
         e3: '0 16px 40px -12px rgb(14 20 36 / 0.22), 0 0 0 1px rgb(14 20 36 / 0.06)',
       },
       zIndex: {

@@ -32,11 +32,11 @@ export function niceTicks(min: number, max: number, count = 4): number[] {
 }
 
 /** Categorical series colours, in fixed order. Never more than three series. */
-export const SERIES = ['#3B5BFF', '#E07A1F', '#12A594'] as const
+export const SERIES = ['#4A6CF7', '#E07A1F', '#12A594'] as const
 export const SERIES_CLASS = ['bg-viz-1', 'bg-viz-2', 'bg-viz-3'] as const
 
 /** One-hue ordinal ramp, light to dark (for ordered parts such as tiers or stages). */
-export const RAMP = ['#94A8FF', '#6680FF', '#3B5BFF', '#2439B5', '#141D52'] as const
+export const RAMP = ['#94A8FF', '#6680FF', '#4A6CF7', '#2439B5', '#141D52'] as const
 
 /** Pick `n` ramp steps spread across the ramp, darkest first (largest part reads strongest). */
 export function rampFor(n: number): string[] {

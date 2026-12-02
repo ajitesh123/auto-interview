@@ -5,5 +5,5 @@ interface Props {
 }
 
 export default function SectionContainer({ children }: Props) {
-  return <section className="min-h-screen w-full bg-[#fafafa] text-[#171717]">{children}</section>
+  return <section className="min-h-screen w-full bg-bg text-fg">{children}</section>
 }

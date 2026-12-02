@@ -163,7 +163,7 @@ export default function Figure({
   )
 }
 
-export function LegendKey({ kind = 'bar', color = '#3B5BFF' }: Omit<LegendItem, 'label'>) {
+export function LegendKey({ kind = 'bar', color = '#4A6CF7' }: Omit<LegendItem, 'label'>) {
   if (kind === 'dot')
     return (
       <span

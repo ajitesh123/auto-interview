@@ -28,7 +28,7 @@ const GlassNav: React.FC<GlassNavProps> = ({ currentPath = '/' }) => {
         {/* Logo + Wordmark — Perfectly centered horizontally and vertically */}
         <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
           <CubeLogo size={24} />
-          <span className="text-[15px] font-medium tracking-[-0.01em] text-fg">
+          <span className="text-[16px] font-bold tracking-[-0.02em] text-fg">
             Auto Interview AI
           </span>
         </Link>
@@ -58,13 +58,13 @@ const GlassNav: React.FC<GlassNavProps> = ({ currentPath = '/' }) => {
         <div className="hidden items-center gap-3 xl:flex">
           <Link
             href="/about"
-            className="inline-flex items-center justify-center rounded-[6px] px-3.5 py-1.5 text-sm !text-fg ring-1 ring-inset ring-border transition-colors hover:bg-muted"
+            className="inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium !text-fg ring-1 ring-inset ring-border transition-colors hover:bg-muted"
           >
             About
           </Link>
           <Link
             href="/free-mock-interview"
-            className="inline-flex items-center justify-center rounded-[6px] bg-signal px-4 py-1.5 text-sm font-medium !text-white transition-colors hover:bg-signal-strong"
+            className="inline-flex items-center justify-center rounded-full bg-signal px-4 py-2 text-sm font-semibold !text-white transition-colors hover:bg-signal-strong"
           >
             Free mock interview
           </Link>
@@ -98,7 +98,7 @@ const GlassNav: React.FC<GlassNavProps> = ({ currentPath = '/' }) => {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="mx-6 mt-1 rounded-[6px] bg-surface px-6 pb-6 ring-1 ring-border xl:hidden">
+        <div className="mx-6 mt-1 rounded-2xl bg-surface px-6 pb-6 ring-1 ring-border xl:hidden">
           <div className="flex flex-col gap-4 pt-4">
             {navLinks.map((link) => {
               const isActive =

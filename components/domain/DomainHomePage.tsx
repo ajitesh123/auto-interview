@@ -11,7 +11,8 @@ import { ROLE_CONCEPTS } from '@/data/roleConcepts'
 import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 import { ROLE_INTERVIEW_TIPS, interviewTipsPath } from '@/data/roleInterviewTips'
 import { HOME_FAQS } from './homeFaqs'
-import HeroQuestionDemo from './HeroQuestionDemo'
+import PracticeDeck from '@/components/lessonCards/PracticeDeck'
+import { deckFor } from '@/components/lessonCards/deck'
 import { reportedSummary } from '@/components/roleHub/questionUtils'
 import { FOR_LABEL, KIND_LABEL, SITE_UPDATES, formatUpdateDate } from '@/data/whatsNew'
 
@@ -44,6 +45,15 @@ const firmList = (firms: string[]) =>
   firms.length <= 1
     ? firms.join('')
     : `${firms.slice(0, -1).join(', ')} and ${firms[firms.length - 1]}`
+/* Homepage deck: two real cards each from four popular roles, interleaved. */
+const HOME_DECK = (() => {
+  const decks = ['aipm', 'founders-office', 'data-analyst', 'product-manager'].map((slug) =>
+    ROLE_HUBS[slug] ? deckFor(ROLE_HUBS[slug], 2, true) : []
+  )
+  const out: ReturnType<typeof deckFor> = []
+  for (let k = 0; k < 2; k++) for (const d of decks) if (d[k]) out.push(d[k])
+  return out
+})()
 const LEARN_HOURS = Math.round(TOTAL_MINUTES / 60)
 
 /* The questions cycling in the closing mock-interview panel: the shortest real question
@@ -219,14 +229,14 @@ export default function DomainHomePage() {
         <div className={`${container} grid gap-10 py-12 md:py-20 lg:grid-cols-12 lg:gap-12`}>
           <div className="lg:col-span-7 lg:pt-6">
             <p className={`animate-fade-rise ${kicker}`}>
-              Free · No sign-up to read · Updated November 2026
+              Free · No sign-up to read · Updated December 2026
             </p>
-            <h1 className="animate-fade-rise mt-4 max-w-[16ch] font-serif text-display font-medium text-fg">
-              Walk into your interview ready.
+            <h1 className="animate-fade-rise mt-4 max-w-[14ch] text-[clamp(2.5rem,1.6rem+3.6vw,4rem)] font-bold leading-[1] tracking-[-0.035em] text-fg">
+              Learn interviews by doing them.
             </h1>
-            <p className="animate-fade-rise-delay mt-5 max-w-[56ch] text-body-lg text-fg-2">
-              Pick your role. Read the questions interviewers ask, check your resume against a real
-              job post, know what the role pays, then practise out loud with a voice interviewer.
+            <p className="animate-fade-rise-delay mt-5 max-w-[46ch] text-body-lg text-fg-2">
+              Real questions for {HUBS.length} roles. Try one now, see what interviewers listen for,
+              then practise out loud with an AI interviewer.
             </p>
             <div className="animate-fade-rise-delay-2 mt-8 flex flex-wrap items-start gap-3">
               <MockInterviewButton />
@@ -237,7 +247,30 @@ export default function DomainHomePage() {
                 Find your role
               </a>
             </div>
-            <div className="animate-fade-rise-delay-2 mt-10 grid max-w-2xl grid-cols-2 gap-x-4 gap-y-5 border-t border-border pt-6 sm:grid-cols-4">
+            <ul
+              aria-label="Role guides"
+              className="animate-fade-rise-delay-2 mt-8 flex max-w-xl flex-wrap gap-2"
+            >
+              {HUBS.map((h, k) => (
+                <li key={h.slug}>
+                  <Link
+                    href={`/${h.slug}`}
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-caption font-semibold transition-transform duration-fast hover:-translate-y-0.5 ${
+                      [
+                        'bg-sun-soft text-fg',
+                        'bg-signal-tint text-signal-ink',
+                        'bg-leaf-soft text-leaf-ink',
+                        'bg-surface text-fg ring-1 ring-border',
+                      ][k % 4]
+                    }`}
+                  >
+                    {h.short}
+                    <span className="tabular-nums opacity-60">{h.questions}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="animate-fade-rise-delay-2 mt-10 hidden max-w-2xl grid-cols-2 gap-x-4 gap-y-5 border-t border-border pt-6 sm:grid sm:grid-cols-4">
               {[
                 { v: String(HUBS.length), l: 'role guides', href: '#roles' },
                 { v: String(TOTAL_QUESTIONS), l: 'questions with model answers', href: '#roles' },
@@ -262,30 +295,8 @@ export default function DomainHomePage() {
 
           {/* Right column: the question bank shown working, then "pick your role" (the first
               action, Interview Warmup style) */}
-          <div className="animate-fade-rise-delay lg:col-span-5">
-            <div className="rounded-2xl border border-border bg-surface p-2 shadow-e2">
-              <HeroQuestionDemo />
-              <div className="border-t border-border px-4 pb-3 pt-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-small font-semibold text-fg">Or pick your role</h2>
-                  <span className="text-caption text-fg-3">{HUBS.length} guides</span>
-                </div>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {HUBS.map((h) => (
-                    <li key={h.slug}>
-                      <Link
-                        href={`/${h.slug}`}
-                        aria-label={`${h.short} ${h.questions} questions${h.short !== h.name ? `, ${h.name}` : ''}`}
-                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-border px-3 text-caption font-medium text-fg transition-colors duration-fast hover:border-signal hover:bg-signal-tint hover:text-signal-strong"
-                      >
-                        {h.short}
-                        <span className="tabular-nums text-fg-3">{h.questions}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+          <div className="animate-fade-rise-delay lg:col-span-5 lg:pt-4">
+            <PracticeDeck cards={HOME_DECK} title="Try a card" compact />
           </div>
         </div>
       </section>
