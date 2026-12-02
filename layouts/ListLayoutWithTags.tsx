@@ -220,19 +220,21 @@ function Shelf({
   title,
   links,
   children,
+  tone = 'bg-surface ring-1 ring-border',
 }: {
   kicker: string
   title: string
   links: { href: string; label: string }[]
   children: React.ReactNode
+  tone?: string
 }) {
   return (
-    <section className="flex flex-col rounded-xl border border-border bg-surface p-5 md:p-6">
+    <section className={`flex flex-col rounded-3xl p-6 md:p-7 ${tone}`}>
       <p className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
         {kicker}
       </p>
-      <h2 className="mt-2 text-h3 font-semibold text-fg">{title}</h2>
-      <ul className="mt-4 divide-y divide-border border-y border-border">
+      <h2 className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">{title}</h2>
+      <ul className="mt-4 divide-y divide-black/10 border-y border-black/10">
         {links.map((l) => (
           <li key={l.href}>
             <Link
@@ -345,7 +347,9 @@ export default function ListLayoutWithTags({
           <p className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
             {kicker}
           </p>
-          <h1 className="mt-3 font-serif text-h1 font-medium text-fg">{title}</h1>
+          <h1 className="mt-3 text-[clamp(2rem,1.3rem+2.6vw,3.25rem)] font-bold leading-[1.04] tracking-[-0.035em] text-fg">
+            {title}
+          </h1>
           {intro && <p className="mt-4 max-w-[60ch] text-body-lg text-fg-2">{intro}</p>}
           {newest && !showStartHere && (
             <p className="mt-3 text-caption text-fg-3">
@@ -361,6 +365,7 @@ export default function ListLayoutWithTags({
               kicker="Interview and career"
               title="Preparing for an interview?"
               links={CAREER_LINKS}
+              tone="bg-sun-soft"
             >
               <MockInterviewButton label="Free mock interview" caption />
             </Shelf>
@@ -368,6 +373,7 @@ export default function ListLayoutWithTags({
               kicker="Voice AI and sales training"
               title="Running sales calls or training reps?"
               links={SALES_LINKS}
+              tone="bg-signal-tint"
             >
               <a
                 href="https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=blog-index"
