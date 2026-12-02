@@ -1655,6 +1655,13 @@ const dataAnalyst: RoleHub = {
       why: 'A short, free lesson on what AI tools can and cannot do with your data, so you can answer “how do you use AI in analysis?”.',
       free: true,
     },
+    {
+      title: 'Guesstimate practice (free tool)',
+      url: '/guesstimate-practice',
+      kind: 'Our guide',
+      why: 'ZS and Mu Sigma loops include guesstimates: practise 9 with editable assumptions and a published answer to check against. Key idea: say the formula before any number.',
+      free: true,
+    },
   ],
   related: [
     { label: 'Product Manager hub', href: '/product-manager' },

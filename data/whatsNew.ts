@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-02',
+    kind: 'tool',
+    for: 'jobs',
+    title: 'Guesstimate practice with real answers',
+    href: '/guesstimate-practice',
+    body: 'Build an estimate (ATMs, UPI payments, flights, petrol pumps and 5 more) from your own assumptions, check it against the published number, and see which assumption to question first.',
+  },
+  {
     date: '2026-12-01',
     kind: 'guide',
     for: 'sales',

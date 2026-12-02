@@ -1236,6 +1236,13 @@ const managementConsultant: RoleHub = {
       why: 'The most common exit from consulting, with take-home cases. Key idea: S&O runs the fix after the recommendation.',
       free: true,
     },
+    {
+      title: 'Guesstimate practice (free tool)',
+      url: '/guesstimate-practice',
+      kind: 'Our guide',
+      why: 'Practise 9 guesstimates by changing each assumption, then check against the published number (RBI, PIB, IDC). Key idea: question the one assumption that moves the answer most.',
+      free: true,
+    },
   ],
   related: [
     { label: 'Strategy & Operations hub', href: '/strategy-and-operations' },

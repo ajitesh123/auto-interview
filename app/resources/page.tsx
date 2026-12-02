@@ -161,6 +161,12 @@ const STAGES: Stage[] = [
         tag: 'Switching jobs',
       },
       {
+        href: '/guesstimate-practice',
+        title: 'Guesstimate practice',
+        body: '9 guesstimates with editable assumptions and a published answer to check against (RBI, IDC, PIB, BLS).',
+        tag: 'Case round',
+      },
+      {
         href: '/gratuity-calculator',
         title: 'Gratuity calculator',
         body: 'Gratuity on the Labour Code wage rule vs basic + DA, fixed-term pay after 1 year, the tax-free part and a claim email.',

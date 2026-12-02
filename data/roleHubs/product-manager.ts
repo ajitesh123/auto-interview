@@ -1149,6 +1149,13 @@ const productManager: RoleHub = {
       why: 'If the role is AI-heavy, prepare for evals, model choice and cost questions as well.',
       free: true,
     },
+    {
+      title: 'Guesstimate practice (free tool)',
+      url: '/guesstimate-practice',
+      kind: 'Our guide',
+      why: 'Estimation rounds reward structure: practise 9 guesstimates and see which assumption to question first, against RBI, IDC and PIB numbers. Key idea: segment before you multiply.',
+      free: true,
+    },
   ],
   related: [
     { label: 'AI Product Manager hub', href: '/aipm' },

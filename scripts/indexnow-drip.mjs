@@ -119,6 +119,8 @@ function toUrls(files) {
   each(/^data\/whatsNew\.ts$/, (m, t) => add(`${ORIGIN}/whats-new`, t))
   // Gratuity calculator: data/gratuity/* -> /gratuity-calculator
   each(/^data\/gratuity\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/gratuity-calculator`, t))
+  // Guesstimate practice: data/guesstimate/* -> /guesstimate-practice
+  each(/^data\/guesstimate\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/guesstimate-practice`, t))
   // Why should we hire you builder: data/wswhy/* -> /why-should-we-hire-you
   each(/^data\/wswhy\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/why-should-we-hire-you`, t))
   // Tell me about yourself builder: data/tmay/* -> /tell-me-about-yourself
