@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import MitraDeck, { type DeckOption } from '@/components/mitra/MitraDeck'
 
 /**
  * Homepage hero, the "Lesson Cards + Mitra" board Rahul approved (Dec 3, 2026): a huge headline,
@@ -260,45 +261,37 @@ function GuessCard() {
   )
 }
 
-const PICKS = [
-  { slug: 'fde', label: 'Forward Deployed Engineer', tone: 'bg-signal text-white' },
-  { slug: 'aipm', label: 'AI Product Manager', tone: 'bg-leaf-soft text-fg' },
-  { slug: 'chief-of-staff', label: 'Chief of Staff', tone: 'bg-sun text-fg' },
-  { slug: 'ai-engineer', label: 'AI Engineer', tone: 'bg-surface text-fg ring-1 ring-border' },
+// Rahul, Dec 3 2026: Mitra's cards go to the four AI coach courses on Tough Tongue AI.
+const COURSES: DeckOption[] = [
+  {
+    tag: 'AI coach course',
+    title: 'AI PM prep',
+    sub: 'Product sense, AI, metrics',
+    href: 'https://app.toughtongueai.com/collections/pm-interview-prep-ai-coach-edition-6777ff4b305e81f4d9832fee/',
+    tone: 'blue',
+  },
+  {
+    tag: 'AI coach course',
+    title: 'FDE prep',
+    sub: 'Forward Deployed Engineer',
+    href: 'https://app.toughtongueai.com/collections/fde-interview-prep-ai-coach-edition-6ae9df2524bf67e8b0108029/',
+    tone: 'leaf',
+  },
+  {
+    tag: 'AI coach course',
+    title: 'Consulting cases',
+    sub: 'MBB-style case interviews',
+    href: 'https://app.toughtongueai.com/collections/mbb-case-interview-prep-ai-coach-edition-6a92ab0cc13be34d5b4d9375/',
+    tone: 'sun',
+  },
+  {
+    tag: 'AI coach course',
+    title: 'Communication',
+    sub: 'Speaking and networking',
+    href: 'https://app.toughtongueai.com/collections/speaking-skills-public-speaking-small-talk-networking-67c2b2822ce9440ea06732ee/',
+    tone: 'white',
+  },
 ]
-
-/** Mitra's "Pick a card." opens four role cards that go straight to those guides. */
-function PickMenu({ id, open, onClose }: { id: string; open: boolean; onClose: () => void }) {
-  useEffect(() => {
-    if (!open) return
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', k)
-    return () => window.removeEventListener('keydown', k)
-  }, [open, onClose])
-  if (!open) return null
-  return (
-    <div
-      id={id}
-      className="lc-pop absolute right-0 top-full z-30 mt-3 w-[300px] rounded-3xl bg-surface p-3 shadow-e3 ring-1 ring-border"
-    >
-      <p className="px-2 pb-2 pt-1 text-caption font-semibold text-fg-3">Pick your role</p>
-      <div className="grid grid-cols-2 gap-2">
-        {PICKS.map((p) => (
-          <Link
-            key={p.slug}
-            href={`/${p.slug}`}
-            className={`flex min-h-[84px] flex-col justify-between rounded-2xl p-3 text-small font-bold leading-snug transition-transform duration-fast hover:-translate-y-0.5 ${p.tone}`}
-          >
-            {p.label}
-            <span aria-hidden="true" className="text-caption font-semibold opacity-80">
-              Open →
-            </span>
-          </Link>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 export type RailRole = {
   slug: string
@@ -371,8 +364,6 @@ function RoleRail({ roles }: { roles: RailRole[] }) {
 
 export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
   const [motion, setMotion] = useState(false)
-  const [picks, setPicks] = useState(false)
-  const closePicks = () => setPicks(false)
   useEffect(() => {
     try {
       setMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -409,53 +400,39 @@ export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
               Pick your role
             </a>
             <div className="relative ml-auto sm:hidden">
-              <button
-                type="button"
-                onClick={() => setPicks(!picks)}
-                aria-expanded={picks}
-                aria-controls="mitra-picks-sm"
-                aria-label="Mitra: pick a role"
-                className="block"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
-                  alt=""
-                  width={64}
-                  height={74}
-                  className="h-[74px] w-[64px] drop-shadow-[0_8px_10px_rgba(20,20,20,0.2)]"
-                />
-              </button>
-              <PickMenu id="mitra-picks-sm" open={picks} onClose={closePicks} />
+              <MitraDeck
+                narrow
+                options={COURSES}
+                bubbleClass="right-full top-5 mr-1"
+                owl={
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
+                    alt=""
+                    width={64}
+                    height={74}
+                    className="h-[74px] w-[64px] drop-shadow-[0_8px_10px_rgba(20,20,20,0.2)]"
+                  />
+                }
+              />
             </div>
           </div>
         </div>
         <div className="relative hidden shrink-0 sm:block">
-          <button
-            type="button"
-            onClick={() => setPicks(!picks)}
-            aria-expanded={picks}
-            aria-controls="mitra-picks"
-            className="mitra-bubble absolute -left-28 top-2 z-10 inline-flex items-center gap-1.5 rounded-2xl rounded-br-md bg-surface px-3.5 py-2 text-small font-semibold text-fg shadow-e2 ring-1 ring-border transition-colors duration-fast hover:bg-sun-soft"
-          >
-            Pick a card. <span aria-hidden="true">{picks ? '×' : '▾'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setPicks(!picks)}
-            aria-label="Mitra: pick a role"
-            className="block"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
-              alt="Mitra, the Auto Interview owl"
-              width={168}
-              height={198}
-              className="h-auto w-[132px] drop-shadow-[0_14px_16px_rgba(20,20,20,0.2)] transition-transform duration-base hover:-translate-y-1 md:w-[168px]"
-            />
-          </button>
-          <PickMenu id="mitra-picks" open={picks} onClose={closePicks} />
+          <MitraDeck
+            options={COURSES}
+            bubbleClass="-left-28 top-2"
+            owl={
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
+                alt="Mitra, the Auto Interview owl"
+                width={168}
+                height={198}
+                className="h-auto w-[132px] drop-shadow-[0_14px_16px_rgba(20,20,20,0.2)] md:w-[168px]"
+              />
+            }
+          />
         </div>
       </div>
 

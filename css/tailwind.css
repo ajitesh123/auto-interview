@@ -1088,3 +1088,102 @@ p.font-serif.text-display {
     0 1px 0 rgb(20 20 20 / 0.02),
     0 20px 36px -32px rgb(20 20 20 / 0.4);
 }
+
+/* ---------- Mitra deck: poke wiggle, sparkles, cards flying out of the owl (Dec 2026) ---------- */
+.mitra-card {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  transition:
+    transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms),
+    opacity 220ms ease-out var(--d, 0ms),
+    box-shadow 200ms ease-out;
+}
+.mitra-card[data-open] {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(var(--r));
+}
+.mitra-card[data-open]:hover,
+.mitra-card[data-open]:focus-visible {
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) - 6px)) scale(1.05) rotate(0deg);
+  transition-delay: 0ms;
+  z-index: 2;
+}
+@keyframes mitra-poke {
+  0% {
+    transform: rotate(0) translateY(0);
+  }
+  15% {
+    transform: rotate(-9deg) translateY(-6px) scale(1.04);
+  }
+  30% {
+    transform: rotate(8deg) translateY(-10px) scale(1.06);
+  }
+  45% {
+    transform: rotate(-6deg) translateY(-4px);
+  }
+  60% {
+    transform: rotate(5deg) translateY(0);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0) translateY(0);
+  }
+}
+.mitra-poke {
+  animation: mitra-poke 650ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  transform-origin: 50% 90%;
+}
+@keyframes mitra-spark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.2) rotate(90deg);
+  }
+}
+.mitra-spark {
+  opacity: 0;
+  animation: mitra-spark 700ms ease-out forwards;
+  text-shadow: 0 0 6px rgb(255 211 56 / 0.8);
+}
+@keyframes mitra-hint {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.mitra-hint {
+  display: inline-block;
+  color: #e0b300;
+  animation: mitra-hint 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mitra-card {
+    transition: opacity 150ms linear;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+  }
+  .mitra-card[data-open],
+  .mitra-card[data-open]:hover {
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+  }
+  .mitra-poke,
+  .mitra-spark,
+  .mitra-hint {
+    animation: none;
+  }
+  .mitra-spark {
+    display: none;
+  }
+}
