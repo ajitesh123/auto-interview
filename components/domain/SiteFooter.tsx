@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
-const LINK = 'inline-block py-1 text-caption leading-snug text-fg-2 transition-colors hover:text-fg'
+const LINK =
+  'inline-block py-1 text-small leading-snug text-fg-2 transition-colors hover:text-signal-strong'
 
 type FooterLink = { href: string; label: string }
 
@@ -101,32 +102,45 @@ export const COLUMNS: { title: string; links: FooterLink[] }[] = [
 /** The one site footer (Signal Paper). Used by DomainLayout, blog posts and blog lists. */
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-border py-16">
+    <footer className="border-t border-border bg-bg py-16">
       <div className="mx-auto max-w-[1280px] px-6">
-        <div className="mb-10 flex flex-col gap-4 border-b border-border pb-10 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-md">
-            <span className="mb-2 block text-sm font-medium text-fg">Auto Interview AI</span>
-            <p className="text-xs leading-relaxed text-fg-2">
-              Free interview prep: role guides, salary data, resume (CV) templates, Learn AI lessons
-              and a free AI mock interview.
-            </p>
-          </div>
+        {/* Lesson Cards footer band (Dec 2026): two coloured cards instead of a plain line */}
+        <div className="mb-12 grid gap-4 md:grid-cols-2">
+          <a
+            href="/free-mock-interview"
+            className="group flex flex-col justify-between gap-6 rounded-3xl bg-sun p-6 shadow-lift transition-transform duration-base hover:-translate-y-1 md:p-8"
+          >
+            <span className="text-caption font-semibold text-sun-ink">Free · in your browser</span>
+            <span className="text-h2 font-bold leading-tight tracking-[-0.03em] text-fg">
+              Practise out loud with an AI interviewer.
+            </span>
+            <span className="text-small font-semibold text-fg">Start a mock interview →</span>
+          </a>
           <a
             href="https://cal.com/ajitesh/30min"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-kicker text-fg transition hover:bg-muted"
+            className="group flex flex-col justify-between gap-6 rounded-3xl bg-signal p-6 text-white shadow-lift transition-transform duration-base hover:-translate-y-1 md:p-8"
           >
-            Book a team demo &rarr;
+            <span className="text-caption font-semibold text-white/80">For teams and colleges</span>
+            <span className="text-h2 font-bold leading-tight tracking-[-0.03em]">
+              See Tough Tongue AI in a free 30-minute demo.
+            </span>
+            <span className="text-small font-semibold">Book a demo →</span>
           </a>
+        </div>
+        <div className="mb-10 max-w-md">
+          <span className="mb-2 block text-body font-bold text-fg">Auto Interview AI</span>
+          <p className="text-small leading-relaxed text-fg-2">
+            Free interview prep: role guides, salary data, resume (CV) templates, Learn AI lessons
+            and a free AI mock interview.
+          </p>
         </div>
         <nav aria-label="Site directory">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-6">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <h2 className="mb-3 font-mono text-kicker uppercase tracking-[0.08em] text-fg">
-                  {col.title}
-                </h2>
+                <h2 className="mb-3 text-small font-bold text-fg">{col.title}</h2>
                 <ul className="flex flex-col gap-1">
                   {col.links.map((l) => (
                     <li key={l.href}>

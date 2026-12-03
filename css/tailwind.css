@@ -1328,3 +1328,11 @@ dl.grid > div.border.border-border.bg-surface dd.font-medium,
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+
+/* Small grey tags and chips get the warm Lesson Cards tint */
+span.rounded-full.bg-muted,
+span.rounded-md.bg-muted,
+span.rounded.bg-muted {
+  background: rgb(var(--sun-soft));
+  color: rgb(var(--fg));
+}
