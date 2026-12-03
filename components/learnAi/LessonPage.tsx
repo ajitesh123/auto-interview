@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import VideoCard from '@/components/videos/VideoCard'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
 import { RevealRoot } from '@/components/roleHub/JourneyClient'
@@ -512,26 +513,29 @@ export default function LessonPage({
                 <Section id="watch">
                   <SectionHead
                     id="watch-title"
-                    k={`${lesson.videos.length} video${lesson.videos.length > 1 ? 's' : ''} · plays here`}
+                    k={`Watch and learn · plays here`}
                     title="Watch"
                     sub="Hand-picked from the people who explain this best. The video loads only when you press play."
                   />
-                  <div className="grid gap-6 md:grid-cols-2">
-                    {lesson.videos.map((v) => (
-                      <figure key={v.youtubeId} data-reveal className="space-y-3">
-                        <YouTubeFacade id={v.youtubeId} title={v.title} start={v.start} />
-                        <figcaption>
-                          <div className="text-body font-semibold leading-snug text-fg">
-                            {v.title}
-                          </div>
-                          <div className="mt-1 text-caption text-fg-3">
-                            {v.channel}
-                            {v.minutes ? ` · ${v.minutes} min` : ''}
-                            {v.start ? ` · starts at ${fmtTime(v.start)}` : ''}
-                          </div>
-                          <p className="mt-2 text-small leading-relaxed text-fg-2">{v.why}</p>
-                        </figcaption>
-                      </figure>
+                  <div
+                    className={`grid gap-6 ${lesson.videos.length > 1 ? 'lg:grid-cols-2' : 'max-w-4xl'}`}
+                  >
+                    {lesson.videos.slice(0, 2).map((v, i) => (
+                      <VideoCard
+                        size="lg"
+                        key={v.youtubeId}
+                        tone={(['sun', 'blue', 'leaf', 'white'] as const)[i % 4]}
+                        v={{
+                          id: v.youtubeId,
+                          title: v.title,
+                          channel: v.start
+                            ? `${v.channel} · starts at ${fmtTime(v.start)}`
+                            : v.channel,
+                          why: v.why,
+                          start: v.start,
+                          minutes: v.minutes,
+                        }}
+                      />
                     ))}
                   </div>
                 </Section>

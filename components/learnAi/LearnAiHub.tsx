@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import VideoShelf from '@/components/videos/VideoShelf'
+import VideoCard from '@/components/videos/VideoCard'
 import DomainLayout from '@/components/domain/DomainLayout'
 import { RevealRoot } from '@/components/roleHub/JourneyClient'
 import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/roleHub/icons'
@@ -47,7 +47,8 @@ export const HUB_FAQS = [
 
 export default function LearnAiHub() {
   const hours = Math.round(TOTAL_MINUTES / 60)
-  const videos = topVideos(8)
+  // Rahul, Dec 3: one or two videos, shown big
+  const videos = topVideos(2)
   const voices = sourceVoices().slice(0, 9)
   const first = LESSONS[0]
   const url = `${SITE}/learn-ai`
@@ -249,36 +250,34 @@ export default function LearnAiHub() {
             <section aria-labelledby="videos-title" className="space-y-6">
               <header data-reveal className="max-w-2xl">
                 <div className={`${kicker} text-signal-strong`}>
-                  {videos.length} videos · play right here
+                  Watch and learn · plays right here
                 </div>
-                <h2 id="videos-title" className="mt-3 text-h2 font-semibold text-fg">
+                <h2 id="videos-title" className="mt-3 text-h2 font-bold text-fg">
                   Watch: the best free AI videos
                 </h2>
                 <p className="mt-2 text-body text-fg-2">
-                  Andrej Karpathy, 3Blue1Brown, Anthropic and others explain it better than anyone.
-                  Each video sits inside the lesson it belongs to.
+                  Start with these two from Andrej Karpathy. Each lesson has its own pick inside it.
                 </p>
               </header>
-              <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-                {videos.map((v) => (
-                  <figure key={v.youtubeId} data-reveal className="space-y-3">
-                    <YouTubeFacade id={v.youtubeId} title={v.title} start={v.start} />
-                    <figcaption>
-                      <div className="line-clamp-2 text-small font-semibold leading-snug text-fg">
-                        {v.title}
-                      </div>
-                      <div className="mt-1 text-caption text-fg-3">
-                        {v.channel}
-                        {v.minutes ? ` · ${v.minutes} min` : ''}
-                      </div>
-                      <Link
-                        href={`/learn-ai/${v.lesson.slug}`}
-                        className="mt-1 inline-flex min-h-9 items-center text-caption font-medium text-signal-strong underline-offset-4 hover:underline"
-                      >
-                        In lesson {v.lesson.order}: {v.lesson.title} →
-                      </Link>
-                    </figcaption>
-                  </figure>
+              <div className="grid gap-6 lg:grid-cols-2">
+                {videos.map((v, i) => (
+                  <VideoCard
+                    size="lg"
+                    key={v.youtubeId}
+                    tone={(['sun', 'blue', 'leaf', 'white'] as const)[i % 4]}
+                    v={{
+                      id: v.youtubeId,
+                      title: v.title,
+                      channel: v.channel,
+                      why: v.why ?? '',
+                      start: v.start,
+                      minutes: v.minutes,
+                      link: {
+                        href: `/learn-ai/${v.lesson.slug}`,
+                        label: `In lesson ${v.lesson.order}: ${v.lesson.title}`,
+                      },
+                    }}
+                  />
                 ))}
               </div>
             </section>
@@ -327,9 +326,6 @@ export default function LearnAiHub() {
               </div>
             </section>
           )}
-
-          {/* ---------- Videos: Karpathy, 3Blue1Brown ---------- */}
-          <VideoShelf shelf="learn-ai" />
 
           {/* ---------- FAQ ---------- */}
           <section aria-labelledby="faq-title" className="space-y-5">

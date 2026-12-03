@@ -47,7 +47,9 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
 - Verify every video with YouTube oEmbed (https://www.youtube.com/oembed?url=...&format=json) and copy
   the exact title and channel; record the check date. Prefer the original teacher (Karpathy,
   3Blue1Brown, real mock interviews by practitioners, our own Tough Tongue AI videos); no shorts, no
-  clickbait salary videos, max 6 per shelf. Players load only on click (youtube-nocookie).
+  clickbait salary videos. AT MOST ONE OR TWO videos per page, shown big (VideoCard size="lg"): we are
+  not a video library, we help someone crack the role (videos, resume, mock interview, pay, questions:
+  whatever the role needs). Players load only on click (youtube-nocookie).
 
 ## Header menu (approved by Rahul, Dec 3 2026)
 

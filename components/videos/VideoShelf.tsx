@@ -15,16 +15,15 @@ export default function VideoShelf({
   if (!s) return null
   return (
     <section aria-labelledby={`videos-${shelf}`} className={`not-prose ${className}`}>
-      <p className="text-small font-semibold text-signal-strong">
-        Watch and learn · {s.videos.length} videos we picked
-      </p>
+      <p className="text-small font-semibold text-signal-strong">Watch and learn</p>
       <h2 id={`videos-${shelf}`} className="mt-2 text-h2 font-bold leading-tight text-fg">
         {s.title}
       </h2>
       {s.intro && <p className="mt-2 max-w-[60ch] text-body text-fg-2">{s.intro}</p>}
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {s.videos.map((v, i) => (
-          <VideoCard key={v.id} v={v} tone={TONES[i % TONES.length]} />
+      {/* One or two videos, big: a proper player, not a thumbnail wall */}
+      <div className={`mt-6 grid gap-6 ${s.videos.length > 1 ? 'lg:grid-cols-2' : 'max-w-4xl'}`}>
+        {s.videos.slice(0, 2).map((v, i) => (
+          <VideoCard key={v.id} v={v} tone={TONES[i % TONES.length]} size="lg" />
         ))}
       </div>
       <p className="mt-4 text-caption text-fg-3">
