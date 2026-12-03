@@ -34,6 +34,12 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   visuals per post (a LessonCards summary near the top, one Figure on the key numbers, one
   QuickCheck), bump `lastmod`, keep headings and FAQ text intact.
 
+## Header menu (approved by Rahul, Dec 3 2026)
+
+- Five groups in components/domain/GlassNav.tsx: Roles · Interview prep · Resume · Learn · For teams,
+  plus About and the blue "Free mock interview" button. New role hubs and tools go into the right
+  group. Removing items or groups still needs Rahul's OK.
+
 ## Role pages
 
 - Role hub hero: "Guess the pay" card when pay data exists (components/lessonCards/payBands.ts),
