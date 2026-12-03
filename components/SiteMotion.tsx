@@ -1,0 +1,83 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+import { useEffect } from 'react'
+
+/**
+ * Motion on every page (Rahul, Dec 3 2026: "every page should look good with animation").
+ * As the reader scrolls, section headings, cards, charts, tables and FAQs rise softly into place;
+ * cards in a grid follow one another. Content is always in the HTML and visible without JS:
+ * this only adds the `lcm` class to <html> when the browser can animate, and never under
+ * prefers-reduced-motion. Anything already on screen at load is shown at once (no flash).
+ * Pages with their own reveal (role hubs, Learn AI, PG course use [data-reveal]) are left alone.
+ */
+const TARGETS = [
+  'main h2',
+  'main .grid > *',
+  'main details',
+  'main figure',
+  'main table',
+  'main dl',
+  'main ol > li.list-none',
+  'main .not-prose',
+  'main blockquote',
+].join(',')
+
+export default function SiteMotion() {
+  const path = usePathname()
+
+  useEffect(() => {
+    let reduce = false
+    try {
+      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    } catch {
+      reduce = true
+    }
+    if (reduce || typeof IntersectionObserver === 'undefined') return
+    const root = document.documentElement
+    let io: IntersectionObserver | null = null
+    const t = window.setTimeout(() => {
+      const vh = window.innerHeight
+      const els = Array.from(document.querySelectorAll<HTMLElement>(TARGETS))
+        .filter(
+          (el) =>
+            !el.closest('[data-reveal], header, nav, footer, [data-lcm-skip]') &&
+            !el.hasAttribute('data-lcm')
+        )
+        .slice(0, 600)
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('lcm-in')
+              io?.unobserve(e.target)
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      )
+      for (const el of els) {
+        const r = el.getBoundingClientRect()
+        el.setAttribute('data-lcm', '')
+        if (r.top < vh && r.bottom > 0) {
+          el.classList.add('lcm-in')
+          continue
+        }
+        // cards in a grid come in one after another
+        const parent = el.parentElement
+        if (parent?.classList.contains('grid')) {
+          const i = Array.prototype.indexOf.call(parent.children, el)
+          el.style.transitionDelay = `${(i % 6) * 70}ms`
+        }
+        io.observe(el)
+      }
+      root.classList.add('lcm')
+    }, 60)
+    return () => {
+      window.clearTimeout(t)
+      io?.disconnect()
+    }
+  }, [path])
+
+  return null
+}

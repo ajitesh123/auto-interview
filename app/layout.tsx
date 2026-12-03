@@ -9,6 +9,7 @@ import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import SectionContainer from '@/components/SectionContainer'
 import MitraBuddy from '@/components/mitra/MitraBuddy'
+import SiteMotion from '@/components/SiteMotion'
 import siteMetadata from '@/data/siteMetadata'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import { ThemeProviders } from './theme-providers'
@@ -366,6 +367,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             )}
           </SectionContainer>
           <MitraBuddy />
+          <SiteMotion />
           {process.env.NODE_ENV === 'production' && <VercelAnalytics />}
         </ThemeProviders>
       </body>

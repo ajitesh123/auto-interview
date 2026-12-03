@@ -1367,3 +1367,30 @@ span.rounded.bg-muted {
 .grid > li > a.border.border-border.bg-surface span.rounded-full.bg-muted {
   background: rgb(255 255 255 / 0.85);
 }
+
+/* ---------- Motion on every page (components/SiteMotion.tsx) ---------- */
+html.lcm [data-lcm]:not(.lcm-in) {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+}
+html.lcm [data-lcm] {
+  transition:
+    opacity 460ms ease-out,
+    transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.lcm h2[data-lcm]:not(.lcm-in) {
+  transform: translateY(14px);
+}
+@media print {
+  html.lcm [data-lcm] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.lcm [data-lcm] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
