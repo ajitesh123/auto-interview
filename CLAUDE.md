@@ -64,6 +64,8 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
 
 ## Never
 
-- Apollo data anywhere on the site. API keys in code (the repo is public). Third-party PDFs.
+- Apollo tools that spend credits (Rahul, Dec 3: Apollo may be used, free search tools only:
+  apollo_mixed_people_api_search and apollo_organizations_lookup; zero credits, ever).
+- API keys in code (the repo is public). Third-party PDFs.
   Harvard affiliation claims. Removing nav items or deleting/redirecting pages with traffic
   without Rahul's OK. Committing `app/tag-data.json` or `tsconfig.tsbuildinfo`.
