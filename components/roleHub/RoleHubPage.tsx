@@ -102,15 +102,15 @@ function Chapter({
       {next && (
         <a
           href={`#${next.id}`}
-          className="group mt-12 flex items-center justify-between gap-4 rounded-3xl bg-surface px-6 py-5 shadow-lift ring-1 ring-border transition-transform duration-base ease-out hover:-translate-y-1"
+          className="group mt-12 flex items-center justify-between gap-4 rounded-3xl bg-signal px-6 py-5 text-white shadow-lift transition-transform duration-base ease-out hover:-translate-y-1"
         >
           <span className="min-w-0">
-            <span className="block font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <span className="block text-small font-semibold text-white/80">
               Up next · Step {next.n} · {next.meta}
             </span>
-            <span className="mt-1 block text-h4 font-semibold text-fg">{next.label}</span>
+            <span className="mt-1 block text-h3 font-bold">{next.label}</span>
           </span>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-signal text-white transition-transform duration-fast group-hover:translate-x-0.5">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-signal-strong transition-transform duration-fast group-hover:translate-x-0.5">
             <ArrowRightIcon />
           </span>
         </a>

@@ -754,18 +754,18 @@ export default function LessonPage({
                 {next && (
                   <Link
                     href={`${base}/${next.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-surface px-5 py-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2 md:px-6"
+                    className="group flex items-center justify-between gap-4 rounded-3xl bg-signal px-5 py-5 text-white shadow-lift transition-transform duration-base hover:-translate-y-1 md:px-6"
                   >
                     <span className="min-w-0">
-                      <span className={`${kicker} block text-fg-3`}>
+                      <span className="block text-small font-semibold text-white/80">
                         Up next · Lesson {next.order} · {next.minutes} min
                       </span>
-                      <span className="mt-1 block text-h3 font-semibold text-fg">{next.title}</span>
-                      <span className="mt-1 line-clamp-2 max-w-[68ch] text-small text-fg-2">
+                      <span className="mt-1 block text-h3 font-bold">{next.title}</span>
+                      <span className="mt-1 line-clamp-2 max-w-[68ch] text-small text-white/85">
                         {next.tldr}
                       </span>
                     </span>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-ink-fg transition-transform duration-fast group-hover:translate-x-0.5">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-signal-strong transition-transform duration-fast group-hover:translate-x-0.5">
                       <ArrowRightIcon />
                     </span>
                   </Link>
