@@ -14,6 +14,8 @@ export interface DeckOption {
   tag?: string
   href: string
   tone: 'sun' | 'blue' | 'leaf' | 'white'
+  /** short title for the small boxes */
+  short?: string
 }
 
 const TONE = {
@@ -54,6 +56,8 @@ export default function MitraDeck({
   fan: fanProp,
   onOpenChange,
   openSignal = 0,
+  compact = false,
+  back,
 }: {
   options: DeckOption[]
   owl: ReactNode
@@ -67,6 +71,10 @@ export default function MitraDeck({
   onOpenChange?: (open: boolean) => void
   /** bump to open the deck from outside (e.g. clicking a speech bubble) */
   openSignal?: number
+  /** small boxes (title only) for the corner Mitra */
+  compact?: boolean
+  /** where the round "back" button sits (px from the owl's centre) */
+  back?: { x: number; y: number }
 }) {
   const [open, setOpen] = useState(false)
   const [poke, setPoke] = useState(0)
@@ -127,6 +135,16 @@ export default function MitraDeck({
         <span key={poke} className={`block ${poke ? 'mitra-poke' : ''}`}>
           {owl}
         </span>
+        {/* the happy moment after the wiggle: a "Hoo-hoo!" and a burst of sparkles */}
+        {poke > 0 && open && (
+          <span
+            key={`h${poke}`}
+            aria-hidden="true"
+            className="mitra-hoo pointer-events-none absolute -top-7 left-1/2 whitespace-nowrap rounded-full bg-sun px-2.5 py-1 text-caption font-bold text-fg shadow-e2"
+          >
+            Hoo-hoo!
+          </span>
+        )}
         {/* sparkles on every poke */}
         {poke > 0 && (
           <span
@@ -142,7 +160,7 @@ export default function MitraDeck({
                   {
                     '--sx': `${x}px`,
                     '--sy': `${y}px`,
-                    animationDelay: `${i * 35}ms`,
+                    animationDelay: `${420 + i * 35}ms`,
                   } as React.CSSProperties
                 }
               >
@@ -167,38 +185,76 @@ export default function MitraDeck({
               target={o.href.startsWith('http') ? '_blank' : undefined}
               rel={o.href.startsWith('http') ? 'noopener noreferrer' : undefined}
               tabIndex={open ? 0 : -1}
-              className={`mitra-card absolute flex h-[116px] w-[188px] flex-col justify-between rounded-2xl p-3.5 shadow-e3 ${TONE[o.tone]} ${narrow ? '!h-[100px] !w-[158px] !p-3' : ''}`}
+              className={`mitra-card absolute flex flex-col justify-between shadow-e3 ${TONE[o.tone]} ${
+                compact
+                  ? 'h-[54px] w-[128px] rounded-xl px-3 py-2'
+                  : narrow
+                    ? 'h-[100px] w-[158px] rounded-2xl p-3'
+                    : 'h-[116px] w-[188px] rounded-2xl p-3.5'
+              }`}
               style={
                 {
                   '--x': `${p.x}px`,
                   '--y': `${p.y}px`,
                   '--r': `${p.r}deg`,
-                  '--d': `${open ? i * 70 : (options.length - 1 - i) * 40}ms`,
+                  // cards come out after the wiggle and the happy hop
+                  '--d': `${open ? 560 + i * 80 : (options.length - 1 - i) * 40}ms`,
                 } as React.CSSProperties
               }
               data-open={open || undefined}
             >
-              <span>
-                {o.tag && (
-                  <span
-                    className={`block text-[11px] font-semibold uppercase tracking-[0.06em] ${o.tone === 'blue' ? 'text-white/75' : 'text-fg-3'}`}
-                  >
-                    {o.tag}
-                  </span>
-                )}
-                <span className="mt-0.5 block text-body font-bold leading-tight">{o.title}</span>
-              </span>
-              <span
-                className={`flex items-end justify-between gap-2 text-caption leading-snug ${o.tone === 'blue' ? 'text-white/85' : 'text-fg-2'}`}
-              >
-                {o.sub}
-                <span aria-hidden="true" className="font-bold">
-                  →
+              {compact ? (
+                <span className="flex h-full items-center justify-between gap-1.5 text-small font-bold leading-tight">
+                  {o.short ?? o.title}
+                  <span aria-hidden="true">→</span>
                 </span>
-              </span>
+              ) : (
+                <>
+                  <span>
+                    {o.tag && (
+                      <span
+                        className={`block text-[11px] font-semibold uppercase tracking-[0.06em] ${o.tone === 'blue' ? 'text-white/75' : 'text-fg-3'}`}
+                      >
+                        {o.tag}
+                      </span>
+                    )}
+                    <span className="mt-0.5 block text-body font-bold leading-tight">
+                      {o.title}
+                    </span>
+                  </span>
+                  <span
+                    className={`flex items-end justify-between gap-2 text-caption leading-snug ${o.tone === 'blue' ? 'text-white/85' : 'text-fg-2'}`}
+                  >
+                    {o.sub}
+                    <span aria-hidden="true" className="font-bold">
+                      →
+                    </span>
+                  </span>
+                </>
+              )}
             </a>
           )
         })}
+        {back && (
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            tabIndex={open ? 0 : -1}
+            aria-label="Put the cards back"
+            className="mitra-card absolute flex h-10 w-10 items-center justify-center rounded-full bg-fg text-body font-bold text-white shadow-e3"
+            style={
+              {
+                '--x': `${back.x}px`,
+                '--y': `${back.y}px`,
+                '--r': '0deg',
+                '--d': `${open ? 560 + options.length * 80 : 0}ms`,
+              } as React.CSSProperties
+            }
+            data-open={open || undefined}
+          >
+            ×
+          </button>
+        )}
       </div>
     </div>
   )

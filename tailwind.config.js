@@ -28,7 +28,8 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-sans)', 'Outfit', ...fontFamily.sans],
         display: ['var(--font-sans)', 'Outfit', ...fontFamily.sans],
-        mono: ['JetBrains Mono', 'var(--font-jetbrains-mono)', ...fontFamily.mono],
+        // Lesson Cards (Dec 2026): one typeface everywhere. Code blocks keep a real monospace (css).
+        mono: ['var(--font-sans)', 'Outfit', ...fontFamily.sans],
         inter: ['var(--font-sans)', 'Outfit', 'sans-serif'],
         'instrument-serif': ['var(--font-sans)', 'Outfit', 'sans-serif'],
         // Lesson Cards: no serif any more; "font-serif" headings render in Outfit too
@@ -191,8 +192,9 @@ module.exports = {
         button: '9999px',
         pill: '9999px',
         // Lesson Cards: rounder, friendlier cards everywhere
-        xl: '1rem',
-        '2xl': '1.25rem',
+        lg: '0.875rem',
+        xl: '1.25rem',
+        '2xl': '1.5rem',
         '3xl': '1.75rem',
       },
       boxShadow: {

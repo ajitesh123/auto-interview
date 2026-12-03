@@ -982,6 +982,11 @@ p.font-serif.text-display {
 
 /* Lesson Cards labels (Dec 2026): the old mono all-caps kickers become friendly sentence-case
    labels everywhere, in one rule, so every page reads the same. */
+.font-mono.uppercase,
+.uppercase[class*='tracking-[0.08em]'],
+.uppercase[class*='tracking-[0.06em]'],
+.uppercase[class*='tracking-[0.1em]'],
+.uppercase[class*='tracking-wide'],
 .font-mono.uppercase.text-kicker {
   font-family: var(--font-display);
   text-transform: none;
@@ -1109,30 +1114,47 @@ p.font-serif.text-display {
   z-index: 2;
 }
 @keyframes mitra-poke {
+  /* wiggle */
   0% {
-    transform: rotate(0) translateY(0);
+    transform: rotate(0) translateY(0) scale(1);
   }
-  15% {
-    transform: rotate(-9deg) translateY(-6px) scale(1.04);
+  8% {
+    transform: rotate(-10deg) translateY(-3px);
   }
-  30% {
-    transform: rotate(8deg) translateY(-10px) scale(1.06);
+  16% {
+    transform: rotate(9deg) translateY(-5px);
   }
-  45% {
-    transform: rotate(-6deg) translateY(-4px);
+  24% {
+    transform: rotate(-7deg) translateY(-3px);
   }
-  60% {
-    transform: rotate(5deg) translateY(0);
+  32% {
+    transform: rotate(6deg);
   }
-  75% {
-    transform: rotate(-2deg);
+  40% {
+    transform: rotate(-3deg);
+  }
+  46% {
+    transform: rotate(0) scale(1);
+  }
+  /* happy hop: squash, jump, land */
+  54% {
+    transform: scale(1.08, 0.9) translateY(4px);
+  }
+  68% {
+    transform: scale(0.94, 1.08) translateY(-16px);
+  }
+  80% {
+    transform: scale(1.04, 0.96) translateY(0);
+  }
+  90% {
+    transform: scale(0.99, 1.01);
   }
   100% {
-    transform: rotate(0) translateY(0);
+    transform: rotate(0) translateY(0) scale(1);
   }
 }
 .mitra-poke {
-  animation: mitra-poke 650ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  animation: mitra-poke 900ms ease-in-out;
   transform-origin: 50% 90%;
 }
 @keyframes mitra-spark {
@@ -1152,6 +1174,32 @@ p.font-serif.text-display {
   opacity: 0;
   animation: mitra-spark 700ms ease-out forwards;
   text-shadow: 0 0 6px rgb(255 211 56 / 0.8);
+}
+@keyframes mitra-hoo {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.5);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1.12);
+  }
+  65% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.95);
+  }
+}
+.mitra-hoo {
+  opacity: 0;
+  animation: mitra-hoo 1500ms ease-out forwards;
+  z-index: 31;
 }
 @keyframes mitra-hint {
   0%,
@@ -1180,10 +1228,103 @@ p.font-serif.text-display {
   }
   .mitra-poke,
   .mitra-spark,
+  .mitra-hoo,
   .mitra-hint {
     animation: none;
   }
   .mitra-spark {
     display: none;
   }
+}
+
+/* ---------- Lesson Cards, sitewide system pass (Dec 3 2026: "every page, every box") ---------- */
+/* Code keeps a real monospace; everything else is Outfit (font-mono maps to Outfit in tailwind). */
+pre,
+code,
+kbd,
+samp,
+.prose pre,
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+/* Headings read bold and tight, like the board */
+h2.font-semibold,
+h2.font-medium,
+h3.font-semibold,
+h3.font-medium {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h2.text-h2 {
+  letter-spacing: -0.03em;
+}
+/* Hairline boxes lift on hover when they are links */
+a.border.border-border.bg-surface,
+a.card-interactive {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 200ms ease-out,
+    border-color 120ms ease-out;
+}
+a.border.border-border.bg-surface:hover,
+a.card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 40px -28px rgb(20 20 20 / 0.45);
+}
+/* Accordions (Q&A, FAQ): white cards that turn into a warm card when open */
+details.border.border-border {
+  transition:
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+details.border.border-border[open] {
+  border-color: rgb(var(--sun) / 0.55);
+  box-shadow: 0 24px 40px -32px rgb(20 20 20 / 0.45);
+}
+details.border.border-border > summary:hover {
+  background: rgb(var(--sun-soft) / 0.5);
+}
+/* Table heads: warm, bold */
+thead.bg-muted,
+thead tr.bg-muted {
+  background: rgb(var(--sun-soft));
+}
+thead.bg-muted th,
+thead tr.bg-muted th {
+  color: rgb(var(--fg));
+  font-weight: 700;
+}
+/* Stat tiles: any grid of bordered white tiles inside a <dl> becomes a row of coloured lesson
+   cards (sun, blue tint, leaf, white), with bold numbers. One rule, every page. */
+dl.grid > div.border.border-border.bg-surface,
+.lc-tiles > div.border.border-border.bg-surface {
+  border-color: transparent;
+  box-shadow: 0 20px 36px -32px rgb(20 20 20 / 0.4);
+}
+dl.grid > div.border.border-border.bg-surface:nth-child(4n + 1),
+.lc-tiles > div.border.border-border.bg-surface:nth-child(4n + 1) {
+  background: rgb(var(--sun-soft));
+}
+dl.grid > div.border.border-border.bg-surface:nth-child(4n + 2),
+.lc-tiles > div.border.border-border.bg-surface:nth-child(4n + 2) {
+  background: rgb(var(--signal-tint, 238 241 255));
+}
+dl.grid > div.border.border-border.bg-surface:nth-child(4n + 3),
+.lc-tiles > div.border.border-border.bg-surface:nth-child(4n + 3) {
+  background: rgb(var(--leaf-soft, 234 247 238));
+}
+dl.grid > div.border.border-border.bg-surface:nth-child(4n),
+.lc-tiles > div.border.border-border.bg-surface:nth-child(4n) {
+  background: rgb(var(--surface));
+  border-color: rgb(var(--border));
+}
+dl.grid > div.border.border-border.bg-surface dd.font-semibold,
+.lc-tiles > div.border.border-border.bg-surface dd.font-semibold,
+dl.grid > div.border.border-border.bg-surface dd.font-medium,
+.lc-tiles > div.border.border-border.bg-surface dd.font-medium {
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }

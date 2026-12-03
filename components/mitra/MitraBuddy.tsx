@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import MitraDeck, { type DeckOption } from './MitraDeck'
 import { AIPM_COURSE, COMMS_COURSE, CONSULTING_COURSE, DEMO_URL, FDE_COURSE } from './courses'
 
@@ -27,6 +27,7 @@ const STICKY_BAR = [
 const MOCK: DeckOption = {
   tag: 'Free · 10 minutes',
   title: 'Mock interview',
+  short: 'Mock interview',
   sub: 'Answer out loud, get feedback',
   href: '/free-mock-interview',
   tone: 'blue',
@@ -34,6 +35,7 @@ const MOCK: DeckOption = {
 const ROLES: DeckOption = {
   tag: 'On this site',
   title: 'Role guides',
+  short: 'Role guides',
   sub: 'Questions, pay and prep by role',
   href: '/#roles',
   tone: 'leaf',
@@ -41,6 +43,7 @@ const ROLES: DeckOption = {
 const DEMO: DeckOption = {
   tag: 'Tough Tongue AI',
   title: 'Free demo',
+  short: 'Free demo',
   sub: '30 minutes with the team',
   href: DEMO_URL,
   tone: 'white',
@@ -65,79 +68,31 @@ function cardsFor(path: string): DeckOption[] {
   return [first, MOCK, ROLES, last]
 }
 
-function lineFor(path: string): string {
-  if (/\/salary/.test(path)) return 'Want this job? I have cards for that.'
-  if (path.startsWith('/learn-ai')) return 'Learnt something? Poke me to practise it.'
-  if (path.startsWith('/blog')) return 'Poke me. I have a few cards for you.'
-  if (/(questions|interview|tell-me|why-should|star-method|guesstimate)/.test(path))
-    return 'Ready to say it out loud? Poke me.'
-  if (/(cv|resume|cover-letter|linkedin|referral)/.test(path))
-    return 'CV done? Poke me for what’s next.'
-  return 'Hi, I’m Mitra. Poke me!'
-}
-
-// Cards fan up and to the left of the corner owl.
-const FAN_WIDE = [
-  { x: -46, y: -150, r: 3 },
-  { x: -248, y: -142, r: -3 },
-  { x: -46, y: -284, r: -2 },
-  { x: -248, y: -276, r: 4 },
+// Four small boxes around the corner owl, plus a round "back" button (Rahul, Dec 3 2026)
+const FAN = [
+  { x: -28, y: -196, r: 3 },
+  { x: -158, y: -146, r: -3 },
+  { x: -204, y: -76, r: 2 },
+  { x: -150, y: -6, r: -2 },
 ]
-const FAN_NARROW = [
-  { x: -62, y: -132, r: 3 },
-  { x: -228, y: -126, r: -3 },
-  { x: -62, y: -246, r: -2 },
-  { x: -228, y: -240, r: 4 },
-]
+const BACK = { x: -74, y: -92 }
 
 export default function MitraBuddy() {
   const path = usePathname() || '/'
-  const [shown, setShown] = useState(false)
-  const [talk, setTalk] = useState(false)
+  // Always visible (Rahul: "it should be seen every time"). The small animated loop loads once the
+  // page is idle; until then the 7 KB still shows.
   const [animate, setAnimate] = useState(false)
-  const [narrow, setNarrow] = useState(false)
-  const [open, setOpen] = useState(false)
-  const [signal, setSignal] = useState(0)
-  const onOpenChange = useCallback((o: boolean) => {
-    setOpen(o)
-    if (o) setTalk(false)
-  }, [])
-
   useEffect(() => {
-    setShown(false)
-    setTalk(false)
-    let dismissed = false
-    try {
-      dismissed = sessionStorage.getItem('mitra-quiet') === '1'
-    } catch {
-      dismissed = false
-    }
     let reduce = false
     try {
       reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      setNarrow(window.matchMedia('(max-width: 639px)').matches)
     } catch {
       reduce = false
     }
-    const show = () => {
-      setShown(true)
-      if (!reduce) setAnimate(true)
-      if (!dismissed) {
-        setTalk(true)
-        window.setTimeout(() => setTalk(false), 9000)
-      }
-      window.removeEventListener('scroll', onScroll)
-    }
-    const onScroll = () => {
-      if (window.scrollY > Math.min(900, window.innerHeight * 0.6)) show()
-    }
-    const t = window.setTimeout(show, 7000)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.clearTimeout(t)
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [path])
+    if (reduce) return
+    const t = window.setTimeout(() => setAnimate(true), 2500)
+    return () => window.clearTimeout(t)
+  }, [])
 
   if (path === '/' || HIDE_ON.some((p) => path.startsWith(p))) return null
   const isBlog = path.startsWith('/blog/')
@@ -148,60 +103,19 @@ export default function MitraBuddy() {
       ? 'bottom-20 lg:bottom-5'
       : 'bottom-3 sm:bottom-5'
 
-  const quiet = () => {
-    setTalk(false)
-    try {
-      sessionStorage.setItem('mitra-quiet', '1')
-    } catch {
-      /* private mode: just hide for now */
-    }
-  }
-
   return (
-    <div
-      className={`pointer-events-none fixed right-3 z-40 flex items-end gap-2 transition-[opacity,transform] duration-slow ease-out sm:right-5 print:hidden ${bottom} ${
-        shown ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-      }`}
-      aria-hidden={!shown}
-    >
-      {talk && !open && (
-        <div className="mitra-bubble pointer-events-auto relative mb-9 max-w-[200px] rounded-2xl rounded-br-md bg-surface px-3.5 py-2.5 text-small font-medium leading-snug text-fg shadow-lift ring-1 ring-border sm:max-w-[230px]">
-          <button
-            type="button"
-            onClick={() => setSignal((n) => n + 1)}
-            className="text-left hover:text-signal-strong"
-          >
-            {lineFor(path)}{' '}
-            <span aria-hidden="true" className="mitra-hint">
-              ✦
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={quiet}
-            aria-label="Hide Mitra’s message"
-            className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-surface text-[13px] leading-none text-fg-3 shadow-e1 ring-1 ring-border hover:text-fg"
-          >
-            ×
-          </button>
-        </div>
-      )}
+    <div className={`pointer-events-none fixed right-3 z-40 sm:right-5 print:hidden ${bottom}`}>
       <div className="pointer-events-auto">
         <MitraDeck
           label={null}
-          narrow={narrow}
-          fan={narrow ? FAN_NARROW : FAN_WIDE}
+          compact
+          fan={FAN}
+          back={BACK}
           options={cardsFor(path)}
-          onOpenChange={onOpenChange}
-          openSignal={signal}
           owl={
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={
-                animate && shown
-                  ? '/static/mitra/stand-sm.webp'
-                  : '/static/mitra/stand-sm-still.webp'
-              }
+              src={animate ? '/static/mitra/stand-sm.webp' : '/static/mitra/stand-sm-still.webp'}
               alt=""
               width={64}
               height={74}

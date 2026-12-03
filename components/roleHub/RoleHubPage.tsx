@@ -695,13 +695,11 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
               next={nextOf('pay')}
             >
               {medians.length > 1 && (
-                <div data-reveal className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                <div data-reveal className="lc-tiles grid grid-cols-2 gap-3 md:grid-cols-4">
                   {medians.map(({ t, m }) => (
                     <div key={t.region} className="rounded-xl border border-border bg-surface p-4">
                       <div className="text-caption text-fg-3">{tabLabel(t)} median</div>
-                      <div className="mt-1 font-mono text-h3 font-semibold tabular-nums text-fg">
-                        {m!.value}
-                      </div>
+                      <div className="mt-1 text-h3 font-bold tabular-nums text-fg">{m!.value}</div>
                       <div className="mt-0.5 text-caption text-fg-3">{t.sourceLabel}</div>
                     </div>
                   ))}
