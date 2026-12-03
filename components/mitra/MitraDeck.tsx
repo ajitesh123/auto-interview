@@ -51,18 +51,36 @@ export default function MitraDeck({
   label = 'Pick a card.',
   narrow = false,
   bubbleClass = '',
+  fan: fanProp,
+  onOpenChange,
+  openSignal = 0,
 }: {
   options: DeckOption[]
   owl: ReactNode
-  label?: string
-  /** compact 2×2 layout above the owl (phones) */
+  /** text of the "Pick a card." bubble; null hides the bubble */
+  label?: string | null
+  /** compact cards (phones) */
   narrow?: boolean
   bubbleClass?: string
+  /** custom card positions (px from the owl's centre) */
+  fan?: { x: number; y: number; r: number }[]
+  onOpenChange?: (open: boolean) => void
+  /** bump to open the deck from outside (e.g. clicking a speech bubble) */
+  openSignal?: number
 }) {
   const [open, setOpen] = useState(false)
   const [poke, setPoke] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
-  const fan = narrow ? FAN_NARROW : FAN_WIDE
+  const fan = fanProp ?? (narrow ? FAN_NARROW : FAN_WIDE)
+
+  useEffect(() => {
+    onOpenChange?.(open)
+  }, [open, onOpenChange])
+  useEffect(() => {
+    if (!openSignal) return
+    setOpen(true)
+    setPoke((p) => p + 1)
+  }, [openSignal])
 
   const toggle = useCallback(() => {
     setOpen((o) => !o)
@@ -85,7 +103,7 @@ export default function MitraDeck({
 
   return (
     <div ref={ref} className="mitra-deck relative">
-      {!open && (
+      {!open && label && (
         <button
           type="button"
           onClick={toggle}

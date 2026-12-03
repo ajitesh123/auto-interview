@@ -9,6 +9,9 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   leaf #2FA45B, Outfit font, big rounded cards (rounded-3xl, shadow-lift). No dark pages.
 - Less text up top. Every page opens with something to do (a card, a guess, a tool), then the reading.
 - Mitra the owl: small, once per page, bottom-right (components/mitra/MitraBuddy.tsx). Never add more.
+  Poking him (components/mitra/MitraDeck.tsx) makes him wiggle and deal 4 cards. Homepage: the 4 AI
+  coach courses (components/mitra/courses.ts). Other pages: one card that fits the page (that role's
+  course, or the demo on blog posts), free mock interview, role guides, free demo.
 - Logo stays as is.
 
 ## Blog posts
@@ -34,7 +37,7 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
 ## Role pages
 
 - Role hub hero: "Guess the pay" card when pay data exists (components/lessonCards/payBands.ts),
-  then the practice deck. Homepage "Pick a card." opens FDE, AI PM, Chief of Staff, AI Engineer.
+  then the practice deck.
 
 ## Never
 

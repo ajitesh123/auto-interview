@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import MitraDeck, { type DeckOption } from '@/components/mitra/MitraDeck'
+import MitraDeck from '@/components/mitra/MitraDeck'
+import { COURSES } from '@/components/mitra/courses'
 
 /**
  * Homepage hero, the "Lesson Cards + Mitra" board Rahul approved (Dec 3, 2026): a huge headline,
@@ -260,38 +261,6 @@ function GuessCard() {
     </div>
   )
 }
-
-// Rahul, Dec 3 2026: Mitra's cards go to the four AI coach courses on Tough Tongue AI.
-const COURSES: DeckOption[] = [
-  {
-    tag: 'AI coach course',
-    title: 'AI PM prep',
-    sub: 'Product sense, AI, metrics',
-    href: 'https://app.toughtongueai.com/collections/pm-interview-prep-ai-coach-edition-6777ff4b305e81f4d9832fee/',
-    tone: 'blue',
-  },
-  {
-    tag: 'AI coach course',
-    title: 'FDE prep',
-    sub: 'Forward Deployed Engineer',
-    href: 'https://app.toughtongueai.com/collections/fde-interview-prep-ai-coach-edition-6ae9df2524bf67e8b0108029/',
-    tone: 'leaf',
-  },
-  {
-    tag: 'AI coach course',
-    title: 'Consulting cases',
-    sub: 'MBB-style case interviews',
-    href: 'https://app.toughtongueai.com/collections/mbb-case-interview-prep-ai-coach-edition-6a92ab0cc13be34d5b4d9375/',
-    tone: 'sun',
-  },
-  {
-    tag: 'AI coach course',
-    title: 'Communication',
-    sub: 'Speaking and networking',
-    href: 'https://app.toughtongueai.com/collections/speaking-skills-public-speaking-small-talk-networking-67c2b2822ce9440ea06732ee/',
-    tone: 'white',
-  },
-]
 
 export type RailRole = {
   slug: string

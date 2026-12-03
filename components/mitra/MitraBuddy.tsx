@@ -1,19 +1,18 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import MitraDeck, { type DeckOption } from './MitraDeck'
+import { AIPM_COURSE, COMMS_COURSE, CONSULTING_COURSE, DEMO_URL, FDE_COURSE } from './courses'
 
 /**
- * Mitra, the site's owl buddy (Rahul, Dec 3 2026: "small avatar looks pretty cool... once on
- * every page, bottom right, not big"). One small owl in the bottom-right corner that appears
- * after the reader has engaged (scrolled a bit or spent a few seconds), says one short line
- * that fits the page, and takes them to the free mock interview on Tough Tongue AI.
- *
- * - Not a pop-up: it never covers content, never blocks, and the line can be dismissed.
- * - Light: a 7 KB still first; the animated loop (about 170 KB) loads only once it is shown,
- *   and never under prefers-reduced-motion.
- * - Dismissing hides the line for the session; the owl stays as a small button.
+ * Mitra, the site's owl buddy. Small, once per page, bottom-right (Rahul, Dec 3 2026).
+ * Poke him and he wiggles and deals four cards (Rahul picked these, Dec 3):
+ *   1. one card that fits the page (that role's AI coach course, or a demo on blog posts)
+ *   2. a free mock interview  3. the role guides  4. a free demo
+ * After the reader has scrolled a bit or spent a few seconds, he says one short line; the line
+ * can be closed for the session. Never covers content, never blocks.
+ * The homepage has its own big Mitra in the hero, so there is no floating one there.
  */
 
 const HIDE_ON = ['/free-mock-interview', '/certificate', '/design']
@@ -25,26 +24,84 @@ const STICKY_BAR = [
   '/guesstimate-practice',
 ]
 
-function lineFor(path: string): string {
-  if (path === '/') return 'Hi, I’m Mitra. Want to practise an interview out loud?'
-  if (/\/salary/.test(path)) return 'Want this job? Rehearse the interview first.'
-  if (path.startsWith('/learn-ai'))
-    return 'Can you explain this out loud? Try it in a mock interview.'
-  if (path.startsWith('/paul-graham')) return 'Pitch it out loud. I’ll play the interviewer.'
-  if (/(questions|interview|tell-me|why-should|star-method|guesstimate)/.test(path))
-    return 'Ready? Answer these out loud with an AI interviewer.'
-  if (/(cv|resume|cover-letter|linkedin|referral)/.test(path))
-    return 'CV done? Next, practise the interview.'
-  return 'Practise this interview out loud. It’s free.'
+const MOCK: DeckOption = {
+  tag: 'Free · 10 minutes',
+  title: 'Mock interview',
+  sub: 'Answer out loud, get feedback',
+  href: '/free-mock-interview',
+  tone: 'blue',
+}
+const ROLES: DeckOption = {
+  tag: 'On this site',
+  title: 'Role guides',
+  sub: 'Questions, pay and prep by role',
+  href: '/#roles',
+  tone: 'leaf',
+}
+const DEMO: DeckOption = {
+  tag: 'Tough Tongue AI',
+  title: 'Free demo',
+  sub: '30 minutes with the team',
+  href: DEMO_URL,
+  tone: 'white',
 }
 
-const DEMO_URL = 'https://cal.com/ajitesh/30min'
+function pageCard(path: string): DeckOption {
+  if (path.startsWith('/blog')) return { ...DEMO, tone: 'sun', tag: 'For your team' }
+  if (/^\/(aipm|product-manager)/.test(path)) return { ...AIPM_COURSE, tone: 'sun' }
+  if (/^\/(fde|ai-engineer|gtm-engineer)/.test(path)) return { ...FDE_COURSE, tone: 'sun' }
+  if (
+    /^\/(management-consultant|strategy-and-operations|guesstimate|founders-office|chief-of-staff)/.test(
+      path
+    )
+  )
+    return { ...CONSULTING_COURSE, tone: 'sun' }
+  return { ...COMMS_COURSE, tone: 'sun' }
+}
+
+function cardsFor(path: string): DeckOption[] {
+  const first = pageCard(path)
+  const last = first.href === DEMO_URL ? { ...COMMS_COURSE, tone: 'white' as const } : DEMO
+  return [first, MOCK, ROLES, last]
+}
+
+function lineFor(path: string): string {
+  if (/\/salary/.test(path)) return 'Want this job? I have cards for that.'
+  if (path.startsWith('/learn-ai')) return 'Learnt something? Poke me to practise it.'
+  if (path.startsWith('/blog')) return 'Poke me. I have a few cards for you.'
+  if (/(questions|interview|tell-me|why-should|star-method|guesstimate)/.test(path))
+    return 'Ready to say it out loud? Poke me.'
+  if (/(cv|resume|cover-letter|linkedin|referral)/.test(path))
+    return 'CV done? Poke me for what’s next.'
+  return 'Hi, I’m Mitra. Poke me!'
+}
+
+// Cards fan up and to the left of the corner owl.
+const FAN_WIDE = [
+  { x: -46, y: -150, r: 3 },
+  { x: -248, y: -142, r: -3 },
+  { x: -46, y: -284, r: -2 },
+  { x: -248, y: -276, r: 4 },
+]
+const FAN_NARROW = [
+  { x: -62, y: -132, r: 3 },
+  { x: -228, y: -126, r: -3 },
+  { x: -62, y: -246, r: -2 },
+  { x: -228, y: -240, r: 4 },
+]
 
 export default function MitraBuddy() {
   const path = usePathname() || '/'
   const [shown, setShown] = useState(false)
   const [talk, setTalk] = useState(false)
   const [animate, setAnimate] = useState(false)
+  const [narrow, setNarrow] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [signal, setSignal] = useState(0)
+  const onOpenChange = useCallback((o: boolean) => {
+    setOpen(o)
+    if (o) setTalk(false)
+  }, [])
 
   useEffect(() => {
     setShown(false)
@@ -58,6 +115,7 @@ export default function MitraBuddy() {
     let reduce = false
     try {
       reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      setNarrow(window.matchMedia('(max-width: 639px)').matches)
     } catch {
       reduce = false
     }
@@ -81,15 +139,14 @@ export default function MitraBuddy() {
     }
   }, [path])
 
-  // The homepage hero has its own Mitra; once per page means no floating one there.
   if (path === '/' || HIDE_ON.some((p) => path.startsWith(p))) return null
-  // Blog posts have the floating nav pill in the bottom-right corner: sit above it
-  const lifted = STICKY_BAR.some((p) => path.startsWith(p)) || path.startsWith('/blog/')
-  // Blog posts point to a free product demo instead of the mock interview (Dec 2026, Rahul)
   const isBlog = path.startsWith('/blog/')
-  const href = isBlog ? DEMO_URL : '/free-mock-interview'
-  const line = isBlog ? 'Want to see Tough Tongue AI? Book a free demo.' : lineFor(path)
-  const ext = isBlog ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  // Blog posts have the floating nav pill in the corner: sit above it
+  const bottom = isBlog
+    ? 'bottom-24'
+    : STICKY_BAR.some((p) => path.startsWith(p))
+      ? 'bottom-20 lg:bottom-5'
+      : 'bottom-3 sm:bottom-5'
 
   const quiet = () => {
     setTalk(false)
@@ -102,20 +159,23 @@ export default function MitraBuddy() {
 
   return (
     <div
-      className={`pointer-events-none fixed right-3 z-40 flex items-end gap-2 transition-[opacity,transform] duration-slow ease-out sm:right-5 print:hidden ${
-        lifted
-          ? path.startsWith('/blog/')
-            ? 'bottom-24'
-            : 'bottom-20 lg:bottom-5'
-          : 'bottom-3 sm:bottom-5'
-      } ${shown ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+      className={`pointer-events-none fixed right-3 z-40 flex items-end gap-2 transition-[opacity,transform] duration-slow ease-out sm:right-5 print:hidden ${bottom} ${
+        shown ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+      }`}
       aria-hidden={!shown}
     >
-      {talk && (
+      {talk && !open && (
         <div className="mitra-bubble pointer-events-auto relative mb-9 max-w-[200px] rounded-2xl rounded-br-md bg-surface px-3.5 py-2.5 text-small font-medium leading-snug text-fg shadow-lift ring-1 ring-border sm:max-w-[230px]">
-          <Link href={href} {...ext} className="hover:text-signal-strong">
-            {line}
-          </Link>
+          <button
+            type="button"
+            onClick={() => setSignal((n) => n + 1)}
+            className="text-left hover:text-signal-strong"
+          >
+            {lineFor(path)}{' '}
+            <span aria-hidden="true" className="mitra-hint">
+              ✦
+            </span>
+          </button>
           <button
             type="button"
             onClick={quiet}
@@ -126,25 +186,31 @@ export default function MitraBuddy() {
           </button>
         </div>
       )}
-      <Link
-        href={href}
-        {...ext}
-        aria-label={isBlog ? 'Mitra: book a free demo' : 'Mitra: practise a free mock interview'}
-        title={isBlog ? 'Book a free demo' : 'Practise a free mock interview'}
-        className="mitra-owl pointer-events-auto block h-[60px] w-[52px] shrink-0 transition-transform duration-base hover:-translate-y-1 sm:h-[74px] sm:w-[64px]"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={
-            animate && shown ? '/static/mitra/stand-sm.webp' : '/static/mitra/stand-sm-still.webp'
+      <div className="pointer-events-auto">
+        <MitraDeck
+          label={null}
+          narrow={narrow}
+          fan={narrow ? FAN_NARROW : FAN_WIDE}
+          options={cardsFor(path)}
+          onOpenChange={onOpenChange}
+          openSignal={signal}
+          owl={
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={
+                animate && shown
+                  ? '/static/mitra/stand-sm.webp'
+                  : '/static/mitra/stand-sm-still.webp'
+              }
+              alt=""
+              width={64}
+              height={74}
+              className="h-[60px] w-[52px] object-contain drop-shadow-[0_8px_10px_rgba(20,20,20,0.22)] transition-transform duration-base hover:-translate-y-1 sm:h-[74px] sm:w-[64px]"
+              decoding="async"
+            />
           }
-          alt=""
-          width={64}
-          height={74}
-          className="h-full w-full object-contain drop-shadow-[0_8px_10px_rgba(20,20,20,0.22)]"
-          decoding="async"
         />
-      </Link>
+      </div>
     </div>
   )
 }
