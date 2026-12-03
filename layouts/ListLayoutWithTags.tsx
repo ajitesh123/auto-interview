@@ -68,6 +68,10 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026',
+    label: 'New: Gemini 4 Live review and top 5 voice models',
+  },
+  {
     href: '/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026',
     label: 'What AI calling really costs',
   },

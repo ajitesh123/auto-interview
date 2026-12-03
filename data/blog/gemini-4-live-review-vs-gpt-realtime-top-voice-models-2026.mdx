@@ -1,0 +1,373 @@
+---
+title: 'Gemini 4 Live Review: vs 3.8 Live, OpenAI and the Top 5 Ranked'
+date: '2026-12-03'
+lastmod: '2026-12-03'
+tags:
+  - 'Gemini 4 Live'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'Voice to Voice'
+  - 'AI Calling'
+  - 'OpenAI Realtime'
+draft: false
+summary: "Google launched Gemini 4 Live on Dec 2, 2026: 0.39 s to first audio and 79.6% on Tau Voice v2 by Google's numbers. What changed from Gemini 3.8 Live, how it compares with GPT-Live-1, GPT-Realtime-2.1, Phonic, Grok Voice and ElevenLabs on the independent leaderboard, the top 5 ranked, and which to pick."
+images: []
+authors: ['default']
+keywords: 'gemini 4 live, gemini 4 live review, gemini 4 live vs gemini 3.8 live, gemini 4 live vs gpt realtime, gemini 4 live vs gpt-live-1, gemini 4 live translate, gemini 4 live price, best voice to voice model 2026, best speech to speech ai model, artificial analysis speech to speech leaderboard'
+canonicalUrl: 'https://www.autointerviewai.com/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026'
+layout: 'PostLayout'
+---
+
+**Gemini 4 Live is Google's new voice-to-voice model, launched on December 2, 2026. It starts speaking in 0.39 seconds, over 3x faster than Gemini 3.8 Live, and scores 79.6% on the Tau Voice v2 agent benchmark by Google's own count.** On the independent [Artificial Analysis leaderboard](https://artificialanalysis.ai/speech-to-speech) it is the fastest model with an agent score, but it ranks third overall, behind Phonic 1.1 and Grok Voice 3.0.
+
+_Published 3 Dec 2026. Every number comes from a page we opened that day: [Google's launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/), the Artificial Analysis speech-to-speech page, and the vendors' own pricing pages. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it is described only in the section marked "our product"._
+
+<KeyFacts>
+  - **Fastest reply on the board:** 0.39 s to first audio, measured both by Google and by Artificial
+  Analysis. Gemini 3.8 Live took 1.18 s. - **Much better at agent tasks:** 79.6% on Tau Voice v2
+  (Google, high thinking), up from 65.1%. Artificial Analysis measured 75.0%. - **Not the overall
+  leader:** on the Artificial Analysis Speech-to-Speech Index, Phonic 1.1 scores 89.1, Grok Voice
+  3.0 86.9, Gemini 4 Live 83.4 and GPT-Live-1 83.2. - **Price not on Google's page yet:** on Dec 3
+  the Gemini API pricing page did not list Gemini 4 Live. VentureBeat reports \$3 / \$12 per million
+  audio tokens, the same rates Google lists for Gemini 3.1 Flash Live.
+</KeyFacts>
+
+<LessonCards
+  label="Gemini 4 Live in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'One model that hears and speaks',
+      body: 'Audio in, audio out, with no separate speech-to-text and text-to-speech steps. Developers reach it through the Gemini Live API and Google AI Studio (preview).',
+      tone: 'blue',
+    },
+    {
+      tag: 'What changed',
+      title: 'Faster and smarter at once',
+      body: '0.39 s to first audio instead of over a second, and adjustable thinking levels: quick answers for simple turns, more thinking for hard ones.',
+      tone: 'sun',
+    },
+    {
+      tag: 'New tricks',
+      title: 'Talks while tools run',
+      body: 'On multi-step tool calls it acknowledges the caller at once and finishes the work in parallel. Proactive video (preview) can speak up when a camera or screen feed changes.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Voices',
+      title: '2,000+ preset voices',
+      body: 'Custom voice replication for Tier 3 API projects, with verbal consent checks. Every stream carries an inaudible SynthID watermark.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+## What did Google launch on December 2, 2026?
+
+**Google launched two audio models: Gemini 4 Live for spoken conversation and Gemini 4 Live Translate for speech-to-speech translation in more than 70 languages.** The launch post is signed by Bo Li and Evan Crew of the Gemini Audio team.
+
+<StatRow
+  stats={[
+    { label: 'Time to first audio', value: '0.39 s', sub: 'Google, Dec 2 2026' },
+    { label: 'Tau Voice v2, high thinking', value: '79.6%', sub: 'Google; 3.8 Live: 65.1%' },
+    { label: 'Live Translate languages', value: '70+', sub: 'Google' },
+    { label: 'Preset voices', value: '2,000+', sub: 'AI Studio and Live API' },
+  ]}
+/>
+
+Where you can use it, per [Google's post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/):
+
+- **Gemini app (Gemini Live):** available from Dec 2, with new local-accent voices for the US, UK, India, Indonesia, South Korea and Brazil.
+- **Developers:** preview in Google AI Studio, the Gemini Live API and Antigravity.
+- **Search Live:** the upgrade with visual answers is rolling out globally "over the coming weeks".
+- **Enterprises:** "coming soon" in Gemini for business via API.
+- **Eyewear:** on shelves December 10.
+
+Gemini 4 Live Translate cuts the wait before a translation starts "from over three seconds to under two seconds". Google tested it on 1,500 speech segments across 12 language pairs. It is in the Google Translate app, in Google Meet for eligible Google AI subscribers, and in the Live API.
+
+## Gemini 4 Live vs Gemini 3.8 Live: what improved?
+
+**Against Gemini 3.8 Live, the new model is about 3x faster to speak and far better at multi-step agent tasks.** On the independent board, Gemini 3.8 Live only got close on reasoning when its Extended Thinking mode was on, and that mode took 1.35 s to start talking.
+
+<CompareTable
+  corner="Measure"
+  label="Gemini 4 Live vs Gemini 3.8 Live"
+  caption="Artificial Analysis speech-to-speech page, read 3 Dec 2026. Big Bench Audio = spoken reasoning; τ-Voice 2.0 = agentic customer-service tasks; the Index combines four parts. Google's own Tau Voice v2 figures: 79.6% (4 Live, high thinking) and 65.1% (3.8 Live)."
+  columns={[
+    { name: 'Gemini 4 Live', sub: 'High thinking', featured: true },
+    { name: 'Gemini 3.8 Live', sub: 'Extended Thinking, High' },
+    { name: 'Gemini 3.8 Live', sub: 'standard' },
+  ]}
+  rows={[
+    { label: 'Time to first audio', cells: [{ v: '0.39 s', best: true }, '1.35 s', '1.18 s'] },
+    { label: 'Big Bench Audio (reasoning)', cells: [{ v: '98.3%', best: true }, '97.7%', '91.7%'] },
+    { label: 'τ-Voice 2.0 (agent tasks)', cells: [{ v: '75.0%', best: true }, '68.6%', '30.1%'] },
+    { label: 'Speech-to-Speech Index', cells: [{ v: '83.4', best: true }, '82.6', '74.5'] },
+  ]}
+/>
+
+The practical change for builders is that you no longer choose between fast and smart. With 3.8 Live you picked the standard mode (1.18 s, 30.1% on agent tasks) or Extended Thinking (68.6%, but 1.35 s of silence). Gemini 4 Live beats both on every column. LiveKit's Jesse Hall put it this way in [VentureBeat's launch coverage](https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x): "Simple agents stay fast, and harder calls just get a higher thinking level."
+
+<QuickCheck
+  q="Google says Gemini 4 Live scores 79.6% on Tau Voice v2. Artificial Analysis shows 75.0%. Which should you quote in a vendor comparison?"
+  options={[
+    'Google’s 79.6%, because it is the official number',
+    'Artificial Analysis’ 75.0%, because it tests every model the same way',
+    'Average them: 77.3%',
+  ]}
+  answer={1}
+  why="Vendor numbers come from the vendor's own test setup. When you compare several models, use one independent source that ran them all the same way, and label vendor figures as vendor figures."
+/>
+
+## How does Gemini 4 Live compare with OpenAI's voice models?
+
+**Gemini 4 Live starts speaking about 3x sooner than OpenAI's two flagship voice models (0.39 s vs 1.21 s and 1.34 s) and scores at the same level as OpenAI's best, GPT-Live-1, on agent tasks.** OpenAI now has two families: GPT-Live-1, a full-duplex voice layer that hands reasoning to a backend model such as GPT-6 Astra ([OpenAI, Sep 10 2026](https://openai.com/index/introducing-gpt-live-1-in-the-api/)), and GPT-Realtime-2.1, the single-model Realtime API.
+
+<Figure
+  label="Time to first audio · seconds · lower is faster"
+  title="Gemini 4 Live starts speaking in 0.39 s, the fastest of the leading voice models"
+  source={[
+    {
+      label: 'Artificial Analysis, speech-to-speech',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Read 3 Dec 2026"
+  note="Time from the end of the user's question to the first audio of the answer, on Artificial Analysis' Big Bench Audio runs. Best-scoring setting per model."
+  table={{
+    head: ['Model', 'Time to first audio (s)'],
+    rows: [
+      ['Gemini 4 Live (High)', 0.39],
+      ['Eleven Realtime v1 Max', 0.57],
+      ['Phonic 1.1 (High)', 0.8],
+      ['Grok Voice 3.0', 0.81],
+      ['GPT-Realtime-2.1 High', 1.21],
+      ['GPT-Live-1 (Astra, medium)', 1.34],
+      ['Gemini 3.8 Live Extended Thinking (High)', 1.35],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: ' s', decimals: 2 }}
+    rows={[
+      { label: 'Gemini 4 Live (High)', value: 0.39, highlight: true },
+      { label: 'Eleven Realtime v1 Max', value: 0.57 },
+      { label: 'Phonic 1.1 (High)', value: 0.8 },
+      { label: 'Grok Voice 3.0', value: 0.81 },
+      { label: 'GPT-Realtime-2.1 High', value: 1.21 },
+      { label: 'GPT-Live-1 (Astra, medium)', value: 1.34 },
+      { label: 'Gemini 3.8 Live Extended Thinking', value: 1.35 },
+    ]}
+  />
+</Figure>
+
+On agent tasks, the gap to OpenAI depends on which OpenAI model you mean. GPT-Live-1 with GPT-6 Astra scores 74.5% on τ-Voice 2.0, level with Gemini 4 Live's 75.0%. GPT-Realtime-2.1 High scores 45.7%.
+
+<Figure
+  label="τ-Voice 2.0 · agentic customer-service tasks · higher is better"
+  title="Phonic 1.1 leads agent tasks at 82.8%; Gemini 4 Live and GPT-Live-1 tie near 75%"
+  source={[
+    {
+      label: 'Artificial Analysis, speech-to-speech',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Read 3 Dec 2026"
+  note="τ-Voice 2.0 is run only on full-duplex models. Google's own Tau Voice v2 figure for Gemini 4 Live is 79.6%."
+  table={{
+    head: ['Model', 'τ-Voice 2.0 (%)'],
+    rows: [
+      ['Phonic 1.1 (High)', 82.8],
+      ['Gemini 4 Live (High)', 75.0],
+      ['GPT-Live-1 (Astra, medium)', 74.5],
+      ['Grok Voice 3.0', 71.6],
+      ['Gemini 3.8 Live Extended Thinking (High)', 68.6],
+      ['Eleven Realtime v1 Max', 47.6],
+      ['GPT-Realtime-2.1 High', 45.7],
+    ],
+  }}
+>
+  <BarList
+    emphasis
+    format={{ suffix: '%' }}
+    rows={[
+      { label: 'Phonic 1.1 (High)', value: 82.8 },
+      { label: 'Gemini 4 Live (High)', value: 75.0, highlight: true },
+      { label: 'GPT-Live-1 (Astra, medium)', value: 74.5 },
+      { label: 'Grok Voice 3.0', value: 71.6 },
+      { label: 'Gemini 3.8 Live Extended Thinking', value: 68.6 },
+      { label: 'Eleven Realtime v1 Max', value: 47.6 },
+      { label: 'GPT-Realtime-2.1 High', value: 45.7 },
+    ]}
+  />
+</Figure>
+
+Price is the other big difference. OpenAI's pricing page lists GPT-Realtime-2.1 audio at \$32 per million input tokens and \$64 per million output tokens, and the GPT-Live voice layer (gpt-live-1.1) at \$0.05 per active minute and \$0.02 per standby minute, plus the backend model ([OpenAI pricing](https://developers.openai.com/api/docs/pricing), read Dec 3). Google's pricing page did not list Gemini 4 Live on Dec 3. VentureBeat reports \$3 per million audio input tokens and \$12 per million output tokens, about \$0.023 per active minute. Those are the same rates Google's page lists for Gemini 3.1 Flash Live (our comparison). Treat the Gemini 4 Live price as unconfirmed until Google publishes it.
+
+## The top 5 voice-to-voice models, ranked (December 2026)
+
+**Ranked by the Artificial Analysis Speech-to-Speech Index, the top 5 voice-to-voice models in December 2026 are Phonic 1.1, Grok Voice 3.0, Gemini 4 Live, GPT-Live-1 and Eleven Realtime v1 Max.** Our rule: one model per vendor (its best-scoring setting), only models with all four Index parts, and only models developers can call today through a public API or public preview.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models, December 2026"
+  caption="Scores: Artificial Analysis speech-to-speech page, read 3 Dec 2026. Prices: vendor pages read 3 Dec 2026 (phonic.ai/pricing, x.ai/api/voice, OpenAI pricing, ElevenLabs realtime docs). Google had not published a Gemini 4 Live price; VentureBeat reports $3 / $12 per million audio tokens."
+  columns={[
+    { name: 'Index' },
+    { name: 'Reasoning', sub: 'Big Bench Audio' },
+    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'First audio' },
+    { name: 'Price' },
+  ]}
+  rows={[
+    {
+      label: '1. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: [
+        { v: '89.1', best: true },
+        { v: '99.5%', best: true },
+        { v: '82.8%', best: true },
+        '0.80 s',
+        '$0.07/min (Starter)',
+      ],
+    },
+    {
+      label: '2. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['86.9', '98.5%', '71.6%', '0.81 s', { v: '$0.05/min', best: true }],
+    },
+    {
+      label: '3. Gemini 4 Live (High)',
+      sub: 'Google · preview',
+      cells: ['83.4', '98.3%', '75.0%', { v: '0.39 s', best: true }, 'Not yet on Google’s page'],
+    },
+    {
+      label: '4. GPT-Live-1 (Astra, medium)',
+      sub: 'OpenAI',
+      cells: ['83.2', '90.1%', '74.5%', '1.34 s', '$0.05/min + backend model'],
+    },
+    {
+      label: '5. Eleven Realtime v1 Max',
+      sub: 'ElevenLabs · rolling out',
+      cells: ['77.3', '98.8%', '47.6%', '0.57 s', 'Agent minute rate + tokens'],
+    },
+  ]}
+/>
+
+Just outside the top 5: GPT-Realtime-2.1 High (Index 75.2) and Alibaba's Qwen Audio 3.0 Realtime Plus (69.5). Two models score higher on spoken reasoning alone, Ant Group's Ming-3.0-audio-flash and StepFun's StepAudio 3 Realtime (both above Phonic's 99.5 on Big Bench Audio), but neither has a τ-Voice score or a full Index, and StepAudio takes 8.83 s to start speaking.
+
+<Insight title="How to read this ranking">
+  The Index rewards all-round quality. If your callers hang up on silence, sort by first audio
+  instead and Gemini 4 Live moves to first. If your agent must finish bookings and refunds without a
+  human, sort by τ-Voice 2.0 and Phonic 1.1 leads by about 8 points.
+</Insight>
+
+## Which voice model should you pick?
+
+**Pick by the job, not by the Index: speed-sensitive phone calls favour Gemini 4 Live, task-heavy support favours Phonic 1.1, and the lowest listed per-minute price is Grok Voice at \$0.05.**
+
+<LessonCards
+  numbered
+  label="Which model for which job"
+  cards={[
+    {
+      tag: 'Support bot',
+      title: 'Phonic 1.1, or Gemini 4 Live',
+      body: 'Phonic leads τ-Voice 2.0 at 82.8%. Gemini 4 Live is close at 75.0% and keeps talking while tools run, which hides lookup time on refunds and order checks.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Sales calls in India',
+      title: 'Test Gemini 4 Live first',
+      body: 'The 0.39 s start matters most on phone lines, where silence feels long. Google added Indian-accent voices in the Gemini app; confirm the Hindi and regional voices you need in the Live API before you build.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Translation',
+      title: 'Gemini 4 Live Translate',
+      body: '70+ languages and under two seconds to start, per Google. OpenAI’s GPT-Realtime-Translate is listed at $0.034 per minute (estimated) if you want a second option to test.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Cheapest listed',
+      title: 'Grok Voice 3.0',
+      body: 'xAI’s voice page lists $0.05 per minute flat, with 25+ languages, and it ranks second on the Index. Some press reports say $0.08; check the page on the day you buy.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+Before you switch a production agent, run your own calls. Benchmarks use clean audio; your callers use phone lines, accents and background noise. A two-day test on 50 real call scripts tells you more than any leaderboard. Our [guide to testing AI calling latency and audio quality](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026) has a test plan, and [what voice AI latency is good](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) explains where the seconds go.
+
+<Flow
+  label="Switching a live agent to a new voice model"
+  steps={[
+    { title: 'Pick 50 real calls', body: 'Easy, hard and noisy ones, in the languages you serve.' },
+    { title: 'Run both models', body: 'Same prompt, same tools, same phone line.' },
+    {
+      title: 'Score the outcome',
+      body: 'Task done, interruptions, silence over 1 s, cost per call.',
+    },
+    {
+      title: 'Move 10% of traffic',
+      body: 'Watch hang-ups and transfers for a week before moving the rest.',
+    },
+  ]}
+/>
+
+## What is still unknown about Gemini 4 Live?
+
+**Three things were not public on December 3, 2026: an official price, the enterprise API date, and the full language list.**
+
+- **Price:** Google's [Gemini API pricing page](https://ai.google.dev/gemini-api/docs/pricing) listed Gemini 3.1 Flash Live (\$3 / \$12 per million audio tokens) but not Gemini 4 Live.
+- **Enterprise access:** "coming soon" in Gemini for business. Until then it is a developer preview, with preview rate limits.
+- **Languages for the conversational model:** Google gives 70+ languages for Live Translate and names six accent regions for the app, but no list for the API voices.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario (who the agent is, what it must find out, what a good call looks like), choose the voice and language, and every session ends with a scored report against your rubric. If you are deciding which voice model should sit behind your sales or support calls, we can walk you through how we test them on real call scripts.
+
+## FAQ
+
+<details>
+<summary>Is Gemini 4 Live free?</summary>
+
+In the Gemini app it rolls out to Gemini Live users. For developers it is a preview in Google AI Studio and the Live API; Google had not listed an API price on its pricing page as of December 3, 2026.
+
+</details>
+
+<details>
+<summary>Is Gemini 4 Live better than GPT-Realtime?</summary>
+
+On the Artificial Analysis board, yes on every measure: 0.39 s vs 1.21 s to first audio, 98.3% vs 95.8% on spoken reasoning, and 75.0% vs 45.7% on agent tasks (GPT-Realtime-2.1 High). Against GPT-Live-1 with GPT-6 Astra, agent scores are level (75.0% vs 74.5%) and Gemini starts speaking about 1 second sooner.
+
+</details>
+
+<details>
+<summary>What is the best voice-to-voice AI model in December 2026?</summary>
+
+Phonic 1.1 leads the Artificial Analysis Speech-to-Speech Index at 89.1, followed by Grok Voice 3.0 (86.9), Gemini 4 Live (83.4), GPT-Live-1 (83.2) and Eleven Realtime v1 Max (77.3). The fastest to start speaking is Gemini 4 Live. Our [voice-to-voice model guide](/blog/best-voice-to-voice-ai-models-2026) keeps this ranking up to date.
+
+</details>
+
+<details>
+<summary>What is the difference between Gemini 4 Live and Gemini 4 Live Translate?</summary>
+
+Gemini 4 Live holds a conversation: it listens, thinks, calls tools and answers. Gemini 4 Live Translate repeats what a speaker says in another language, in more than 70 languages, and starts in under two seconds.
+
+</details>
+
+<details>
+<summary>Can I use Gemini 4 Live for phone calls?</summary>
+
+The Live API streams audio over WebSocket, so a phone agent needs a bridge from your phone line (SIP or a telephony provider) to the API, as with Gemini 3.8 Live. Frameworks such as LiveKit and Pipecat do this. Test it on real phone audio, which is lower quality than the audio benchmarks use.
+
+</details>
+
+## Up next
+
+- [Best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026)
+- [Gemini 3.8 Live review](/blog/gemini-3-8-live-review-voice-agents-ai-calling-2026)
+- [What is a voice-to-voice (speech-to-speech) model?](/blog/what-is-a-voice-to-voice-speech-to-speech-model-2026)
+- [AI calling in Indian languages](/blog/multilingual-ai-calling-indian-languages-2026)

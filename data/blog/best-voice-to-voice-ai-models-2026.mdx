@@ -1,6 +1,7 @@
 ---
-title: 'Best Voice-to-Voice AI Models in 2026: OpenAI Realtime, Gemini Live, Hume EVI, Moshi Compared'
+title: 'Best Voice-to-Voice AI Models in 2026, Ranked (Updated December)'
 date: '2026-08-16'
+lastmod: '2026-12-03'
 tags: ['Voice AI', 'Voice to Voice', 'OpenAI Realtime', 'Gemini Live', 'Hume AI']
 summary: 'A comparison of native voice-to-voice AI models in 2026: OpenAI GPT-4o Realtime, Gemini Live, Hume EVI 2, Kyutai Moshi and Sesame CSM. Covers latency considerations, pricing, Indian telephony constraints, and production use cases.'
 keywords: 'best voice to voice AI model 2026, native voice AI, OpenAI realtime API, Gemini Live API, Hume EVI 2, voice to voice model comparison'
@@ -15,7 +16,59 @@ structuredData:
     name: 'Ajitesh Abhishek'
 ---
 
-OpenAI GPT-4o Realtime API is the most widely deployed voice-to-voice model in **2026**, with **80-120ms** processing latency and the deepest tool-calling ecosystem. Hume EVI **2** leads on emotional intelligence and prosody. For Indian telephony, where your servers sit relative to the SIP network matters as much as the model itself.
+As of December 2026, the best voice-to-voice AI model overall is **Phonic 1.1** (Artificial Analysis Speech-to-Speech Index 89.1), the fastest to start speaking is Google's new **Gemini 4 Live** (0.39 s), and the cheapest listed is **Grok Voice 3.0** at \$0.05 a minute. The ranked table below is updated with every major launch.
+
+## December 2026 ranking: the top 5 voice-to-voice models
+
+_Updated 3 Dec 2026 after Google launched Gemini 4 Live. The model sections further down were written in August 2026 and describe older models; this table is the current ranking._
+
+**Ranked by the [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech) Speech-to-Speech Index (read 3 Dec 2026), the top 5 voice-to-voice models are Phonic 1.1, Grok Voice 3.0, Gemini 4 Live, GPT-Live-1 and Eleven Realtime v1 Max.** Rule: one model per vendor, its best-scoring setting, only models with all four Index parts and a public API or public preview.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models, December 2026"
+  caption="Scores: Artificial Analysis, read 3 Dec 2026. Prices: vendor pages read 3 Dec 2026. Google had not published a Gemini 4 Live price on its pricing page."
+  columns={[
+    { name: 'Index' },
+    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'First audio' },
+    { name: 'Price' },
+  ]}
+  rows={[
+    {
+      label: '1. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: [
+        { v: '89.1', best: true },
+        { v: '82.8%', best: true },
+        '0.80 s',
+        '$0.07/min (Starter)',
+      ],
+    },
+    {
+      label: '2. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['86.9', '71.6%', '0.81 s', { v: '$0.05/min', best: true }],
+    },
+    {
+      label: '3. Gemini 4 Live (High)',
+      sub: 'Google · preview',
+      cells: ['83.4', '75.0%', { v: '0.39 s', best: true }, 'Not yet published'],
+    },
+    {
+      label: '4. GPT-Live-1 (Astra, medium)',
+      sub: 'OpenAI',
+      cells: ['83.2', '74.5%', '1.34 s', '$0.05/min + backend model'],
+    },
+    {
+      label: '5. Eleven Realtime v1 Max',
+      sub: 'ElevenLabs',
+      cells: ['77.3', '47.6%', '0.57 s', 'Agent minute rate + tokens'],
+    },
+  ]}
+/>
+
+Read the full launch review with the charts and the pick-by-use-case guide: [Gemini 4 Live review: vs 3.8 Live, OpenAI and the top 5 ranked](/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026).
 
 ## Section 1: What Makes a Model Truly Voice-to-Voice
 

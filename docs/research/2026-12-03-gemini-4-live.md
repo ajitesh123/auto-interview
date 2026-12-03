@@ -1,6 +1,6 @@
 # Research queue: Gemini 4 Live launch (Dec 2, 2026) → night-run post
 
-Status: QUEUED for the Dec 3 night run. Write a NEW post (not a rewrite): review Gemini 4 Live, compare it
+Status: DONE Dec 3 night run → /blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026 (owner post best-voice-to-voice-ai-models-2026 updated with the Dec 2026 ranking). Write a NEW post (not a rewrite): review Gemini 4 Live, compare it
 with Gemini 3.8 Live, with OpenAI's latest voice models, and rank the top 5 voice-to-voice models.
 Rahul (Dec 3): "Gemini 4 Live launched. We should first review, then compare with 3.8, then with OpenAI's
 latest, then compare the top 5 voice-to-voice models. We have to rank."
