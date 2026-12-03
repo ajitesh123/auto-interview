@@ -16,6 +16,11 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
 
 ## Blog posts
 
+- At least one NEW post every night (the night run). Rewrites and merges never count as the night's post.
+  Watch the news every night (voice/realtime models, AI calling, AI sales training/LMS, India rules): a big
+  launch gets a review + comparison + ranked top-5 post within 24 hours, without Rahul pointing it out.
+  Queued research for the next run lives in docs/research/.
+
 - The call to action in blogs is a free product demo, never the mock interview:
   "Schedule a free demo" → https://cal.com/ajitesh/30min (layouts/PostLayout.tsx already does this).
   Do not add MockInterviewButton or MockInterviewCTA inside posts.
