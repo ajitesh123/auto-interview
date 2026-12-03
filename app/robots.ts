@@ -64,6 +64,13 @@ export default function robots(): MetadataRoute.Robots {
           'Bytespider',
           'Bravebot',
           'bravebot',
+          // AI assistants that fetch pages to answer a user's question (Dec 2026)
+          'DuckAssistBot',
+          'Meta-ExternalAgent',
+          'Meta-ExternalFetcher',
+          'MistralAI-User',
+          'Amazonbot',
+          'YouBot',
         ],
         allow: ['/', '/llms.txt', '/llms-full.txt'],
         disallow: ['/api/', '/*?*'],

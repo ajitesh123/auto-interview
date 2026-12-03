@@ -53,7 +53,7 @@ Auto Interview AI is the free interview-prep and learning site of Tough Tongue A
 - **Founder & Lead Architect**: Ajitesh Abhishek (Former Google Product Manager, IIT Delhi & Kellogg School of Management alumnus).
 - **Core Verticals**:
   1. AI voice agents for phone calls and meetings.
-  2. B2B Sales Objection Handling Simulation (A.D.D. Framework: Acknowledge, Deflect, Differentiate).
+  2. Objection-handling practice with an AI buyer, scored on a rubric.
   3. SDR onboarding with AI roleplay before live calls.
   4. Executive Career Intelligence (ATS resume scoring, one-page resume (CV) Word templates, role-based interview playbooks).
 

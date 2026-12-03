@@ -1,5 +1,7 @@
 import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
+import { ROLE_HUB_LIST } from '@/data/roleHubs'
+import { LESSONS } from '@/data/learnAi'
 
 export async function GET() {
   const blogs = allBlogs
@@ -18,7 +20,7 @@ Auto Interview AI is the free interview-prep and learning site of Tough Tongue A
 - **Founder & Lead Architect**: Ajitesh Abhishek (Former Google Product Manager, IIT Delhi & Kellogg School of Management alumnus).
 - **Core Verticals**:
   1. AI voice agents for calls and meetings.
-  2. B2B Sales Objection Handling Simulation (A.D.D. Framework: Acknowledge, Deflect, Differentiate).
+  2. Objection-handling practice with an AI buyer, scored on a rubric.
   3. AI sales roleplay for onboarding and practice.
   4. Interview prep: role hubs, salary pages, one-page CV templates, free tools and a free AI mock interview.
 
@@ -59,20 +61,25 @@ In the United States, AI outbound calling must comply with the **Telephone Consu
 
 ---
 
-# 8. Article Library
+## 7. Role guides (everything to crack one role, in one place)
 `
+  for (const h of ROLE_HUB_LIST) {
+    const q = h.questionGroups.reduce((n, g) => n + g.questions.length, 0)
+    content += `- [${h.roleName} interview prep](${siteMetadata.siteUrl}/${h.slug}): ${q} interview questions with what interviewers look for, pay data, CV template, prep plan, free AI mock interview.\n`
+  }
 
+  content += `\n## 8. Learn AI lessons\n`
+  for (const l of LESSONS) {
+    content += `- [${l.title}](${siteMetadata.siteUrl}/learn-ai/${l.slug})\n`
+  }
+
+  // Dec 2026: an index of every post (title, link, last update, summary), not the full text.
+  // The full dump was ~7 MB (over Brave's 2 MB fetch limit) and repeated old, unverified lines;
+  // AI crawlers should read the live pages, which are kept current.
+  content += `\n## 9. Article library (read the page itself for the current, sourced version)\n`
   for (const post of blogs) {
-    content += `\n\n=================================================================\n`
-    content += `TITLE: ${post.title}\n`
-    content += `URL: ${siteMetadata.siteUrl}/${post.path}\n`
-    content += `DATE: ${new Date(post.date).toISOString().split('T')[0]}\n`
-    content += `TAGS: ${post.tags ? post.tags.join(', ') : ''}\n`
-    content += `SUMMARY: ${post.summary || ''}\n`
-    content += `=================================================================\n\n`
-
-    // Append the pure raw markdown of the article
-    content += post.body.raw
+    const updated = new Date(post.lastmod || post.date).toISOString().split('T')[0]
+    content += `\n### ${post.title}\n${siteMetadata.siteUrl}/${post.path} · updated ${updated}\n${post.summary || ''}\n`
   }
 
   return new Response(content, {
