@@ -21,6 +21,8 @@ import {
 import CTABanner from './CTABanner'
 import PracticeQuestion from './blog/PracticeQuestion'
 import KeyFacts from './blog/KeyFacts'
+import LessonCards from './blog/LessonCards'
+import QuickCheck from './blog/QuickCheck'
 import SalesLmsCalculator from './blog/SalesLmsCalculator'
 import AiLmsPicker from './blog/AiLmsPicker'
 import IndiaLmsCalculator from './blog/IndiaLmsCalculator'
@@ -220,6 +222,8 @@ import MockInterviewCTA from './ai/MockInterviewCTA'
 import { Tweet } from 'react-tweet'
 
 export const components: MDXComponents = {
+  LessonCards,
+  QuickCheck,
   Image,
   TOCInline,
   a: CustomLink,

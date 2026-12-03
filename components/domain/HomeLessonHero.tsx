@@ -9,8 +9,10 @@ import { useEffect, useState } from 'react'
  * lesson that ends on a real page. Numbers are from the site's own data (AmbitionBox, Nov 2026).
  */
 
+// Full-size cards: a fixed width only in the phone scroller; on wider screens they fill a grid
+// column, so no card ever sits on top of another.
 const card =
-  'lc-card relative flex h-[340px] w-[264px] shrink-0 snap-center flex-col rounded-[22px] p-5 shadow-lift transition-transform duration-base ease-out hover:-translate-y-2 sm:h-[360px] sm:w-[280px]'
+  'lc-card relative flex min-h-[340px] w-[272px] shrink-0 snap-center flex-col rounded-[22px] p-5 shadow-lift transition-transform duration-base ease-out hover:-translate-y-1.5 sm:w-auto'
 
 function OpenerCard() {
   const [pick, setPick] = useState<null | 0 | 1>(null)
@@ -211,6 +213,93 @@ function AipmCard() {
   )
 }
 
+const GUESS = [
+  ['People in Bengaluru', 'Start from the city’s population.'],
+  ['Who drinks chai', 'Take a share, and say why.'],
+  ['Cups a day each', 'How often, on an ordinary day.'],
+]
+
+function GuessCard() {
+  const [step, setStep] = useState(0)
+  return (
+    <div className={`${card} bg-surface ring-1 ring-border`}>
+      <p className="text-caption font-medium text-fg-3">Build a guesstimate</p>
+      <p className="mt-2 text-h4 font-bold leading-snug text-fg">
+        “How many cups of chai are sold in Bengaluru each day?”
+      </p>
+      <ol className="mt-4 space-y-2">
+        {GUESS.slice(0, step).map(([t, tip], i) => (
+          <li key={t} className="lc-rise rounded-xl bg-sun-soft px-3 py-2 text-caption">
+            <b>
+              {i + 1}. {t}
+            </b>
+            <span className="block text-fg-2">{tip}</span>
+          </li>
+        ))}
+      </ol>
+      {step < GUESS.length ? (
+        <button
+          type="button"
+          onClick={() => setStep(step + 1)}
+          className="mt-3 rounded-full bg-fg py-2.5 text-small font-semibold text-white"
+        >
+          {step === 0 ? 'Show the first step' : 'Next step'}
+        </button>
+      ) : (
+        <p className="lc-pop mt-3 text-caption font-semibold text-fg">
+          Multiply, then sanity-check the number out loud.
+        </p>
+      )}
+      <Link
+        href="/guesstimate-practice"
+        className="mt-auto pt-3 text-caption font-semibold text-signal-strong"
+      >
+        Practise with real answers →
+      </Link>
+    </div>
+  )
+}
+
+const PICKS = [
+  { slug: 'fde', label: 'Forward Deployed Engineer', tone: 'bg-signal text-white' },
+  { slug: 'aipm', label: 'AI Product Manager', tone: 'bg-leaf-soft text-fg' },
+  { slug: 'chief-of-staff', label: 'Chief of Staff', tone: 'bg-sun text-fg' },
+  { slug: 'ai-engineer', label: 'AI Engineer', tone: 'bg-surface text-fg ring-1 ring-border' },
+]
+
+/** Mitra's "Pick a card." opens four role cards that go straight to those guides. */
+function PickMenu({ id, open, onClose }: { id: string; open: boolean; onClose: () => void }) {
+  useEffect(() => {
+    if (!open) return
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [open, onClose])
+  if (!open) return null
+  return (
+    <div
+      id={id}
+      className="lc-pop absolute right-0 top-full z-30 mt-3 w-[300px] rounded-3xl bg-surface p-3 shadow-e3 ring-1 ring-border"
+    >
+      <p className="px-2 pb-2 pt-1 text-caption font-semibold text-fg-3">Pick your role</p>
+      <div className="grid grid-cols-2 gap-2">
+        {PICKS.map((p) => (
+          <Link
+            key={p.slug}
+            href={`/${p.slug}`}
+            className={`flex min-h-[84px] flex-col justify-between rounded-2xl p-3 text-small font-bold leading-snug transition-transform duration-fast hover:-translate-y-0.5 ${p.tone}`}
+          >
+            {p.label}
+            <span aria-hidden="true" className="text-caption font-semibold opacity-80">
+              Open →
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export type RailRole = {
   slug: string
   name: string
@@ -282,6 +371,8 @@ function RoleRail({ roles }: { roles: RailRole[] }) {
 
 export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
   const [motion, setMotion] = useState(false)
+  const [picks, setPicks] = useState(false)
+  const closePicks = () => setPicks(false)
   useEffect(() => {
     try {
       setMotion(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -291,7 +382,7 @@ export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
   }, [])
   return (
     <section className="overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16">
-      <div className="mx-auto flex w-full max-w-[1200px] items-end justify-between gap-4 px-5 md:px-8">
+      <div className="relative z-20 mx-auto flex w-full max-w-[1200px] items-end justify-between gap-4 px-5 md:px-8">
         <div className="min-w-0">
           <h1 className="lc-rise text-[clamp(2.6rem,1.2rem+5.6vw,5.6rem)] font-bold leading-[0.95] tracking-[-0.045em] text-fg">
             Learn interviews
@@ -317,28 +408,54 @@ export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
             >
               Pick your role
             </a>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
-              alt=""
-              width={64}
-              height={74}
-              className="ml-auto h-[74px] w-[64px] drop-shadow-[0_8px_10px_rgba(20,20,20,0.2)] sm:hidden"
-            />
+            <div className="relative ml-auto sm:hidden">
+              <button
+                type="button"
+                onClick={() => setPicks(!picks)}
+                aria-expanded={picks}
+                aria-controls="mitra-picks-sm"
+                aria-label="Mitra: pick a role"
+                className="block"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
+                  alt=""
+                  width={64}
+                  height={74}
+                  className="h-[74px] w-[64px] drop-shadow-[0_8px_10px_rgba(20,20,20,0.2)]"
+                />
+              </button>
+              <PickMenu id="mitra-picks-sm" open={picks} onClose={closePicks} />
+            </div>
           </div>
         </div>
         <div className="relative hidden shrink-0 sm:block">
-          <div className="mitra-bubble absolute -left-24 top-2 rounded-2xl rounded-br-md bg-surface px-3.5 py-2 text-small font-semibold text-fg shadow-e2 ring-1 ring-border">
-            Pick a card.
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
-            alt="Mitra, the Auto Interview owl"
-            width={168}
-            height={198}
-            className="h-auto w-[132px] drop-shadow-[0_14px_16px_rgba(20,20,20,0.2)] md:w-[168px]"
-          />
+          <button
+            type="button"
+            onClick={() => setPicks(!picks)}
+            aria-expanded={picks}
+            aria-controls="mitra-picks"
+            className="mitra-bubble absolute -left-28 top-2 z-10 inline-flex items-center gap-1.5 rounded-2xl rounded-br-md bg-surface px-3.5 py-2 text-small font-semibold text-fg shadow-e2 ring-1 ring-border transition-colors duration-fast hover:bg-sun-soft"
+          >
+            Pick a card. <span aria-hidden="true">{picks ? '×' : '▾'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setPicks(!picks)}
+            aria-label="Mitra: pick a role"
+            className="block"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
+              alt="Mitra, the Auto Interview owl"
+              width={168}
+              height={198}
+              className="h-auto w-[132px] drop-shadow-[0_14px_16px_rgba(20,20,20,0.2)] transition-transform duration-base hover:-translate-y-1 md:w-[168px]"
+            />
+          </button>
+          <PickMenu id="mitra-picks" open={picks} onClose={closePicks} />
         </div>
       </div>
 
@@ -351,7 +468,7 @@ export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
         </h2>
       </div>
       <div
-        className="mx-auto mt-8 flex w-full max-w-[1200px] snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible md:px-8 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden"
+        className="mx-auto mt-8 flex w-full max-w-[1200px] snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible md:px-8 lg:grid-cols-3 lg:gap-6 [&::-webkit-scrollbar]:hidden"
         aria-label="Practice cards"
       >
         <OpenerCard />
@@ -359,6 +476,7 @@ export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
         <StarCard />
         <SayCard />
         <AipmCard />
+        <GuessCard />
       </div>
     </section>
   )

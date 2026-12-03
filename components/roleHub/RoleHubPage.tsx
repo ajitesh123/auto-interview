@@ -30,6 +30,8 @@ import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, SparkIcon } from './icons'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import PracticeDeck from '@/components/lessonCards/PracticeDeck'
 import { deckFor } from '@/components/lessonCards/deck'
+import GuessPay from '@/components/lessonCards/GuessPay'
+import { hubPayGuess } from '@/components/lessonCards/payBands'
 
 // Role hub = a learner journey (Signal Paper design, see the signal-paper-ui skill).
 // Six steps in the order a candidate needs them: understand → decide → get the interview →
@@ -256,6 +258,12 @@ function typicalPay(hub: RoleHub) {
 /* ---------- Page ---------- */
 
 export default function RoleHubPage({ hub }: { hub: RoleHub }) {
+  // Chief of Staff pay is reported on the Founder's Office salary page (same AmbitionBox set)
+  const payGuess = hubPayGuess(
+    hub,
+    ROLE_SALARIES[hub.slug] ??
+      (hub.slug === 'chief-of-staff' ? ROLE_SALARIES['founders-office'] : undefined)
+  )
   const url = `${SITE}/${hub.slug}`
   const exp = {
     title: 'What companies expect: B2B vs B2C',
@@ -458,11 +466,37 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
               <ResumeJourney slug={hub.slug} chapters={chapters} />
             </div>
 
-            {/* Lesson Cards: real questions to try right away (Dec 2026) */}
+            {/* Lesson Cards (Dec 2026, Rahul): guess the pay first; the practice deck follows */}
             <div className="lg:col-span-5 lg:pt-2">
-              <PracticeDeck cards={deckFor(hub, 8)} title={`${hub.shortName} warm-up`} compact />
+              {payGuess ? (
+                <GuessPay {...payGuess} />
+              ) : (
+                <PracticeDeck cards={deckFor(hub, 8)} title={`${hub.shortName} warm-up`} compact />
+              )}
             </div>
           </header>
+          {payGuess && (
+            <section
+              aria-label={`${hub.shortName} warm-up questions`}
+              className="mt-12 grid items-center gap-8 rounded-3xl bg-signal-tint p-5 sm:p-8 lg:grid-cols-12 lg:gap-12"
+            >
+              <div className="lg:col-span-5">
+                <p className="text-small font-semibold text-signal-strong">
+                  Warm up · 8 real questions
+                </p>
+                <h2 className="mt-2 text-h2 font-bold leading-tight text-fg">
+                  Try a question before you read.
+                </h2>
+                <p className="mt-3 max-w-[40ch] text-body text-fg-2">
+                  Answer it in your head, then see what interviewers listen for and tick what you
+                  covered.
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <PracticeDeck cards={deckFor(hub, 8)} title={`${hub.shortName} warm-up`} compact />
+              </div>
+            </section>
+          )}
         </div>
 
         {/* ---------- Journey ---------- */}

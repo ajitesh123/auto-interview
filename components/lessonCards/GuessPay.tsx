@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-export type PayBand = { label: string; avg: number; n: number }
+export type PayBand = { label: string; avg: number; n?: number }
 
 const fmt = (v: number) => `₹${v.toFixed(1)} L`
 
@@ -15,12 +15,25 @@ export default function GuessPay({
   role,
   bands,
   source,
+  question,
+  pickLabel,
+  bandSuffix = ' yrs',
+  href,
+  hrefLabel,
 }: {
   role: string
   bands: PayBand[]
   source: string
+  /** Percentile mode: the question and which band is the answer (default: most-reported band). */
+  question?: string
+  pickLabel?: string
+  bandSuffix?: string
+  href?: string
+  hrefLabel?: string
 }) {
-  const pick = bands.reduce((a, b) => (b.n > a.n ? b : a), bands[0])
+  const pick =
+    (pickLabel && bands.find((b) => b.label === pickLabel)) ||
+    bands.reduce((a, b) => ((b.n ?? 0) > (a.n ?? 0) ? b : a), bands[0])
   const max = Math.ceil(Math.max(...bands.map((b) => b.avg)) * 1.3)
   const min = Math.max(1, Math.floor(Math.min(...bands.map((b) => b.avg)) * 0.5))
   const [guess, setGuess] = useState(Math.round((min + max) / 2))
@@ -41,8 +54,12 @@ export default function GuessPay({
       >
         <p className="text-caption font-semibold">Guess first, then see</p>
         <p className="mt-1.5 text-h3 font-bold leading-snug tracking-[-0.01em]">
-          What does {/^[AEIOU]/.test(role) ? 'an' : 'a'} {role} with {pick.label.replace('-', '–')}{' '}
-          years earn in India?
+          {question ?? (
+            <>
+              What does {/^[AEIOU]/.test(role) ? 'an' : 'a'} {role} with{' '}
+              {pick.label.replace('-', '–')} years earn in India?
+            </>
+          )}
         </p>
         <label className="mt-5 block">
           <span className="sr-only">Your guess in lakh rupees a year</span>
@@ -77,13 +94,14 @@ export default function GuessPay({
         ) : (
           <div className="lc-pop mt-4 rounded-2xl bg-surface p-4" aria-live="polite">
             <p className="text-caption text-fg-2">
-              Reported average, {pick.label.replace('-', '–')} yrs
+              {question ? pick.label : `Reported average, ${pick.label.replace('-', '–')} yrs`}
             </p>
             <p className="text-[2.25rem] font-bold tabular-nums leading-none tracking-[-0.03em]">
               {fmt(pick.avg)}
             </p>
             <p className="mt-1 text-caption text-fg-2">
-              {pick.n.toLocaleString('en-IN')} people reported · {source} ·{' '}
+              {pick.n ? `${pick.n.toLocaleString('en-IN')} people reported · ` : ''}
+              {source} ·{' '}
               <span className={close ? 'font-semibold text-leaf-ink' : 'font-semibold text-fg'}>
                 {close
                   ? 'You were close!'
@@ -98,7 +116,10 @@ export default function GuessPay({
                   key={b.label}
                   className="grid grid-cols-[64px_1fr_64px] items-center gap-2 text-caption"
                 >
-                  <span className="text-fg-2">{b.label.replace('-', '–')} yrs</span>
+                  <span className="truncate text-fg-2">
+                    {b.label.replace('-', '–').replace(' percentile', '')}
+                    {bandSuffix}
+                  </span>
                   <span className="h-2.5 overflow-hidden rounded-full bg-muted">
                     <span
                       className={`lc-fill block h-full rounded-full ${b === pick ? 'bg-signal' : 'bg-fg/70'}`}
@@ -112,6 +133,14 @@ export default function GuessPay({
                 </li>
               ))}
             </ul>
+            {href && (
+              <a
+                href={href}
+                className="mt-3 inline-block text-caption font-semibold text-signal-strong"
+              >
+                {hrefLabel ?? 'See the full pay data'} →
+              </a>
+            )}
           </div>
         )}
       </section>

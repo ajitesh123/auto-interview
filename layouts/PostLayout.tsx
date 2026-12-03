@@ -11,9 +11,10 @@ import SocialShareButtons from '@/components/SocialShareButtons'
 import TableOfContents from '@/components/TableOfContents'
 import FloatingNav from '@/components/FloatingNav'
 import CTABanner from '@/components/CTABanner'
+
 import InteractiveToolsBanner from '@/components/InteractiveToolsBanner'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
-import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
+
+const DEMO_URL = 'https://cal.com/ajitesh/30min'
 
 const postDateTemplate: Intl.DateTimeFormatOptions = {
   weekday: 'long',
@@ -143,19 +144,24 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                 </div>
               </header>
 
-              {/* Interview-prep posts: a light practice strip. Voice/sales posts: the product banner
-                  now comes after the article (Dec 2026: answer first, product second). */}
-              {!isVoiceOrSalesPost && (
-                <div className="mb-8 flex flex-col gap-3 rounded-2xl bg-sun-soft px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-small text-fg">
-                    <span className="font-semibold">Practise out loud, free.</span>{' '}
-                    <span className="text-fg-2">
-                      Answer real interview questions with an AI interviewer and get feedback.
-                    </span>
-                  </p>
-                  <MockInterviewButton caption={false} />
-                </div>
-              )}
+              {/* Dec 2026 (Rahul): blogs promote a free product demo, not the mock interview. A slim
+                  strip up top; the full card comes after the article. */}
+              <div className="mb-8 flex flex-col gap-3 rounded-2xl bg-sun-soft px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-small text-fg">
+                  <span className="font-semibold">See Tough Tongue AI in action.</span>{' '}
+                  <span className="text-fg-2">
+                    Book a free 30-minute demo to understand the product better.
+                  </span>
+                </p>
+                <a
+                  href={DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong"
+                >
+                  Schedule a free demo <span aria-hidden="true">→</span>
+                </a>
+              </div>
 
               {/* Featured Hero Image */}
               {images && images.length > 0 && (
@@ -176,11 +182,18 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                 {children}
               </section>
 
-              {isVoiceOrSalesPost && (
-                <div className="mb-8 mt-4">
+              <div className="mb-8 mt-4">
+                {isVoiceOrSalesPost ? (
                   <CTABanner />
-                </div>
-              )}
+                ) : (
+                  <CTABanner
+                    heading="Understand Tough Tongue AI in a free demo"
+                    subtext="A 30-minute walkthrough of Tough Tongue AI: AI interview and sales roleplay practice, and AI voice agents for calls and meetings. Bring your questions."
+                    primaryLabel="Schedule a free demo"
+                    secondaryLabel="Try it yourself"
+                  />
+                )}
+              </div>
 
               {/* Sitewide Interactive Tools Discovery Suite */}
               <InteractiveToolsBanner />
@@ -392,45 +405,27 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                 </a>
               </div>
             </div>
-            {/* Next step: practice for interview posts, a live demo for voice AI and sales posts */}
-            {isVoiceOrSalesPost ? (
-              <div className="rounded-xl border border-border bg-surface p-4 text-left">
-                <span className="mb-1 block font-mono text-kicker uppercase tracking-[0.08em] text-fg-2">
-                  Tough Tongue AI · our product
-                </span>
-                <p className="mb-3 text-small text-fg">
-                  AI voice agents for calls and meetings, and AI sales roleplay for your team.
-                </p>
-                <Link
-                  href="https://cal.com/ajitesh/30min"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 w-full items-center justify-center rounded-full bg-signal text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong"
-                >
-                  Book a live demo
-                </Link>
-              </div>
-            ) : (
-              <div className="rounded-xl border border-border bg-signal-tint p-4 text-left">
-                <span className="mb-1 block font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
-                  Free · voice · 10 minutes
-                </span>
-                <p className="mb-3 text-small text-fg">
-                  Practise these questions out loud with an AI interviewer that follows up.
-                </p>
-                <MockInterviewButton caption={false} />
-              </div>
-            )}
+            {/* Next step on every post: a free demo (Dec 2026) */}
+            <div className="rounded-xl border border-border bg-surface p-4 text-left">
+              <span className="mb-1 block text-caption font-semibold text-signal-strong">
+                Free demo · 30 minutes
+              </span>
+              <p className="mb-3 text-small text-fg">
+                See how Tough Tongue AI works: AI roleplay practice and voice agents for calls and
+                meetings.
+              </p>
+              <Link
+                href={DEMO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 w-full items-center justify-center rounded-full bg-signal text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong"
+              >
+                Schedule a free demo
+              </Link>
+            </div>
           </aside>
         </div>
       </div>
-
-      {!isVoiceOrSalesPost && (
-        <MockInterviewCTA
-          title="Read it. Now say it out loud."
-          body="A voice interviewer asks you questions like the ones in this post, follows up on your answers, and tells you what was strong and what was thin. Free, on Tough Tongue AI."
-        />
-      )}
 
       <SiteFooter />
 

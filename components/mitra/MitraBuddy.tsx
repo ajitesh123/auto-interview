@@ -31,13 +31,14 @@ function lineFor(path: string): string {
   if (path.startsWith('/learn-ai'))
     return 'Can you explain this out loud? Try it in a mock interview.'
   if (path.startsWith('/paul-graham')) return 'Pitch it out loud. I’ll play the interviewer.'
-  if (path.startsWith('/blog')) return 'Reading is step one. Say it out loud next.'
   if (/(questions|interview|tell-me|why-should|star-method|guesstimate)/.test(path))
     return 'Ready? Answer these out loud with an AI interviewer.'
   if (/(cv|resume|cover-letter|linkedin|referral)/.test(path))
     return 'CV done? Next, practise the interview.'
   return 'Practise this interview out loud. It’s free.'
 }
+
+const DEMO_URL = 'https://cal.com/ajitesh/30min'
 
 export default function MitraBuddy() {
   const path = usePathname() || '/'
@@ -82,7 +83,13 @@ export default function MitraBuddy() {
 
   // The homepage hero has its own Mitra; once per page means no floating one there.
   if (path === '/' || HIDE_ON.some((p) => path.startsWith(p))) return null
-  const lifted = STICKY_BAR.some((p) => path.startsWith(p))
+  // Blog posts have the floating nav pill in the bottom-right corner: sit above it
+  const lifted = STICKY_BAR.some((p) => path.startsWith(p)) || path.startsWith('/blog/')
+  // Blog posts point to a free product demo instead of the mock interview (Dec 2026, Rahul)
+  const isBlog = path.startsWith('/blog/')
+  const href = isBlog ? DEMO_URL : '/free-mock-interview'
+  const line = isBlog ? 'Want to see Tough Tongue AI? Book a free demo.' : lineFor(path)
+  const ext = isBlog ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 
   const quiet = () => {
     setTalk(false)
@@ -96,14 +103,18 @@ export default function MitraBuddy() {
   return (
     <div
       className={`pointer-events-none fixed right-3 z-40 flex items-end gap-2 transition-[opacity,transform] duration-slow ease-out sm:right-5 print:hidden ${
-        lifted ? 'bottom-20 lg:bottom-5' : 'bottom-3 sm:bottom-5'
+        lifted
+          ? path.startsWith('/blog/')
+            ? 'bottom-24'
+            : 'bottom-20 lg:bottom-5'
+          : 'bottom-3 sm:bottom-5'
       } ${shown ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
       aria-hidden={!shown}
     >
       {talk && (
         <div className="mitra-bubble pointer-events-auto relative mb-9 max-w-[200px] rounded-2xl rounded-br-md bg-surface px-3.5 py-2.5 text-small font-medium leading-snug text-fg shadow-lift ring-1 ring-border sm:max-w-[230px]">
-          <Link href="/free-mock-interview" className="hover:text-signal-strong">
-            {lineFor(path)}
+          <Link href={href} {...ext} className="hover:text-signal-strong">
+            {line}
           </Link>
           <button
             type="button"
@@ -116,9 +127,10 @@ export default function MitraBuddy() {
         </div>
       )}
       <Link
-        href="/free-mock-interview"
-        aria-label="Mitra: practise a free mock interview"
-        title="Practise a free mock interview"
+        href={href}
+        {...ext}
+        aria-label={isBlog ? 'Mitra: book a free demo' : 'Mitra: practise a free mock interview'}
+        title={isBlog ? 'Book a free demo' : 'Practise a free mock interview'}
         className="mitra-owl pointer-events-auto block h-[60px] w-[52px] shrink-0 transition-transform duration-base hover:-translate-y-1 sm:h-[74px] sm:w-[64px]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}

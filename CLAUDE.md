@@ -1,0 +1,43 @@
+# autointerviewai.com: rules for every change
+
+These are Rahul's standing decisions (Dec 2026). They apply to every run, including the scheduled
+"Auto Interview build" task.
+
+## Look and feel: Lesson Cards + Mitra
+
+- Lesson Cards theme everywhere: bg #F7F5F0, white cards, ink #141414, blue #4A6CF7, sun #FFD338,
+  leaf #2FA45B, Outfit font, big rounded cards (rounded-3xl, shadow-lift). No dark pages.
+- Less text up top. Every page opens with something to do (a card, a guess, a tool), then the reading.
+- Mitra the owl: small, once per page, bottom-right (components/mitra/MitraBuddy.tsx). Never add more.
+- Logo stays as is.
+
+## Blog posts
+
+- The call to action in blogs is a free product demo, never the mock interview:
+  "Schedule a free demo" → https://cal.com/ajitesh/30min (layouts/PostLayout.tsx already does this).
+  Do not add MockInterviewButton or MockInterviewCTA inside posts.
+- Blogs are "live": use visual MDX components instead of walls of text. Available:
+  - `<LessonCards cards={[{ tag, title, body, tone: 'sun'|'blue'|'leaf'|'white' }]} numbered? label? />`
+  - `<QuickCheck q options={[...]} answer={index} why="..." />` (one-question quiz)
+  - `<Figure>` with `<BarList>`, `<RangeList>`, `<ColumnChart>`, `<LineChart>`, `<SegmentBar>`
+    (always give `source`, `updated` and `table`), `<StatRow>`, `<Flow>`, `<CompareTable>`,
+    `<Insight>`, `<PullQuote>`, `<KeyFacts>`.
+- Every word must be in the server-rendered HTML (search engines, Brave, ChatGPT, Claude, Gemini,
+  Perplexity read it). No content fetched on click; answers in `<details>` are fine.
+- Visuals only show facts already sourced in the post or newly verified with a source. Never chart
+  an unsourced number, and never chart paused claims (99.8% ATS, 50,000+, 348ms, 42.8%,
+  sub-350ms/sub-40ms latency, benchmark telemetry tables).
+- Upgrade order: top posts by Search Console clicks that have 0 visual components first. Add 2–4
+  visuals per post (a LessonCards summary near the top, one Figure on the key numbers, one
+  QuickCheck), bump `lastmod`, keep headings and FAQ text intact.
+
+## Role pages
+
+- Role hub hero: "Guess the pay" card when pay data exists (components/lessonCards/payBands.ts),
+  then the practice deck. Homepage "Pick a card." opens FDE, AI PM, Chief of Staff, AI Engineer.
+
+## Never
+
+- Apollo data anywhere on the site. API keys in code (the repo is public). Third-party PDFs.
+  Harvard affiliation claims. Removing nav items or deleting/redirecting pages with traffic
+  without Rahul's OK. Committing `app/tag-data.json` or `tsconfig.tsbuildinfo`.
