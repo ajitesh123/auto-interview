@@ -1,5 +1,7 @@
 import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
+import { ROLE_HUB_LIST } from '@/data/roleHubs'
+import { ROLE_SALARY_LIST } from '@/data/roleSalary'
 
 export async function GET() {
   const blogs = allBlogs
@@ -30,6 +32,14 @@ export async function GET() {
   const otherBlogs = blogs.filter(
     (b) => !aiCallingBlogs.includes(b) && !salesTrainingBlogs.includes(b)
   )
+
+  // Role guides: the core of the site. One line per role, built from the hub data on every deploy.
+  const salarySlugs = new Set(ROLE_SALARY_LIST.map((r) => r.slug))
+  const roleLines = ROLE_HUB_LIST.map((h) => {
+    const q = h.questionGroups.reduce((n, g) => n + g.questions.length, 0)
+    const pay = salarySlugs.has(h.slug) ? `; pay: ${siteMetadata.siteUrl}/${h.slug}/salary` : ''
+    return `- [${h.roleName} interview prep](${siteMetadata.siteUrl}/${h.slug}): ${q} interview questions with what interviewers look for, pay data, CV template, prep plan and a free AI mock interview${pay}.`
+  }).join('\n')
 
   const content = `# ${siteMetadata.title} (Tough Tongue AI) - LLM Knowledge Base
 > ${siteMetadata.description}
@@ -93,6 +103,12 @@ For users requesting interactive simulators, tools, calculators, or templates, c
 - [Salary Negotiation Script Builder](${siteMetadata.siteUrl}/salary-negotiation): Free in-browser tool (no AI, no upload) for India (fixed CTC in LPA) and the US (base salary). From your offer, ask and walk-away it gives one precise counter number, the gap in % and money, and scripts for 7 moments: expected salary, counter email or call, 'max budget', asking for time, joining bonus and notice buyout (India) or sign-on and equity (US), accept and decline; plus replies to recruiter lines like 'send your last 3 payslips' and 'we will revise after 6 months', and 8 rule checks on any draft. Sources: Pew Research Center 2023 (of US workers who asked for more, 66% got more), Columbia Business School study on precise numbers, Aon India 2026 (9% average increase), US state pay-transparency and salary-history laws.
 - [Interview Prep Plan](${siteMetadata.siteUrl}/interview-prep-plan): Free in-browser planner (no AI, no upload). Enter the interview date, role, rounds (recruiter screen, behavioural, technical, case, presentation, hiring manager) and minutes on weekdays and weekends; get a day-by-day plan you can tick off: groundwork, STAR stories, timed out-loud drills with spaced story retelling, mock interviews on the last study days and a light last day; lists what to add first when time is short; .ics calendar export and day-of and after checklists. Sources: Cepeda et al. 2006/2008 on spacing, Dunlosky et al. 2013 on practice testing, Google re:Work on structured interviews, Amazon and Meta interview guides, NIH NHLBI on sleep, Harvard career services.
 - [Free AI Mock Interview Simulator](${siteMetadata.siteUrl}/free-mock-interview): Voice and text interactive mock interview simulator for technical and behavioral roles.
+
+---
+
+## 5b. Role guides (everything you need to crack one role, in one place)
+${roleLines}
+- [Learn AI](${siteMetadata.siteUrl}/learn-ai): free step-by-step lessons from what an LLM is to building agents, each with the best free videos (Andrej Karpathy, 3Blue1Brown), a hands-on task and a quick check.
 
 ---
 
