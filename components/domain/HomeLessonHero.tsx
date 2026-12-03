@@ -372,17 +372,14 @@ export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
               <MitraDeck
                 narrow
                 options={COURSES}
-                bubbleClass="right-full top-5 mr-1"
-                owl={
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
-                    alt=""
-                    width={64}
-                    height={74}
-                    className="h-[74px] w-[64px] drop-shadow-[0_8px_10px_rgba(20,20,20,0.2)]"
-                  />
-                }
+                bubbleClass="right-full top-6 mr-1"
+                sprite={{
+                  still: '/static/mitra/poke-sm-still.webp',
+                  anim: '/static/mitra/poke-sm.webp',
+                  width: 160,
+                  height: 125,
+                  className: 'h-[72px] w-[92px]',
+                }}
               />
             </div>
           </div>
@@ -390,17 +387,15 @@ export default function HomeLessonHero({ roles }: { roles: RailRole[] }) {
         <div className="relative hidden shrink-0 sm:block">
           <MitraDeck
             options={COURSES}
-            bubbleClass="-left-28 top-2"
-            owl={
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={motion ? '/static/mitra/stand.webp' : '/static/mitra/stand-still.webp'}
-                alt="Mitra, the Auto Interview owl"
-                width={168}
-                height={198}
-                className="h-auto w-[132px] drop-shadow-[0_14px_16px_rgba(20,20,20,0.2)] md:w-[168px]"
-              />
-            }
+            bubbleClass="-left-10 top-4"
+            sprite={{
+              still: '/static/mitra/poke-still.webp',
+              anim: '/static/mitra/poke.webp',
+              width: 300,
+              height: 234,
+              alt: 'Mitra, the Auto Interview owl',
+              className: 'h-auto w-[196px] md:w-[244px]',
+            }}
           />
         </div>
       </div>

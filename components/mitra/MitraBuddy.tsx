@@ -112,17 +112,13 @@ export default function MitraBuddy() {
           fan={FAN}
           back={BACK}
           options={cardsFor(path)}
-          owl={
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={animate ? '/static/mitra/stand-sm.webp' : '/static/mitra/stand-sm-still.webp'}
-              alt=""
-              width={64}
-              height={74}
-              className="h-[60px] w-[52px] object-contain drop-shadow-[0_8px_10px_rgba(20,20,20,0.22)] transition-transform duration-base hover:-translate-y-1 sm:h-[74px] sm:w-[64px]"
-              decoding="async"
-            />
-          }
+          sprite={{
+            still: '/static/mitra/poke-sm-still.webp',
+            anim: '/static/mitra/poke-sm.webp',
+            width: 160,
+            height: 125,
+            className: 'h-[62px] w-[80px] sm:h-[75px] sm:w-[96px]',
+          }}
         />
       </div>
     </div>
