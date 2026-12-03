@@ -1336,3 +1336,34 @@ span.rounded.bg-muted {
   background: rgb(var(--sun-soft));
   color: rgb(var(--fg));
 }
+
+/* Card grids on every page (resources, CV templates by role, "Keep going", tool lists, role
+   cards): white boxes become a rhythm of soft lesson-card colours, one rule for the whole site.
+   Cards keep their hairline-free lift; text colours stay readable on every tint. */
+.grid > a.border.border-border.bg-surface,
+.grid > li > a.border.border-border.bg-surface,
+.grid > div.border.border-border.bg-surface:has(> a:only-child) {
+  border-color: transparent;
+}
+.grid > a.border.border-border.bg-surface:nth-child(4n + 1),
+.grid > li:nth-child(4n + 1) > a.border.border-border.bg-surface {
+  background: rgb(var(--sun-soft));
+}
+.grid > a.border.border-border.bg-surface:nth-child(4n + 2),
+.grid > li:nth-child(4n + 2) > a.border.border-border.bg-surface {
+  background: rgb(238 241 255);
+}
+.grid > a.border.border-border.bg-surface:nth-child(4n + 3),
+.grid > li:nth-child(4n + 3) > a.border.border-border.bg-surface {
+  background: rgb(var(--leaf-soft));
+}
+.grid > a.border.border-border.bg-surface:nth-child(4n),
+.grid > li:nth-child(4n) > a.border.border-border.bg-surface {
+  background: rgb(var(--surface));
+  border-color: rgb(var(--border));
+}
+/* tags inside tinted cards stay white so they still read as tags */
+.grid > a.border.border-border.bg-surface span.rounded-full.bg-muted,
+.grid > li > a.border.border-border.bg-surface span.rounded-full.bg-muted {
+  background: rgb(255 255 255 / 0.85);
+}
