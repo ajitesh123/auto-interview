@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import VideoShelf from '@/components/videos/VideoShelf'
 import DomainLayout from '@/components/domain/DomainLayout'
 import { RevealRoot } from '@/components/roleHub/JourneyClient'
 import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/roleHub/icons'
@@ -326,6 +327,9 @@ export default function LearnAiHub() {
               </div>
             </section>
           )}
+
+          {/* ---------- Videos: Karpathy, 3Blue1Brown ---------- */}
+          <VideoShelf shelf="learn-ai" />
 
           {/* ---------- FAQ ---------- */}
           <section aria-labelledby="faq-title" className="space-y-5">

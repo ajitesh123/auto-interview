@@ -23,6 +23,7 @@ import PracticeQuestion from './blog/PracticeQuestion'
 import KeyFacts from './blog/KeyFacts'
 import LessonCards from './blog/LessonCards'
 import QuickCheck from './blog/QuickCheck'
+import VideoCard from './videos/VideoCard'
 import SalesLmsCalculator from './blog/SalesLmsCalculator'
 import AiLmsPicker from './blog/AiLmsPicker'
 import IndiaLmsCalculator from './blog/IndiaLmsCalculator'
@@ -224,6 +225,18 @@ import { Tweet } from 'react-tweet'
 export const components: MDXComponents = {
   LessonCards,
   QuickCheck,
+  // <YouTube id="..." title="..." channel="..." why="..." /> : a themed, click-to-play video card
+  YouTube: (p: {
+    id: string
+    title: string
+    channel: string
+    why: string
+    tone?: 'sun' | 'blue' | 'leaf' | 'white'
+  }) => (
+    <div className="my-8 max-w-xl">
+      <VideoCard v={p} tone={p.tone} />
+    </div>
+  ),
   Image,
   TOCInline,
   a: CustomLink,

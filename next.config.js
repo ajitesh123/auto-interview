@@ -13,7 +13,7 @@ const ContentSecurityPolicy = `
   media-src 'self' *.s3.amazonaws.com *.cloudfront.net;
   connect-src * https://api-gateway.umami.dev;
   font-src 'self' https://fonts.gstatic.com;
-  frame-src giscus.app www.loom.com www.youtube.com open.spotify.com app.toughtongueai.com
+  frame-src giscus.app www.loom.com www.youtube.com www.youtube-nocookie.com open.spotify.com app.toughtongueai.com
 `
 
 const securityHeaders = [

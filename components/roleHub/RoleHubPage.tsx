@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import VideoShelf from '@/components/videos/VideoShelf'
 import { ROLE_SALARIES } from '@/data/roleSalary'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
@@ -1371,12 +1372,15 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   </div>
                   <p className="mt-1 text-caption text-fg-2">
                     {h.questionGroups.reduce((n, g) => n + g.questions.length, 0)} questions · pay ·
-                    who is hiring
+                    prep plan
                   </p>
                 </Link>
               ))}
             </div>
           </section>
+
+          {/* Hand-picked YouTube videos for this role (data/videos.ts) */}
+          <VideoShelf shelf={hub.slug} />
 
           {/* FAQ */}
           <section id="faq" aria-labelledby="faq-title" className="scroll-mt-28 space-y-5">

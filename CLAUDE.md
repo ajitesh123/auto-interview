@@ -39,6 +39,16 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   visuals per post (a LessonCards summary near the top, one Figure on the key numbers, one
   QuickCheck), bump `lastmod`, keep headings and FAQ text intact.
 
+## Videos (Rahul, Dec 3 2026)
+
+- Add the best YouTube explainers wherever they help someone learn: role hubs, Learn AI, guesstimates,
+  case interviews, blog posts. Data in data/videos.ts (shelf per page, rendered by
+  components/videos/VideoShelf.tsx); in MDX use `<YouTube id title channel why />`.
+- Verify every video with YouTube oEmbed (https://www.youtube.com/oembed?url=...&format=json) and copy
+  the exact title and channel; record the check date. Prefer the original teacher (Karpathy,
+  3Blue1Brown, real mock interviews by practitioners, our own Tough Tongue AI videos); no shorts, no
+  clickbait salary videos, max 6 per shelf. Players load only on click (youtube-nocookie).
+
 ## Header menu (approved by Rahul, Dec 3 2026)
 
 - Five groups in components/domain/GlassNav.tsx: Roles · Interview prep · Resume · Learn · For teams,

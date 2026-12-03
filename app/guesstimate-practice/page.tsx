@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import VideoShelf from '@/components/videos/VideoShelf'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
@@ -655,6 +656,10 @@ export default function GuesstimatePracticePage() {
               they are not published figures.
             </p>
           </Section>
+        </div>
+
+        <div className="mx-auto mt-16 max-w-page px-5 md:px-8">
+          <VideoShelf shelf="guesstimate" />
         </div>
 
         <MockInterviewCTA
