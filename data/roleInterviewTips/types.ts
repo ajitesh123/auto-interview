@@ -59,8 +59,33 @@ export interface TipRound {
   practice?: { label: string; href: string } // matching questions on the hub
 }
 
+/** Role-specific copy for the template (no role text is hard-coded in the component). */
+export interface TipsCopy {
+  /** Overrides for the round-type labels used in the chart and stats. */
+  roundLabels?: Partial<Record<RoundType, string>>
+  /** Stat sub-line after "median N" for the rounds tile, e.g. "incl. the recruiter call". */
+  roundsIncl: string
+  flow: { title: string; sub: string; steps: { title: string; body: string }[]; source: Src[] }
+  chartSourceLabel: string
+  chartNote: string
+  movesTitle: string
+  movesLabel: string
+  moves: { label: string; weak: string; strong: string }[]
+  movesSources: Src[]
+  /** Body may use {share:<roundType>} and {nFull}. */
+  insight: { title: string; body: string }
+  loopsIntro: string
+  loopsAria: string
+  indiaMeta: string
+  /** Caption for quotes from an official company source, e.g. 'Company’s own prep page'. */
+  officialLabel: string
+  /** Stat sub-line wording for official loops, e.g. 'from company prep pages'. */
+  officialSub: string
+}
+
 export interface RoleInterviewTips {
   slug: string
+  copy: TipsCopy
   metaTitle: string // <= 60
   metaDescription: string // 150–160
   h1: string

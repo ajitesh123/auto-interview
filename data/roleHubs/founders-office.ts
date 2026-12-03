@@ -28,7 +28,7 @@ const foundersOffice: RoleHub = {
   },
   roleName: "Founder's Office",
   shortName: "Founder's Office",
-  metaTitle: "Founder's Office Interview Guide 2026: Questions, Assignments & Pay",
+  metaTitle: "Founder's Office Interview 2026: Questions, Assignment, Pay",
   metaDescription:
     "How to get a Founder's Office job: what the role really is, the take-home assignment, 25 interview questions with model answers, real posted pay in India.",
   keywords: [

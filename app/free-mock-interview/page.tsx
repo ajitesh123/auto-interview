@@ -8,7 +8,7 @@ import MockInterviewPicker, { type MockOption } from '@/components/ai/MockInterv
 export const metadata: Metadata = {
   title: 'Free AI Mock Interview: Practice Online With AI (2026)',
   description:
-    'Practise a mock interview out loud with an AI voice interviewer: product manager case, consulting case, AI engineer technical round, or speaking clarity. Free to start, runs in your browser.',
+    'Practise a mock interview out loud with an AI voice interviewer: PM case, consulting case, AI engineer round or speaking clarity. Free, in your browser.',
   keywords:
     'free mock interview, AI interview simulator, behavioral interview practice, coding interview prep, technical mock interview, Tough Tongue AI',
   alternates: {

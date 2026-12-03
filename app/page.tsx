@@ -5,7 +5,7 @@ import { HOME_FAQS } from '@/components/domain/homeFaqs'
 export const metadata: Metadata = {
   title: 'Free ATS CV Templates, Mock Interviews & AI Tools (2026)',
   description:
-    'Free interview prep for 10 roles: real reported interview questions, salary data, one-page resume (CV) Word templates, Learn AI lessons, free tools and a free AI mock interview. No signup.',
+    'Free interview prep for 11 roles: real interview questions, salary data, one-page CV (resume) templates, free tools and a free AI mock interview. No signup.',
   keywords:
     'Auto Interview AI, CV templates, ATS resume template, one-page resume template, MBA interview resources, consulting casebook, mock interview AI, career preparation, job cracking platform, free resume download, interview practice, career intelligence',
   openGraph: {

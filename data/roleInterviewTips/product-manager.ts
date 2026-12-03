@@ -74,6 +74,70 @@ const S = {
 
 const PRODUCT_MANAGER_TIPS: RoleInterviewTips = {
   slug: 'product-manager',
+  copy: {
+    roundsIncl: 'incl. the recruiter call',
+    flow: {
+      title:
+        'Most PM loops start with two screens, then case and behavioural rounds, then a final check',
+      sub: 'The order of the case and behavioural rounds varies (Google’s reported loop opened with behavioural). Ask your recruiter for your round names and match them to the cards below.',
+      steps: [
+        { title: 'Recruiter call', body: 'Fit, level, logistics' },
+        { title: 'PM / HM screen', body: 'One product + one behavioural' },
+        { title: 'Take-home (some)', body: 'Amazon writing; Flipkart APM 2-pager' },
+        { title: 'Case rounds', body: 'Product sense, analytics, strategy, technical' },
+        { title: 'Behavioural', body: 'Leadership, conflict, failure' },
+        { title: 'Final check', body: 'Bar raiser, HM or director' },
+      ],
+      source: [
+        { label: 'Amazon PM interview prep', url: S.amazon.url },
+        { label: 'Reported loops on this page', url: '#loops' },
+      ],
+    },
+    chartSourceLabel: 'Glassdoor, AmbitionBox and aced.io reports in the loops table',
+    chartNote:
+      'A round counts for two types when the source says it covered both (an Amazon bar raiser is behavioural; one Flipkart design round also asked behavioural questions). Official Amazon and Flipkart APM processes add a writing round but are partial lists, so they are not counted.',
+    movesTitle: 'The same six moves win every round',
+    movesLabel: 'Weak vs strong moves in a PM interview',
+    moves: [
+      {
+        label: 'First 30 seconds',
+        weak: 'Starts listing ideas',
+        strong: 'States the goal and one user',
+      },
+      {
+        label: 'Choosing',
+        weak: 'Keeps every option open',
+        strong: 'Ranks and picks one, names the trade-off',
+      },
+      { label: 'Evidence', weak: '“It went well”', strong: 'What it moved, with a number' },
+      {
+        label: 'Structure',
+        weak: 'Recites a framework',
+        strong: 'Leads with a thesis, uses steps that fit',
+      },
+      { label: 'Credit', weak: '“I did everything”', strong: '“We”, and which call was mine' },
+      {
+        label: 'Under pushback',
+        weak: 'Defends the first idea',
+        strong: 'Listens, updates, says why',
+      },
+    ],
+    movesSources: [
+      { label: 'Barron Ernst', url: S.ernst.url },
+      { label: 'Atlassian', url: S.atlassian.url },
+      { label: 'Amazon', url: S.amazon.url },
+    ],
+    insight: {
+      title: 'If you fix one thing',
+      body: 'Put a number in every answer. Amazon asks for it on its own prep page, and the Amazon candidate who reported a weak round in May 2026 named missing data points as the reason.',
+    },
+    loopsIntro:
+      'Every loop below links to where it was reported or published. Dates are as the source gives them; aced.io shows relative dates, so we give the approximate month as of the date we opened it.',
+    loopsAria: 'Product manager interview loops by company',
+    indiaMeta: 'India · campus APM and consumer companies',
+    officialLabel: 'Company’s own prep page',
+    officialSub: 'from company prep pages',
+  },
   metaTitle: 'Product Manager Interview Tips 2026: Round by Round',
   metaDescription:
     'PM interview tips for every round, from {nLoops} mapped loops (Google, Meta, Amazon, Microsoft, Flipkart): what each round tests, do/avoid, weak vs strong answers.',

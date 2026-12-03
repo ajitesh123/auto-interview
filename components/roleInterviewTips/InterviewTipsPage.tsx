@@ -3,19 +3,21 @@ import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
 import type { RoleHub } from '@/data/roleHubs/types'
 import type { RoleInterviewTips, TipRound } from '@/data/roleInterviewTips/types'
-import { tipStats, fillTips, ROUND_LABELS, interviewTipsPath } from '@/data/roleInterviewTips'
+import { tipStats, fillTips, roundLabel, interviewTipsPath } from '@/data/roleInterviewTips'
 import KitStrip from '@/components/roleKits/KitStrip'
 import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import { ArrowRightIcon } from '@/components/roleHub/icons'
 import { Figure, BarList, CompareTable, StatRow, Flow, Insight } from '@/components/viz'
 import { SelfScore, WeekChecklist } from './TipsClient'
+import PracticeDeck from '@/components/lessonCards/PracticeDeck'
+import { deckFor } from '@/components/lessonCards/deck'
 
 // Template for /<role>/interview-tips. Everything is in the server HTML; the client islands only
 // remember checkbox ticks. Counts come from tipStats() over the mapped loops, never typed.
 
 const SITE = 'https://www.autointerviewai.com'
 const container = 'mx-auto w-full max-w-[1100px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-small font-semibold'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -98,7 +100,9 @@ function RoundCard({
   slug,
   inLoops,
   nFull,
+  official,
 }: {
+  official: string
   r: TipRound
   n: number
   total: number
@@ -161,10 +165,9 @@ function RoundCard({
           <ul className="mt-3 grid gap-3 md:grid-cols-2">
             {r.evidence.map((e) => (
               <li key={e.quote} className="border-t border-border pt-3">
-                <p className="font-serif text-body italic leading-relaxed text-fg">“{e.quote}”</p>
+                <p className="text-body italic leading-relaxed text-fg">“{e.quote}”</p>
                 <p className="mt-1.5 text-caption text-fg-3">
-                  {e.official ? 'Company’s own prep page' : e.who} ·{' '}
-                  <Ext href={e.src.url}>{e.src.label}</Ext>
+                  {e.official ? official : e.who} · <Ext href={e.src.url}>{e.src.label}</Ext>
                 </p>
               </li>
             ))}
@@ -254,27 +257,32 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">Interview tips</span>
           </nav>
-          <header className="mt-8 max-w-3xl">
-            <div className={`${kicker} text-signal-strong`}>
-              {fillTips(t, t.kicker)} · Updated {fmtDate(t.checked)}
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+            <header className="lg:col-span-7">
+              <div className={`${kicker} text-signal-strong`}>
+                {fillTips(t, t.kicker)} · Updated {fmtDate(t.checked)}
+              </div>
+              <h1 className="mt-4 text-h1 font-bold text-fg md:text-display">{t.h1}</h1>
+              <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
+                <div className={`${kicker} text-signal-ink`}>The short answer</div>
+                <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg md:text-body-lg">
+                  {fillTips(t, t.directAnswer)}
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap items-start gap-3">
+                <MockInterviewButton role={hub.roleName} />
+                <a
+                  href="#rounds"
+                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+                >
+                  Tips for each round
+                </a>
+              </div>
+            </header>
+            <div className="lc-rise lg:col-span-5 lg:pt-2" style={{ animationDelay: '120ms' }}>
+              <PracticeDeck cards={deckFor(hub, 8)} title={`${hub.shortName} warm-up`} compact />
             </div>
-            <h1 className="mt-4 font-serif text-h1 font-medium text-fg md:text-display">{t.h1}</h1>
-            <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
-              <div className={`${kicker} text-signal-ink`}>The short answer</div>
-              <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg md:text-body-lg">
-                {fillTips(t, t.directAnswer)}
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap items-start gap-3">
-              <MockInterviewButton role={hub.roleName} />
-              <a
-                href="#rounds"
-                className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
-              >
-                Tips for each round
-              </a>
-            </div>
-          </header>
+          </div>
           <div className="mt-8">
             <KitStrip hub={hub} current="interview-tips" />
           </div>
@@ -286,7 +294,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
               {
                 label: 'Interview loops mapped',
                 value: String(st.nLoops),
-                sub: `${st.nReported} reported by candidates, ${st.nOfficial} from company prep pages`,
+                sub: `${st.nReported} reported by candidates, ${st.nOfficial} ${t.copy.officialSub}`,
               },
               {
                 label: 'Companies',
@@ -296,7 +304,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
               {
                 label: 'Rounds in a complete loop',
                 value: `${st.minRounds}–${st.maxRounds}`,
-                sub: `median ${st.medRounds}, incl. the recruiter call (${st.nFull} complete loops)`,
+                sub: `median ${st.medRounds}, ${t.copy.roundsIncl} (${st.nFull} complete loops)`,
               },
               {
                 label: 'Newest report',
@@ -308,24 +316,12 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
 
           <Figure
             label="The usual order · from the loops below"
-            title="Most PM loops start with two screens, then case and behavioural rounds, then a final check"
-            sub="The order of the case and behavioural rounds varies (Google’s reported loop opened with behavioural). Ask your recruiter for your round names and match them to the cards below."
-            source={[
-              { label: 'Amazon PM interview prep', url: t.loops[0].src.url },
-              { label: 'Reported loops on this page', url: '#loops' },
-            ]}
+            title={t.copy.flow.title}
+            sub={t.copy.flow.sub}
+            source={t.copy.flow.source}
             updated={`opened ${fmtDate(t.checked)}`}
           >
-            <Flow
-              steps={[
-                { title: 'Recruiter call', body: 'Fit, level, logistics' },
-                { title: 'PM / HM screen', body: 'One product + one behavioural' },
-                { title: 'Take-home (some)', body: 'Amazon writing; Flipkart APM 2-pager' },
-                { title: 'Case rounds', body: 'Product sense, analytics, strategy, technical' },
-                { title: 'Behavioural', body: 'Leadership, conflict, failure' },
-                { title: 'Final check', body: 'Bar raiser, HM or director' },
-              ]}
-            />
+            <Flow steps={t.copy.flow.steps} />
           </Figure>
 
           <Figure
@@ -334,7 +330,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
             sub="How many of the complete loops we mapped include each round type. Partial loops (a company page, or a review that lists only the first round) are not counted."
             source={[
               {
-                label: 'Glassdoor, AmbitionBox and aced.io reports in the loops table',
+                label: t.copy.chartSourceLabel,
                 url: '#loops',
               },
             ]}
@@ -343,7 +339,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
               head: ['Round type', `Complete loops that include it (of ${st.nFull})`],
               rows: st.share.map((s) => [s.label, s.loops]),
             }}
-            note="A round counts for two types when the source says it covered both (an Amazon bar raiser is behavioural; one Flipkart design round also asked behavioural questions). Official Amazon and Flipkart APM processes add a writing round but are partial lists, so they are not counted."
+            note={t.copy.chartNote}
           >
             <BarList
               rows={st.share.map((s) => ({
@@ -397,6 +393,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
                 slug={hub.slug}
                 inLoops={shareOf[r.type] ?? 0}
                 nFull={st.nFull}
+                official={t.copy.officialLabel}
               />
             ))}
           </Section>
@@ -404,81 +401,38 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
           <Section
             id="moves"
             meta="Weak vs strong · the pattern across rounds"
-            title="The same five moves win every round"
+            title={t.copy.movesTitle}
             intro="Read across a row: the weak habit and the strong one are the same in every round, only the material changes."
           >
             <CompareTable
-              label="Weak vs strong moves in a PM interview"
+              label={t.copy.movesLabel}
               corner="Moment in the answer"
               columns={[{ name: 'Weak move' }, { name: 'Strong move', featured: true }]}
-              rows={[
-                {
-                  label: 'First 30 seconds',
-                  cells: [
-                    'Starts listing ideas',
-                    { v: 'States the goal and one user', best: true },
-                  ],
-                },
-                {
-                  label: 'Choosing',
-                  cells: [
-                    'Keeps every option open',
-                    { v: 'Ranks and picks one, names the trade-off', best: true },
-                  ],
-                },
-                {
-                  label: 'Evidence',
-                  cells: ['“It went well”', { v: 'What it moved, with a number', best: true }],
-                },
-                {
-                  label: 'Structure',
-                  cells: [
-                    'Recites a framework',
-                    { v: 'Leads with a thesis, uses steps that fit', best: true },
-                  ],
-                },
-                {
-                  label: 'Credit',
-                  cells: ['“I did everything”', { v: '“We”, and which call was mine', best: true }],
-                },
-                {
-                  label: 'Under pushback',
-                  cells: [
-                    'Defends the first idea',
-                    { v: 'Listens, updates, says why', best: true },
-                  ],
-                },
-              ]}
+              rows={t.copy.moves.map((m) => ({
+                label: m.label,
+                cells: [m.weak, { v: m.strong, best: true }],
+              }))}
               caption={
                 <>
-                  From the reports on this page and hiring-manager writing:{' '}
-                  <Ext href={t.sources.find((s) => s.url.includes('naspers'))?.url ?? '#'}>
-                    Barron Ernst
-                  </Ext>
-                  ,{' '}
-                  <Ext href={t.sources.find((s) => s.url.includes('atlassian'))?.url ?? '#'}>
-                    Atlassian
-                  </Ext>
-                  ,{' '}
-                  <Ext href={t.sources.find((s) => s.url.includes('amazon.jobs'))?.url ?? '#'}>
-                    Amazon
-                  </Ext>{' '}
+                  From the reports on this page and hiring writing:{' '}
+                  {t.copy.movesSources.map((x, i) => (
+                    <span key={x.url}>
+                      {i > 0 && ', '}
+                      <Ext href={x.url}>{x.label}</Ext>
+                    </span>
+                  ))}{' '}
                   (opened {fmtDate(t.checked)})
                 </>
               }
             />
-            <Insight title="If you fix one thing">
-              Put a number in every answer. Amazon asks for it on its own prep page, and the Amazon
-              candidate who reported a weak round in May 2026 named missing data points as the
-              reason.
-            </Insight>
+            <Insight title={t.copy.insight.title}>{fillTips(t, t.copy.insight.body)}</Insight>
           </Section>
 
           <Section
             id="loops"
             meta={`${st.nLoops} loops · ${st.nReported} reported · ${st.nOfficial} official`}
             title="What each company’s loop looked like"
-            intro="Every loop below links to where it was reported or published. Dates are as the source gives them; aced.io shows relative dates, so we give the approximate month as of the date we opened it."
+            intro={t.copy.loopsIntro}
           >
             <p className="text-caption text-fg-3 md:hidden">
               Swipe the table sideways to see dates and sources →
@@ -488,7 +442,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
               role="region"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
-              aria-label="Product manager interview loops by company"
+              aria-label={t.copy.loopsAria}
             >
               <table className="w-full min-w-[640px] text-left text-small">
                 <thead className="bg-muted text-fg-2">
@@ -543,11 +497,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
             </div>
           </Section>
 
-          <Section
-            id="india"
-            meta="India · campus APM and consumer companies"
-            title="If you are interviewing in India"
-          >
+          <Section id="india" meta={t.copy.indiaMeta} title="If you are interviewing in India">
             <div className="grid gap-4 md:grid-cols-2">
               {t.india.map((x) => (
                 <div key={x.title} className="rounded-xl border border-border bg-surface p-5">
@@ -682,7 +632,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
                     <span>{f.q}</span>
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                      className="mt-0.5 text-fg-3 transition-transform duration-base group-open:rotate-45"
                     >
                       +
                     </span>
@@ -713,8 +663,8 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
             <p className="mt-4 max-w-[68ch] text-caption text-fg-3">
               Weak and strong openings are examples we wrote; people, products and numbers in them
               are illustrative. Quotes are copied from the linked pages and kept under 25 words.
-              Round labels such as “{ROUND_LABELS['product-sense']}” are our grouping of the names
-              each company uses. See also the{' '}
+              Round labels such as “{roundLabel(t, t.rounds[t.rounds.length - 1].type)}” are our
+              grouping of the names each company uses. See also the{' '}
               <Link href={`/${hub.slug}`} className={link}>
                 {hub.roleName} interview guide
               </Link>

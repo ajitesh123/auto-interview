@@ -1,9 +1,11 @@
 import type { RoleInterviewTips, RoundType } from './types'
 import PRODUCT_MANAGER_TIPS from './product-manager'
+import FOUNDERS_OFFICE_TIPS from './founders-office'
 
 /** Interview tips pages, keyed by role hub slug. Route: /<slug>/interview-tips */
 export const ROLE_INTERVIEW_TIPS: Record<string, RoleInterviewTips> = {
   'product-manager': PRODUCT_MANAGER_TIPS,
+  'founders-office': FOUNDERS_OFFICE_TIPS,
 }
 
 export const interviewTipsPath = (slug: string) => `/${slug}/interview-tips`
@@ -20,16 +22,23 @@ export const ROUND_LABELS: Record<RoundType, string> = {
   final: 'Final / bar raiser',
 }
 
+export const roundLabel = (t: RoleInterviewTips, type: RoundType) =>
+  t.copy.roundLabels?.[type] ?? ROUND_LABELS[type]
+
 /** Every count shown on the page, computed from the mapped loops. */
 export function tipStats(t: RoleInterviewTips) {
   const full = t.loops.filter((l) => !l.partial)
   const sizes = full.map((l) => l.rounds.length).sort((a, b) => a - b)
   const mid = Math.floor(sizes.length / 2)
   const med = sizes.length % 2 ? sizes[mid] : (sizes[mid - 1] + sizes[mid]) / 2
-  const types = Object.keys(ROUND_LABELS) as RoundType[]
+  const used = new Set<RoundType>([
+    ...t.rounds.map((r) => r.type),
+    ...t.loops.flatMap((l) => l.rounds.flatMap((r) => [r.type, ...(r.also ?? [])])),
+  ])
+  const types = (Object.keys(ROUND_LABELS) as RoundType[]).filter((x) => used.has(x))
   const share = types.map((type) => ({
     type,
-    label: ROUND_LABELS[type],
+    label: roundLabel(t, type),
     loops: full.filter((l) => l.rounds.some((r) => r.type === type || r.also?.includes(type)))
       .length,
   }))
@@ -83,7 +92,8 @@ export function fillTips(t: RoleInterviewTips, text: string) {
     maxRounds: String(s.maxRounds),
     medRounds: String(s.medRounds),
   }
-  return text.replace(/\{(\w+)\}/g, (all, k) => vals[k] ?? all)
+  for (const x of s.share) vals[`share:${x.type}`] = String(x.loops)
+  return text.replace(/\{([\w:-]+)\}/g, (all, k) => vals[k] ?? all)
 }
 
-export type { RoleInterviewTips, TipRound, Loop, RoundType } from './types'
+export type { RoleInterviewTips, TipRound, Loop, RoundType, TipsCopy } from './types'
