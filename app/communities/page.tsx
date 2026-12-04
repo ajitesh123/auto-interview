@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: 'Auto Interview AI',
     images: [
       {
-        url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+        url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
         width: 1200,
         height: 630,
         alt: 'Career Communities — Auto Interview AI',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Career Communities — CS, AI & Referrals',
     description: 'Role-specific peer networks for CS, AI engineering, and job referrals.',
-    images: ['https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'],
+    images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
   },
 }

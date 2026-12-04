@@ -3,7 +3,7 @@ import PgCourseHub from '@/components/pgCourse/PgCourseHub'
 import { SIX_MONTH_PLAN } from '@/data/pgCourse/plan'
 
 const url = 'https://www.autointerviewai.com/paul-graham'
-const image = 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'
+const image = 'https://www.autointerviewai.com/static/images/og-interview-ready.png'
 const title = 'Paul Graham’s Startup Advice: A Free 6-Month Course'
 const description =
   'Learn startups from Paul Graham’s essays and talks and how Y Combinator works: ideas, do things that don’t scale, growth, founders, fundraising. Free, sourced.'

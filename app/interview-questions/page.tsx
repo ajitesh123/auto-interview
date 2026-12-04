@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     siteName: 'Auto Interview AI',
     images: [
       {
-        url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+        url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
         width: 1200,
         height: 630,
         alt: 'Top Interview Questions and Answers Guide',
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: 'Top Interview Questions & Model Answers (2026 Guide)',
     description:
       'Curated behavioral scripts and role-specific interview playbooks with word-for-word sample answers and voice simulation practice.',
-    images: ['https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'],
+    images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
   },
 }

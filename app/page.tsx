@@ -9,25 +9,25 @@ export const metadata: Metadata = {
   keywords:
     'Auto Interview AI, CV templates, ATS resume template, one-page resume template, MBA interview resources, consulting casebook, mock interview AI, career preparation, job cracking platform, free resume download, interview practice, career intelligence',
   openGraph: {
-    title: 'Auto Interview AI | Walk into your interview ready',
+    title: 'Be interview ready with Auto Interview AI',
     description:
       'Free role guides with interview questions and model answers, pay data, one-page CV templates, browser tools, Learn AI lessons and a free AI mock interview.',
     type: 'website',
     url: 'https://www.autointerviewai.com',
     images: [
       {
-        url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+        url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
         width: 1200,
         height: 630,
-        alt: 'Auto Interview AI | Walk into your interview ready',
+        alt: 'Be interview ready with Auto Interview AI',
       },
     ],
   },
   twitter: {
-    title: 'Auto Interview AI | Walk into your interview ready',
+    title: 'Be interview ready with Auto Interview AI',
     description:
       'Free role guides, interview questions, pay data, CV templates, tools and a free AI mock interview.',
-    images: ['https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'],
+    images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
   },
   alternates: {

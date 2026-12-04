@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: 'Auto Interview AI',
       images: [
         {
-          url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+          url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
           width: 1200,
           height: 630,
           alt: `${roleData.roleName} Resume Template`,
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: roleData.metaTitle,
       description: roleData.metaDescription,
-      images: ['https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'],
+      images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
       creator: '@ajiteshleo',
     },
   }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import BatchHub from '@/components/pgCourse/batch/BatchHub'
 
 const url = 'https://www.autointerviewai.com/paul-graham/yc-batch'
-const image = 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'
+const image = 'https://www.autointerviewai.com/static/images/og-interview-ready.png'
 const title = 'The 12-Week YC Challenge: Run a YC Batch on Your Own'
 const description =
   'What happens inside Y Combinator each week of its 3-month batch, and a free 12-week challenge to do it yourself: weekly updates, partner frameworks, Demo Day.'

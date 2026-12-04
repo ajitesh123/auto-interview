@@ -6,7 +6,7 @@ import { ROLE_KITS, KIT_PATHS } from '@/data/roleKits'
 const hub = ROLE_HUBS['product-manager']
 const kit = ROLE_KITS['product-manager'].resume
 const url = `https://www.autointerviewai.com${KIT_PATHS.resume(hub.slug)}`
-const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/Auto-interview-thumbnail.png'}`
+const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/og-interview-ready.png'}`
 
 export const metadata: Metadata = {
   title: kit.metaTitle,

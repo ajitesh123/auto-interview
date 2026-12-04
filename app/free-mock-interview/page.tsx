@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: 'Auto Interview AI',
     images: [
       {
-        url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+        url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
         width: 1200,
         height: 630,
         alt: 'Free Mock Interview Practice',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Free AI Mock Interview Simulator — Auto Interview AI',
     description:
       'Practice role-specific interview questions with our free AI mock interview simulator.',
-    images: ['https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'],
+    images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
   },
 }

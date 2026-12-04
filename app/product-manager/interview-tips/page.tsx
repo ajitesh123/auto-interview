@@ -7,7 +7,7 @@ const hub = ROLE_HUBS['product-manager']
 const t = ROLE_INTERVIEW_TIPS['product-manager']
 const description = fillTips(t, t.metaDescription)
 const url = `https://www.autointerviewai.com${interviewTipsPath(hub.slug)}`
-const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/Auto-interview-thumbnail.png'}`
+const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/og-interview-ready.png'}`
 
 export const metadata: Metadata = {
   title: t.metaTitle,

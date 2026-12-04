@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: 'Auto Interview AI',
     images: [
       {
-        url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+        url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
         width: 1200,
         height: 630,
         alt: 'AI calling cost and ROI calculator',

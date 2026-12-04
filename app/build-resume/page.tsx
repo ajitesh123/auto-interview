@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: 'Auto Interview AI',
     images: [
       {
-        url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+        url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
         width: 1200,
         height: 630,
         alt: 'Free Resume Builder',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Free Resume Builder — Auto Interview AI',
     description: 'Free resume builder with one-column Word templates.',
-    images: ['https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'],
+    images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
   },
 }

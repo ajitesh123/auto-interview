@@ -5,7 +5,7 @@ import { PG_COURSE } from '@/components/pgCourse/course'
 import { PG_LESSONS, getPgLesson } from '@/data/pgCourse'
 
 const SITE = 'https://www.autointerviewai.com'
-const image = `${SITE}/static/images/Auto-interview-thumbnail.png`
+const image = `${SITE}/static/images/og-interview-ready.png`
 
 export const dynamicParams = false
 

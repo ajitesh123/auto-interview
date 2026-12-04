@@ -4,7 +4,7 @@ import { ROLE_HUBS } from '@/data/roleHubs'
 
 const hub = ROLE_HUBS['founders-office']
 const url = `https://www.autointerviewai.com/${hub.slug}`
-const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/Auto-interview-thumbnail.png'}`
+const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/og-interview-ready.png'}`
 
 export const metadata: Metadata = {
   title: hub.metaTitle,

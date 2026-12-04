@@ -4,7 +4,7 @@ import WeekPage from '@/components/pgCourse/batch/WeekPage'
 import { BATCH_BASE, BATCH_WEEKS, getWeek } from '@/data/pgCourse/batch'
 
 const SITE = 'https://www.autointerviewai.com'
-const image = `${SITE}/static/images/Auto-interview-thumbnail.png`
+const image = `${SITE}/static/images/og-interview-ready.png`
 
 export const dynamicParams = false
 

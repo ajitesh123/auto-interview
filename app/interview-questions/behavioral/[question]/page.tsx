@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: 'Auto Interview AI',
       images: [
         {
-          url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+          url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
           width: 1200,
           height: 630,
           alt: `How to Answer ${qData.questionText}`,
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: qData.metaTitle,
       description: qData.metaDescription,
-      images: ['https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'],
+      images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
       creator: '@ajiteshleo',
     },
   }
@@ -205,7 +205,7 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
     '@type': 'Article',
     headline: qData.metaTitle,
     description: qData.metaDescription,
-    image: ['https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'],
+    image: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     datePublished: '2026-01-15T08:00:00+00:00',
     dateModified: '2026-11-23T08:00:00+05:30',
     author: {
@@ -238,7 +238,7 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
       logo: {
         '@type': 'ImageObject',
         '@id': 'https://www.autointerviewai.com/#logo',
-        url: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+        url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
       },
     },
     mainEntityOfPage: {

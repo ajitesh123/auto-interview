@@ -256,7 +256,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               applicationCategory: 'BusinessApplication',
               applicationSubCategory: 'SalesTrainingSoftware, CommunicationSoftware',
               url: 'https://www.autointerviewai.com/',
-              image: 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png',
+              image: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
               description:
                 'Voice AI roleplay for practising interviews and sales calls (Tough Tongue AI), plus free in-browser career tools: resume keyword and ATS checks, answer builders, salary and notice-period calculators.',
               author: {

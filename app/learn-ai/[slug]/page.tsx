@@ -4,7 +4,7 @@ import LessonPage from '@/components/learnAi/LessonPage'
 import { LESSONS, getLesson } from '@/data/learnAi'
 
 const SITE = 'https://www.autointerviewai.com'
-const image = `${SITE}/static/images/Auto-interview-thumbnail.png`
+const image = `${SITE}/static/images/og-interview-ready.png`
 
 export const dynamicParams = false
 

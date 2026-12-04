@@ -6,7 +6,7 @@ import { ROLE_KITS, KIT_PATHS } from '@/data/roleKits'
 const hub = ROLE_HUBS['gtm-engineer']
 const kit = ROLE_KITS['gtm-engineer'].lor
 const url = `https://www.autointerviewai.com${KIT_PATHS.lor(hub.slug)}`
-const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/Auto-interview-thumbnail.png'}`
+const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/og-interview-ready.png'}`
 
 export const metadata: Metadata = {
   title: kit.metaTitle,

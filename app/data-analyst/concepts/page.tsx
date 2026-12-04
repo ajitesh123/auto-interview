@@ -6,7 +6,7 @@ import { ROLE_CONCEPTS } from '@/data/roleConcepts'
 const hub = ROLE_HUBS['data-analyst']
 const c = ROLE_CONCEPTS['data-analyst']
 const url = `https://www.autointerviewai.com/${hub.slug}/concepts`
-const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/Auto-interview-thumbnail.png'}`
+const image = `https://www.autointerviewai.com${hub.visuals?.og ?? '/static/images/og-interview-ready.png'}`
 
 export const metadata: Metadata = {
   title: c.metaTitle,

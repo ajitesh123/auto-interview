@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import LearnAiHub from '@/components/learnAi/LearnAiHub'
 
 const url = 'https://www.autointerviewai.com/learn-ai'
-const image = 'https://www.autointerviewai.com/static/images/Auto-interview-thumbnail.png'
+const image = 'https://www.autointerviewai.com/static/images/og-interview-ready.png'
 const title = 'Learn AI Free: Step-by-Step Path from Beginner to Advanced'
 const description =
   'Learn AI free, step by step: LLMs, transformers, prompting, APIs, RAG, MCP, agents, n8n, Claude Code, Cursor and Codex. Short lessons, videos, tasks, no login.'
