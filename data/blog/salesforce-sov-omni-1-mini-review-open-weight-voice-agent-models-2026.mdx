@@ -1,0 +1,467 @@
+---
+title: 'Salesforce SOV-Omni-1-Mini Review: Open Voice Agent Model, Ranked'
+date: '2026-12-04'
+lastmod: '2026-12-04'
+tags:
+  - 'SOV-Omni-1-Mini'
+  - 'Voice AI'
+  - 'Open Source AI'
+  - 'Speech to Speech'
+  - 'AI Calling'
+  - 'Self-Hosted AI'
+draft: false
+summary: "Salesforce's free, open-weight SOV-Omni-1-Mini (Dec 3, 2026) vs Phonic, Gemini 4 Live and GPT-Live-1: scores, top 5 voice agent models ranked, who should self-host."
+images: []
+authors: ['default']
+keywords: 'sov-omni-1-mini, salesforce sov-omni-1-mini, salesforce open voice model, open weight voice model, open source voice agent model, open source speech to speech model 2026, self hosted voice ai model, sov-omni-1-mini vs gpt realtime, sov-omni-1-mini vs gemini 4 live, best open source voice model for voice agents'
+canonicalUrl: 'https://www.autointerviewai.com/blog/salesforce-sov-omni-1-mini-review-open-weight-voice-agent-models-2026'
+layout: 'PostLayout'
+---
+
+**SOV-Omni-1-Mini is a free, open-weight voice model that Salesforce released on December 3, 2026. It listens to speech, reasons and calls tools, and it runs on one 80 GB GPU that you own. On the independent agent benchmark it completes 47.1% of customer-service tasks: level with ElevenLabs' and OpenAI's realtime models, but well behind the leaders, Phonic 1.1 (82.8%) and Gemini 4 Live (75.0%).** It hears English only and replies in text, so you add your own text-to-speech voice.
+
+_Published 4 Dec 2026. Every number comes from a page we opened that day: the [Hugging Face model card](https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini), Salesforce's [launch post](https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini), [SiliconANGLE's report](https://siliconangle.com/2026/12/03/salesforce-open-weight-ai-model-that-turns-spoken-requests-into-actions/) and the [Artificial Analysis speech-to-speech leaderboard](https://artificialanalysis.ai/speech-to-speech). Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it is described only in the section marked "our product"._
+
+<KeyFacts>
+
+- **Free to download and use:** Apache 2.0 licence, 31.4 billion parameters, weights on Hugging Face.
+- **Runs on your own server:** 62.8 GB of weights; Salesforce says one 80 GB NVIDIA H100 or H200 is enough.
+- **Middle of the pack on agent tasks:** 47.1% on τ-Voice 2.0 at Artificial Analysis (Eleven Realtime v1 Max 47.6%, GPT-Realtime-2.1 High 45.7%, Phonic 1.1 82.8%).
+- **Strong at spoken reasoning:** 97.0% on Big Bench Audio, above GPT-Live-1 (90.1%) and GPT-Realtime-2.1 High (95.8%).
+- **Limits today:** English only, text output only, turn-by-turn (no talking over each other). The model card says multilingual and full-duplex versions are "coming soon".
+
+</KeyFacts>
+
+<LessonCards
+  label="SOV-Omni-1-Mini in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'Ears and a brain, no mouth',
+      body: 'Speech goes in; text or a tool call comes out. A Whisper encoder feeds Google’s Gemma 4 31B, so the words are never typed out first. You pick the voice that speaks the reply.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Why it matters',
+      title: 'Your audio stays with you',
+      body: 'Open weights mean banks, hospitals and governments can run a voice agent without sending call audio to OpenAI, Google or any other API.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Where it ranks',
+      title: 'Second tier, first among open',
+      body: 'On agent tasks it sits next to ElevenLabs and OpenAI Realtime, about 36 points behind Phonic 1.1. Salesforce says it is the top open-weight model on that test.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Catch',
+      title: 'English only, for now',
+      body: 'No Hindi or other languages yet, no built-in voice, and no published latency. You need a GPU and an engineer who can serve it.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+## What did Salesforce release on December 3, 2026?
+
+**Salesforce released SOV-Omni-1-Mini, an open-weight model that turns spoken requests into answers and actions, under the Apache 2.0 licence.** It comes from Salesforce's Missionforce Sovereign AI team ([launch post](https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini)) and follows SOV-Transcribe-1, the open-weight speech-recognition model Salesforce released in November, [per SiliconANGLE](https://siliconangle.com/2026/12/03/salesforce-open-weight-ai-model-that-turns-spoken-requests-into-actions/). Transcribe-1 only wrote down what was said; Omni-1-Mini also understands it, decides what to do and calls your tools.
+
+<StatRow
+  stats={[
+    { label: 'Parameters', value: '31.4B', sub: 'incl. audio encoder' },
+    { label: 'Licence', value: 'Apache 2.0', sub: 'commercial use allowed' },
+    { label: 'Weights (BF16)', value: '62.8 GB', sub: 'one 80 GB H100/H200' },
+    { label: 'Context', value: '32k tokens', sub: 'about 375 audio tokens per minute' },
+  ]}
+/>
+
+Salesforce gives two ways to use it ([launch post](https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini)):
+
+- **Speech-to-action:** someone speaks, the model calls the right tools. Salesforce's example: a salesperson updates a CRM record by voice instead of typing.
+- **Speech-to-speech:** a full phone conversation, such as sorting out a billing dispute. The model writes each reply and a separate text-to-speech model says it. Salesforce ships a starter harness (a "cookbook" with voice activity detection, a system prompt and tools) to put the parts together.
+
+## How does SOV-Omni-1-Mini work?
+
+**It joins a speech encoder to a large language model, so the model hears the caller's audio directly instead of reading a transcript.** The model card lists the parts: a Whisper large-v3-turbo audio encoder (with a small LoRA), a projector that squeezes 50 audio frames a second into about 6.25 tokens a second, and Gemma 4 31B as the brain. Only about 54 million parameters were trained for hearing; the rest is Gemma.
+
+<Flow
+  label="One caller turn through SOV-Omni-1-Mini"
+  steps={[
+    { title: 'Caller speaks', body: '16 kHz mono audio; your harness detects when they stop.' },
+    { title: 'Whisper encoder', body: 'Turns sound into about 6.25 audio tokens a second.' },
+    {
+      title: 'Gemma 4 31B thinks',
+      body: 'Reads the audio with your system prompt, tools and history. A small router decides if this turn needs thinking.',
+    },
+    { title: 'Text or tool call', body: 'Updates the CRM, books the slot, or writes the reply.' },
+    {
+      title: 'Your TTS speaks',
+      body: 'Any text-to-speech voice you choose reads the reply aloud.',
+    },
+  ]}
+/>
+
+Why not just run speech-to-text and then an LLM? Salesforce's argument, [per SiliconANGLE](https://siliconangle.com/2026/12/03/salesforce-open-weight-ai-model-that-turns-spoken-requests-into-actions/), is that splitting speech-to-text and the LLM can lose information as data passes between models. Its training points at what gets lost: spelled-out email addresses and accented speech. After teaching the model to hear (150,000 English speech examples, a stage on spelled-out email addresses and 76.6 hours of accented English), Salesforce trained it in simulated customer-service calls with about 74,000 speech examples, 6,600 preference pairs and reinforcement learning rewarded only when the task was actually done.
+
+## How does it compare with GPT-Live-1, Gemini 4 Live and Phonic?
+
+**On spoken reasoning it beats both OpenAI flagships; on finishing real agent tasks it is about half as good as the leader.** Artificial Analysis runs every model through the same tests, so we use its numbers for comparisons.
+
+<Figure
+  label="τ-Voice 2.0 · share of customer-service tasks completed · higher is better"
+  title="On agent tasks, SOV-Omni-1-Mini lands next to ElevenLabs and OpenAI Realtime, far behind Phonic"
+  source={[
+    {
+      label: 'Artificial Analysis, speech-to-speech',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Read 4 Dec 2026"
+  note="Simulated airline, retail and telecom support calls where the model must use tools to finish the job. Best-scoring model per vendor. Salesforce's launch post gave 44.9% for SOV-Omni-1-Mini; the leaderboard showed 47.1% on Dec 4."
+  table={{
+    head: ['Model', 'τ-Voice 2.0 (%)'],
+    rows: [
+      ['Phonic 1.1 (High)', 82.8],
+      ['Gemini 4 Live (High)', 75.0],
+      ['GPT-Live-1 (Astra, medium)', 74.5],
+      ['Grok Voice 3.0', 71.6],
+      ['Qwen Audio 3.0 Realtime Plus', 54.6],
+      ['Eleven Realtime v1 Max', 47.6],
+      ['SOV-Omni-1-Mini (open weights)', 47.1],
+      ['GPT-Realtime-2.1 High', 45.7],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 1 }}
+    rows={[
+      { label: 'Phonic 1.1 (High)', value: 82.8 },
+      { label: 'Gemini 4 Live (High)', value: 75.0 },
+      { label: 'GPT-Live-1 (Astra, medium)', value: 74.5 },
+      { label: 'Grok Voice 3.0', value: 71.6 },
+      { label: 'Qwen Audio 3.0 Realtime Plus', value: 54.6 },
+      { label: 'Eleven Realtime v1 Max', value: 47.6 },
+      { label: 'SOV-Omni-1-Mini (open weights)', value: 47.1, highlight: true },
+      { label: 'GPT-Realtime-2.1 High', value: 45.7 },
+    ]}
+  />
+</Figure>
+
+Spoken reasoning tells a different story. Big Bench Audio asks hard reasoning questions out loud. Here the open model scores higher than both of OpenAI's voice flagships, though five closed models still score higher; Salesforce puts it #2 among open-weight models and #11 overall.
+
+<Figure
+  label="Big Bench Audio · reasoning over spoken questions · higher is better"
+  title="On spoken reasoning, SOV-Omni-1-Mini (97.0%) beats both OpenAI voice models but trails five others"
+  source={[
+    {
+      label: 'Artificial Analysis, speech-to-speech',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Read 4 Dec 2026"
+  note="Best-scoring setting per model. Reasoning in a quiet test is not the same as finishing a task on a noisy phone line; read it with the agent-task chart above."
+  table={{
+    head: ['Model', 'Big Bench Audio (%)'],
+    rows: [
+      ['Phonic 1.1 (High)', 99.5],
+      ['Qwen Audio 3.0 Realtime Plus', 99.2],
+      ['Eleven Realtime v1 Max', 98.8],
+      ['Grok Voice 3.0', 98.5],
+      ['Gemini 4 Live (High)', 98.3],
+      ['SOV-Omni-1-Mini (open weights)', 97.0],
+      ['GPT-Realtime-2.1 High', 95.8],
+      ['GPT-Live-1 (Astra, medium)', 90.1],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 1 }}
+    rows={[
+      { label: 'Phonic 1.1 (High)', value: 99.5 },
+      { label: 'Qwen Audio 3.0 Realtime Plus', value: 99.2 },
+      { label: 'Eleven Realtime v1 Max', value: 98.8 },
+      { label: 'Grok Voice 3.0', value: 98.5 },
+      { label: 'Gemini 4 Live (High)', value: 98.3 },
+      { label: 'SOV-Omni-1-Mini (open weights)', value: 97.0, highlight: true },
+      { label: 'GPT-Realtime-2.1 High', value: 95.8 },
+      { label: 'GPT-Live-1 (Astra, medium)', value: 90.1 },
+    ]}
+  />
+</Figure>
+
+Salesforce also reports 59.69% on Scale AI's Audio MultiChallenge (multi-turn conversations with real human speech; #1 open-weight and #5 overall on the text-output board, by Salesforce's count) and 90.60 on VoiceBench. We have not seen those boards' other entries, so we do not chart them.
+
+<QuickCheck
+  q="The model card says SOV-Omni-1-Mini scores 72.9% on τ-Voice. Artificial Analysis shows 47.1% on τ-Voice 2.0. Why the gap?"
+  options={[
+    'One of them is a typo',
+    'They are different test runs: Sierra’s τ-Voice leaderboard (Pass^1) vs Artificial Analysis’ τ-Voice 2.0 setup',
+    'The model got worse after launch',
+  ]}
+  answer={1}
+  why="The 72.9% is from Sierra's own τ-Voice leaderboard; the 47.1% is Artificial Analysis' τ-Voice 2.0 run, which also tests the closed models the same way. When you compare models, take every number from one board."
+/>
+
+## The top 5 voice agent models, ranked (December 2026)
+
+**Ranked by agent-task score on Artificial Analysis, the top 5 voice agent models are Phonic 1.1, Gemini 4 Live, GPT-Live-1, Grok Voice 3.0 and Qwen Audio 3.0 Realtime Plus. SOV-Omni-1-Mini is seventh on that one-per-vendor list (10th on the full board, which lists several models per vendor; Salesforce's launch post said 12th at 44.9%).** We rank on τ-Voice 2.0 here, not the overall Index, because this post is about agents that must finish a job. Rule: one model per vendor (its best setting), models developers can use today.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice agent models by agent-task score, plus the best open-weight one"
+  caption="Scores: Artificial Analysis speech-to-speech page, read 4 Dec 2026. Prices: vendor pages read 3 Dec 2026 (phonic.ai/pricing, x.ai/api/voice, OpenAI pricing). Google had not listed a Gemini 4 Live price on its pricing page on Dec 3; VentureBeat reported $3 / $12 per million audio tokens. SOV-Omni-1-Mini has no Index score or first-audio time yet."
+  columns={[
+    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'Reasoning', sub: 'Big Bench Audio' },
+    { name: 'First audio' },
+    { name: 'Price' },
+    { name: 'Weights' },
+  ]}
+  rows={[
+    {
+      label: '1. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: [
+        { v: '82.8%', best: true },
+        { v: '99.5%', best: true },
+        '0.80 s',
+        '$0.07/min (Starter)',
+        'Closed',
+      ],
+    },
+    {
+      label: '2. Gemini 4 Live (High)',
+      sub: 'Google · preview',
+      cells: ['75.0%', '98.3%', { v: '0.39 s', best: true }, 'Not on Google’s page yet', 'Closed'],
+    },
+    {
+      label: '3. GPT-Live-1 (Astra, medium)',
+      sub: 'OpenAI',
+      cells: ['74.5%', '90.1%', '1.34 s', '$0.05/min + backend model', 'Closed'],
+    },
+    {
+      label: '4. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['71.6%', '98.5%', '0.81 s', '$0.05/min', 'Closed'],
+    },
+    {
+      label: '5. Qwen Audio 3.0 Realtime Plus',
+      sub: 'Alibaba Cloud',
+      cells: ['54.6%', '99.2%', '1.54 s', 'See Alibaba Cloud', 'Closed'],
+    },
+    {
+      label: '7. SOV-Omni-1-Mini',
+      sub: 'Salesforce · new',
+      cells: [
+        '47.1%',
+        '97.0%',
+        'Not published',
+        'Free; you pay for the GPU',
+        { v: 'Open (Apache 2.0)', best: true },
+      ],
+    },
+  ]}
+/>
+
+Only SOV-Omni-1-Mini has open weights; all five above are closed APIs. Sixth place is Eleven Realtime v1 Max (47.6%), half a point ahead of SOV-Omni-1-Mini. If you rank by the overall Speech-to-Speech Index instead, the order is Phonic 1.1, Grok Voice 3.0, Gemini 4 Live, GPT-Live-1 and Eleven Realtime v1 Max; our [voice-to-voice model ranking](/blog/best-voice-to-voice-ai-models-2026) keeps that list up to date.
+
+## What are the open-weight alternatives?
+
+**SOV-Omni-1-Mini is the highest-scoring open-weight model on Artificial Analysis' τ-Voice 2.0, by Salesforce's count; the other open models are better at talking than at finishing jobs.** These are the open models you can download today, from their own model cards.
+
+<CompareTable
+  corner="Open model"
+  label="Open-weight voice models you can self-host (December 2026)"
+  caption="Model cards on Hugging Face, read 4 Dec 2026. Big Bench Audio from Artificial Analysis where it lists the same model. Qwen3-Omni's open 30B model is not the same as the hosted Qwen Omni Flash/Realtime APIs on the leaderboard, so we leave its score blank."
+  columns={[
+    { name: 'SOV-Omni-1-Mini', sub: 'Salesforce', featured: true },
+    { name: 'Step-Audio R1.1', sub: 'StepFun' },
+    { name: 'Qwen3-Omni-30B-A3B', sub: 'Alibaba' },
+    { name: 'PersonaPlex 7B', sub: 'NVIDIA' },
+  ]}
+  rows={[
+    {
+      label: 'Licence',
+      cells: ['Apache 2.0', 'Apache 2.0', 'Apache 2.0', 'NVIDIA Open Model Licence'],
+    },
+    { label: 'Speaks (audio out)', cells: ['No, add TTS', 'Yes', 'Yes', 'Yes'] },
+    {
+      label: 'Talk and listen at once',
+      cells: ['No (turn-based)', 'No', 'No', { v: 'Yes (full duplex)', best: true }],
+    },
+    {
+      label: 'Languages (speech in)',
+      cells: ['English', 'Not stated', { v: 'About 19, no Hindi', best: true }, 'English'],
+    },
+    {
+      label: 'Tool calling for agents',
+      cells: [{ v: 'Built for it', best: true }, 'Not the focus', 'General', 'No'],
+    },
+    { label: 'Big Bench Audio', cells: ['97.0%', { v: '97.6%', best: true }, '—', '19.1%'] },
+    {
+      label: 'Hardware on the card',
+      cells: ['1× 80 GB H100/H200', '4× L40S/H100 tested', '~79 GB+ in BF16', 'A100/H100'],
+    },
+  ]}
+/>
+
+Read it this way: PersonaPlex feels the most natural (it can be interrupted mid-sentence) but scores 19.1% on spoken reasoning. Step-Audio R1.1 reasons well and speaks, but its card does not target tool calling, and Artificial Analysis measured 1.53 s to first audio. Qwen3-Omni covers the most languages, but none of them is Hindi. SOV-Omni-1-Mini is the one built and trained for the job a call-centre agent does: hear, decide, call a tool.
+
+## Who should use SOV-Omni-1-Mini?
+
+**Use it when call audio must stay on your own servers, your calls are in English, and you have an engineer who can run a GPU model. Otherwise a hosted model is faster to ship and scores higher.**
+
+<LessonCards
+  label="Pick by your situation"
+  cards={[
+    {
+      tag: 'Good fit',
+      title: 'Regulated, English-speaking teams',
+      body: 'Banks, insurers, hospitals and public bodies whose policy says customer audio cannot go to an outside AI API.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Good fit',
+      title: 'Voice commands inside your app',
+      body: 'Speech-to-action, like updating a CRM by voice, where no voice reply is needed and the TTS limit does not matter.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Wait',
+      title: 'Hindi and Indian-language calls',
+      body: 'It hears English only. For Hindi or Hinglish sales and support calls, use a hosted model that supports them and test on real calls.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Skip',
+      title: 'Small teams that want the best score',
+      body: 'If you have no GPU team or few calls, a hosted model such as Phonic 1.1 or Gemini 4 Live finishes more tasks and bills by the minute.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+For India, the English-only limit is the headline. Most AI calling in India runs in Hindi, Hinglish and regional languages, and none of the open-weight models above lists Hindi speech. Our guide to [AI calling in Indian languages](/blog/multilingual-ai-calling-indian-languages-2026) covers what works there today, and [the best speech-to-text models for Indian accents](/blog/best-stt-models-indian-accents-hinglish-2026) covers the hearing side.
+
+## How do you try it?
+
+**Serve it with vLLM on one 80 GB GPU, add voice activity detection and a text-to-speech voice, and test it on your own call scripts.** The steps below follow the model card.
+
+<LessonCards
+  numbered
+  label="From download to a test call"
+  cards={[
+    {
+      tag: 'Step 1',
+      title: 'Get a big enough GPU',
+      body: 'One NVIDIA H100 or H200 with 80 GB. The weights alone are 62.8 GB in BF16.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Step 2',
+      title: 'Serve with vLLM 0.32+',
+      body: 'Run it as an OpenAI-compatible endpoint with a 32,768-token limit, auto tool choice and the gemma4 tool and reasoning parsers, as the model card shows.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Step 3',
+      title: 'Build the call loop',
+      body: 'Start from the cookbook folder: voice activity detection, your system prompt and tool schemas, temperature 0 for agents.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Step 4',
+      title: 'Add a voice and test',
+      body: 'Pick a TTS voice, then run 50 real call scripts against your current model and compare tasks done and silences.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+The serve command, built from the flags on the model card:
+
+```bash
+pip install "vllm>=0.32.0"
+vllm serve salesforce-sovereign-intelligence/SOV-Omni-1-Mini \
+  --max-model-len 32768 \
+  --trust-remote-code \
+  --dtype bfloat16 \
+  --enable-auto-tool-choice \
+  --tool-call-parser gemma4 \
+  --reasoning-parser gemma4
+```
+
+Remember the extra step: because the model replies in text, every turn goes through your TTS before the caller hears anything, so measure end-to-end time on your own stack.
+
+Frameworks such as LiveKit and Pipecat handle the phone line, turn detection and TTS around a model like this; see [LiveKit vs Pipecat](/blog/livekit-vs-pipecat-voice-ai-framework-2026). If privacy is your reason to self-host, [can you run AI calling locally?](/blog/can-you-run-ai-calling-locally-privacy-speech-models-2026) walks through the whole private stack.
+
+<Insight title="Free weights are not a free voice agent">
+
+The licence costs nothing, but you pay for a GPU that runs whether calls come in or not, plus the engineering time to keep it up. A hosted model bills only for the minutes you use. Self-hosting pays off when your volume is steady and high, or when your rules leave you no choice. Our breakdown of [what AI calling really costs](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026) shows how per-minute pricing adds up.
+
+</Insight>
+
+## What is still unknown?
+
+**Three things were not public on December 4, 2026: latency, a multilingual version and a full-duplex version.**
+
+- **Latency:** neither the model card nor the launch post gives a time to first token or first audio, and Artificial Analysis had not listed one. With a separate TTS step, total response time depends on your stack.
+- **Languages:** English only. The model card says a multilingual checkpoint is "coming soon", with no date.
+- **Interruptions:** the model is turn-based; barge-in has to be handled by your harness until the promised full-duplex model ships.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario (who the agent is, what it must find out, what a good call looks like), choose the voice and language, and every session ends with a scored report against your rubric. If you are weighing a self-hosted model against a hosted one for your sales or support calls, we can walk you through how we test voice models on real call scripts.
+
+## FAQ
+
+<details>
+<summary>What is SOV-Omni-1-Mini?</summary>
+
+An open-weight AI model from Salesforce, released on December 3, 2026, that listens to spoken English, reasons about it and replies in text or calls software tools. It has 31.4 billion parameters and is built on Google's Gemma 4 31B with a Whisper speech encoder.
+
+</details>
+
+<details>
+<summary>Is SOV-Omni-1-Mini free?</summary>
+
+Yes. The weights are on Hugging Face under the Apache 2.0 licence, which allows commercial use. You pay for the hardware: Salesforce says it needs one 80 GB NVIDIA H100 or H200.
+
+</details>
+
+<details>
+<summary>Is SOV-Omni-1-Mini a speech-to-speech model?</summary>
+
+Not on its own. It takes speech in and gives text or tool calls out. For a spoken conversation you add a text-to-speech model, which Salesforce's starter harness lets you choose.
+
+</details>
+
+<details>
+<summary>Is SOV-Omni-1-Mini better than GPT-Realtime?</summary>
+
+On the Artificial Analysis board it scores slightly higher than GPT-Realtime-2.1 High on agent tasks (47.1% vs 45.7%) and on spoken reasoning (97.0% vs 95.8%). OpenAI's GPT-Live-1 finishes far more agent tasks (74.5%).
+
+</details>
+
+<details>
+<summary>Does SOV-Omni-1-Mini support Hindi?</summary>
+
+No. On December 4, 2026 it supported English only. The model card says a multilingual version is coming soon but gives no date or language list.
+
+</details>
+
+<details>
+<summary>What is the best open-source voice model for voice agents?</summary>
+
+For agents that must call tools, SOV-Omni-1-Mini: Salesforce says it is the highest-scoring open-weight model on Artificial Analysis' τ-Voice 2.0 (47.1% on Dec 4). For natural back-and-forth, NVIDIA's PersonaPlex is full duplex; for many languages, Qwen3-Omni covers about 19 for speech input.
+
+</details>
+
+## Up next
+
+- [Best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026)
+- [Gemini 4 Live review: vs 3.8 Live, OpenAI and the top 5](/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026)
+- [Can you run AI calling locally?](/blog/can-you-run-ai-calling-locally-privacy-speech-models-2026)
+- [What is a voice-to-voice (speech-to-speech) model?](/blog/what-is-a-voice-to-voice-speech-to-speech-model-2026)
