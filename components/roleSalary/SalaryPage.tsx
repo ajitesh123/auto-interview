@@ -585,7 +585,10 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
         }))
       : []),
     india && {
-      q: `What is the salary of ${an(s.roleName)} in India?`,
+      // When AmbitionBox already answers "What is the salary of a X in India?", ask about job posts instead.
+      q: rp?.sets.some((x) => x.label === s.roleName)
+        ? `What do ${s.roleName} job posts in India pay?`
+        : `What is the salary of ${an(s.roleName)} in India?`,
       a: `Across ${india.n} Indian job posts that state pay, the median midpoint is ${fmt('india', india.median)} and ranges run from ${fmt('india', india.low)} to ${fmt('india', india.high)}. Checked ${fmtDate(s.checked)}.`,
     },
     india && {
