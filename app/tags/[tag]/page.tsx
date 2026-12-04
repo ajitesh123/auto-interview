@@ -18,9 +18,6 @@ export async function generateMetadata({
   const rawTag = decodeURI(tagParam)
   const normalizedTag = slug(rawTag)
   const displayTitle = tagLabel(rawTag)
-  const tagCounts = tagData as Record<string, number>
-  const postCount = tagCounts[rawTag] || tagCounts[normalizedTag] || 0
-  const isThinTag = postCount < 4
 
   return genPageMetadata({
     title: `${displayTitle} Articles & Resources`,
@@ -28,15 +25,10 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://www.autointerviewai.com/tags/${encodeURI(normalizedTag)}`,
     },
-    robots: isThinTag
-      ? {
-          index: false,
-          follow: true,
-        }
-      : {
-          index: true,
-          follow: true,
-        },
+    // Dec 2026: Search Console showed ~150 tag pages "Crawled - currently not indexed".
+    // Tag lists repeat post titles, so all tag pages are noindex,follow (links still pass);
+    // the posts and role hubs are the pages we want indexed.
+    robots: { index: false, follow: true },
   })
 }
 

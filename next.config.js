@@ -86,6 +86,11 @@ module.exports = () => {
           source: '/:path*',
           headers: securityHeaders,
         },
+        {
+          // Per-tag RSS feeds are for readers, not search results.
+          source: '/tags/:tag/feed.xml',
+          headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+        },
       ]
     },
     async redirects() {

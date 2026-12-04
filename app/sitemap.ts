@@ -5,8 +5,6 @@ import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
 import { getAllDomains } from '@/lib/domainUtils'
 import { mbaSpecializations } from '@/data/mbaResources'
-import { slug } from 'github-slugger'
-import tagData from 'app/tag-data.json'
 import { CV_ROLES } from '@/data/cvRolesData'
 import { BEHAVIORAL_QUESTIONS, ROLE_INTERVIEW_QUESTIONS } from '@/data/interviewQuestionsData'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
@@ -18,8 +16,6 @@ import { ROLE_COVER_LETTERS } from '@/data/roleCoverLetters'
 import { LESSONS } from '@/data/learnAi'
 import { PG_LESSONS } from '@/data/pgCourse'
 import { BATCH_BASE, BATCH_WEEKS } from '@/data/pgCourse/batch'
-
-const POSTS_PER_PAGE = 10
 
 /** Blog paths that next.config.js redirects elsewhere: they must not be listed (they would 301). */
 function redirectedBlogPaths(): Set<string> {
@@ -57,15 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     }))
-
-  // Blog pagination
-  const totalPages = Math.ceil(allBlogs.filter((post) => !post.draft).length / POSTS_PER_PAGE)
-  const blogPaginationRoutes = Array.from({ length: totalPages }, (_, i) => ({
-    url: `${siteUrl}/blog/page/${i + 1}`,
-    lastModified: latestPost,
-    changeFrequency: 'weekly' as const,
-    priority: i === 0 ? 0.9 : 0.5,
-  }))
 
   // ===== Domain routes =====
   const domains = getAllDomains()
@@ -230,17 +217,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: getRoutePriority(route),
   }))
 
-  // Curated Tag Topic Hubs (>= 4 articles) to prevent thin taxonomy bloat and maximize crawl budget
-  const tagCounts = tagData as Record<string, number>
-  const tagRoutes = Object.keys(tagCounts)
-    .filter((tagKey) => tagCounts[tagKey] >= 4)
-    .map((tagKey) => ({
-      url: `${siteUrl}/tags/${encodeURI(slug(tagKey))}`,
-      lastModified: latestPost,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    }))
-
   // ===== Role hubs (top-level pages such as /aipm) =====
   const roleHubRoutes = ROLE_HUB_LIST.map((hub) => ({
     url: `${siteUrl}/${hub.slug}`,
@@ -367,7 +343,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...subDomainRoutes,
     ...resourceRoutes,
     ...blogRoutes,
-    ...blogPaginationRoutes,
-    ...tagRoutes,
+    // blog/page/N and tag pages left out (Dec 2026): Google crawled them and chose not to index.
   ]
 }
