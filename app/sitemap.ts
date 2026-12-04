@@ -38,6 +38,14 @@ function redirectedBlogPaths(): Set<string> {
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = siteMetadata.siteUrl
   const today = new Date().toISOString().split('T')[0]
+  // Listing pages change when a post is published; other routes omit lastmod rather than
+  // claim 'changed today' on every build (Google ignores lastmod that isn't accurate).
+  const latestPost =
+    allBlogs
+      .filter((p) => !p.draft)
+      .map((p) => new Date(p.lastmod || p.date).toISOString().split('T')[0])
+      .sort()
+      .pop() || today
 
   // ===== Blog posts =====
   const redirected = redirectedBlogPaths()
@@ -54,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const totalPages = Math.ceil(allBlogs.filter((post) => !post.draft).length / POSTS_PER_PAGE)
   const blogPaginationRoutes = Array.from({ length: totalPages }, (_, i) => ({
     url: `${siteUrl}/blog/page/${i + 1}`,
-    lastModified: today,
+    lastModified: latestPost,
     changeFrequency: 'weekly' as const,
     priority: i === 0 ? 0.9 : 0.5,
   }))
@@ -64,7 +72,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const domainRoutes = domains.map((d) => ({
     url: `${siteUrl}/${d.slug}`,
-    lastModified: today,
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }))
@@ -72,7 +79,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const subDomainRoutes = domains.flatMap((d) =>
     d.subDomains.map((sd) => ({
       url: `${siteUrl}/${d.slug}/${sd.slug}`,
-      lastModified: today,
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     }))
@@ -93,19 +99,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const resourceHubRoutes = [
     {
       url: `${siteUrl}/resources`,
-      lastModified: today,
       changeFrequency: 'weekly' as const,
       priority: 0.95,
     },
     {
       url: `${siteUrl}/resources/mba`,
-      lastModified: today,
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
     ...mbaSpecializations.map((spec) => ({
       url: `${siteUrl}/resources/mba/${spec.slug}`,
-      lastModified: today,
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     })),
@@ -223,7 +226,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'contact-policy',
   ].map((route) => ({
     url: `${siteUrl}/${route}`,
-    lastModified: today,
     changeFrequency: getChangeFrequency(route),
     priority: getRoutePriority(route),
   }))
@@ -234,7 +236,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((tagKey) => tagCounts[tagKey] >= 4)
     .map((tagKey) => ({
       url: `${siteUrl}/tags/${encodeURI(slug(tagKey))}`,
-      lastModified: today,
+      lastModified: latestPost,
       changeFrequency: 'weekly' as const,
       priority: 0.6,
     }))
@@ -294,13 +296,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const learnAiRoutes = [
     {
       url: `${siteUrl}/learn-ai`,
-      lastModified: today,
       changeFrequency: 'weekly' as const,
       priority: 0.95,
     },
     ...LESSONS.map((l) => ({
       url: `${siteUrl}/learn-ai/${l.slug}`,
-      lastModified: today,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
@@ -310,26 +310,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pgCourseRoutes = [
     {
       url: `${siteUrl}/paul-graham`,
-      lastModified: today,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     },
     ...PG_LESSONS.map((l) => ({
       url: `${siteUrl}/paul-graham/${l.slug}`,
-      lastModified: today,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     })),
     // The YC batch, week by week (self-run 12-week program)
     {
       url: `${siteUrl}${BATCH_BASE}`,
-      lastModified: today,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     },
     ...BATCH_WEEKS.map((w) => ({
       url: `${siteUrl}${BATCH_BASE}/${w.slug}`,
-      lastModified: today,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
@@ -337,21 +333,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cvRoleRoutes = Object.keys(CV_ROLES).map((role) => ({
     url: `${siteUrl}/cv-templates/${role}`,
-    lastModified: today,
     changeFrequency: 'weekly' as const,
     priority: 0.95,
   }))
 
   const interviewBehavioralRoutes = Object.keys(BEHAVIORAL_QUESTIONS).map((question) => ({
     url: `${siteUrl}/interview-questions/behavioral/${question}`,
-    lastModified: today,
     changeFrequency: 'weekly' as const,
     priority: 0.95,
   }))
 
   const interviewRoleRoutes = Object.keys(ROLE_INTERVIEW_QUESTIONS).map((role) => ({
     url: `${siteUrl}/interview-questions/${role}`,
-    lastModified: today,
     changeFrequency: 'weekly' as const,
     priority: 0.95,
   }))
