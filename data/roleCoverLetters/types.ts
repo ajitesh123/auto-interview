@@ -68,4 +68,30 @@ export interface CoverLetterKit {
   sources: Src[]
   faqs: { q: string; a: string }[]
   template: { href: string; fileName: string }
+  /** Role-specific page words. Missing keys fall back to the data analyst wording. */
+  copy?: Partial<CoverLetterCopy>
+}
+
+/** Page words that differ by role. `{n}` = posts checked; `{term:<label>}` = posts with that term. */
+export interface CoverLetterCopy {
+  postsNoun: string // "data analyst posts"
+  lengthTitle: string
+  promptShape: string // the length + paragraph plan in the Claude/ChatGPT prompt
+  companyPlaceholder: string
+  needTitle: string
+  storyToc: string
+  structureSub: string
+  storyShareLabel: string // "The analysis story"
+  storyTitle: string
+  storySub: string
+  storyFlowLabel: string
+  storyInsight: { title: string; body: string }
+  samplesTitle: string
+  samplesSub: string
+  wordsTitle: string
+  wordsSub: string
+  wordsNote: string
+  portalNote: string
+  templateBlurb: string
+  checker: { min: number; aim: string; max: number; storyHint: string }
 }

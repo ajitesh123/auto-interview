@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import type { RoleHub } from '@/data/roleHubs/types'
-import type { CoverLetterKit, CoverLetterSample } from '@/data/roleCoverLetters/types'
+import type {
+  CoverLetterCopy,
+  CoverLetterKit,
+  CoverLetterSample,
+} from '@/data/roleCoverLetters/types'
 import { coverLetterPath, fillCounts, letterWords, wordCount } from '@/data/roleCoverLetters'
 import { KIT_PATHS } from '@/data/roleKits'
 import { ArrowRightIcon } from '@/components/roleHub/icons'
@@ -30,6 +34,45 @@ const fmtDate = (d: string) => {
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 const linkCls = 'underline underline-offset-2 hover:text-fg'
+
+/** Data analyst wording: the default when a kit gives no `copy`. */
+const DEFAULT_COPY: CoverLetterCopy = {
+  postsNoun: 'data analyst posts',
+  lengthTitle: 'Published guides land between 250 and 400 words',
+  promptShape:
+    '250 to 350 words, 4 short paragraphs: the role and my best result; one analysis or project told as question, data, method, decision, number; 2-3 tools from the job post with one line of proof each; why this team and a clear close.',
+  companyPlaceholder: 'e.g. Northwind Retail',
+  needTitle: 'Do data analysts need a cover letter?',
+  storyToc: 'The analysis story',
+  structureSub:
+    'One page, four short paragraphs, 250–350 words. The analysis story gets the most room.',
+  storyShareLabel: 'The analysis story',
+  storyTitle: 'The one paragraph that does the work: an analysis story',
+  storySub:
+    'A hiring manager for an analyst role wants to see how you think. Tell one analysis end to end.',
+  storyFlowLabel: 'Question → data → method → decision → number',
+  storyInsight: {
+    title: 'No job yet?',
+    body: 'A public-dataset project counts if it has a question, a finding and a link. Kabir’s letter below is built on one. A list of courses is not a story.',
+  },
+  samplesTitle: 'sample cover letters for data analysts',
+  samplesSub:
+    'Experienced, fresher and career switcher. Every name, company and number is made up; copy the structure, not the facts.',
+  wordsTitle: 'SQL was on all {n} posts; “stakeholder” on {term:stakeholder}',
+  wordsSub:
+    'The BI tool varies by company, so read each post: Power BI, Tableau and Looker split the field.',
+  wordsNote:
+    'Counted as present when the word appears anywhere on the post. Planet’s Looker is Looker Studio, and its “statistics” is in a list of degrees.',
+  portalNote: 'Fresher version for Internshala-style forms.',
+  templateBlurb:
+    'Ishita’s letter with each paragraph’s job marked in [brackets]. Replace every line with your own facts and delete the sample note.',
+  checker: {
+    min: 250,
+    aim: '250–350',
+    max: 400,
+    storyHint: 'Add the analysis story: question, data, method, decision, number.',
+  },
+}
 
 function letterText(s: CoverLetterSample) {
   return [s.greeting, ...s.paragraphs.map((p) => p.text), s.signoff].join('\n\n')
@@ -118,11 +161,19 @@ export default function CoverLetterKitPage({
   const storyShare = Math.round((wordCount(storyPara.text) / mainWords) * 100)
   const weakWords = letterWords(kit.rewrite.weak.paragraphs)
   const postSrc = posts.map((p) => ({ label: p.company, url: p.url }))
+  const copy: CoverLetterCopy = { ...DEFAULT_COPY, ...raw.copy }
+  const terms = (t: string) =>
+    t
+      .replace(/\{n\}/g, String(n))
+      .replace(
+        /\{term:([^}]+)\}/g,
+        (_, k) => `${termCounts.find((x) => x.label === k)?.value ?? 0}`
+      )
 
   const toc = [
     { id: 'need', label: 'Do you need one?' },
     { id: 'structure', label: 'Length and structure' },
-    { id: 'story', label: 'The analysis story' },
+    { id: 'story', label: copy.storyToc },
     { id: 'rewrite', label: 'Before and after' },
     { id: 'samples', label: '3 samples' },
     { id: 'words', label: 'Words to mirror' },
@@ -156,7 +207,7 @@ export default function CoverLetterKitPage({
       <Section
         id="need"
         n={1}
-        title="Do data analysts need a cover letter?"
+        title={copy.needTitle}
         sub={`Usually it is optional. Of ${n} live ${hub.shortName} posts we opened on ${checked}, ${required === 0 ? 'none' : required} required one. When a letter is read, a tailored one helps.`}
       >
         <StatRow
@@ -175,7 +226,7 @@ export default function CoverLetterKitPage({
           ]}
         />
         <Figure
-          label={`Application forms · ${n} data analyst posts · opened ${checked}`}
+          label={`Application forms · ${n} ${copy.postsNoun} · opened ${checked}`}
           title={`${required === 0 ? 'None' : required} of ${n} posts required a letter; ${optional} offered an optional field`}
           sub={`On the other ${none} we saw no field and no mention.${indiaWithField === 0 ? ` None of the ${india} India posts mentioned one.` : ''}`}
           source={postSrc}
@@ -256,12 +307,12 @@ export default function CoverLetterKitPage({
         id="structure"
         n={2}
         title="How long, and what goes in each paragraph"
-        sub="One page, four short paragraphs, 250–350 words. The analysis story gets the most room."
+        sub={copy.structureSub}
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <Figure
             label="Recommended length · words"
-            title="Published guides land between 250 and 400 words"
+            title={copy.lengthTitle}
             sub={`Our three samples: ${minW}–${maxW} words.`}
             source={kit.lengthGuides.map((g) => ({ label: g.label, url: g.href }))}
             updated={checked}
@@ -278,8 +329,14 @@ export default function CoverLetterKitPage({
             }}
           >
             <RangeList
-              domain={[200, 500]}
-              ticks={3}
+              domain={[
+                Math.min(
+                  200,
+                  Math.floor(Math.min(...kit.lengthGuides.map((g) => g.min), minW) / 100) * 100
+                ),
+                500,
+              ]}
+              ticks={4}
               rows={[
                 ...kit.lengthGuides.map((g) => ({
                   label: g.label,
@@ -301,8 +358,8 @@ export default function CoverLetterKitPage({
           </Figure>
           <Figure
             label={`Sample 1 · ${mainWords} words · counted`}
-            title={`The analysis story is ${storyShare}% of Ishita’s letter`}
-            sub="Word count of each paragraph in Ishita’s letter below."
+            title={`${copy.storyShareLabel} is ${storyShare}% of ${main.who.replace(/ \(sample\)$/, '').split(' ')[0]}’s letter`}
+            sub={`Word count of each paragraph in ${main.who.replace(/ \(sample\)$/, '').split(' ')[0]}’s letter below.`}
             source="Our sample, counted on this page"
             updated={checked}
             table={{
@@ -331,22 +388,33 @@ export default function CoverLetterKitPage({
         </p>
       </Section>
 
-      {/* 3. The analysis story */}
-      <Section
-        id="story"
-        n={3}
-        title="The one paragraph that does the work: an analysis story"
-        sub="A hiring manager for an analyst role wants to see how you think. Tell one analysis end to end."
-      >
-        <Flow label="Question → data → method → decision → number" steps={kit.story} />
+      {/* 3. The story paragraph */}
+      <Section id="story" n={3} title={copy.storyTitle} sub={copy.storySub}>
+        <Flow label={copy.storyFlowLabel} steps={kit.story} />
         <Card>
           <h3 className="text-h4 font-semibold text-fg">Find your own numbers</h3>
           <p className="mt-1 text-small text-fg-2">
             Most people say they have no numbers. Ask these five questions about your best piece of
             work, and write down only what you could defend in the interview.
           </p>
+          <ul className="mt-4 space-y-3 md:hidden">
+            {kit.metricFinder.map((r) => (
+              <li key={r.kind} className="rounded-xl bg-muted p-4">
+                <div className="text-small font-semibold text-fg">{r.kind}</div>
+                <p className="mt-1 text-small leading-relaxed text-fg-2">{r.ask}</p>
+                <p className="mt-2 text-caption leading-relaxed text-fg-2">
+                  <span className="font-semibold text-fg">Example (sample): </span>
+                  {r.example}
+                </p>
+                <p className="mt-1 text-caption leading-relaxed text-fg-2">
+                  <span className="font-semibold text-fg">No job yet? </span>
+                  {r.noJob}
+                </p>
+              </li>
+            ))}
+          </ul>
           <div
-            className="mt-4 overflow-x-auto"
+            className="mt-4 hidden overflow-x-auto md:block"
             role="region"
             aria-label="Questions to find your numbers"
           >
@@ -382,10 +450,7 @@ export default function CoverLetterKitPage({
             </table>
           </div>
         </Card>
-        <Insight title="No job yet?">
-          A public-dataset project counts if it has a question, a finding and a link. Kabir’s letter
-          below is built on one. A list of courses is not a story.
-        </Insight>
+        <Insight title={copy.storyInsight.title}>{copy.storyInsight.body}</Insight>
       </Section>
 
       {/* 4. Before and after */}
@@ -395,12 +460,29 @@ export default function CoverLetterKitPage({
         title="Before and after: the same person, two letters"
         sub={`The first draft is ${weakWords} words of claims. The rewrite is ${mainWords} words of proof.`}
       >
-        <CompareTable
-          label="What changes from the weak letter to the strong one"
-          corner="Move"
-          columns={[{ name: 'Before' }, { name: 'After', featured: true }]}
-          rows={kit.rewrite.moves.map((mv) => ({ label: mv.label, cells: [mv.weak, mv.strong] }))}
-        />
+        <ul className="space-y-3 md:hidden">
+          {kit.rewrite.moves.map((mv) => (
+            <li key={mv.label} className="rounded-xl border border-border bg-surface p-4">
+              <div className="text-small font-semibold text-fg">{mv.label}</div>
+              <p className="mt-1.5 text-caption leading-relaxed text-fg-3">
+                <span className="font-semibold">Before: </span>
+                {mv.weak}
+              </p>
+              <p className="mt-1 text-small leading-relaxed text-fg">
+                <span className="font-semibold text-signal-strong">After: </span>
+                {mv.strong}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden md:block">
+          <CompareTable
+            label="What changes from the weak letter to the strong one"
+            corner="Move"
+            columns={[{ name: 'Before' }, { name: 'After', featured: true }]}
+            rows={kit.rewrite.moves.map((mv) => ({ label: mv.label, cells: [mv.weak, mv.strong] }))}
+          />
+        </div>
         <details className="group rounded-xl border border-border bg-surface open:shadow-e1">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
             Read the “before” letter ({weakWords} words)
@@ -428,8 +510,8 @@ export default function CoverLetterKitPage({
       <Section
         id="samples"
         n={5}
-        title={`${kit.samples.length} sample cover letters for data analysts`}
-        sub="Experienced, fresher and career switcher. Every name, company and number is made up; copy the structure, not the facts."
+        title={`${kit.samples.length} ${copy.samplesTitle}`}
+        sub={copy.samplesSub}
       >
         {kit.samples.map((s) => (
           <div key={s.id} id={`sample-${s.id}`} className="scroll-mt-24">
@@ -466,7 +548,7 @@ export default function CoverLetterKitPage({
             </div>
             <p className="mt-3 text-small leading-relaxed text-fg-2">{kit.portalAnswer.body}</p>
             <p className="mt-3 text-caption text-fg-3">
-              Fresher version for Internshala-style forms.{' '}
+              {copy.portalNote}{' '}
               <a href={kit.portalAnswer.src.url} {...ext} className={linkCls}>
                 {kit.portalAnswer.src.label}
               </a>
@@ -480,13 +562,13 @@ export default function CoverLetterKitPage({
         id="words"
         n={6}
         title="Which words to mirror from the job post"
-        sub="Use the post’s exact words for the two or three tools you can prove. Here is what our sample of posts asked for."
+        sub="Use the post’s exact words for the two or three things you can prove. Here is what our sample of posts asked for."
       >
         <Figure
-          label={`Words on ${n} live data analyst posts · checked one by one · ${checked}`}
-          title={`SQL was on all ${n} posts; “stakeholder” on ${termCounts.find((t) => t.label === 'stakeholder')?.value ?? 0}`}
-          sub="The BI tool varies by company, so read each post: Power BI, Tableau and Looker split the field."
-          note="Counted as present when the word appears anywhere on the post. Planet’s Looker is Looker Studio, and its “statistics” is in a list of degrees."
+          label={`Words on ${n} live ${copy.postsNoun} · checked one by one · ${checked}`}
+          title={terms(copy.wordsTitle)}
+          sub={terms(copy.wordsSub)}
+          note={copy.wordsNote}
           source={postSrc}
           updated={checked}
           table={{
@@ -512,7 +594,12 @@ export default function CoverLetterKitPage({
         title="Check your letter"
         sub="Paste a draft. Fixed rules, no AI, nothing leaves your browser."
       >
-        <LetterChecker terms={kit.checkerTerms} />
+        <LetterChecker
+          terms={kit.checkerTerms}
+          range={{ min: copy.checker.min, aim: copy.checker.aim, max: copy.checker.max }}
+          storyHint={copy.checker.storyHint}
+          companyPlaceholder={copy.companyPlaceholder}
+        />
       </Section>
 
       {/* 8. Portals and India */}
@@ -576,7 +663,7 @@ export default function CoverLetterKitPage({
             </li>
           ))}
         </ul>
-        <AiPrompt p={coverLetterPrompt(hub)} />
+        <AiPrompt p={coverLetterPrompt(hub, copy.promptShape)} />
       </Section>
 
       {/* 10. Template */}
@@ -591,10 +678,7 @@ export default function CoverLetterKitPage({
             <h3 className="text-h4 font-semibold text-fg">
               {hub.roleName} cover letter template (.docx)
             </h3>
-            <p className="mt-1 text-small leading-relaxed text-fg-2">
-              Ishita’s letter with each paragraph’s job marked in [brackets]. Replace every line
-              with your own facts and delete the sample note.
-            </p>
+            <p className="mt-1 text-small leading-relaxed text-fg-2">{copy.templateBlurb}</p>
           </div>
           <a
             href={kit.template.href}
@@ -618,7 +702,7 @@ export default function CoverLetterKitPage({
             <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
               After the letter
             </div>
-            <p className="mt-2 font-serif text-h3 text-fg">
+            <p className="mt-2 text-h3 font-bold text-fg">
               The letter gets the call. The interview gets the offer.
             </p>
             <p className="mt-1 text-small text-fg-2">

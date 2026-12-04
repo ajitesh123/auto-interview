@@ -1,6 +1,7 @@
 import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
+import { ROLE_COVER_LETTERS } from '@/data/roleCoverLetters'
 import { ROLE_SALARY_LIST } from '@/data/roleSalary'
 
 export async function GET() {
@@ -38,7 +39,10 @@ export async function GET() {
   const roleLines = ROLE_HUB_LIST.map((h) => {
     const q = h.questionGroups.reduce((n, g) => n + g.questions.length, 0)
     const pay = salarySlugs.has(h.slug) ? `; pay: ${siteMetadata.siteUrl}/${h.slug}/salary` : ''
-    return `- [${h.roleName} interview prep](${siteMetadata.siteUrl}/${h.slug}): ${q} interview questions with what interviewers look for, pay data, CV template, prep plan and a free AI mock interview${pay}.`
+    const letter = ROLE_COVER_LETTERS[h.slug]
+      ? `; cover letter samples + Word template: ${siteMetadata.siteUrl}/${h.slug}/cover-letter`
+      : ''
+    return `- [${h.roleName} interview prep](${siteMetadata.siteUrl}/${h.slug}): ${q} interview questions with what interviewers look for, pay data, CV template, prep plan and a free AI mock interview${pay}${letter}.`
   }).join('\n')
 
   const content = `# ${siteMetadata.title} (Tough Tongue AI) - LLM Knowledge Base

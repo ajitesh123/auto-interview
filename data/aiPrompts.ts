@@ -34,7 +34,11 @@ Start by asking for the job description.`,
   }
 }
 
-export function coverLetterPrompt(r: RoleLike): AiPromptDef {
+const DEFAULT_LETTER_SHAPE =
+  '250 to 350 words, 4 short paragraphs: the role and my best result; one analysis or project told as question, data, method, decision, number; 2-3 tools from the job post with one line of proof each; why this team and a clear close.'
+
+/** `shape` overrides the length and paragraph plan (a role's cover letter kit passes its own). */
+export function coverLetterPrompt(r: RoleLike, shape: string = DEFAULT_LETTER_SHAPE): AiPromptDef {
   return {
     id: 'cover-letter',
     title: `Write my ${r.shortName} cover letter`,
@@ -43,7 +47,7 @@ export function coverLetterPrompt(r: RoleLike): AiPromptDef {
 
 Rules:
 - First ask me for: the job post, the company name, and my 2 most relevant achievements with numbers. Wait for my answers.
-- 250 to 350 words, 4 short paragraphs: the role and my best result; one analysis or project told as question, data, method, decision, number; 2-3 tools from the job post with one line of proof each; why this team and a clear close.
+- ${shape}
 - Plain, confident English. No "I am writing to apply", no "passionate", no flattery.
 - Use only facts I give you. If something is missing, ask.
 - Then give me a 2-line version for a recruiter message on LinkedIn.

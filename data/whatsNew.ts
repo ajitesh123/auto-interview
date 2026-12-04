@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-04',
+    kind: 'guide',
+    for: 'jobs',
+    title: 'Founder’s Office cover letter',
+    href: '/founders-office/cover-letter',
+    body: 'Write the note a founder reads: 3 sample letters, a before/after rewrite, the founder email and form-question answers, 12 live job posts checked, a letter checker and a Word template.',
+  },
+  {
     date: '2026-12-02',
     kind: 'guide',
     for: 'sales',

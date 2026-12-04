@@ -14,7 +14,10 @@ export function fmtNum(n: number, f: NumFormat = {}): string {
           maximumFractionDigits: f.decimals,
         })
       : n.toLocaleString('en-IN', { maximumFractionDigits: 1 })
-  return `${f.prefix ?? ''}${body}${f.suffix ?? ''}`
+  // " posts" → " post" when the value is exactly 1 (plain-word suffixes only).
+  const suffix =
+    n === 1 && f.suffix && /^ [a-z]+s$/.test(f.suffix) ? f.suffix.slice(0, -1) : f.suffix
+  return `${f.prefix ?? ''}${body}${suffix ?? ''}`
 }
 
 /** Round axis ticks: about `count` clean steps covering [0 or min, max]. */

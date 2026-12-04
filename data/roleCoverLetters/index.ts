@@ -1,9 +1,11 @@
 import type { CoverLetterKit } from './types'
 import { DATA_ANALYST_COVER_LETTER } from './data-analyst'
+import { FOUNDERS_OFFICE_COVER_LETTER } from './founders-office'
 
 /** Cover letter kits, keyed by role hub slug. Route: /<slug>/cover-letter */
 export const ROLE_COVER_LETTERS: Record<string, CoverLetterKit> = {
   'data-analyst': DATA_ANALYST_COVER_LETTER,
+  'founders-office': FOUNDERS_OFFICE_COVER_LETTER,
 }
 
 export const coverLetterPath = (slug: string) => `/${slug}/cover-letter`

@@ -37,13 +37,28 @@ function hasTerm(text: string, term: string) {
   if (t === 'cohort') return /\bcohort/.test(text)
   if (t === 'forecast') return /\bforecast/.test(text)
   if (t === 'statistics') return /\bstatistic/.test(text)
+  if (t === 'investor') return /\binvestor/.test(text)
+  if (t === 'fundraising') return /\bfundrais/.test(text)
+  if (t === 'operations') return /\boperation/.test(text)
+  if (t === 'special projects') return /\bspecial project/.test(text)
   const esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return new RegExp(`(^|[^a-z])${esc}([^a-z]|$)`).test(text)
 }
 
 type Check = { ok: boolean; title: string; detail: string }
 
-export function LetterChecker({ terms }: { terms: string[] }) {
+export function LetterChecker({
+  terms,
+  range = { min: 250, aim: '250–350', max: 400 },
+  storyHint = 'Add the analysis story: question, data, method, decision, number.',
+  companyPlaceholder = 'e.g. Northwind Retail',
+}: {
+  terms: string[]
+  /** Word range for the length check: in range = min..max; `aim` is shown as the target. */
+  range?: { min: number; aim: string; max: number }
+  storyHint?: string
+  companyPlaceholder?: string
+}) {
   const [letter, setLetter] = useState('')
   const [post, setPost] = useState('')
   const [company, setCompany] = useState('')
@@ -84,16 +99,16 @@ export function LetterChecker({ terms }: { terms: string[] }) {
 
     const checks: Check[] = [
       {
-        ok: words >= 250 && words <= 400,
+        ok: words >= range.min && words <= range.max,
         title: `${words} words`,
         detail:
-          words < 200
-            ? 'Short. Add the analysis story: question, data, method, decision, number.'
-            : words < 250
-              ? 'A little short. Add one line of proof for a tool the post asks for.'
-              : words > 400
-                ? 'Long. Hiring managers in one survey preferred about 400 words; cut the skills list first.'
-                : 'In range (aim for 250–350; greeting and sign-off not counted).',
+          words < range.min - 50
+            ? `Short. ${storyHint}`
+            : words < range.min
+              ? 'A little short. Add one line of proof for something the post asks for.'
+              : words > range.max
+                ? `Long. Aim for ${range.aim} words; cut the list of skills and adjectives first.`
+                : `In range (aim for ${range.aim}; greeting and sign-off not counted).`,
       },
       {
         ok: paras >= 3 && paras <= 5,
@@ -137,7 +152,7 @@ export function LetterChecker({ terms }: { terms: string[] }) {
           ? missing.length
             ? `The post asks for ${missing.join(', ')}. Tie two or three of these to one line of proof each.`
             : 'You cover what the post asks for.'
-          : 'We found none of our tool words in the post. Mirror its exact words by hand.',
+          : 'We found none of our key words in the post. Mirror its exact words by hand.',
       })
     checks.push({
       ok: !ctc,
@@ -147,7 +162,7 @@ export function LetterChecker({ terms }: { terms: string[] }) {
         : 'Good: pay comes later.',
     })
     return { checks, passed: checks.filter((c) => c.ok).length }
-  }, [letter, post, company, terms])
+  }, [letter, post, company, terms, range, storyHint])
 
   const field =
     'w-full rounded-lg border border-border-input bg-surface px-3.5 py-3 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none'
@@ -170,7 +185,7 @@ export function LetterChecker({ terms }: { terms: string[] }) {
             <input
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              placeholder="e.g. Northwind Retail"
+              placeholder={companyPlaceholder}
               className={`${field} mt-1.5 h-11 py-0`}
             />
           </label>
@@ -180,7 +195,7 @@ export function LetterChecker({ terms }: { terms: string[] }) {
               value={post}
               onChange={(e) => setPost(e.target.value)}
               rows={2}
-              placeholder="Paste the requirements to check tool words"
+              placeholder="Paste the post to check its key words"
               className={`${field} mt-1.5`}
             />
           </label>
@@ -197,7 +212,7 @@ export function LetterChecker({ terms }: { terms: string[] }) {
             </div>
             <p className="mt-2">
               Paste a draft to check length, paragraphs, numbers, stock phrases, the company name
-              and the tools the post asks for. Try the “before” letter above to see what it catches.
+              and the words the post asks for. Try the “before” letter above to see what it catches.
             </p>
           </div>
         ) : (

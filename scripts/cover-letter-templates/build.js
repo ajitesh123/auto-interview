@@ -32,7 +32,7 @@ const clean = (s) => s.replace(/\s*\((sample|fictional)\)/gi, '').trim()
 for (const [slug, kit] of Object.entries(KITS)) {
   const s = kit.samples[0]
   const name = clean(s.who)
-  const role = kit.h1.split(' cover letter')[0].replace(/\b\w/g, (c) => c.toUpperCase())
+  const role = kit.h1.split(' cover letter')[0].replace(/(^|\s)\w/g, (c) => c.toUpperCase())
   const kids = [
     para(
       run(
