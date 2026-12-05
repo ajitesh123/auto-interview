@@ -850,7 +850,7 @@ const dataAnalystConcepts: RoleConcepts = {
   ],
   quiz: [
     {
-      q: 'customers has 4 rows. One customer has 2 orders, one has 1, two have none. How many rows does customers LEFT JOIN orders return?',
+      q: 'A customers table has 4 rows. One customer has 2 orders, one has 1, two have none. How many rows does customers LEFT JOIN orders return?',
       options: ['3', '4', '5', '7'],
       answer: 2,
       why: '2 + 1 rows for the buyers, plus 1 NULL-filled row each for the two customers with no orders = 5.',

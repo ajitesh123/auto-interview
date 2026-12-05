@@ -42,7 +42,11 @@ export interface Concept {
   /** The most common mistake, in one or two sentences. */
   trap: string
   /** A short verbatim line from the primary source (under 25 words). */
-  fromSource?: { quote: string; source: ConceptSource }
+  fromSource?: {
+    quote: string
+    source: ConceptSource
+    /** e.g. "5 Dec 2026"; default 11 Nov 2026 */ opened?: string
+  }
   /** Questions on the hub that test this concept. */
   askedIn: HubQuestionRef[]
   /** Learn more: our own lessons first, then the primary doc. */
@@ -57,6 +61,24 @@ export interface Concept {
     | 'funnel'
     | 'chart-choice'
     | 'skew'
+  /** Data-driven chart for roles without a bespoke visual. Numbers must come from the example
+   *  (computed) or from a source named in `source`. */
+  chart?: ConceptChart
+}
+
+export interface ConceptChart {
+  label: string
+  title: string
+  note?: string
+  source?: ConceptSource[]
+  updated?: string
+  /** bars: a BarList; flow: a Flow of steps */
+  kind: 'bars' | 'flow'
+  bars?: { label: string; value: number; display?: string; highlight?: boolean }[]
+  format?: { prefix?: string; suffix?: string; decimals?: number }
+  /** keep the given order (default true for these charts) */
+  steps?: { title: string; body?: string }[]
+  table?: { head: string[]; rows: (string | number)[][] }
 }
 
 export interface ConceptGroup {
@@ -87,4 +109,8 @@ export interface RoleConcepts {
   faqs: { q: string; a: string }[]
   /** Forum lines from people describing what they were asked (verbatim, < 25 words). */
   voices?: { quote: string; who: string; url: string; date: string }[]
+  /** Where the hub's reported questions come from (StatRow line). */
+  reportedFrom?: string
+  /** "Now say it out loud" cards (3). Default: data-analyst links. */
+  nextLinks?: { href: string; label: string }[]
 }

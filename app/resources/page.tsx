@@ -78,7 +78,10 @@ const STAGES: Stage[] = [
           CONCEPT_COUNT > 1
             ? `Concept quizzes (${CONCEPT_COUNT} roles)`
             : 'Data analyst concepts quiz',
-        body: 'The SQL and statistics ideas interviewers expect you to explain, with a short quiz and a score.',
+        body:
+          CONCEPT_COUNT > 1
+            ? 'Data analyst (SQL, statistics) and Founder’s Office (unit economics, runway, RICE): the ideas interviewers expect you to explain, with a quiz.'
+            : 'The SQL and statistics ideas interviewers expect you to explain, with a short quiz and a score.',
       },
       {
         href: '/learn-ai',

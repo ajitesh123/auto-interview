@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-05',
+    kind: 'guide',
+    for: 'jobs',
+    title: 'Founder’s Office concepts + quiz',
+    href: '/founders-office/concepts',
+    body: 'The 17 ideas behind Founder’s Office questions (unit economics, CAC payback, runway, NRR, issue trees, guesstimates, RICE, OKRs, investor updates), each with a worked example, the trap, and a 12-question quiz.',
+  },
+  {
     date: '2026-12-04',
     kind: 'guide',
     for: 'jobs',

@@ -18,6 +18,7 @@ import {
   SERIES,
 } from '@/components/viz'
 import { ExplainTick, ExplainProgress, Quiz } from './ConceptsClient'
+import QuickCheck from '@/components/blog/QuickCheck'
 
 // Template for /<role>/concepts. Everything a reader needs is in the server HTML; the client
 // islands only record quiz picks and "I can explain this" ticks. Counts are computed from the
@@ -111,6 +112,15 @@ function Table({
 }
 
 function Code({ lang, text }: { lang: string; text: string }) {
+  if (lang === 'text')
+    return (
+      <figure className="min-w-0">
+        <figcaption className="mb-1.5 text-caption font-semibold text-fg-3">The working</figcaption>
+        <pre className="overflow-x-auto whitespace-pre rounded-2xl bg-surface p-4 font-sans text-small leading-relaxed text-fg ring-1 ring-border">
+          <code className="font-sans">{text}</code>
+        </pre>
+      </figure>
+    )
   return (
     <figure className="min-w-0">
       <figcaption className="mb-1.5 font-mono text-caption uppercase text-fg-3">{lang}</figcaption>
@@ -407,8 +417,32 @@ function ConceptVisual({ c }: { c: Concept }) {
       )
     }
     default:
-      return null
+      return c.chart ? <DataChart ch={c.chart} /> : null
   }
+}
+
+function DataChart({ ch }: { ch: NonNullable<Concept['chart']> }) {
+  return (
+    <Figure
+      label={ch.label}
+      title={ch.title}
+      source={ch.source}
+      updated={ch.updated}
+      note={ch.note}
+      table={ch.table}
+    >
+      {ch.kind === 'flow' && ch.steps ? (
+        <Flow steps={ch.steps} />
+      ) : (
+        <BarList
+          emphasis={ch.bars?.some((b) => b.highlight)}
+          sort={false}
+          format={ch.format}
+          rows={(ch.bars ?? []).map((b) => ({ ...b }))}
+        />
+      )}
+    </Figure>
+  )
 }
 
 function ConceptCard({
@@ -466,7 +500,7 @@ function ConceptCard({
         </p>
       </div>
 
-      {c.visual && (
+      {(c.visual || c.chart) && (
         <div className="mt-2">
           <ConceptVisual c={c} />
         </div>
@@ -504,7 +538,7 @@ function ConceptCard({
             >
               {c.fromSource.source.label}
             </a>{' '}
-            · opened 11 Nov 2026
+            · opened {c.fromSource.opened ?? '11 Nov 2026'}
           </footer>
         </blockquote>
       )}
@@ -513,8 +547,16 @@ function ConceptCard({
         <details className="group mt-5 rounded-xl border border-border bg-surface" open={n <= 2}>
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-small font-semibold text-fg [&::-webkit-details-marker]:hidden">
             <span>
-              Where it was asked ({asked.filter((a) => isReported(a.q)).length} reported,{' '}
-              {asked.filter((a) => !isReported(a.q)).length} practice)
+              Where it was asked (
+              {[
+                asked.filter((a) => isReported(a.q)).length &&
+                  `${asked.filter((a) => isReported(a.q)).length} reported`,
+                asked.filter((a) => !isReported(a.q)).length &&
+                  `${asked.filter((a) => !isReported(a.q)).length} practice`,
+              ]
+                .filter(Boolean)
+                .join(', ')}
+              )
             </span>
             <span
               aria-hidden="true"
@@ -700,27 +742,40 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
               {c.kicker} · Updated {fmtDate(c.lastUpdated)}
             </div>
             <h1 className="mt-4 font-serif text-h1 font-medium text-fg md:text-display">{c.h1}</h1>
-            <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
-              <div className={`${kicker} text-signal-ink`}>The short answer</div>
-              <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg md:text-body-lg">
-                {c.directAnswer}
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="#quiz"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
-              >
-                Take the {c.quiz.length}-question quiz <ArrowRightIcon />
-              </a>
-              <Link
-                href={`/${hub.slug}#questions`}
-                className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
-              >
-                {st.totalQ} {hub.shortName} questions with answers
-              </Link>
-            </div>
           </header>
+          <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <div className="lg:order-2 [&>section]:my-0">
+              <QuickCheck
+                label="Try one before you read · 30 seconds"
+                q={c.quiz[c.quiz.length - 1].q}
+                options={c.quiz[c.quiz.length - 1].options}
+                answer={c.quiz[c.quiz.length - 1].answer}
+                why={c.quiz[c.quiz.length - 1].why}
+              />
+            </div>
+            <div className="lg:order-1">
+              <div className="lc-answer rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
+                <div className={`${kicker} text-signal-ink`}>The short answer</div>
+                <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg md:text-body-lg">
+                  {c.directAnswer}
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#quiz"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
+                >
+                  Take the {c.quiz.length}-question quiz <ArrowRightIcon />
+                </a>
+                <Link
+                  href={`/${hub.slug}#questions`}
+                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+                >
+                  {st.totalQ} {hub.shortName} questions with answers
+                </Link>
+              </div>
+            </div>
+          </div>
           <div className="mt-8">
             <KitStrip hub={hub} current="concepts" />
           </div>
@@ -742,7 +797,7 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
               {
                 label: 'Of those, reported by candidates',
                 value: String(st.linkedReported),
-                sub: 'Glassdoor, AmbitionBox, LeetCode Discuss, aced.io',
+                sub: c.reportedFrom ?? 'Glassdoor, AmbitionBox, LeetCode Discuss, aced.io',
               },
               {
                 label: 'Self-check quiz',
@@ -770,14 +825,14 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
                 label: names[p.id],
                 value: p.n,
                 href: `#c-${p.id}`,
-                note: `${p.reported} reported`,
+                note: p.reported ? `${p.reported} reported` : undefined,
               }))}
             />
           </Figure>
 
           <nav
             aria-label="On this page"
-            className="sticky top-16 z-20 -mx-5 border-b border-border bg-bg/95 px-5 py-2 md:-mx-8 md:px-8"
+            className="sticky top-16 z-20 -mx-5 border-b border-border bg-bg px-5 py-2 md:-mx-8 md:px-8"
           >
             <ol className="flex gap-2 overflow-x-auto">
               {c.groups.map((g) => (
@@ -844,20 +899,22 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
               that order. Answer the linked questions out loud first, then read the model answers.
             </Insight>
             <div className="grid gap-3 md:grid-cols-3">
-              {[
-                {
-                  href: `/${hub.slug}#questions`,
-                  label: `${st.totalQ} ${hub.shortName} interview questions with model answers`,
-                },
-                {
-                  href: '/free-mock-interview',
-                  label: 'Practise out loud in a free AI mock interview',
-                },
-                {
-                  href: '/learn-ai/ai-for-data-analysis',
-                  label: 'Use AI for analysis, and catch its mistakes',
-                },
-              ].map((l) => (
+              {(
+                c.nextLinks ?? [
+                  {
+                    href: `/${hub.slug}#questions`,
+                    label: `${st.totalQ} ${hub.shortName} interview questions with model answers`,
+                  },
+                  {
+                    href: '/free-mock-interview',
+                    label: 'Practise out loud in a free AI mock interview',
+                  },
+                  {
+                    href: '/learn-ai/ai-for-data-analysis',
+                    label: 'Use AI for analysis, and catch its mistakes',
+                  },
+                ]
+              ).map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
