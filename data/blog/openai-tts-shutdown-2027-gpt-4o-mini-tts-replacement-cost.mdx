@@ -1,0 +1,429 @@
+---
+title: 'OpenAI TTS Shutdown Jan 6, 2027: Replacement and Cost'
+date: '2026-12-05'
+lastmod: '2026-12-05'
+tags:
+  - 'OpenAI TTS'
+  - 'Text to Speech'
+  - 'Voice AI'
+  - 'Whisper'
+  - 'Realtime API'
+  - 'AI Calling'
+draft: false
+summary: 'OpenAI turns off tts-1, tts-1-hd and gpt-4o-mini-tts on Jan 6, 2027, then Whisper on Feb 26. Every shutdown date, the replacement, the new cost per minute and a migration plan.'
+images: []
+authors: ['default']
+keywords: 'openai tts deprecation, gpt-4o-mini-tts replacement, tts-1 shutdown, openai tts shutdown january 2027, tts-1-hd deprecated, whisper-1 deprecation, gpt-realtime-2.1-mini text to speech, openai tts alternative, gpt-transcribe vs whisper, openai audio models deprecation 2027'
+canonicalUrl: 'https://www.autointerviewai.com/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost'
+layout: 'PostLayout'
+---
+
+**OpenAI will shut down its three text-to-speech models, `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts`, on January 6, 2027. Its named replacement, `gpt-realtime-2.1-mini`, does not work on the `/v1/audio/speech` endpoint, so this is a code change, not a model-name swap. Audio output also costs 67% more per token (\$20 vs \$12 per million).** Whisper and the GPT-4o transcribe models follow on February 26, 2027.
+
+_Published 5 Dec 2026. Dates and prices come from OpenAI pages we opened that day: the [deprecations page](https://developers.openai.com/api/docs/deprecations), the [text-to-speech guide](https://developers.openai.com/api/docs/guides/text-to-speech), the [pricing page](https://developers.openai.com/api/docs/pricing) and each model page linked below. Tough Tongue AI, which runs this site, builds voice agents; it is described only in the section marked "our product"._
+
+<KeyFacts>
+
+- **January 6, 2027:** `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` and its `-2025-03-20` and `-2025-12-15` snapshots stop working. OpenAI gave notice on October 1, 2026.
+- **Replacement:** `gpt-realtime-2.1-mini`, which runs on the Realtime API (WebSocket, WebRTC or SIP), not the Speech endpoint.
+- **Price:** audio output goes from \$12 to \$20 per million tokens. At OpenAI's documented 20 audio tokens a second, that is about \$0.024 per minute of speech.
+- **January 20, 2027:** the first `gpt-realtime`, `gpt-realtime-mini` and `gpt-audio` models shut down.
+- **February 26, 2027:** `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and `gpt-4o-transcribe-diarize` shut down; use `gpt-transcribe` (\$0.0045/min) or `gpt-live-transcribe` (\$0.017/min).
+
+</KeyFacts>
+
+<LessonCards
+  label="The OpenAI audio shutdown in 60 seconds"
+  cards={[
+    {
+      tag: 'What ends',
+      title: 'All three TTS models',
+      body: 'tts-1, tts-1-hd and gpt-4o-mini-tts stop answering on January 6, 2027. Calls fail after that day.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'Same job, new API',
+      body: 'The replacement, gpt-realtime-2.1-mini, is not supported on /v1/audio/speech. You open a Realtime session and read audio back in chunks.',
+      tone: 'blue',
+    },
+    {
+      tag: 'The bill',
+      title: 'Speech costs more',
+      body: 'Audio output rises from $12 to $20 per million tokens: about $0.024 a minute instead of roughly $0.014 (our estimate).',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Migrate or switch vendor',
+      body: 'If you only need a voice to read text, ElevenLabs or Cartesia keep a plain text-in, audio-out API. If you build live agents, move to Realtime now.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What exactly is OpenAI shutting down, and when?
+
+**OpenAI is retiring every dedicated TTS model, its older transcription models and its first-generation realtime and audio models in four waves, from January 6 to June 1, 2027.** The deprecations page lists each model with its notice date, shutdown date and the replacement OpenAI recommends. It also says existing fine-tuned models stay usable for inference only until their base model retires.
+
+<StatRow
+  stats={[
+    { label: 'Days left for TTS', value: '32', sub: 'from 5 Dec to 6 Jan 2027' },
+    { label: 'Audio output price', value: '+67%', sub: '$12 → $20 per 1M tokens' },
+    { label: 'Shutdown waves', value: '4', sub: 'Jan 6, Jan 20, Feb 26, Jun 1' },
+    { label: 'Transcription', value: '−25%', sub: 'whisper-1 $0.006 → gpt-transcribe $0.0045/min' },
+  ]}
+/>
+
+<CompareTable
+  corner="Model you use"
+  label="OpenAI audio model shutdown calendar, 2027"
+  caption="OpenAI deprecations page, read 5 Dec 2026. 'Drop-in?' is from the text-to-speech guide (for TTS) and the replacement's model page."
+  columns={[
+    { name: 'Shutdown' },
+    { name: 'Notice given' },
+    { name: 'Replace with' },
+    { name: 'Drop-in?' },
+  ]}
+  rows={[
+    {
+      label: 'tts-1, tts-1-hd',
+      sub: 'Speech endpoint',
+      group: 'Text to speech',
+      cells: [
+        { v: 'Jan 6, 2027', best: true },
+        'Oct 1, 2026',
+        'gpt-realtime-2.1-mini',
+        'No: Realtime API only',
+      ],
+    },
+    {
+      label: 'gpt-4o-mini-tts',
+      sub: 'incl. -2025-03-20, -2025-12-15',
+      cells: [
+        { v: 'Jan 6, 2027', best: true },
+        'Oct 1, 2026',
+        'gpt-realtime-2.1-mini',
+        'No: Realtime API only',
+      ],
+    },
+    {
+      label: 'gpt-realtime, gpt-4o-realtime',
+      sub: 'incl. -2025-08-28',
+      group: 'Voice agents (speech to speech)',
+      cells: ['Jan 20, 2027', 'Jul 20, 2026', 'gpt-realtime-2.1', 'Same Realtime API'],
+    },
+    {
+      label: 'gpt-realtime-mini, gpt-4o-mini-realtime',
+      sub: 'incl. -2025-12-15',
+      cells: ['Jan 20, 2027', 'Jul 20, 2026', 'gpt-realtime-2.1-mini', 'Same Realtime API'],
+    },
+    {
+      label: 'gpt-realtime-2',
+      sub: 'new notice',
+      cells: ['Jun 1, 2027', 'Dec 1, 2026', 'gpt-realtime-2.1', 'Same Realtime API'],
+    },
+    {
+      label: 'gpt-live-1',
+      sub: 'new notice',
+      cells: ['Jun 1, 2027', 'Dec 1, 2026', 'gpt-live-1.1', 'Same Live API'],
+    },
+    {
+      label: 'gpt-audio, gpt-audio-mini, gpt-4o-(mini-)audio',
+      sub: 'Chat Completions audio',
+      group: 'Audio in chat',
+      cells: ['Jan 20, 2027', 'Jul 20, 2026', 'gpt-audio-1.5', 'Model name change'],
+    },
+    {
+      label: 'gpt-4o-mini-transcribe-2025-03-20',
+      sub: 'one snapshot, earlier date',
+      cells: [
+        'Jan 20, 2027',
+        'Jul 20, 2026',
+        'gpt-4o-mini-transcribe-2025-12-15',
+        'Snapshot change',
+      ],
+    },
+    {
+      label: 'whisper-1',
+      group: 'Speech to text',
+      cells: [
+        'Feb 26, 2027',
+        'Aug 26, 2026',
+        'gpt-transcribe or gpt-live-transcribe',
+        'Model name change',
+      ],
+    },
+    {
+      label: 'gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize',
+      cells: [
+        'Feb 26, 2027',
+        'Aug 26, 2026',
+        'gpt-transcribe or gpt-live-transcribe',
+        'Model name change',
+      ],
+    },
+    {
+      label: '/v1/audio/translations',
+      sub: 'endpoint',
+      cells: ['Feb 26, 2027', 'Aug 26, 2026', '/v1/realtime/translations', 'No: new endpoint'],
+    },
+  ]}
+/>
+
+Two of these rows are new this week: on December 1, 2026 OpenAI added `gpt-realtime-2` and `gpt-live-1`, both shutting down on June 1, 2027. The TTS shutdown came to many developers first as an email. In an [OpenAI community thread](https://community.openai.com/t/tts-shutdown-email-tts-1-gpt-4o-mini-tts-jan-6-2027-isnt-on-the-deprecations-page/1402731) started on October 1, a developer quoted it: the models "will be shut off on January 6, 2027", and the email pointed to the deprecations page for replacements. That page now names `gpt-realtime-2.1-mini`.
+
+## Why isn't gpt-realtime-2.1-mini a drop-in replacement?
+
+**Because it does not run on the Speech endpoint your code calls today.** OpenAI's [text-to-speech guide](https://developers.openai.com/api/docs/guides/text-to-speech) says it plainly: "`gpt-realtime-2.1-mini` isn't a supported model for `/v1/audio/speech`." Existing Speech API integrations keep working only until January 6, 2027.
+
+What changes in practice:
+
+- **Request shape:** one HTTP POST with text that returns an MP3 becomes a session over WebSocket, WebRTC or SIP (the transports listed on the [model page](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini)). You send text as a conversation item and ask for an audio response.
+- **Audio back:** instead of a finished file, audio arrives in streamed chunks that your code joins and, if you store files, encodes yourself. The Speech endpoint's MP3, Opus, AAC, FLAC, WAV and PCM options are documented for that endpoint, not for the Realtime model.
+- **It is a conversational model:** it reasons and can answer instead of reading your text word for word. Your instructions have to tell it to read the text exactly, and you should check that it does on your real scripts.
+- **Voices:** the Speech endpoint has 13 voices (alloy, ash, ballad, coral, echo, fable, nova, onyx, sage, shimmer, verse, marin, cedar). The TTS guide points to the Realtime guide for the current realtime voice list, so confirm the voice your users know is still there.
+
+Developers testing the 2.1 models have posted problems too. In OpenAI's [announcement thread](https://community.openai.com/t/new-realtime-models-on-the-api-gpt-realtime-2-1-and-gpt-realtime-2-1-mini/1385896), one user reported `gpt-realtime-2.1-mini` stopped calling function tools in a SIP flow where the older mini model worked, and another reported instruction leakage in structured outbound agents. These are user reports, not OpenAI statements, but they are a good reason to test now rather than in the first week of January.
+
+## How much more will text to speech cost?
+
+**About \$0.024 per minute of speech on `gpt-realtime-2.1-mini`, against an estimated \$0.014 on `gpt-4o-mini-tts` and \$0.012 on `tts-1`.** The token price change is exact: audio output goes from \$12 per million tokens on [gpt-4o-mini-tts](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts) to \$20 on [gpt-realtime-2.1-mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini), a 67% rise. Text input stays \$0.60 per million tokens.
+
+To turn tokens and characters into minutes we used two published rates. OpenAI's [Realtime costs guide](https://developers.openai.com/api/docs/guides/realtime-costs) says "audio tokens in assistant messages are 1 token per 50ms of audio", which is 1,200 tokens a minute. Cartesia's [pricing page](https://www.cartesia.ai/pricing) charges 1 credit per character and says that is "about 750 to 800 credits per minute of audio"; we use 800 characters a minute for the per-character models.
+
+<Figure
+  label="Estimated cost per minute of generated speech · lower is cheaper"
+  title="The OpenAI replacement costs about twice what tts-1 did, and still less than ElevenLabs or Cartesia list prices"
+  source={[
+    {
+      label: 'OpenAI pricing and model pages',
+      url: 'https://developers.openai.com/api/docs/pricing',
+    },
+    {
+      label: 'OpenAI Realtime costs guide',
+      url: 'https://developers.openai.com/api/docs/guides/realtime-costs',
+    },
+    { label: 'ElevenLabs API pricing', url: 'https://elevenlabs.io/pricing/api' },
+    { label: 'Cartesia pricing', url: 'https://www.cartesia.ai/pricing' },
+  ]}
+  updated="Read 5 Dec 2026"
+  note="Our arithmetic. Token models: price per 1M audio output tokens × 1,200 tokens a minute (OpenAI's Realtime rate; OpenAI does not publish a separate rate for gpt-4o-mini-tts, so we assume the same). Character models: price per 1M characters × 800 characters a minute. ElevenLabs at the Free / pay-as-you-go tier; Cartesia at the Scale plan overage rate ($38 per 1M credits, 1 credit per character). Text-input tokens add under $0.001 a minute."
+  table={{
+    head: ['Model', 'Price as listed', 'Est. $ per minute'],
+    rows: [
+      ['OpenAI tts-1 (ends Jan 6)', '$15 / 1M characters', 0.012],
+      ['OpenAI gpt-4o-mini-tts (ends Jan 6)', '$12 / 1M audio tokens', 0.0144],
+      ['OpenAI gpt-realtime-2.1-mini (replacement)', '$20 / 1M audio tokens', 0.024],
+      ['OpenAI tts-1-hd (ends Jan 6)', '$30 / 1M characters', 0.024],
+      ['Cartesia Sonic (Scale overage)', '$38 / 1M credits', 0.0304],
+      ['ElevenLabs Flash / v4 Turbo', '$0.04 / 1K characters', 0.032],
+      ['ElevenLabs Eleven v4', '$0.08 / 1K characters', 0.064],
+      ['OpenAI gpt-realtime-2.1', '$64 / 1M audio tokens', 0.0768],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'tts-1 (ends Jan 6)', value: 0.012 },
+      { label: 'gpt-4o-mini-tts (ends Jan 6)', value: 0.0144 },
+      { label: 'gpt-realtime-2.1-mini (new)', value: 0.024, highlight: true },
+      { label: 'tts-1-hd (ends Jan 6)', value: 0.024 },
+      { label: 'Cartesia Sonic', value: 0.0304 },
+      { label: 'ElevenLabs v4 Turbo', value: 0.032 },
+      { label: 'ElevenLabs Eleven v4', value: 0.064 },
+      { label: 'gpt-realtime-2.1', value: 0.0768 },
+    ]}
+  />
+</Figure>
+
+What that means at volume, for 10,000 minutes of generated speech a month:
+
+| Model                          | Monthly cost | Change vs today                               |
+| ------------------------------ | ------------ | --------------------------------------------- |
+| `tts-1` (today)                | \$120        | —                                             |
+| `gpt-4o-mini-tts` (today)      | \$144        | —                                             |
+| `gpt-realtime-2.1-mini`        | \$240        | +\$120 vs `tts-1`, +\$96 vs `gpt-4o-mini-tts` |
+| Cartesia Sonic (Scale overage) | \$304        | +\$184 vs `tts-1`                             |
+| ElevenLabs Flash / v4 Turbo    | \$320        | +\$200 vs `tts-1`                             |
+
+One more cost trap: the Realtime API is built for conversations, and OpenAI's [Realtime costs guide](https://developers.openai.com/api/docs/guides/realtime-costs) shows each new turn resending the earlier turns as input. If you reuse one long session to read many separate texts, input tokens pile up and the real cost climbs above these estimates. For plain text to speech, keep each session short or start a new one per job, and check your usage dashboard in the first week.
+
+If you were on `tts-1-hd`, the replacement costs about the same per minute (\$0.024). If you need the strongest reasoning in a live agent rather than plain reading, `gpt-realtime-2.1` costs \$64 per million output tokens, about \$0.077 a minute of speech before the caller's audio input (\$32 per million tokens).
+
+<QuickCheck
+  q="Your app sends text to POST /v1/audio/speech with model 'gpt-4o-mini-tts'. What happens if you only change the model name to 'gpt-realtime-2.1-mini'?"
+  options={[
+    'It works the same and costs 67% more',
+    'It fails: the Speech endpoint does not support gpt-realtime-2.1-mini, so you must move to a Realtime session',
+    'It works until June 1, 2027',
+  ]}
+  answer={1}
+  why="OpenAI's text-to-speech guide says gpt-realtime-2.1-mini isn't a supported model for /v1/audio/speech. The replacement means a WebSocket, WebRTC or SIP session with streamed audio, so plan real engineering time, not a one-line change."
+/>
+
+## How do you migrate before January 6, 2027?
+
+**Find every audio model name in your code, decide per use whether you need OpenAI's Realtime API at all, then test on your real scripts before the deadline.** The steps below take most teams from audit to production.
+
+<Flow
+  label="Migrating off OpenAI's retiring audio models"
+  steps={[
+    {
+      title: 'Find every model name',
+      body: 'Search code, config and environment variables for tts-1, gpt-4o-mini-tts, whisper-1, gpt-4o-transcribe, gpt-realtime and gpt-audio. Note fine-tunes: they retire with their base model.',
+    },
+    {
+      title: 'Sort by deadline',
+      body: 'TTS on Jan 6, first Realtime and audio models on Jan 20, transcription on Feb 26, gpt-realtime-2 and gpt-live-1 on Jun 1.',
+    },
+    {
+      title: 'Choose per use',
+      body: 'Live agent: move to gpt-realtime-2.1 or 2.1-mini. Reading text aloud: Realtime mini, or a text-in, audio-out vendor.',
+    },
+    {
+      title: 'Build and pin',
+      body: 'Write the Realtime session code, join the streamed audio, and tell the model to read text exactly as given.',
+    },
+    {
+      title: 'Test on real scripts',
+      body: 'Numbers, names, email addresses, Hindi or Hinglish lines, tool calls on SIP. Compare against today’s audio.',
+    },
+    {
+      title: 'Ship before Jan 6',
+      body: 'Switch with a flag so you can roll back, and watch cost per minute for the first week.',
+    },
+  ]}
+/>
+
+Transcription is the easier half. `whisper-1` and the GPT-4o transcribe models move to two new models; for most file-transcription jobs it is a model-name change and a lower bill.
+
+<CompareTable
+  corner="Speech to text"
+  label="OpenAI transcription: retiring models vs replacements"
+  caption="OpenAI model pages and pricing page, read 5 Dec 2026. ElevenLabs Scribe: $0.20 per hour on the pay-as-you-go tier (elevenlabs.io/pricing/api)."
+  columns={[
+    { name: 'whisper-1', sub: 'ends Feb 26, 2027' },
+    { name: 'gpt-transcribe', sub: 'replacement', featured: true },
+    { name: 'gpt-live-transcribe', sub: 'replacement' },
+    { name: 'ElevenLabs Scribe', sub: 'other vendor' },
+  ]}
+  rows={[
+    {
+      label: 'Price',
+      cells: ['$0.006 / min', '$0.0045 / min', '$0.017 / min', { v: '$0.0033 / min', best: true }],
+    },
+    {
+      label: 'Best for',
+      cells: [
+        'Files',
+        'Files and Realtime input',
+        { v: 'Live, low-latency captions', best: true },
+        'Files',
+      ],
+    },
+    { label: 'Streaming', cells: ['No', 'Yes', 'Yes', 'See vendor docs'] },
+    { label: '10,000 min / month', cells: ['$60', '$45', '$170', '$33'] },
+  ]}
+/>
+
+`gpt-live-transcribe` adds tunable latency, keyword hints and several language hints, per its [model page](https://developers.openai.com/api/docs/models/gpt-live-transcribe). `gpt-transcribe` is built for completed audio files and streamed file transcripts, per [its page](https://developers.openai.com/api/docs/models/gpt-transcribe). If you used `/v1/audio/translations`, it moves to `/v1/realtime/translations` on the same February 26 date.
+
+## Should you stay on OpenAI for text to speech?
+
+**Stay if you are building live voice agents on OpenAI anyway; look elsewhere if all you need is a voice that reads text.** The Realtime route makes sense when the same session also listens, reasons and calls tools. For narration, IVR prompts, notifications or audiobooks, a text-in, audio-out API is simpler to run.
+
+<LessonCards
+  label="Pick by what your app does"
+  cards={[
+    {
+      tag: 'Live voice agent',
+      title: 'Move to gpt-realtime-2.1 or 2.1-mini',
+      body: 'One session hears, thinks, speaks and calls tools. You were going to need the Realtime API for agents anyway.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Read text aloud',
+      title: 'Consider a TTS-only vendor',
+      body: 'ElevenLabs and Cartesia still take text and return audio. Their list prices are higher per minute but the integration stays one request.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Lowest cost',
+      title: 'gpt-realtime-2.1-mini',
+      body: 'Of the options we priced, it is the cheapest that will still exist after January 6 (about $0.024 a minute).',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Hindi and Indian languages',
+      title: 'Test before you choose',
+      body: 'Run your real Hindi and Hinglish lines through each option. Our Indian-language TTS guide lists the specialist models.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+For a full comparison of voices, latency and languages, see our ranking of the [best TTS models for voice agents](/blog/best-tts-text-to-speech-models-voice-agents-2026), the head-to-head of [Cartesia vs ElevenLabs](/blog/cartesia-vs-elevenlabs-tts-voice-agents-2026), and the guide to [TTS models for Hindi and Indian languages](/blog/best-tts-models-indian-languages-hindi-2026). If you are moving a whole voice agent, our [ranking of voice-to-voice models](/blog/best-voice-to-voice-ai-models-2026) compares OpenAI's realtime models with Gemini 4 Live, Phonic and Grok Voice.
+
+<Insight title="Shutdown dates are a good time to re-test your whole voice stack">
+
+Most teams picked their TTS voice once and never compared again. A forced migration costs the same engineering time whichever vendor you land on, so spend one afternoon running your 20 hardest lines (numbers, names, addresses, mixed languages) through three options and let your own ears and your own cost per minute decide.
+
+</Insight>
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, choose the voice and language, and every session ends with a scored report against your rubric; the models underneath are managed for you, so a vendor's shutdown date is our work, not yours. If you are rebuilding a voice agent because of these shutdowns, we can show you how we test voices and models on real call scripts.
+
+## FAQ
+
+<details>
+<summary>When does OpenAI shut down tts-1 and gpt-4o-mini-tts?</summary>
+
+January 6, 2027. That date covers `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` and its `-2025-03-20` and `-2025-12-15` snapshots. OpenAI gave notice on October 1, 2026, per its deprecations page.
+
+</details>
+
+<details>
+<summary>What replaces gpt-4o-mini-tts?</summary>
+
+OpenAI's deprecations page names `gpt-realtime-2.1-mini`. It runs on the Realtime API (WebSocket, WebRTC or SIP); OpenAI's text-to-speech guide says it is not supported on `/v1/audio/speech`.
+
+</details>
+
+<details>
+<summary>Is OpenAI getting rid of text to speech?</summary>
+
+Not the capability, but the dedicated TTS models and the Speech endpoint workflow that used them. Speech generation moves to the Realtime models, which are conversational models that can also read text aloud.
+
+</details>
+
+<details>
+<summary>How much does gpt-realtime-2.1-mini cost for text to speech?</summary>
+
+\$20 per million audio output tokens and \$0.60 per million text input tokens. At OpenAI's documented 1 audio token per 50 ms, a minute of speech is about \$0.024, against an estimated \$0.014 for `gpt-4o-mini-tts` at \$12 per million (OpenAI does not publish that model's tokens per minute, so we assume the same rate).
+
+</details>
+
+<details>
+<summary>When is whisper-1 deprecated?</summary>
+
+`whisper-1` shuts down on February 26, 2027, with `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and `gpt-4o-transcribe-diarize` (one older snapshot, `gpt-4o-mini-transcribe-2025-03-20`, goes earlier, on January 20). OpenAI recommends `gpt-transcribe` (\$0.0045 per minute) or `gpt-live-transcribe` (\$0.017 per minute).
+
+</details>
+
+<details>
+<summary>What happens to my fine-tuned audio model?</summary>
+
+It stops working when its base model retires. The deprecations page says existing fine-tuned models stay usable for inference until their base models are retired.
+
+</details>
+
+## Up next
+
+- [Best TTS models for voice AI agents, ranked](/blog/best-tts-text-to-speech-models-voice-agents-2026)
+- [Best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026)
+- [Cartesia vs ElevenLabs for voice agents](/blog/cartesia-vs-elevenlabs-tts-voice-agents-2026)
+- [What AI calling really costs](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026)

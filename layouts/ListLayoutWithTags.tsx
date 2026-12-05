@@ -68,6 +68,10 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost',
+    label: 'New: OpenAI TTS shuts down Jan 6, 2027: replacement and cost',
+  },
+  {
     href: '/blog/salesforce-sov-omni-1-mini-review-open-weight-voice-agent-models-2026',
     label: 'New: Salesforce SOV-Omni-1-Mini, the open voice agent model',
   },

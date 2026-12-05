@@ -52,6 +52,8 @@ When you build a voice AI agent, the text-to-speech (TTS) engine is the final mi
 
 I have spent the last three years building production voice AI systems processing millions of minutes of audio. I have swapped out TTS providers more times than I can count. This post strips away the marketing jargon to show you exactly how Cartesia and ElevenLabs compare when deployed in real-world telephony and WebRTC environments.
 
+_Leaving OpenAI TTS? OpenAI shuts down `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` on January 6, 2027; our [OpenAI TTS shutdown guide](/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost) compares the replacement's cost per minute with Cartesia and ElevenLabs list prices._
+
 ## The Architecture Difference
 
 To understand why these two systems perform so differently in production, you have to look under the hood. TTS is not just a black box API where text goes in and audio comes out. The underlying architecture dictates the theoretical limits of speed, expressiveness, and scaling costs. We are fundamentally comparing two entirely different approaches to machine learning and sequence generation.
