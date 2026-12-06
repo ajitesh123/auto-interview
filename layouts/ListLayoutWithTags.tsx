@@ -68,6 +68,10 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/microsoft-mai-realtime-1-review-price-vs-gemini-4-live-gpt-realtime-2026',
+    label: 'New: Microsoft MAI Realtime 1 at $0.01/min vs Gemini 4 Live and GPT',
+  },
+  {
     href: '/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost',
     label: 'New: OpenAI TTS shuts down Jan 6, 2027: replacement and cost',
   },

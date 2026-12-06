@@ -1,0 +1,435 @@
+---
+title: 'MAI Realtime 1 Review: $0.01/min vs Gemini 4 Live and GPT'
+date: '2026-12-06'
+lastmod: '2026-12-06'
+tags:
+  - 'MAI Realtime 1'
+  - 'Microsoft AI'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'AI Calling'
+  - 'Voice AI Pricing'
+draft: false
+summary: "Microsoft's MAI Realtime 1 lists speech-to-speech at $0.01 a minute plus reasoning tokens. What a call really costs, how it compares with Gemini 4 Live, GPT-Live-1, Phonic and Grok Voice, the 5 cheapest voice models ranked, and who should test it."
+images: []
+authors: ['default']
+keywords: 'mai realtime 1, microsoft mai realtime 1, mai realtime 1 pricing, mai realtime 1 vs gpt realtime, mai realtime 1 vs gemini 4 live, microsoft speech to speech model, cheapest speech to speech api, cheapest voice ai model per minute, voice ai cost per minute 2026, microsoft foundry voice model'
+canonicalUrl: 'https://www.autointerviewai.com/blog/microsoft-mai-realtime-1-review-price-vs-gemini-4-live-gpt-realtime-2026'
+layout: 'PostLayout'
+---
+
+**MAI Realtime 1 is Microsoft's first speech-to-speech model, announced at Ignite on November 17, 2026. By list price it is the cheapest major voice model at \$0.01 per audio minute, but reasoning is billed on top (\$1 per million input tokens, \$5 per million output), so a task-heavy call can cost about three times the headline.** It is a limited preview: preview customers are not billed yet, Microsoft publishes only its own Big Bench Audio score (98.9%), and no independent agent-task score exists yet. Among models you can pay for today, Gemini 4 Live is the cheapest strong option at about \$0.023 a minute.
+
+_Published 6 Dec 2026. Microsoft's facts come from its [announcement](https://microsoft.ai/news/introducing-mai-realtime-1/) and [model page](https://microsoft.ai/models/mai-realtime-1/), read that day. Competitor scores come from the [Artificial Analysis speech-to-speech leaderboard](https://artificialanalysis.ai/speech-to-speech) as recorded in our [Gemini 4 Live review](/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026) (read 3 Dec 2026); prices from each vendor's page or, where we could not open it, a named report. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **Price:** \$0.01 per audio minute for base speech-to-speech; reasoning billed separately at \$1 / \$5 per million input / output tokens (Microsoft).
+- **Status:** limited-access preview in Microsoft Foundry plus a MAI Labs demo for "personal, non-commercial use only". Preview customers are not billed until public preview begins; no date given.
+- **Microsoft's numbers:** 98.9% on Big Bench Audio (spoken reasoning) and 880 ms time to first audio (P50 on Big Bench Audio). Microsoft says it sits on the "performance-price Pareto frontier" for Big Bench Audio and τ-Voice, but publishes no τ-Voice number.
+- **Drop-in path:** "compatible with the OpenAI Realtime API", so an existing OpenAI Realtime agent can be pointed at it for a test.
+- **Coming to:** Dynamics 365 Contact Center and Dragon Copilot, where it will run AI-simulated patient conversations for nurses to practise.
+- **Not stated:** languages, voice list, regions, data residency.
+
+</KeyFacts>
+
+<LessonCards
+  label="MAI Realtime 1 in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: "Microsoft's own voice model",
+      body: 'One model hears speech and speaks back, with a separate reasoning engine it calls when a task needs more thought.',
+      tone: 'blue',
+    },
+    {
+      tag: 'The price',
+      title: '$0.01 a minute, plus thinking',
+      body: 'The base rate is a fifth of GPT-Live-1. Reasoning tokens are extra: one worked example (12,000 reasoning tokens a minute) lands near $0.03.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'Preview, and few scores',
+      body: 'Limited access, no bills yet, no independent agent-task score, no language list. You cannot plan a launch on it today.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Test it, ship on something else',
+      body: 'Register for Foundry and run your hardest calls through it. For calls going live this month, price Gemini 4 Live or GPT-Live-1.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What is MAI Realtime 1?
+
+**A speech-to-speech model from Microsoft AI, the in-house model group, built for "naturally flowing conversations in real-world enterprise applications".** Microsoft calls it "our first speech-to-speech model". It is not a resold OpenAI model: The Decoder reports it as part of Microsoft [replacing outside AI models in its own products with cheaper in-house ones](https://the-decoder.com/microsoft-is-replacing-outside-ai-models-in-its-own-products-with-cheaper-in-house-alternatives/).
+
+Microsoft's [announcement](https://microsoft.ai/news/introducing-mai-realtime-1/) describes five abilities, without numbers for most of them:
+
+<LessonCards
+  numbered
+  label="What Microsoft says it does"
+  cards={[
+    {
+      title: 'Natural turn-taking',
+      body: 'Handles interruptions and quick "mm-hm" acknowledgements, and waits when someone has not finished speaking.',
+      tone: 'white',
+    },
+    {
+      title: 'Thinks only when needed',
+      body: 'A fast system keeps the conversation moving; harder tasks go to "a more powerful reasoning engine". That engine is what the token price pays for.',
+      tone: 'blue',
+    },
+    {
+      title: 'Hears through noise',
+      body: 'Recognises requests with background noise or other people talking.',
+      tone: 'white',
+    },
+    {
+      title: 'Acts in your systems',
+      body: 'Connects to enterprise systems and tools to look things up and take actions.',
+      tone: 'sun',
+    },
+    {
+      title: 'Takes a persona',
+      body: 'Tone, style and behaviour are set through the prompt.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+Early testers named by Microsoft are Agoda and Reservations.ai.
+
+## What does a call on MAI Realtime 1 really cost?
+
+**\$0.01 a minute if the model never calls its reasoning engine; about \$0.03 a minute in a worked example where it does.** The base rate covers speech in and speech out. Reasoning tokens are billed on top, and Microsoft does not say how many tokens a typical minute uses.
+
+Rajesh Beri's [cost breakdown](https://www.beri.net/article/microsoft-mai-realtime-1-speech-to-speech-0-01-per-minute-limited-preview-foundry-vs-gpt-realtime-openai-realtime-api-compatible-contact-center-cost-model) assumes 10,000 input and 2,000 output reasoning tokens a minute. The arithmetic checks out: 10,000 × \$1 / 1M = \$0.01, plus 2,000 × \$5 / 1M = \$0.01, plus the \$0.01 base, is \$0.03 a minute. Simple FAQ calls stay near the base; calls full of account lookups and policy checks go higher.
+
+<StatRow
+  stats={[
+    { label: 'Base price', value: '$0.01', sub: 'per audio minute (Microsoft)' },
+    { label: 'With reasoning', value: '~$0.03', sub: 'worked example, 12K tokens a minute' },
+    { label: 'Spoken reasoning', value: '98.9%', sub: 'Big Bench Audio, Microsoft-run' },
+    { label: 'First audio', value: '880 ms', sub: 'P50, Microsoft-run' },
+  ]}
+/>
+
+<Figure
+  label="List price per minute of a two-way voice-to-voice call · lower is cheaper"
+  title="MAI Realtime 1 lists at less than half of Gemini 4 Live, but only Gemini and the models below it can be bought today"
+  source={[
+    { label: 'Microsoft: MAI Realtime 1', url: 'https://microsoft.ai/models/mai-realtime-1/' },
+    { label: 'OpenAI API pricing', url: 'https://developers.openai.com/api/docs/pricing' },
+    { label: 'Phonic pricing', url: 'https://phonic.ai/pricing' },
+    {
+      label: 'Gemini 4 Live rates (Google AI Studio, as reported by eesel.ai)',
+      url: 'https://www.eesel.ai/blog/gemini-4-live-pricing',
+    },
+    {
+      label: 'Grok Voice 3.0: xAI voice page as recorded in our Gemini 4 Live review',
+      url: 'https://www.autointerviewai.com/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026',
+    },
+  ]}
+  updated="Read 3–6 Dec 2026"
+  note="List prices only: no phone line, hosting or platform fee. MAI Realtime 1 shown at its base rate; reasoning tokens add more (about $0.02 a minute in the worked example above). Gemini 4 Live = $0.005 audio in + $0.018 audio out a minute, both billed for the whole minute. GPT-Live-1 = $0.05 per active minute before the backend model's tokens. GPT-Realtime-2.1 = $32 in + $64 out per 1M audio tokens × 1,200 tokens a minute (OpenAI: 1 token per 50 ms), both directions for the whole minute, our estimate. Phonic at the Starter plan. Grok Voice 3.0 at the $0.05 flat rate on xAI's voice page (read 3 Dec); some reports from October cite $0.08, so check on the day you buy."
+  table={{
+    head: ['Model', 'Price as listed', '$ per minute'],
+    rows: [
+      ['MAI Realtime 1 (preview, not billed yet)', '$0.01/min + reasoning tokens', 0.01],
+      ['Gemini 4 Live (preview)', '$0.005 in + $0.018 out per min', 0.023],
+      ['Grok Voice 3.0', '$0.05/min flat', 0.05],
+      ['GPT-Live-1', '$0.05/active min + backend model', 0.05],
+      ['Phonic 1.1 (Starter)', '$0.07/min', 0.07],
+      ['GPT-Realtime-2.1 (est.)', '$32 / $64 per 1M audio tokens', 0.115],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'MAI Realtime 1 (base)', value: 0.01, highlight: true },
+      { label: 'Gemini 4 Live', value: 0.023 },
+      { label: 'Grok Voice 3.0', value: 0.05 },
+      { label: 'GPT-Live-1 (+ backend)', value: 0.05 },
+      { label: 'Phonic 1.1 Starter', value: 0.07 },
+      { label: 'GPT-Realtime-2.1 (est.)', value: 0.115 },
+    ]}
+  />
+</Figure>
+
+What that means for 10,000 call minutes a month, the volume of a small support team or one busy outbound campaign:
+
+| Model                                    | Model cost a month | Can you buy it today?           |
+| ---------------------------------------- | ------------------ | ------------------------------- |
+| MAI Realtime 1, base only                | \$100              | No: limited preview, not billed |
+| MAI Realtime 1, worked reasoning example | \$300              | No                              |
+| Gemini 4 Live                            | \$230              | Yes, preview on the Gemini API  |
+| Grok Voice 3.0                           | \$500              | Yes                             |
+| GPT-Live-1                               | \$500 + backend    | Yes                             |
+| Phonic 1.1 (Starter)                     | \$700              | Yes                             |
+| GPT-Realtime-2.1 (estimate, upper bound) | about \$1,150      | Yes                             |
+
+The model is rarely the biggest line once you add a phone number, carrier minutes and the platform you build on. Our [AI calling cost breakdown](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026) adds those up.
+
+<QuickCheck
+  q="Your support agent looks up an order and checks a refund policy on almost every call. Which number should you budget for MAI Realtime 1?"
+  options={[
+    '$0.01 a minute, the headline price',
+    'More than $0.01: lookups and policy checks use the reasoning engine, which is billed per token on top',
+    'Nothing, because preview customers are not billed',
+  ]}
+  answer={1}
+  why="The $0.01 covers speech in and out. Reasoning is $1 per million input and $5 per million output tokens on top, and task-heavy calls use the most of it; one worked example lands near $0.03 a minute. The free preview ends when public preview starts, so budget for the real price."
+/>
+
+## How does MAI Realtime 1 compare with Gemini 4 Live, GPT and the leaders?
+
+**On price it wins; on proof it cannot be ranked yet.** Every other model in the table below has independent scores from Artificial Analysis. MAI Realtime 1 has only Microsoft's own Big Bench Audio run and latency figure, which were measured differently, so its row is not comparable cell for cell. Microsoft also says it sits on the "performance-price Pareto frontier" for τ-Voice, without giving the score.
+
+<CompareTable
+  corner="Model"
+  label="MAI Realtime 1 against the voice-to-voice leaders, December 2026"
+  caption="Index, Big Bench Audio, τ-Voice 2.0 and first audio for the other models: Artificial Analysis, read 3 Dec 2026. MAI Realtime 1 figures are Microsoft's own (model page, read 6 Dec 2026) and are not on the Artificial Analysis Index. Prices as in the chart above."
+  columns={[
+    { name: 'AA Index' },
+    { name: 'Spoken reasoning', sub: 'Big Bench Audio' },
+    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'First audio' },
+    { name: 'Price' },
+  ]}
+  rows={[
+    {
+      label: 'MAI Realtime 1',
+      sub: 'Microsoft · limited preview',
+      cells: [
+        'Not listed',
+        { v: '98.9%', note: "Microsoft's run" },
+        'Not published',
+        { v: '0.88 s', note: "Microsoft's P50" },
+        { v: '$0.01/min + reasoning', best: true },
+      ],
+    },
+    {
+      label: 'Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: [
+        { v: '89.1', best: true },
+        { v: '99.5%', best: true },
+        { v: '82.8%', best: true },
+        '0.80 s',
+        '$0.07/min',
+      ],
+    },
+    {
+      label: 'Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['86.9', '98.5%', '71.6%', '0.81 s', '$0.05/min'],
+    },
+    {
+      label: 'Gemini 4 Live (High)',
+      sub: 'Google · preview',
+      cells: ['83.4', '98.3%', '75.0%', { v: '0.39 s', best: true }, '~$0.023/min'],
+    },
+    {
+      label: 'GPT-Live-1',
+      sub: 'OpenAI',
+      cells: ['83.2', '90.1%', '74.5%', '1.34 s', '$0.05/min + backend'],
+    },
+    {
+      label: 'GPT-Realtime-2.1 (High)',
+      sub: 'OpenAI',
+      cells: ['75.2', '95.8%', '45.7%', 'n/a', 'up to ~$0.115/min (est.)'],
+    },
+  ]}
+/>
+
+Three things stand out:
+
+- **Against its named rival, GPT-Realtime-2.1:** Microsoft says MAI Realtime 1 beats it on "quality, speed, and price". The price part is clear (about a tenth of our upper-bound estimate). Quality and speed are Microsoft's claim until an independent test lands; its 98.9% spoken-reasoning score is above GPT-Realtime-2.1 High's 95.8% at Artificial Analysis, but the two runs are not the same test setup.
+- **Against Gemini 4 Live:** Gemini starts speaking in 0.39 s on the independent leaderboard; Microsoft reports 0.88 s on its own run. Gemini is about twice MAI's base price, has a 75.0% agent-task score, and developers can call it today.
+- **Against the leader, Phonic 1.1:** Phonic still holds the best independent scores (Index 89.1, 82.8% on agent tasks) at seven times MAI's base rate. If your agent must finish bookings and refunds without a human, that gap in proven task completion matters more than the price.
+
+<Insight title="Why the τ-Voice gap matters more than the price gap">
+
+A phone agent that fails a refund hands the call to a person, and that person costs far more than a cent a minute. Until MAI Realtime 1 has an agent-task score, the safe reading is: cheapest to run, unknown at finishing tasks. Test it on your own 20 hardest calls before trusting it with customers.
+
+</Insight>
+
+## The 5 cheapest voice-to-voice models you can buy today, ranked
+
+**Ranked by list price per two-way minute, among models with a public price, a public API or preview you can pay for, and an independent agent-task score: Gemini 4 Live, Grok Voice 3.0, GPT-Live-1, Phonic 1.1 and GPT-Realtime-2.1.** MAI Realtime 1 would be first on price but is left out until it can be bought and has an independent score; we will add it the day both happen.
+
+<CompareTable
+  corner="Rank"
+  label="Cheapest voice-to-voice models with an independent score, December 2026"
+  caption="Price per minute of a two-way call at list price, model only. Scores: Artificial Analysis, read 3 Dec 2026. Prices read 3–6 Dec 2026 (see chart sources)."
+  columns={[
+    { name: 'Price per minute' },
+    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'First audio' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: '1. Gemini 4 Live',
+      sub: 'Google · preview',
+      cells: [
+        { v: '~$0.023', best: true },
+        '75.0%',
+        { v: '0.39 s', best: true },
+        'High-volume calls where speed and cost matter most',
+      ],
+    },
+    {
+      label: '2. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['$0.05 flat', '71.6%', '0.81 s', 'Flat per-minute billing, simple maths'],
+    },
+    {
+      label: '3. GPT-Live-1',
+      sub: 'OpenAI',
+      cells: ['$0.05 + backend', '74.5%', '1.34 s', 'Teams already on OpenAI'],
+    },
+    {
+      label: '4. Phonic 1.1',
+      sub: 'Phonic',
+      cells: [
+        '$0.07 ($0.065 Pro)',
+        { v: '82.8%', best: true },
+        '0.80 s',
+        'Task-heavy support and booking',
+      ],
+    },
+    {
+      label: '5. GPT-Realtime-2.1',
+      sub: 'OpenAI',
+      cells: ['~$0.115 (est.)', '45.7%', 'n/a', 'Existing Realtime API builds until you move'],
+    },
+  ]}
+/>
+
+For the full quality ranking (not price), see our owner page: [Best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026).
+
+## Who should use MAI Realtime 1, and who should wait?
+
+<LessonCards
+  label="Pick by your situation"
+  cards={[
+    {
+      tag: 'Test it now',
+      title: 'Microsoft shops and contact centres',
+      body: 'If you run Dynamics 365 Contact Center or build on Azure, register for the Foundry preview: the model is coming to Dynamics, and the OpenAI-compatible API makes a side-by-side test cheap.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Test it now',
+      title: 'Cost-bound FAQ and status lines',
+      body: 'Simple calls (order status, opening hours, appointment reminders) use little reasoning, so they stay close to $0.01 a minute.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Wait',
+      title: 'Hindi and Indian-language calls',
+      body: 'Microsoft lists no languages. For Hindi or Hinglish calls in India, test a model that names its languages first; see our Indian-language calling guide below.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Wait',
+      title: 'Anything going live this month',
+      body: 'Azure's generative-AI preview terms say previews are not for production use (as cited by Rajesh Beri), and there is no public-preview date. Ship on Gemini 4 Live, GPT-Live-1 or Phonic and keep MAI on your test bench.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+India note: the [Indian-language AI calling guide](/blog/multilingual-ai-calling-indian-languages-2026) covers which models handle Hindi and Hinglish, and TRAI's rules for automated and AI calls still apply whichever model you choose.
+
+## How do you test MAI Realtime 1 against your current model?
+
+<Flow
+  label="A one-afternoon test before you switch"
+  steps={[
+    {
+      title: 'Get access',
+      body: 'Try the MAI Labs demo for a feel (personal use only), then register for the Microsoft Foundry limited-access preview.',
+    },
+    {
+      title: 'Point your Realtime client at it',
+      body: 'Microsoft says the model is compatible with the OpenAI Realtime API, so reuse your existing session code and tools.',
+    },
+    {
+      title: 'Run your 20 hardest calls',
+      body: 'Interruptions, noisy lines, numbers and names, a refund with a policy check. Use the same script on your current model.',
+    },
+    {
+      title: 'Log tokens per minute',
+      body: 'Read reasoning tokens from usage and work out your real cost per minute, not the $0.01 headline.',
+    },
+    {
+      title: 'Score task completion',
+      body: 'Count calls where the task was finished without a human. That is the number no public benchmark gives you yet.',
+    },
+  ]}
+/>
+
+Our [voice agent testing guide](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026) has a ready test plan, and the [latency guide](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) shows how to time first audio on your own calls.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. The models underneath are managed for you, so when a cheaper model like MAI Realtime 1 becomes generally available, testing it is our work, not yours. Microsoft's own plan for this model includes simulated patient conversations for nurse practice, the same idea as AI roleplay for sales and support teams.
+
+## FAQ
+
+<details>
+<summary>What is MAI Realtime 1?</summary>
+
+Microsoft's first speech-to-speech model, made by Microsoft AI and announced at Ignite on November 17, 2026. It hears speech and talks back in one model, calls a separate reasoning engine for harder tasks, and is compatible with the OpenAI Realtime API.
+
+</details>
+
+<details>
+<summary>How much does MAI Realtime 1 cost?</summary>
+
+\$0.01 per audio minute for base speech-to-speech use. Reasoning is billed separately at \$1 per million input tokens and \$5 per million output tokens. Preview customers are not billed until public preview begins.
+
+</details>
+
+<details>
+<summary>Is MAI Realtime 1 available now?</summary>
+
+Only as a limited-access preview in Microsoft Foundry (register your interest) and as a MAI Labs demo for personal, non-commercial use. Microsoft has not given a public-preview or general-availability date.
+
+</details>
+
+<details>
+<summary>Is MAI Realtime 1 better than GPT-Realtime?</summary>
+
+Microsoft says it beats GPT-Realtime-2.1 on quality, speed and price. The price claim holds: \$0.01 a minute against up to about \$0.115 for GPT-Realtime-2.1 audio (our upper-bound estimate with both sides billed for the whole minute). Quality and speed have no independent test yet; Microsoft's 98.9% Big Bench Audio score compares with 95.8% for GPT-Realtime-2.1 High at Artificial Analysis, measured separately.
+
+</details>
+
+<details>
+<summary>MAI Realtime 1 vs Gemini 4 Live: which should I use?</summary>
+
+For a launch now, Gemini 4 Live: you can pay for it today, it starts speaking in 0.39 s and scores 75.0% on independent agent tasks, at about \$0.023 a minute. MAI Realtime 1 is cheaper on paper but still a limited preview with no independent agent-task score.
+
+</details>
+
+<details>
+<summary>What languages does MAI Realtime 1 support?</summary>
+
+Microsoft has not published a language list on its announcement or model page as of December 6, 2026. Test your language before planning around it.
+
+</details>
+
+<details>
+<summary>What is the cheapest speech-to-speech AI model?</summary>
+
+By list price, MAI Realtime 1 at \$0.01 a minute plus reasoning tokens, but it is not billed or generally available yet. The cheapest you can pay for today with an independent score is Gemini 4 Live at about \$0.023 a minute (\$0.005 audio in, \$0.018 audio out).
+
+</details>
