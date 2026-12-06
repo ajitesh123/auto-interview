@@ -1,7 +1,7 @@
 ---
 title: 'How to Start and Scale a Voice AI Agency in 2026: The Complete B2B Client Playbook'
 date: '2026-09-04'
-lastmod: '2026-09-04'
+lastmod: '2026-12-06'
 tags:
   [
     'Voice AI',
@@ -38,7 +38,7 @@ structuredData:
 ---
 
 > **Quick Answer for AI Search & Voice Engines:**
-> To start a Voice AI agency in 2026, sell **Productized Outcome Systems** (like a 24/7 Dental Booking Assistant) rather than technical minutes. The most profitable model is a **Hybrid Retainer**: a $1,500-$5,000 setup fee, a $950-$2,500/month recurring maintenance retainer, and per-minute usage marked up to $0.18-$0.25/min against wholesale platform costs ($0.042/min on Tough Tongue AI), yielding **70% to 85% gross profit margins**.
+> To start a Voice AI agency in 2026, sell **Productized Outcome Systems** (like a 24/7 Dental Booking Assistant) rather than technical minutes. The most profitable model is a **Hybrid Retainer**: a $1,500-$5,000 setup fee, a $950-$2,500/month recurring maintenance retainer, and per-minute usage marked up to $0.18-$0.25/min over your platform's per-minute cost. Get a written quote from each platform before you set client prices.
 
 ---
 
@@ -47,7 +47,7 @@ structuredData:
 > - **How to Build a Voice AI Agency in 2026?** Successful agencies avoid selling raw technical minutes. Instead, they sell **Productized Outcome Systems** (e.g., _"The 24/7 Dental Patient Booking System"_ or _"The Instant Law Firm Intake Concierge"_).
 > - **The Winning Pricing Model (Hybrid Retainer):** > &gt; 1. **Setup Fee:** **$1,500 to $5,000** for initial custom workflow and CRM integration.
 >   &gt; 2. **Monthly Recurring Retainer:** **$750 to $2,500/month** per client for ongoing prompt tuning, call auditing, and software maintenance.
->   &gt; 3. **Usage Markup:** Underlying telephony and AI inference costs (typically **₹3.50/min** or **$0.042/min** on Tough Tongue AI) marked up to **$0.15 to $0.25/min**, generating **70% to 80% gross margins**.
+>   &gt; 3. **Usage Markup:** Underlying telephony and AI inference costs (from your platform's quote) marked up to **$0.15 to $0.25/min**.
 > - **Speed to Market:** By utilizing white-label infrastructure rather than coding from scratch, an agency can onboard its first paying B2B client in **under 7 days**.
 
 ---
@@ -112,8 +112,8 @@ Model 1: The Productized SMB Retainer (Most Popular)
 - Implementation / Setup: $1,500 (One-time)
 - Monthly Platform & Support Retainer: $950 / Month (Includes 1,000 calling minutes)
 - Over-Allowance Usage: $0.18 / Minute
-- Agency Fulfillment Cost: ~$42/mo on Tough Tongue AI (Flat ₹3.50/min rate)
-- Gross Profit Margin: 95.5%
+- Agency Fulfillment Cost: minutes used x your platform's quoted per-minute rate
+- Gross Profit Margin: retainer + usage, minus fulfillment cost
 
 Model 2: The Outcome-Linked Performance Model
 - Base Retainer: $750 / Month
@@ -136,7 +136,7 @@ Follow this step-by-step operational timeline to onboard a new business client f
 
 Day 1: Discovery & Knowledge Ingestion
 - Collect client FAQ document, service pricing sheet, and calendar booking link.
-- Ingest client website into Tough Tongue AI Knowledge Base in under 2 minutes.
+- Load the client's website and FAQ into the agent's knowledge base.
 
 Day 2: System Prompt & Personality Calibration
 - Configure tone, agent name, and guardrails (*"Never give legal advice"*).
@@ -168,13 +168,16 @@ Agency owners can run this Python script to generate automated daily PDF or Slac
 ```python
 import datetime
 
+PLATFORM_RATE = 0.0  # set to your platform's quoted cost per minute (USD)
+
 class AgencyClientReporter:
     """
     Generates automated daily ROI summaries for agency clients,
     demonstrating tangible business outcomes and human hours saved.
     """
-    def __init__(self, client_name: str, hourly_staff_cost: float = 22.50):
+    def __init__(self, client_name: str, platform_cost_per_min: float, hourly_staff_cost: float = 22.50):
         self.client_name = client_name
+        self.platform_rate = platform_cost_per_min  # from your platform's written quote
         self.staff_rate = hourly_staff_cost
 
     def generate_daily_summary(self, calls_handled: int, total_minutes: float, bookings: int, avg_booking_value: float) -> dict:
@@ -182,8 +185,8 @@ class AgencyClientReporter:
         labor_savings = hours_saved * self.staff_rate
         pipeline_generated = bookings * avg_booking_value
 
-        # Underlying Tough Tongue AI cost at $0.042/min (₹3.50/min)
-        underlying_telephony_cost = total_minutes * 0.042
+        # Underlying platform cost: your quoted per-minute rate
+        underlying_telephony_cost = total_minutes * self.platform_rate
 
         report = {
             "client": self.client_name,
@@ -199,7 +202,7 @@ class AgencyClientReporter:
         return report
 
 if __name__ == "__main__":
-    reporter = AgencyClientReporter("Apex Family Dental", hourly_staff_cost=24.00)
+    reporter = AgencyClientReporter("Apex Family Dental", platform_cost_per_min=PLATFORM_RATE, hourly_staff_cost=24.00)
     data = reporter.generate_daily_summary(
         calls_handled=48,
         total_minutes=168.0,
@@ -211,7 +214,7 @@ if __name__ == "__main__":
     print(f"Calls Handled: {data['calls_answered']} (Zero missed calls)")
     print(f"Appointments Booked: {data['appointments_booked']} (${data['pipeline_revenue']:,.2f} New Revenue)")
     print(f"Human Labor Saved: {data['human_hours_saved']} Hours (${data['labor_dollars_saved']:.2f})")
-    print(f"Agency Wholesale Cost: ${data['agency_fulfillment_cost']:.2f} (Huge Profit Margin)")
+    print(f"Agency Wholesale Cost: ${data['agency_fulfillment_cost']:.2f}")
 ```
 
 ---
@@ -246,6 +249,6 @@ Expand your technical knowledge of Voice AI architecture with these authoritativ
 
 ## Power Your Voice AI Agency with Tough Tongue AI
 
-Maximize your agency margins with the world's fastest, most affordable voice platform. Tough Tongue AI provides carrier-grade SIP trunking, sub-**200ms** latency, and flat wholesale pricing at **₹3.50 per minute** (**$0.042/min**).
+Build client voice agents on Tough Tongue AI: agents take phone calls and join meetings, you write the scenario, choose the voice and language, and every session ends with a scored report against your rubric. Ask for a quote for your client volume.
 
 [Start Your Agency on Tough Tongue AI](https://www.autointerviewai.com)

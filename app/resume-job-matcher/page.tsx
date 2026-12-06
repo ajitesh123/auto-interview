@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { genPageMetadata } from '../seo'
 import ResumeJobMatcherPage from '@/features/resume-job-matcher/ResumeJobMatcherPage'
-import AppLayout from '@/components/AppLayout'
+import DomainLayout from '@/components/domain/DomainLayout'
 import Link from 'next/link'
 
 export const metadata: Metadata = genPageMetadata({
@@ -17,31 +17,26 @@ export const metadata: Metadata = genPageMetadata({
 
 export default function ResumeJobMatcher() {
   return (
-    <>
-      <div className="sr-only" aria-label="Resume Job Matcher Description">
-        <h1>Resume Job Matcher - Match Your Resume to Job Descriptions</h1>
-        <p>
-          Match your resume to any job description with our AI-powered keyword analysis. Upload a
-          job description and your resume to see how well they align, identify missing keywords, and
-          get specific optimization suggestions.
-        </p>
-      </div>
-
-      <AppLayout>
-        <div className="mx-auto mt-6 w-full max-w-[1200px] px-5 md:px-8">
-          <p className="rounded-xl bg-signal-tint p-4 text-small text-fg ring-1 ring-inset ring-signal/15">
-            Want an instant check with nothing uploaded? Paste the job post and your resume into the{' '}
-            <Link
-              href="/resume-keyword-checker"
-              className="font-semibold text-signal-strong underline underline-offset-2"
-            >
-              free resume keyword checker
-            </Link>
-            : must-have vs missing skills and 8 format checks, all in your browser.
+    <DomainLayout currentPath="/resume-job-matcher">
+      <div className="mx-auto w-full max-w-[1200px] px-5 pt-10 md:px-8">
+        <div className="text-center">
+          <h1 className="mb-3 text-4xl font-bold text-fg md:text-5xl">Resume Job Matcher</h1>
+          <p className="mx-auto max-w-2xl text-lg text-fg-2">
+            Match your resume to any job description with AI-powered keyword analysis.
           </p>
         </div>
-        <ResumeJobMatcherPage />
-      </AppLayout>
-    </>
+        <p className="mx-auto mt-6 max-w-4xl rounded-2xl bg-signal-tint p-4 text-small text-signal-ink ring-1 ring-inset ring-signal/15">
+          Want an instant check with nothing uploaded? Paste the job post and your resume into the{' '}
+          <Link
+            href="/resume-keyword-checker"
+            className="font-semibold text-signal-strong underline underline-offset-2"
+          >
+            free resume keyword checker
+          </Link>
+          : must-have vs missing skills and 8 format checks, all in your browser.
+        </p>
+      </div>
+      <ResumeJobMatcherPage />
+    </DomainLayout>
   )
 }

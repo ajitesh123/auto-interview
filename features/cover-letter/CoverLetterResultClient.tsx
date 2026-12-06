@@ -88,31 +88,31 @@ const CoverLetterResultClient = () => {
 
   if (!data) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-white">
+      <div className="flex min-h-[50vh] items-center justify-center text-fg">
         <div className="text-center">
-          <div className="mb-4 h-12 w-12 animate-spin rounded-full border-2 border-accent-500 border-t-transparent"></div>
-          <p className="text-gray-300">Loading your cover letter...</p>
+          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-2 border-signal border-t-transparent"></div>
+          <p className="text-fg-2">Loading your cover letter...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="flex flex-col gap-8 px-8 py-12">
+    <div className="flex flex-col gap-8 px-5 py-12 md:px-8">
       <div className="text-center">
-        <h1 className="mb-3 text-4xl font-bold text-white">Your Cover Letter is Ready</h1>
-        <p className="text-gray-300">
+        <h1 className="mb-3 text-4xl font-bold text-fg">Your Cover Letter is Ready</h1>
+        <p className="text-fg-2">
           Download, copy, or generate another cover letter anytime. This page provides a dedicated
           URL to track completion events.
         </p>
       </div>
 
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[2fr,1fr]">
-        <div className="rounded-2xl border border-matte-gray bg-white p-6 shadow-xl">
-          <div className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
+        <div className="rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border">
+          <div className="mb-4 text-sm font-semibold uppercase tracking-wide text-fg-3">
             {data.jobTitle} @ {data.company}
           </div>
-          <div className="max-h-[70vh] overflow-y-auto text-sm leading-relaxed text-gray-900">
+          <div className="max-h-[70vh] overflow-y-auto text-sm leading-relaxed text-fg">
             {data.coverLetter.split('\n').map((line, index) => (
               <p key={index} className="mb-3">
                 {line}
@@ -121,9 +121,9 @@ const CoverLetterResultClient = () => {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-matte-gray bg-matte-dark p-6 text-white">
-          <h2 className="mb-4 text-2xl font-semibold">Next Steps</h2>
-          <ul className="mb-6 space-y-3 text-gray-300">
+        <div className="rounded-3xl bg-surface p-6 text-fg shadow-lift ring-1 ring-border">
+          <h2 className="mb-4 text-2xl font-bold text-fg">Next Steps</h2>
+          <ul className="mb-6 space-y-3 text-fg-2">
             <li>• Review the generated cover letter</li>
             <li>• Download as DOCX or copy to clipboard</li>
             <li>• Return to the builder to create another version</li>
@@ -131,10 +131,10 @@ const CoverLetterResultClient = () => {
 
           {message && (
             <div
-              className={`mb-4 rounded-lg p-3 text-sm ${
+              className={`mb-4 rounded-2xl p-3 text-sm ${
                 message.toLowerCase().startsWith('error')
-                  ? 'border border-red-500 bg-red-900/20 text-red-200'
-                  : 'border border-purple-500 bg-purple-900/20 text-purple-200'
+                  ? 'bg-red-50 text-red-700 ring-1 ring-red-200'
+                  : 'bg-leaf-soft text-leaf-ink ring-1 ring-leaf/30'
               }`}
             >
               {message}
@@ -145,27 +145,27 @@ const CoverLetterResultClient = () => {
             <button
               onClick={handleDownload}
               disabled={isDownloading}
-              className="flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-accent-500 to-accent-600 px-4 py-2 font-semibold text-white transition-colors hover:from-accent-400 hover:to-accent-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center rounded-full bg-signal px-5 py-2.5 font-semibold text-white transition-colors hover:bg-signal-strong disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isDownloading ? 'Preparing DOCX...' : 'Download DOCX'}
             </button>
             <button
               onClick={handleCopy}
-              className="w-full rounded-lg border border-matte-gray px-4 py-2 font-semibold text-white transition-colors hover:bg-matte-light"
+              className="w-full rounded-full bg-surface px-5 py-2.5 font-semibold text-fg ring-1 ring-border transition-colors hover:bg-muted"
             >
               Copy to Clipboard
             </button>
             <button
               onClick={() => router.push('/cover-letter')}
-              className="w-full rounded-lg bg-matte-gray px-4 py-2 font-semibold text-white transition-colors hover:bg-matte-light"
+              className="w-full rounded-full bg-surface px-5 py-2.5 font-semibold text-fg ring-1 ring-border transition-colors hover:bg-muted"
             >
               Create Another Cover Letter
             </button>
           </div>
 
-          <div className="mt-6 rounded-lg bg-matte-light/70 p-4">
-            <h3 className="mb-2 text-sm font-semibold text-white">Job Description Reference</h3>
-            <p className="text-sm text-gray-300">{data.jobDescription}</p>
+          <div className="mt-6 rounded-2xl bg-signal-tint p-4 text-signal-ink">
+            <h3 className="mb-2 text-sm font-bold">Job Description Reference</h3>
+            <p className="text-sm">{data.jobDescription}</p>
           </div>
         </div>
       </div>

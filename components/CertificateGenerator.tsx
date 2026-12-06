@@ -98,17 +98,12 @@ export default function CertificateGenerator({
   return (
     <div className="w-full space-y-8">
       {/* Input Section */}
-      <div className="mx-auto max-w-2xl rounded-2xl bg-gradient-to-br from-white/90 to-white/70 p-8 shadow-2xl backdrop-blur-sm dark:from-gray-800/90 dark:to-gray-900/70">
-        <h2 className="mb-6 text-center text-3xl font-bold text-gray-800 dark:text-white">
-          Generate Your Certificate
-        </h2>
+      <div className="mx-auto max-w-2xl rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-8">
+        <h2 className="mb-6 text-center text-3xl font-bold text-fg">Generate Your Certificate</h2>
 
         <div className="space-y-6">
           <div>
-            <label
-              htmlFor="userName"
-              className="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-            >
+            <label htmlFor="userName" className="mb-2 block text-sm font-semibold text-fg-2">
               Enter Your Name
             </label>
             <input
@@ -117,7 +112,7 @@ export default function CertificateGenerator({
               value={userName}
               onChange={(e) => onUserNameChange(e.target.value)}
               placeholder="John Doe"
-              className="w-full rounded-lg border-2 border-gray-300 bg-white px-4 py-3 text-lg text-gray-800 transition-all duration-200 focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-500/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-pink-400"
+              className="w-full rounded-2xl border border-border-input bg-surface px-4 py-3 text-lg text-fg transition-all duration-200 placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal"
             />
           </div>
 
@@ -125,7 +120,7 @@ export default function CertificateGenerator({
             <button
               onClick={downloadPDF}
               disabled={isGenerating || !userName.trim()}
-              className="flex-1 rounded-lg bg-gradient-to-r from-pink-500 to-pink-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-pink-600 hover:to-pink-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex-1 rounded-full bg-signal px-5 py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-signal-strong disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isGenerating ? '⏳ Generating...' : '📄 Download PDF'}
             </button>
@@ -133,7 +128,7 @@ export default function CertificateGenerator({
             <button
               onClick={downloadPNG}
               disabled={isGenerating || !userName.trim()}
-              className="flex-1 rounded-lg bg-gradient-to-r from-primary to-primary-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:from-primary-600 hover:to-primary-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex-1 rounded-full bg-surface px-5 py-2.5 font-semibold text-fg ring-1 ring-border transition-colors duration-200 hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isGenerating ? '⏳ Generating...' : '🖼️ Download PNG'}
             </button>
@@ -143,13 +138,14 @@ export default function CertificateGenerator({
 
       {/* Certificate Preview */}
       <div className="mx-auto max-w-6xl">
-        <h3 className="mb-4 text-center text-xl font-semibold text-gray-700 dark:text-gray-300">
-          Preview
-        </h3>
-        <div className="overflow-hidden rounded-2xl shadow-2xl">
+        <h3 className="mb-4 text-center text-xl font-bold text-fg">Preview</h3>
+        <p className="mb-3 text-center text-small text-fg-3 md:hidden">
+          Swipe sideways to see the whole certificate.
+        </p>
+        <div className="overflow-x-auto rounded-3xl shadow-lift ring-1 ring-border">
           <div
             ref={certificateRef}
-            className="relative aspect-[3/2] w-full bg-white"
+            className="relative aspect-[3/2] w-full min-w-[900px] bg-white"
             style={{ minHeight: '600px' }}
           >
             {/* Left Sidebar - Dark with Logo */}
@@ -170,9 +166,9 @@ export default function CertificateGenerator({
                 <div className="w-full max-w-2xl space-y-6 text-center">
                   {/* Title */}
                   <div className="space-y-2">
-                    <h1 className="text-2xl font-light tracking-[0.3em] text-gray-600">
+                    <p className="text-2xl font-light tracking-[0.3em] text-gray-600">
                       CERTIFICATE OF
-                    </h1>
+                    </p>
                     <h2 className="text-5xl font-light tracking-[0.2em] text-gray-700">
                       RECOGNITION
                     </h2>

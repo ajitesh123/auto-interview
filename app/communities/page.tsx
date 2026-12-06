@@ -3,7 +3,7 @@ import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
 
 export const metadata: Metadata = {
-  title: 'Career Communities — CS, AI & Referrals (Coming Soon) | Auto Interview AI',
+  title: 'Career Communities: CS, AI and Referrals (Coming Soon)',
   description:
     'Join role-specific peer communities for Computer Science, AI discussions, and job referrals. Connect with ambitious professionals preparing for top roles.',
   keywords:
@@ -36,6 +36,8 @@ export const metadata: Metadata = {
     creator: '@ajiteshleo',
   },
 }
+
+const TONES = ['bg-sun-soft', 'bg-signal-tint', 'bg-leaf-soft', 'bg-surface']
 
 export default function CommunitiesPage() {
   const structuredData = {
@@ -157,17 +159,12 @@ export default function CommunitiesPage() {
         {/* Header */}
         <header className="mb-16 max-w-3xl">
           <div className="mb-4 inline-flex items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
-              COMMUNITIES
-            </span>
-            <span
-              className="coming-soon-pulse rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase text-fg-2"
-              style={{ boxShadow: '0 0 0 1px #ebebeb' }}
-            >
+            <span className="text-small font-semibold text-signal-strong">Communities</span>
+            <span className="coming-soon-pulse rounded-full bg-sun px-2.5 py-0.5 text-caption font-bold text-fg">
               Coming Soon
             </span>
           </div>
-          <h1 className="mb-4 text-4xl font-normal tracking-tight text-fg sm:text-5xl md:text-6xl">
+          <h1 className="mb-4 text-4xl font-bold tracking-tight text-fg sm:text-5xl">
             Role-specific peer networks.
           </h1>
           <p className="text-lg leading-relaxed text-fg-2">
@@ -178,36 +175,26 @@ export default function CommunitiesPage() {
 
         {/* Communities Grid */}
         <div className="grid gap-6 sm:grid-cols-2">
-          {communities.map((comm) => (
+          {communities.map((comm, i) => (
             <div
               key={comm.title}
-              className="flex flex-col rounded-[6px] bg-white p-7 transition-all"
-              style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
+              className={`flex flex-col rounded-3xl p-7 shadow-lift transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${TONES[i % TONES.length]}`}
             >
               <div className="mb-5 flex items-start justify-between">
-                <div
-                  className="flex h-10 w-10 items-center justify-center rounded-[6px] bg-bg text-fg"
-                  style={{ boxShadow: '0 0 0 1px #ebebeb' }}
-                >
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-surface text-fg">
                   {comm.icon}
                 </div>
-                <span
-                  className="rounded-full px-2 py-0.5 font-mono text-[10px] uppercase text-fg-2"
-                  style={{ boxShadow: '0 0 0 1px #ebebeb' }}
-                >
+                <span className="rounded-full bg-surface px-2.5 py-0.5 text-caption font-semibold text-fg-2">
                   Soon
                 </span>
               </div>
-              <h2 className="mb-2 text-[20px] font-normal tracking-[-0.5px] text-fg">
-                {comm.title}
-              </h2>
+              <h2 className="mb-2 text-xl font-bold tracking-tight text-fg">{comm.title}</h2>
               <p className="mb-6 flex-grow text-sm leading-relaxed text-fg-2">{comm.desc}</p>
               <div className="flex flex-wrap gap-1.5">
                 {comm.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded bg-bg px-2 py-1 font-mono text-[10px] text-fg-2"
-                    style={{ boxShadow: '0 0 0 1px #ebebeb' }}
+                    className="rounded-full bg-surface/70 px-2.5 py-1 text-caption text-fg-2"
                   >
                     #{tag}
                   </span>
@@ -218,14 +205,9 @@ export default function CommunitiesPage() {
         </div>
 
         {/* Waitlist Box */}
-        <div
-          className="mt-16 rounded-[6px] bg-white p-8 text-center sm:p-12"
-          style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
-        >
-          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
-            EARLY ACCESS
-          </p>
-          <h3 className="mb-3 text-2xl font-normal tracking-tight text-fg">
+        <div className="mt-16 rounded-3xl bg-surface p-8 text-center shadow-lift sm:p-12">
+          <p className="mb-2 text-small font-semibold text-signal-strong">Early access</p>
+          <h3 className="mb-3 text-2xl font-bold tracking-tight text-fg">
             Be first in line when role communities open.
           </h3>
           <p className="mx-auto mb-8 max-w-lg text-sm text-fg-2">
@@ -235,14 +217,13 @@ export default function CommunitiesPage() {
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/cv-templates"
-              className="inline-flex items-center justify-center rounded-full bg-signal px-6 py-3 text-sm font-medium !text-white transition-colors hover:bg-signal-strong"
+              className="inline-flex items-center justify-center rounded-full bg-signal px-6 py-3 text-sm font-semibold !text-white transition-colors hover:bg-signal-strong"
             >
               Explore CV Templates
             </Link>
             <Link
               href="/resources"
-              className="inline-flex items-center justify-center rounded-[6px] bg-white px-6 py-3 text-sm font-medium !text-fg transition-colors hover:bg-muted"
-              style={{ boxShadow: '0 0 0 1px #ebebeb' }}
+              className="inline-flex items-center justify-center rounded-full bg-surface px-6 py-3 text-sm font-semibold !text-fg ring-1 ring-border transition-colors hover:bg-muted"
             >
               Browse Domain Resources
             </Link>
@@ -252,17 +233,13 @@ export default function CommunitiesPage() {
         {/* FAQ Section */}
         <div className="mt-20 border-t border-border pt-12">
           <div className="mb-8">
-            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.071em] text-fg">FAQ</p>
-            <h3 className="text-2xl font-normal tracking-tight text-fg">Communities FAQs</h3>
+            <p className="mb-2 text-small font-semibold text-signal-strong">FAQ</p>
+            <h3 className="text-2xl font-bold tracking-tight text-fg">Communities FAQs</h3>
           </div>
           <div className="space-y-4">
             {faqs.map((faq) => (
-              <div
-                key={faq.q}
-                className="rounded-[6px] bg-white p-6"
-                style={{ boxShadow: '0 0 0 1px rgba(0,0,0,0.08)' }}
-              >
-                <h4 className="mb-2 text-base font-medium text-fg">{faq.q}</h4>
+              <div key={faq.q} className="rounded-3xl bg-surface p-6 shadow-lift">
+                <h4 className="mb-2 text-base font-bold text-fg">{faq.q}</h4>
                 <p className="text-sm leading-relaxed text-fg-2">{faq.a}</p>
               </div>
             ))}
