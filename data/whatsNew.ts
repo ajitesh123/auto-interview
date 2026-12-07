@@ -31,8 +31,16 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-07',
+    kind: 'role',
+    for: 'jobs',
+    title: 'Product Manager concepts + quiz',
+    href: '/product-manager/concepts',
+    body: 'The 20 ideas behind PM interview questions (design answers, north star and inputs, HEART, guardrails, funnel maths, metric drops, RICE, A/B test sample size, staged rollouts, PR/FAQ, AI evals), each with a worked example, the trap, and a 12-question quiz.',
+  },
+  {
     date: '2026-12-05',
-    kind: 'guide',
+    kind: 'role',
     for: 'jobs',
     title: 'Founder’s Office concepts + quiz',
     href: '/founders-office/concepts',
@@ -40,7 +48,7 @@ export const SITE_UPDATES: SiteUpdate[] = [
   },
   {
     date: '2026-12-04',
-    kind: 'guide',
+    kind: 'role',
     for: 'jobs',
     title: 'Founder’s Office cover letter',
     href: '/founders-office/cover-letter',

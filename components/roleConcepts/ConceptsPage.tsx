@@ -488,7 +488,9 @@ function ConceptCard({
         <div className={`${kicker} text-signal-strong`}>Worked example</div>
         <p className="mt-2 text-small text-fg-2">{ex.setup}</p>
         {(ex.inputs?.length || ex.code || ex.result) && (
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div
+            className={`mt-4 grid gap-4 ${(ex.inputs?.length ?? 0) + (ex.code ? 1 : 0) + (ex.result ? 1 : 0) > 1 ? 'md:grid-cols-2' : ''}`}
+          >
             {ex.inputs?.map((t) => <Table key={t.caption} {...t} />)}
             {ex.code && <Code {...ex.code} />}
             {ex.result && <Table {...ex.result} />}
@@ -583,6 +585,8 @@ function ConceptCard({
                       </a>
                       {q.reportedAt ? ` · ${q.reportedAt}` : ''} ·{' '}
                     </>
+                  ) : isReported(q) ? (
+                    `Reported by candidates${q.reportedAt ? ` · ${q.reportedAt}` : ''} · `
                   ) : (
                     'Practice question we wrote · '
                   )}
@@ -792,7 +796,7 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
               {
                 label: 'Interview questions they cover',
                 value: `${st.linked} of ${st.totalQ}`,
-                sub: `on our ${hub.shortName} page; the other ${st.totalQ - st.linked} test how you communicate`,
+                sub: `questions on our ${hub.shortName} page test at least one idea below`,
               },
               {
                 label: 'Of those, reported by candidates',
