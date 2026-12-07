@@ -1,7 +1,7 @@
 ---
 title: 'Best Voice-to-Voice AI Models 2026, Ranked (December)'
 date: '2026-08-16'
-lastmod: '2026-12-06'
+lastmod: '2026-12-07'
 tags: ['Voice AI', 'Voice to Voice', 'OpenAI Realtime', 'Gemini Live', 'Hume AI']
 summary: 'The top voice-to-voice AI models as of December 2026, ranked by the Artificial Analysis Speech-to-Speech Index: Phonic 1.1, Grok Voice 3.0, Gemini 4 Live, GPT-Live-1 and Eleven Realtime, with speed, price and India notes.'
 keywords: 'best voice to voice AI model 2026, native voice AI, OpenAI realtime API, Gemini Live API, Hume EVI 2, voice to voice model comparison'
@@ -20,14 +20,14 @@ As of December 2026, the best voice-to-voice AI model overall is **Phonic 1.1** 
 
 ## December 2026 ranking: the top 5 voice-to-voice models
 
-_Updated 3 Dec 2026 after Google launched Gemini 4 Live. The model sections further down were written in August 2026 and describe older models; this table is the current ranking._
+_Updated 3 Dec 2026 after Google launched Gemini 4 Live; scores refreshed 7 Dec 2026. The model sections further down were written in August 2026 and describe older models; this table is the current ranking._
 
-**Ranked by the [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech) Speech-to-Speech Index (read 3 Dec 2026), the top 5 voice-to-voice models are Phonic 1.1, Grok Voice 3.0, Gemini 4 Live, GPT-Live-1 and Eleven Realtime v1 Max.** Rule: one model per vendor, its best-scoring setting, only models with all four Index parts and a public API or public preview.
+**Ranked by the [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech) Speech-to-Speech Index (read 7 Dec 2026), the top 5 voice-to-voice models are Phonic 1.1, Grok Voice 3.0, Gemini 4 Live, GPT-Live-1 and Eleven Realtime v1 Max.** Rule: one model per vendor, its best-scoring setting, only models with all four Index parts and a public API or public preview.
 
 <CompareTable
   corner="Rank"
   label="Top 5 voice-to-voice models, December 2026"
-  caption="Scores: Artificial Analysis, read 3 Dec 2026. Prices: vendor pages read 3 Dec 2026. Google had not published a Gemini 4 Live price on its pricing page."
+  caption="Scores: Artificial Analysis, read 7 Dec 2026 (Index values revised since 3 Dec; order unchanged). Prices: vendor pages read 3–7 Dec 2026. Gemini 4 Live price as reported from Google AI Studio (about $0.023 a minute); not yet on Google’s API pricing page when we checked."
   columns={[
     { name: 'Index' },
     { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
@@ -39,7 +39,7 @@ _Updated 3 Dec 2026 after Google launched Gemini 4 Live. The model sections furt
       label: '1. Phonic 1.1 (High)',
       sub: 'Phonic',
       cells: [
-        { v: '89.1', best: true },
+        { v: '90.1', best: true },
         { v: '82.8%', best: true },
         '0.80 s',
         '$0.07/min (Starter)',
@@ -48,22 +48,22 @@ _Updated 3 Dec 2026 after Google launched Gemini 4 Live. The model sections furt
     {
       label: '2. Grok Voice 3.0',
       sub: 'xAI',
-      cells: ['86.9', '71.6%', '0.81 s', { v: '$0.05/min', best: true }],
+      cells: ['85.5', '71.6%', '0.81 s', '$0.05/min'],
     },
     {
       label: '3. Gemini 4 Live (High)',
       sub: 'Google · preview',
-      cells: ['83.4', '75.0%', { v: '0.39 s', best: true }, 'Not yet published'],
+      cells: ['84.7', '75.0%', { v: '0.39 s', best: true }, { v: '~$0.023/min', best: true }],
     },
     {
       label: '4. GPT-Live-1 (Astra, medium)',
       sub: 'OpenAI',
-      cells: ['83.2', '74.5%', '1.34 s', '$0.05/min + backend model'],
+      cells: ['83.3', '74.5%', '1.34 s', '$0.05/min active, $0.02 standby (GPT-Live-1.1)'],
     },
     {
       label: '5. Eleven Realtime v1 Max',
       sub: 'ElevenLabs',
-      cells: ['77.3', '47.6%', '0.57 s', 'Agent minute rate + tokens'],
+      cells: ['80.1', '47.6%', '0.57 s', 'Agent minute rate + tokens'],
     },
   ]}
 />
@@ -73,6 +73,8 @@ Read the full launch review with the charts and the pick-by-use-case guide: [Gem
 **Best open-weight option (added 4 Dec 2026):** Salesforce's SOV-Omni-1-Mini, released Dec 3 under Apache 2.0, scores 47.1% on τ-Voice 2.0 and 97.0% on Big Bench Audio at Artificial Analysis, next to Eleven Realtime v1 Max on agent tasks. It hears English only and replies in text, so you add your own TTS. Full review: [SOV-Omni-1-Mini: the open voice agent model, ranked](/blog/salesforce-sov-omni-1-mini-review-open-weight-voice-agent-models-2026).
 
 **Cheapest list price (added 6 Dec 2026):** Microsoft's MAI Realtime 1 lists speech-to-speech at \$0.01 a minute plus reasoning tokens (\$1 / \$5 per million). It is a limited Foundry preview with no Artificial Analysis score yet, so it is not in the ranking above. Cost per call, comparison and who should test it: [MAI Realtime 1 review: \$0.01/min vs Gemini 4 Live and GPT](/blog/microsoft-mai-realtime-1-review-price-vs-gemini-4-live-gpt-realtime-2026).
+
+**Full-duplex newcomer (added 7 Dec 2026):** Alibaba's Qwen-Audio-3.1-Live keeps talking while a backend model or your app finishes a task, and bills every open second, silence included: \$0.000710 a second (\$0.0426 a minute) in Singapore, \$0.000471 in Beijing. No independent score, latency figure or Indian language yet, and 5 open connections at a time on the model page, so it is not ranked above. Cost per call against Gemini 4 Live and GPT-Live-1.1: [Qwen-Audio-3.1-Live review](/blog/qwen-audio-3-1-live-review-pricing-vs-gemini-4-live-gpt-live-2026).
 
 **OpenAI shutdown dates (added 5 Dec 2026):** the first `gpt-realtime` and `gpt-realtime-mini` models shut down on January 20, 2027 (move to `gpt-realtime-2.1` / `2.1-mini`), and on December 1 OpenAI added `gpt-realtime-2` and `gpt-live-1` for June 1, 2027. Every date and replacement: [OpenAI TTS and audio shutdowns, 2027](/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost).
 

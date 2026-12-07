@@ -68,8 +68,12 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/qwen-audio-3-1-live-review-pricing-vs-gemini-4-live-gpt-live-2026',
+    label: 'New: Qwen-Audio-3.1-Live at $0.043/min, silence billed, vs Gemini 4 Live',
+  },
+  {
     href: '/blog/microsoft-mai-realtime-1-review-price-vs-gemini-4-live-gpt-realtime-2026',
-    label: 'New: Microsoft MAI Realtime 1 at $0.01/min vs Gemini 4 Live and GPT',
+    label: 'Microsoft MAI Realtime 1 at $0.01/min vs Gemini 4 Live and GPT',
   },
   {
     href: '/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost',

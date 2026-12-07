@@ -1,0 +1,477 @@
+---
+title: 'Qwen-Audio-3.1-Live Pricing: $0.043/min, Silence Billed'
+date: '2026-12-07'
+lastmod: '2026-12-07'
+tags:
+  - 'Qwen'
+  - 'Alibaba Cloud'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'AI Calling'
+  - 'Voice AI Pricing'
+draft: false
+summary: 'Qwen-Audio-3.1-Live bills every second, silence included: $0.0426/min in Singapore. Real call costs vs Gemini 4 Live, GPT-Live-1.1, Grok and Phonic, plus the top 5 voice models ranked.'
+images: []
+authors: ['default']
+keywords: 'qwen-audio-3.1-live, qwen audio 3.1 live, qwen audio 3.1 live pricing, qwen full duplex voice model, alibaba voice agent model, qwen live vs gemini live, qwen vs gpt realtime, full duplex voice ai, cheapest speech to speech api, voice ai billed per second'
+canonicalUrl: 'https://www.autointerviewai.com/blog/qwen-audio-3-1-live-review-pricing-vs-gemini-4-live-gpt-live-2026'
+layout: 'PostLayout'
+---
+
+**Qwen-Audio-3.1-Live is Alibaba Cloud's full-duplex voice model: it keeps talking with the caller while a backend model or your own app finishes a task, then tells them the result.** **It is billed for every second the session is open, silence and waiting included, at \$0.000710 a second in Singapore (\$0.0426 a minute) or \$0.000471 in Beijing (\$0.028 a minute).** That makes it cheaper than GPT-Live-1.1 for calls with little waiting and dearer for calls with a lot, and nearly twice the per-minute rate reported for Gemini 4 Live. Alibaba calls it a preview, publishes no benchmark, latency figure or language list for it, and the model page allows 5 open connections at a time.
+
+_Published 7 Dec 2026. Alibaba's facts come from its Model Studio [model page](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live) (last updated 4 Dec 2026), [Qwen-Audio-Live guide](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live) (updated 2 Dec) and [release list](https://www.alibabacloud.com/help/en/model-studio/newly-released-models), all read 7 Dec. Competitor scores come from the [Artificial Analysis speech-to-speech leaderboard](https://artificialanalysis.ai/speech-to-speech), read 7 Dec 2026; prices from each vendor's page or a named report. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **What it is:** a speech-to-speech service (`qwen-audio-3.1-live`) where a front voice model talks and listens at the same time and hands harder work to a backend, in "client mode" (your app runs the task) or "responses mode" (Model Studio calls a backend model such as `qwen4-max`).
+- **Price:** \$0.000710 per second (Singapore) or \$0.000471 (Beijing), "billed by session duration". Text, silence and idle time all count; each session is billed for at least 3 seconds; backend model tokens are billed on top.
+- **Dates:** listed in Model Studio's release list on 23 Nov 2026; announced publicly on 30 Nov; model page last updated 4 Dec.
+- **Limits:** "up to 5 WebSocket connections open at the same time" on the model page; a single session "has no duration limit".
+- **Not published:** benchmarks, latency, the language list for Live. Its sibling realtime models (3.1 Plus and Flash) list 14 languages, none of them Indian.
+- **Free trial (reported):** 36,000 seconds (10 hours) in Singapore for 90 days, per [i10x](https://i10x.ai/news/qwen-audio-3-1-live-alibaba-full-duplex-voice-pricing-silence-billed) and [VoiceAI Space](https://www.voiceaispace.com/articles/alibaba-qwen-audio-3-1-live-full-duplex-voice-model); the model page does not state it.
+
+</KeyFacts>
+
+<LessonCards
+  label="Qwen-Audio-3.1-Live in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'A voice that keeps talking while work happens',
+      body: 'The caller can keep adding details or cancel while a lookup or booking runs in the background. The voice reports progress and the result when it lands.',
+      tone: 'blue',
+    },
+    {
+      tag: 'The price',
+      title: '$0.043 a minute, by the second',
+      body: 'Singapore region. Beijing is $0.028. Every open second is billed, including silence and hold time, plus the backend model’s tokens.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'No scores, no Indian languages, 5 connections',
+      body: 'Alibaba publishes no benchmark or latency for Live. The sibling realtime models list 14 languages without Hindi. The model page allows 5 open WebSockets.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Test it for long-task calls',
+      body: 'Good fit to try for bookings and lookups in Chinese or English. For Hindi calls or 50 lines at once, look at the ranked models below first.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What is Qwen-Audio-3.1-Live?
+
+**A real-time, full-duplex voice service from Alibaba Cloud's Qwen team, built so the voice does not go quiet while an agent works.** Most voice agents stop talking when they call a tool, so the caller hears silence or a filler line. Alibaba's [guide](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live) describes a split: when a request needs a business system or more reasoning, the front voice model hands the task off and keeps talking with the caller.
+
+The announcement carried by [Zhitong Finance](https://www.webull.com/news/16011487354758144) on 30 Nov adds that callers can add conditions, change what they asked for or cancel while the task runs, and that the model decides when to keep listening, pause or speak. Alibaba lists customer service, education and training, simultaneous interpretation, in-car voice and digital humans as uses, and calls the service a preview.
+
+<Flow
+  label="How one request moves through Qwen-Audio-3.1-Live"
+  steps={[
+    {
+      title: 'Caller speaks',
+      body: 'Audio streams in over a WebSocket (16 kHz PCM). With turn detection set to "duplex", the model listens while it talks.',
+    },
+    {
+      title: 'Front voice answers',
+      body: 'The realtime voice model replies at once. Alibaba’s example uses qwen-audio-4.0-realtime-preview as the voice.',
+    },
+    {
+      title: 'Task is handed off',
+      body: 'Client mode: your app gets a function call and runs it. Responses mode: Model Studio calls the backend model you named (for example qwen4-max).',
+    },
+    {
+      title: 'Voice keeps the caller company',
+      body: 'It can confirm details, take changes or a cancel, and speak progress while the task runs.',
+    },
+    {
+      title: 'Result is spoken',
+      body: 'The answer comes back into the conversation; the session meter keeps running until you close the connection.',
+    },
+  ]}
+/>
+
+Practical details from the [model page](https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live) and guide: input and output are text and audio; the system prompt plus function definitions can total 65,536 tokens; transport is WebSocket, optionally with WebRTC or Alibaba's AOQ (no SIP or phone number is mentioned, so a phone line needs your own telephony layer); it works only on workspace-specific domains. One contradiction to know: the capability table on the model page lists function calling as "Unsupported", while the modes section and the guide show function calls in both modes. Test it before you plan around it.
+
+### How it differs from Qwen's earlier realtime models
+
+Live is a service on top of Qwen's realtime voice models, not a replacement for them. The [release list](https://www.alibabacloud.com/help/en/model-studio/newly-released-models) shows the chain:
+
+| Model                         | Released (Model Studio) | What it is                                                                              | Billed                       |
+| ----------------------------- | ----------------------- | --------------------------------------------------------------------------------------- | ---------------------------- |
+| qwen-audio-3.1-realtime-plus  | 20 Sep 2026             | Duplex speech model, function calling, web search, voice cloning, 262,144-token context | Per million tokens           |
+| qwen-audio-3.1-realtime-flash | 27 Oct 2026             | Lower-cost duplex speech model                                                          | Per million tokens           |
+| qwen-audio-3.1-live           | 23 Nov 2026             | Keeps talking while a backend or your app runs the task                                 | Per second, silence included |
+
+The only Qwen voice model with an independent score is the older Qwen Audio 3.0 Realtime Plus: Speech-to-Speech Index 75.7, 99.2% on spoken reasoning (Big Bench Audio), 54.6% on agent tasks (τ-Voice 2.0) and 1.54 s to first audio at Artificial Analysis. Neither Live nor the 3.1 realtime models are on that leaderboard yet.
+
+## What does a call on Qwen-Audio-3.1-Live really cost?
+
+**\$0.0426 for every minute the session is open in Singapore, whether anyone is speaking or not, plus the backend model's tokens.** In Beijing it is \$0.028 a minute. The per-second meter is fair for busy calls and harsh for idle ones: an agent left connected for an hour costs \$2.56 in Singapore even if nobody says a word.
+
+<StatRow
+  stats={[
+    { label: 'Singapore', value: '$0.0426', sub: 'per minute ($0.000710 a second)' },
+    { label: 'Beijing', value: '$0.028', sub: 'per minute ($0.000471 a second)' },
+    { label: 'Minimum', value: '3 s', sub: 'billed per session once connected' },
+    { label: 'Open connections', value: '5', sub: 'WebSockets at a time (model page)' },
+  ]}
+/>
+
+<Figure
+  label="List price per minute of a two-way voice-to-voice call · lower is cheaper"
+  title="Qwen Live sits between Gemini 4 Live and the $0.05 models, and it bills silence at the full rate"
+  source={[
+    {
+      label: 'Alibaba Model Studio: qwen-audio-3.1-live',
+      url: 'https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live',
+    },
+    {
+      label: 'OpenAI API pricing (GPT-Live-1.1)',
+      url: 'https://developers.openai.com/api/docs/pricing',
+    },
+    {
+      label: 'Gemini 4 Live rates (Google AI Studio, as reported by eesel.ai)',
+      url: 'https://www.eesel.ai/blog/gemini-4-live-pricing',
+    },
+    { label: 'Phonic pricing', url: 'https://phonic.ai/pricing' },
+    {
+      label: 'Grok Voice 3.0: xAI voice page as recorded in our Gemini 4 Live review',
+      url: 'https://www.autointerviewai.com/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026',
+    },
+  ]}
+  updated="Read 3–7 Dec 2026"
+  note="List prices for the model only: no phone line, hosting or platform fee, no backend tokens. Qwen per-second rates × 60. GPT-Live-1.1 bills per second at $0.05 a minute while active and $0.02 while on standby (OpenAI pricing page). Gemini 4 Live = $0.005 audio in + $0.018 audio out a minute, both counted for the whole minute (an upper bound). Grok Voice 3.0 at the $0.05 flat rate on xAI's voice page read 3 Dec; some reports cite $0.08. Phonic at the Starter plan."
+  table={{
+    head: ['Model', 'Price as listed', '$ per minute'],
+    rows: [
+      ['Gemini 4 Live (preview)', '$0.005 in + $0.018 out per min', 0.023],
+      ['Qwen-Audio-3.1-Live, Beijing', '$0.000471 per second', 0.0283],
+      ['Qwen-Audio-3.1-Live, Singapore', '$0.000710 per second', 0.0426],
+      ['GPT-Live-1.1, active', '$0.05 per minute, billed per second', 0.05],
+      ['GPT-Live-1.1, standby', '$0.02 per minute', 0.02],
+      ['Grok Voice 3.0', '$0.05 per minute flat', 0.05],
+      ['Phonic 1.1 (Starter)', '$0.07 per minute', 0.07],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'Gemini 4 Live', value: 0.023 },
+      { label: 'Qwen Live (Beijing)', value: 0.0283, highlight: true },
+      { label: 'Qwen Live (Singapore)', value: 0.0426, highlight: true },
+      { label: 'GPT-Live-1.1 active', value: 0.05 },
+      { label: 'Grok Voice 3.0', value: 0.05 },
+      { label: 'Phonic 1.1 Starter', value: 0.07 },
+    ]}
+  />
+</Figure>
+
+### The silence rule changes the winner
+
+A real support call has waiting in it: the caller looks for an order number, the agent checks a system, someone is on hold. Qwen bills those seconds at the full rate; OpenAI's GPT-Live-1.1 bills them at its \$0.02 standby rate. Here is one 10-minute call with 7 minutes of talk and 3 minutes of waiting, at list prices:
+
+<Figure
+  label="Model cost of one 10-minute call: 7 minutes of talk, 3 minutes of waiting · lower is cheaper"
+  title="With 3 minutes of waiting, GPT-Live-1.1 comes in just under Qwen Singapore; Gemini 4 Live stays cheapest"
+  source={[
+    {
+      label: 'Alibaba Model Studio: qwen-audio-3.1-live',
+      url: 'https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live',
+    },
+    {
+      label: 'OpenAI API pricing (GPT-Live-1.1)',
+      url: 'https://developers.openai.com/api/docs/pricing',
+    },
+    {
+      label: 'Gemini 4 Live rates (as reported by eesel.ai)',
+      url: 'https://www.eesel.ai/blog/gemini-4-live-pricing',
+    },
+  ]}
+  updated="Computed 7 Dec 2026"
+  note="Our arithmetic at list prices, model only. Qwen: 600 seconds × $0.000710 (Singapore) or × $0.000471 (Beijing). GPT-Live-1.1: 7 active minutes × $0.05 + 3 standby minutes × $0.02, assuming your session goes to standby while waiting. Gemini 4 Live: 10 minutes × $0.023, counting audio in and out for the whole call (an upper bound). Grok: 10 × $0.05. In responses mode Qwen also bills the backend model’s tokens, which GPT-Live-1.1 and Gemini 4 Live do not have as a separate line; in client mode your own app’s costs take their place. So Qwen’s real cost per call is higher than shown."
+  table={{
+    head: ['Model', 'How it is worked out', 'Cost of the call'],
+    rows: [
+      ['Gemini 4 Live', '10 min × $0.023', 0.23],
+      ['Qwen Live, Beijing', '600 s × $0.000471', 0.283],
+      ['GPT-Live-1.1', '7 × $0.05 + 3 × $0.02', 0.41],
+      ['Qwen Live, Singapore', '600 s × $0.000710', 0.426],
+      ['Grok Voice 3.0', '10 × $0.05', 0.5],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 2 }}
+    rows={[
+      { label: 'Gemini 4 Live', value: 0.23 },
+      { label: 'Qwen Live (Beijing)', value: 0.283, highlight: true },
+      { label: 'GPT-Live-1.1', value: 0.41 },
+      { label: 'Qwen Live (Singapore)', value: 0.426, highlight: true },
+      { label: 'Grok Voice 3.0', value: 0.5 },
+    ]}
+  />
+</Figure>
+
+With no waiting at all, a 5-minute call costs \$0.21 on Qwen Singapore against \$0.25 on GPT-Live-1.1, so Qwen wins busy calls and loses idle ones. At 10,000 five-minute calls a month (50,000 minutes), the model bill is about \$2,130 on Qwen Singapore, \$1,413 on Qwen Beijing, \$2,500 on GPT-Live-1.1 or Grok at \$0.05, and about \$1,150 on Gemini 4 Live, before phone minutes, and before Qwen's backend tokens in responses mode, which the other models do not bill as a separate line. One more check for buyers outside China: the \$0.028 rate is for Alibaba's Beijing region, so confirm you can use it and where your call data would sit before planning on it; Singapore is the region in Alibaba's own examples. Our [AI calling cost breakdown](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026) adds the phone line and platform.
+
+<QuickCheck
+  q="Your Qwen-Audio-3.1-Live agent stays connected for an hour each evening waiting for callers, and nobody calls. What does that hour cost in Singapore?"
+  options={[
+    'Nothing: no audio, no bill',
+    'About $2.56: every open second is billed, silence included',
+    'Only the 3-second minimum, about $0.002',
+  ]}
+  answer={1}
+  why="Alibaba bills by session duration, and its model page says text, silence and idle time all count. 3,600 seconds × $0.000710 = $2.56. Open the connection when a call starts and close it when the call ends."
+/>
+
+## How does Qwen-Audio-3.1-Live compare with Gemini 4 Live, GPT-Live and the leaders?
+
+**On price it is in the middle; on proof it cannot be ranked yet.** Every model in the ranking below has independent scores from Artificial Analysis. Qwen-Audio-3.1-Live has none, and Alibaba published no benchmark or latency of its own, so the honest comparison is on design, price and limits.
+
+<CompareTable
+  corner="Model"
+  label="Qwen-Audio-3.1-Live against the models it will be tested against, December 2026"
+  caption="Scores: Artificial Analysis speech-to-speech leaderboard, read 7 Dec 2026. Prices as in the chart above. GPT-Live-1.1 is not on the leaderboard yet; the scores shown are GPT-Live-1 (Astra, medium)."
+  columns={[
+    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'First audio' },
+    { name: 'Price per minute' },
+    { name: 'Idle time billed at' },
+  ]}
+  rows={[
+    {
+      label: 'Qwen-Audio-3.1-Live',
+      sub: 'Alibaba · preview',
+      cells: ['Not scored', 'Not published', '$0.043 (SG) / $0.028 (BJ)', 'Full rate'],
+    },
+    {
+      label: 'Gemini 4 Live (High)',
+      sub: 'Google · preview',
+      cells: [
+        '75.0%',
+        { v: '0.39 s', best: true },
+        { v: '~$0.023', best: true },
+        'Per audio minute (in + out)',
+      ],
+    },
+    {
+      label: 'GPT-Live-1 / 1.1',
+      sub: 'OpenAI',
+      cells: ['74.5% (1)', '1.34 s (1)', '$0.05 active', { v: '$0.02 standby', best: true }],
+    },
+    {
+      label: 'Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: [{ v: '82.8%', best: true }, '0.80 s', '$0.07 (Starter)', 'Not stated'],
+    },
+    {
+      label: 'Qwen Audio 3.0 Realtime Plus',
+      sub: 'Alibaba · predecessor',
+      cells: ['54.6%', '1.54 s', 'Per token', 'Per token'],
+    },
+  ]}
+/>
+
+Three readings:
+
+- **Against Gemini 4 Live:** Gemini is about half Qwen Singapore's per-minute price, starts speaking in 0.39 s on the independent test and scores 75.0% on agent tasks. Qwen's case is the design: a voice that keeps the caller company while a long task runs. If your tasks finish in a second or two, Gemini is the safer pick today.
+- **Against GPT-Live-1.1:** OpenAI's [pricing page](https://developers.openai.com/api/docs/pricing) lists GPT-Live-1.1 with a \$0.02 standby minute next to the \$0.05 active minute. Qwen is cheaper while people are talking (\$0.043 against \$0.05) and dearer while they wait (\$0.043 against \$0.02). Which wins depends on your share of waiting time; at about 2.5 minutes of waiting in 10 they cost the same.
+- **Against its own predecessor:** Qwen Audio 3.0 Realtime Plus spoke well (99.2% spoken reasoning) but finished only 54.6% of agent tasks at Artificial Analysis. Live is Alibaba's answer to that gap: hand the task to a stronger backend and keep talking. Whether it closes the gap is not measured yet.
+
+<Insight title="Why the missing score matters more than the price">
+
+A voice agent that fails a refund hands the call to a person, and that person costs far more than a few cents a minute. Until Qwen-Audio-3.1-Live has an agent-task score, the safe reading is: a sensible design at a mid-range price, unproven at finishing tasks. Run your 20 hardest calls through it before trusting it with customers.
+
+</Insight>
+
+## The top 5 voice-to-voice models, ranked (December 2026)
+
+**Ranked by the Artificial Analysis Speech-to-Speech Index, read 7 Dec 2026: Phonic 1.1, Grok Voice 3.0, Gemini 4 Live, GPT-Live-1 and Eleven Realtime v1 Max.** Rule: one model per vendor at its best setting, only models with an Index score and a public API or public preview. Qwen-Audio-3.1-Live is not ranked until it has a score; Alibaba's best-ranked model, Qwen Audio 3.0 Realtime Plus, scores 75.7.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models by independent score, December 2026"
+  caption="Index, τ-Voice 2.0 and first audio: Artificial Analysis, read 7 Dec 2026 (its Index values were revised since our 3 Dec read; the order is unchanged). Prices as in the chart above; Eleven Realtime is priced inside ElevenLabs Agents plans."
+  columns={[
+    { name: 'Index' },
+    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'First audio' },
+    { name: 'Price per minute' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: '1. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: [
+        { v: '90.1', best: true },
+        { v: '82.8%', best: true },
+        '0.80 s',
+        '$0.07',
+        'Task-heavy support and booking',
+      ],
+    },
+    {
+      label: '2. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['85.5', '71.6%', '0.81 s', '$0.05 flat', 'Simple flat-rate billing'],
+    },
+    {
+      label: '3. Gemini 4 Live (High)',
+      sub: 'Google · preview',
+      cells: [
+        '84.7',
+        '75.0%',
+        { v: '0.39 s', best: true },
+        { v: '~$0.023', best: true },
+        'Fast, cheap high-volume calls',
+      ],
+    },
+    {
+      label: '4. GPT-Live-1 (Astra, medium)',
+      sub: 'OpenAI',
+      cells: [
+        '83.3',
+        '74.5%',
+        '1.34 s',
+        '$0.05 active / $0.02 standby (1.1)',
+        'Teams already on OpenAI',
+      ],
+    },
+    {
+      label: '5. Eleven Realtime v1 Max',
+      sub: 'ElevenLabs',
+      cells: ['80.1', '47.6%', '0.57 s', 'In Agents plans', 'Voice quality and voice choice'],
+    },
+  ]}
+/>
+
+For the full ranking with every model and the India notes, see our owner page: [Best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026). The cheapest list price is still Microsoft's preview (not yet billed), covered in our [MAI Realtime 1 review](/blog/microsoft-mai-realtime-1-review-price-vs-gemini-4-live-gpt-realtime-2026).
+
+## Who should use Qwen-Audio-3.1-Live, and who should wait?
+
+<LessonCards
+  label="Pick by your situation"
+  cards={[
+    {
+      tag: 'Test it now',
+      title: 'Calls with slow back-office tasks',
+      body: 'Bookings, order changes, quote building: anything where the caller waits for a system. The voice keeps talking and takes changes while the task runs.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Test it now',
+      title: 'Chinese and Asia-Pacific products',
+      body: 'Qwen’s realtime models list 21 Chinese varieties including Cantonese and the Sichuan dialect, and the Beijing region bills $0.028 a minute.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Wait',
+      title: 'Hindi and Indian-language calls',
+      body: 'The Live page lists no languages, and the 3.1 realtime models list 14 with no Hindi or other Indian language. Test a model that names your language first.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Wait',
+      title: 'Call centres with many lines',
+      body: 'The model page allows 5 open WebSocket connections at a time, so likely about 5 live calls at once. Ask Alibaba for a higher limit before planning 50 lines.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+India note: our [Indian-language AI calling guide](/blog/multilingual-ai-calling-indian-languages-2026) covers which models handle Hindi and Hinglish, and [TRAI's rules for automated and AI calls](/blog/trai-140-series-dlt-regulations-ai-calling-india-2026) apply whichever model you choose.
+
+## How do you test Qwen-Audio-3.1-Live against your current model?
+
+<Flow
+  label="A one-afternoon test before you switch"
+  steps={[
+    {
+      title: 'Open a Singapore workspace',
+      body: 'Live works only on workspace-specific domains. Reports say 10 free hours (36,000 s) in Singapore for 90 days; check your console.',
+    },
+    {
+      title: 'Start in client mode',
+      body: 'Keep your own tools: the model sends a function call, your app runs it and returns the result. Confirm function calling works, since the model page’s table says otherwise.',
+    },
+    {
+      title: 'Run your 20 hardest calls',
+      body: 'Interruptions, a caller who changes the order mid-task, a slow lookup, numbers and names. Use the same script on your current model.',
+    },
+    {
+      title: 'Read the usage seconds',
+      body: 'Reports (i10x, VoiceAI Space) say usage is reported every 5 seconds. Compare billed seconds with talk time to see what waiting costs you.',
+    },
+    {
+      title: 'Score task completion',
+      body: 'Count calls finished without a human. No public benchmark gives you that number for Live yet.',
+    },
+  ]}
+/>
+
+Our [voice agent testing guide](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026) has a ready test plan, and the [latency guide](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) shows how to time first audio on your own calls, which matters here because Alibaba publishes no latency figure.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, connect the tools the agent may use, and every session ends with a scored report against your rubric. The models underneath are managed for you, so when a new model such as Qwen-Audio-3.1-Live is worth testing, that test is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is Qwen-Audio-3.1-Live?</summary>
+
+A full-duplex speech-to-speech service from Alibaba Cloud's Qwen team, listed in Model Studio on November 23, 2026 and announced on November 30. A front voice model talks and listens at the same time and hands harder work to your app (client mode) or to a backend model that Model Studio calls (responses mode), then speaks the result.
+
+</details>
+
+<details>
+<summary>How much does Qwen-Audio-3.1-Live cost?</summary>
+
+\$0.000710 per second in Singapore (about \$0.0426 a minute or \$2.56 an hour) and \$0.000471 per second in Beijing (about \$0.028 a minute). It is billed by session duration, so silence and idle time count, with a 3-second minimum per session. Backend model tokens in responses mode are billed separately.
+
+</details>
+
+<details>
+<summary>Is there a free tier for Qwen-Audio-3.1-Live?</summary>
+
+Reports from i10x and VoiceAI Space say 36,000 seconds (10 hours) free in the Singapore region, valid for 90 days. Alibaba's model page did not state a free quota when we read it on December 7, 2026, so check your Model Studio console.
+
+</details>
+
+<details>
+<summary>Does Qwen-Audio-3.1-Live support Hindi?</summary>
+
+Alibaba has not published a language list for Live. The Qwen 3.1 realtime voice models list 14 languages, and Hindi and other Indian languages are not among them. Test your language before planning around it.
+
+</details>
+
+<details>
+<summary>Qwen-Audio-3.1-Live vs Gemini 4 Live: which is cheaper?</summary>
+
+Gemini 4 Live, at about \$0.023 a minute (\$0.005 audio in plus \$0.018 audio out, as reported), against \$0.0426 for Qwen in Singapore and \$0.028 in Beijing. Gemini also has independent scores (75.0% on agent tasks, 0.39 s to first audio); Qwen Live has none yet.
+
+</details>
+
+<details>
+<summary>Qwen-Audio-3.1-Live vs GPT-Live-1.1: which is cheaper?</summary>
+
+It depends on waiting time. Qwen Singapore costs \$0.043 a minute whether people talk or wait. GPT-Live-1.1 costs \$0.05 a minute while active and \$0.02 on standby. A 10-minute call with 3 minutes of waiting costs about \$0.43 on Qwen Singapore and \$0.41 on GPT-Live-1.1; with no waiting, Qwen is cheaper.
+
+</details>
+
+<details>
+<summary>How many calls can Qwen-Audio-3.1-Live handle at once?</summary>
+
+The model page says you can keep up to 5 WebSocket connections open at the same time, so likely about 5 live conversations at once. Ask Alibaba Cloud support for a higher limit.
+
+</details>
