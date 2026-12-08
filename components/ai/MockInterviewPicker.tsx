@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export type MockOption = {
   id: string // Tough Tongue AI scenario id (public)
@@ -17,7 +17,13 @@ export type MockOption = {
  */
 export default function MockInterviewPicker({ options }: { options: MockOption[] }) {
   const [active, setActive] = useState(0)
+  const [loadedId, setLoadedId] = useState<string | null>(null)
   const o = options[active]
+  // onLoad can fire before hydration; never leave the loading note over a loaded interview.
+  useEffect(() => {
+    const t = setTimeout(() => setLoadedId(o.id), 6000)
+    return () => clearTimeout(t)
+  }, [o.id])
   return (
     <div>
       <div
@@ -69,8 +75,9 @@ export default function MockInterviewPicker({ options }: { options: MockOption[]
             {o.minutes ? ` · ${o.minutes}` : ''}
           </p>
         </div>
-        <div className="bg-muted">
+        <div className="relative bg-muted">
           <iframe
+            onLoad={() => setLoadedId(o.id)}
             key={o.id}
             src={`https://app.toughtongueai.com/embed/${o.id}?skipPrecheck=true`}
             width="100%"
@@ -79,6 +86,18 @@ export default function MockInterviewPicker({ options }: { options: MockOption[]
             title={`${o.title}: mock interview by Tough Tongue AI`}
             className="block h-[640px] w-full border-0 md:h-[720px]"
           />
+          {loadedId !== o.id && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center"
+            >
+              <span className="h-3 w-3 rounded-full bg-signal motion-safe:animate-ping" />
+              <p className="text-small font-semibold text-fg">Loading the interviewer…</p>
+              <p className="max-w-[32ch] text-caption text-fg-3">
+                Allow your microphone when your browser asks, then answer out loud.
+              </p>
+            </div>
+          )}
         </div>
         <p className="border-t border-border px-5 py-3 text-caption text-fg-3">
           Not loading?{' '}

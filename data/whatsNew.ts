@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-08',
+    kind: 'role',
+    for: 'jobs',
+    title: 'Product Manager cover letter',
+    href: '/product-manager/cover-letter',
+    body: 'Write the PM letter that gets read: 3 samples (PM, APM fresher, engineer to PM), a before/after rewrite, a “Why us?” answer, 10 PM job posts checked, a letter checker and a Word template.',
+  },
+  {
     date: '2026-12-07',
     kind: 'role',
     for: 'jobs',

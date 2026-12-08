@@ -141,6 +141,11 @@ export default function CoverLetterKitPage({
   const optional = count('optional')
   const none = count('none')
   const india = posts.filter((p) => p.region === 'India').length
+  const regionLine = (['India', 'US', 'UK', 'Europe'] as const)
+    .map((r) => [r, posts.filter((p) => p.region === r).length] as const)
+    .filter(([, c]) => c > 0)
+    .map(([r, c]) => `${c} ${r}`)
+    .join(', ')
   const indiaWithField = posts.filter(
     (p) => p.region === 'India' && p.coverLetter !== 'none'
   ).length
@@ -208,14 +213,14 @@ export default function CoverLetterKitPage({
         id="need"
         n={1}
         title={copy.needTitle}
-        sub={`Usually it is optional. Of ${n} live ${hub.shortName} posts we opened on ${checked}, ${required === 0 ? 'none' : required} required one. When a letter is read, a tailored one helps.`}
+        sub={`${none > n / 2 ? 'Usually there is no field at all.' : 'Usually it is optional.'} Of ${n} live ${hub.shortName} posts we opened on ${checked}, ${required === 0 ? 'none' : required} required one and ${optional} had an optional field. When a letter is read, a tailored one helps.`}
       >
         <StatRow
           stats={[
             {
               label: 'Live posts that required a cover letter',
               value: `${required} of ${n}`,
-              sub: `Our check, ${checked}: ${india} India, ${n - india} US, UK and Europe`,
+              sub: `Our check, ${checked}: ${regionLine}`,
             },
             ...kit.evidence.map((e) => ({
               label: e.label,
@@ -546,7 +551,9 @@ export default function CoverLetterKitPage({
               </div>
               <CopyButton text={kit.portalAnswer.body} />
             </div>
-            <p className="mt-3 text-small leading-relaxed text-fg-2">{kit.portalAnswer.body}</p>
+            <p className="mt-3 whitespace-pre-line text-small leading-relaxed text-fg-2">
+              {kit.portalAnswer.body}
+            </p>
             <p className="mt-3 text-caption text-fg-3">
               {copy.portalNote}{' '}
               <a href={kit.portalAnswer.src.url} {...ext} className={linkCls}>
