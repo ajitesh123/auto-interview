@@ -1,7 +1,7 @@
 ---
 title: 'Best STT Models for Voice AI Agents (2026 Ranked)'
 date: '2026-08-12'
-lastmod: '2026-11-29'
+lastmod: '2026-12-08'
 tags: ['STT', 'Speech to Text', 'Deepgram', 'AssemblyAI', 'Whisper', 'Gladia', 'Voice AI']
 summary: 'Ranked guide to the 5 best STT models for voice AI in 2026: Deepgram Nova-3, Whisper, AssemblyAI, and Gladia compared on streaming latency, accuracy, and WER.'
 keywords: 'best STT 2026, deepgram vs assemblyai, speech to text voice agents, best speech recognition AI, Deepgram Nova-3, AssemblyAI Universal, Whisper v3, Gladia, Gnani AI STT, voice agent speech recognition'
@@ -13,7 +13,7 @@ structuredData:
     - '@type': 'Article'
       headline: 'Best STT Models for Voice AI Agents (2026 Ranked)'
       datePublished: '2026-08-12'
-      dateModified: '2026-11-29'
+      dateModified: '2026-12-08'
       author:
         '@type': 'Person'
         name: 'Ajitesh Abhishek'
@@ -299,6 +299,20 @@ Making the final call depends entirely on your architectural constraints and tar
 - **Multilingual batch:** Whisper. Run `faster-whisper` on your own GPUs and process infinite audio for practically nothing.
 - **Code-switching multilingual:** Gladia. If your users fluidly switch between French and Arabic mid-sentence, this is your engine.
 - **Indian enterprise telephony:** Gnani. For BFSI and BPO deployments dealing with 8kHz Hinglish, nothing else comes close.
+
+## Batch transcription leaders (December 2026)
+
+**For recorded calls and meetings rather than live agents, the most accurate APIs on the independent Artificial Analysis English leaderboard (read 8 Dec 2026) are Alibaba Fun-Realtime-ASR-preview (1.73% word error rate), Microsoft MAI Transcribe 2.5 and ElevenLabs Scribe v3 (both 1.95%).** MAI Transcribe 2.5, released December 3, is also the cheapest of the three at \$0.10 per audio hour (a limited-time price), against \$0.20 for Scribe v3, \$0.27 for OpenAI GPT-Transcribe and \$0.30 for Gemini 3.5 Transcribe, and lists 13 languages spoken in India, Hindi included. It takes files only, so it does not replace the streaming models above. Full comparison, monthly costs and the top 5 ranked: [MAI Transcribe 2.5 review](/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026).
+
+| Batch model (Dec 2026)             | English WER (AA) | Price per audio hour |
+| ---------------------------------- | ---------------- | -------------------- |
+| Alibaba Fun-Realtime-ASR-preview   | 1.73%            | \$0.17               |
+| Microsoft MAI Transcribe 2.5       | 1.95%            | \$0.10               |
+| ElevenLabs Scribe v3               | 1.95%            | \$0.20               |
+| Zoom Scribe V2.1 Pro               | 2.06%            | \$0.35               |
+| Mistral Voxtral Small Transcribe 3 | 2.09%            | \$0.24               |
+
+Source: [Artificial Analysis speech-to-text leaderboard](https://artificialanalysis.ai/speech-to-text/non-streaming), read 8 Dec 2026; price per hour = its price per 1,000 minutes × 0.06.
 
 ## Where Tough Tongue AI Fits
 

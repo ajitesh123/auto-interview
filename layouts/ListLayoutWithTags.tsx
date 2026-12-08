@@ -68,6 +68,10 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026',
+    label: 'New: MAI Transcribe 2.5 at $0.10/hour vs Scribe v3 and GPT-Transcribe',
+  },
+  {
     href: '/blog/qwen-audio-3-1-live-review-pricing-vs-gemini-4-live-gpt-live-2026',
     label: 'New: Qwen-Audio-3.1-Live at $0.043/min, silence billed, vs Gemini 4 Live',
   },
@@ -77,7 +81,7 @@ const SALES_LINKS = [
   },
   {
     href: '/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost',
-    label: 'New: OpenAI TTS shuts down Jan 6, 2027: replacement and cost',
+    label: 'OpenAI TTS shuts down Jan 6, 2027: replacement and cost',
   },
   {
     href: '/blog/salesforce-sov-omni-1-mini-review-open-weight-voice-agent-models-2026',

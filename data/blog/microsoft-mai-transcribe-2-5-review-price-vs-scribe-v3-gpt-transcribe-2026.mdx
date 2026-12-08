@@ -1,0 +1,437 @@
+---
+title: 'MAI Transcribe 2.5 Review: $0.10/hr vs Scribe v3 and GPT'
+date: '2026-12-08'
+lastmod: '2026-12-08'
+tags:
+  - 'MAI Transcribe'
+  - 'Microsoft AI'
+  - 'Speech to Text'
+  - 'STT'
+  - 'Voice AI Pricing'
+  - 'Indian Languages'
+draft: false
+summary: "Microsoft's MAI Transcribe 2.5 transcribes 65 languages at $0.10 an audio hour, half of ElevenLabs Scribe v3. Independent English accuracy, Microsoft's multilingual claim, a monthly cost for a call centre, the top 5 speech-to-text APIs ranked, and who should switch."
+images: []
+authors: ['default']
+keywords: 'mai transcribe 2.5, mai-transcribe-2.5, microsoft mai transcribe 2.5 pricing, mai transcribe vs elevenlabs scribe, mai transcribe vs gpt transcribe, cheapest speech to text api, best speech to text api 2026, hindi speech to text api, call recording transcription cost, microsoft foundry speech to text'
+canonicalUrl: 'https://www.autointerviewai.com/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026'
+layout: 'PostLayout'
+---
+
+**MAI Transcribe 2.5 is Microsoft's new batch speech-to-text model, released on December 3, 2026. At \$0.10 per audio hour it costs half as much as ElevenLabs Scribe v3 and about a third of OpenAI GPT-Transcribe or Gemini 3.5 Transcribe, while tying Scribe v3 for second place (1.95% word error rate) on the independent Artificial Analysis English leaderboard.** It covers 65 languages, including Hindi and 12 other languages spoken in India, and Microsoft says it transcribes an hour of audio in under 6 seconds. Two catches: the price is labelled "limited time", and it works on recorded files only, so live voice agents need a different model.
+
+_Published 8 Dec 2026. Microsoft's facts come from its [announcement](https://microsoft.ai/news/mai-transcribe-2-5/), [model page](https://microsoft.ai/models/mai-transcribe-2-5/), [model card](https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf) and [Azure documentation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe), read that day. Independent scores, speeds and prices come from the [Artificial Analysis speech-to-text leaderboard](https://artificialanalysis.ai/speech-to-text/non-streaming), read 8 Dec 2026. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **Price:** \$0.10 per hour of audio, labelled "Pricing (limited time)" on Microsoft's model page. Rajesh Beri [reports](https://www.beri.net/article/microsoft-mai-transcribe-2-5-speech-to-text-0-10-per-hour-promo-fleurs-4-5-wer-65-languages-azure-speech-foundry-vs-scribe-gemini-gpt-transcribe) an Azure pricing footnote ending the promotion on 31 Dec 2026; no 2027 price is published.
+- **Independent English accuracy:** 1.95% AA-WER, joint second with Scribe v3, behind Alibaba's Fun-Realtime-ASR-preview (1.73%).
+- **Multilingual (Microsoft's run):** 4.5% average WER on FLEURS across 64 languages, against 5.2% for Scribe v3, 6.5% for Gemini 3.5 Transcribe and 12.4% for GPT-Transcribe.
+- **Speed:** "An hour of audio is transcribed in under 6 seconds" (Microsoft); speed factor 339 on Artificial Analysis, against 64 for Scribe v3 (Microsoft says 7.5x faster; Artificial Analysis's numbers give 5.3x).
+- **Languages:** 65, up from 60. Indian languages listed: Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Urdu, Assamese, Odia and Nepali.
+- **Where:** Microsoft Foundry (Azure Speech), OpenRouter, Vercel and a MAI Labs demo; nine Azure regions including Central India.
+- **Not for live calls:** it takes uploaded files. The streaming sibling, MAI Transcribe 2 Streaming, costs \$0.54 an hour.
+
+</KeyFacts>
+
+<LessonCards
+  label="MAI Transcribe 2.5 in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: "Microsoft's own transcription model",
+      body: 'Upload a recording, get text back with timestamps and speaker labels. Built by Microsoft AI, the in-house model team.',
+      tone: 'blue',
+    },
+    {
+      tag: 'The price',
+      title: '10 cents an hour',
+      body: 'Half of ElevenLabs Scribe v3 and about a third of OpenAI and Google, for the same or better English accuracy.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'Promo price, files only',
+      body: 'Microsoft calls the price limited time and has not said what comes next. Live phone agents need the streaming model instead.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Re-run your call archive',
+      body: 'If you transcribe recorded calls or meetings, test it on 50 of your own files this month while the price holds.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What is MAI Transcribe 2.5?
+
+**A speech recognition model from Microsoft AI that turns recorded audio into text in 65 languages, with speaker labels, word timestamps and up to 10,000 custom keywords per request.** It succeeds MAI Transcribe 2, which stays available at the same price.
+
+Microsoft's [announcement](https://microsoft.ai/news/mai-transcribe-2-5/) makes three headline claims: "MAI Transcribe 2.5 ranks first on FLEURS across 64 languages", "it ranks number 1 on David AI's independent speech recognition leaderboard", and "an hour of audio is transcribed in under 6 seconds". The FLEURS and speed figures are Microsoft's own measurements, and we could not check the David AI ranking or Microsoft's claim of the lowest error rate on the WildASR test, which comes without figures. The independent check that exists today is the Artificial Analysis English leaderboard, covered below.
+
+What it does, per the [Azure documentation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe) (updated 3 Dec 2026):
+
+<LessonCards
+  numbered
+  label="What you get in one request"
+  cards={[
+    {
+      title: 'Automatic language detection',
+      body: 'Leave the language blank and it detects it, or force one locale. Microsoft lists code switching such as Hinglish and Spanglish as a feature.',
+      tone: 'white',
+    },
+    {
+      title: 'Speaker labels',
+      body: 'Diarization returns who spoke, with offset and duration per segment. Microsoft reports a 66% cut in word diarization errors in complex meetings against MAI Transcribe 2.',
+      tone: 'white',
+    },
+    {
+      title: 'Your vocabulary',
+      body: 'Up to 10,000 keywords per request, up from 200, so product names, drug names and customer names come out right.',
+      tone: 'white',
+    },
+    {
+      title: 'Clean or verbatim text',
+      body: 'Choose a clean transcript for notes or a verbatim one (fillers kept) for compliance and coaching.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+Files can be WAV, MP3, FLAC or Ogg-Opus. The model card gives a limit of 300 MB or 2 hours per file. A new Azure Speech resource starts with 600 requests a minute and 100 audio hours a day; more needs a support request.
+
+## What changed from MAI Transcribe 2?
+
+**Same price, five more languages and fewer errors; Microsoft also says about 40% faster, though on Artificial Analysis the two run at the same speed (339 vs 348).** Microsoft reports a 23% relative cut in word error rate on the 60 languages both models support.
+
+<CompareTable
+  corner="Spec"
+  label="MAI Transcribe 2.5 against its predecessor"
+  caption="Microsoft model page and Azure documentation, read 8 Dec 2026, except AA-WER (Artificial Analysis, read 8 Dec 2026). FLEURS figure is the average over Microsoft's top 25 languages."
+  columns={[{ name: 'MAI Transcribe 2' }, { name: 'MAI Transcribe 2.5' }]}
+  rows={[
+    { label: 'Price per audio hour', cells: ['$0.10', '$0.10 (limited time)'] },
+    {
+      label: 'Languages',
+      cells: ['60', { v: '65', best: true, note: '+ Welsh, Croatian, Javanese, Burmese, Serbian' }],
+    },
+    {
+      label: 'FLEURS WER, top 25 languages',
+      sub: "Microsoft's run",
+      cells: ['3.4%', { v: '3.0%', best: true }],
+    },
+    { label: 'AA-WER (English)', sub: 'independent', cells: ['2.04%', { v: '1.95%', best: true }] },
+    {
+      label: 'Time for 1 hour of audio',
+      sub: "Microsoft's figure",
+      cells: ['about 10 s', { v: 'about 6 s', best: true }],
+    },
+    { label: 'Custom keywords per request', cells: ['200', { v: '10,000', best: true }] },
+  ]}
+/>
+
+If you already run MAI Transcribe 2 through the REST API, the switch is a model name change on the same fast-transcription endpoint, at no extra cost.
+
+## How accurate is it, really?
+
+**On English, independently measured, it is joint second; on other languages, only Microsoft's own numbers exist so far.** Keep the two apart when you read the launch coverage.
+
+Artificial Analysis scores models with AA-WER v2, a held-out English test built from voice-agent speech (half the weight), parliament recordings and earnings calls ([method](https://artificialanalysis.ai/articles/aa-wer-v2)). On that test, read 8 Dec 2026, MAI Transcribe 2.5 scores 1.95%, the same as ElevenLabs Scribe v3, behind Alibaba's Fun-Realtime-ASR-preview at 1.73%.
+
+For the other 64 languages, Microsoft's [model card](https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf) reports its own run on FLEURS, a public read-speech test set. It is the only place competitor scores appear, so we chart it with that label:
+
+<Figure
+  label="Average word error rate across 64 languages on FLEURS · lower is better"
+  title="On Microsoft's own multilingual test, MAI Transcribe 2.5 makes the fewest errors; GPT-Transcribe makes nearly three times as many"
+  source={[
+    {
+      label: 'Microsoft: MAI-Transcribe-2.5 model card',
+      url: 'https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf',
+    },
+  ]}
+  updated="Model card dated 1 Dec 2026; read 8 Dec 2026"
+  note="Microsoft ran all four models itself; no independent multilingual run exists yet. Serbian is left out of the average because outputs mix Cyrillic and Latin scripts. FLEURS is read speech, cleaner than phone calls."
+  table={{
+    head: ['Model', 'Average FLEURS WER (64 languages)'],
+    rows: [
+      ['MAI Transcribe 2.5 (Microsoft)', '4.5%'],
+      ['Scribe v3 (ElevenLabs)', '5.2%'],
+      ['Gemini 3.5 Transcribe (Google)', '6.5%'],
+      ['GPT-Transcribe (OpenAI)', '12.4%'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 1 }}
+    rows={[
+      { label: 'MAI Transcribe 2.5', value: 4.5, highlight: true },
+      { label: 'ElevenLabs Scribe v3', value: 5.2 },
+      { label: 'Gemini 3.5 Transcribe', value: 6.5 },
+      { label: 'OpenAI GPT-Transcribe', value: 12.4 },
+    ]}
+  />
+</Figure>
+
+The same model card shows one place it does not lead: on English in Microsoft's 21-language test, ElevenLabs Scribe v2 scores 2.75% against MAI's 3.01%. On speaker labels it ranks third on the David AI diarization test (21.23% error), behind two NVIDIA Nemotron models.
+
+<Insight title="What is not measured yet: Indian phone calls">
+
+Every number above comes from clean or studio-quality audio. No published test covers 8 kHz Indian phone lines or Hinglish mixed within a sentence; Microsoft lists code switching as a feature without a score. If your recordings are Hindi or Tamil sales calls, your own 50-file test is the only benchmark that counts.
+
+</Insight>
+
+## What does it cost for a month of call recordings?
+
+**\$0.10 an hour means about \$650 a month for a 50-seat contact centre, against \$1,300 on Scribe v3 and \$1,755 on GPT-Transcribe.** The worked example: 50 agents × 5 talk hours a day × 26 working days = 6,500 audio hours a month.
+
+<StatRow
+  stats={[
+    { label: 'Price', value: '$0.10', sub: 'per audio hour (limited time)' },
+    { label: '50-seat centre', value: '$650', sub: 'a month at 6,500 hours' },
+    { label: 'English WER', value: '1.95%', sub: 'Artificial Analysis, joint #2' },
+    { label: 'Speed', value: '< 6 s', sub: 'per hour of audio (Microsoft)' },
+  ]}
+/>
+
+<Figure
+  label="List price per hour of audio, batch transcription · lower is cheaper"
+  title="MAI Transcribe 2.5 ties Grok Voice Transcribe 2.0 as the cheapest model under 3% English error; every cheaper model scores 3.4% or worse"
+  source={[
+    {
+      label: 'Artificial Analysis: speech-to-text leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-text/non-streaming',
+    },
+  ]}
+  updated="Read 8 Dec 2026"
+  note="Artificial Analysis lists price per 1,000 minutes; we multiplied by 0.06 for price per hour. Model cost only. AA-WER in brackets. Cheaper models exist (for example Soniox v5 Async at $1.66 per 1,000 min, Gemini 3.1 Flash-Lite at $1.10), all at 3.4% English error or worse."
+  table={{
+    head: ['Model', 'AA-WER (English)', '$ per 1,000 min', '$ per hour', '6,500 hours a month'],
+    rows: [
+      ['Whisper Large v3 Turbo (Groq)', '4.62%', '$0.67', '$0.04', '$261'],
+      ['MAI Transcribe 2.5 (Microsoft)', '1.95%', '$1.67', '$0.10', '$651'],
+      ['Grok Voice Transcribe 2.0 (SpaceXAI)', '2.29%', '$1.67', '$0.10', '$651'],
+      ['Fun-Realtime-ASR-preview (Alibaba)', '1.73%', '$2.82', '$0.17', '$1,100'],
+      ['Scribe v3 (ElevenLabs)', '1.95%', '$3.33', '$0.20', '$1,299'],
+      ['AssemblyAI-STT-3.7', '2.51%', '$3.50', '$0.21', '$1,365'],
+      ['Voxtral Small Transcribe 3 (Mistral)', '2.09%', '$4.00', '$0.24', '$1,560'],
+      ['Nova-3 (Deepgram)', '5.18%', '$4.30', '$0.26', '$1,677'],
+      ['GPT-Transcribe (OpenAI)', '3.31%', '$4.50', '$0.27', '$1,755'],
+      ['Gemini 3.5 Transcribe (Google)', '2.60%', '$5.00', '$0.30', '$1,950'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 2 }}
+    rows={[
+      { label: 'Groq Whisper (4.62%)', value: 0.04 },
+      { label: 'MAI Transcribe 2.5 (1.95%)', value: 0.1, highlight: true },
+      { label: 'Grok Transcribe (2.29%)', value: 0.1 },
+      { label: 'Alibaba Fun-ASR (1.73%)', value: 0.17 },
+      { label: 'Scribe v3 (1.95%)', value: 0.2 },
+      { label: 'AssemblyAI (2.51%)', value: 0.21 },
+      { label: 'Voxtral Small (2.09%)', value: 0.24 },
+      { label: 'Deepgram (5.18%)', value: 0.26 },
+      { label: 'GPT-Transcribe (3.31%)', value: 0.27 },
+      { label: 'Gemini 3.5 (2.60%)', value: 0.3 },
+    ]}
+  />
+</Figure>
+
+Two things the price does not include: Azure storage and egress for your recordings, and the risk that the price rises in January. Budget a second line at Scribe v3's \$0.20 an hour so a price change does not surprise you.
+
+<QuickCheck
+  q="You are building a live Hindi phone agent that must hear the caller as they speak. Is MAI Transcribe 2.5 the right model?"
+  options={[
+    'Yes: it is the cheapest and supports Hindi',
+    'No: it only transcribes uploaded files; a live agent needs a streaming model such as MAI Transcribe 2 Streaming',
+    'Yes, if you split the call into 6-second files',
+  ]}
+  answer={1}
+  why="MAI Transcribe 2.5 is a batch model: you send a finished recording. Live agents need streaming recognition that returns words while the caller talks. Microsoft's streaming sibling costs $0.54 an hour, has about 128 ms latency, and has no diarization or keywords."
+/>
+
+## The 5 most accurate speech-to-text APIs, ranked
+
+**Ranked by Artificial Analysis English word error rate, one model per company, ties broken by price: Alibaba Fun-Realtime-ASR-preview, Microsoft MAI Transcribe 2.5, ElevenLabs Scribe v3, Zoom Scribe V2.1 Pro and Mistral Voxtral Small Transcribe 3.** Google (2.60%) and OpenAI (3.31%) rank well below on this test.
+
+<CompareTable
+  corner="Rank"
+  label="Most accurate batch speech-to-text APIs, December 2026"
+  caption="AA-WER v2 (English), speed factor and price: Artificial Analysis non-streaming leaderboard, read 8 Dec 2026. Speed factor = seconds of audio transcribed per second of processing time (median, 10-minute files). Price per hour = Artificial Analysis price per 1,000 minutes × 0.06."
+  columns={[
+    { name: 'English WER', sub: 'AA-WER' },
+    { name: 'Speed factor' },
+    { name: 'Price per hour' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: '1. Fun-Realtime-ASR-preview',
+      sub: 'Alibaba Cloud · preview',
+      cells: [
+        { v: '1.73%', best: true },
+        '21',
+        '$0.17',
+        'Highest English accuracy, if a preview is acceptable',
+      ],
+    },
+    {
+      label: '2. MAI Transcribe 2.5',
+      sub: 'Microsoft · Foundry',
+      cells: [
+        '1.95%',
+        { v: '339', best: true },
+        { v: '$0.10', best: true },
+        'Large archives, 65 languages incl. 13 spoken in India',
+      ],
+    },
+    {
+      label: '3. Scribe v3',
+      sub: 'ElevenLabs',
+      cells: ['1.95%', '64', '$0.20', 'Teams already on ElevenLabs voices'],
+    },
+    {
+      label: '4. Zoom Scribe V2.1 Pro',
+      sub: 'Zoom',
+      cells: ['2.06%', '188', '$0.35', 'Teams already on Zoom'],
+    },
+    {
+      label: '5. Voxtral Small Transcribe 3',
+      sub: 'Mistral',
+      cells: ['2.09%', '68', '$0.24', 'EU-based vendor'],
+    },
+    {
+      label: 'Ref: AssemblyAI-STT-3.7',
+      sub: 'AssemblyAI',
+      cells: ['2.51%', '115', '$0.21', 'Post-call analytics on one platform'],
+    },
+    {
+      label: 'Ref: Gemini 3.5 Transcribe',
+      sub: 'Google',
+      cells: ['2.60%', '112', '$0.30', 'Teams on Gemini'],
+    },
+    {
+      label: 'Ref: GPT-Transcribe',
+      sub: 'OpenAI',
+      cells: ['3.31%', '54', '$0.27', 'Teams on OpenAI'],
+    },
+  ]}
+/>
+
+The ranking is English only. For the multilingual picture, use Microsoft's FLEURS chart above with its label in mind, and the [best STT models for Indian accents and Hinglish](/blog/best-stt-models-indian-accents-hinglish-2026) for India-trained options such as Sarvam and Gnani that this leaderboard does not list.
+
+## Who should use MAI Transcribe 2.5, and who should not?
+
+**Use it for recorded audio at volume; skip it for anything live.**
+
+<LessonCards
+  cards={[
+    {
+      tag: 'Switch now',
+      title: 'Call-recording QA and sales coaching',
+      body: 'Thousands of recorded calls a month, speaker labels needed, cost matters. Half the price of Scribe v3 at the same English score.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Switch now',
+      title: 'Indian multilingual archives',
+      body: 'Hindi, Tamil, Telugu, Bengali and nine more listed, with a Central India region. Test on your own phone audio first.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Test first',
+      title: 'Meeting notes and subtitles',
+      body: 'Diarization improved, but it ranks third on the David AI speaker test. Check speaker turns on your busiest meetings.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Not this model',
+      title: 'Live voice agents',
+      body: 'Files only. Use a streaming model: MAI Transcribe 2 Streaming, Deepgram, or a voice-to-voice model.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+For live agents, our [best STT models for voice agents](/blog/best-stt-speech-to-text-models-voice-agents-2026) ranks the streaming options, and the [best voice-to-voice AI models](/blog/best-voice-to-voice-ai-models-2026) skip the separate STT step entirely. Microsoft's own voice-to-voice model is reviewed in our [MAI Realtime 1 review](/blog/microsoft-mai-realtime-1-review-price-vs-gemini-4-live-gpt-realtime-2026).
+
+## How do you test it on your own recordings?
+
+<Flow
+  label="A one-afternoon test before you switch"
+  steps={[
+    {
+      title: 'Pick 50 real files',
+      body: 'Your hardest: noisy lines, two languages in one call, product and customer names, long calls over an hour.',
+    },
+    {
+      title: 'Write the right answer for 10',
+      body: 'A person transcribes 10 of them carefully. That is your answer key for word error rate.',
+    },
+    {
+      title: 'Run all 50 on two models',
+      body: 'MAI Transcribe 2.5 in Microsoft Foundry and your current model, same files, keywords switched on for both.',
+    },
+    {
+      title: 'Score errors and speakers',
+      body: 'Word errors on the 10 keyed files; wrong speaker turns and missed names on all 50.',
+    },
+    {
+      title: 'Price it both ways',
+      body: 'Monthly hours × $0.10, and again × $0.20 in case the promotion ends. Switch only if both still make sense.',
+    },
+  ]}
+/>
+
+Microsoft's [model page](https://microsoft.ai/models/mai-transcribe-2-5/) limits the MAI Labs web demo to one MP3 or WAV of up to 25 MB and 60 minutes, for personal, non-commercial use only, so run business recordings through Foundry. Our [guide to redacting PII in voice recordings](/blog/how-to-redact-pii-voice-ai-recordings-transcripts-2026) covers what to strip before you upload customer calls, and India's DPDP rules apply to those recordings whichever model you choose.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. Every session is transcribed and scored against your own rubric, with strengths, weaknesses and a transcript in the report. The speech models underneath are chosen and managed for you, so when a cheaper transcription model like MAI Transcribe 2.5 arrives, testing it on real calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is MAI Transcribe 2.5?</summary>
+
+A batch speech-to-text model from Microsoft AI, released on December 3, 2026. It transcribes recorded audio in 65 languages with speaker labels, word timestamps and up to 10,000 custom keywords, through Microsoft Foundry, OpenRouter and Vercel.
+
+</details>
+
+<details>
+<summary>How much does MAI Transcribe 2.5 cost?</summary>
+
+\$0.10 per hour of audio, which Microsoft labels a limited-time price. A reported Azure footnote ends the promotion on 31 Dec 2026, and Microsoft has not published the price after that.
+
+</details>
+
+<details>
+<summary>Does MAI Transcribe 2.5 support Hindi and other Indian languages?</summary>
+
+Yes. Microsoft's language list includes Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Urdu, Assamese, Odia and Nepali. Microsoft has not published per-language accuracy for them or a score for Hinglish code switching.
+
+</details>
+
+<details>
+<summary>Is MAI Transcribe 2.5 better than ElevenLabs Scribe v3?</summary>
+
+On the independent English leaderboard they tie at 1.95% word error rate, and MAI is about five times faster and half the price. On Microsoft's own 64-language FLEURS run, MAI scores 4.5% against Scribe v3's 5.2%. ElevenLabs Scribe v2 still beats MAI on English in Microsoft's 21-language test.
+
+</details>
+
+<details>
+<summary>Can I use MAI Transcribe 2.5 for a real-time voice agent?</summary>
+
+No. It transcribes uploaded files. For live speech, Microsoft offers MAI Transcribe 2 Streaming at \$0.54 an hour with about 128 ms latency, or you can use a voice-to-voice model that hears and speaks directly.
+
+</details>
+
+<details>
+<summary>What is the most accurate speech-to-text API in December 2026?</summary>
+
+On Artificial Analysis's English benchmark (read 8 Dec 2026), Alibaba's Fun-Realtime-ASR-preview leads at 1.73%, followed by MAI Transcribe 2.5 and ElevenLabs Scribe v3 at 1.95%.
+
+</details>
