@@ -196,7 +196,10 @@ const STAGES: Stage[] = [
           TIPS_COUNT > 1
             ? `Round-by-round tips (${TIPS_COUNT} roles)`
             : 'PM interview, round by round',
-        body: 'What each product manager round tests and where candidates lose points.',
+        body:
+          TIPS_COUNT > 1
+            ? 'What each round tests for product manager, Founder’s Office and data analyst roles, and where candidates lose points.'
+            : 'What each product manager round tests and where candidates lose points.',
       },
     ],
     outside: ['behavioural', 'consulting'],

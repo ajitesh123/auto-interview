@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-09',
+    kind: 'role',
+    for: 'jobs',
+    title: 'Data Analyst interview tips, round by round',
+    href: '/data-analyst/interview-tips',
+    body: 'Know every round before you walk in: online test, SQL and Excel, case, statistics, HR. 12 mapped loops (Amazon, Meta, Uber, Myntra, Deloitte, ZS), weak vs strong answers and a checklist for each round.',
+  },
+  {
     date: '2026-12-08',
     kind: 'role',
     for: 'jobs',

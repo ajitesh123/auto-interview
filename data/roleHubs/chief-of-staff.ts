@@ -31,9 +31,9 @@ const chiefOfStaff: RoleHub = {
   },
   roleName: 'Chief of Staff',
   shortName: 'Chief of Staff',
-  metaTitle: 'Chief of Staff Interview Guide 2026: Questions, Cases & Salary',
+  metaTitle: 'Chief of Staff Interview Guide 2026: Questions, Cases, Pay',
   metaDescription:
-    'How to become a Chief of Staff: what the job is at startups vs large companies, 25 interview questions with model answers, the case and take-home, salary in India and the US.',
+    'Chief of Staff guide: the job at startups vs large companies, 25 interview questions with model answers, the case and take-home, and pay in India and the US.',
   keywords: [
     'chief of staff',
     'chief of staff interview questions',
