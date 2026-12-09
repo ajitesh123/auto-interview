@@ -1,17 +1,30 @@
 'use client'
 
 import { useState } from 'react'
-import { EXAMPLE, FIELDS, RATE_PRESETS, costPerMeeting, type Key } from '@/data/costPerMeeting'
+import {
+  FIELDS,
+  RATE_PRESETS,
+  START,
+  costPerMeeting,
+  type Currency,
+  type Key,
+} from '@/data/costPerMeeting'
 
-const money = (n: number | null) =>
-  n === null
-    ? '—'
-    : `$${n.toLocaleString('en-US', { maximumFractionDigits: n < 10 ? 2 : 0, minimumFractionDigits: n < 10 ? 2 : 0 })}`
-const num = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 0 })
+const SYM: Record<Currency, string> = { usd: '$', inr: '₹' }
+const LOCALE: Record<Currency, string> = { usd: 'en-US', inr: 'en-IN' }
 
 export default function CostPerMeeting() {
-  const [vals, setVals] = useState<Record<Key, number>>(EXAMPLE)
+  const [currency, setCurrency] = useState<Currency>('usd')
+  const [vals, setVals] = useState<Record<Key, number>>(START.usd)
   const [text, setText] = useState<Partial<Record<Key, string>>>({})
+  const sym = SYM[currency]
+  const money = (n: number | null) =>
+    n === null
+      ? '—'
+      : `${sym}${n.toLocaleString(LOCALE[currency], { maximumFractionDigits: n < 10 ? 2 : 0, minimumFractionDigits: n < 10 ? 2 : 0 })}`
+  const num = (n: number) => n.toLocaleString(LOCALE[currency], { maximumFractionDigits: 0 })
+  const presets = RATE_PRESETS[currency]
+  const isOurs = presets.some((p) => p.ours && p.rate === vals.rate)
   const r = costPerMeeting(vals)
   const max = Math.max(r.aiCost, r.humanCost, 1)
 
@@ -25,8 +38,32 @@ export default function CostPerMeeting() {
 
   return (
     <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
+      <div
+        role="radiogroup"
+        aria-label="Currency"
+        className="mb-4 inline-flex rounded-full bg-muted p-1"
+      >
+        {(['usd', 'inr'] as Currency[]).map((c) => (
+          <button
+            key={c}
+            type="button"
+            role="radio"
+            aria-checked={currency === c}
+            onClick={() => {
+              setCurrency(c)
+              setVals(START[c])
+              setText({})
+            }}
+            className={`min-h-9 rounded-full px-4 text-small font-semibold transition-colors duration-fast ${
+              currency === c ? 'bg-signal text-white shadow-e1' : 'text-fg-2 hover:text-fg'
+            }`}
+          >
+            {c === 'usd' ? 'USD ($)' : 'INR (₹)'}
+          </button>
+        ))}
+      </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="AI cost per minute presets">
-        {RATE_PRESETS.map((p) => (
+        {presets.map((p) => (
           <button
             key={p.label}
             type="button"
@@ -35,21 +72,34 @@ export default function CostPerMeeting() {
               setText((t) => ({ ...t, rate: undefined }))
             }}
             aria-pressed={vals.rate === p.rate}
-            className={`min-h-9 rounded-full px-3 py-1.5 text-caption font-medium ring-1 ring-inset transition-colors duration-fast ${
+            className={`min-h-9 rounded-full px-3 py-1.5 text-caption ring-1 ring-inset transition-colors duration-fast ${
+              p.ours ? 'font-bold' : 'font-medium'
+            } ${
               vals.rate === p.rate
-                ? 'bg-signal-tint text-signal-strong ring-signal/30'
-                : 'bg-surface text-fg-2 ring-border-strong hover:bg-muted'
+                ? p.ours
+                  ? 'bg-sun text-fg ring-sun'
+                  : 'bg-signal-tint text-signal-strong ring-signal/30'
+                : p.ours
+                  ? 'bg-sun-soft text-fg ring-sun hover:bg-sun'
+                  : 'bg-surface text-fg-2 ring-border-strong hover:bg-muted'
             }`}
           >
             {p.label}
           </button>
         ))}
       </div>
+      {currency === 'inr' && (
+        <p className="mt-3 text-caption text-fg-3">
+          Other AI calling platforms bill in USD: switch to USD ($) to compare them.
+        </p>
+      )}
 
       <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {FIELDS.map((f) => (
           <label key={f.key} className="flex min-w-0 flex-col gap-1.5">
-            <span className="text-small font-medium text-fg">{f.label}</span>
+            <span className="text-small font-medium text-fg">
+              {f.key === 'rate' || f.key === 'human' ? `${f.label}, ${sym}` : f.label}
+            </span>
             <input
               type="number"
               inputMode="decimal"
@@ -80,10 +130,12 @@ export default function CostPerMeeting() {
         <dl className="mt-4 space-y-4">
           {[
             {
-              k: 'AI agent, per-minute cost only',
+              k: isOurs
+                ? 'Tough Tongue AI, per-minute cost only'
+                : 'AI agent, per-minute cost only',
               total: r.aiCost,
               per: r.aiPerMeeting,
-              note: `${num(r.minutes)} min × $${vals.rate}`,
+              note: `${num(r.minutes)} min × ${sym}${vals.rate}`,
             },
             {
               k: `Human callers (${r.callers})`,

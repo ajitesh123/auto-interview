@@ -679,7 +679,8 @@ export default function VoiceAiCallingPage() {
                   ],
                   ...ALL_IN.map((r) => [
                     r.name,
-                    `$${r.perMin.toFixed((String(r.perMin).split('.')[1] ?? '').length > 2 ? 4 : 2)}`,
+                    r.display ??
+                      `$${r.perMin.toFixed((String(r.perMin).split('.')[1] ?? '').length > 2 ? 4 : 2)}`,
                     r.how,
                     <Src key={r.name} href={r.source}>
                       {new URL(r.source).hostname.replace('www.', '')}

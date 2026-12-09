@@ -5,14 +5,35 @@ import { ALL_IN, costBreakdown, DEFAULTS } from '@/data/voiceAiPricing'
 
 export const DIY = Math.round(costBreakdown(DEFAULTS).total * 10000) / 10000
 
-/** Per-minute presets, all from data/voiceAiPricing.ts (vendor pages, checked there). */
-export const RATE_PRESETS = [
-  { label: `List-price parts, self-hosted ($${DIY})`, rate: DIY },
-  ...ALL_IN.map((a) => ({
-    label: `${a.name.replace(' (our product)', ' (ours)')} ($${a.perMin})`,
-    rate: a.perMin,
-  })),
-]
+export type Currency = 'usd' | 'inr'
+
+/** Tough Tongue AI (ours): one custom price for AI calling, by volume (Tough Tongue AI team, 9 Dec 2026). */
+export const TTAI = {
+  usd: { low: 0.04, high: 0.05 },
+  inr: { low: 3.5, high: 5 },
+}
+
+const retell = ALL_IN.find((a) => a.name.startsWith('Retell'))
+
+/** Per-minute presets. Tough Tongue AI first; the others bill in USD (data/voiceAiPricing.ts). */
+export const RATE_PRESETS: Record<Currency, { label: string; rate: number; ours?: boolean }[]> = {
+  usd: [
+    {
+      label: `Tough Tongue AI (ours) ($${TTAI.usd.low}–$${TTAI.usd.high})`,
+      rate: TTAI.usd.high,
+      ours: true,
+    },
+    { label: `List-price parts, self-hosted ($${DIY})`, rate: DIY },
+    ...(retell ? [{ label: `${retell.name} ($${retell.perMin})`, rate: retell.perMin }] : []),
+  ],
+  inr: [
+    {
+      label: `Tough Tongue AI (ours) (₹${TTAI.inr.low}–₹${TTAI.inr.high})`,
+      rate: TTAI.inr.high,
+      ours: true,
+    },
+  ],
+}
 
 export type Key = 'dials' | 'connect' | 'mins' | 'meetings' | 'rate' | 'human' | 'perDay' | 'days'
 
@@ -58,18 +79,18 @@ export const FIELDS: {
   },
   {
     key: 'rate',
-    label: 'AI cost per minute, $',
+    label: 'AI cost per minute',
     hint: 'Pick a preset or type',
     min: 0,
-    max: 5,
+    max: 50,
     step: 'any',
   },
   {
     key: 'human',
-    label: 'Cost of one caller per month, $',
+    label: 'Cost of one caller per month',
     hint: 'Salary + tools + manager share',
     min: 0,
-    max: 100000,
+    max: 1000000,
     step: '100',
   },
   {
@@ -92,6 +113,12 @@ export const EXAMPLE: Record<Key, number> = {
   human: 4000,
   perDay: 60,
   days: 21,
+}
+
+/** Calculator starting values per currency (examples to change; the AI rate is Tough Tongue AI's). */
+export const START: Record<Currency, Record<Key, number>> = {
+  usd: { ...EXAMPLE, rate: TTAI.usd.high },
+  inr: { ...EXAMPLE, rate: TTAI.inr.high, human: 25000 },
 }
 
 export function costPerMeeting(v: Record<Key, number>) {

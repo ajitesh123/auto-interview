@@ -51,9 +51,8 @@ const checked = new Date(PRICES_CHECKED + 'T00:00:00Z').toLocaleDateString('en-G
 const ex = costPerMeeting(EXAMPLE)
 const m2 = (n: number) => `$${n.toFixed(2)}`
 const m0 = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
-const hostedMin = Math.min(...ALL_IN.map((a) => a.perMin))
+const hostedMin = Math.min(...ALL_IN.map((a) => a.perMinLow ?? a.perMin))
 const hostedMax = Math.max(...ALL_IN.map((a) => a.perMin))
-const ttaiPro = ALL_IN.find((a) => a.name.includes('Pro plan'))
 const parts = [
   findOpt(TELEPHONY, DEFAULTS.telephony).label,
   findOpt(STT, DEFAULTS.stt).label,
@@ -64,7 +63,7 @@ const parts = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: 'How much does an AI calling agent cost per minute?',
-    a: `Built from list-price parts and self-hosted, about $${DIY} a minute with our default stack (${parts.join(', ')}), before your own servers and engineering. Hosted platforms charge more because they bundle hosting: Retell's example stack is $${ALL_IN[0].perMin} a minute, and Tough Tongue AI (our product) lists $${ttaiPro?.perMin} a minute on its Pro plan (custom plans for AI calling in India run about ₹3.5 to ₹5 a minute, per the Tough Tongue AI team, 18 Nov 2026). List prices were read on each vendor's page on ${checked}.`,
+    a: `Built from list-price parts and self-hosted, about $${DIY} a minute with our default stack (${parts.join(', ')}), before your own servers and engineering. Hosted platforms charge more because they bundle hosting: Retell's example stack is $${ALL_IN[0].perMin} a minute, and Tough Tongue AI (our product) prices AI calling at $0.04 to $0.05 a minute depending on volume (₹3.5 to ₹5 a minute in India), per the Tough Tongue AI team, 9 Dec 2026. Other list prices were read on each vendor's page on ${checked}.`,
   },
   {
     q: 'How do I calculate the ROI of AI calling?',
@@ -262,10 +261,10 @@ export default function CalculatorPage() {
             <p className="mt-3 max-w-[64ch] text-body text-fg-2">
               Tough Tongue AI runs voice agents that place and take calls, and sales roleplays that
               let your callers practise objections before the real call. You write the scenario,
-              pick a voice and language, and review every call as a transcript with a score. Its
-              pricing page lists the Pro plan at $99 a month for 900 minutes; custom plans for AI
-              calling in India run about ₹3.5 to ₹5 a minute (Tough Tongue AI team, 18 Nov 2026), so
-              ask for a quote at volume.
+              pick a voice and language, and review every call as a transcript with a score. AI
+              calling is priced at $0.04 to $0.05 a minute depending on volume, or ₹3.5 to ₹5 a
+              minute in India (Tough Tongue AI team, 9 Dec 2026): the calculator above uses that
+              range.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a

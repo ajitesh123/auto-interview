@@ -161,7 +161,14 @@ export const DEFAULTS = {
 }
 
 /** All-in vendor prices, per minute, for the comparison table. */
-export const ALL_IN = [
+export const ALL_IN: {
+  name: string
+  perMin: number
+  perMinLow?: number
+  display?: string
+  how: string
+  source: string
+}[] = [
   {
     name: 'Retell AI (example stack)',
     perMin: 0.0978,
@@ -169,15 +176,13 @@ export const ALL_IN = [
     source: 'https://www.retellai.com/pricing',
   },
   {
-    name: 'Tough Tongue AI (our product), Pro plan',
-    perMin: 0.11,
-    how: '$99 / mo for 900 minutes; extra minutes $0.11',
-    source: 'https://www.toughtongueai.com/pricing',
-  },
-  {
-    name: 'Tough Tongue AI (our product), Enterprise',
-    perMin: 0.07,
-    how: 'Listed at $0.07 / min on custom plans',
+    // Rahul (Tough Tongue AI team), 9 Dec 2026: AI calling is custom-priced at $0.04–$0.05 a
+    // minute depending on volume (₹3.5–₹5 in India). Plan prices (Pro, Enterprise) are not shown.
+    name: 'Tough Tongue AI (our product), custom pricing',
+    perMin: 0.05,
+    perMinLow: 0.04,
+    display: '$0.04–$0.05',
+    how: '$0.04–$0.05 a minute by volume (₹3.5–₹5 in India), custom plans; Tough Tongue AI team, 9 Dec 2026',
     source: 'https://www.toughtongueai.com/pricing',
   },
 ]
