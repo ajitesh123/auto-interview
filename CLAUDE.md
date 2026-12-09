@@ -75,8 +75,14 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   Read it every run. Short version: career pages (CV, salary, role) earn clicks 4 to 10 times better
   than blog posts; resume searches are our biggest winnable pool but we sit on page 2; two queries
   with 0 clicks inflate impressions and are not real growth.
-- The nightly NEW page can be a blog post, a CV page, a salary page or a role sub-page (about 4
-  nights a week career pages, 3 nights news and voice AI). Never a noun-swap clone.
+- One new blog post every night stays (Rahul, Dec 10: "one blog, one day is fine"). Career pages
+  are built on top of that, in the day run: CV pages, salary pages, role hubs and role sub-pages.
+  Never a noun-swap clone.
+- Roles still missing a hub, in build order (Rahul, Dec 10: "very common roles... software
+  engineering"): software-engineer, data-scientist, business-analyst, product-analyst (research in
+  docs/research/2026-12-07-product-analyst-hub.md), sales (SDR / account executive),
+  marketing-manager, financial-analyst, customer-success, ui-ux-designer, project-manager,
+  hr-recruiter, devops-engineer. One new hub at a time, full depth, then its kit.
 
 ## Role pages
 

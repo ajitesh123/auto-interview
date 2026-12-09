@@ -67,11 +67,19 @@ A. CV / resume pages (largest search demand, already our best click rate).
     F. Blog: keep the news radar and launch posts (they are fast wins), but stop adding look-alike AI
     calling posts; finish the merge list in 2026-12-05-crawled-not-indexed.md.
 
-## How the nightly "new page" rule applies
+## The nightly post and the day run (Rahul, Dec 10)
 
-At least one NEW page every night still holds. From 9 Dec it can be a new blog post, a new CV page,
-a new salary page or a new role sub-page. Use roughly 4 nights a week for career pages (A to D) and
-3 for news and voice-AI posts. A big launch in the news still wins that night.
+One new blog post every night stays as it is. Career pages (A to D) are the day run's main work,
+on top of the nightly post.
+
+## Roles with no hub yet (Rahul, Dec 10: common roles we missed)
+
+Build one at a time, full depth (questions with sources, pay data, process, plan, resources, video),
+then its kit: software-engineer, data-scientist, business-analyst, product-analyst, sales (SDR /
+account executive), marketing-manager, financial-analyst, customer-success, ui-ux-designer,
+project-manager, hr-recruiter, devops-engineer. Most already have a CV page and a question page to
+link from. Case studies exist only for aipm: add them to the other 10 hubs, starting with
+product-manager, management-consultant, data-analyst and founders-office.
 
 ## Authority (why we sit on page 2)
 
