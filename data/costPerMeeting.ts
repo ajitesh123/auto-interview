@@ -115,6 +115,22 @@ export const EXAMPLE: Record<Key, number> = {
   days: 21,
 }
 
+/** Slider ranges (typing in the box can still go beyond them). */
+export function sliderRange(key: Key, c: Currency): { min: number; max: number; step: number } {
+  const r: Record<Key, [number, number, number]> = {
+    dials: [1000, 100000, 1000],
+    connect: [1, 50, 1],
+    mins: [0.5, 10, 0.5],
+    meetings: [0, 20, 0.5],
+    rate: c === 'usd' ? [0.01, 0.3, 0.005] : [1, 25, 0.5],
+    human: c === 'usd' ? [1000, 12000, 100] : [8000, 80000, 1000],
+    perDay: [20, 300, 10],
+    days: [15, 30, 1],
+  }
+  const [min, max, step] = r[key]
+  return { min, max, step }
+}
+
 /** Calculator starting values per currency (examples to change; the AI rate is Tough Tongue AI's). */
 export const START: Record<Currency, Record<Key, number>> = {
   usd: { ...EXAMPLE, rate: TTAI.usd.high },

@@ -1,10 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import CashJars from '@/components/voiceAi/CashJars'
 import {
   FIELDS,
   RATE_PRESETS,
   START,
+  TTAI,
+  sliderRange,
   costPerMeeting,
   type Currency,
   type Key,
@@ -94,32 +97,66 @@ export default function CostPerMeeting() {
         </p>
       )}
 
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {FIELDS.map((f) => (
-          <label key={f.key} className="flex min-w-0 flex-col gap-1.5">
-            <span className="text-small font-medium text-fg">
-              {f.key === 'rate' || f.key === 'human' ? `${f.label}, ${sym}` : f.label}
-            </span>
-            <input
-              type="number"
-              inputMode="decimal"
-              min={f.min}
-              max={f.max}
-              step={f.step}
-              value={text[f.key] ?? String(vals[f.key])}
-              onChange={(e) => {
-                const raw = e.target.value
-                setText((p) => ({ ...p, [f.key]: raw }))
-                const n = Number(raw)
-                if (raw.trim() !== '' && Number.isFinite(n))
-                  setVals((p) => ({ ...p, [f.key]: Math.min(f.max, Math.max(f.min, n)) }))
-              }}
-              onBlur={(e) => commit(f, e.target.value)}
-              className="h-11 w-full rounded-lg border border-border-input bg-surface px-3 text-body tabular-nums text-fg focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/20"
-            />
-            {f.hint && <span className="text-caption text-fg-3">{f.hint}</span>}
-          </label>
-        ))}
+      <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
+        <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2">
+          {FIELDS.map((f) => (
+            <label key={f.key} className="flex min-w-0 flex-col gap-1.5">
+              <span className="text-small font-medium text-fg">
+                {f.key === 'rate' || f.key === 'human' ? `${f.label}, ${sym}` : f.label}
+              </span>
+              <input
+                type="number"
+                inputMode="decimal"
+                min={f.min}
+                max={f.max}
+                step={f.step}
+                value={text[f.key] ?? String(vals[f.key])}
+                onChange={(e) => {
+                  const raw = e.target.value
+                  setText((p) => ({ ...p, [f.key]: raw }))
+                  const n = Number(raw)
+                  if (raw.trim() !== '' && Number.isFinite(n))
+                    setVals((p) => ({ ...p, [f.key]: Math.min(f.max, Math.max(f.min, n)) }))
+                }}
+                onBlur={(e) => commit(f, e.target.value)}
+                className="h-11 w-full rounded-lg border border-border-input bg-surface px-3 text-body tabular-nums text-fg focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/20"
+              />
+              {(() => {
+                const sr = sliderRange(f.key, currency)
+                return (
+                  <input
+                    type="range"
+                    aria-label={`${f.label} slider`}
+                    min={sr.min}
+                    max={sr.max}
+                    step={sr.step}
+                    value={Math.min(sr.max, Math.max(sr.min, vals[f.key]))}
+                    onChange={(e) => {
+                      const n = Number(e.target.value)
+                      setVals((p) => ({ ...p, [f.key]: n }))
+                      setText((p) => ({ ...p, [f.key]: undefined }))
+                    }}
+                    className="mt-1 h-6 w-full cursor-pointer accent-signal"
+                  />
+                )
+              })()}
+              {f.hint && <span className="text-caption text-fg-3">{f.hint}</span>}
+            </label>
+          ))}
+        </div>
+        <CashJars
+          sym={sym}
+          callers={r.callers}
+          humanCost={r.humanCost}
+          aiCost={r.aiCost}
+          humanAmount={money(r.humanCost)}
+          aiAmount={
+            isOurs
+              ? `${money(r.minutes * TTAI[currency].low)}–${money(r.minutes * TTAI[currency].high)}`
+              : money(r.aiCost)
+          }
+          aiLabel={isOurs ? 'Tough Tongue AI' : 'AI agent'}
+        />
       </div>
 
       <div className="mt-6 border-t border-border pt-5" aria-live="polite">
