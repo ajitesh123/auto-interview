@@ -12,6 +12,7 @@ import { ROLE_KITS, KIT_PATHS } from '@/data/roleKits'
 import { ROLE_SALARY_LIST } from '@/data/roleSalary'
 import { ROLE_CONCEPTS } from '@/data/roleConcepts'
 import { ROLE_INTERVIEW_TIPS } from '@/data/roleInterviewTips'
+import { ROLE_CASES } from '@/data/roleCases'
 import { ROLE_COVER_LETTERS } from '@/data/roleCoverLetters'
 import { LESSONS } from '@/data/learnAi'
 import { PG_LESSONS } from '@/data/pgCourse'
@@ -261,6 +262,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
+  const roleCaseRoutes = Object.values(ROLE_CASES).map((c) => ({
+    url: `${siteUrl}/${c.slug}/case-studies`,
+    lastModified: c.lastUpdated,
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
+  }))
+
   const roleConceptRoutes = Object.values(ROLE_CONCEPTS).map((c) => ({
     url: `${siteUrl}/${c.slug}/concepts`,
     lastModified: c.lastUpdated,
@@ -331,6 +339,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...roleKitRoutes,
     ...roleSalaryRoutes,
     ...roleConceptRoutes,
+    ...roleCaseRoutes,
     ...roleTipsRoutes,
     ...roleCoverLetterRoutes,
     ...learnAiRoutes,

@@ -131,4 +131,58 @@ export const VIDEO_SHELVES: Record<string, VideoShelfData> = {
       },
     ],
   },
+  'data-analyst': {
+    title: 'Watch a data analyst interview round',
+    intro: 'A recreated SQL and problem-solving round, so you hear how answers are built out loud.',
+    checked: '9 Dec 2026',
+    videos: [
+      {
+        id: 'Z4Gl18Iyr64',
+        title:
+          'Mock Interview Series: Myntra Data Analyst Round 1 |SQL + Problem Solving Question Round',
+        channel: 'Gaurav Agrawal',
+        why: 'SQL plus a problem-solving question, in the format Indian product companies use.',
+      },
+    ],
+  },
+  growth: {
+    title: 'Watch a growth case solved live',
+    intro: 'A growth leader runs the interview, so you see which ideas he pushes back on.',
+    checked: '9 Dec 2026',
+    videos: [
+      {
+        id: 'awAk1atAhBo',
+        title: '2x Grammarly’s Subscribers | PM Mock Interview (ft. Chess.com Growth Officer)',
+        channel: 'Aced (formerly Exponent)',
+        why: 'A full growth case: funnel, levers and trade-offs, with the interviewer’s feedback.',
+      },
+    ],
+  },
+  'gtm-engineer': {
+    title: 'Watch: what a GTM engineer really does',
+    intro: 'Hear the role explained by the team that named it, before you answer "why this role?".',
+    checked: '9 Dec 2026',
+    videos: [
+      {
+        id: 'FMFhO8kuqHY',
+        title:
+          'What Is a GTM Engineer? How Clay Runs GTM Engineering with Alex Lindahl and Austen Allred',
+        channel: 'Gauntlet AI',
+        why: 'How Clay runs go-to-market like a software team: plays, sprints and tooling.',
+      },
+    ],
+  },
+  'strategy-and-operations': {
+    title: 'Watch a strategy and operations mock interview',
+    intro: 'See how a strong candidate structures an open business question and lands a decision.',
+    checked: '9 Dec 2026',
+    videos: [
+      {
+        id: '9efUE3_-O80',
+        title: 'Deprecate a Google Product - BizOps Mock Interview (with Business Lead @ SoFi)',
+        channel: 'Aced (formerly Exponent)',
+        why: 'A full BizOps case: structure, data needed, cost and benefit, risks and a recommendation.',
+      },
+    ],
+  },
 }

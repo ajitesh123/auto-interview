@@ -14,7 +14,11 @@ export default function VideoShelf({
   const s = VIDEO_SHELVES[shelf]
   if (!s) return null
   return (
-    <section aria-labelledby={`videos-${shelf}`} className={`not-prose ${className}`}>
+    <section
+      id="watch"
+      aria-labelledby={`videos-${shelf}`}
+      className={`not-prose scroll-mt-28 ${className}`}
+    >
       <p className="text-small font-semibold text-signal-strong">Watch and learn</p>
       <h2 id={`videos-${shelf}`} className="mt-2 text-h2 font-bold leading-tight text-fg">
         {s.title}

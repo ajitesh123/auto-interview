@@ -3,6 +3,7 @@ import siteMetadata from '@/data/siteMetadata'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import { ROLE_COVER_LETTERS } from '@/data/roleCoverLetters'
 import { ROLE_CONCEPTS } from '@/data/roleConcepts'
+import { ROLE_CASES } from '@/data/roleCases'
 import { ROLE_SALARY_LIST } from '@/data/roleSalary'
 
 export async function GET() {
@@ -46,7 +47,10 @@ export async function GET() {
     const concepts = ROLE_CONCEPTS[h.slug]
       ? `; ${ROLE_CONCEPTS[h.slug].concepts.length} concepts with worked examples + quiz: ${siteMetadata.siteUrl}/${h.slug}/concepts`
       : ''
-    return `- [${h.roleName} interview prep](${siteMetadata.siteUrl}/${h.slug}): ${q} interview questions with what interviewers look for, pay data, CV template, prep plan and a free AI mock interview${pay}${letter}${concepts}.`
+    const cases = ROLE_CASES[h.slug]
+      ? `; ${ROLE_CASES[h.slug].cases.length} case studies solved step by step: ${siteMetadata.siteUrl}/${h.slug}/case-studies`
+      : ''
+    return `- [${h.roleName} interview prep](${siteMetadata.siteUrl}/${h.slug}): ${q} interview questions with what interviewers look for, pay data, CV template, prep plan and a free AI mock interview${pay}${letter}${concepts}${cases}.`
   }).join('\n')
 
   const content = `# ${siteMetadata.title} (Tough Tongue AI) - LLM Knowledge Base

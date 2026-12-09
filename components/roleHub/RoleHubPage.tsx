@@ -30,6 +30,9 @@ import { isReported, splitAsked, toCriteria } from './questionUtils'
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, SparkIcon } from './icons'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import PracticeDeck from '@/components/lessonCards/PracticeDeck'
+import CrackPath from './CrackPath'
+import { crackPath } from './crackPath'
+import { ROLE_CASES, casesPath } from '@/data/roleCases'
 import { deckFor } from '@/components/lessonCards/deck'
 import GuessPay from '@/components/lessonCards/GuessPay'
 import { hubPayGuess } from '@/components/lessonCards/payBands'
@@ -197,6 +200,16 @@ function KitLinks({ hub }: { hub: RoleHub }) {
             kicker: 'Interview tips',
             title: `Tips for each of the ${tips.rounds.length} ${hub.shortName} rounds`,
             line: 'What each round is scored on, do and avoid, a weak vs strong opening, and a checklist to score your practice answer.',
+          },
+        ]
+      : []),
+    ...(ROLE_CASES[hub.slug]
+      ? [
+          {
+            href: casesPath(hub.slug),
+            kicker: 'Case studies',
+            title: `${ROLE_CASES[hub.slug].cases.length} ${hub.shortName} cases, solved step by step`,
+            line: 'Full interview cases with a worked answer, what to say, common mistakes and a self-check.',
           },
         ]
       : []),
@@ -476,6 +489,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
               )}
             </div>
           </header>
+          <CrackPath slug={hub.slug} shortName={hub.shortName} steps={crackPath(hub)} />
           {payGuess && (
             <section
               aria-label={`${hub.shortName} warm-up questions`}
