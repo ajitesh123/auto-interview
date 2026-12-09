@@ -96,7 +96,7 @@ function Jar({
       )}
       {/* open rim */}
       <div
-        className="relative z-20 h-5 w-36 rounded-[50%] sm:w-40"
+        className="relative z-20 h-5 w-[120px] rounded-[50%] sm:w-40"
         style={{
           border: '5px solid #3A4866',
           background: 'rgba(255,255,255,.35)',
@@ -106,7 +106,7 @@ function Jar({
       />
       {/* glass */}
       <div
-        className="relative -mt-1.5 h-52 w-40 overflow-hidden sm:h-56 sm:w-44"
+        className="relative -mt-1.5 h-48 w-[132px] overflow-hidden sm:h-56 sm:w-44"
         style={{
           borderRadius: '32px 32px 44px 44px',
           background:
@@ -144,7 +144,7 @@ function Jar({
         <div className="absolute right-5 top-8 h-20 w-1.5 rounded-full bg-white/70" />
       </div>
       <div
-        className="-mt-1 h-3 w-44 rounded-[50%]"
+        className="-mt-1 h-3 w-36 rounded-[50%] sm:w-44"
         style={{ background: 'radial-gradient(ellipse, rgba(20,20,20,.25), rgba(20,20,20,0) 70%)' }}
         aria-hidden="true"
       />
