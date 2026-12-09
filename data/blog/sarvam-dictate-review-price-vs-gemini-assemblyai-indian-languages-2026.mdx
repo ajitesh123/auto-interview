@@ -1,0 +1,506 @@
+---
+title: 'Sarvam Dictate Review: ₹0.50/min vs Gemini and AssemblyAI'
+date: '2026-12-09'
+lastmod: '2026-12-09'
+tags:
+  - 'Sarvam AI'
+  - 'Speech to Text'
+  - 'STT'
+  - 'Indian Languages'
+  - 'Hinglish'
+  - 'Voice AI Pricing'
+draft: false
+summary: "Sarvam Dictate turns speech in English and 22 Indian languages into clean, edited text for ₹0.50 a minute. Sarvam's own tests against Gemini 3.5 Transcribe, AssemblyAI and ElevenLabs, the counter-evidence from Murf's Hindi phone test, a monthly cost for a 200-rep sales team, and the top 5 speech-to-text APIs for Indian languages, ranked."
+images: []
+authors: ['default']
+keywords: 'sarvam dictate, sarvam dictate api, sarvam dictate pricing, sarvam dictate vs gemini, hindi dictation api, hinglish speech to text api, speech to text api indian languages, indian language speech to text price, murf finch vs sarvam, assemblyai dictation vs sarvam, best speech to text for hindi 2026'
+canonicalUrl: 'https://www.autointerviewai.com/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026'
+layout: 'PostLayout'
+---
+
+**Sarvam Dictate is a dictation API from Bengaluru's Sarvam AI, released on November 23, 2026, that turns speech in English and 22 Indian languages into the text the speaker meant to write: fillers, stutters and self-corrections removed, punctuation and formatting added, in one call. It costs ₹0.50 a minute (about \$0.33 an hour), about half the price of AssemblyAI's Dictation API, and in Sarvam's own tests it needed 43% fewer character edits than Gemini 3.5 Transcribe on Indian languages and 61% fewer on Hinglish.** Every accuracy number so far comes from Sarvam, and one rival test points the other way: on short Hindi phone replies, Murf ranks Saaras v4, the speech model inside Dictate, last of four.
+
+_Published 9 Dec 2026. Sarvam's facts come from its [launch post](https://www.sarvam.ai/blogs/sarvam-dictate/) and [Dictate API page](https://www.sarvam.ai/apis/dictate), read that day; launch coverage from [Inc42](https://inc42.com/buzz/sarvam-ai-launches-dictation-api-for-english-22-indian-languages/) (24 Nov 2026). Rival prices come from [Murf](https://murf.ai/finch), [AssemblyAI](https://www.assemblyai.com/pricing.md) and the [Artificial Analysis speech-to-text leaderboard](https://artificialanalysis.ai/speech-to-text/non-streaming) (read 8 Dec 2026). Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **What it is:** one API call that transcribes with Saaras v4 and then edits the transcript with a version of Sarvam 105B trained for dictation. Model ID `dictate-v1-2026-11-11`.
+- **Price:** "₹0.50 per minute of audio, including speech recognition and editing" (Sarvam), which Sarvam converts to \$0.33 an hour. AssemblyAI Dictation costs \$0.62 an hour.
+- **Languages:** English and 22 Indian languages, with auto-detect, native script, Hinglish (`mode=codemix`) or everything in Latin letters (`mode=translit`).
+- **Accuracy (Sarvam's tests):** 8.8% of characters needed editing on 1,370 Indian-language dictations, against 15.5% for Gemini 3.5 Transcribe; 6.6% on Hinglish, against 14.7% for AssemblyAI and 17.0% for Gemini.
+- **Your words right:** up to 1,000 custom terms per request (names, products, SKUs), plus up to 2,000 characters of context and 50,000 characters of reference documents.
+- **Limits:** 30 seconds per synchronous request (median finish 0.51 s, 95% within 0.91 s, per Sarvam); up to 1 hour through the jobs endpoint; live audio over a WebSocket.
+
+</KeyFacts>
+
+<LessonCards
+  label="Sarvam Dictate in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'Speech in, finished text out',
+      body: 'Say a CRM note in Hinglish with ums and a correction; get back a clean sentence with names spelled your way.',
+      tone: 'blue',
+    },
+    {
+      tag: 'The price',
+      title: '50 paise a minute',
+      body: 'About $0.33 an hour with the clean-up included. AssemblyAI charges $0.62 an hour for the same kind of service.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'Only Sarvam has scored it',
+      body: 'All accuracy wins are Sarvam-run tests. A Murf test on Hindi phone replies ranks Saaras v4, the model inside Dictate, last of four.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Test 50 of your own clips',
+      body: 'If your team types notes in Hindi or Hinglish, run your real recordings through the playground or the API before you build.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What is Sarvam Dictate?
+
+**An API for developers who want dictation inside their app: the user speaks, and the app receives edited text, not a raw transcript.** Sarvam's launch post puts it this way: "Dictate turns speech into the text the speaker meant to write, in English and 22 Indian languages."
+
+Under the hood it chains two Sarvam models in one request. Saaras v4 transcribes the audio, then a version of Sarvam 105B trained for dictation removes fillers, stutters, repeats and self-corrections, and applies punctuation, paragraphs and spoken punctuation and commands. The response returns three things: the raw `transcript`, the edited `text`, and a list of `corrections` showing which of your custom terms were applied, what was heard and what was written. Sarvam says it had already run the system in Kivi, its own dictation app, where users dictated more than 30 million words before the API opened ([Inc42](https://inc42.com/buzz/sarvam-ai-launches-dictation-api-for-english-22-indian-languages/)).
+
+<LessonCards
+  numbered
+  label="What you control in one request"
+  cards={[
+    {
+      title: 'Script',
+      body: 'Native script for each language, code-mixed Hinglish (Hindi in Devanagari, English words in Latin letters), or everything in Latin letters.',
+      tone: 'white',
+    },
+    {
+      title: 'Vocabulary',
+      body: 'Up to 1,000 terms, each with up to 5 sounds-like spellings and a description, so customer names and product codes come out right.',
+      tone: 'white',
+    },
+    {
+      title: 'Context',
+      body: 'Describe the situation in up to 2,000 characters, or attach reference documents of up to 50,000 characters (about 25 pages), such as a price list or CRM record.',
+      tone: 'white',
+    },
+    {
+      title: 'Style and output',
+      body: 'Presets (clean, light, none) plus plain-language rules, and output rules that return JSON, a summary or a filled form from the same audio.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+Sarvam's API page is explicit that the editing step "cannot add words the speaker did not say". Three endpoints cover the use cases: `/v2/dictate` for clips up to 30 seconds, `/v2/dictate/jobs` for recordings up to an hour, and `/v2/dictate/ws` for live audio that is cleaned up at each pause.
+
+## How is it different from plain speech-to-text?
+
+**A transcription API gives you every word that was said; a dictation API gives you the sentence the speaker meant.** That gap is what you would otherwise fill with a second LLM call and your own prompt.
+
+<CompareTable
+  corner="Feature"
+  label="Sarvam Dictate against a plain transcription API"
+  caption="Sarvam Dictate API page and launch post, read 9 Dec 2026. 'Plain STT' describes a standard transcription endpoint such as Saaras v4, Gemini 3.5 Transcribe or Deepgram Nova-3 without a separate clean-up step."
+  columns={[{ name: 'Plain STT' }, { name: 'Sarvam Dictate' }]}
+  rows={[
+    {
+      label: 'Fillers, stutters, repeats',
+      cells: ['Kept (or partly dropped)', { v: 'Removed', best: true }],
+    },
+    {
+      label: 'Self-corrections',
+      sub: '"Tuesday, no, Wednesday"',
+      cells: ['Both words kept', { v: 'Only "Wednesday"', best: true }],
+    },
+    {
+      label: 'Spoken punctuation and commands',
+      cells: ['Varies by vendor', { v: 'Applied', best: true }],
+    },
+    { label: 'Raw transcript returned too', cells: ['Yes', 'Yes'] },
+    {
+      label: 'Structured output (JSON, form)',
+      cells: ['Needs your own LLM call', { v: 'Built in', best: true }],
+    },
+    { label: 'Price', cells: ['From $0.10 an hour (batch)', '₹0.50 a minute ($0.33 an hour)'] },
+  ]}
+/>
+
+If you only need searchable text from call recordings, a plain batch model is cheaper: Microsoft's [MAI Transcribe 2.5](/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026) lists 13 languages spoken in India at \$0.10 an hour. Dictate earns its price where a person will read or file the text straight away: notes, messages, forms and CRM fields.
+
+## How accurate is it?
+
+**On every edit-rate test Sarvam published, Dictate needs fewer edits than Gemini 3.5 Transcribe and AssemblyAI Dictation, with the biggest gap on Hinglish and Indian languages.** Sarvam measures with AMEND, the share of characters a careful editor would still have to change in the output; lower is better. Sarvam ran every model itself, with three LLM judges (Gemini 4 Argon, DeepSeek V4.1 Flash and GLM 5.3 Flash). Sarvam's headline figures (40% fewer edits than Gemini on short English, 47% on Indian languages and Hinglish, as reported by Inc42) pool its tests; the per-test numbers below come from its tables.
+
+<Figure
+  label="Hinglish dictations: share of characters still needing edits · lower is better"
+  title="On Sarvam's Hinglish test, Dictate needs fewer than half the edits of AssemblyAI or Gemini"
+  source={[
+    {
+      label: 'Sarvam: Sarvam Dictate launch post',
+      url: 'https://www.sarvam.ai/blogs/sarvam-dictate/',
+    },
+  ]}
+  updated="Published 23 Nov 2026; read 9 Dec 2026"
+  note="Sarvam ran all three models itself on 184 Hinglish dictations of up to one minute. 95% ranges: Sarvam 5.3–8.2%, Gemini 13.2–21.2%, AssemblyAI 11.9–17.5%. No independent Hinglish test exists yet."
+  table={{
+    head: ['Model', 'AMEND, Hinglish (184 dictations)'],
+    rows: [
+      ['Sarvam Dictate', '6.6%'],
+      ['AssemblyAI Dictation', '14.7%'],
+      ['Gemini 3.5 Transcribe', '17.0%'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 1 }}
+    rows={[
+      { label: 'Sarvam Dictate', value: 6.6, highlight: true },
+      { label: 'AssemblyAI Dictation', value: 14.7 },
+      { label: 'Gemini 3.5 Transcribe', value: 17.0 },
+    ]}
+  />
+</Figure>
+
+The full set of Sarvam's dictation results, each test run by Sarvam:
+
+<CompareTable
+  corner="Test"
+  label="Sarvam's dictation tests: share of characters needing edits (AMEND)"
+  caption="Sarvam launch post, read 9 Dec 2026. All dictations up to one minute unless stated; English set from Kivi users. A dash means Sarvam did not report that model on that test. Sarvam's API page shows a different cut (2,959 English dictations: Sarvam 5.0%, Gemini 8.1%, AssemblyAI 10.6%); the order is the same."
+  columns={[
+    { name: 'Sarvam Dictate' },
+    { name: 'Gemini 3.5 Transcribe' },
+    { name: 'AssemblyAI Dictation' },
+  ]}
+  rows={[
+    {
+      label: 'English',
+      sub: '2,691 dictations',
+      cells: [{ v: '4.2%', best: true }, '7.0%', '5.3%'],
+    },
+    {
+      label: 'Indian languages',
+      sub: '1,370 dictations, 18 languages',
+      cells: [{ v: '8.8%', best: true }, '15.5%', '–'],
+    },
+    {
+      label: 'Hindi, Marathi, Urdu',
+      sub: '747 dictations',
+      cells: [{ v: '7.4%', best: true }, '–', '15.8%'],
+    },
+    {
+      label: 'Hinglish',
+      sub: '184 dictations',
+      cells: [{ v: '6.6%', best: true }, '17.0%', '14.7%'],
+    },
+    {
+      label: 'English, over one minute',
+      sub: '1,077 dictations',
+      cells: [{ v: '8.8%', best: true }, '9.9%', '10.6%'],
+    },
+  ]}
+/>
+
+Two caveats sit in the same post. First, the share of dictations that came back needing no edit at all is close: 39% for Sarvam on English against 41% for Gemini and 40% for AssemblyAI, so Gemini produces slightly more perfect outputs while Sarvam's imperfect ones need less fixing. Second, on recall of names and terms (Sarvam's IndicContextEval, 2,099 clips in 7 languages) the three are level: Sarvam found 80.3% of tagged terms, Gemini 80.4% and ElevenLabs Scribe v2 81.6%. Sarvam's edge there is fewer invented terms: a listed term was written but never said in 4.7% of clips, against 5.7% for Gemini and 10.6% for Scribe v2.
+
+<Figure
+  label="Long Indian-language conversations (10–60 minutes): word error rate · lower is better"
+  title="On 10-to-60-minute recordings in 10 Indian languages, Sarvam's test puts Dictate first and Gemini last"
+  source={[
+    {
+      label: 'Sarvam: Sarvam Dictate launch post',
+      url: 'https://www.sarvam.ai/blogs/sarvam-dictate/',
+    },
+  ]}
+  updated="Published 23 Nov 2026; read 9 Dec 2026"
+  note="Indic DiarBench, 216 recordings of 10 to 60 minutes in 10 Indian languages, run by Sarvam. Deepgram Nova-3 was scored on the 206 recordings it supports; Gemini 3.5 Transcribe returned no text on 12. Key terms right (of 100): Sarvam 86.1, ElevenLabs 84.8, Gemini 75.4, Deepgram 73.1."
+  table={{
+    head: ['Model', 'Word error rate', 'Key terms right (of 100)'],
+    rows: [
+      ['Sarvam Dictate', '30.9%', '86.1'],
+      ['ElevenLabs Scribe v2', '34.1%', '84.8'],
+      ['Deepgram Nova-3', '38.3%', '73.1'],
+      ['Gemini 3.5 Transcribe', '42.8%', '75.4'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 1 }}
+    rows={[
+      { label: 'Sarvam Dictate', value: 30.9, highlight: true },
+      { label: 'ElevenLabs Scribe v2', value: 34.1 },
+      { label: 'Deepgram Nova-3', value: 38.3 },
+      { label: 'Gemini 3.5 Transcribe', value: 42.8 },
+    ]}
+  />
+</Figure>
+
+<Insight title="The counter-evidence: short Hindi replies on phone audio">
+
+Murf, a rival, published its own test of 501 short Hindi replies on phone-quality audio, the kind a voice agent hears. There, Murf Finch scored 91.4% accuracy, Deepgram Nova-3 79.2%, Deepgram Flux 74.5% and Sarvam Saaras v4 68.5% ([Murf](https://murf.ai/finch)). That tests Saaras v4 on its own, not Dictate with its editing step, and Murf ran it, just as Sarvam ran its own tests. The lesson is the same either way: each vendor wins its own benchmark, so test on your audio.
+
+</Insight>
+
+<QuickCheck
+  q="Your field sales reps dictate visit notes in Hinglish and want clean text in the CRM. Which output setting do you ask Sarvam Dictate for?"
+  options={[
+    'mode=translit, so every word comes back in Latin letters',
+    'mode=codemix, so Hindi stays in Devanagari and English words stay in Latin letters',
+    'No setting: Dictate translates everything into English',
+  ]}
+  answer={1}
+  why="Codemix keeps each language in its own script, the way most Hinglish writers type. Translit puts the whole sentence in Latin letters, which suits a CRM or search index that cannot handle Devanagari. Dictate does not translate; it writes what was said."
+/>
+
+## What does a month of dictation cost?
+
+**A 200-rep sales team dictating 10 minutes a day costs about ₹26,000 a month on Sarvam Dictate.** The worked example: 200 reps × 10 minutes × 26 working days = 52,000 minutes, or 866.7 hours, a month.
+
+<StatRow
+  stats={[
+    { label: 'Price', value: '₹0.50', sub: 'per minute, clean-up included' },
+    { label: 'Per hour', value: '$0.33', sub: "Sarvam's own conversion" },
+    { label: '200 reps', value: '₹26,000', sub: 'a month at 52,000 minutes' },
+    { label: 'Clip limit', value: '30 s', sub: 'sync; 1 hour via jobs' },
+  ]}
+/>
+
+<Figure
+  label="Monthly cost for 866.7 hours of audio (200 reps × 10 min × 26 days) · lower is cheaper"
+  title="Sarvam Dictate costs about what Gemini 3.5 Transcribe does, but includes the edit; AssemblyAI Dictation costs nearly twice as much"
+  source={[
+    { label: 'Sarvam: Dictate API pricing', url: 'https://www.sarvam.ai/apis/dictate' },
+    { label: 'AssemblyAI: pricing', url: 'https://www.assemblyai.com/pricing.md' },
+    { label: 'Murf: Finch', url: 'https://murf.ai/finch' },
+    {
+      label: 'Artificial Analysis: speech-to-text leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-text/non-streaming',
+    },
+  ]}
+  updated="Sarvam, AssemblyAI and Murf read 9 Dec 2026; Artificial Analysis read 8 Dec 2026"
+  note="List prices, model cost only. Only Sarvam Dictate and AssemblyAI Dictation include the clean-up edit; the others return raw transcripts and need your own LLM step. Murf Finch is a streaming model. Scribe v3, Nova-3 and Gemini prices are Artificial Analysis batch prices per 1,000 minutes × 0.06."
+  table={{
+    head: ['Model', 'Price per hour', 'Monthly cost (866.7 h)', 'Clean-up included'],
+    rows: [
+      ['Murf Finch (streaming)', '$0.12', '$104', 'No'],
+      ['ElevenLabs Scribe v3', '$0.20', '$173', 'No'],
+      ['Deepgram Nova-3', '$0.26', '$225', 'No'],
+      ['Gemini 3.5 Transcribe', '$0.30', '$260', 'No'],
+      ['Sarvam Dictate', '$0.33 (₹30)', '$286 (₹26,000)', 'Yes'],
+      ['AssemblyAI Dictation', '$0.62', '$537', 'Yes'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 0 }}
+    rows={[
+      { label: 'Murf Finch (raw)', value: 104 },
+      { label: 'ElevenLabs Scribe v3 (raw)', value: 173 },
+      { label: 'Deepgram Nova-3 (raw)', value: 225 },
+      { label: 'Gemini 3.5 Transcribe (raw)', value: 260 },
+      { label: 'Sarvam Dictate (edited)', value: 286, highlight: true },
+      { label: 'AssemblyAI Dictation (edited)', value: 537 },
+    ]}
+  />
+</Figure>
+
+The rupee price matters for Indian buyers: Sarvam bills ₹0.50 a minute, so there is no currency swing, while the dollar-priced rivals move with the exchange rate. Enterprise pricing is custom, and Sarvam's page mentions no free credits; the [playground](https://indus.sarvam.ai) lets you try it.
+
+## The top 5 speech-to-text APIs for Indian languages, ranked
+
+**Ranked by the evidence on Indian-language audio first, then price: Sarvam Dictate, Murf Finch, ElevenLabs Scribe, Deepgram Nova-3 and Gemini 3.5 Transcribe.** No independent leaderboard scores Indian languages yet, so every accuracy number below is vendor-run and labelled with who ran it. Sarvam ranks first for dictation and notes because it is the only one with Indian-language editing built in; on live phone audio, Murf's own test favours Finch.
+
+<CompareTable
+  corner="Rank"
+  label="Speech-to-text for Indian languages, December 2026"
+  caption="Accuracy: Sarvam launch post (Indic DiarBench WER, Sarvam-run) and Murf Finch page (Hindi phone replies, Murf-run), read 9 Dec 2026. Prices: Sarvam, Murf and AssemblyAI pages read 9 Dec 2026; Artificial Analysis batch prices read 8 Dec 2026. Languages as each vendor lists them or as tested; Gemini from its model page (ai.google.dev)."
+  columns={[
+    { name: 'Indian-language evidence' },
+    { name: 'Price per hour' },
+    { name: 'Indian languages', sub: 'listed or tested' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: '1. Sarvam Dictate',
+      sub: 'Sarvam AI · Bengaluru',
+      cells: [
+        { v: '30.9% WER on long Indic audio (Sarvam-run, 1st)', best: true },
+        '$0.33 (₹30), edit included',
+        { v: '22 + English', best: true },
+        'Notes, forms, CRM fields in Hindi and Hinglish',
+      ],
+    },
+    {
+      label: '2. Murf Finch',
+      sub: 'Murf · streaming',
+      cells: [
+        '91.4% on Hindi phone replies (Murf-run, 1st)',
+        { v: '$0.12', best: true },
+        '11 + Indian English, India hosting',
+        'Live voice agents on 8 kHz phone lines',
+      ],
+    },
+    {
+      label: '3. ElevenLabs Scribe',
+      sub: 'ElevenLabs · v2 tested, v3 priced',
+      cells: [
+        '34.1% WER for v2 (Sarvam-run, 2nd)',
+        '$0.20 (v3)',
+        'Tested by Sarvam in 10',
+        'Teams already on ElevenLabs voices',
+      ],
+    },
+    {
+      label: '4. Deepgram Nova-3',
+      sub: 'Deepgram',
+      cells: [
+        '38.3% WER (Sarvam-run); 79.2% (Murf-run)',
+        '$0.26',
+        'Hindi (tested by Murf and Sarvam)',
+        'English-first agents with some Hindi',
+      ],
+    },
+    {
+      label: '5. Gemini 3.5 Transcribe',
+      sub: 'Google',
+      cells: [
+        '42.8% WER (Sarvam-run, last of 4)',
+        '$0.30',
+        '85+ languages listed',
+        'Teams on Gemini needing many languages',
+      ],
+    },
+    {
+      label: 'Ref: AssemblyAI Dictation',
+      sub: 'AssemblyAI',
+      cells: [
+        '15.8% AMEND on Hindi/Marathi/Urdu vs 7.4% (Sarvam-run)',
+        '$0.62, edit included',
+        'Not confirmed for Hindi on pricing page',
+        'English dictation',
+      ],
+    },
+  ]}
+/>
+
+For India-hosted streaming in a voice agent, Murf Finch and Sarvam's own Saaras streaming endpoint are the two to test side by side; our [Sarvam Bulbul and Saaras review](/blog/sarvam-ai-bulbul-saaras-indic-voice-models-review-2026) covers the rest of Sarvam's stack, and the [best STT for Indian accents and Hinglish](/blog/best-stt-models-indian-accents-hinglish-2026) lists the wider field. If you would rather skip a separate speech-to-text step entirely, see the [best voice-to-voice AI models](/blog/best-voice-to-voice-ai-models-2026).
+
+## Who should use Sarvam Dictate, and who should not?
+
+**Use it where a person speaks and someone reads the text straight away; skip it for raw call archives and for the listening side of a live phone agent.**
+
+<LessonCards
+  cards={[
+    {
+      tag: 'Use it',
+      title: 'Sales and field teams',
+      body: 'Visit notes, call summaries and CRM updates spoken in Hindi or Hinglish, with your product and customer names in the vocabulary list.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Use it',
+      title: 'Apps for Indian users',
+      body: 'Voice typing in chat, search, forms and support tickets across 22 languages, billed in rupees.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Test first',
+      title: 'Meeting minutes',
+      body: 'The jobs endpoint takes an hour of audio and Sarvam leads its own long-conversation test, but check speaker turns on your own meetings.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Not this',
+      title: 'Bulk call archives',
+      body: 'For search or QA over thousands of recorded calls, a plain batch model at $0.10–$0.20 an hour is cheaper and the edit is not needed.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+## How do you test it on your own audio?
+
+<Flow
+  label="A one-afternoon test before you build on it"
+  steps={[
+    {
+      title: 'Collect 50 real clips',
+      body: 'Your users or reps, your languages, your noise: Hinglish notes, regional accents, customer names, numbers and SKUs.',
+    },
+    {
+      title: 'Write the ideal text for 10',
+      body: 'A person writes what each speaker meant to type. That is your answer key.',
+    },
+    {
+      title: 'Add your vocabulary',
+      body: 'Load your top 100 product, place and customer names with sounds-like spellings. Run every model with its own keyword feature on.',
+    },
+    {
+      title: 'Run Dictate and one rival',
+      body: 'Same 50 clips through Sarvam Dictate and your current STT plus clean-up prompt. Count edits needed on the 10 keyed clips.',
+    },
+    {
+      title: 'Price both at your volume',
+      body: 'Minutes a month × ₹0.50 against the rival plus its LLM clean-up cost. Switch only if fewer edits and the price both hold.',
+    },
+  ]}
+/>
+
+Before you upload customer audio, check what India's DPDP rules require for recordings; Sarvam's page says "your audio is used only to produce the text". Our [guide to redacting PII in voice recordings](/blog/how-to-redact-pii-voice-ai-recordings-transcripts-2026) covers what to strip first.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings in English, Hindi and other languages, and AI sales roleplay where reps practise calls before they make them. Every session comes back as a transcript with a report scored against your own rubric, so reps and managers read what happened instead of typing notes. The speech models underneath are chosen and managed for you.
+
+## FAQ
+
+<details>
+<summary>What is Sarvam Dictate?</summary>
+
+A dictation API from Sarvam AI, released on November 23, 2026. It transcribes speech in English and 22 Indian languages with Saaras v4 and edits the transcript with a dictation-trained version of Sarvam 105B in the same call, returning clean, punctuated text plus the raw transcript.
+
+</details>
+
+<details>
+<summary>How much does Sarvam Dictate cost?</summary>
+
+₹0.50 per minute of audio, pay as you go, with speech recognition and editing included. Sarvam gives the dollar equivalent as \$0.33 an hour. Enterprise pricing is custom, and the page mentions no free credits.
+
+</details>
+
+<details>
+<summary>Is Sarvam Dictate better than Gemini 3.5 Transcribe?</summary>
+
+On Sarvam's own tests, yes: 8.8% of characters needed editing on Indian-language dictations against 15.5% for Gemini, and 6.6% against 17.0% on Hinglish. Gemini's outputs needed no edit slightly more often on English (41% against 39%). No independent test has compared them yet.
+
+</details>
+
+<details>
+<summary>Does Sarvam Dictate support Hinglish?</summary>
+
+Yes. `mode=codemix` keeps Hindi in Devanagari and English words in Latin letters, and `mode=translit` writes the whole sentence in Latin letters. Sarvam reports 6.6% characters needing edits on 184 Hinglish dictations.
+
+</details>
+
+<details>
+<summary>Can I use Sarvam Dictate for a live voice agent?</summary>
+
+It has a WebSocket endpoint that cleans up text at each pause, which suits live voice typing. For the listening side of a phone agent, where speed on short replies matters more than polished text, test a streaming speech-to-text model such as Saaras streaming or Murf Finch, or a voice-to-voice model.
+
+</details>
+
+<details>
+<summary>What is the difference between Sarvam Dictate and AssemblyAI Dictation?</summary>
+
+Both transcribe and clean up in one call. Sarvam costs ₹0.50 a minute (about \$0.33 an hour) and covers 22 Indian languages; AssemblyAI costs \$0.62 an hour and its pricing page does not confirm Hindi. On Sarvam's test of Hindi, Marathi and Urdu, Sarvam needed 7.4% character edits against AssemblyAI's 15.8%.
+
+</details>

@@ -68,6 +68,10 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026',
+    label: 'New: Sarvam Dictate at ₹0.50/min vs Gemini, AssemblyAI and Murf Finch',
+  },
+  {
     href: '/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026',
     label: 'New: MAI Transcribe 2.5 at $0.10/hour vs Scribe v3 and GPT-Transcribe',
   },
