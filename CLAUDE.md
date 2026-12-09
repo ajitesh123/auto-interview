@@ -68,10 +68,28 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   plus About and the blue "Free mock interview" button. New role hubs and tools go into the right
   group. Removing items or groups still needs Rahul's OK.
 
+## Growth first (Rahul, Dec 9 2026)
+
+- Priority order: growth, then user experience, then "everything a person needs in one place".
+- The plan and the numbers behind it are in docs/research/2026-12-09-growth-plan-50k-impressions.md.
+  Read it every run. Short version: career pages (CV, salary, role) earn clicks 4 to 10 times better
+  than blog posts; resume searches are our biggest winnable pool but we sit on page 2; two queries
+  with 0 clicks inflate impressions and are not real growth.
+- The nightly NEW page can be a blog post, a CV page, a salary page or a role sub-page (about 4
+  nights a week career pages, 3 nights news and voice AI). Never a noun-swap clone.
+
 ## Role pages
 
 - Role hub hero: "Guess the pay" card when pay data exists (components/lessonCards/payBands.ts),
-  then the practice deck.
+  then the path strip, then the practice deck.
+- The path strip (components/roleHub/CrackPath.tsx + crackPath.ts) lists every page we have for the
+  role in the order to use it, with progress saved on the device. A new sub-page joins the path by
+  being added to its data index; never hard-code steps.
+- Case studies: /<role>/case-studies from data/roleCases (types.ts has the rules: our own worked
+  examples, steps in <details>, practice numbers labelled as assumptions, sums must reconcile).
+  Live for aipm; add other roles the same way.
+- Every role should end up with: hub, path, questions, cases, concepts + quiz, tips per round, CV +
+  Word template, cover letter, recommendation letter, salary, one big video, mock interview.
 
 ## Never
 
