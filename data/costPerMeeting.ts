@@ -106,7 +106,7 @@ export const FIELDS: {
 
 export const EXAMPLE: Record<Key, number> = {
   dials: 10000,
-  connect: 10,
+  connect: 50,
   mins: 2,
   meetings: 3,
   rate: DIY,
@@ -119,7 +119,7 @@ export const EXAMPLE: Record<Key, number> = {
 export function sliderRange(key: Key, c: Currency): { min: number; max: number; step: number } {
   const r: Record<Key, [number, number, number]> = {
     dials: [1000, 100000, 1000],
-    connect: [1, 50, 1],
+    connect: [1, 80, 1],
     mins: [0.5, 10, 0.5],
     meetings: [0, 20, 0.5],
     rate: c === 'usd' ? [0.01, 0.3, 0.005] : [1, 25, 0.5],
