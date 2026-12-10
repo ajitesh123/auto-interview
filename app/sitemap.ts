@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { MARKETS as CALLING_MARKETS, CHECKED as CALLING_CHECKED } from '@/data/markets/aiCalling'
 import fs from 'fs'
 import path from 'path'
 import { allBlogs } from 'contentlayer/generated'
@@ -186,6 +187,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'build-resume',
     'ai-calling-roi-calculator',
     'voice-ai-calling',
+    'ai-calling',
     'salary-calculator',
     'cold-call-practice',
     'ai-sales-training',
@@ -258,6 +260,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const roleTipsRoutes = Object.values(ROLE_INTERVIEW_TIPS).map((t) => ({
     url: `${siteUrl}/${t.slug}/interview-tips`,
     lastModified: t.checked,
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
+  }))
+
+  const callingMarketRoutes = CALLING_MARKETS.map((m) => ({
+    url: `${siteUrl}/ai-calling/${m.slug}`,
+    lastModified: CALLING_CHECKED,
     changeFrequency: 'monthly' as const,
     priority: 0.85,
   }))
@@ -340,6 +349,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...roleSalaryRoutes,
     ...roleConceptRoutes,
     ...roleCaseRoutes,
+    ...callingMarketRoutes,
     ...roleTipsRoutes,
     ...roleCoverLetterRoutes,
     ...learnAiRoutes,

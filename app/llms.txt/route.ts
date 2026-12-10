@@ -1,4 +1,8 @@
 import { allBlogs } from 'contentlayer/generated'
+import {
+  MARKETS as CALLING_MARKETS,
+  CHECKED_LABEL as CALLING_CHECKED_LABEL,
+} from '@/data/markets/aiCalling'
 import siteMetadata from '@/data/siteMetadata'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import { ROLE_COVER_LETTERS } from '@/data/roleCoverLetters'
@@ -87,6 +91,10 @@ The Bridge Group's 2025 SDR report puts average SDR ramp at about 3 months. Role
 
 ### What compliance regulations apply to AI calling in the USA and India?
 In the United States, AI outbound calling must comply with the **Telephone Consumer Protection Act (TCPA)**, federal **Do Not Call (DNC)** registry, and **FCC STIR/SHAKEN** caller ID rules. In India, callers must follow **TRAI's TCCCPR** (140 numbers for promotional calls, 1600 for service and transactional calls, DND preferences) and the **Digital Personal Data Protection (DPDP) Act 2023**. Sector rules add more: RBI limits card sales calls to 10 am–7 pm. See ${siteMetadata.siteUrl}/blog/hinglish-sales-roleplay-scripts-india-2026 for the rules by sector.
+
+### What are the AI calling rules in a given country (Gulf, South-East Asia, Latin America, Africa)?
+We keep one sourced page per country, each with the consent rule, any do-not-call register, the languages a voice agent can speak and stated platform prices (checked ${CALLING_CHECKED_LABEL}). All countries compared: ${siteMetadata.siteUrl}/ai-calling
+${CALLING_MARKETS.map((m) => `- AI calling ${m.inName}: ${m.consent}. Register: ${m.register}. ${siteMetadata.siteUrl}/ai-calling/${m.slug}`).join('\n')}
 
 ---
 
