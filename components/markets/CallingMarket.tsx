@@ -736,8 +736,8 @@ export function CallingMarketPage({ m }: { m: Market }) {
 
 /* ------------------------------------------------------------------ hub */
 
-export const HUB_TITLE = `AI calling rules in ${MARKETS.length} growing markets: consent, registers, languages (2026)`
-export const HUB_DESCRIPTION = `Compare AI calling rules in ${MARKETS.length} countries across the Gulf, South-East Asia, Latin America and Africa: consent, do-not-call registers, languages a voice agent can speak, and market size. Checked ${CHECKED_LABEL}.`
+export const HUB_TITLE = `AI calling rules in ${MARKETS.length} countries: consent, do-not-call registers, languages (2026)`
+export const HUB_DESCRIPTION = `Compare AI calling rules in ${MARKETS.length} countries across Europe, the Gulf, Asia, Latin America and Africa: consent, do-not-call registers, languages a voice agent can speak, and market size. Checked ${CHECKED_LABEL}.`
 
 const HUB_FAQS = [
   {
@@ -822,7 +822,7 @@ export function CallingHubPage() {
             </h1>
             <p className="mt-4 max-w-[60ch] text-body-lg leading-relaxed text-fg-2">
               The calling rules, the languages a voice agent can speak, and who ranks on Google, for{' '}
-              {MARKETS.length} fast-growing markets outside the US and India.
+              {MARKETS.length} countries outside the US and India.
             </p>
           </header>
 
