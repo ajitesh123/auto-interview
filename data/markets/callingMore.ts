@@ -6,5 +6,6 @@ import { B2 } from './callingB2'
 import { B3 } from './callingB3'
 import { B4 } from './callingB4'
 import { B5 } from './callingB5'
+import { B6 } from './callingB6'
 
-export const MORE: Market[] = [...B1, ...B2, ...B3, ...B4, ...B5]
+export const MORE: Market[] = [...B1, ...B2, ...B3, ...B4, ...B5, ...B6]
