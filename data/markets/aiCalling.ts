@@ -7,6 +7,8 @@
 //    a recommendation and we make no claim about those companies.
 //  - A new country is a new researched entry, never a copy with the name swapped.
 
+import { MORE } from './callingMore'
+
 export const CHECKED = '2026-12-10'
 export const CHECKED_LABEL = '10 Dec 2026'
 export const DEMO_URL = 'https://cal.com/ajitesh/30min'
@@ -25,6 +27,10 @@ export type Region =
   | 'Latin America'
   | 'Europe and West Asia'
   | 'Africa'
+  | 'Europe'
+  | 'Middle East and North Africa'
+  | 'South Asia'
+  | 'Oceania'
 
 export type Market = {
   slug: string
@@ -64,7 +70,7 @@ const GULF_EXTRA: Lang[] = [
 const GULF_LANG_NOTE =
   'The list says "Arabic" without naming a dialect, so ask for a Gulf Arabic sample call in the demo. Many residents also work in English, Hindi, Malayalam, Bengali, Urdu or Tagalog, which is why they are in the table.'
 
-export const MARKETS: Market[] = [
+const CORE: Market[] = [
   {
     slug: 'saudi-arabia',
     name: 'Saudi Arabia',
@@ -1946,6 +1952,9 @@ export const MARKETS: Market[] = [
   },
 ]
 
+/** Core 17 (first batch) plus the later batches in callingMore.ts. */
+export const MARKETS: Market[] = [...CORE, ...MORE]
+
 export const MARKET_BY_SLUG: Record<string, Market> = Object.fromEntries(
   MARKETS.map((m) => [m.slug, m])
 )
@@ -1955,8 +1964,12 @@ export const REGIONS: Region[] = [
   'South-East Asia',
   'East Asia',
   'Latin America',
+  'Middle East and North Africa',
   'Europe and West Asia',
+  'Europe',
+  'South Asia',
   'Africa',
+  'Oceania',
 ]
 
 export const marketPath = (slug: string) => `/ai-calling/${slug}`
@@ -1989,3 +2002,6 @@ export const OTHER_GUIDES: { label: string; href: string }[] = [
   { label: 'UK and Europe', href: '/blog/best-ai-voice-calling-uk-europe-2026' },
   { label: 'India', href: '/blog/ai-calling-india-dpdp-trai-dlt-compliance-complete-guide-2026' },
 ]
+
+/** True when the country has a register (do-not-call, block list or consent registry) to check. */
+export const hasRegister = (m: Market) => !/^(None|No national)/.test(m.register)

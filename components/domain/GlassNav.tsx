@@ -88,7 +88,7 @@ const GROUPS: Group[] = [
       { href: '/cold-call-practice', label: 'Cold calling practice', note: 'Sales roleplay' },
       { href: '/ai-calling-roi-calculator', label: 'AI calling ROI calculator' },
       { href: '/voice-ai-calling', label: 'Voice AI calling' },
-      { href: '/ai-calling', label: 'AI calling by country', note: '17 markets' },
+      { href: '/ai-calling', label: 'AI calling by country', note: 'Rules and languages' },
       { href: '/ai-sales-training', label: 'AI sales training' },
       { href: 'https://cal.com/ajitesh/30min', label: 'Book a free demo', note: '30 minutes' },
     ],

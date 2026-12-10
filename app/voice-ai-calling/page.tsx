@@ -933,7 +933,7 @@ export default function VoiceAiCallingPage() {
             href="/ai-calling"
             className="block rounded-3xl bg-sun-soft p-6 shadow-lift transition-transform duration-fast hover:-translate-y-0.5 md:p-8"
           >
-            <span className="text-small font-semibold text-sun-ink">New · 17 countries</span>
+            <span className="text-small font-semibold text-sun-ink">New · country by country</span>
             <span className="mt-1 block text-h3 font-bold text-fg">
               AI calling rules by country: the Gulf, South-East Asia, Latin America and Africa →
             </span>

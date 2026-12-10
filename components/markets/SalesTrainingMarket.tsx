@@ -315,7 +315,7 @@ export function SalesCountryStrip({ bare = false }: { bare?: boolean }) {
       <p className="mt-4 text-small text-fg-2">
         Calling customers abroad?{' '}
         <Link href="/ai-calling" className="font-semibold text-signal-strong hover:underline">
-          AI calling rules in 17 countries →
+          AI calling rules, country by country →
         </Link>
       </p>
     </section>

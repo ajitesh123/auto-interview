@@ -30,7 +30,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { 'text/markdown': `${url}/llm.txt` } },
     openGraph: {
       title,
       description,

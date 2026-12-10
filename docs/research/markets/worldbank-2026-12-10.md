@@ -42,3 +42,24 @@ NY.GDP.MKTP.KD.ZG (real GDP growth, %), SP.POP.TOTL (population). Latest year av
 | TUR | Türkiye              | 18,599               | 3.6      | 85.9           |
 | VNM | Viet Nam             | 5,066                | 8.0      | 101.6          |
 | ZAF | South Africa         | 6,598                | 1.1      | 64.7           |
+
+## Second pull (10 Dec 2026, same API, 2025 values)
+
+| ISO | Country            | GDP per person (US$) | Growth % | Population (M) |
+| --- | ------------------ | -------------------- | -------- | -------------- |
+| BEL | Belgium            | 60,750               | 1.0      | 11.9           |
+| CHE | Switzerland        | 114,769              | 1.3      | 9.1            |
+| CRI | Costa Rica         | 19,970               | 4.6      | 5.2            |
+| DOM | Dominican Republic | 11,059               | 2.1      | 11.5           |
+| ECU | Ecuador            | 7,125                | 3.7      | 18.3           |
+| FRA | France             | 48,986               | 0.8      | 68.7           |
+| HUN | Hungary            | 25,908               | 0.5      | 9.5            |
+| ITA | Italy              | 43,309               | 0.5      | 58.9           |
+| JOR | Jordan             | 5,348                | 2.8      | 11.5           |
+| KAZ | Kazakhstan         | 14,692               | 6.5      | 20.8           |
+| PAN | Panama             | 19,790               | 4.4      | 4.6            |
+| PRT | Portugal           | 32,082               | 1.9      | 10.8           |
+| SWE | Sweden             | 63,133               | 1.5      | 10.6           |
+| TZA | Tanzania           | 1,319                | 5.9      | 70.5           |
+| UGA | Uganda             | 1,206                | 6.3      | 51.4           |
+| URY | Uruguay            | 25,216               | 1.8      | 3.4            |

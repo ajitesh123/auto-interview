@@ -95,7 +95,7 @@ In the United States, AI outbound calling must comply with the **Telephone Consu
 
 ### What are the AI calling rules in a given country (Gulf, South-East Asia, Latin America, Africa)?
 We keep one sourced page per country, each with the consent rule, any do-not-call register, the languages a voice agent can speak and stated platform prices (checked ${CALLING_CHECKED_LABEL}). All countries compared: ${siteMetadata.siteUrl}/ai-calling
-${CALLING_MARKETS.map((m) => `- AI calling ${m.inName}: ${m.consent}. Register: ${m.register}. ${siteMetadata.siteUrl}/ai-calling/${m.slug}`).join('\n')}
+${CALLING_MARKETS.map((m) => `- AI calling ${m.inName}: ${m.consent}. Register: ${m.register}. ${siteMetadata.siteUrl}/ai-calling/${m.slug} (plain text: ${siteMetadata.siteUrl}/ai-calling/${m.slug}/llm.txt)`).join('\n')}
 
 ### How does sales training differ by country (quotas, levies, legal duties)?
 One sourced page per country, each built around the local rule that shapes training, plus the languages reps can practise in:

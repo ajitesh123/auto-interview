@@ -114,7 +114,9 @@ function toUrls(files) {
   // Cover letter builder: data/coverLetterBuilder/* -> /cover-letter
   each(/^data\/coverLetterBuilder\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/cover-letter`, t))
   // Notice period calculator: data/noticePeriod/* -> /notice-period-calculator
-  each(/^data\/noticePeriod\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/notice-period-calculator`, t))
+  each(/^data\/noticePeriod\/[a-z0-9-]+\.ts$/, (m, t) =>
+    add(`${ORIGIN}/notice-period-calculator`, t)
+  )
   // What's new log: data/whatsNew.ts -> /whats-new
   each(/^data\/whatsNew\.ts$/, (m, t) => add(`${ORIGIN}/whats-new`, t))
   // Gratuity calculator: data/gratuity/* -> /gratuity-calculator
@@ -130,11 +132,13 @@ function toUrls(files) {
     add(`${ORIGIN}/linkedin-headline-checker`, t)
   )
   // ATS resume file checker: data/atsFileCheck/* -> /ats-resume-checker
-  each(/^data\/atsFileCheck\/[a-zA-Z0-9-]+\.(ts|json)$/, (m, t) => add(`${ORIGIN}/ats-resume-checker`, t))
+  each(/^data\/atsFileCheck\/[a-zA-Z0-9-]+\.(ts|json)$/, (m, t) =>
+    add(`${ORIGIN}/ats-resume-checker`, t)
+  )
   // Country pages: data/markets/aiCalling.ts -> /ai-calling/<slug>,
   // data/markets/salesTraining.ts -> /ai-sales-training/<slug> (slugs read from the file)
-  each(/^data\/markets\/(aiCalling|salesTraining)\.ts$/, (m, t, f) => {
-    const base = m[1] === 'aiCalling' ? 'ai-calling' : 'ai-sales-training'
+  each(/^data\/markets\/(aiCalling|calling[A-Za-z0-9]+|salesTraining)\.ts$/, (m, t, f) => {
+    const base = m[1] === 'salesTraining' ? 'ai-sales-training' : 'ai-calling'
     for (const s of fs.readFileSync(f, 'utf8').matchAll(/^ {4}slug: '([a-z-]+)'/gm))
       add(`${ORIGIN}/${base}/${s[1]}`, t)
   })

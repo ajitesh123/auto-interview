@@ -14,6 +14,7 @@ import {
   OTHER_GUIDES,
   marketPath,
   langSummary,
+  hasRegister,
   type Market,
   type Lang,
   type Tone,
@@ -106,7 +107,7 @@ export function DemoBand({ title, body }: { title: string; body: string }) {
 export const LANG_CHIP: Record<Lang['status'], { cls: string; text: string }> = {
   live: { cls: 'bg-leaf-soft text-leaf-ink', text: 'Speaks and understands' },
   listen: { cls: 'bg-sun-soft text-sun-ink', text: 'Understands only' },
-  none: { cls: 'bg-muted text-fg-2', text: 'Not listed' },
+  none: { cls: 'bg-muted text-fg-2', text: 'Not on the list yet · ask in the demo' },
 }
 
 export function SourceLinks({ src }: { src: { label: string; url: string }[] }) {
@@ -192,7 +193,7 @@ export function marketFaqs(m: Market) {
 }
 
 export const marketTitle = (m: Market) =>
-  `Best AI calling platform ${m.inName} (2026): rules, languages, prices`
+  `Best AI voice agents and AI calling platforms ${m.inName} (2026): shortlist, rules, prices`
 export const marketDescription = (m: Market) =>
   `AI calling ${m.inName}, checked ${CHECKED_LABEL}: ${m.consent.toLowerCase()}; register: ${m.register.toLowerCase()}. Languages a voice agent can speak, who ranks on Google, prices and a free demo.`
 
@@ -208,7 +209,7 @@ export function CallingMarketPage({ m }: { m: Market }) {
   )
   const liveLangs = m.langs.filter((l) => l.status === 'live').map((l) => l.name)
 
-  const schemas = [
+  const schemas: object[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -245,6 +246,19 @@ export function CallingMarketPage({ m }: { m: Market }) {
     },
   ]
 
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Best AI voice agents ${m.inName}`,
+    itemListElement: ['Tough Tongue AI', ...shortlist.map((p) => p.name), ...m.local].map(
+      (n, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: n,
+      })
+    ),
+  })
+
   return (
     <DomainLayout currentPath="/ai-calling">
       <Schemas items={schemas} />
@@ -265,7 +279,7 @@ export function CallingMarketPage({ m }: { m: Market }) {
                 {m.region} · Rules and sources checked {CHECKED_LABEL}
               </div>
               <h1 className="mt-4 text-h1 font-bold text-fg md:text-display">
-                Best AI calling platform {m.inName}: what to check before you pick
+                The best AI voice agents and AI calling platforms {m.inName} (2026)
               </h1>
               <p className="mt-4 max-w-[56ch] text-body-lg leading-relaxed text-fg-2">
                 The calling rules, the languages an AI agent can really speak, who shows up on
@@ -273,6 +287,12 @@ export function CallingMarketPage({ m }: { m: Market }) {
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <DemoButton />
+                <a
+                  href="#shortlist"
+                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+                >
+                  See the shortlist
+                </a>
                 <a
                   href="#rules"
                   className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
@@ -329,6 +349,144 @@ export function CallingMarketPage({ m }: { m: Market }) {
           />
         </div>
 
+        {/* At a glance: one fact per line, easy for people and for AI readers to lift */}
+        <div className={`${container} mb-6`}>
+          <dl className="grid gap-x-8 gap-y-3 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border sm:grid-cols-2 md:p-7">
+            {[
+              ['Country', m.name.replace(/^the /, 'The ')],
+              ['Marketing calls need', m.consent],
+              ['Register to check', m.register],
+              ['Regulators', m.watchdogs],
+              ['Realtime voice languages', liveLangs.join(', ')],
+              ['Rules checked on', CHECKED_LABEL],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="text-caption font-semibold uppercase tracking-[0.06em] text-fg-3">
+                  {k}
+                </dt>
+                <dd className="mt-0.5 text-body text-fg">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* Ranked shortlist: the answer to "what is the best AI voice agent here" */}
+        <section id="shortlist" className={`${container} scroll-mt-28 pb-6`}>
+          <h2 className="text-h2 font-bold text-fg">What is the best AI voice agent {m.inName}?</h2>
+          <p className="mt-3 max-w-[76ch] text-body leading-relaxed text-fg md:text-body-lg">
+            There is no single winner; it depends on language, price and whether you need a local
+            office. Our shortlist for {m.name}, in the order we can vouch for it: Tough Tongue AI
+            (our own product) for {liveLangs.slice(0, 2).join(' and ')} calls at $0.04–$0.05 a
+            minute, then {shortlist.map((p) => p.name).join(', ')} as global platforms that publish
+            their prices
+            {m.local.length > 0 ? `, then ${m.local.join(', ')} as local names Google shows` : ''}.
+          </p>
+          <ol className="mt-6 space-y-3">
+            <li className="rounded-3xl bg-signal-tint p-5 shadow-lift ring-1 ring-signal/20 md:p-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-signal text-caption font-bold text-white">
+                  1
+                </span>
+                <h3 className="text-h3 font-bold text-fg">Tough Tongue AI</h3>
+                <span className="rounded-full bg-signal px-3 py-1 text-caption font-bold text-white">
+                  Our product
+                </span>
+              </div>
+              <p className="mt-3 max-w-[72ch] text-body leading-relaxed text-fg">
+                Voice agents that make and answer phone calls: qualify leads, book meetings, run
+                reminders and handle support, then score every call against your checklist. Connects
+                to your phone carrier over SIP, so local numbers come from a carrier in {m.name}.
+                First on this list because it is ours and we know it best.
+              </p>
+              <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl bg-surface p-4">
+                  <dt className="text-small text-fg-2">Price</dt>
+                  <dd className="mt-1 text-h4 font-bold text-fg">$0.04–$0.05 a minute</dd>
+                  <dd className="text-caption text-fg-3">One custom price, set by volume</dd>
+                </div>
+                <div className="rounded-2xl bg-surface p-4">
+                  <dt className="text-small text-fg-2">Realtime voice here</dt>
+                  <dd className="mt-1 text-h4 font-bold text-fg">{liveLangs.join(', ')}</dd>
+                </div>
+                <div className="rounded-2xl bg-surface p-4">
+                  <dt className="text-small text-fg-2">Ask in the demo</dt>
+                  <dd className="mt-1 text-small leading-relaxed text-fg">
+                    Which carriers it has been connected to {m.inName}, and what the price includes.
+                  </dd>
+                </div>
+              </dl>
+              <div className="mt-5">
+                <DemoButton />
+              </div>
+            </li>
+            {shortlist.map((p, i) => (
+              <li key={p.id} className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-caption font-bold text-fg">
+                    {i + 2}
+                  </span>
+                  <h3 className="text-h4 font-bold text-fg">
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener nofollow"
+                      className="underline decoration-border-strong underline-offset-2 hover:text-signal-strong"
+                    >
+                      {p.name}
+                    </a>
+                  </h3>
+                  <span className="rounded-full bg-muted px-3 py-1 text-caption font-semibold text-fg-2">
+                    Global · price published
+                  </span>
+                </div>
+                <p className="mt-2 text-small leading-relaxed text-fg-2">
+                  <span className="font-semibold text-fg">
+                    Price as stated on its page ({PRICE_CHECKED}):
+                  </span>{' '}
+                  {p.stated}
+                </p>
+              </li>
+            ))}
+            {m.local.map((name, i) => (
+              <li key={name} className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-caption font-bold text-fg">
+                    {i + 2 + shortlist.length}
+                  </span>
+                  <h3 className="text-h4 font-bold text-fg">{name}</h3>
+                  <span className="rounded-full bg-sun-soft px-3 py-1 text-caption font-semibold text-sun-ink">
+                    Local · seen on Google
+                  </span>
+                </div>
+                <p className="mt-2 text-small leading-relaxed text-fg-2">
+                  On Google’s first page {m.inName} for “best AI calling platform” on{' '}
+                  {CHECKED_LABEL}. We have not tested or priced it; ask for a live call in your
+                  language.
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 max-w-[76ch] text-small leading-relaxed text-fg-2">
+            How the list is ordered: our own product first, and labelled; then platforms whose price
+            we could read on their own page; then local vendors we could only name. We have not
+            checked which global platforms offer numbers {m.inName}.{' '}
+            <Link
+              href="/ai-calling-roi-calculator"
+              className="font-semibold text-signal-strong hover:underline"
+            >
+              Work out cost per meeting in the calculator
+            </Link>{' '}
+            or read{' '}
+            <Link
+              href="/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026"
+              className="font-semibold text-signal-strong hover:underline"
+            >
+              what a minute of AI calling really costs
+            </Link>
+            .
+          </p>
+        </section>
+
         {/* The trap */}
         <div className={`${container} mt-4`}>
           <section className="rounded-3xl bg-sun p-6 shadow-lift md:p-8">
@@ -342,7 +500,9 @@ export function CallingMarketPage({ m }: { m: Market }) {
 
         {/* Rules */}
         <section id="rules" className={`${container} scroll-mt-28 pt-14`}>
-          <h2 className="text-h2 font-bold text-fg">The calling rules {m.inName}, one card each</h2>
+          <h2 className="text-h2 font-bold text-fg">
+            Is AI cold calling legal {m.inName}? The rules, one card each
+          </h2>
           <p className="mt-2 max-w-[68ch] text-body text-fg-2">
             Regulators: {m.watchdogs}. Each card links to the page we read. This is a plain-language
             summary, not legal advice.
@@ -368,7 +528,7 @@ export function CallingMarketPage({ m }: { m: Market }) {
         {/* Languages */}
         <section id="languages" className={`${container} scroll-mt-28 pt-14`}>
           <h2 className="text-h2 font-bold text-fg">
-            Which languages can an AI agent speak {m.inName}?
+            Which languages can an AI calling agent speak {m.inName}?
           </h2>
           <p className="mt-2 max-w-[68ch] text-body text-fg-2">
             We checked each language against Tough Tongue AI’s public list. “Understands only” means
@@ -453,150 +613,44 @@ export function CallingMarketPage({ m }: { m: Market }) {
         </section>
 
         {/* Google today */}
-        <section id="google" className={`${container} scroll-mt-28 pt-14`}>
-          <h2 className="text-h2 font-bold text-fg">
-            Who Google shows for “best AI calling platform {m.inName}”
-          </h2>
-          <p className="mt-2 max-w-[70ch] text-body text-fg-2">
-            We searched Google with the country set to {m.name} on {CHECKED_LABEL} and wrote down
-            the first page, ads left out. This is a record of what ranks, not a recommendation; we
-            have not tested these companies.
-          </p>
-          <ol className="mt-5 flex flex-wrap gap-2">
-            {m.seen.map((d, i) => (
-              <li
-                key={d}
-                className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-small text-fg ring-1 ring-border"
-              >
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[11px] font-bold text-fg-2">
-                  {i + 1}
-                </span>
-                {d}
-              </li>
-            ))}
-          </ol>
-          {m.local.length > 0 && (
-            <p className="mt-4 max-w-[70ch] text-body text-fg-2">
-              <span className="font-semibold text-fg">Local names in that list:</span>{' '}
-              {m.local.join(', ')}. If you need a vendor with an office in the country, start your
-              calls there.
+        {m.seen.length > 0 && (
+          <section id="google" className={`${container} scroll-mt-28 pt-14`}>
+            <h2 className="text-h2 font-bold text-fg">
+              Who Google shows for “best AI calling platform {m.inName}”
+            </h2>
+            <p className="mt-2 max-w-[70ch] text-body text-fg-2">
+              We searched Google with the country set to {m.name} on {CHECKED_LABEL} and wrote down
+              the first page, ads left out. This is a record of what ranks, not a recommendation; we
+              have not tested these companies.
             </p>
-          )}
-          <Insight title="What we noticed">
-            Across the 29 countries we searched that day, most first pages were the same handful of
-            vendor pages with the country name swapped in. Very few gave the calling rules, the data
-            law and the language support with sources. Use any “best” list, including this page, as
-            a starting point and ask each vendor for a live call in your language.
-          </Insight>
-        </section>
-
-        {/* Pick + prices */}
-        <section id="prices" className={`${container} scroll-mt-28 pt-14`}>
-          <h2 className="text-h2 font-bold text-fg">A shortlist to start from, with prices</h2>
-          <div className="mt-6 rounded-3xl bg-signal-tint p-6 shadow-lift ring-1 ring-signal/20 md:p-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-signal px-3 py-1 text-caption font-bold text-white">
-                Our product
-              </span>
-              <span className="text-small font-semibold text-fg-2">
-                Listed first because it is ours
-              </span>
-            </div>
-            <h3 className="mt-3 text-h2 font-bold text-fg">Tough Tongue AI</h3>
-            <p className="mt-3 max-w-[70ch] text-body leading-relaxed text-fg">
-              Voice agents that make and answer phone calls: qualify leads, book meetings, run
-              reminders and handle support, then score every call against your own checklist. It
-              connects to your phone carrier over SIP, so local numbers come from a carrier in{' '}
-              {m.name}.
-            </p>
-            <dl className="mt-5 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-surface p-4">
-                <dt className="text-small text-fg-2">Price</dt>
-                <dd className="mt-1 text-h3 font-bold text-fg">$0.04–$0.05 a minute</dd>
-                <dd className="text-caption text-fg-3">One custom price, set by volume</dd>
-              </div>
-              <div className="rounded-2xl bg-surface p-4">
-                <dt className="text-small text-fg-2">Realtime voice here</dt>
-                <dd className="mt-1 text-h4 font-bold text-fg">{liveLangs.join(', ')}</dd>
-              </div>
-              <div className="rounded-2xl bg-surface p-4">
-                <dt className="text-small text-fg-2">Ask in the demo</dt>
-                <dd className="mt-1 text-small leading-relaxed text-fg">
-                  Which carriers it has been connected to {m.inName}, and what the price includes.
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-6">
-              <DemoButton />
-            </div>
-          </div>
-
-          <h3 className="mt-10 text-h3 font-bold text-fg">
-            Global platforms and their stated prices
-          </h3>
-          <p className="mt-2 max-w-[70ch] text-body text-fg-2">
-            Prices exactly as written on each company’s pricing page on {PRICE_CHECKED}. We have not
-            checked which of them offer local numbers or support {m.inName}; ask them.
-          </p>
-          <div
-            role="region"
-            aria-label="Stated prices of global AI calling platforms"
-            className="mt-5 overflow-x-auto rounded-3xl bg-surface shadow-lift ring-1 ring-border"
-          >
-            <table className="w-full min-w-[560px] text-left text-small">
-              <thead className="bg-muted text-fg-2">
-                <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Platform
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Price as stated
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-t border-border bg-signal-tint/50">
-                  <th scope="row" className="px-5 py-3.5 font-semibold text-fg">
-                    Tough Tongue AI <span className="font-normal text-fg-3">(our product)</span>
-                  </th>
-                  <td className="px-5 py-3.5 text-fg">$0.04–$0.05 / min, custom by volume</td>
-                </tr>
-                {shortlist.map((p) => (
-                  <tr key={p.id} className="border-t border-border">
-                    <th scope="row" className="px-5 py-3.5 font-semibold text-fg">
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener nofollow"
-                        className="underline decoration-border-strong underline-offset-2 hover:text-signal-strong"
-                      >
-                        {p.name}
-                      </a>
-                    </th>
-                    <td className="px-5 py-3.5 text-fg-2">{p.stated}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 text-body text-fg-2">
-            Want the full sums?{' '}
-            <Link
-              href="/ai-calling-roi-calculator"
-              className="font-semibold text-signal-strong hover:underline"
-            >
-              Work out cost per meeting in the AI calling calculator
-            </Link>{' '}
-            or read{' '}
-            <Link
-              href="/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026"
-              className="font-semibold text-signal-strong hover:underline"
-            >
-              what a minute of AI calling really costs
-            </Link>
-            .
-          </p>
-        </section>
+            <ol className="mt-5 flex flex-wrap gap-2">
+              {m.seen.map((d, i) => (
+                <li
+                  key={d}
+                  className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-small text-fg ring-1 ring-border"
+                >
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[11px] font-bold text-fg-2">
+                    {i + 1}
+                  </span>
+                  {d}
+                </li>
+              ))}
+            </ol>
+            {m.local.length > 0 && (
+              <p className="mt-4 max-w-[70ch] text-body text-fg-2">
+                <span className="font-semibold text-fg">Local names in that list:</span>{' '}
+                {m.local.join(', ')}. If you need a vendor with an office in the country, start your
+                calls there.
+              </p>
+            )}
+            <Insight title="What we noticed">
+              Across the 29 countries we searched that day, most first pages were the same handful
+              of vendor pages with the country name swapped in. Very few gave the calling rules, the
+              data law and the language support with sources. Use any “best” list, including this
+              page, as a starting point and ask each vendor for a live call in your language.
+            </Insight>
+          </section>
+        )}
 
         {/* FAQ */}
         <section id="faq" className={`${container} scroll-mt-28 pt-14`}>
@@ -688,7 +742,11 @@ export const HUB_DESCRIPTION = `Compare AI calling rules in ${MARKETS.length} co
 const HUB_FAQS = [
   {
     q: 'Which of these countries have a do-not-call register?',
-    a: 'Vietnam has a national Do-Not-Call Register. Hong Kong has three registers (fax, short messages, pre-recorded telephone messages). Mexico has REPEP and, for finance, REUS. Colombia has the Registro de Números Excluidos. Brazil has Não Me Perturbe for telecom operators and banks. Nigeria has the Do-Not-Disturb service on short code 2442. Turkey works in reverse with İYS, a national registry of consent. We did not find a public register in the Gulf states, Malaysia, Indonesia, the Philippines, Thailand or Kenya on 10 Dec 2026.',
+    a: `These have a register, block list or consent registry to check: ${MARKETS.filter(
+      hasRegister
+    )
+      .map((m) => `${m.name.replace(/^the /, 'the ')} (${m.register})`)
+      .join('; ')}. For the rest we did not find a public register on ${CHECKED_LABEL}.`,
   },
   {
     q: 'Where are the calling rules most specific?',
@@ -755,7 +813,9 @@ export function CallingHubPage() {
           <header className="mt-8 max-w-[820px]">
             <div className="flex items-center gap-3 text-small font-semibold text-signal-strong">
               <Wave className="text-signal" />
-              {MARKETS.length} countries · 6 regions · Checked {CHECKED_LABEL}
+              {MARKETS.length} countries ·{' '}
+              {REGIONS.filter((r) => MARKETS.some((m) => m.region === r)).length} regions · Checked{' '}
+              {CHECKED_LABEL}
             </div>
             <h1 className="mt-4 text-h1 font-bold text-fg md:text-display">
               AI calling, country by country: pick yours
@@ -813,9 +873,10 @@ export function CallingHubPage() {
             <p className="speakable-direct-answer mt-2 max-w-[80ch] text-body leading-relaxed text-fg md:text-body-lg">
               None of the {MARKETS.length} countries we checked bans AI voice calls in the sources
               we read. What they regulate is marketing without consent. Most ask for consent before
-              a marketing call; seven run a register you must check first; Vietnam and Colombia also
-              fix the hours you may call. So AI calling works best everywhere on people who asked to
-              hear from you: enquiries, customers, bookings and reminders.
+              a marketing call; {MARKETS.filter(hasRegister).length} run a register you must check
+              first; some, such as Vietnam and Colombia, also fix the hours you may call. So AI
+              calling works best everywhere on people who asked to hear from you: enquiries,
+              customers, bookings and reminders.
             </p>
           </div>
         </div>
@@ -823,7 +884,7 @@ export function CallingHubPage() {
         <div className={`${container} pt-6`}>
           <Figure
             label={`Income per person · ${MARKETS.length} markets · 2025`}
-            title="Qatar and Hong Kong are small and rich; Indonesia, Nigeria and Brazil are large and growing"
+            title="Income per person, from the richest market on the list to the poorest"
             sub="GDP per person in US dollars. Hover or open the table for population and growth. Each bar links to that country’s page."
             source={[{ label: 'World Bank Open Data', url: WB_URL }]}
             updated="Dec 2026"
@@ -913,7 +974,7 @@ export function CallingHubPage() {
             {[
               {
                 t: 'World Bank numbers',
-                b: 'Income per person, growth and population for 37 candidate markets, from the World Bank’s open data.',
+                b: 'Income per person, growth and population for more than 50 candidate markets, from the World Bank’s open data.',
               },
               {
                 t: 'Google, country by country',
@@ -934,9 +995,9 @@ export function CallingHubPage() {
             ))}
           </ol>
           <Insight title="What we found on Google">
-            In most of these countries the first page is the same few vendor pages with the country
-            name swapped in. Real, sourced guidance on the rules is rare. That gap is why these
-            pages exist.
+            In most of the countries we searched the first page is the same few vendor pages with
+            the country name swapped in. Real, sourced guidance on the rules is rare. That gap is
+            why these pages exist.
           </Insight>
         </section>
 
