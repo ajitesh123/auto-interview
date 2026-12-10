@@ -200,7 +200,7 @@ export const LOCAL: Record<string, LocalBlock> = {
     label: 'Portuguese',
     terms: [
       'ligações com ia',
-      'robô de ligação',
+      'agente de voz com ia',
       'agente virtual de voz',
       'ia de voz brasil',
       'atendente virtual',
