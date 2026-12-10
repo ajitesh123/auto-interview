@@ -87,22 +87,33 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
 ## Country pages (Rahul, Dec 10 2026: "tap almost all the markets")
 
 - Two sets, both data-driven: AI calling at /ai-calling and /ai-calling/<country>
-  (data/markets/aiCalling.ts, components/markets/CallingMarket.tsx) and sales training at
-  /ai-sales-training/<country> (data/markets/salesTraining.ts, SalesTrainingMarket.tsx).
-  Live on Dec 10: 17 calling countries, 6 sales training countries. Sitemap, llms.txt and the
-  cross-links build themselves from the data files.
-- A country gets a page only after its own research is saved in docs/research/markets/: the
-  calling rules or the local training rule, each with a source link; the languages checked against
-  Tough Tongue AI's public supported-languages page (say plainly when a language is "understands
-  only" or not listed); what Google shows for that country that day. Never a name-swap copy.
-- The call to action on these pages is the free demo (https://cal.com/ajitesh/30min), top, middle
-  and end. Tough Tongue AI is listed first and marked "our product"; price is the one custom price.
-- Queue (research first, then add): Chile, Egypt, New Zealand, Ireland, Netherlands, Poland,
-  Bangladesh, Ghana, Argentina, Peru for calling; Vietnam, Thailand, Turkey, Nigeria, Kenya,
-  Colombia and the other Gulf states for sales training. Skip markets whose main language has no
-  realtime voice and no English business use (Hebrew, Darija, Urdu for now).
-- Recheck every country's rules each quarter and whenever the news radar shows a change; bump
-  CHECKED in the data file only after rereading the sources.
+  (data/markets/aiCalling.ts for the first 17, data/markets/callingB1.ts to callingB8.ts for the
+  rest, joined in callingMore.ts; template components/markets/CallingMarket.tsx) and sales training
+  at /ai-sales-training/<country> (data/markets/salesTraining.ts, SalesTrainingMarket.tsx).
+  Live on Dec 10: 50 calling countries, 6 sales training countries. Sitemap, llms.txt, the
+  plain-text twin at /ai-calling/<country>/llm.txt and the cross-links build from the data files.
+- Research first. docs/research/markets/keywords-and-ai-search-2026-12-10.md has what people type
+  ("AI voice agent", "AI calling agent", "in <language>", "price", "is cold calling legal in"),
+  what Brave returns, and what gets cited by AI assistants (ranked lists with one reason per name,
+  fresh pages, sourced facts). Every country page therefore has: a ranked shortlist near the top
+  (Tough Tongue AI first and marked "our product", then global platforms with the price on their own
+  page, then local vendors Google shows, named but not rated), question headings, an at-a-glance
+  list, sourced rule cards, a language table, FAQ, and the demo button top, middle and end.
+- A country gets a page only after its own rules are read from a regulator or law-firm page and
+  linked. Never a name-swap copy. Where the sources are thin (Costa Rica, Dominican Republic,
+  Bangladesh), the page says so instead of padding.
+- Languages (Rahul, Dec 10): do not hold a country back because of language. Show the status from
+  Tough Tongue AI's public list honestly ("speaks and understands", "understands only", "not on the
+  list yet: ask in the demo"). Never claim a language that is not on the list.
+- The call to action is the free demo (https://cal.com/ajitesh/30min). Price is the one custom price.
+- Next: a new batch file per four or five countries. Candidates not done yet: Austria, Czechia,
+  Greece, Romania, Denmark, Norway, Finland, Taiwan, Cambodia, Nepal, Ethiopia, Rwanda, Senegal,
+  Côte d'Ivoire, Guatemala, Paraguay, Bolivia, Uzbekistan, Azerbaijan, Iraq, Algeria, Tunisia.
+  Sales training next: Vietnam, Thailand, Turkey, Nigeria, Kenya, Colombia, the other Gulf states
+  (each needs its own sourced local training rule first).
+- Not yet researched: what ChatGPT and Perplexity answer per country, Bing results, LinkedIn gaps.
+- Recheck each country's rules every quarter and when the news radar shows a change (AI assistants
+  favour fresh pages); bump CHECKED only after rereading the sources.
 
 ## Role pages
 
