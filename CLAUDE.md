@@ -117,6 +117,11 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   text may only restate facts already sourced on the English page. A new country gets its callingLocal
   entry in the same commit. Thai, Vietnamese, Hebrew, Hungarian, Bengali, Japanese, Korean, Chinese, Arabic
   and Turkish blocks still need a native reader before they grow into full local-language pages.
+- Shortlist order (Rahul, Dec 10: the names after ours must be the ones relevant in that country):
+  Tough Tongue AI first and labelled, then up to five names Google shows in that country
+  (`local` plus data/markets/callingSeen.ts, which records the local-language search each name
+  appeared for; named, never rated or priced by us), then the global platforms with stated prices.
+  A new country needs its own first-page search and a callingSeen entry before it ships.
 - Never put population, income or growth sentences in `answer` or rule text either.
 - Next: a new batch file per four or five countries. Candidates not done yet: Austria, Czechia,
   Greece, Romania, Denmark, Norway, Finland, Taiwan, Cambodia, Nepal, Ethiopia, Rwanda, Senegal,
