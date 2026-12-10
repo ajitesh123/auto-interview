@@ -224,3 +224,28 @@ no country-specific suggestion at all. Demand there is for chatbots and WhatsApp
 
 Opened one search without an account: it answered "Sign up and repeat your request". Needs Rahul to
 sign in inside the browser pane before any Perplexity or ChatGPT answers can be read.
+
+## What AI assistants answer (10 Dec 2026, 22:20 IST, signed in by Rahul)
+
+| Assistant            | Question                                               | Who it named                                                                                                                                              | Where it took it from                                                                        |
+| -------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Perplexity           | best AI voice agent for calls in Saudi Arabia          | Velents Agent (agent.sa), ZIWO, Sarj AI, Voho (SAR 749 a month with a Saudi number), Blutec Echo ($0.12 a minute), Synthesys, Vapi / Retell AI            | Vendors' own "best in Saudi Arabia" pages. It warned that most lists are written by vendors. |
+| Perplexity           | mejor agente de voz con IA para llamadas en México     | Kosmo, Voztro (price in MXN, +52 number), Vokey, Callbeat, Dapta, Kleva (collections)                                                                     | kosmo.com.mx list, voztro, dapta, kleva: all Spanish pages.                                  |
+| Perplexity           | best AI calling platform in Indonesia rules and price  | Blutec Echo ($0.12 a minute), ThinnestAI (from $0.04), Vapi, Retell AI, Bland AI, Sobot, Autocalls.ai, JooVoice                                           | echo.blutec.ai and thinnest country pages with price tables; it cited Law 27 of 2022.        |
+| Perplexity           | is AI cold calling legal in Peru                       | No vendors. Correct answer (banned without consent on the consumer's own initiative; Law 32323; Indecopi)                                                 | nodinlegal, DLA Piper.                                                                       |
+| ChatGPT (web search) | best AI voice agent for business calls in Saudi Arabia | Sarj AI (Najdi, Hijazi, Gulf), ZIWO ($0.25 a minute), Maqsam, Nabrah AI (from SAR 45 a month), Ehlan.ai (SAR 0.90 a minute; STC, Mobily, Zain), Retell AI | Each vendor's own site, plus sdaia.gov.sa for the rules.                                     |
+
+Tough Tongue AI and autointerviewai.com were named in none of the five. Our pages went live today, so
+that is expected; this is the baseline to compare against in two to four weeks.
+
+What gets a vendor named:
+
+1. A "best for" line the assistant can copy into its table.
+2. One hard, checkable detail: price per minute or month in local currency, named dialects, hosting
+   inside the country, a local number range, named carriers.
+3. A page in the language of the question.
+4. For rules questions: the article number and the regulator, as law firms write it. Our rule cards
+   already do this.
+
+What we cannot say yet and competitors do (needs Rahul): dialects, in-country hosting, carriers
+connected, a local-currency price.

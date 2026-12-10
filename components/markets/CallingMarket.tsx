@@ -399,7 +399,10 @@ export function CallingMarketPage({ m }: { m: Market }) {
                   Our product
                 </span>
               </div>
-              <p className="mt-3 max-w-[72ch] text-body leading-relaxed text-fg">
+              <p className="mt-3 max-w-[72ch] text-body font-semibold leading-relaxed text-fg">
+                Best for: teams that want one per-minute price and to keep their own phone carrier.
+              </p>
+              <p className="mt-2 max-w-[72ch] text-body leading-relaxed text-fg">
                 Voice agents that make and answer phone calls: qualify leads, book meetings, run
                 reminders and handle support, then score every call against your checklist. Connects
                 to your phone carrier over SIP, so local numbers come from a carrier in {m.name}.

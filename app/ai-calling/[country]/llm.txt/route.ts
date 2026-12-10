@@ -55,7 +55,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ country
     ]),
     '',
     `## Best AI voice agents ${m.inName}: shortlist`,
-    `1. Tough Tongue AI (our product; listed first for that reason). Voice agents that make and answer calls, connect to your carrier over SIP. Price: $0.04–$0.05 a minute, custom by volume. Free demo: ${DEMO_URL}`,
+    `1. Tough Tongue AI (our product; listed first for that reason). Best for: teams that want one per-minute price and to keep their own phone carrier. Voice agents that make and answer calls, connect to your carrier over SIP. Price: $0.04–$0.05 a minute, custom by volume. Free demo: ${DEMO_URL}`,
     ...locals.map(
       (l, i) =>
         `${i + 2}. ${l.name} (seen on Google's first page ${m.inName} for "${l.q}" on ${CHECKED_LABEL}; not tested or priced by us)`

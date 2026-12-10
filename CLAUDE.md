@@ -128,7 +128,14 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   Côte d'Ivoire, Guatemala, Paraguay, Bolivia, Uzbekistan, Azerbaijan, Iraq, Algeria, Tunisia.
   Sales training next: Vietnam, Thailand, Turkey, Nigeria, Kenya, Colombia, the other Gulf states
   (each needs its own sourced local training rule first).
-- Not yet researched: what ChatGPT and Perplexity answer per country, Bing results, LinkedIn gaps.
+- AI assistants (Dec 10, first sample: Perplexity x4, ChatGPT x1, Bing x5; log in
+  docs/research/markets/keywords-by-country-2026-12-10.md): they answer "best" questions with a table
+  of vendor, "best for", and one hard detail (price per minute or month, named dialects, in-country
+  hosting, local number, carriers), taken from vendors' own pages and dated local-language lists.
+  "Is it legal" questions cite law-firm pages. We were cited in none. So every vendor card needs a
+  "best for" line and a hard detail, and the big-language countries need full local-language pages
+  with list titles ("Mejores agentes de voz con IA en México (2026): comparativa y precios").
+- Not yet researched: ChatGPT and Perplexity for the other countries, LinkedIn gaps.
 - Recheck each country's rules every quarter and when the news radar shows a change (AI assistants
   favour fresh pages); bump CHECKED only after rereading the sources.
 
