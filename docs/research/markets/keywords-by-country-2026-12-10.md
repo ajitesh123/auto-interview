@@ -189,3 +189,38 @@ telconet.ec, ring.cr, gixai.do, datakorex.com, teclab.pt, moranai.co.tz). The na
 data/markets/callingSeen.ts with the search they appeared for. Dominican Republic and Ireland vendors
 quote monthly prices on the results page (3,263 DOP a month; from EUR 149 a month).
 Total local Google first pages read today: 52.
+
+## Bing first pages (10 Dec 2026, 22:10 IST)
+
+Bing matters twice: its own users, and it is the index ChatGPT and Copilot search. Read by opening the
+results page with the country code set (background requests returned empty pages, so only five were read).
+
+| Country      | Search                            | Bing page one                                                                                                                                                                                                         |
+| ------------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Saudi Arabia | best ai voice agent saudi arabia  | voho.ai (2026 buyer's guide, also in Arabic), synthesys.app (5 compared), vaami.ai (Najdi and Hejazi), technologyreviews.net, mafhoom.sa, dayl.ai, sarj.ai (6 compared for Saudi dialects), voiceinfra.ai, humain.com |
+| UAE          | best ai voice agent uae           | lumay.ai, frejun.com (top 9), vyzr.ai, haptik.ai, voiceinfra.ai, findanyagent.ae (12 best), thenorthlineai.com (Khaleeji Arabic)                                                                                      |
+| Mexico       | mejor agente de voz con ia méxico | kosmo.com.mx (5 mejores, con precios), cloudtalk.io (11 mejores), contexta.com.mx, rework.com (14 plataformas), uniamos.com, speechify.com, voztro.com                                                                |
+| France       | meilleur agent vocal ia france    | meilleur-agent-vocal.fr, cloudtalk.io (11 classés), sylen.ai (comparatif 2026), agent-vocal-ia.fr (top 15 testées), ainora.lt, lesmakers.fr (10 meilleurs), lebigdata.fr                                              |
+| Nigeria      | best ai voice agent nigeria       | liners.com (43 best), edesy.in (English, Yoruba and Igbo), voicebip.ng, producthunt.com, yarngpt.ai, musskart.com, equalyz.ai                                                                                         |
+
+What it means:
+
+- On Bing, every "best" search is won by a dated comparison list in the local language with a number in
+  the title ("5 mejores ... 2026, con precios", "comparatif 2026", "6 compared"). Our pages have the
+  list but an English title, so they cannot win the Spanish, French or Arabic versions of the search.
+- Next build: full local-language pages with that title shape, Spanish first ("Mejores agentes de voz
+  con IA en México (2026): comparativa, reglas y precios"), then French, Arabic, Portuguese, German.
+- Saudi and UAE lists compete on dialect (Najdi, Hejazi, Khaleeji). Our list only says "Arabic".
+
+## Google suggestions for the six generic-term markets (22:05 IST)
+
+Nigeria, Kenya, Ghana, Uganda, Tanzania and Sri Lanka, eight seed searches each with the country set.
+Nigeria: "chatbot in nigeria", plus "yoruba ai voice" and "pidgin ai voice". Kenya: "chatbot kenya",
+"chatbot companies in kenya", "swahili ai voice over". Sri Lanka: "whatsapp ai chatbot sri lanka",
+"chatbot sri lanka", "ai companies in sri lanka", "ai sinhala voice over". Ghana, Uganda, Tanzania:
+no country-specific suggestion at all. Demand there is for chatbots and WhatsApp, not voice agents yet.
+
+## Perplexity
+
+Opened one search without an account: it answered "Sign up and repeat your request". Needs Rahul to
+sign in inside the browser pane before any Perplexity or ChatGPT answers can be read.

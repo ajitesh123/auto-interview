@@ -61,13 +61,6 @@ const ar = (h2: string, text: string, extra: string[] = []): LocalBlock => ({
   cta: 'احجز عرضًا تجريبيًا مجانيًا',
 })
 
-const EN_RECEPTION = [
-  'ai receptionist',
-  'ai call answering service',
-  'ai voice agents',
-  'ai phone answering',
-]
-
 export const LOCAL: Record<string, LocalBlock> = {
   'saudi-arabia': ar(
     'وكيل صوتي بالذكاء الاصطناعي في السعودية: الأنظمة واللغات والأسعار',
@@ -420,7 +413,8 @@ export const LOCAL: Record<string, LocalBlock> = {
     a: 'Tough Tongue AI (আমাদের পণ্য) ব্যবহারের পরিমাণ অনুযায়ী প্রতি মিনিটে ০.০৪ থেকে ০.০৫ ডলারের একটিই মূল্য নেয়: মাসে ১,০০০ মিনিটে ৪০ থেকে ৫০ ডলার।',
     cta: 'বিনামূল্যে ডেমো বুক করুন',
   },
-  // English-speaking markets: the search terms only.
+  // English-speaking markets: the search terms only. Ghana, Uganda and Tanzania have no entry:
+  // Google suggested no country-specific searches there on 10 Dec 2026, so the block is not shown.
   malaysia: {
     lang: 'en',
     label: 'English',
@@ -471,10 +465,24 @@ export const LOCAL: Record<string, LocalBlock> = {
       'voice agent nz',
     ],
   },
-  nigeria: { lang: 'en', label: 'English', terms: EN_RECEPTION },
-  kenya: { lang: 'en', label: 'English', terms: EN_RECEPTION },
-  ghana: { lang: 'en', label: 'English', terms: EN_RECEPTION },
-  uganda: { lang: 'en', label: 'English', terms: EN_RECEPTION },
-  tanzania: { lang: 'en', label: 'English', terms: EN_RECEPTION },
-  'sri-lanka': { lang: 'en', label: 'English', terms: EN_RECEPTION },
+  nigeria: {
+    lang: 'en',
+    label: 'English',
+    terms: ['chatbot in nigeria', 'yoruba ai voice', 'pidgin ai voice'],
+  },
+  kenya: {
+    lang: 'en',
+    label: 'English',
+    terms: ['chatbot kenya', 'chatbot companies in kenya', 'swahili ai voice over'],
+  },
+  'sri-lanka': {
+    lang: 'en',
+    label: 'English',
+    terms: [
+      'whatsapp ai chatbot sri lanka',
+      'chatbot sri lanka',
+      'ai companies in sri lanka',
+      'ai sinhala voice over',
+    ],
+  },
 }
