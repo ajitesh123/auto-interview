@@ -109,6 +109,15 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
 - Income per person, growth and population are OUR filter for choosing countries (Rahul, Dec 10).
   They stay in docs/research/markets/ and the data files; never show them on the pages. A visitor
   wants rules, languages, vendors and price for their own country.
+- Local language (Dec 10, from docs/research/markets/keywords-by-country-2026-12-10.md): people search
+  in their own language with local words (voicebot, callbot, agente de voz, agent vocal,
+  KI-Telefonassistent, AI 콜센터, ボイスボット), often about answering calls and price. Every country page has
+  a "How people search" block from data/markets/callingLocal.ts: real Google suggestions as `terms`, and
+  for non-English markets a short summary, price answer and demo button in the local language. The local
+  text may only restate facts already sourced on the English page. A new country gets its callingLocal
+  entry in the same commit. Thai, Vietnamese, Hebrew, Hungarian, Bengali, Japanese, Korean, Chinese, Arabic
+  and Turkish blocks still need a native reader before they grow into full local-language pages.
+- Never put population, income or growth sentences in `answer` or rule text either.
 - Next: a new batch file per four or five countries. Candidates not done yet: Austria, Czechia,
   Greece, Romania, Denmark, Norway, Finland, Taiwan, Cambodia, Nepal, Ethiopia, Rwanda, Senegal,
   Côte d'Ivoire, Guatemala, Paraguay, Bolivia, Uzbekistan, Azerbaijan, Iraq, Algeria, Tunisia.
