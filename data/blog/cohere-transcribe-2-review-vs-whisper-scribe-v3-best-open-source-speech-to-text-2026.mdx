@@ -1,0 +1,402 @@
+---
+title: 'Cohere Transcribe 2 Review: Best Open-Source Speech-to-Text?'
+date: '2026-12-10'
+lastmod: '2026-12-10'
+tags:
+  - 'Cohere Transcribe'
+  - 'Speech to Text'
+  - 'STT'
+  - 'Open Source AI'
+  - 'Voice AI'
+draft: false
+summary: "Cohere Transcribe 2 is a free, Apache 2.0 speech-to-text model (2B, plus a 450M Nano) released Dec 7, 2026. What changed, Cohere's own scores against Whisper, Scribe v3 and MAI Transcribe 2.5, the top 5 open-weight STT models on the independent leaderboard, what it costs to self-host, and why it is not for Hindi or live calls."
+images: []
+authors: ['default']
+keywords: 'cohere transcribe 2, cohere transcribe 2.0, cohere transcribe 2 nano, cohere transcribe vs whisper, best open source speech to text model, best open source asr 2026, open weight speech to text, self hosted speech to text, whisper alternative, cohere transcribe hindi, open asr leaderboard'
+canonicalUrl: 'https://www.autointerviewai.com/blog/cohere-transcribe-2-review-vs-whisper-scribe-v3-best-open-source-speech-to-text-2026'
+layout: 'PostLayout'
+---
+
+**Cohere Transcribe 2 is an open-weight speech-to-text model that Cohere released on December 7, 2026, under the Apache 2.0 licence, so anyone can download it, run it on their own GPU and use it commercially for free.** It comes in two sizes, 2 billion parameters and a 450-million-parameter Nano that Cohere says can run on consumer devices, and adds word timestamps and automatic language detection. On Cohere's own tests it makes fewer English errors than Whisper large-v3, ElevenLabs Scribe v3 and Microsoft MAI Transcribe 2.5. Two limits matter for voice-agent builders: it covers 14 languages with no Hindi or other Indian language, and it transcribes files, not live calls.
+
+_Published 10 Dec 2026. Cohere's facts come from its [model card on Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) and [API documentation](https://docs.cohere.com/docs/transcribe), read that day, with launch coverage from [TechCrunch](https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/) and [MarkTechPost](https://marktechpost.com/2026/12/09/cohere-transcribe-2-0-open-speech-recognition-model). Independent scores come from the [Artificial Analysis speech-to-text leaderboard](https://artificialanalysis.ai/speech-to-text/non-streaming), read 10 Dec 2026, which has not tested Transcribe 2 yet. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **What:** Cohere Transcribe 2 (2B) and Transcribe 2 Nano (450M), open weights, Apache 2.0, released 7 Dec 2026.
+- **New since March:** word-level timestamps, automatic language detection, a "clean" mode that drops fillers, and far fewer made-up words on silence.
+- **Accuracy (Cohere's own run):** 4.39% average English word error rate on seven Open ASR Leaderboard sets, against 4.81% for MAI Transcribe 2.5, 5.38% for Scribe v3 and 7.84% for Whisper large-v3.
+- **Independent check:** none yet. Artificial Analysis still lists only the March model (4.57%), fifth among open-weight models by company.
+- **Languages:** 14: English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Mandarin, Japanese, Korean, Vietnamese and Arabic. No Hindi.
+- **Speed:** 4,310 times real time on one H100 GPU with vLLM (Cohere), so 1,000 hours of audio take about 14 minutes.
+- **Price:** free to download; Cohere's API has a free rate-limited trial and no published per-hour price.
+- **Not built in:** live streaming, speaker labels, custom vocabulary.
+
+</KeyFacts>
+
+<LessonCards
+  label="Cohere Transcribe 2 in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'A free transcription model you can host',
+      body: 'Download the weights, run them on your own GPU or laptop, keep every recording inside your network. Commercial use allowed.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Why it matters',
+      title: 'Open models closing the gap',
+      body: "On Cohere's English tests it beats Whisper by a wide margin and edges the paid APIs from ElevenLabs and Microsoft. Independent tests still put closed APIs ahead.",
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: '14 languages, files only',
+      body: 'No Hindi or Indian languages, no live streaming, no speaker labels. And no independent score yet.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Test it where privacy decides',
+      body: 'Call recordings, meeting archives and dictation in its 14 languages, where sending audio to a vendor is the problem.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What is Cohere Transcribe 2?
+
+**An automatic speech recognition model from Cohere, the Canadian AI company, that turns recorded speech into text with word timestamps.** It is the second version of the Cohere Transcribe model first released in March 2026; an Arabic-focused version followed in July ([TechCrunch](https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/)).
+
+Per the [model card](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), it is a Conformer-style audio encoder with a small Transformer decoder, trained from scratch. You can get it in four ways:
+
+<LessonCards
+  numbered
+  label="Where to run it"
+  cards={[
+    {
+      title: 'Download the weights',
+      body: 'Hugging Face hosts both sizes under Apache 2.0, with a demo Space. Free for commercial use.',
+      tone: 'white',
+    },
+    {
+      title: 'Serve it with vLLM',
+      body: 'Cohere ships a vLLM build with an OpenAI-compatible /v1/audio/transcriptions endpoint, so existing Whisper code needs little change.',
+      tone: 'white',
+    },
+    {
+      title: "Call Cohere's API",
+      body: 'Model IDs cohere-transcribe-2.0 and cohere-transcribe-2.0-nano. Free trial key with rate limits; files up to 25 MB.',
+      tone: 'white',
+    },
+    {
+      title: 'Dedicated Model Vault',
+      body: 'An isolated deployment billed per GPU hour, with no rate limits, for teams that want Cohere to run it.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+## What changed from the March model?
+
+**Timestamps, language detection, a clean-text mode and a big drop in invented text on silence; Cohere also reports about 26% fewer English errors.** The parameter count stays at 2 billion.
+
+<CompareTable
+  corner="Spec"
+  label="Cohere Transcribe 2 against its predecessor"
+  caption="Cohere model card and API documentation, read 10 Dec 2026. All scores are Cohere's own runs. Word error rate (WER): lower is better. HushBench: share of silent or non-speech clips where the model wrote any text."
+  columns={[
+    { name: 'Transcribe (03-2026)' },
+    { name: 'Transcribe 2' },
+    { name: 'Transcribe 2 Nano' },
+  ]}
+  rows={[
+    { label: 'Parameters', cells: ['2B', '2B', { v: '450M', best: true }] },
+    {
+      label: 'Word timestamps',
+      cells: ['No', { v: 'Yes', best: true }, { v: 'Yes', best: true }],
+    },
+    {
+      label: 'Auto language detection',
+      cells: ['No', { v: 'Yes', best: true }, { v: 'Yes', best: true }],
+    },
+    {
+      label: 'English WER, 9 Open ASR sets',
+      sub: "Cohere's run",
+      cells: ['6.72%', { v: '4.97%', best: true }, '5.77%'],
+    },
+    {
+      label: 'Far-field speech WER',
+      sub: "Cohere's run",
+      cells: ['15.03%', { v: '8.13%', best: true }, '12.95%'],
+    },
+    {
+      label: 'Text written on silence',
+      sub: 'HushBench',
+      cells: ['48.71%', { v: '0.00%', best: true }, '0.61%'],
+    },
+    {
+      label: 'Speed on one H100',
+      sub: 'times real time, vLLM',
+      cells: ['2,735x', '4,310x', { v: '8,120x', best: true }],
+    },
+  ]}
+/>
+
+The silence result is the one call-centre teams will feel. Speech models can write a sentence when a caller is on hold or the line is quiet. Cohere reports that the March model wrote text on almost half of its silent test clips and Transcribe 2 on none. The 26% figure is our arithmetic on Cohere's numbers: (6.72 − 4.97) ÷ 6.72.
+
+## How accurate is it against Whisper, Scribe v3 and MAI Transcribe 2.5?
+
+**On Cohere's English tests it leads; on Cohere's own 14-language test it comes third, behind MAI Transcribe 2.5 and Scribe v3.** Every number in this section was measured by Cohere, not by an independent lab, and TechCrunch notes the claims were not independently verified.
+
+<Figure
+  label="Average English word error rate, 7 public Open ASR Leaderboard sets · lower is better"
+  title="On Cohere's own English test, Transcribe 2 makes the fewest errors and Whisper large-v3 makes almost twice as many"
+  source={[
+    {
+      label: 'Cohere: cohere-transcribe-2.0 model card',
+      url: 'https://huggingface.co/CohereLabs/cohere-transcribe-2.0',
+    },
+    {
+      label: 'AI TLDR: Cohere Transcribe 2 release summary',
+      url: 'https://ai-tldr.dev/releases/cohere-transcribe-2/',
+    },
+  ]}
+  updated="Model card results dated 4 Dec 2026; read 10 Dec 2026"
+  note="Cohere ran all four models. The Open ASR Leaderboard sets are public benchmark English, not phone calls. Nano scores 5.22% on the same sets."
+  table={{
+    head: ['Model', 'Average English WER (7 sets)', 'Licence'],
+    rows: [
+      ['Cohere Transcribe 2', '4.39%', 'Open, Apache 2.0'],
+      ['Microsoft MAI Transcribe 2.5', '4.81%', 'Closed API'],
+      ['ElevenLabs Scribe v3', '5.38%', 'Closed API'],
+      ['OpenAI Whisper large-v3', '7.84%', 'Open, MIT'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 2 }}
+    rows={[
+      { label: 'Cohere Transcribe 2 (open)', value: 4.39, highlight: true },
+      { label: 'MAI Transcribe 2.5 (closed)', value: 4.81 },
+      { label: 'ElevenLabs Scribe v3 (closed)', value: 5.38 },
+      { label: 'Whisper large-v3 (open)', value: 7.84 },
+    ]}
+  />
+</Figure>
+
+Two more of Cohere's comparisons, reported by [MarkTechPost](https://marktechpost.com/2026/12/09/cohere-transcribe-2-0-open-speech-recognition-model):
+
+<CompareTable
+  corner="Test"
+  label="Where it wins and where it does not (Cohere's runs)"
+  caption="Word error rate, lower is better. CHiME-6 is noisy dinner-party audio. FLEURS is read speech in 14 languages (character error rate for Chinese, Japanese and Korean). Sources: Cohere model card via AI TLDR and MarkTechPost, read 10 Dec 2026."
+  columns={[
+    { name: 'Transcribe 2' },
+    { name: 'Scribe v3' },
+    { name: 'Whisper large-v3' },
+    { name: 'MAI Transcribe 2.5' },
+  ]}
+  rows={[
+    {
+      label: 'Noisy room (CHiME-6)',
+      cells: [{ v: '13.26%', best: true }, '21.50%', '20.29%', 'not given'],
+    },
+    {
+      label: '14 languages (FLEURS)',
+      cells: ['2.99%', '2.74%', '5.31%', { v: '2.38%', best: true }],
+    },
+  ]}
+/>
+
+So the honest summary: a strong English and noisy-audio model, good but not leading across languages, and the most accurate open model on Cohere's tests. Its weakest published number is speech that switches language mid-sentence (21.16% on CS-FLEURS, per MarkTechPost), which matters for anyone who hears Hinglish or Arabic-English mixing.
+
+<Insight title="Why wait for the independent score">
+
+Cohere's own table puts its March model at 6.72% on the Open ASR sets. On the independent Artificial Analysis test (half voice-agent audio, a quarter each European Parliament speeches and earnings calls), it scores 4.57%, behind open models from Salesforce, Mistral, NVIDIA and OpenAI. Vendor tests pick the sets; independent tests do not. Treat Transcribe 2's lead as likely but unconfirmed until Artificial Analysis lists it.
+
+</Insight>
+
+## The 5 most accurate open-weight speech-to-text models, ranked
+
+**On the independent Artificial Analysis English test, read 10 Dec 2026, the most accurate open-weight models, one per company, are Salesforce SOV-Transcribe-1, Mistral Voxtral Small, NVIDIA Nemotron 3.5 Transcribe, OpenAI Whisper large-v3 and Cohere Transcribe (March 2026).** Transcribe 2 is not on the board yet; if Cohere's own gains hold up, it moves up this list.
+
+<Figure
+  label="AA-WER, independent English test, open-weight models · lower is better"
+  title="Salesforce's SOV-Transcribe-1 is the most accurate open-weight model measured so far; Cohere's March model is fifth at 4.57%"
+  source={[
+    {
+      label: 'Artificial Analysis: speech-to-text leaderboard (non-streaming)',
+      url: 'https://artificialanalysis.ai/speech-to-text/non-streaming',
+    },
+  ]}
+  updated="Read 10 Dec 2026"
+  note="One model per company. SOV-Transcribe-1, Voxtral Small and Nemotron 3.5 Transcribe scores are from the leaderboard's own FAQ list of top open-weight models (its DeepInfra-hosted Nemotron row shows 3.42%). Whisper large-v3: best hosted row (fal.ai). Other NVIDIA open models score 4.27% (Canary Qwen 2.5B) and 4.55% (Parakeet TDT 0.6B V3). The BenchLM mirror also lists Thinking Machines' Inkling at 3.47% as open weights; it was not on Artificial Analysis's page when we read it. Cohere Transcribe 2 had not been tested."
+  table={{
+    head: ['Rank', 'Model', 'Company', 'AA-WER (English)'],
+    rows: [
+      ['1', 'SOV-Transcribe-1', 'Salesforce', '2.28%'],
+      ['2', 'Voxtral Small', 'Mistral', '2.77%'],
+      ['3', 'Nemotron 3.5 Transcribe', 'NVIDIA', '2.81%'],
+      ['4', 'Whisper large-v3', 'OpenAI', '4.07%'],
+      ['5', 'Cohere Transcribe (03-2026)', 'Cohere', '4.57%'],
+      ['–', 'Cohere Transcribe 2', 'Cohere', 'not yet tested'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 2 }}
+    rows={[
+      { label: '1. SOV-Transcribe-1', value: 2.28 },
+      { label: '2. Voxtral Small', value: 2.77 },
+      { label: '3. Nemotron 3.5 Transcribe', value: 2.81 },
+      { label: '4. Whisper large-v3', value: 4.07 },
+      { label: '5. Cohere Transcribe (March)', value: 4.57, highlight: true },
+    ]}
+  />
+</Figure>
+
+For context, the best closed APIs on the same test score 1.73% (Alibaba Fun-Realtime-ASR-preview) and 1.95% (MAI Transcribe 2.5 and Scribe v3); see our [MAI Transcribe 2.5 review](/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026) for prices. Salesforce's open speech work is covered in our [SOV-Omni-1-Mini review](/blog/salesforce-sov-omni-1-mini-review-open-weight-voice-agent-models-2026).
+
+<QuickCheck
+  q="Your team handles Hindi and Hinglish sales calls in India and wants to transcribe them on its own servers. Is Cohere Transcribe 2 the right model?"
+  options={[
+    'Yes: it is open, free and the most accurate open model',
+    'No: Hindi is not one of its 14 languages, so look at a model that lists Indian languages',
+    'Yes, if you switch on automatic language detection',
+  ]}
+  answer={1}
+  why="Cohere lists 14 languages: English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Mandarin, Japanese, Korean, Vietnamese and Arabic. Language detection only chooses among those. For Hindi, look at MAI Transcribe 2.5 or Sarvam, which list Indian languages (see our reviews of both)."
+/>
+
+## What does it cost to run?
+
+**The model is free; you pay for the GPU or for Cohere's API, and Cohere has not published a per-hour API price.** Its documentation offers a free, rate-limited trial key and per-GPU-hour pricing for a dedicated Model Vault, with no dollar figures on the page ([Cohere docs](https://docs.cohere.com/docs/transcribe), read 10 Dec 2026).
+
+<StatRow
+  stats={[
+    { label: 'Licence', value: 'Apache 2.0', sub: 'free, commercial use' },
+    { label: 'Sizes', value: '2B / 450M', sub: 'Transcribe 2 / Nano' },
+    { label: '1,000 audio hours', value: '≈ 14 min', sub: 'on one H100 (Cohere speed)' },
+    { label: 'Languages', value: '14', sub: 'no Indian languages' },
+  ]}
+/>
+
+The self-hosting arithmetic, from Cohere's stated speed of 4,310 times real time on one H100 with vLLM: 1,000 hours is 3.6 million seconds of audio, divided by 4,310 gives about 835 seconds, or 14 minutes of GPU time. Nano at 8,120 times real time takes about 7.4 minutes. Word timestamps cut speed by about 8% for the 2B model. Real costs add what the benchmark leaves out: splitting audio, queueing, storage and an engineer to keep it running.
+
+If you would rather not host it, MarkTechPost reports the model on OpenRouter at \$0.000025 a second, which works out to \$0.09 an audio hour (Nano: about \$0.03). We could not open the OpenRouter page to confirm, so check it before you budget. For comparison, Artificial Analysis lists MAI Transcribe 2.5 at about \$0.10 an audio hour and Scribe v3 at about \$0.20 (\$1.67 and \$3.33 per 1,000 minutes).
+
+## Who should use it, and who should not?
+
+**Use it where audio must stay on your own machines and the speech is in its 14 languages; skip it for live calls, Indian languages, or when you need speaker labels out of the box.**
+
+<LessonCards
+  cards={[
+    {
+      tag: 'Good fit',
+      title: 'Private call and meeting archives',
+      body: 'Banks, health and legal teams in Europe, the Gulf (Arabic is supported), Japan or Korea that cannot send recordings to a vendor.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Good fit',
+      title: 'Dictation and on-device apps',
+      body: 'Cohere says Nano runs on consumer devices; TechCrunch names clean mode for dictation apps like Superwhisper.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Test first',
+      title: 'Meeting notes with several speakers',
+      body: 'No speaker labels: add a separate diarization model and check who-said-what on your busiest calls.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Not this model',
+      title: 'Live voice agents and Hindi calls',
+      body: 'No native streaming and no Indian languages. Use a streaming STT or a voice-to-voice model instead.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+For live agents, our [best STT models for voice agents](/blog/best-stt-speech-to-text-models-voice-agents-2026) ranks the streaming options. For Indian languages, start with [the best STT models for Indian accents and Hinglish](/blog/best-stt-models-indian-accents-hinglish-2026) and the [Sarvam Dictate review](/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026). If privacy is why you are looking at open models, [can you run AI calling locally](/blog/can-you-run-ai-calling-locally-privacy-speech-models-2026) covers the rest of the stack.
+
+## How do you test it on your own recordings?
+
+<Flow
+  label="A one-afternoon test before you switch"
+  steps={[
+    {
+      title: 'Pick 50 real files',
+      body: 'Your hardest audio: noisy lines, long silences or hold music, product and customer names, two languages in one call.',
+    },
+    {
+      title: 'Write the answer for 10',
+      body: 'A person transcribes 10 carefully. That is your answer key for word error rate.',
+    },
+    {
+      title: 'Run the free demo or a trial key',
+      body: "Hugging Face's demo Space or Cohere's free API key for a first look; vLLM on one GPU for the real test.",
+    },
+    {
+      title: 'Run your current model too',
+      body: 'Same files, same settings. Count word errors on the 10, and invented lines on silent stretches across all 50.',
+    },
+    {
+      title: 'Price it both ways',
+      body: 'Your GPU hours to self-host against your current per-hour API bill. Switch only if accuracy holds on your audio.',
+    },
+  ]}
+/>
+
+Pass the language explicitly for clips under 4 seconds: Cohere's model card says automatic detection only matches a set language on clips of 4 seconds or more. Word timestamps were checked only for English, French and Dutch.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. Every session is transcribed and scored against your own rubric, with strengths, weaknesses and a transcript in the report. The speech models underneath are chosen and managed for you, so when an open model like Cohere Transcribe 2 arrives, testing it on real calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is Cohere Transcribe 2?</summary>
+
+An open-weight speech-to-text model from Cohere, released on December 7, 2026, under the Apache 2.0 licence. It comes in a 2-billion-parameter version and a 450-million-parameter Nano, transcribes 14 languages with word timestamps and automatic language detection, and can be downloaded from Hugging Face or used through Cohere's API.
+
+</details>
+
+<details>
+<summary>Is Cohere Transcribe 2 free?</summary>
+
+The model weights are free, including for commercial use, under Apache 2.0; you pay only for the computer that runs it. Cohere's API has a free, rate-limited trial key. Cohere has not published a per-hour API price, and its dedicated Model Vault is billed per GPU hour.
+
+</details>
+
+<details>
+<summary>Is Cohere Transcribe 2 better than Whisper?</summary>
+
+On Cohere's own tests, yes: 4.39% average English word error rate against 7.84% for Whisper large-v3, and 13.26% against 20.29% in a noisy room. It covers 14 languages against Whisper's 99, so Whisper still wins on language range. No independent test of Transcribe 2 was published by 10 Dec 2026.
+
+</details>
+
+<details>
+<summary>Does Cohere Transcribe 2 support Hindi?</summary>
+
+No. Its 14 languages are English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Mandarin, Japanese, Korean, Vietnamese and Arabic. For Hindi and other Indian languages, look at models that list them, such as MAI Transcribe 2.5 or Sarvam's models.
+
+</details>
+
+<details>
+<summary>Can Cohere Transcribe 2 be used for a real-time voice agent?</summary>
+
+Not natively. Cohere's model card says it has no native streaming; its vLLM build can transcribe short segments split at pauses over WebSockets, which is not the same as word-by-word streaming. Live voice agents are better served by a streaming speech-to-text model or a voice-to-voice model.
+
+</details>
+
+<details>
+<summary>What is the best open-source speech-to-text model in December 2026?</summary>
+
+On the independent Artificial Analysis English test (read 10 Dec 2026), Salesforce SOV-Transcribe-1 leads open-weight models at 2.28%, followed by Mistral Voxtral Small (2.77%) and NVIDIA Nemotron 3.5 Transcribe (2.81%). Cohere says Transcribe 2 is the most accurate open model on Hugging Face's Open ASR Leaderboard (third overall, behind two commercial APIs), but it had not been independently tested yet.
+
+</details>

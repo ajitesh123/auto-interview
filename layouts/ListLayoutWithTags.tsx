@@ -68,6 +68,10 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/cohere-transcribe-2-review-vs-whisper-scribe-v3-best-open-source-speech-to-text-2026',
+    label: 'New: Cohere Transcribe 2, free open-source speech-to-text, vs Whisper and Scribe v3',
+  },
+  {
     href: '/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026',
     label: 'New: Sarvam Dictate at ₹0.50/min vs Gemini, AssemblyAI and Murf Finch',
   },
