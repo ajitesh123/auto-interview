@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { SALES_MARKETS } from '@/data/markets/salesTraining'
 import { MARKETS as CALLING_MARKETS, CHECKED as CALLING_CHECKED } from '@/data/markets/aiCalling'
 import fs from 'fs'
 import path from 'path'
@@ -271,6 +272,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
+  const salesMarketRoutes = SALES_MARKETS.map((m) => ({
+    url: `${siteUrl}/ai-sales-training/${m.slug}`,
+    lastModified: CALLING_CHECKED,
+    changeFrequency: 'monthly' as const,
+    priority: 0.85,
+  }))
+
   const roleCaseRoutes = Object.values(ROLE_CASES).map((c) => ({
     url: `${siteUrl}/${c.slug}/case-studies`,
     lastModified: c.lastUpdated,
@@ -350,6 +358,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...roleConceptRoutes,
     ...roleCaseRoutes,
     ...callingMarketRoutes,
+    ...salesMarketRoutes,
     ...roleTipsRoutes,
     ...roleCoverLetterRoutes,
     ...learnAiRoutes,

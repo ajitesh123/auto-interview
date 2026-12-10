@@ -928,6 +928,22 @@ export default function VoiceAiCallingPage() {
           </Section>
         </div>
 
+        <div className={container}>
+          <Link
+            href="/ai-calling"
+            className="block rounded-3xl bg-sun-soft p-6 shadow-lift transition-transform duration-fast hover:-translate-y-0.5 md:p-8"
+          >
+            <span className="text-small font-semibold text-sun-ink">New · 17 countries</span>
+            <span className="mt-1 block text-h3 font-bold text-fg">
+              AI calling rules by country: the Gulf, South-East Asia, Latin America and Africa →
+            </span>
+            <span className="mt-2 block max-w-[70ch] text-body text-fg-2">
+              Consent, do-not-call registers and the languages a voice agent can speak, with a
+              source for every line.
+            </span>
+          </Link>
+        </div>
+
         {/* ---------- Closing CTA (light card, no ink band) ---------- */}
         <section className="py-14 md:py-20">
           <div className={container}>

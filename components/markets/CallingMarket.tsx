@@ -23,9 +23,9 @@ import { PLATFORMS, CHECKED as PRICE_CHECKED } from '@/data/aiCallPrice'
 // /ai-calling (hub) and /ai-calling/<country>. Server components; every word is in the HTML.
 // Each country page is built from its own researched entry in data/markets/aiCalling.ts.
 
-const SITE = 'https://www.autointerviewai.com'
-const container = 'mx-auto w-full max-w-[1100px] px-5 md:px-8'
-const TONE: Record<Tone, string> = {
+export const SITE = 'https://www.autointerviewai.com'
+export const container = 'mx-auto w-full max-w-[1100px] px-5 md:px-8'
+export const TONE: Record<Tone, string> = {
   sun: 'bg-sun-soft',
   blue: 'bg-signal-tint',
   leaf: 'bg-leaf-soft',
@@ -34,7 +34,7 @@ const TONE: Record<Tone, string> = {
 const SHORTLIST = ['retell', 'vapi', 'bland', 'synthflow', 'elevenlabs']
 const usd = (n: number) => '$' + n.toLocaleString('en-US')
 
-function Schemas({ items }: { items: object[] }) {
+export function Schemas({ items }: { items: object[] }) {
   return (
     <>
       {items.map((s, i) => (
@@ -48,7 +48,7 @@ function Schemas({ items }: { items: object[] }) {
   )
 }
 
-function DemoButton({ children = 'Schedule a free demo' }: { children?: ReactNode }) {
+export function DemoButton({ children = 'Schedule a free demo' }: { children?: ReactNode }) {
   return (
     <a
       href={DEMO_URL}
@@ -63,7 +63,7 @@ function DemoButton({ children = 'Schedule a free demo' }: { children?: ReactNod
 }
 
 /** Five bars that move like a voice. Decorative. */
-function Wave({ className = '' }: { className?: string }) {
+export function Wave({ className = '' }: { className?: string }) {
   return (
     <span aria-hidden="true" className={`mk-wave ${className}`}>
       <span />
@@ -75,7 +75,7 @@ function Wave({ className = '' }: { className?: string }) {
   )
 }
 
-function DemoBand({ title, body }: { title: string; body: string }) {
+export function DemoBand({ title, body }: { title: string; body: string }) {
   return (
     <section className="rounded-3xl bg-fg p-7 text-bg shadow-lift md:p-10">
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -102,13 +102,13 @@ function DemoBand({ title, body }: { title: string; body: string }) {
   )
 }
 
-const LANG_CHIP: Record<Lang['status'], { cls: string; text: string }> = {
+export const LANG_CHIP: Record<Lang['status'], { cls: string; text: string }> = {
   live: { cls: 'bg-leaf-soft text-leaf-ink', text: 'Speaks and understands' },
   listen: { cls: 'bg-sun-soft text-sun-ink', text: 'Understands only' },
   none: { cls: 'bg-muted text-fg-2', text: 'Not listed' },
 }
 
-function SourceLinks({ src }: { src: { label: string; url: string }[] }) {
+export function SourceLinks({ src }: { src: { label: string; url: string }[] }) {
   return (
     <p className="mt-4 text-caption leading-relaxed text-fg-3">
       Source:{' '}
@@ -129,7 +129,7 @@ function SourceLinks({ src }: { src: { label: string; url: string }[] }) {
   )
 }
 
-function Crumbs({ trail }: { trail: { label: string; href?: string }[] }) {
+export function Crumbs({ trail }: { trail: { label: string; href?: string }[] }) {
   return (
     <nav
       aria-label="Breadcrumb"
@@ -151,7 +151,7 @@ function Crumbs({ trail }: { trail: { label: string; href?: string }[] }) {
   )
 }
 
-function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
+export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <div className="space-y-2.5">
       {faqs.map((f, i) => (

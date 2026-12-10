@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
+import { SalesCountryStrip } from '@/components/markets/SalesTrainingMarket'
 import CostPerMeeting from '@/components/voiceAi/CostPerMeeting'
 import { Figure, SegmentBar, RangeList, StatRow, RAMP } from '@/components/viz'
 import {
@@ -766,6 +767,8 @@ export default function AISalesTrainingDirectoryPage() {
             ))}
           </div>
         </Section>
+
+        <SalesCountryStrip bare />
 
         {/* ---------- Close: one route to our product, light, on tokens ---------- */}
         <section className="mb-16 rounded-2xl border border-border bg-surface p-6 md:p-10">
