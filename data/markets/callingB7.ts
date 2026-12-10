@@ -306,7 +306,7 @@ export const B7: Market[] = [
     growth: 6.5,
     pop: 20.8,
     answer:
-      'Yes, with consent, and under rules that tightened twice in 2026. On 25 August 2026 the main amendments to Kazakhstan’s personal data law took effect: automated processing now has its own consent and objection requirements, a public register of data processors was created, fines went up, and data a person has posted publicly is no longer treated as free to use. Separately, new telecom rules bring caller labelling for calls made by companies. The economy grew 6.5% in 2025. Russian is in Tough Tongue AI’s realtime list; Kazakh is not yet.',
+      'Yes, with consent, and under rules that tightened twice in 2026. On 25 August 2026 the main amendments to Kazakhstan’s personal data law took effect: automated processing now has its own consent and objection requirements, a public register of data processors was created, fines went up, and data a person has posted publicly is no longer treated as free to use. Separately, new telecom rules bring caller labelling for calls made by companies. Russian is in Tough Tongue AI’s realtime list; Kazakh is not yet.',
     trap: {
       title: 'A number found online is not consent',
       body: 'Since August 2026, the fact that someone published their phone number does not count as consent to collect it or call it. Scraped lead lists lost their legal footing.',

@@ -20,6 +20,7 @@ import {
 } from '@/data/markets/aiCalling'
 import { PLATFORMS, CHECKED as PRICE_CHECKED } from '@/data/aiCallPrice'
 import { SALES_MARKET_BY_SLUG } from '@/data/markets/salesTraining'
+import { LOCAL } from '@/data/markets/callingLocal'
 
 // /ai-calling (hub) and /ai-calling/<country>. Server components; every word is in the HTML.
 // Each country page is built from its own researched entry in data/markets/aiCalling.ts.
@@ -184,8 +185,12 @@ export function marketFaqs(m: Market) {
       a: `${langSummary(m)} This is from Tough Tongue AI’s public supported-languages page, read on ${CHECKED_LABEL}.`,
     },
     {
+      q: `Can an AI agent answer calls, like an AI receptionist, ${m.inName}?`,
+      a: `Yes. Answering calls that people make to you is not telemarketing, so the consent rules for marketing calls do not apply to it; the data protection rules on this page still cover what you record and store. An AI receptionist can answer every call, book appointments and pass urgent calls to a person.`,
+    },
+    {
       q: `How much does AI calling cost ${m.inName}?`,
-      a: `Tough Tongue AI (our product) quotes one custom price of $0.04 to $0.05 a minute, depending on volume. Phone-line charges for ${m.name} numbers depend on your carrier, so ask what is included in the demo. Other platforms publish prices on their own pages; the ones we list were read on ${PRICE_CHECKED}.`,
+      a: `Tough Tongue AI (our product) quotes one custom price of $0.04 to $0.05 a minute, depending on volume. As a worked example, 1,000 minutes a month comes to $40 to $50. Phone-line charges for ${m.name} numbers depend on your carrier, so ask what is included in the demo. Other platforms publish prices on their own pages; the ones we list were read on ${PRICE_CHECKED}.`,
     },
   ]
 }
@@ -206,6 +211,7 @@ export function CallingMarketPage({ m }: { m: Market }) {
     (p): p is NonNullable<typeof p> => Boolean(p)
   )
   const liveLangs = m.langs.filter((l) => l.status === 'live').map((l) => l.name)
+  const local = LOCAL[m.slug]
 
   const schemas: object[] = [
     {
@@ -548,6 +554,54 @@ export function CallingMarketPage({ m }: { m: Market }) {
           </div>
           <Insight title="What this means for you">{m.langNote}</Insight>
         </section>
+
+        {/* How people here search, and the page in their language */}
+        {local && (
+          <section id="local" className={`${container} scroll-mt-28 pt-14`}>
+            <h2 className="text-h2 font-bold text-fg">How people search for this {m.inName}</h2>
+            <p className="mt-2 max-w-[70ch] text-body text-fg-2">
+              These are searches Google suggested with its country set to {m.name} on{' '}
+              {CHECKED_LABEL}
+              {local.lang === 'en' ? '.' : `, in ${local.label} and English.`}
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {local.terms.map((t) => (
+                <li
+                  key={t}
+                  className="rounded-full bg-sun-soft px-3.5 py-2 text-small font-medium text-fg"
+                  lang={/^[ -~]+$/.test(t) && local.lang !== 'en' ? undefined : local.lang}
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+            {local.h2 && local.text && (
+              <div
+                lang={local.lang}
+                dir={local.dir}
+                className="mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-8"
+              >
+                <h3 className="text-h3 font-bold leading-snug text-fg">{local.h2}</h3>
+                <p className="mt-3 max-w-[72ch] text-body leading-relaxed text-fg md:text-body-lg">
+                  {local.text}
+                </p>
+                {local.q && local.a && (
+                  <>
+                    <h4 className="mt-5 text-h4 font-bold text-fg">{local.q}</h4>
+                    <p className="mt-2 max-w-[72ch] text-body leading-relaxed text-fg-2">
+                      {local.a}
+                    </p>
+                  </>
+                )}
+                {local.cta && (
+                  <div className="mt-5">
+                    <DemoButton>{local.cta}</DemoButton>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        )}
 
         <div className={`${container} pt-10`}>
           <DemoBand

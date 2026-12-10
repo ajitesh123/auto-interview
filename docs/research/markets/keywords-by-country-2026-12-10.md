@@ -1,0 +1,152 @@
+# Keywords by country, in the local language (Google autocomplete, 10 Dec 2026)
+
+Method: Google's suggestion service queried with each country's `gl` code and local `hl` language,
+from Rahul's browser. For each country: three English seeds ("ai voice agent <country>", "ai calling
+<country>", "ai call center <country>") and four or five seeds in the local language. A suggestion
+only appears when enough people type it, so an empty result means low volume.
+
+## Middle East and North Africa
+
+- **Arabic, all Gulf states**: people type وكيل ذكاء اصطناعي صوتي (AI voice agent), برنامج مكالمات الذكاء
+  الاصطناعي (AI calling program), تسجيل مكالمات الذكاء الاصطناعي (AI call recording). English
+  "ai voice agent <country>" returns nothing for Qatar, Kuwait, Bahrain and Oman: demand there is
+  typed in Arabic and as "ذكاء اصطناعي <country>" (AI + country), "شركات ذكاء اصطناعي في قطر/الكويت"
+  (AI companies in Qatar/Kuwait).
+- **Saudi Arabia**: كول سنتر سحابي السعودية (cloud call centre Saudi), كول سنتر في السعودية, "voice ai
+  saudi arabia", "call center companies in saudi arabia", "cold calling in saudi arabia".
+- **Egypt**: "ai call center egypt", "ai call center arabic", "cold calling companies in egypt",
+  "telemarketing companies in egypt", شركات تلي سيلز في مصر (telesales companies in Egypt), صوت ذكاء
+  اصطناعي مصري (Egyptian AI voice). Egypt searches as an outsourcing market: companies, jobs.
+- **Jordan**: ذكاء اصطناعي الاردن, كول سنتر الأردن; thin.
+- **Israel (Hebrew)**: real, specific demand: בוט קולי לעסקים (voice bot for businesses), בוט קולי
+  בעברית (voice bot in Hebrew), סוכן קולי ai לעסקים בישראל (AI voice agent for businesses in Israel),
+  שירות לקוחות בינה מלאכותית (AI customer service). The buyer's first question is "in Hebrew?".
+- **Morocco (French)**: "agent vocal ia prospection", "agent vocal ia immobilier", "agent vocal ia
+  medical", "agent vocal ia restaurant", "agent vocal ia gratuit", "cold calling maroc".
+
+## Spanish (Mexico, Colombia, Chile, Argentina, Peru, Ecuador, Costa Rica, Spain)
+
+- English "ai voice agent <country>" returns nothing in every Latin American country. The demand
+  is typed in Spanish and is NOT country-qualified. The same suggestions show in every country:
+  "agente de voz ia gratis", "crear agente de voz ia", "agente ia para responder llamadas",
+  "contestar llamadas con inteligencia artificial", "como hacer llamadas con inteligencia
+  artificial", "se pueden hacer llamadas con inteligencia artificial", "inteligencia artificial
+  para hacer llamadas telefonicas", "crear call center con ia", "bot de llamadas (gratis, spam,
+  whatsapp)".
+- Two things stand out: people ask about ANSWERING calls with AI as much as making them, and they
+  ask whether it can be done at all ("se pueden hacer…").
+- "call center <country>" is a jobs search everywhere (trabajo, desde casa, remoto). Not our buyer.
+- Spain adds "ai voice agent spanish", "ai voice sales agent", "voz ia española".
+- Conclusion: our English pages do not match what Spanish speakers type. We need Spanish pages
+  that answer the question-style searches, with the country rules inside.
+
+## Portuguese (Brazil, Portugal)
+
+- "ligações com ia", "ligações com inteligência artificial", "robô de ligação", "robô ligação
+  telefônica", "agente virtual de voz", "assistente de voz ia", "ia de voz brasil", "voz
+  brasileira ia", "atendente virtual". Portugal: "ia voz portuguesa", "ia voz português".
+- Same conclusion: Portuguese page needed; say "voz brasileira" explicitly.
+
+## Asia and Turkey
+
+- **Malaysia** (English, country-qualified): "best ai voice agent malaysia", "ai call agent
+  malaysia", "ai call center malaysia", "voice ai malaysia". Malay seeds return nothing relevant.
+- **Indonesia**: "telepon ai indonesia", "ai call center indonesia", "telemarketing ai agent";
+  "ai voice over bahasa indonesia" (voice-over, a different need).
+- **Philippines**: "ai philippines call center", "ai call center agent software / demo / voice /
+  practice", "ai voice filipino accent", "voice ai tagalog", "ai takes over philippines back office
+  jobs". The BPO industry itself is the searcher.
+- **Vietnam**: "callbot là gì", "voicebot là gì" (what is a callbot/voicebot), "ai gọi điện tự động"
+  (AI automatic calling), "trợ lý ảo trả lời điện thoại" (virtual assistant answers the phone);
+  local brands in suggestions: "callbot viettel", "voicebot fpt".
+- **Thailand**: "ai โทรหาลูกค้า" (AI calls customers), "คอลเซ็นเตอร์ ai", "voicebot botnoi"; also
+  "แก๊งคอลเซ็นเตอร์ ai" (call-centre scam gangs using AI): trust is the first objection.
+- **Hong Kong**: "ai 客服 香港" (AI customer service Hong Kong), "voicebot for call center".
+- **Japan**: "ai コールセンター 導入 事例" (AI call centre case studies), "ボイスボットとは", "ボイスボット
+  チャットボット 違い" (voicebot vs chatbot), "ai 架電 サービス" (AI outbound calling service), "ai 電話
+  自動応答" (AI phone auto-answer).
+- **South Korea**: "ai 콜센터 솔루션 / 구축 / 사례" (solution / build / cases), "ai 콜봇 서비스", "ai 전화
+  상담원" (AI phone agent).
+- **Turkey**: "yapay zeka çağrı merkezi asistanı", "yapay zeka destekli çağrı merkezi", "sesli
+  karşılama botu" (voice greeting bot).
+- **Kazakhstan (Russian)**: "голосовой робот создать", "ии оператор колл центра", "ии-ассистент для
+  колл центра", "внедрение ии в колл центр".
+- Pattern: outside English, the words are "voicebot", "callbot" and "AI call centre", not "AI
+  voice agent". Japan and Korea want case studies and "what is" explainers.
+
+## Europe
+
+- **France**: "agent vocal ia" + prospection / immobilier / medical / restaurant / gratuit;
+  "standard téléphonique ia", "accueil téléphonique ia"; and the law itself: "démarchage
+  téléphonique interdiction 2026", "loi démarchage téléphonique 2026", "… 2026 horaire". Our France
+  page answers exactly this, but in English.
+- **Switzerland (German)**: "ki telefonassistent schweiz", "ki telefonassistent schweizerdeutsch",
+  "… kosten", "… arztpraxis"; "voicebot anbieter"; also fear searches: "ki anrufe betrug/fake".
+- **Poland**: "voicebot cena" (price), "voicebot co to" (what is it), "asystent głosowy ai po
+  polsku", "bot dzwoniący na numer".
+- **Italy**: "voicebot cos'è", "assistente telefonico ai gratis", "call center con intelligenza
+  artificiale". **Netherlands**: "ai telefoniste", "ai voice agent nederland", "ai laten bellen".
+  **Sweden**: "ai telefonist", "ai receptionist sverige". **Hungary**: "hangalapú ai asszisztens".
+- **Ireland**: "ai voice agents ireland", "ai dental receptionist ireland", "ai call answering
+  service". **New Zealand**: "ai receptionist new zealand", "ai medical receptionist nz", "ai phone
+  answering service nz". In small English-speaking markets the word is "receptionist".
+
+## South Asia and Africa
+
+- **Pakistan**: "ai calling agent in pakistan", "ai voice calling agent", "urdu voice ai".
+- **Bangladesh**: "ai call assistant bangladesh", "ai voice agent bangla", "বাংলা ভয়েস ai".
+- **Nigeria, Kenya**: almost nothing country-specific; "voice ai africa", "ai voice african
+  accent", "ai voice swahili". Low search demand today.
+
+## What this changes
+
+1. Local-language pages, not only English: Spanish, Portuguese, French, Arabic, German first.
+2. Use the local word: voicebot, callbot, agente de voz, agent vocal, KI-Telefonassistent, AI 콜센터.
+3. Cover answering calls (receptionist, "responder llamadas", "accueil téléphonique") as well as
+   outbound calling.
+4. Answer the "what is / can it be done / price / free" questions people type.
+5. Where trust searches show (Thailand scam gangs, Swiss "KI Anrufe Betrug"), say early how a
+   legitimate AI call identifies itself.
+
+## Google first pages for the local-language searches (read 10 Dec 2026, country and language set)
+
+| Search (country)                                          | Who ranks                                                                                                     | Questions Google shows                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| agente ia para responder llamadas (MX)                    | dapta.ai, retellai.com, genspark.ai, aircall.io, zadarma.com, brilo.ai, cyberideas.com.mx                     | ¿Qué IA contesta las llamadas? ¿Cómo hacer que las llamadas se contesten automáticamente? |
+| se pueden hacer llamadas con inteligencia artificial (CO) | genspark.ai, atomchat.io, vozy.ai, ventivaia.com, ringover.es, dapta.ai                                       | ¿Cómo hacer una llamada con IA? ¿Dónde puedo hacer llamadas con IA gratis?                |
+| agente de voz ia (ES)                                     | zadarma.com, retellai.com, gurusup.com, elevenlabs.io, iberikatelecom.es, optimuscall.es                      | ¿Qué es un agente de voz IA? ¿Cuánto cobra un agente de IA?                               |
+| ligações com ia (BR)                                      | genspark.ai, ligacao.ai, cinndi.com, velip.com.br, twsolutions.com.br, pitchyes.com.br, zadarma.com           | Como ativar a IA para chamadas?                                                           |
+| وكيل ذكاء اصطناعي صوتي (SA)                               | ecolor.com.sa, agent.sa, beam.ai, retellai.com, nabrah.ai, origami.sa, voho.ai                                | ما هو أفضل وكيل ذكاء اصطناعي؟ كيف يمكنني إنشاء وكيل ذكاء اصطناعي؟                         |
+| كول سنتر سحابي السعودية (SA)                              | keytime.sa, agent.sa, ziwo.io, arqaam.sa, ucaas.sa, etisalna.sa                                               | ما هو نظام اتصالات سحابي؟                                                                 |
+| ai call center egypt (EG)                                 | alloo.ai, agent.sa (Arabic comparison page for Egypt), reachi.ai, olimi.ai, voiceinfra.ai                     | How much does an AI call center cost?                                                     |
+| בוט קולי לעסקים (IL)                                      | callbot.co.il, voicenter.co.il, mrbot.ai, connectop.co.il, smartup.co.il, peleg.ai                            | none                                                                                      |
+| agent vocal ia prospection (FR)                           | volubile.ai, aircall.io, youno.fr, airagent.fr, getalead.co                                                   | none                                                                                      |
+| loi démarchage téléphonique 2026 (FR)                     | service-public.gouv.fr, economie.gouv.fr, actu-juridique.fr, legifrance.gouv.fr, bloctel.gouv.fr, skipcall.io | Quels sont les horaires autorisés pour le démarchage téléphonique en 2026 ?               |
+| ki telefonassistent schweiz (CH)                          | suisse-line.ch (from CHF 89), kitelefonassistent.ch, sipcall.ch, infraone.ch                                  | none                                                                                      |
+| voicebot cena (PL)                                        | maikon.io (from 1900 zł a month), acxcc.com, smart-asystenci.pl, hookai.pl                                    | Ile kosztuje chatbot? Jak działa voicebot?                                                |
+| ai telefoniste (NL)                                       | anna-ai.nl, voicelabs.nl, bizziphone.com, najavo.nl, callingbird.nl, 3cx.nl                                   | Wat is een AI-telefoonassistent?                                                          |
+| best ai voice agent malaysia (MY)                         | seavoice.ai (Top 5 list), redtone.com, airudder.com, advisoryapps.com, suarify.my, orencloud.com              | Which AI is best for voice calls?                                                         |
+| telepon ai indonesia (ID)                                 | genspark.ai, miitel.com, chatgpt.com, prelulu.ai, voicegenie.ai                                               | Aplikasi AI apa yang bisa telepon?                                                        |
+| ai call center agent software (PH)                        | brightpattern.com, nextlevel.ai, retellai.com, talkdesk.com, zendesk.com                                      | Which AI agent can make phone calls?                                                      |
+| callbot là gì (VN)                                        | vnptai.io, ucall.vn, fpt.ai, interits.com, omicall.com                                                        | none                                                                                      |
+| ai โทรหาลูกค้า (TH)                                       | skysealabs.com, onesuper.ai, gramickhouse.com, genspark.ai, retellai.com                                      | none                                                                                      |
+| ai 客服 香港 (HK)                                         | hkpc.org, hkt-enterprise.com, omago.ai, omnichat.ai, sleekflow.io                                             | none                                                                                      |
+| ai コールセンター 導入 事例 (JP)                          | transcosmos, persol, ivry.jp, salesforce.com, kddi, rakuten, ntt                                              | AIエージェントを導入した事例はありますか?                                                 |
+| ai 콜센터 솔루션 (KR)                                     | bigshift.kr, salesforce.com, tryvox.co, genesys.com, lgcns, kt                                                | none                                                                                      |
+| yapay zeka çağrı merkezi (TR)                             | sesla.ai, aicalls.com.tr, supsis.com, aiagenttr.com, heypilot.com.tr, alotech.com.tr                          | Yapay zeka telefon arama nasıl yapılır?                                                   |
+| ии оператор колл центра (KZ)                              | kompaas.kz, neuro.net, chatbot.kz, autocall.kz, novofon.com, twin24.ai                                        | Как поговорить с ИИ по звонку?                                                            |
+| ai calling agent in pakistan (PK)                         | voiceinfra.ai, upliftai.org, telecho.io, autocalls.ai                                                         | How much do AI call agents cost? Is there a Pakistani AI voice available?                 |
+| ai receptionist new zealand (NZ)                          | talkify.nz, firstvoice.co.nz (from $297 a month), heyjodie.com, aevaai.com                                    | How much should an AI receptionist cost?                                                  |
+
+What the first pages show:
+
+- In the local language, every market already has local vendors with product pages in that
+  language. The English "best … in <country>" searches looked empty; the local ones are not.
+- agent.sa publishes Arabic comparison pages for Saudi Arabia AND Egypt and ranks for both. That is
+  the playbook to match: comparison and rules content in the buyer's language.
+- Vendors rank with product pages; almost nobody ranks with neutral rules-plus-shortlist content.
+  In France the law searches are answered by government sites; a French page that joins the law
+  to "what you can still do with an AI agent" has room.
+- Price is asked everywhere (voicebot cena, "cuánto cobra", "how much should … cost"), and local
+  vendors show monthly prices (CHF 89, 1900 zł, NZ$297). A per-minute price needs a worked monthly
+  example next to it.

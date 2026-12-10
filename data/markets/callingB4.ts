@@ -312,7 +312,7 @@ export const B4: Market[] = [
     growth: 3.7,
     pop: 255.2,
     answer:
-      'Yes, after checking the Do Not Call Register that every mobile operator keeps. The telecom regulator PTA’s 2009 regulations on spam and unsolicited communication make operators run a Do Not Call Register, which people join by texting “reg” to 3627, and take spam reports on 9000. In 2021 PTA ordered the four mobile operators to enforce the register properly. With 255 million people, Pakistan is one of the largest markets on this list. Urdu is understood by a Tough Tongue AI agent but has no realtime voice yet; English is covered.',
+      'Yes, after checking the Do Not Call Register that every mobile operator keeps. The telecom regulator PTA’s 2009 regulations on spam and unsolicited communication make operators run a Do Not Call Register, which people join by texting “reg” to 3627, and take spam reports on 9000. In 2021 PTA ordered the four mobile operators to enforce the register properly. Urdu is understood by a Tough Tongue AI agent but has no realtime voice yet; English is covered.',
     trap: {
       title: 'The register lives with the operators',
       body: 'There is no single download. Each mobile operator keeps its own Do Not Call Register and blocks or penalises senders through its own procedures, so compliance runs through the carrier you call from.',

@@ -7,6 +7,7 @@ import {
   TTAI_LANG_URL,
   langSummary,
 } from '@/data/markets/aiCalling'
+import { LOCAL } from '@/data/markets/callingLocal'
 import { PLATFORMS, CHECKED as PRICE_CHECKED } from '@/data/aiCallPrice'
 
 // Plain-text twin of each country page for AI assistants and agents: same facts, same sources.
@@ -62,6 +63,21 @@ export async function GET(_req: Request, { params }: { params: Promise<{ country
         `${i + 2 + globals.length}. ${n} (local; on Google's first page for "best AI calling platform ${m.inName}" on ${CHECKED_LABEL}; not tested or priced by us)`
     ),
     '',
+    ...(LOCAL[m.slug]
+      ? [
+          `## How people search for this ${m.inName}`,
+          LOCAL[m.slug].terms.join('; '),
+          ...(LOCAL[m.slug].h2
+            ? [
+                '',
+                `### ${LOCAL[m.slug].h2}`,
+                LOCAL[m.slug].text ?? '',
+                `${LOCAL[m.slug].q ?? ''} ${LOCAL[m.slug].a ?? ''}`,
+              ]
+            : []),
+          '',
+        ]
+      : []),
     '## Before your first call',
     ...m.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.body}`),
     '',

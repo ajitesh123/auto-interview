@@ -335,7 +335,7 @@ export const B1: Market[] = [
     growth: 1.8,
     pop: 3.4,
     answer:
-      'Yes, if you register with the regulator and check its list before every campaign. Uruguay’s Registro Nacional “No llame”, created in 2021 and run by the telecom regulator URSEC, must be consulted before any sales contact, and the rule applies to callers inside or outside the country. By the end of February 2025, 365,738 numbers were on it, which is a large share of a country of 3.4 million people.',
+      'Yes, if you register with the regulator and check its list before every campaign. Uruguay’s Registro Nacional “No llame”, created in 2021 and run by the telecom regulator URSEC, must be consulted before any sales contact, and the rule applies to callers inside or outside the country. By the end of February 2025, 365,738 numbers were on it.',
     trap: {
       title: 'Calling from abroad does not exempt you',
       body: 'The decree covers entities that contact people from inside the national territory or outside it. An offshore call centre or an AI platform hosted elsewhere still has to register with URSEC and consult the list.',

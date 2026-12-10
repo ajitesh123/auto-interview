@@ -193,7 +193,7 @@ const CORE: Market[] = [
     growth: 2.9,
     pop: 3.0,
     answer:
-      'Yes, for people who agreed to hear from you. Qatar’s data law asks for consent before direct marketing by electronic communication, and each message has to say who is calling, that it is marketing, and how to opt out. With about 3 million residents and one of the highest incomes per person in the world, this is a small, high-value market where a few hundred good calls matter more than volume.',
+      'Yes, for people who agreed to hear from you. Qatar’s data law asks for consent before direct marketing by electronic communication, and each message has to say who is calling, that it is marketing, and how to opt out.',
     trap: {
       title: 'Two rulebooks in one country',
       body: 'Companies registered in the Qatar Financial Centre follow the QFC’s own data rules, not the national law. Check which one your customer sits under before you design the consent flow.',
@@ -388,7 +388,7 @@ const CORE: Market[] = [
     growth: 3.5,
     pop: 1.6,
     answer:
-      'Yes, with clear consent, and the regulator is watching this exact topic. Bahrain’s Personal Data Protection Law has been in force since 1 August 2019, and in October 2026 the data authority publicly warned businesses to get clear, specific consent before using people’s details for adverts or direct marketing. With 1.6 million people, think of Bahrain as a pilot market or a base for banks and fintechs, not a volume play.',
+      'Yes, with clear consent, and the regulator is watching this exact topic. Bahrain’s Personal Data Protection Law has been in force since 1 August 2019, and in October 2026 the data authority publicly warned businesses to get clear, specific consent before using people’s details for adverts or direct marketing.',
     trap: {
       title: 'A fresh warning, not an old law gathering dust',
       body: 'The October 2026 warning tells you where the authority is looking right now. Launch with the consent wording already fixed.',
@@ -954,7 +954,7 @@ const CORE: Market[] = [
     growth: 8.0,
     pop: 101.6,
     answer:
-      'Yes, inside the most detailed calling rules of the South-East Asian markets we checked. Decree 91/2020 requires prior consent for advertising calls, bans them to numbers on the national Do-Not-Call Register, limits you to one advertising call per number in 24 hours, and allows calls only between 8 a.m. and 5 p.m. unless the person agreed otherwise. The economy grew 8.0% in 2025, the fastest on this list, and Vietnamese is in Tough Tongue AI’s realtime list.',
+      'Yes, inside the most detailed calling rules of the South-East Asian markets we checked. Decree 91/2020 requires prior consent for advertising calls, bans them to numbers on the national Do-Not-Call Register, limits you to one advertising call per number in 24 hours, and allows calls only between 8 a.m. and 5 p.m. unless the person agreed otherwise. Vietnamese is in Tough Tongue AI’s realtime list.',
     trap: {
       title: 'One call a day, office hours only',
       body: 'Retry logic that redials three times in an afternoon breaks the rule on its second attempt. Cap retries at one per number per 24 hours and stop at 5 p.m. local time.',
@@ -1728,7 +1728,7 @@ const CORE: Market[] = [
     growth: 4.0,
     pop: 237.5,
     answer:
-      'Yes, with consent and a check for Do-Not-Disturb. The telecom regulator NCC made every mobile operator run a Do-Not-Disturb service on short code 2442, and has publicly said that telemarketing to subscribers without consent is a privacy violation. The Nigeria Data Protection Act 2023 adds a data regulator, the NDPC. With 237.5 million people, Nigeria is the largest market on this list by population, and English calls are covered by Tough Tongue AI’s realtime list.',
+      'Yes, with consent and a check for Do-Not-Disturb. The telecom regulator NCC made every mobile operator run a Do-Not-Disturb service on short code 2442, and has publicly said that telemarketing to subscribers without consent is a privacy violation. The Nigeria Data Protection Act 2023 adds a data regulator, the NDPC. English calls are covered by Tough Tongue AI’s realtime list.',
     trap: {
       title: 'Do-Not-Disturb can be partial',
       body: 'A subscriber can block everything, or only some categories such as real estate or health. Ask your carrier how category blocks are applied to voice campaigns before you assume a number is open.',
