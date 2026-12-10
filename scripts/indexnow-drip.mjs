@@ -131,6 +131,13 @@ function toUrls(files) {
   )
   // ATS resume file checker: data/atsFileCheck/* -> /ats-resume-checker
   each(/^data\/atsFileCheck\/[a-zA-Z0-9-]+\.(ts|json)$/, (m, t) => add(`${ORIGIN}/ats-resume-checker`, t))
+  // Country pages: data/markets/aiCalling.ts -> /ai-calling/<slug>,
+  // data/markets/salesTraining.ts -> /ai-sales-training/<slug> (slugs read from the file)
+  each(/^data\/markets\/(aiCalling|salesTraining)\.ts$/, (m, t, f) => {
+    const base = m[1] === 'aiCalling' ? 'ai-calling' : 'ai-sales-training'
+    for (const s of fs.readFileSync(f, 'utf8').matchAll(/^ {4}slug: '([a-z-]+)'/gm))
+      add(`${ORIGIN}/${base}/${s[1]}`, t)
+  })
   // Static app routes: app/<route>/page.tsx (skip dynamic [param] routes)
   each(/^app\/([a-z0-9/-]+)\/page\.tsx$/, (m, t) => {
     if (!m[1].includes('[')) add(`${ORIGIN}/${m[1]}`, t)
