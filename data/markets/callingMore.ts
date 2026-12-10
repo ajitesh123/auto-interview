@@ -3,5 +3,6 @@
 import type { Market } from './aiCalling'
 import { B1 } from './callingB1'
 import { B2 } from './callingB2'
+import { B3 } from './callingB3'
 
-export const MORE: Market[] = [...B1, ...B2]
+export const MORE: Market[] = [...B1, ...B2, ...B3]
