@@ -150,7 +150,7 @@ export const B6: Market[] = [
           },
           {
             label: 'Data Protection Authority, Circular 01/2024 (PDF)',
-            url: 'https://dpa.gov.lk/guid/DPA Circular 01-2024 English - 13 Sep2024.pdf',
+            url: 'https://dpa.gov.lk/guid/DPA%20Circular%2001-2024%20English%20-%2013%20Sep2024.pdf',
           },
         ],
       },

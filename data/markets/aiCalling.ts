@@ -31,6 +31,7 @@ export type Region =
   | 'Middle East and North Africa'
   | 'South Asia'
   | 'Oceania'
+  | 'Central Asia'
 
 export type Market = {
   slug: string
@@ -1968,6 +1969,7 @@ export const REGIONS: Region[] = [
   'Europe and West Asia',
   'Europe',
   'South Asia',
+  'Central Asia',
   'Africa',
   'Oceania',
 ]
