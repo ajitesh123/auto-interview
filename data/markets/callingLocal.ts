@@ -230,7 +230,7 @@ export const LOCAL: Record<string, LocalBlock> = {
       'call center con intelligenza artificiale',
       'agente vocale ai',
     ],
-    h2: 'Voicebot e agente vocale AI in Italia: regole, lingue e prezzi',
+    h2: 'Agente vocale AI e voicebot in Italia: regole, lingue e prezzi',
     text: 'In Italia i numeri iscritti al Registro Pubblico delle Opposizioni, cellulari compresi, non possono essere chiamati per telemarketing, né da operatori umani né con chiamate automatizzate. L’iscrizione annulla i consensi dati in precedenza. Gli operatori devono consultare il registro ogni mese e prima di ogni campagna.',
     q: 'Quanto costa un agente vocale AI?',
     a: 'Tough Tongue AI (il nostro prodotto) applica un prezzo unico da 0,04 a 0,05 dollari al minuto in base al volume: 1.000 minuti al mese costano da 40 a 50 dollari.',

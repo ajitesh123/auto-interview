@@ -150,3 +150,32 @@ What the first pages show:
 - Price is asked everywhere (voicebot cena, "cuánto cobra", "how much should … cost"), and local
   vendors show monthly prices (CHF 89, 1900 zł, NZ$297). A per-minute price needs a worked monthly
   example next to it.
+
+## Second batch of Google first pages (10 Dec 2026, 21:20 IST)
+
+Read with each country's own country and language settings. 15 searches, no block.
+
+| Country    | Search                        | Who is on page one                                                                                                            | What it tells us                                                                                             |
+| ---------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Ireland    | ai voice agents ireland       | aigency.ie, voiceinfra.ai, yam.ie, auxy.ai (a "top companies" list), tenzing.ie, midlandsai.ie                                | Local agencies own the page. People also ask: cost, "is using AI voices illegal", "which is the best".       |
+| Ireland    | ai receptionist ireland       | ai-receptionist.ie, heyjodie.com ("6 compared in euro"), callmeie.ie (from EUR 149/mo), aigen.ie (cost guide), rfdental.ie    | Receptionist is the real head term in Ireland. Prices are quoted per month in euro; dental is a named niche. |
+| Bangladesh | ai call assistant bangladesh  | autocalls.ai, ictbangladesh.com.bd, sworborno.com, todvob.com ("Bangla AI voice"), kothabot.ai.bd, selorax.io (a "best" list) | Local Bangla-voice vendors exist; our page names none of them yet.                                           |
+| Nigeria    | ai customer service nigeria   | obeks.com.ng, avantone.io, lura.ng, riophany.com, ensun.io (top 55 list)                                                      | Demand is worded as "customer service" and chatbots, not voice agents.                                       |
+| Sweden     | ai telefonist                 | lynes.io, telavox.se, businesswith.se (compares 6), callrealtalk.com (price), techtell.se                                     | Telecom operators sell it as an add-on. Swedish is not on our list, so this stays a low-priority market.     |
+| Italy      | agente vocale ai              | salesforce.com, bookli.ai, voicierge.ai (how it works and prices), jovian.it, elevenlabs.io, dring.ai                         | "Agente vocale AI" is the term (we had "voicebot" first). Explainer and price pages rank.                    |
+| Hungary    | hangalapú ai asszisztens      | fotc.com, composite.hu (glossary), nexly.digital, aisquad.hu, aitrainer.hu                                                    | Small local agencies; "telefonos AI asszisztens" is a second term.                                           |
+| Kuwait     | وكيل صوتي ذكاء اصطناعي الكويت | fluid.ai (Kuwaiti dialect, banking), saifaisolutions.com, almoosawi.com, kuwaitai.net, ziwo.io                                | Dialect ("باللهجة الكويتية") is the selling point.                                                           |
+| Qatar      | وكيل صوتي ذكاء اصطناعي قطر    | strike-studios.com, sourcecode.qa, voiceinfra.ai, ozapp.io, cervanaai.com                                                     | Mixed Arabic and English results; "Arabic and English" is in most titles.                                    |
+| Bahrain    | ai voice agent bahrain        | jhsystems.net, dynavate.co, mmintelligence.ai, xs4arabia.com, maqsam.com                                                      | Same pattern: "Arabic & English AI receptionist".                                                            |
+| Oman       | ai voice agent oman           | omnidxp.com, kipps.ai, nexuraoman.com, echo.blutec.ai, customercare.om ("Omani Arabic"), fizmoh.cloud                         | echo.blutec.ai runs country pages ("AI calling agent for Oman businesses").                                  |
+| Brazil     | robô de ligação               | contactpro.com.br, nvoip.com.br (Anatel rules), g1.globo.com                                                                  | This term is about nuisance robocalls, not buying. Use "agente de voz com IA", not "robô".                   |
+| Argentina  | crear call center con ia      | retellai.com (Spanish page), aircall.io (top 5), anunzi.net, udemy.com, dapta.ai                                              | Global vendors rank with Spanish pages; how-to intent.                                                       |
+| Kenya      | ai voice agent kenya          | mikaka.io, wedialai.com, autocalls.ai, echo.blutec.ai ("best AI calling agents in Kenya (2026)"), saidi.africa                | A direct competitor (echo.blutec.ai) already publishes "best in <country> 2026" pages.                       |
+| Chile      | agente de voz ia chile        | iautomatiza.cl, astradigital.lat, callbotia.com, softlogic.cl (collections), woxi.cl                                          | All local .cl vendors; collections and brokers are named niches.                                             |
+
+What to change next from this batch:
+
+- Add the local vendors seen here to `local` on the Ireland, Bangladesh, Kuwait, Qatar, Bahrain, Oman, Kenya, Chile, Italy and Hungary pages (named, not rated).
+- Italy block: lead with "agente vocale AI". Brazil: drop "robô de ligação" from the terms shown.
+- Gulf pages: say plainly which Arabic the agent speaks; dialect is what local vendors sell on.
+- Watch echo.blutec.ai: same country-page idea as ours.
