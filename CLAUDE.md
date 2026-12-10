@@ -84,6 +84,26 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   marketing-manager, financial-analyst, customer-success, ui-ux-designer, project-manager,
   hr-recruiter, devops-engineer. One new hub at a time, full depth, then its kit.
 
+## Country pages (Rahul, Dec 10 2026: "tap almost all the markets")
+
+- Two sets, both data-driven: AI calling at /ai-calling and /ai-calling/<country>
+  (data/markets/aiCalling.ts, components/markets/CallingMarket.tsx) and sales training at
+  /ai-sales-training/<country> (data/markets/salesTraining.ts, SalesTrainingMarket.tsx).
+  Live on Dec 10: 17 calling countries, 6 sales training countries. Sitemap, llms.txt and the
+  cross-links build themselves from the data files.
+- A country gets a page only after its own research is saved in docs/research/markets/: the
+  calling rules or the local training rule, each with a source link; the languages checked against
+  Tough Tongue AI's public supported-languages page (say plainly when a language is "understands
+  only" or not listed); what Google shows for that country that day. Never a name-swap copy.
+- The call to action on these pages is the free demo (https://cal.com/ajitesh/30min), top, middle
+  and end. Tough Tongue AI is listed first and marked "our product"; price is the one custom price.
+- Queue (research first, then add): Chile, Egypt, New Zealand, Ireland, Netherlands, Poland,
+  Bangladesh, Ghana, Argentina, Peru for calling; Vietnam, Thailand, Turkey, Nigeria, Kenya,
+  Colombia and the other Gulf states for sales training. Skip markets whose main language has no
+  realtime voice and no English business use (Hebrew, Darija, Urdu for now).
+- Recheck every country's rules each quarter and whenever the news radar shows a change; bump
+  CHECKED in the data file only after rereading the sources.
+
 ## Role pages
 
 - Role hub hero: "Guess the pay" card when pay data exists (components/lessonCards/payBands.ts),

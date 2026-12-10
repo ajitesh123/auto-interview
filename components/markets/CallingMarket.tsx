@@ -19,6 +19,7 @@ import {
   type Tone,
 } from '@/data/markets/aiCalling'
 import { PLATFORMS, CHECKED as PRICE_CHECKED } from '@/data/aiCallPrice'
+import { SALES_MARKET_BY_SLUG } from '@/data/markets/salesTraining'
 
 // /ai-calling (hub) and /ai-calling/<country>. Server components; every word is in the HTML.
 // Each country page is built from its own researched entry in data/markets/aiCalling.ts.
@@ -641,6 +642,16 @@ export function CallingMarketPage({ m }: { m: Market }) {
                 </Link>
               </li>
             ))}
+            {SALES_MARKET_BY_SLUG[m.slug] && (
+              <li>
+                <Link
+                  href={`/ai-sales-training/${m.slug}`}
+                  className="inline-flex rounded-full bg-signal-tint px-3.5 py-2 text-small font-semibold text-signal-strong"
+                >
+                  Sales training {m.inName} →
+                </Link>
+              </li>
+            )}
             <li>
               <Link
                 href="/ai-calling"

@@ -92,3 +92,14 @@ Ask Rahul monthly for the Ahrefs domain rating and referring domains.
 Clicks and impressions a day excluding the two empty queries; number of queries in positions 1 to
 10; clicks from /cv-templates, salary pages and role hubs; pages indexed. Log in the SCORECARD.
 Checkpoints: 5,000 real impressions a day by 31 Dec; 15,000 by 31 Jan; 50,000 by 31 Mar.
+
+## Added 10 Dec 2026: country pages
+
+Rahul asked for markets beyond the US, India and Australia. Research in docs/research/markets/
+(World Bank numbers for 37 markets, Google first pages for 29 countries, rules notes, sales
+training notes). Finding: almost every first page for "best ai calling platform in <country>" is
+the same few vendor pages with the country swapped in; we were on none. Shipped: /ai-calling hub
+and 17 country pages, 6 sales training country pages. Check in Search Console from 17 Dec:
+impressions by country for /ai-calling/_ and /ai-sales-training/_; expand the countries that get
+impressions first (add sector sub-sections, local vendors' verified prices), then work the queue
+in CLAUDE.md.
