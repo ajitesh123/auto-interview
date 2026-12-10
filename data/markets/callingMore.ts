@@ -2,5 +2,6 @@
 // (same rules as aiCalling.ts). Add a batch file, then spread it here.
 import type { Market } from './aiCalling'
 import { B1 } from './callingB1'
+import { B2 } from './callingB2'
 
-export const MORE: Market[] = [...B1]
+export const MORE: Market[] = [...B1, ...B2]
