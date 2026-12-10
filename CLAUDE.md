@@ -106,6 +106,9 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   Tough Tongue AI's public list honestly ("speaks and understands", "understands only", "not on the
   list yet: ask in the demo"). Never claim a language that is not on the list.
 - The call to action is the free demo (https://cal.com/ajitesh/30min). Price is the one custom price.
+- Income per person, growth and population are OUR filter for choosing countries (Rahul, Dec 10).
+  They stay in docs/research/markets/ and the data files; never show them on the pages. A visitor
+  wants rules, languages, vendors and price for their own country.
 - Next: a new batch file per four or five countries. Candidates not done yet: Austria, Czechia,
   Greece, Romania, Denmark, Norway, Finland, Taiwan, Cambodia, Nepal, Ethiopia, Rwanda, Senegal,
   Côte d'Ivoire, Guatemala, Paraguay, Bolivia, Uzbekistan, Azerbaijan, Iraq, Algeria, Tunisia.

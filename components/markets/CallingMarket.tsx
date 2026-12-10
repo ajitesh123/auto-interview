@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
 import QuickCheck from '@/components/blog/QuickCheck'
-import { Figure, BarList, StatRow, Insight } from '@/components/viz'
+import { Insight } from '@/components/viz'
 import {
   MARKETS,
   REGIONS,
@@ -10,7 +10,6 @@ import {
   CHECKED_LABEL,
   DEMO_URL,
   TTAI_LANG_URL,
-  WB_URL,
   OTHER_GUIDES,
   marketPath,
   langSummary,
@@ -34,7 +33,6 @@ export const TONE: Record<Tone, string> = {
   white: 'bg-surface ring-1 ring-border',
 }
 const SHORTLIST = ['retell', 'vapi', 'bland', 'synthflow', 'elevenlabs']
-const usd = (n: number) => '$' + n.toLocaleString('en-US')
 
 export function Schemas({ items }: { items: object[] }) {
   return (
@@ -316,37 +314,6 @@ export function CallingMarketPage({ m }: { m: Market }) {
               {m.answer}
             </p>
           </div>
-        </div>
-
-        <div className={container}>
-          <StatRow
-            stats={[
-              {
-                label: 'Income per person',
-                value: usd(m.gdp),
-                sub: 'GDP per person, 2025 · World Bank',
-                href: WB_URL,
-              },
-              {
-                label: 'Economy grew',
-                value: `${m.growth.toFixed(1)}%`,
-                sub: 'Real GDP growth, 2025 · World Bank',
-                href: 'https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG',
-              },
-              {
-                label: 'People',
-                value: `${m.pop.toFixed(1)} million`,
-                sub: 'Population, 2025 · World Bank',
-                href: 'https://data.worldbank.org/indicator/SP.POP.TOTL',
-              },
-              {
-                label: 'Voice agent languages',
-                value: String(liveLangs.length),
-                sub: `${liveLangs.slice(0, 3).join(', ')}${liveLangs.length > 3 ? ' and more' : ''} · Tough Tongue AI list`,
-                href: TTAI_LANG_URL,
-              },
-            ]}
-          />
         </div>
 
         {/* At a glance: one fact per line, easy for people and for AI readers to lift */}
@@ -724,9 +691,9 @@ export function CallingMarketPage({ m }: { m: Market }) {
           />
           <p className="mt-6 max-w-[80ch] text-caption leading-relaxed text-fg-3">
             How this page was made: rules read from regulator pages and law-firm guides on{' '}
-            {CHECKED_LABEL}, linked on each card; economy numbers from the World Bank; Google
-            results read the same day. Laws change. This is a summary for planning and is not legal
-            advice; check with a lawyer {m.inName} before you launch.
+            {CHECKED_LABEL}, linked on each card; Google results read the same day. Laws change.
+            This is a summary for planning and is not legal advice; check with a lawyer {m.inName}{' '}
+            before you launch.
           </p>
         </div>
       </div>
@@ -756,21 +723,10 @@ const HUB_FAQS = [
     q: 'Which languages are not covered by a realtime voice yet?',
     a: 'On Tough Tongue AI’s public list on 10 Dec 2026, Malay, Tagalog, Cantonese and Urdu are speech recognition only, and Swahili, Hausa, Yoruba, Igbo, Javanese and Cebuano are not listed. Arabic, Portuguese, Spanish, Indonesian, Thai, Vietnamese, Turkish and English are in the realtime list.',
   },
-  {
-    q: 'How were these countries chosen?',
-    a: 'We started from World Bank data on income per person, growth and population, then searched Google in 29 countries for “best AI calling platform” to see how much real guidance existed. We kept markets where a voice agent can work in a main business language and where we could read the calling rules from a regulator or a law-firm guide.',
-  },
 ]
 
 export function CallingHubPage() {
   const url = `${SITE}/ai-calling`
-  const bars = MARKETS.map((m) => ({
-    label: m.name.replace(/^the /, 'The '),
-    value: m.gdp,
-    display: usd(m.gdp),
-    note: `${m.pop.toFixed(1)} million people · grew ${m.growth.toFixed(1)}% in 2025`,
-    href: marketPath(m.slug),
-  }))
   const schemas = [
     {
       '@context': 'https://schema.org',
@@ -856,9 +812,7 @@ export function CallingHubPage() {
                             </span>
                           </div>
                           <p className="mt-2 text-small leading-relaxed text-fg-2">{m.consent}</p>
-                          <p className="mt-3 text-caption text-fg-3">
-                            {usd(m.gdp)} per person · {m.pop.toFixed(1)}M people
-                          </p>
+                          <p className="mt-3 text-caption text-fg-3">Register: {m.register}</p>
                         </Link>
                       </li>
                     ))}
@@ -879,27 +833,6 @@ export function CallingHubPage() {
               customers, bookings and reminders.
             </p>
           </div>
-        </div>
-
-        <div className={`${container} pt-6`}>
-          <Figure
-            label={`Income per person · ${MARKETS.length} markets · 2025`}
-            title="Income per person, from the richest market on the list to the poorest"
-            sub="GDP per person in US dollars. Hover or open the table for population and growth. Each bar links to that country’s page."
-            source={[{ label: 'World Bank Open Data', url: WB_URL }]}
-            updated="Dec 2026"
-            table={{
-              head: ['Country', 'GDP per person (US$)', 'Population (million)', 'Growth 2025 (%)'],
-              rows: MARKETS.map((m) => [
-                m.name.replace(/^the /, 'The '),
-                usd(m.gdp),
-                m.pop.toFixed(1),
-                m.growth.toFixed(1),
-              ]),
-            }}
-          >
-            <BarList rows={bars} format={{ prefix: '$', decimals: 0 }} collapseAfter={20} />
-          </Figure>
         </div>
 
         <section id="compare" className={`${container} scroll-mt-28 pt-10`}>
@@ -970,12 +903,8 @@ export function CallingHubPage() {
 
         <section className={`${container} pt-14`}>
           <h2 className="text-h2 font-bold text-fg">How we researched this</h2>
-          <ol className="mt-5 grid gap-4 md:grid-cols-3">
+          <ol className="mt-5 grid gap-4 md:grid-cols-2">
             {[
-              {
-                t: 'World Bank numbers',
-                b: 'Income per person, growth and population for more than 50 candidate markets, from the World Bank’s open data.',
-              },
               {
                 t: 'Google, country by country',
                 b: 'We searched “best AI calling platform” with Google set to each of 29 countries and wrote down every first page.',

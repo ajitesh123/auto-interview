@@ -41,7 +41,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ country
     `- Register to check: ${m.register}`,
     `- Regulators: ${m.watchdogs}`,
     `- Languages (Tough Tongue AI, ${TTAI_LANG_URL}): ${langSummary(m)}`,
-    `- GDP per person (World Bank, 2025): US$${m.gdp.toLocaleString('en-US')}; population ${m.pop.toFixed(1)} million; growth ${m.growth.toFixed(1)}%`,
     '',
     `## The one thing people get wrong: ${m.trap.title}`,
     m.trap.body,
