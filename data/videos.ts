@@ -15,6 +15,19 @@ export interface VideoShelfData {
 }
 
 export const VIDEO_SHELVES: Record<string, VideoShelfData> = {
+  'software-engineer': {
+    title: 'Watch a coding interview done right',
+    intro: 'Google’s own example: clarify, think out loud, start simple, then improve and test.',
+    checked: '10 Dec 2026 (title and channel from the YouTube watch page)',
+    videos: [
+      {
+        id: 'XKu_SEDAykw',
+        title: 'How to: Work at Google — Example Coding/Engineering Interview',
+        channel: 'Life at Google',
+        why: 'A coding round acted out by two Google engineers, from clarifying questions to testing the code.',
+      },
+    ],
+  },
   'ai-engineer': {
     title: 'Watch: how LLMs really work',
     intro: 'AI engineer interviews test whether you understand the model, not just the API.',

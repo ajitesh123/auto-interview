@@ -52,7 +52,8 @@ const DEMO: DeckOption = {
 function pageCard(path: string): DeckOption {
   if (path.startsWith('/blog')) return { ...DEMO, tone: 'sun', tag: 'For your team' }
   if (/^\/(aipm|product-manager)/.test(path)) return { ...AIPM_COURSE, tone: 'sun' }
-  if (/^\/(fde|ai-engineer|gtm-engineer)/.test(path)) return { ...FDE_COURSE, tone: 'sun' }
+  if (/^\/(fde|ai-engineer|gtm-engineer|software-engineer)/.test(path))
+    return { ...FDE_COURSE, tone: 'sun' }
   if (
     /^\/(management-consultant|strategy-and-operations|guesstimate|founders-office|chief-of-staff)/.test(
       path

@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-10',
+    kind: 'role',
+    for: 'jobs',
+    title: 'Software Engineer interview prep',
+    href: '/software-engineer',
+    body: '40 questions candidates reported at Amazon, Google, Microsoft, Flipkart, Goldman Sachs and TCS, with model answers, the rounds by company type, entry-level pay at 20 employers in India and a 7/14/30 day plan.',
+  },
+  {
     date: '2026-12-09',
     kind: 'role',
     for: 'jobs',
