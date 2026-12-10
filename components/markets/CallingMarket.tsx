@@ -21,6 +21,7 @@ import {
 import { PLATFORMS, CHECKED as PRICE_CHECKED } from '@/data/aiCallPrice'
 import { SALES_MARKET_BY_SLUG } from '@/data/markets/salesTraining'
 import { LOCAL } from '@/data/markets/callingLocal'
+import { SEEN } from '@/data/markets/callingSeen'
 
 // /ai-calling (hub) and /ai-calling/<country>. Server components; every word is in the HTML.
 // Each country page is built from its own researched entry in data/markets/aiCalling.ts.
@@ -177,6 +178,27 @@ export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
   )
 }
 
+/** Names Google shows people in this country: first the ones from the English "best" search, then the local-language search. */
+export function localNames(m: Market): { name: string; q: string }[] {
+  const out = m.local.map((name) => ({ name, q: 'best AI calling platform' }))
+  const seen = SEEN[m.slug]
+  if (seen) {
+    for (const site of seen.sites) {
+      const stem = site.split('.')[0].toLowerCase()
+      if (
+        !out.some((o) =>
+          o.name
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '')
+            .includes(stem.replace(/[^a-z0-9]/g, ''))
+        )
+      )
+        out.push({ name: site, q: seen.q })
+    }
+  }
+  return out
+}
+
 export function marketFaqs(m: Market) {
   return [
     ...m.faqs,
@@ -212,6 +234,9 @@ export function CallingMarketPage({ m }: { m: Market }) {
   )
   const liveLangs = m.langs.filter((l) => l.status === 'live').map((l) => l.name)
   const local = LOCAL[m.slug]
+  const locals = localNames(m)
+  const topLocals = locals.slice(0, 5)
+  const moreLocals = locals.slice(5)
 
   const schemas: object[] = [
     {
@@ -254,13 +279,17 @@ export function CallingMarketPage({ m }: { m: Market }) {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `Best AI voice agents ${m.inName}`,
-    itemListElement: ['Tough Tongue AI', ...shortlist.map((p) => p.name), ...m.local].map(
-      (n, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: n,
-      })
-    ),
+    itemListElement: [
+      'Tough Tongue AI',
+      ...localNames(m)
+        .slice(0, 5)
+        .map((l) => l.name),
+      ...shortlist.map((p) => p.name),
+    ].map((n, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: n,
+    })),
   })
 
   return (
@@ -348,11 +377,16 @@ export function CallingMarketPage({ m }: { m: Market }) {
           <h2 className="text-h2 font-bold text-fg">What is the best AI voice agent {m.inName}?</h2>
           <p className="mt-3 max-w-[76ch] text-body leading-relaxed text-fg md:text-body-lg">
             There is no single winner; it depends on language, price and whether you need a local
-            office. Our shortlist for {m.name}, in the order we can vouch for it: Tough Tongue AI
-            (our own product) for {liveLangs.slice(0, 2).join(' and ')} calls at $0.04–$0.05 a
-            minute, then {shortlist.map((p) => p.name).join(', ')} as global platforms that publish
-            their prices
-            {m.local.length > 0 ? `, then ${m.local.join(', ')} as local names Google shows` : ''}.
+            office. Our shortlist for {m.name}: Tough Tongue AI first (our own product, so read that
+            with care) for {liveLangs.slice(0, 2).join(' and ')} calls at $0.04–$0.05 a minute
+            {locals.length > 0
+              ? `; then ${locals
+                  .slice(0, 5)
+                  .map((l) => l.name)
+                  .join(', ')}, the names Google shows people ${m.inName}`
+              : ''}
+            ; then {shortlist.map((p) => p.name).join(', ')} as global platforms that publish their
+            prices.
           </p>
           <ol className="mt-6 space-y-3">
             <li className="rounded-3xl bg-signal-tint p-5 shadow-lift ring-1 ring-signal/20 md:p-6">
@@ -392,11 +426,31 @@ export function CallingMarketPage({ m }: { m: Market }) {
                 <DemoButton />
               </div>
             </li>
+            {topLocals.map((l, i) => (
+              <li
+                key={l.name}
+                className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-caption font-bold text-fg">
+                    {i + 2}
+                  </span>
+                  <h3 className="text-h4 font-bold text-fg">{l.name}</h3>
+                  <span className="rounded-full bg-sun-soft px-3 py-1 text-caption font-semibold text-sun-ink">
+                    Seen on Google {m.inName}
+                  </span>
+                </div>
+                <p className="mt-2 text-small leading-relaxed text-fg-2">
+                  On Google’s first page {m.inName} for “{l.q}” on {CHECKED_LABEL}. We have not
+                  tested or priced it; ask for a live call in your language.
+                </p>
+              </li>
+            ))}
             {shortlist.map((p, i) => (
               <li key={p.id} className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-caption font-bold text-fg">
-                    {i + 2}
+                    {i + 2 + topLocals.length}
                   </span>
                   <h3 className="text-h4 font-bold text-fg">
                     <a
@@ -420,29 +474,18 @@ export function CallingMarketPage({ m }: { m: Market }) {
                 </p>
               </li>
             ))}
-            {m.local.map((name, i) => (
-              <li key={name} className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-caption font-bold text-fg">
-                    {i + 2 + shortlist.length}
-                  </span>
-                  <h3 className="text-h4 font-bold text-fg">{name}</h3>
-                  <span className="rounded-full bg-sun-soft px-3 py-1 text-caption font-semibold text-sun-ink">
-                    Local · seen on Google
-                  </span>
-                </div>
-                <p className="mt-2 text-small leading-relaxed text-fg-2">
-                  On Google’s first page {m.inName} for “best AI calling platform” on{' '}
-                  {CHECKED_LABEL}. We have not tested or priced it; ask for a live call in your
-                  language.
-                </p>
-              </li>
-            ))}
           </ol>
+          {moreLocals.length > 0 && (
+            <p className="mt-4 max-w-[76ch] text-small leading-relaxed text-fg-2">
+              <span className="font-semibold text-fg">Also on Google’s first page {m.inName}:</span>{' '}
+              {moreLocals.map((l) => l.name).join(', ')}.
+            </p>
+          )}
           <p className="mt-4 max-w-[76ch] text-small leading-relaxed text-fg-2">
-            How the list is ordered: our own product first, and labelled; then platforms whose price
-            we could read on their own page; then local vendors we could only name. We have not
-            checked which global platforms offer numbers {m.inName}.{' '}
+            How the list is ordered: our own product first, and labelled; then the names Google
+            shows for searches made {m.inName}, which we can only name; then global platforms whose
+            price we could read on their own page. We have not checked which global platforms offer
+            numbers {m.inName}.{' '}
             <Link
               href="/ai-calling-roi-calculator"
               className="font-semibold text-signal-strong hover:underline"

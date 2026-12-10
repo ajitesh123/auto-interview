@@ -179,3 +179,13 @@ What to change next from this batch:
 - Italy block: lead with "agente vocale AI". Brazil: drop "robô de ligação" from the terms shown.
 - Gulf pages: say plainly which Arabic the agent speaks; dialect is what local vendors sell on.
 - Watch echo.blutec.ai: same country-page idea as ours.
+
+## Third batch (10 Dec 2026, 21:50 IST): the 12 countries that had no local names
+
+"agente de voz ia <country>" (Peru, Uruguay, Ecuador, Costa Rica, Dominican Republic, Panama, Portugal),
+"ai telefoniste belgië", "وكيل صوتي ذكاء اصطناعي الأردن", "ai voice agent" + Uganda, Tanzania, Philippines.
+Every one returned a page of local vendors (for example vozia.com.pe, converzia.uy, qureno.be,
+telconet.ec, ring.cr, gixai.do, datakorex.com, teclab.pt, moranai.co.tz). The names are stored in
+data/markets/callingSeen.ts with the search they appeared for. Dominican Republic and Ireland vendors
+quote monthly prices on the results page (3,263 DOP a month; from EUR 149 a month).
+Total local Google first pages read today: 52.
