@@ -198,13 +198,7 @@ export const LOCAL: Record<string, LocalBlock> = {
   brazil: {
     lang: 'pt-BR',
     label: 'Portuguese',
-    terms: [
-      'ligações com ia',
-      'agente de voz com ia',
-      'agente virtual de voz',
-      'ia de voz brasil',
-      'atendente virtual',
-    ],
+    terms: ['ligações com ia', 'agente virtual de voz', 'ia de voz brasil', 'atendente virtual'],
     h2: 'Agente de voz com IA no Brasil: regras, idiomas e preços',
     text: 'No Brasil, as ligações com IA seguem a LGPD e, para operadoras de telecomunicações e bancos (crédito consignado), a lista “Não Me Perturbe”. Atenção: o prefixo 0303 para telemarketing deixou de ser exigido pela Anatel em agosto de 2025, embora muitos guias ainda o citem. A Anatel também atua contra chamadas automáticas curtas em massa.',
     q: 'Quanto custa um agente de voz com IA?',
