@@ -7,6 +7,7 @@ import { allBlogs } from 'contentlayer/generated'
 import siteMetadata from '@/data/siteMetadata'
 import { getAllDomains } from '@/lib/domainUtils'
 import { mbaSpecializations } from '@/data/mbaResources'
+import { CV_DEEP } from '@/data/cvDeep'
 import { CV_ROLES } from '@/data/cvRolesData'
 import { BEHAVIORAL_QUESTIONS, ROLE_INTERVIEW_QUESTIONS } from '@/data/interviewQuestionsData'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
@@ -334,6 +335,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cvRoleRoutes = Object.keys(CV_ROLES).map((role) => ({
     url: `${siteUrl}/cv-templates/${role}`,
+    ...(CV_DEEP[role] ? { lastModified: new Date(CV_DEEP[role].lastmod) } : {}),
     changeFrequency: 'weekly' as const,
     priority: 0.95,
   }))

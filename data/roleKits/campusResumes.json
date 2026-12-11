@@ -598,5 +598,87 @@
         "2022–23"
       ]
     ]
+  },
+  "account-executive": {
+    "education": [
+      [
+        "B.Com (Hons)",
+        "Northfield College of Commerce (fictional)",
+        "7.9 / 10",
+        "Marketing club lead"
+      ],
+      ["Class XII", "CBSE", "88.4%", ""],
+      ["Class X", "CBSE", "90.6%", ""]
+    ],
+    "labels": [
+      ["Quota", "Cycle", "Forecast", "Competitive"],
+      ["Meetings", "Closing"]
+    ],
+    "internship": [
+      "Northwind Realty (fictional)",
+      "Inside Sales Intern",
+      "May '21 – Jul '21",
+      ["Outbound", "Called 600 listed property owners; 42 site visits booked for the sales team"]
+    ],
+    "cocurricular": [
+      ["Course", "Salesforce Trailhead: Sales Cloud basics; 3 badges", "2023"],
+      [
+        "Roleplay",
+        "Recorded 20 discovery and objection-handling practice calls; scored and reviewed each",
+        "2023"
+      ],
+      ["Case comp.", "Finalist, inter-college sales pitch competition (B2B software brief)", "2021"]
+    ],
+    "extracurricular": [
+      ["Debate", "College debating society; 6 inter-college wins", "2020"],
+      [
+        "Volunteering",
+        "Raised ₹2.1L for a city animal shelter through door-to-door and phone drives",
+        "2021"
+      ],
+      ["Sport", "College cricket team, opening batter", "2019"]
+    ],
+    "por": [
+      ["Fest", "Sponsorship head, college fest: closed ₹4.5L from 11 sponsors", "2021–22"],
+      ["Club", "President, marketing club: 9 events, 300 members", "2020–21"]
+    ]
+  },
+  "customer-success-manager": {
+    "education": [
+      ["BBA", "Lakeview College (fictional)", "8.1 / 10", "Dean's list, 2 semesters"],
+      ["Class XII", "Karnataka State Board", "91.0%", ""],
+      ["Class X", "ICSE", "92.4%", ""]
+    ],
+    "labels": [
+      ["Retention", "Expansion", "Adoption", "Executives"],
+      ["Onboarding", "Self-serve"]
+    ],
+    "internship": [
+      "Saffron Learning (fictional)",
+      "Customer Support Intern",
+      "May '20 – Jul '20",
+      [
+        "Support",
+        "Answered 900 parent queries by chat and email; first-reply time down from 6 h to 2 h"
+      ]
+    ],
+    "cocurricular": [
+      ["Course", "Customer success fundamentals course; renewal and QBR modules", "2024"],
+      [
+        "Project",
+        "Health score in Google Sheets for 45 accounts from usage, tickets and sponsor contact",
+        "2024"
+      ],
+      ["Case comp.", "Winner, college service-design case (reducing app drop-offs)", "2020"]
+    ],
+    "extracurricular": [
+      ["Teaching", "Weekend English classes for 20 school students", "2021"],
+      ["Volunteering", "Ran helpdesk for a 3-day city marathon expo (4,000 runners)", "2019"],
+      ["Music", "College choir; inter-college runners-up", "2019"]
+    ],
+    "por": [
+      ["Club", "Head, college alumni relations: 2 reunions, 650 alumni reached", "2020–21"],
+      ["Fest", "Hospitality lead, college fest: 40 volunteers", "2019–20"]
+    ]
   }
 }

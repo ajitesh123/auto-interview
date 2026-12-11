@@ -1147,10 +1147,10 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'account-executive',
     roleName: 'Account Executive (AE)',
     category: 'Sales & GTM',
-    metaTitle: 'Account Executive Resume Template (2026 Free ATS Word)',
+    metaTitle: 'Account Executive Resume Examples (3 Levels) + Word CV',
     metaDescription:
-      'Download free ATS Account Executive resume template (Harvard’s free Word template + Google Docs). Highlights annual quota attainment %, enterprise closing, and MEDDPICC deal execution.',
-    heroTitle: 'Account Executive Resume Template (ATS-Friendly)',
+      'Account Executive resume samples for SDR-to-AE, mid-market and enterprise, a free Word CV, 12 bullets to fill in and the keywords 14 live AE job posts use.',
+    heroTitle: 'Account Executive resume (CV): samples, keywords and a free Word template',
     heroDescription:
       'Designed for Mid-Market, Commercial, and Enterprise Account Executives. Proves revenue closing velocity, sales cycle compression, and multi-year contract values.',
     docxUrl:
@@ -1221,10 +1221,10 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'customer-success-manager',
     roleName: 'Customer Success Manager (CSM)',
     category: 'GTM & Retention',
-    metaTitle: 'Customer Success Manager Resume Template (2026 Free ATS)',
+    metaTitle: 'Customer Success Manager Resume Examples + Word CV',
     metaDescription:
-      'Download free ATS Customer Success Manager resume template (Harvard’s free Word template + Google Docs). Highlights Net Retention Rate (NRR), churn reduction, and account expansion.',
-    heroTitle: 'Customer Success Manager Resume Template (ATS-Friendly)',
+      'Customer Success Manager resume samples for new, mid-market and enterprise CSMs, a free Word CV, 12 bullets to fill in and the words 14 live CSM posts use.',
+    heroTitle: 'Customer Success Manager resume (CV): samples, keywords and a free Word template',
     heroDescription:
       'Tailored for Enterprise CSMs, Account Managers, and Retention Leaders. Demonstrates Net Retention Rate (NRR) expansion, customer health scoring, and renewals.',
     docxUrl:

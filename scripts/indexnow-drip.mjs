@@ -72,6 +72,10 @@ function toUrls(files) {
     add(`${ORIGIN}/${m[1]}/resume`, t)
     add(`${ORIGIN}/${m[1]}/letter-of-recommendation`, t)
   })
+  // Deep CV pages: data/cvDeep/<slug>.ts -> /cv-templates/<slug>
+  each(/^data\/cvDeep\/([a-z0-9-]+)\.ts$/, (m, t) => {
+    if (!['index', 'types'].includes(m[1])) add(`${ORIGIN}/cv-templates/${m[1]}`, t)
+  })
   // Concepts pages: data/roleConcepts/<slug>.ts -> /<slug>/concepts
   each(/^data\/roleConcepts\/([a-z0-9-]+)\.ts$/, (m, t) => {
     if (!['index', 'types'].includes(m[1])) add(`${ORIGIN}/${m[1]}/concepts`, t)

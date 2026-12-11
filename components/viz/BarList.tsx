@@ -49,9 +49,10 @@ export default function BarList({
         return (
           <li
             key={r.label}
-            className={`group relative grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 md:grid-cols-[minmax(7rem,13rem)_1fr_minmax(4rem,auto)]${
-              tucked ? 'max-md:hidden max-md:group-has-[:checked]/bars:grid' : ''
-            }`}
+            className={[
+              'group relative grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 md:grid-cols-[minmax(7rem,13rem)_1fr_minmax(4rem,auto)]',
+              tucked ? 'max-md:hidden max-md:group-has-[:checked]/bars:grid' : '',
+            ].join(' ')}
           >
             <span
               className={`min-w-0 truncate text-small ${strong ? 'font-medium text-fg' : 'text-fg-2'}`}
