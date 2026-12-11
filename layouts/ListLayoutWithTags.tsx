@@ -68,6 +68,11 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/gemini-transcribe-1-live-1-review-price-vs-scribe-v3-mai-transcribe-2026',
+    label:
+      'New: Gemini Transcribe 1 and Live 1, price and ranking vs Scribe v3 and MAI Transcribe 2.5',
+  },
+  {
     href: '/blog/cohere-transcribe-2-review-vs-whisper-scribe-v3-best-open-source-speech-to-text-2026',
     label: 'New: Cohere Transcribe 2, free open-source speech-to-text, vs Whisper and Scribe v3',
   },

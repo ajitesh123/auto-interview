@@ -1,0 +1,413 @@
+---
+title: 'Gemini Transcribe 1 Review: Price, Accuracy vs Scribe v3 and MAI'
+date: '2026-12-11'
+lastmod: '2026-12-11'
+tags:
+  - 'Gemini'
+  - 'Speech to Text'
+  - 'STT'
+  - 'Voice AI'
+  - 'Google'
+draft: false
+summary: 'Google released Gemini Transcribe 1 (recorded audio, 93 languages) and Gemini Transcribe Live 1 (live calls, 88 languages) on Dec 10, 2026. What changed from Gemini 3.5 Transcribe, the new price (about $0.19 an audio hour), where it ranks against MAI Transcribe 2.5, Scribe v3, Alibaba, Zoom and Mistral on the independent leaderboard, and who should switch.'
+images: []
+authors: ['default']
+keywords: 'gemini transcribe 1, gemini transcribe live 1, gemini-transcribe-1, gemini-transcribe-live-1, gemini transcribe 1 pricing, gemini transcribe vs scribe v3, gemini transcribe vs mai transcribe, google speech to text new model, best speech to text api december 2026, gemini 3.5 transcribe replacement'
+canonicalUrl: 'https://www.autointerviewai.com/blog/gemini-transcribe-1-live-1-review-price-vs-scribe-v3-mai-transcribe-2026'
+layout: 'PostLayout'
+---
+
+**Gemini Transcribe 1 and Gemini Transcribe Live 1 are Google's new speech-to-text models, released on December 10, 2026, to replace Gemini 3.5 Transcribe and 3.5 Transcribe Live.** Transcribe 1 handles recordings of up to 8 hours in 93 languages; Live 1 transcribes live calls, including 8 kHz phone audio, in 88 languages. Both make fewer errors than the models they replace and cost about a third less. On the independent Artificial Analysis test of recorded English audio, Transcribe 1 scores a 2.18% word error rate at about \$0.19 an audio hour: better and cheaper than its predecessor, but still less accurate than Alibaba, Microsoft MAI Transcribe 2.5 and ElevenLabs Scribe v3, and dearer than MAI and Alibaba.
+
+_Published 11 Dec 2026. Google's facts come from its [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/) (10 Dec 2026), read 11 Dec. Independent scores and prices per minute come from the [Artificial Analysis speech-to-text leaderboard](https://artificialanalysis.ai/speech-to-text/non-streaming), read 11 Dec. Per-token prices from Google's pricing page are as reported by [i10x](https://i10x.ai/news/gemini-transcribe-1-live-1-price-per-hour-benchmarks-vs-mai-transcribe), [OpenTools](https://opentools.ai/news/gemini-transcribe-1-live-1-pricing-limits-api-migration-guide) and [DataStudios](https://www.datastudios.org/post/google-gemini-transcribe-1-api-pricing-1-25-per-1m-audio-tokens-37-percent-cheaper); Google's pricing page did not load for us, so check it before you budget. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **What:** two Google speech-to-text models, released 10 Dec 2026. `gemini-transcribe-1` for recorded audio and `gemini-transcribe-live-1` for live streams and phone calls.
+- **Replaces:** Gemini 3.5 Transcribe and Gemini 3.5 Transcribe Live. Launch reports describe switching as a change of model name; Google has not given a shutdown date for the 3.5 models.
+- **Languages:** 93 (Transcribe 1) and 88 (Live 1), with the language tagged automatically.
+- **Accuracy, independent:** Transcribe 1 scores 2.18% on the Artificial Analysis English test (read 11 Dec; Google rounds it to 2.2%), down from 2.6% for 3.5 Transcribe. Google says Live 1 scores 2.6% on the streaming test, third overall.
+- **Accuracy, Google's pick:** Live 1 ranks first for streaming on Voice Arena, a human-rated leaderboard: 6.1% word error rate against 6.8% for AssemblyAI and 7.5% for ElevenLabs, as reported by AI Weekly (Google's post itself names no rivals).
+- **Price:** \$3.20 per 1,000 minutes for Transcribe 1 on Artificial Analysis, about \$0.19 an hour. Reported token prices: \$1.25 per million audio tokens in, \$7.50 per million text tokens out, down from \$2.00 / \$12.00.
+- **Limits:** speaker labels for up to 8 speakers, only on recordings under 15 minutes; 1,000 custom words per request; no batch discount.
+- **Where:** Gemini API and Google AI Studio from day one, Gemini for business for companies; partners Pipecat, LiveKit, Agora and Stream are adding Live 1.
+
+</KeyFacts>
+
+<LessonCards
+  label="Gemini Transcribe 1 in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: "Google's new speech-to-text pair",
+      body: 'One model for files up to 8 hours, one for live calls and voice agents. Both replace the 3.5 Transcribe models from August.',
+      tone: 'blue',
+    },
+    {
+      tag: 'What changed',
+      title: 'Fewer errors, about a third cheaper',
+      body: '2.18% against 2.6% on the independent English test, and audio input down from $2.00 to $1.25 per million tokens.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'Not the cheapest or most accurate',
+      body: 'MAI Transcribe 2.5 and Scribe v3 score 1.95%; MAI costs about half as much. Speaker labels stop at 15-minute files.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Switch if you are already on Gemini',
+      body: 'Same API, new model name, lower bill. If you are choosing fresh, test it against MAI and Scribe on your own calls.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What are Gemini Transcribe 1 and Transcribe Live 1?
+
+**Two Gemini Audio models that turn speech into text: Transcribe 1 for recorded audio, Live 1 for audio that is still being spoken.** Google's [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/), by Parisa Haghani and Anton Beckerman, calls them the first Gemini Audio models under a new naming scheme, which is why the version number drops from 3.5 to 1.
+
+<LessonCards
+  numbered
+  label="Which one does what"
+  cards={[
+    {
+      title: 'Transcribe 1: recordings',
+      body: 'Calls, meetings, podcasts and lectures up to 8 hours in one request. Word-level timestamps, speaker labels (up to 8 speakers on files under 15 minutes), 93 languages.',
+      tone: 'white',
+    },
+    {
+      title: 'Live 1: live speech',
+      body: 'Streams text while a person talks. Built for voice agents and phone calls on compressed 8 kHz audio; Google says it handles background noise, short replies and spelled-out codes, and does not cut speakers off early. 88 languages.',
+      tone: 'white',
+    },
+    {
+      title: 'Both: your words',
+      body: 'Up to 1,000 custom terms per request (product names, people, places), and automatic language tags.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+Google is also putting the models inside its own products: the Gemini app, automatic captions on YouTube (including Shorts), and next Chrome and Google Antigravity. For developers, the launch partners named are Pipecat, Agora, LiveKit and Stream, the frameworks many voice-agent teams already use.
+
+## What changed from Gemini 3.5 Transcribe?
+
+**Lower error rates, a lower price and faster batch processing; the features are much the same.**
+
+<CompareTable
+  corner="Spec"
+  label="New models against the ones they replace"
+  caption="Accuracy: Google launch post and Artificial Analysis leaderboard, read 11 Dec 2026 (word error rate, lower is better). Token prices: Google's Gemini API pricing page as reported by i10x, OpenTools and DataStudios on 10–11 Dec 2026. Per-hour figures for the live models are i10x's blended estimates."
+  columns={[
+    { name: '3.5 Transcribe' },
+    { name: 'Transcribe 1' },
+    { name: '3.5 Transcribe Live' },
+    { name: 'Transcribe Live 1' },
+  ]}
+  rows={[
+    {
+      label: 'Error rate, Artificial Analysis',
+      sub: 'recorded / streaming test',
+      cells: ['2.6%', { v: '2.18%', best: true }, '4.0%', { v: '2.6%', best: true }],
+    },
+    {
+      label: 'Audio in, per 1M tokens',
+      cells: ['$2.00', { v: '$1.25', best: true }, '$3.50', { v: '$2.50', best: true }],
+    },
+    {
+      label: 'Text out, per 1M tokens',
+      cells: ['$12.00', { v: '$7.50', best: true }, '$21.00', { v: '$15.00', best: true }],
+    },
+    {
+      label: 'About per audio hour',
+      cells: ['$0.30', { v: '$0.19', best: true }, '$0.54', { v: '$0.38', best: true }],
+    },
+    {
+      label: 'Languages',
+      cells: ['not compared', '93', 'not compared', '88'],
+    },
+    {
+      label: 'Speed on recordings',
+      cells: ['baseline', { v: 'about 30% faster', best: true }, '–', '–'],
+    },
+  ]}
+/>
+
+In plain numbers: audio input is 37.5% cheaper for Transcribe 1 (\$1.25 against \$2.00) and about 29% cheaper for Live 1 (\$2.50 against \$3.50). The recorded-audio error rate falls from 2.6% to 2.18%, which is about 16% fewer wrong words: (2.6 − 2.18) ÷ 2.6. Both percentages are our arithmetic on the figures above. The 3.5 Live streaming figure (4.0%) is from i10x's reading of Artificial Analysis.
+
+## How accurate is it against Scribe v3, MAI Transcribe 2.5 and the rest?
+
+**It depends on which leaderboard you read: Google leads the human-rated Voice Arena streaming board, but on the Artificial Analysis recorded-audio test five other companies score better.** Here are both, and why they disagree.
+
+<Figure
+  label="AA-WER, independent English test of recorded audio, best model per company · lower is better"
+  title="On the independent test, Gemini Transcribe 1 ranks sixth by company: Alibaba, Microsoft and ElevenLabs make fewer errors"
+  source={[
+    {
+      label: 'Artificial Analysis: speech-to-text leaderboard (non-streaming)',
+      url: 'https://artificialanalysis.ai/speech-to-text/non-streaming',
+    },
+  ]}
+  updated="Read 11 Dec 2026"
+  note="One row per company, its most accurate model. Microsoft and ElevenLabs tie at 1.95%. Microsoft's older MAI-Transcribe-2 (2.04%) also scores better, and ElevenLabs Scribe v2 scores 2.18%, level with Gemini Transcribe 1. The test mixes voice-agent conversations, European Parliament speeches and earnings calls, all in English."
+  table={{
+    head: ['Rank', 'Model', 'Company', 'AA-WER', 'Price per 1,000 min'],
+    rows: [
+      ['1', 'Fun-Realtime-ASR-preview', 'Alibaba Cloud', '1.73%', '$2.82'],
+      ['=2', 'MAI-Transcribe-2.5', 'Microsoft AI', '1.95%', '$1.67'],
+      ['=2', 'Scribe v3', 'ElevenLabs', '1.95%', '$3.33'],
+      ['4', 'Zoom Scribe V2.1 Pro', 'Zoom', '2.06%', '$5.83'],
+      ['5', 'Voxtral Small Transcribe 3', 'Mistral', '2.09%', '$4.00'],
+      ['6', 'Gemini Transcribe 1', 'Google', '2.18%', '$3.20'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 2 }}
+    rows={[
+      { label: '1. Alibaba Fun-Realtime-ASR-preview', value: 1.73 },
+      { label: '=2. Microsoft MAI-Transcribe-2.5', value: 1.95 },
+      { label: '=2. ElevenLabs Scribe v3', value: 1.95 },
+      { label: '4. Zoom Scribe V2.1 Pro', value: 2.06 },
+      { label: '5. Mistral Voxtral Small Transcribe 3', value: 2.09 },
+      { label: '6. Google Gemini Transcribe 1', value: 2.18, highlight: true },
+    ]}
+  />
+</Figure>
+
+For live audio, Google says Live 1 scores 2.6% on the Artificial Analysis streaming test, third overall, and i10x reads its delay at 0.33 seconds after the speaker stops, against 0.13 seconds for Microsoft's MAI-Transcribe 2 streaming model. We could not read the streaming table ourselves, so the rank is Google's.
+
+On [Voice Arena](https://voicearena.com/), a leaderboard built on human ratings and named entities (names, numbers, places), Google reports Live 1 first for streaming: 6.1% word error rate against 6.8% for the runner-up, which AI Weekly names as AssemblyAI, with ElevenLabs at 7.5%; that puts Live 1 ahead of ElevenLabs' streaming model on this board. Entity accuracy is 72.7% (SiliconANGLE compares this with 71.6% for Gemini 3.5 Transcribe) ([SiliconANGLE](https://siliconangle.com/2026/12/10/googles-newest-speech-transcription-models-are-faster-and-make-less-mistakes), [AI Weekly](https://aiweekly.co/alerts/google-debuts-gemini-transcribe-1-with-93-languages-22-wer)). On Voice Arena's recorded-audio board Google places third.
+
+<Insight title="Why the two leaderboards disagree">
+
+Error rates are only comparable on the same audio. Voice Arena's sets are harder (accents, noise, names), so every model's number is higher, and it rewards getting entities right. Artificial Analysis uses fixed English sets. A model can lead one and sit sixth on the other. For your decision, the only board that counts is your own recordings: see the test plan below.
+
+</Insight>
+
+## What does Gemini Transcribe 1 cost per month?
+
+**About \$320 for 100,000 minutes of recorded audio, against \$167 for MAI Transcribe 2.5 and \$333 for Scribe v3.** That is roughly 1,700 hours of calls, a mid-sized sales or support team's month.
+
+<StatRow
+  stats={[
+    { label: 'Transcribe 1', value: '$0.19', sub: 'per audio hour (AA)' },
+    { label: 'Transcribe Live 1', value: '≈ $0.38', sub: 'per hour, i10x estimate' },
+    { label: 'Audio input price', value: '−37.5%', sub: 'vs 3.5 Transcribe' },
+    { label: 'Custom words', value: '1,000', sub: 'per request' },
+  ]}
+/>
+
+<Figure
+  label="Monthly bill to transcribe 100,000 minutes of recorded audio, US dollars · lower is cheaper"
+  title="Gemini Transcribe 1 cuts the Gemini bill from about $500 to $320, but MAI Transcribe 2.5 does the same job for about half"
+  source={[
+    {
+      label: 'Artificial Analysis: speech-to-text leaderboard prices (non-streaming)',
+      url: 'https://artificialanalysis.ai/speech-to-text/non-streaming',
+    },
+  ]}
+  updated="Prices read 11 Dec 2026 (Gemini 3.5 Transcribe read 8 Dec 2026)"
+  note="Monthly cost = price per 1,000 minutes × 100. Gemini 3.5 Transcribe: $0.30 per audio hour on the same leaderboard on 8 Dec, so $5.00 per 1,000 minutes. MAI Transcribe 2.5's $0.10 an hour is a limited-time price; Microsoft's Azure note ends the offer on 31 Dec 2026."
+  table={{
+    head: ['Model', 'Price per 1,000 min', '100,000 min a month'],
+    rows: [
+      ['Microsoft MAI-Transcribe-2.5', '$1.67', '$167'],
+      ['Alibaba Fun-Realtime-ASR-preview', '$2.82', '$282'],
+      ['Google Gemini Transcribe 1', '$3.20', '$320'],
+      ['ElevenLabs Scribe v3', '$3.33', '$333'],
+      ['Mistral Voxtral Small Transcribe 3', '$4.00', '$400'],
+      ['Google Gemini 3.5 Transcribe', '$5.00', '$500'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 0 }}
+    rows={[
+      { label: 'MAI-Transcribe-2.5', value: 167 },
+      { label: 'Alibaba Fun-Realtime-ASR', value: 282 },
+      { label: 'Gemini Transcribe 1', value: 320, highlight: true },
+      { label: 'ElevenLabs Scribe v3', value: 333 },
+      { label: 'Mistral Voxtral Small', value: 400 },
+      { label: 'Gemini 3.5 Transcribe', value: 500 },
+    ]}
+  />
+</Figure>
+
+Two more price facts from the reports: neither model supports Google's Batch API, so there is no half-price overnight option, and both are on the Gemini API free tier, where Google may use your audio to improve its products. Keep customer calls on the paid tier.
+
+## The top 5 speech-to-text APIs, December 2026, ranked
+
+**For recorded audio on the independent test: 1. Alibaba Fun-Realtime-ASR-preview, =2. Microsoft MAI Transcribe 2.5 and ElevenLabs Scribe v3 (tied), 4. Zoom Scribe V2.1 Pro, 5. Mistral Voxtral Small Transcribe 3. Gemini Transcribe 1 is sixth.** Where each fits:
+
+<CompareTable
+  corner="Model"
+  label="Top 5 recorded-audio STT APIs plus Gemini Transcribe 1"
+  caption="Error rate and price: Artificial Analysis leaderboard, read 11 Dec 2026 (price per hour = price per 1,000 minutes × 0.06). Best for: our reading of each vendor's stated strengths in our earlier reviews."
+  columns={[{ name: 'AA-WER' }, { name: 'Per hour' }, { name: 'Best for' }]}
+  rows={[
+    {
+      label: '1. Alibaba Fun-Realtime-ASR-preview',
+      cells: [{ v: '1.73%', best: true }, '$0.17', 'Lowest English error rate; still a preview'],
+    },
+    {
+      label: '=2. Microsoft MAI-Transcribe-2.5',
+      cells: [
+        '1.95%',
+        { v: '$0.10', best: true },
+        'Cheapest; 65 languages incl. Hindi; promo price to 31 Dec',
+      ],
+    },
+    {
+      label: '=2. ElevenLabs Scribe v3',
+      cells: ['1.95%', '$0.20', 'Teams already on ElevenLabs voices'],
+    },
+    {
+      label: '4. Zoom Scribe V2.1 Pro',
+      cells: ['2.06%', '$0.35', 'Meeting audio'],
+    },
+    {
+      label: '5. Mistral Voxtral Small Transcribe 3',
+      cells: ['2.09%', '$0.24', 'European vendor; open-weight family'],
+    },
+    {
+      label: '6. Google Gemini Transcribe 1',
+      cells: ['2.18%', '$0.19', '8-hour files, Gemini stack, live twin model'],
+    },
+  ]}
+/>
+
+Gemini's real edge is not on this table: one vendor gives you a recorded-audio model, a live model for phone calls and the language model in the same API, and the live model is already in Pipecat and LiveKit. For more on the other names, see our [MAI Transcribe 2.5 review](/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026) and [Cohere Transcribe 2 review](/blog/cohere-transcribe-2-review-vs-whisper-scribe-v3-best-open-source-speech-to-text-2026) for open-weight options.
+
+<QuickCheck
+  q="Your team wants call notes that say who said what on 40-minute sales calls. Which Gemini setup does that?"
+  options={[
+    'Transcribe Live 1 during the call: it labels speakers as it goes',
+    'Transcribe 1 on the full 40-minute recording: it labels up to 8 speakers',
+    'Neither labels speakers on a 40-minute file; split the audio or add a separate diarization step',
+  ]}
+  answer={2}
+  why="Google says Transcribe 1 separates up to 8 speakers only on recordings under 15 minutes, and OpenTools reports that Live 1 does no speaker labels or word timestamps. For a 40-minute call you either cut it into chunks under 15 minutes (and match speakers across chunks) or use a separate speaker-labelling step."
+/>
+
+## Who should switch, and who should not?
+
+<LessonCards
+  cards={[
+    {
+      tag: 'Switch now',
+      title: 'Teams on Gemini 3.5 Transcribe',
+      body: 'Change the model name, keep your code, cut the bill by about a third and the error rate by about a sixth.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Good fit',
+      title: 'Long recordings and live calls from one vendor',
+      body: 'Lectures, hearings, podcasts up to 8 hours; a Pipecat or LiveKit voice agent that already runs on Gemini.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Test first',
+      title: 'Hindi and Hinglish calls in India',
+      body: "Google's post gives language counts, not a list. Check that your languages are on the model page, then test on real 8 kHz calls next to Sarvam and MAI Transcribe 2.5.",
+      tone: 'sun',
+    },
+    {
+      tag: 'Look elsewhere',
+      title: 'Cheapest bill or lowest error rate',
+      body: 'MAI Transcribe 2.5 is cheaper at the same 1.95% error rate as Scribe v3; Alibaba leads accuracy. Both beat Gemini on the independent test.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+For Indian languages specifically, start with [the best STT models for Indian accents and Hinglish](/blog/best-stt-models-indian-accents-hinglish-2026) and the [Sarvam Dictate review](/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026). For live voice agents, our [best STT models for voice agents](/blog/best-stt-speech-to-text-models-voice-agents-2026) ranks the streaming options, and the predecessor is covered in our [Gemini 3.5 Transcribe review](/blog/gemini-3-5-transcribe-speech-to-text-review-2026).
+
+## How do you test it on your own calls?
+
+<Flow
+  label="A one-afternoon test before you switch"
+  steps={[
+    {
+      title: 'Pick 50 real recordings',
+      body: 'Your hardest audio: phone-line calls, background noise, product and customer names, two languages in one call.',
+    },
+    {
+      title: 'Write the answer for 10',
+      body: 'A person transcribes 10 carefully. That is your answer key for word error rate and for names.',
+    },
+    {
+      title: 'Add your 1,000 words',
+      body: 'Put product names, competitor names and city names in the custom vocabulary. Run once without and once with it.',
+    },
+    {
+      title: 'Run two rivals on the same files',
+      body: 'MAI Transcribe 2.5 and Scribe v3 (or your current model). Same files, same settings, count errors on the 10.',
+    },
+    {
+      title: 'Price your real month',
+      body: 'Minutes per month × each price. Switch only if accuracy on your audio pays for the difference.',
+    },
+  ]}
+/>
+
+Free AI Studio keys are fine for this test with sample audio, but do not send real customer calls on the free tier: Google may use free-tier content to improve its products.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. Every session is transcribed and scored against your own rubric, with strengths, weaknesses and a transcript in the report. The speech models underneath are chosen and managed for you, so when a model like Gemini Transcribe 1 arrives, testing it on real calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is Gemini Transcribe 1?</summary>
+
+Google's speech-to-text model for recorded audio, released on December 10, 2026. It transcribes files up to 8 hours long in 93 languages, with word-level timestamps, up to 1,000 custom vocabulary terms and speaker labels for up to 8 speakers on recordings under 15 minutes. It replaces Gemini 3.5 Transcribe; the model name in the API is gemini-transcribe-1.
+
+</details>
+
+<details>
+<summary>What is the difference between Gemini Transcribe 1 and Gemini Transcribe Live 1?</summary>
+
+Transcribe 1 works on finished recordings; Live 1 streams text while someone is speaking, for voice agents and live phone calls, including 8 kHz telephony audio. Live 1 covers 88 languages against 93, costs more per token, and is reported not to provide speaker labels or word timestamps.
+
+</details>
+
+<details>
+<summary>How much does Gemini Transcribe 1 cost?</summary>
+
+Artificial Analysis lists it at \$3.20 per 1,000 minutes, about \$0.19 an audio hour (read 11 Dec 2026). Reported token prices from Google's pricing page are \$1.25 per million audio input tokens and \$7.50 per million text output tokens, against \$2.00 and \$12.00 for Gemini 3.5 Transcribe. Transcribe Live 1 is reported at \$2.50 and \$15.00, about \$0.38 an hour.
+
+</details>
+
+<details>
+<summary>Is Gemini Transcribe 1 better than ElevenLabs Scribe v3?</summary>
+
+On the independent Artificial Analysis English test, no: Scribe v3 scores 1.95% against 2.18% for Gemini Transcribe 1, at a similar price (\$3.33 against \$3.20 per 1,000 minutes). For live audio, Google reports that Live 1 beats ElevenLabs on the Voice Arena streaming board, 6.1% against 7.5% word error rate.
+
+</details>
+
+<details>
+<summary>Is Gemini Transcribe 1 better than Microsoft MAI Transcribe 2.5?</summary>
+
+On the Artificial Analysis English test, MAI Transcribe 2.5 is more accurate (1.95% against 2.18%) and about half the price (\$1.67 against \$3.20 per 1,000 minutes), though Microsoft's price is a limited-time offer to 31 Dec 2026. Gemini's advantages are 8-hour files, a live streaming twin and a single Gemini API.
+
+</details>
+
+<details>
+<summary>Does Gemini Transcribe 1 support Hindi?</summary>
+
+Google's launch post gives language counts (93 and 88) but not the list, so check the model page for Hindi and the Indian language you need before you switch. Then test on your own 8 kHz call recordings, since phone audio and Hinglish are harder than benchmark audio.
+
+</details>
+
+<details>
+<summary>Is Gemini Transcribe 1 free?</summary>
+
+Both models are on the Gemini API free tier with rate limits, and you can try them in Google AI Studio. On the free tier Google may use your content to improve its products, so business calls belong on the paid tier.
+
+</details>
