@@ -68,6 +68,11 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/elevenai-review-elevenlabs-meeting-notes-dictation-vs-granola-wispr-flow-2026',
+    label:
+      "New: ElevenAI, ElevenLabs' free meeting notes + dictation app, vs Granola and Wispr Flow",
+  },
+  {
     href: '/blog/gemini-transcribe-1-live-1-review-price-vs-scribe-v3-mai-transcribe-2026',
     label:
       'New: Gemini Transcribe 1 and Live 1, price and ranking vs Scribe v3 and MAI Transcribe 2.5',

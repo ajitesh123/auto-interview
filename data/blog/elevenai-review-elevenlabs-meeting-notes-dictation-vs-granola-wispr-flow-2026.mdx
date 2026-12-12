@@ -1,0 +1,395 @@
+---
+title: 'ElevenAI Review (Dec 2026): vs Granola, Wispr Flow, Fireflies, Otter'
+date: '2026-12-12'
+lastmod: '2026-12-12'
+tags:
+  - 'ElevenLabs'
+  - 'AI Meeting Notes'
+  - 'Dictation'
+  - 'Speech to Text'
+  - 'Voice AI'
+draft: false
+summary: 'ElevenLabs opened early access to ElevenAI this week: a Mac app that takes meeting notes without a bot and types what you say in any app, in 90+ languages, on its Scribe v3 speech model. What it does, what it costs (free during early access), what is missing (Windows, a price after the beta), and how it ranks against Granola, Wispr Flow, Fireflies and Otter on price, platforms and bots.'
+images: []
+authors: ['default']
+keywords: 'elevenai, elevenlabs elevenai, elevenai review, elevenai pricing, elevenai vs granola, elevenai vs wispr flow, elevenlabs meeting notes app, elevenlabs dictation app, best meeting notes and dictation app 2026, bot-free meeting notes app, granola vs wispr flow'
+canonicalUrl: 'https://www.autointerviewai.com/blog/elevenai-review-elevenlabs-meeting-notes-dictation-vs-granola-wispr-flow-2026'
+layout: 'PostLayout'
+---
+
+**ElevenAI is ElevenLabs' new desktop app for meeting notes and dictation: it records Zoom, Google Meet, Teams and in-person meetings without sending a bot into the call, and it types what you say into any app, in more than 90 languages.** Early access opened this week (reported 9–10 December 2026) on Apple Silicon Macs only, it is free while in early access, and it runs on Scribe v3, which ties for second on the independent Artificial Analysis speech-to-text test (1.95% word error rate). It is the only app in this group whose speech model has a published independent score, but today it has a waitlist, no Windows app and no published price. If you need a tool this week, Wispr Flow and Granola do the same two jobs on more devices.
+
+_Published 12 Dec 2026. ElevenAI facts come from ElevenLabs' [product page](https://elevenlabs.io/elevenai), read 12 Dec, and launch coverage by [TestingCatalog](https://testingcatalog.com/elevenlabs-launches-elevenai-for-meeting-notes-and-dictation) (10 Dec), [Let's Data Science](https://letsdatascience.com/news/elevenlabs-launches-elevenai-desktop-app-for-meeting-notes-a-fc76dc20) (9 Dec) and [TechCrunch](https://techcrunch.com/2026/11/13/elevenlabs-new-app-combines-meeting-note-taking-and-dictation-for-teams/) (13 Nov preview). Rival prices come from each vendor's own pricing page, read 12 Dec 2026. We have not used ElevenAI ourselves yet: this review is built from published facts, and we will add a hands-on test when our access opens. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it is not a note taker and appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **What:** a Mac desktop app from ElevenLabs with two jobs: meeting notes (transcript with speaker labels, summary, action items, a draft follow-up) and dictation into any text field.
+- **No bot:** it captures meeting audio on your computer; ElevenLabs' page says "No bot in the call". It can show a recording notice, but telling other people is still your job.
+- **Engine:** Scribe v3, ElevenLabs' speech-to-text model. ElevenLabs quotes 98.1% word accuracy (1.9% error) on the Artificial Analysis index; the leaderboard showed 1.95% on 12 Dec, tied second with Microsoft MAI-Transcribe-2.5 in the table.
+- **Languages:** 90+.
+- **Price:** free during early access, with fair use. Co-founder Mati Staniszewski said free "for the next three months" (TestingCatalog). No price after that yet; Enterprise is custom.
+- **Who gets in:** the first 1,111 sign-ups on launch day, then "waves over the coming weeks". Apple Silicon, macOS 12 or later. Windows "coming soon".
+- **AI tools:** a local, read-only MCP connection lets approved assistants (Claude, ChatGPT, Gemini, Codex) search your notes (TestingCatalog).
+- **Security:** local storage option, data residency, SOC 2 Type II, ISO 27001 and ISO 42001 listed on the product page.
+
+</KeyFacts>
+
+<LessonCards
+  label="ElevenAI in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'Notes and dictation in one Mac app',
+      body: 'Records any meeting without a bot, then writes the summary, action items and follow-up. Hold a key anywhere else and it types what you say.',
+      tone: 'blue',
+    },
+    {
+      tag: 'What is new',
+      title: 'A speech-model maker builds the app',
+      body: 'ElevenLabs is best known for its speech APIs. Now it ships its own app on Scribe v3, which ties second on the independent test.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'Mac only, waitlist, no price yet',
+      body: 'Apple Silicon Macs, access in waves, free only during early access. No Windows or phone app today.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Join the list, keep your current tool',
+      body: 'Request access and test it beside Granola or Wispr Flow for two weeks. Switch only if your own meetings come out better.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What is ElevenAI?
+
+**An ElevenLabs app that listens to your meetings and your voice and turns both into text you can use.** ElevenLabs first showed it at its 11/11 Summit in New York in November; TechCrunch reported it as a preview for teams, with sign-up only. This week the Mac app opened to the first early-access users.
+
+<LessonCards
+  numbered
+  label="What it does"
+  cards={[
+    {
+      title: 'Meeting notes',
+      body: 'Zoom, Google Meet, Teams or a meeting in the room. You can follow the live transcript and ask questions during the meeting. After it ends you get a transcript with speakers, a summary, action items and a draft follow-up.',
+      tone: 'white',
+    },
+    {
+      title: 'Dictation anywhere',
+      body: 'Pick a keyboard shortcut and speak into any text field: email, Slack, a doc, a prompt box. Choose word-for-word text or cleaned-up text with filler words removed. A custom dictionary keeps names and terms spelled right.',
+      tone: 'white',
+    },
+    {
+      title: 'Hand-off to AI tools and agents',
+      body: 'A read-only MCP connection lets approved assistants search your notes. For companies, ElevenLabs engineers can connect notes to a CRM or ticketing tool and to ElevenAgents routines; live help for contact-centre teams is in pilot.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<StatRow
+  stats={[
+    { label: 'Languages', value: '90+', sub: 'ElevenLabs product page' },
+    { label: 'Scribe v3 AA-WER', value: '1.95%', sub: 'tied 2nd, read 12 Dec' },
+    { label: 'Day-one seats', value: '1,111', sub: 'then waves (TestingCatalog)' },
+    { label: 'Price now', value: '$0', sub: 'early access, Mac only' },
+  ]}
+/>
+
+## What changed: why does this launch matter?
+
+**The company behind one of the most accurate speech models now sells a note-taking and dictation app of its own.** In November, TechCrunch noted that Fireflies, Granola and Wispr Flow had all released competing dictation or note-taking features. ElevenAI arrives with both jobs from day one.
+
+Three things are new compared with the apps already on the market:
+
+- **Engine:** Scribe v3 scores 1.95% on the [Artificial Analysis recorded-audio test](https://artificialanalysis.ai/speech-to-text/non-streaming) (read 12 Dec), level with MAI-Transcribe-2.5, behind only Alibaba (1.73%). The four rivals publish no score for their engines.
+- **Speakers:** ElevenLabs says its live model makes 39% fewer speaker-labelling errors than the next-best live model it tested: its own test, no rivals named.
+- **Agents:** ElevenLabs says its engineers can connect ElevenAI notes to custom agents on ElevenAgents. Separately, ElevenAgents now has Routines (public beta) for post-call work ([Futurum](https://futurumgroup.com/insights/elevenlabs-adds-memory-and-routines-to-close-the-post-call-gap), 9 Dec).
+
+## How does ElevenAI compare with Granola, Wispr Flow, Fireflies and Otter?
+
+**On features it matches the best of them; on reach it trails, because it is Mac-only and invite-only.** Here are the five side by side, from each vendor's own page on 12 Dec 2026.
+
+<CompareTable
+  corner="Checked 12 Dec 2026"
+  label="ElevenAI against four meeting-note and dictation apps"
+  caption="Sources: ElevenLabs ElevenAI page and TestingCatalog; Granola plans FAQ; Wispr Flow pricing page; Fireflies pricing page and Fireflies Talk launch post (29 Sep 2026); Otter pricing page. All read 12 Dec 2026. 'Not stated' means the page we read does not say."
+  columns={[
+    { name: 'ElevenAI', sub: 'ElevenLabs', featured: true },
+    { name: 'Granola' },
+    { name: 'Wispr Flow' },
+    { name: 'Fireflies' },
+    { name: 'Otter' },
+  ]}
+  rows={[
+    {
+      label: 'Notes without a bot',
+      cells: [
+        true,
+        true,
+        true,
+        { v: 'Chrome extension', note: 'Bot or extension' },
+        { v: 'Joins as a bot' },
+      ],
+    },
+    {
+      label: 'Dictation into any app',
+      cells: [true, { v: 'Voice typing' }, true, { v: 'Fireflies Talk' }, 'Not listed'],
+    },
+    {
+      label: 'Platforms',
+      cells: [
+        'Mac (Apple Silicon)',
+        'Desktop, iOS, Android',
+        'Mac, Windows, iPhone; dictation also Android',
+        'Desktop, iPhone, Android',
+        'iOS, Android (no desktop app listed)',
+      ],
+    },
+    {
+      label: 'Languages',
+      cells: ['90+', 'Not stated', '100+', '90+ (dictation)', 'Not stated'],
+    },
+    {
+      label: 'Free plan',
+      cells: [
+        { v: 'Free in early access', best: true },
+        '30-day note history',
+        'Weekly word and meeting limits',
+        '400 min storage per team',
+        '300 min a month',
+      ],
+    },
+    {
+      label: 'Cheapest paid plan, billed monthly',
+      cells: ['Not published', { v: '$14', best: true }, '$15', '$18 (list)', '$16.99'],
+    },
+    {
+      label: 'Same plan, billed yearly (per month)',
+      cells: ['Not published', 'Monthly only', '$12', '$10', { v: '$8.33', best: true }],
+    },
+    {
+      label: 'Available today',
+      cells: ['Waitlist, in waves', true, true, true, true],
+    },
+  ]}
+/>
+
+Fireflies shows \$10 "per seat / month, billed annually" for Pro beside \$18 and advertises up to 44% off for yearly billing, which matches \$18 a month on monthly billing. Its page offers recording without the Fireflies bot through the Chrome extension; we could not confirm which plans include it. Otter's pricing page lists no desktop app and no dictation, and Otter's note taker joins as a bot (see our [meeting assistant guide](/blog/best-ai-meeting-assistant-tough-tongue-ai-2026#bot-or-no-bot)).
+
+<Figure
+  label="Cheapest paid plan for one person, billed monthly, US dollars a month · lower is cheaper"
+  title="ElevenAI costs nothing while it is in early access; among the paid apps, Granola is cheapest on monthly billing and Otter on yearly"
+  source={[
+    { label: 'ElevenLabs: ElevenAI', url: 'https://elevenlabs.io/elevenai' },
+    { label: 'Granola: plans FAQ', url: 'https://www.granola.ai/docs/docs/FAQs/granola-plans-faq' },
+    { label: 'Wispr Flow: pricing', url: 'https://wisprflow.ai/pricing' },
+    { label: 'Fireflies: pricing', url: 'https://fireflies.ai/pricing' },
+    { label: 'Otter: pricing', url: 'https://otter.ai/pricing' },
+  ]}
+  updated="Read 12 Dec 2026"
+  note="Plans compared: Granola Business, Wispr Flow Pro, Otter Pro, Fireflies Pro. ElevenAI is $0 only during early access; ElevenLabs has not published a price for after it. Billed yearly, the order changes: Otter $8.33, Fireflies $10, Wispr Flow $12; Granola Business is monthly only."
+  table={{
+    head: ['App', 'Plan', 'Billed monthly', 'Billed yearly (per month)'],
+    rows: [
+      ['ElevenAI', 'Early access', '$0', 'Not published'],
+      ['Granola', 'Business', '$14', 'Not offered'],
+      ['Wispr Flow', 'Pro', '$15', '$12'],
+      ['Otter', 'Pro', '$16.99', '$8.33'],
+      ['Fireflies', 'Pro', '$18', '$10'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 2 }}
+    rows={[
+      { label: 'ElevenAI (early access)', value: 0 },
+      { label: 'Granola Business', value: 14 },
+      { label: 'Wispr Flow Pro', value: 15 },
+      { label: 'Otter Pro', value: 16.99 },
+      { label: 'Fireflies Pro', value: 18 },
+    ]}
+  />
+</Figure>
+
+## The top 5 meeting-notes and dictation apps, December 2026, ranked
+
+**Ranked for one job: a single app that takes meeting notes without a bot and also types for you.** We weigh three things in this order: does it do both jobs without a bot (confirmed on the vendor's page), can you get it today, and does its engine have a published score. That is why invite-only ElevenAI sits below Wispr Flow and Granola but above Fireflies, whose bot-free option we could not confirm by plan, and Otter, which does neither. Each card gives what it is best for and one hard fact from the vendor's own page.
+
+<LessonCards
+  numbered
+  label="Our ranking, 12 Dec 2026"
+  cards={[
+    {
+      tag: 'Wispr Flow',
+      title: 'Best for teams on mixed devices',
+      body: 'Dictation on Mac, Windows, iPhone and Android, and a bot-free note taker on Mac, Windows and iPhone, both on the free plan. Pro: $15 a month, or $12 billed yearly.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Granola',
+      title: 'Best free bot-free note taker',
+      body: 'Device-audio notes and voice typing on the $0 Basic plan, with 30 days of history. Business is $14 a user a month, monthly only.',
+      tone: 'blue',
+    },
+    {
+      tag: 'ElevenAI',
+      title: 'Best engine, if you have a Mac and can wait',
+      body: 'Scribe v3 underneath: 1.95% on the independent test, tied second. 90+ languages. Free in early access; Apple Silicon only, access in waves.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Fireflies',
+      title: 'Best for unlimited free dictation',
+      body: 'Fireflies Talk dictation is unlimited on every plan, free included, in 90+ languages. Pro is $10 a seat billed yearly. Notes without the bot go through its Chrome extension.',
+      tone: 'white',
+    },
+    {
+      tag: 'Otter',
+      title: 'Best price for notes only',
+      body: 'Pro is $8.33 a month billed yearly, the cheapest here, and the free plan gives 300 minutes a month. No dictation and a bot in the call.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+Writing in an Indian language more than in English? None of these five lists Hindi or other Indian languages by name on the pages we read. For dictation in 22 Indian languages, see our [Sarvam Dictate review](/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026), which is an API at ₹0.50 a minute rather than a ready app.
+
+<QuickCheck
+  q="Your company does not allow note-taking bots in client calls, and your sales team uses Windows laptops. Which app can the whole team use today?"
+  options={[
+    'ElevenAI: it never sends a bot',
+    'Otter: the cheapest paid plan',
+    'Wispr Flow: bot-free notes on Windows',
+    'Any of them: every tool here works without a bot',
+  ]}
+  answer={2}
+  why="ElevenAI is bot-free but runs only on Apple Silicon Macs for now, with access in waves. Otter's note taker joins as a bot. Wispr Flow's pricing page lists its bot-free Notetaker on Mac, Windows and iPhone, on the free plan too. Granola is also bot-free; its plans page says desktop apps without naming Windows, so check before you roll it out."
+/>
+
+## Who should use ElevenAI, and who should wait?
+
+<LessonCards
+  cards={[
+    {
+      tag: 'Join the list now',
+      title: 'Mac users who meet in many languages',
+      body: 'Founders, consultants and sellers who run calls in several of the 90+ languages and want the strongest measured engine for free while the beta lasts.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Talk to sales',
+      title: 'Companies already on ElevenLabs',
+      body: 'Teams using ElevenAgents for calls can link meeting notes to CRM, ticketing and follow-up routines with ElevenLabs engineers. Contact-centre live help is a pilot.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Wait',
+      title: 'Windows or phone-first teams',
+      body: 'There is no Windows or mobile app yet. Wispr Flow, Granola and Fireflies already run on those devices.',
+      tone: 'white',
+    },
+    {
+      tag: 'Wait',
+      title: 'Anyone who must budget for 2027',
+      body: 'There is no price after early access. Do not move a team until ElevenLabs publishes one.',
+      tone: 'sun',
+    },
+  ]}
+/>
+
+**Bot-free is not consent-free.** ElevenAI lists recording notices, but telling people is your job. A proposed class action filed in July 2026 against Granola claims exactly this kind of device-audio capture recorded a person without consent; our [meeting assistant guide](/blog/best-ai-meeting-assistant-tough-tongue-ai-2026#consent-what-the-law-says) lists the case and the rules for the US, UK, India, Australia and the UAE. Say at the start of each call that an AI note taker is on, and stop it if anyone objects.
+
+## How do you test ElevenAI against your current tool?
+
+<Flow
+  label="A two-week side-by-side test"
+  steps={[
+    {
+      title: 'Request access',
+      body: 'Sign up on the ElevenAI page. Access opens in waves, so start the request before you plan the test.',
+    },
+    {
+      title: 'Load your words',
+      body: 'Add product names, customer names and internal terms to the dictionary in both apps.',
+    },
+    {
+      title: 'Run both on 10 meetings',
+      body: 'Same meetings, both apps, recording notice on. Include one call with heavy accents and one in your second language.',
+    },
+    {
+      title: 'Check what matters',
+      body: 'Names spelled right, who said what, action items that a person would agree with, and a follow-up you could send with light edits.',
+    },
+    {
+      title: 'Check where notes live',
+      body: 'Keep notes on the device unless shared, connect only approved AI assistants, and ask IT about data residency before company rollout.',
+    },
+  ]}
+/>
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, is not a note taker. It builds AI voice agents that join a Google Meet, Zoom or Teams meeting, or take a phone call, and run the conversation themselves: a screening, a qualification call, a demo. Each session leaves a transcript, a score against your own rubric and the fields you asked it to extract. It also runs AI sales roleplay, where reps practise the discovery or objection call with an AI buyer by voice before the real meeting that a note taker records.
+
+## FAQ
+
+<details>
+<summary>What is ElevenAI?</summary>
+
+ElevenAI is a desktop app from ElevenLabs that takes meeting notes without a bot and lets you dictate into any app, in 90+ languages. It runs on ElevenLabs' Scribe v3 speech-to-text model. Early access opened in December 2026 on Apple Silicon Macs.
+
+</details>
+
+<details>
+<summary>Is ElevenAI free?</summary>
+
+Yes, during early access. ElevenLabs' page says it is free during early access on Mac, and co-founder Mati Staniszewski said it would be free for the next three months (TestingCatalog, 10 Dec 2026). No price for after early access had been published on 12 Dec 2026; Enterprise pricing is custom.
+
+</details>
+
+<details>
+<summary>Does ElevenAI work on Windows or iPhone?</summary>
+
+Not yet. Early access is for Apple Silicon Macs on macOS 12 or later. ElevenLabs lists Windows as coming soon and says other platforms will follow.
+
+</details>
+
+<details>
+<summary>Does ElevenAI join my meeting as a bot?</summary>
+
+No. It captures the audio on your computer for Zoom, Google Meet, Teams and in-person meetings, so no extra participant joins. It can show a recording notice, but you are still responsible for telling the other people that you are recording.
+
+</details>
+
+<details>
+<summary>ElevenAI vs Granola: which is better?</summary>
+
+Both take notes without a bot and both let you dictate. ElevenAI's engine, Scribe v3, has a published independent score (1.95% on Artificial Analysis); Granola does not name its model. Granola is available now on desktop and phones with a free plan (30 days of history) and a \$14 Business plan; ElevenAI is Mac-only, invite-only and free only during early access.
+
+</details>
+
+<details>
+<summary>ElevenAI vs Wispr Flow: which should I pick?</summary>
+
+Pick Wispr Flow if you need it today beyond the Mac: dictation runs on Mac, Windows, iPhone and Android, and the bot-free note taker on Mac, Windows and iPhone, both on the free plan. Pro is \$15 a month or \$12 billed yearly. Try ElevenAI if you are on an Apple Silicon Mac and want ElevenLabs' Scribe v3 engine free during early access.
+
+</details>
+
+<details>
+<summary>How accurate is ElevenAI?</summary>
+
+ElevenLabs quotes 98.1% word accuracy, which is a 1.9% word error rate for Scribe v3 on the Artificial Analysis index. On 12 Dec 2026 the leaderboard table showed 1.95%, tied second (level with MAI-Transcribe-2.5). ElevenLabs also says its live model makes 39% fewer speaker-labelling errors than the next-best live model it tested; that is its own test.
+
+</details>
+
+<details>
+<summary>Can AI tools like Claude or ChatGPT read my ElevenAI notes?</summary>
+
+Only if you approve it. ElevenAI offers a local, read-only MCP connection that approved assistants such as Claude, ChatGPT, Gemini and Codex can use to search transcripts and notes.
+
+</details>
