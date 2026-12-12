@@ -269,7 +269,7 @@ export default async function RoleCVPage({ params }: PageProps) {
                 Resume (CV) templates
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-fg-2">{r}</span>
+              <span className="text-fg-2">{short}</span>
             </nav>
 
             <div
