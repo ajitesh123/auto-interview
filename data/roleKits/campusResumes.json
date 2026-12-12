@@ -680,5 +680,88 @@
       ["Club", "Head, college alumni relations: 2 reunions, 650 alumni reached", "2020–21"],
       ["Fest", "Hospitality lead, college fest: 40 volunteers", "2019–20"]
     ]
+  },
+  "financial-analyst": {
+    "education": [
+      [
+        "B.Com (Hons)",
+        "Ridgeview College of Commerce (fictional)",
+        "8.2 / 10",
+        "Finance club treasurer"
+      ],
+      ["Class XII", "CBSE", "91.2%", ""],
+      ["Class X", "CBSE", "89.8%", ""]
+    ],
+    "labels": [
+      ["Forecast", "Budget", "Variance", "Reporting"],
+      ["Close", "Cost"]
+    ],
+    "internship": [
+      "Harbourline Steel (fictional)",
+      "Finance Intern",
+      "May '21 – Jul '21",
+      [
+        "MIS",
+        "Built a weekly plant cost report for 2 plants; used by the plant controller in monthly reviews"
+      ]
+    ],
+    "cocurricular": [
+      [
+        "Course",
+        "Financial modelling course: 3-statement model and forecast for a listed FMCG company",
+        "2022"
+      ],
+      ["Exam", "CA Intermediate, both groups cleared", "2021"],
+      ["Case comp.", "Finalist, inter-college budgeting case (state-level, 140 teams)", "2021"]
+    ],
+    "extracurricular": [
+      ["Sport", "College badminton team; inter-college doubles runner-up", "2020"],
+      [
+        "Volunteering",
+        "Taught basic book-keeping to 25 shop owners in a weekend programme",
+        "2021"
+      ],
+      ["Music", "Keyboard, college band", "2019"]
+    ],
+    "por": [
+      ["Club", "Treasurer, finance club: ran a ₹1.8L budget for 8 events", "2021–22"],
+      ["Fest", "Finance lead, college fest: closed the books within 10 days of the fest", "2021"]
+    ]
+  },
+  "internship-resume": {
+    "education": [
+      [
+        "B.Tech, Computer Science",
+        "Eastbrook Institute of Technology (fictional)",
+        "8.1 / 10",
+        "No backlogs"
+      ],
+      ["Class XII", "CBSE", "92.4%", ""],
+      ["Class X", "CBSE", "94.0%", ""]
+    ],
+    "labels": [
+      ["Backend", "Testing"],
+      ["Web app", "AI", "DSA"]
+    ],
+    "internship": [
+      "Eastbrook Institute of Technology (fictional)",
+      "Teaching Assistant, Python lab",
+      "Jan '26 – Apr '26",
+      ["Teaching", "Ran a weekly lab for 60 first-years; graded 240 assignments"]
+    ],
+    "cocurricular": [
+      ["Hackathon", "Top 10 of 180 teams at a 36-hour college hackathon (bus-pass app)", "2026"],
+      ["Course", "NPTEL Data Structures and Algorithms in Python, Elite", "2025"],
+      ["Open source", "3 merged pull requests to a Python testing library", "2025"]
+    ],
+    "extracurricular": [
+      ["Sport", "Institute football team, defender", "2024"],
+      ["Volunteering", "Taught basic computing to 30 school students on weekends", "2025"],
+      ["Quiz", "Quiz club; 2 inter-college wins", "2025"]
+    ],
+    "por": [
+      ["Club", "Co-lead, coding club: 6-week Python course for 80 first-years", "2025–26"],
+      ["Fest", "Tech lead, college fest website: 9,000 visits in fest week", "2025"]
+    ]
   }
 }

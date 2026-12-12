@@ -230,7 +230,7 @@ export default async function RoleCVPage({ params }: PageProps) {
       {
         '@type': 'ListItem',
         position: 3,
-        name: `${r} resume template`,
+        name: `${short} resume template`,
         item: `https://www.autointerviewai.com/cv-templates/${roleData.slug}`,
       },
     ],
@@ -239,7 +239,7 @@ export default async function RoleCVPage({ params }: PageProps) {
   const ctaQuestions = [
     'Walk me through your resume in two minutes.',
     'Pick one bullet on your CV. How did you measure that result?',
-    `Why ${r}, and why now?`,
+    deep?.ctaWhy ?? `Why ${short}, and why now?`,
   ]
 
   return (
@@ -360,9 +360,9 @@ export default async function RoleCVPage({ params }: PageProps) {
                 title={`The words ${short} job posts actually use`}
                 intro={
                   <>
-                    We opened {deep.scan.n} open {short} posts ({deep.scan.split}) and counted how
-                    many mention each skill. Put the top words in your bullets where they are true
-                    for you, then check one post with the{' '}
+                    We opened {deep.scan.n} live {short.toLowerCase()} posts ({deep.scan.split}) and
+                    counted how many mention each skill. Put the top words in your bullets where
+                    they are true for you, then check one post with the{' '}
                     <Link href="/resume-keyword-checker" className={link}>
                       free resume keyword checker
                     </Link>
@@ -400,7 +400,7 @@ export default async function RoleCVPage({ params }: PageProps) {
                   </div>
                   <ul className="grid gap-3">
                     <li className="text-small font-semibold text-fg">
-                      Pay, quota and book size the posts state
+                      {deep.statedTitle ?? 'Pay, quota and book size the posts state'}
                     </li>
                     {deep.scan.stated.map((x) => (
                       <li key={x.label} className="rounded-2xl bg-surface p-4 ring-1 ring-border">
@@ -748,7 +748,7 @@ export default async function RoleCVPage({ params }: PageProps) {
           )}
 
           {/* ---------- FAQ ---------- */}
-          <Section id="faq" meta={pl(faqs.length, 'question')} title={`${r} resume FAQs`}>
+          <Section id="faq" meta={pl(faqs.length, 'question')} title={`${short} resume FAQs`}>
             <div className="max-w-3xl space-y-3">
               {faqs.map((faq, i) => (
                 <details

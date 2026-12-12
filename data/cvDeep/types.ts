@@ -53,4 +53,8 @@ export interface CvDeep {
   sample: ResumeKit['sample']
   docx: string // public path of our own Word template
   related: { href: string; title: string; body: string }[]
+  /** Heading over the stated pay cards (default: sales wording) */
+  statedTitle?: string
+  /** Third mock-interview question at the end (default: "Why <role>, and why now?") */
+  ctaWhy?: string
 }

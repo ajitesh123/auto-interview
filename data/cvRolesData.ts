@@ -1299,12 +1299,12 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'financial-analyst',
     roleName: 'Financial Analyst',
     category: 'Finance & Banking',
-    metaTitle: 'Financial Analyst Resume Template (2026 Free ATS Word)',
+    metaTitle: 'Financial Analyst & FP&A Resume Samples + Word CV',
     metaDescription:
-      'Download free ATS Financial Analyst resume template (Harvard’s free Word template + Google Docs). Highlights financial modeling, DCF valuation, variance analysis, and Excel macros.',
-    heroTitle: 'Financial Analyst Resume Template (ATS-Friendly)',
+      'Financial Analyst resume samples for CA/MBA freshers, FP&A analysts and senior analysts, a free Word CV, 12 bullets to fill in and the words 14 live FP&A posts use.',
+    heroTitle: 'Financial Analyst resume (CV): samples, keywords and a free Word template',
     heroDescription:
-      'Engineered for Corporate FP&A, Investment Banking, and Private Equity analysts. Single-column Harvard-style layout showcasing valuation models, budgeting, and variance analysis.',
+      'For corporate financial analysts and FP&A analysts in India and the US: forecasts, budgets, variance analysis and the reports leaders read.',
     docxUrl:
       'https://cdn-careerservices.fas.harvard.edu/wp-content/uploads/sites/161/2025/09/2025-template_bullet.docx',
     gdocsUrl:
@@ -1667,14 +1667,14 @@ export const CV_ROLES: Record<string, CVRoleData> = {
 
   'internship-resume': {
     slug: 'internship-resume',
-    roleName: 'College Internship & Co-op',
+    roleName: 'Internship (College & Co-op)',
     category: 'Students & Graduates',
-    metaTitle: 'Internship Resume Template (2026 Free ATS Word Format)',
+    metaTitle: 'Internship Resume Template & Examples for Students (Word)',
     metaDescription:
-      'Download free ATS resume template for summer internships and co-ops (Harvard’s free Word template). Zero work experience formatting tips, projects, and coursework.',
-    heroTitle: 'College Internship Resume Template (ATS-Friendly)',
+      'Internship resume samples for first-years, software and business students, a free one-page Word CV, 12 bullets to fill in and what 14 live internship posts ask for.',
+    heroTitle: 'Internship resume (CV): samples for students, keywords and a free Word template',
     heroDescription:
-      'Designed for college students applying for competitive summer internships, co-ops, and research fellowships. Highlights relevant coursework, leadership, and class projects.',
+      'For college students applying for summer internships in software, data, business and finance: projects, coursework, skills and grades.',
     docxUrl:
       'https://cdn-careerservices.fas.harvard.edu/wp-content/uploads/sites/161/2025/09/2025-template_bullet.docx',
     gdocsUrl:
