@@ -68,6 +68,11 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/chatgpt-advanced-voice-retired-gpt-live-limits-vs-gemini-live-claude-2026',
+    label:
+      'New: ChatGPT retired Advanced voice. GPT-Live limits by plan, and Gemini Live, Claude, Grok ranked',
+  },
+  {
     href: '/blog/elevenai-review-elevenlabs-meeting-notes-dictation-vs-granola-wispr-flow-2026',
     label:
       "New: ElevenAI, ElevenLabs' free meeting notes + dictation app, vs Granola and Wispr Flow",

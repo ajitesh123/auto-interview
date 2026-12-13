@@ -1,0 +1,11 @@
+# Brief: ChatGPT retires Advanced and Standard voice (Dec 11, 2026) — launch post
+
+- **News:** On Dec 11, 2026 OpenAI removed Advanced and Standard voice from ChatGPT; every voice chat now runs on GPT-Live (GPT-Live-1.1, or the smaller GPT-Live-1.1 Quip on Free and Go). Announced Nov 10. Wide coverage Dec 11–13 (Notebookcheck, Interesting Engineering, Gizbot, YourStory, i10x, Banyan Brief), loud user pushback on the OpenAI forum.
+- **Reader:** ChatGPT users (India is ChatGPT's largest market) who lost the voice they used, students who practise out loud, and founders/PMs who watch consumer voice to decide which model to build on.
+- **After the page the reader can:** know what changed and what still works (video, screen share, Read Aloud), know their daily voice hours by plan in $ and ₹, protect their audio (30-day clips, training opt-in), and pick an alternative (Gemini Live, Claude, Grok, Copilot) on hard facts.
+- **Target queries:** chatgpt advanced voice retired, chatgpt standard voice gone, gpt-live limits, chatgpt voice limit per day, chatgpt live vs advanced voice, chatgpt voice hindi, best chatgpt voice alternative, gemini live vs chatgpt voice.
+- **Gap:** news pages report the change; none rank the alternatives with sourced plan facts, give ₹ prices, or connect the consumer models to the independent speech-to-speech leaderboard and API prices.
+- **Visuals:** KeyFacts; LessonCards summary; StatRow (date, hours, retention, Hindi voices); Figure BarList (daily Live hours by plan, OpenAI help page via Notebookcheck / i10x) with table; CompareTable (5 assistants, vendor pages); numbered LessonCards ranked top 5; Figure BarList (AA S2S Index of model families, read 13 Dec); QuickCheck; Flow (what to do if you miss Standard).
+- **Sources:** OpenAI help 20001638 (retirement); learn.chatgpt.com pricing; chatgpt.com/pricing; Notebookcheck, i10x, Banyan Brief, YourStory, TechRadar (Sep 2025 precedent); Claude voice help; Gemini Live Android help; gemini.google India subscriptions; x.ai/pricing; Microsoft Copilot voice support page; Artificial Analysis S2S.
+- **Owner post:** best-voice-to-voice-ai-models-2026 — Index refreshed 13 Dec (Gemini 4 Live 86.6 now above Grok Voice 3.0 85.5) + Dec 13 note.
+- **Metric:** GSC impressions for chatgpt voice / gpt-live queries; check Dec 20 and Jan 3.

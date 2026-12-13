@@ -1,0 +1,427 @@
+---
+title: 'ChatGPT Advanced Voice Retired: GPT-Live Limits vs Gemini, Claude'
+date: '2026-12-13'
+lastmod: '2026-12-13'
+tags:
+  - 'ChatGPT'
+  - 'GPT-Live'
+  - 'Voice AI'
+  - 'Gemini Live'
+  - 'Voice to Voice'
+draft: false
+summary: 'On 11 Dec 2026 ChatGPT retired Advanced and Standard voice; every voice chat now runs on GPT-Live. Daily hours by plan in $ and ₹, what still works (video, screen share, Read Aloud), the 30-day audio rule, Hindi voices, and the top 5 alternatives ranked: Gemini Live, Claude, Grok and Copilot.'
+images: []
+authors: ['default']
+keywords: 'chatgpt advanced voice retired, chatgpt standard voice gone, gpt-live, gpt-live limits, chatgpt voice limit per day, chatgpt live vs advanced voice, chatgpt voice hindi, chatgpt voice alternative, gemini live vs chatgpt voice, claude voice mode vs chatgpt, best ai voice assistant 2026'
+canonicalUrl: 'https://www.autointerviewai.com/blog/chatgpt-advanced-voice-retired-gpt-live-limits-vs-gemini-live-claude-2026'
+layout: 'PostLayout'
+---
+
+**ChatGPT stopped offering Advanced and Standard voice on 11 December 2026: every voice conversation now runs on GPT-Live, OpenAI's full-duplex voice model that listens while it talks and lets you interrupt.** Plus users get 3 hours of GPT-Live-1.1 per rolling 24 hours, Go users 3 hours of the smaller GPT-Live-1.1 Quip, and Free users a limited, unstated amount. Live video and screen sharing still run on Advanced voice until GPT-Live can do them, and Read Aloud is unchanged. If you want the old, slower, turn-by-turn style back, ChatGPT no longer has it; the closest free alternatives are Claude's voice mode (works on the web too) and Gemini Live (camera and screen sharing on phones).
+
+_Published 13 Dec 2026. The retirement facts come from OpenAI's help article [Retiring Advanced and Standard Voice in ChatGPT](https://help.openai.com/articles/20001638). OpenAI's ChatGPT Voice help page, which carries the hours per plan, did not load for us, so the limits are as quoted from it by [Notebookcheck](https://www.notebookcheck.net/ChatGPT-voice-now-runs-only-on-GPT-Live-What-changes-for-you.1474929.0.html) and [i10x](https://i10x.ai/news/chatgpt-advanced-voice-standard-voice-retired-december-11-live-limits-audio) (both 11–12 Dec); the two agree. US prices are from OpenAI's [pricing page](https://learn.chatgpt.com/docs/pricing), read 13 Dec. Rival facts come from each vendor's own help or pricing page, read 13 Dec 2026. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it is not a chat assistant and appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **What changed:** Advanced and Standard voice left ChatGPT on 11 Dec 2026. You can no longer pick them in Settings > Voice; anyone who had one selected was moved to Live (GPT-Live). OpenAI announced it on 10 Nov.
+- **What stays:** Live video and screen sharing keep running on Advanced voice "until GPT-Live has this capability" (no date). Read Aloud for written answers is not affected. Old voice chats stay in your history.
+- **What ended:** voice inside custom GPTs, because custom GPTs themselves were retired the same day. Enterprise workspaces with an approved delay and some FedRAMP government workspaces keep custom GPTs until 28 Feb 2027 (Banyan Brief).
+- **Daily limits (rolling 24 hours):** Free: limited, GPT-Live-1.1 Quip. Go (\$8): 3 hours, Quip. Plus (\$20): 3 hours, GPT-Live-1.1. Pro \$100: 15 hours. Pro \$200: no fixed cap, with abuse guardrails. (OpenAI also lists a \$500 Pro tier; its voice limit is not in the reports.)
+- **Your audio:** Live keeps audio clips with the transcript in your chat history for 30 days. Clips train OpenAI's models only if you turn on "Include your audio recordings".
+- **Hindi:** two Hindi Live voices, Leher and Neer, arrived with GPT-Live-1.1 in October (Banyan Brief).
+- **Why:** OpenAI says voice use has nearly doubled since GPT-Live launched in July 2026 and that almost everyone already uses it.
+
+</KeyFacts>
+
+<LessonCards
+  label="The change in 60 seconds"
+  cards={[
+    {
+      tag: 'What happened',
+      title: 'One voice mode left: Live',
+      body: 'Standard (speech to text, then a reply read aloud) and Advanced (native audio, waits for you to finish) are gone. Live talks and listens at once.',
+      tone: 'blue',
+    },
+    {
+      tag: 'What still works',
+      title: 'Camera, screen share, Read Aloud',
+      body: 'Video and screen sharing in the phone apps still use Advanced voice for now. Read Aloud on written answers is unchanged.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'The catch',
+      title: 'Free and Go get the smaller model',
+      body: 'Free and Go run GPT-Live-1.1 Quip. Plus and Pro get the full GPT-Live-1.1. Everyone below Pro $200 has a daily cap.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Your move',
+      title: 'Check your data setting, then test Live for a week',
+      body: 'Live stores audio for 30 days. Check Settings > Data controls, then try Live on your real tasks before you switch apps.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<StatRow
+  stats={[
+    { label: 'Retired', value: '11 Dec', sub: 'Advanced + Standard voice' },
+    { label: 'Plus and Go', value: '3 h', sub: 'per rolling 24 hours' },
+    { label: 'Audio kept', value: '30 days', sub: 'clips with the transcript' },
+    { label: 'Hindi Live voices', value: '2', sub: 'Leher and Neer' },
+  ]}
+/>
+
+## What did OpenAI retire, and what replaced it?
+
+**OpenAI removed the two older voice engines and left GPT-Live as the only voice mode in ChatGPT.** The three differ in how they handle a conversation:
+
+<LessonCards
+  numbered
+  label="Three voice modes, oldest first"
+  cards={[
+    {
+      tag: 'Standard voice (retired)',
+      title: 'Transcribe, think, read aloud',
+      body: 'Your speech became text, a text model answered, and the answer was read out. Slow but thorough, and the audio was deleted once transcribed.',
+      tone: 'white',
+    },
+    {
+      tag: 'Advanced voice (retired, except video)',
+      title: 'Native audio, one turn at a time',
+      body: 'The model heard your voice directly but waited until you stopped talking. It still powers live video and screen sharing for now.',
+      tone: 'white',
+    },
+    {
+      tag: 'Live (GPT-Live), the only mode now',
+      title: 'Full duplex: listens while it talks',
+      body: 'You can cut in, and it can pass hard questions or tasks to OpenAI text models, web search, memory and connected apps.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+Some settings did not come across to Live: the preset ChatGPT personalities, exact playback-speed controls and files from your ChatGPT Library are not available in Live, according to [i10x](https://i10x.ai/news/chatgpt-advanced-voice-standard-voice-retired-december-11-live-limits-audio). You can still ask Live to speak slower, shorter or in a different tone.
+
+## Why are people unhappy about it?
+
+**The main complaint is that Live interrupts too often and gives shorter answers than Standard did.** Users on X and Reddit, as reported by [Notebookcheck](https://www.notebookcheck.net/ChatGPT-voice-now-runs-only-on-GPT-Live-What-changes-for-you.1474929.0.html), say Live interrupts too often, loses context and gives shorter answers than Standard. OpenAI's response, quoted by Notebookcheck: "We recognize that some people are accustomed to Advanced or Standard voice's style or way of responding." It says it is working on depth, continuity and personalisation.
+
+There is a precedent for a U-turn, but no sign of one yet. In September 2025, OpenAI kept Standard voice after a similar backlash ([TechRadar](https://www.techradar.com/ai-platforms-assistants/chatgpt/openai-brings-back-standard-voice-mode-after-chatgpt-users-pushed-back-hard), 10 Sep 2025). The December 2026 help article mentions no reversal.
+
+## How many hours of ChatGPT voice do you get per day?
+
+**Plus and Go get 3 hours of Live in any rolling 24 hours, Pro \$100 gets 15 hours, and Pro \$200 has no fixed cap.** ChatGPT shows a notice when you hit the limit. Business plans get hours and then pay per minute.
+
+<Figure
+  label="Hours of Live voice per rolling 24 hours, by ChatGPT plan · Free has an unstated limit and Pro $200 no fixed cap, so neither is drawn"
+  title="Plus and Go both get 3 hours; only Pro $100 and above talk all day"
+  source={[
+    {
+      label: 'Notebookcheck (quoting OpenAI ChatGPT Voice help)',
+      url: 'https://www.notebookcheck.net/ChatGPT-voice-now-runs-only-on-GPT-Live-What-changes-for-you.1474929.0.html',
+    },
+    {
+      label: 'i10x (quoting OpenAI ChatGPT Voice help)',
+      url: 'https://i10x.ai/news/chatgpt-advanced-voice-standard-voice-retired-december-11-live-limits-audio',
+    },
+    { label: 'OpenAI: ChatGPT pricing', url: 'https://learn.chatgpt.com/docs/pricing' },
+    {
+      label: 'Banyan Brief (ChatGPT India pricing, 11 Dec)',
+      url: 'https://banyanbrief.com/tech/chatgpt-voice-mode-live-advanced-standard-voice-retired-limits-india',
+    },
+  ]}
+  updated="Read 13 Dec 2026"
+  note="Go and Free run GPT-Live-1.1 Quip, a smaller model; Plus and Pro run GPT-Live-1.1. Business Standard: 3 hours, then 1.25 credits a minute. Business Premium: 15 hours, then 1.25 credits a minute. Enterprise on usage-based billing: $0.05 a minute. India prices as reported by Banyan Brief from ChatGPT's India pricing page."
+  table={{
+    head: [
+      'Plan',
+      'Price a month (US)',
+      'Price a month (India)',
+      'Live voice per 24 hours',
+      'Model',
+    ],
+    rows: [
+      ['Free', '$0', '₹0', 'Limited, not stated', 'GPT-Live-1.1 Quip'],
+      ['Go', '$8', '₹399', '3 hours', 'GPT-Live-1.1 Quip'],
+      ['Plus', '$20', '₹1,999', '3 hours', 'GPT-Live-1.1'],
+      ['Pro', '$100', '₹10,699', '15 hours', 'GPT-Live-1.1'],
+      ['Pro', '$200', '₹19,900', 'No fixed cap (abuse guardrails)', 'GPT-Live-1.1'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: ' h', decimals: 0 }}
+    rows={[
+      { label: 'Go ($8, Quip model)', value: 3 },
+      { label: 'Plus ($20)', value: 3 },
+      { label: 'Pro ($100)', value: 15 },
+    ]}
+  />
+</Figure>
+
+**For most people Go is now the value pick for voice:** the same 3 hours as Plus for \$8 instead of \$20 (₹399 instead of ₹1,999 in India), with the smaller Quip model. Pay for Plus if you want the full GPT-Live-1.1 model, or if you use ChatGPT for more than voice.
+
+## What happens to your voice recordings?
+
+**Live keeps the audio clips with the transcript in your chat history for 30 days; Standard deleted audio once it was transcribed.** Deleting a chat deletes its clips within 30 days. Clips are used for training only if you switch on "Include your audio recordings"; transcripts can be used if "Improve the model for everyone" is on ([i10x](https://i10x.ai/news/chatgpt-advanced-voice-standard-voice-retired-december-11-live-limits-audio)). If you chose Standard for privacy, open Settings > Data controls and check both switches.
+
+## Does ChatGPT voice work in Hindi and other Indian languages?
+
+**Yes for Hindi, partly for the rest.** GPT-Live-1.1 added two Hindi voices, Leher and Neer, in October 2026; Hindi is the only Indian language with its own Live voice, next to English, French, German, Japanese, Korean, Brazilian Portuguese and Mexican Spanish ([Banyan Brief](https://banyanbrief.com/tech/chatgpt-voice-mode-live-advanced-standard-voice-retired-limits-india), 11 Dec). Tamil, Telugu, Bengali and others can be set for speech recognition, but OpenAI publishes no full list of what Live understands. Test your own language for a few days before you rely on it.
+
+## ChatGPT Live vs Gemini Live, Claude, Grok and Copilot
+
+**If you are leaving ChatGPT voice, Gemini Live and Claude are the two free alternatives with interruption; only Gemini Live and ChatGPT do camera and screen sharing.** Here are the five side by side, from each vendor's own page.
+
+<CompareTable
+  corner="Checked 13 Dec 2026"
+  label="Five consumer voice assistants after ChatGPT's change"
+  caption="Sources: OpenAI retirement notice and pricing page, plus the ChatGPT Voice help page as quoted by Notebookcheck and i10x; Google Gemini Live help (Android) and Gemini subscriptions page (India); Anthropic's Use voice mode help page; xAI pricing page; Microsoft's Using Copilot Voice support page (updated Oct 2026). 'Not stated' means the page we read does not say."
+  columns={[
+    { name: 'ChatGPT Live', sub: 'OpenAI', featured: true },
+    { name: 'Gemini Live', sub: 'Google' },
+    { name: 'Claude voice', sub: 'Anthropic' },
+    { name: 'Grok voice', sub: 'xAI' },
+    { name: 'Copilot Voice', sub: 'Microsoft' },
+  ]}
+  rows={[
+    {
+      label: 'On the free plan',
+      cells: [
+        { v: 'Limited (Quip model)' },
+        { v: 'Yes', best: true },
+        { v: 'Yes, counts toward usage limits', best: true },
+        'Not listed (voice from Plus, $8)',
+        'Needs an eligible subscription',
+      ],
+    },
+    {
+      label: 'Interrupt it by talking',
+      cells: [true, true, true, 'Not stated', 'Not stated'],
+    },
+    {
+      label: 'Camera and screen sharing',
+      cells: [
+        { v: 'Yes, phone apps, paid plans, still on Advanced voice' },
+        { v: 'Yes (Android help page)', best: true },
+        'Not mentioned',
+        'Not stated',
+        'Separate Vision feature',
+      ],
+    },
+    {
+      label: 'Where it works',
+      cells: [
+        'iOS, Android, web, desktop',
+        'Android, iOS; not the web app',
+        { v: 'iOS, Android, desktop, web', best: true },
+        'Grok apps',
+        'Web, desktop, mobile apps',
+      ],
+    },
+    {
+      label: 'Cheapest plan with more voice',
+      cells: [
+        'Go: $8 / ₹399, 3 h a day',
+        'Google AI Plus ₹399 (voice limits not stated)',
+        'Pro (limits shared with chat)',
+        'Plus: $8',
+        'Not stated',
+      ],
+    },
+    {
+      label: 'Indian-language voices',
+      cells: ['Hindi (2 voices)', 'Not stated', 'Non-English in beta', 'Not stated', 'Not stated'],
+    },
+  ]}
+/>
+
+Gemini's Android help page lists no usage cap for Live and says Live is not in the Gemini web app. Anthropic's help page says Claude's voice mode can use web search and connected tools such as Gmail, Google Calendar and Slack (one connected tool on the Free plan). xAI's pricing page names Voice in the \$8 Plus plan and "significantly higher usage" of Voice in the \$100 Super plan. Microsoft's page says Copilot voice sessions "may have session limits and can disconnect automatically".
+
+## Which voice model scores best on independent tests?
+
+**On the Artificial Analysis Speech-to-Speech Index, the model families behind these apps rank Gemini 4 Live first (86.6), then Grok Voice 3.0 (85.5), then GPT-Live-1 (83.6).** The index tests the developer models through their APIs, not the consumer apps, and the vendors do not always say which version their app runs. Claude and Copilot voice have no score on the board. The overall leader, Phonic 1.1 (90.2), is a developer model with no consumer app.
+
+<Figure
+  label="Artificial Analysis Speech-to-Speech Index, best setting per vendor · higher is better"
+  title="Gemini 4 Live leads the models behind the big consumer apps; ChatGPT's GPT-Live-1 is third"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Read 13 Dec 2026"
+  note="API models, not the apps. GPT-Live-1.1 and its Quip variant, which ChatGPT now runs, are not listed separately; GPT-Live-1 (Astra, medium) is OpenAI's best listed setting. Phonic 1.1 (High) leads the whole board at 90.2 but has no consumer app."
+  table={{
+    head: ['Model', 'Vendor', 'Index', 'Consumer app'],
+    rows: [
+      ['Phonic 1.1 (High)', 'Phonic', '90.2', 'None'],
+      ['Gemini 4 Live (High)', 'Google', '86.6', 'Gemini Live'],
+      ['Grok Voice 3.0', 'xAI', '85.5', 'Grok'],
+      ['GPT-Live-1 (Astra, medium)', 'OpenAI', '83.6', 'ChatGPT (now GPT-Live-1.1)'],
+      ['Eleven Realtime v1 Max', 'ElevenLabs', '80.2', 'None'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ decimals: 1 }}
+    rows={[
+      { label: 'Phonic 1.1 (no consumer app)', value: 90.2 },
+      { label: 'Gemini 4 Live', value: 86.6 },
+      { label: 'Grok Voice 3.0', value: 85.5 },
+      { label: 'GPT-Live-1', value: 83.6 },
+      { label: 'Eleven Realtime v1 Max', value: 80.2 },
+    ]}
+  />
+</Figure>
+
+## The top 5 AI voice assistants, December 2026, ranked
+
+**Ranked for one job: a voice assistant you can talk to every day, the way people used ChatGPT's Advanced voice.** We weigh three things in this order: can you use it free with interruption (confirmed on the vendor's page), does it do camera and screen sharing, and the independent score of its model family. Each card says what it is best for and one hard fact from the vendor's page.
+
+<LessonCards
+  numbered
+  label="Our ranking, 13 Dec 2026"
+  cards={[
+    {
+      tag: 'Gemini Live',
+      title: 'Best free all-rounder on a phone',
+      body: 'Free, interruptible, with camera and screen sharing on phones. Its model family tops the big apps on the independent index (86.6). Not in the web app.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'ChatGPT Live',
+      title: 'Best if you already live in ChatGPT',
+      body: 'Full duplex, with search, memory and apps. 3 hours a day from the $8 Go plan (₹399), Hindi voices. Video and screen share still run on the older Advanced voice.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Claude voice',
+      title: 'Best on a laptop, and for thinking out loud',
+      body: 'Free on every plan, on iOS, Android, desktop and the web, interrupt in hands-free mode, push-to-talk for noisy rooms. No camera; non-English is in beta.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Grok voice',
+      title: 'Best cheap paid plan outside ChatGPT',
+      body: "Voice comes with the $8 Plus plan on xAI's pricing page; Grok Voice 3.0 scores 85.5 on the index. Free-plan voice and languages are not stated.",
+      tone: 'white',
+    },
+    {
+      tag: 'Copilot Voice',
+      title: 'Only if you already pay for Microsoft',
+      body: 'Works on web, desktop and mobile with an eligible Microsoft subscription; sessions may be capped. Microsoft does not state a price or limit for voice on its page.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<QuickCheck
+  q="You are on ChatGPT Free in India and practise spoken English for about 2 hours every evening. Live now cuts you off before the session ends. What is the cheapest fix inside ChatGPT?"
+  options={[
+    'Switch back to Standard voice in Settings',
+    'Upgrade to Go: 3 hours a day for ₹399',
+    'Upgrade to Pro: only Pro has a fixed number of hours',
+    'Use Read Aloud instead: it has the same voice and no limit',
+  ]}
+  answer={1}
+  why="Standard voice was retired on 11 Dec 2026, so it is no longer in Settings. Go gives 3 hours of Live in any rolling 24 hours, the same as Plus, for ₹399 a month (Quip model). Read Aloud only reads written answers; it is not a conversation. Outside ChatGPT, Claude's voice mode and Gemini Live are free."
+/>
+
+## What should you do if you miss Standard voice?
+
+<Flow
+  label="Five steps after the switch"
+  steps={[
+    {
+      title: 'Check your data controls',
+      body: 'Live stores audio for 30 days. Decide on "Include your audio recordings" and "Improve the model for everyone" in Settings > Data controls.',
+    },
+    {
+      title: 'Tell Live how to talk',
+      body: 'Ask it to wait until you finish, give longer answers, or slow down. You can also try putting the request in custom instructions.',
+    },
+    {
+      title: 'Use push-to-talk habits',
+      body: 'Live is built to let either side cut in. If it jumps in too early, try pausing less mid-sentence, or tap to stop it.',
+    },
+    {
+      title: 'Write when depth matters',
+      body: 'For long, careful answers, type the question and use Read Aloud: it still reads written replies, unchanged.',
+    },
+    {
+      title: 'Try one alternative for a week',
+      body: 'Claude voice on the web or desktop, or Gemini Live on your phone. Keep whichever you return to without thinking.',
+    },
+  ]}
+/>
+
+## What does this mean if you build voice agents?
+
+**Consumers are now used to full-duplex voice: an assistant that keeps listening while it talks and lets them cut in.** Callers will expect the same from a support line or a sales call. The developer versions of these models have public prices: GPT-Live-1.1 was \$0.05 a minute while active and \$0.02 on standby on OpenAI's [API pricing page](https://developers.openai.com/api/docs/pricing) when we read it on 7 Dec, and Grok Voice 3.0 was \$0.05 a minute on [xAI's voice page](https://x.ai/api/voice) when we read it on 3 Dec. Check both on the day you buy. For the full ranking, prices and India notes, see [the best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026) and our [Gemini 4 Live review](/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026). If you call through Indian telecom networks, read [the TRAI, DLT and DPDP rules for AI calls](/blog/ai-calling-india-dpdp-trai-dlt-compliance-complete-guide-2026) first.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, is not a chat assistant. It builds AI voice agents that take a phone call or join a Google Meet, Zoom or Teams meeting and run the conversation themselves: a lead qualification call, a support call, a booking, a screening. Each session leaves a transcript, a score against your own rubric and the fields you asked for. It also runs AI sales roleplay, where reps practise a discovery or objection call by voice with an AI buyer before the real one.
+
+## FAQ
+
+<details>
+<summary>Is ChatGPT Advanced Voice Mode gone?</summary>
+
+Yes, as a choice. On 11 December 2026 OpenAI removed Advanced and Standard voice from the model picker in Settings > Voice and moved everyone to Live (GPT-Live). Advanced voice still powers live video and screen sharing in the ChatGPT phone apps until GPT-Live supports them; OpenAI has given no date.
+
+</details>
+
+<details>
+<summary>Can I get Standard voice back in ChatGPT?</summary>
+
+No. Standard voice was retired on 11 December 2026 and there is no setting to bring it back. In September 2025 OpenAI kept Standard voice after user complaints, but the December 2026 help article mentions no reversal. You can ask Live to wait for you to finish and to give longer answers, or type and use Read Aloud.
+
+</details>
+
+<details>
+<summary>What is the ChatGPT voice limit per day?</summary>
+
+Counted over a rolling 24 hours: Free has limited access (no number published), Go and Plus get 3 hours, Pro at \$100 gets 15 hours and Pro at \$200 has no fixed cap, subject to abuse guardrails. Business Standard gets 3 hours and Business Premium 15 hours, then 1.25 credits a minute.
+
+</details>
+
+<details>
+<summary>What is GPT-Live-1.1 Quip?</summary>
+
+A smaller version of OpenAI's GPT-Live-1.1 voice model. ChatGPT Free and Go users talk to Quip; Plus and Pro users get the full GPT-Live-1.1.
+
+</details>
+
+<details>
+<summary>Does ChatGPT keep my voice recordings?</summary>
+
+Live keeps audio clips with the transcript in your chat history for 30 days, and deleting a chat removes its clips within 30 days. The clips are used for training only if you turn on "Include your audio recordings" in Data controls.
+
+</details>
+
+<details>
+<summary>Is ChatGPT voice available in Hindi?</summary>
+
+Yes. GPT-Live-1.1 added two Hindi voices, Leher and Neer, in October 2026. Other Indian languages such as Tamil, Telugu and Bengali can be set for speech recognition, but they have no Live voice of their own and OpenAI publishes no full list.
+
+</details>
+
+<details>
+<summary>Gemini Live vs ChatGPT voice: which is better?</summary>
+
+Gemini Live is free with camera and screen sharing on phones, and its model family scores higher on the Artificial Analysis Speech-to-Speech Index (Gemini 4 Live 86.6 vs GPT-Live-1 83.6, read 13 Dec 2026), but it is not in the Gemini web app. ChatGPT Live works on the web and desktop too and connects to search, memory and apps, with 3 hours a day from the \$8 Go plan.
+
+</details>
+
+<details>
+<summary>Is Claude voice mode free?</summary>
+
+Yes. Anthropic's help page says voice mode is on every plan, Free included, and counts toward your normal usage limits. It runs on iOS, Android, desktop and the web, and supports languages other than English in beta.
+
+</details>
