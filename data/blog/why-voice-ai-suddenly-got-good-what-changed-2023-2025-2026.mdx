@@ -41,7 +41,7 @@ The 2023 Cascaded Modular Pipeline:
 
 [Caller Speaks Audio] ──► [Conformer STT: 180ms] ──► [GPT-4 Text LLM: 750ms] ──► [ElevenLabs TTS: 250ms] ──► [Audio Out]
 - Cumulative System Latency: 1,180ms - 1,800ms
-- Information Destruction: 100% of paralinguistic acoustic emotion stripped at the \text boundary.
+- Information Destruction: 100% of paralinguistic acoustic emotion stripped at the text boundary.
 ```
 
 ### The Three Fatal Flaws of 2023 Cascades:
@@ -227,7 +227,7 @@ Inner Monologue Joint Attention Architecture:
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Multimodal Transformer Attention Core                                 │
-│ - Dual-Stream Processing: Generates \text thoughts in hidden space      │
+│ - Dual-Stream Processing: Generates text thoughts in hidden space       │
 │   while concurrently generating continuous acoustic latents            │
 │ - Bypasses sequential decoding hops with zero latency penalty          │
 └────────────────────────────────────────────────────────────────────────┘

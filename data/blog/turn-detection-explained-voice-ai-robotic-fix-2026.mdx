@@ -1,7 +1,7 @@
 ---
 title: 'Turn Detection Explained: Why Your Voice AI Sounds Robotic and How to Fix It (2026 Guide)'
 date: '2026-07-24'
-lastmod: '2026-07-24'
+lastmod: '2026-12-13'
 tags:
   - Voice AI
   - Turn Detection
@@ -136,12 +136,12 @@ We have seen this pattern repeatedly across voice AI deployments in India:
 
 | Problem                                          | Root Cause                                        | Business Impact                               |
 | ------------------------------------------------ | ------------------------------------------------- | --------------------------------------------- |
-| Caller hangs up within 15 seconds                | Dead air from slow turn detection                 | 40-60% drop in lead qualification completion  |
+| Caller hangs up within 15 seconds                | Dead air from slow turn detection                 | Fewer completed lead qualifications           |
 | Agent talks over critical objections             | Premature turn firing                             | Lost deal information, frustrated prospects   |
 | Agent responds to TV in background               | No noise filtering before VAD                     | Broken conversation flow, wasted API costs    |
 | Agent cuts in during Hinglish code-switch pauses | VAD-only detection without semantic understanding | Mid-sentence interruptions in bilingual calls |
 
-In our [blind test of 150 users](/blog/voice-ai-calling-comparison-blind-test-tough-tongue-vs-gnani-vs-bolna-2026), Tough Tongue AI scored 9.5 on latency (sub-400ms response) and 8.5 on conversational flow. The lowest-scoring platform scored 4.0 on latency with 1.5-2.0 second gaps. That five-point gap is the difference between "Would Use Again: 82%" and "Would Use Again: 29%."
+Response gaps and conversational flow are what callers notice first: long silences make people repeat themselves or hang up. The fairest way to compare platforms is to [run your own blind test](/blog/voice-ai-calling-comparison-blind-test-tough-tongue-vs-gnani-vs-bolna-2026) with your real callers.
 
 ---
 
@@ -170,7 +170,7 @@ Our platform combines multiple signals for turn detection:
 - **Indian conversation pattern optimization** — accounting for the naturally longer pauses in Hindi-English code-switching and the different prosodic patterns of Indian English
 - **Adaptive interruption handling** that distinguishes genuine interruptions from backchannels and noise
 
-The result: sub-400ms end-to-end latency with minimal false cutoffs, specifically tuned for Indian calling scenarios.
+The goal: replies that start quickly without cutting callers off, tuned for Indian calling scenarios.
 
 ---
 
@@ -195,7 +195,7 @@ Usually because the turn detection system is too aggressive — it commits to a 
 
 ### What is a good latency target for voice AI agents?
 
-Sub-400ms end-to-end (from the moment you stop speaking to the moment the agent starts responding) feels natural. 400-800ms is noticeable but tolerable. Above 800ms, callers start wondering if the call dropped. Above 1.5 seconds, hang-up rates increase dramatically.
+A reply that starts within a fraction of a second (from the moment you stop speaking to the moment the agent starts responding) feels natural. Longer gaps are noticeable, and once the silence runs past a second or so, callers start wondering if the call dropped and are more likely to hang up.
 
 ---
 

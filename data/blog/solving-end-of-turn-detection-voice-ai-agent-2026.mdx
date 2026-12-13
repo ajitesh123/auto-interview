@@ -1,7 +1,7 @@
 ---
 title: 'Solving End-of-Turn Detection in Voice AI: Why Your Agent Interrupts and How to Fix It'
 date: '2026-07-28'
-lastmod: '2026-12-06'
+lastmod: '2026-12-13'
 tags:
   - Voice AI
   - Turn Detection
@@ -45,7 +45,7 @@ structuredData:
 
 ## The Hardest Problem in Voice AI
 
-> **Direct Answer:** Modern voice AI turn detection combines Voice Activity Detection (VAD) with real-time prosodic pitch analysis and acoustic-linguistic transformer models. Rather than relying solely on static silence thresholds (e.g. 500ms), multi-modal end-of-turn predictors evaluate transcript syntax completeness alongside pitch contour drops, cutting false interruption rates to &lt; 3% while preserving sub-400ms natural response latency.
+> **Direct Answer:** Modern voice AI turn detection combines Voice Activity Detection (VAD) with real-time prosodic pitch analysis and acoustic-linguistic transformer models. Rather than relying solely on static silence thresholds (e.g. 500ms), multi-modal end-of-turn predictors evaluate transcript syntax completeness alongside pitch contour drops, cutting false interruptions while keeping response gaps short.
 
 Your voice AI agent has fast STT, smart LLM, natural TTS. But conversations still feel robotic. Why?
 
@@ -201,7 +201,7 @@ Combine Voice Activity Detection (VAD) with semantic analysis of the transcript:
 "my mother" + 300ms silence → COMPLETE (in context) → end of turn ✅
 ```
 
-**Improvement:** Reduces false triggers by 40-60% compared to fixed threshold.
+**Improvement:** Fewer false triggers than a fixed threshold.
 
 **Limitation:** Depends on STT accuracy and adds latency for the semantic analysis step.
 
@@ -224,7 +224,7 @@ P(end_of_turn) less than  0.3 → definitely still talking, keep listening
 0.3 < P(end_of_turn) less than  0.85 → ambiguous, wait for more signal
 ```
 
-**The result:** Near-human turn-taking performance. The agent starts responding within 200-400ms of the caller finishing, without interrupting mid-sentence.
+**The result:** Near-human turn-taking performance. The agent starts responding soon after the caller finishes, without interrupting mid-sentence.
 
 This is what LiveKit's Turn Detector v1.0 demonstrated, and what Tough Tongue AI has implemented in production: a model trained specifically on conversational voice data that uses acoustic features — not just silence — to detect end-of-turn.
 
@@ -309,13 +309,13 @@ The 400ms pause during code-switching triggers a false end-of-turn in naive syst
 
 ### Key Metrics
 
-| Metric                     | Definition                                        | Target      |
-| -------------------------- | ------------------------------------------------- | ----------- |
-| False Interruption Rate    | % of turns where agent interrupts mid-sentence    | &lt; 3%     |
-| Response Gap (P50)         | Median silence between caller end and agent start | 300-600ms   |
-| Response Gap (P95)         | 95th percentile gap                               | &lt; 1500ms |
-| Missed Turn Rate           | % of turns where agent waits &gt; 2s to respond   | &lt; 5%     |
-| Backchannel False Positive | % of "uh-huh" treated as interruption             | &lt; 10%    |
+| Metric                     | Definition                                        | Target          |
+| -------------------------- | ------------------------------------------------- | --------------- |
+| False Interruption Rate    | % of turns where agent interrupts mid-sentence    | Lower is better |
+| Response Gap (P50)         | Median silence between caller end and agent start | Lower is better |
+| Response Gap (P95)         | 95th percentile gap                               | Lower is better |
+| Missed Turn Rate           | % of turns where agent waits &gt; 2s to respond   | Lower is better |
+| Backchannel False Positive | % of "uh-huh" treated as interruption             | Lower is better |
 
 ### How to Measure
 

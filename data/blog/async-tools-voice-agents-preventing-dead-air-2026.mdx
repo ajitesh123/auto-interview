@@ -117,7 +117,7 @@ class ProfileTools(llm.FunctionContext):
         return f"Profile for {user_id}: Premium Member"
 
     async def _speak_interim_message(self):
-        # This pushes \text into the agent's TTS queue immediately
+        # This pushes text into the agent's TTS queue immediately
         await self.agent.say("Let me look that up for you. One moment please.")
 
 async def main(ctx: JobContext):

@@ -1,6 +1,7 @@
 ---
 title: 'Cascade vs Voice-to-Voice: Which Voice AI Architecture is Better in 2026?'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags:
   [
     'Voice AI Architecture',
@@ -64,7 +65,7 @@ The Two Fundamental Voice AI Architectures:
    [16kHz Audio In] ──► [Conformer STT] ──► [Flat Text JSON] ──► [LLM Brain] ──► [Text Stream] ──► [SSM Vocoder] ──► [Audio Out]
    - Processing Steps: 3 Sequential API Hops
    - Turnaround Latency: 650ms - 1,400ms
-   - Information Loss: 100% loss of vocal pitch, emotion, and laughter at \text boundaries.
+   - Information Loss: 100% loss of vocal pitch, emotion, and laughter at text boundaries.
 
 2. Native Voice-to-Voice Model (Unified V2V Core):
    [16kHz Audio In] ──► [Neural Codec RVQ-VAE] ──► [Multimodal Audio Transformer] ──► [Neural Vocoder] ──► [Audio Out]
@@ -230,7 +231,7 @@ h'(t) = \mathbf{A}h(t) + \mathbf{B}x(t), \quad y(t) = \mathbf{C}h(t) + \mathbf{D
 \bar{\mathbf{A}} = \exp(Delta \mathbf{A}), \quad \bar{\mathbf{B}} = (Delta \mathbf{A})^{-1}(\exp(Delta \mathbf{A}) - \mathbf{I}) \cdot (Delta \mathbf{B})
                          │
                          ▼
-[HiFi-GAN Multi-Period (MPD) & Multi-Scale (MSD) Neural Vocoder] ──► 24kHz Studio Audio (under 40ms TTFA)
+[HiFi-GAN Multi-Period (MPD) & Multi-Scale (MSD) Neural Vocoder] ──► 24kHz Studio Audio (streamed as generated)
 ```
 
 The composite adversarial loss balances waveform reconstruction with perceptual naturalness:
@@ -254,7 +255,7 @@ Barge-In Mechanism Comparison:
 
 2. Native Voice-to-Voice Interruption:
    User Speaks ──► [Frame-Level Energy Gating on Ingress Audio] ──► [Truncates Generation KV-Cache]
-   - Barge-In Latency: under 40ms (Agent silences instantly, exactly like a human conversationalist).
+   - Barge-In Latency: typically lower (Agent silences as soon as caller speech is detected).
 ```
 
 ---
@@ -325,7 +326,7 @@ Teams can keep existing CRM webhook endpoints and business logic while moving th
 Enterprise Architectural Decision Flowchart:
 
 Is real-time conversational tempo (under 250ms) and emotional rapport critical?
-├── YES ──► Does regulatory compliance mandate certified \text auditing before action?
+├── YES ──► Does regulatory compliance mandate certified text auditing before action?
 │            ├── YES ──► Use Hybrid Architecture (V2V for voice + Async Cascade for Audit)
 │            └── NO  ──► Deploy Native Voice-to-Voice
 └── NO  ──► Is on-premise local ASR required for private data sovereignty?
@@ -493,8 +494,8 @@ class HybridVoiceRouter:
         start = time.perf_counter()
 
         if current_intent in self.compliance_sensitive_intents:
-            # Route to Cascaded Pipeline for strict \text auditing
-            print("[Routing to Cascade]: Compliance-critical turn requiring \text audit trail.")
+            # Route to Cascaded Pipeline for strict text auditing
+            print("[Routing to Cascade]: Compliance-critical turn requiring text audit trail.")
             await asyncio.sleep(0.08) # STT
             await asyncio.sleep(0.12) # LLM
             await asyncio.sleep(0.05) # TTS

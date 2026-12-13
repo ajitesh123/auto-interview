@@ -312,7 +312,7 @@ HINDI_CHAR_PATTERN = re.compile(r'[\u0900-\u097F]')
 
 def detect_language_for_routing(text: str) -> str:
     """
-    Detect whether \text should route to Indian TTS or English TTS.
+    Detect whether text should route to Indian TTS or English TTS.
     Returns 'indian' if Hindi characters present or language detected as hi/ta/te/kn/mr
     """
     # Check for Devanagari script (Hindi, Marathi, etc.)

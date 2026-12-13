@@ -1,6 +1,7 @@
 ---
 title: 'The History of Voice AI: From 1952 Audrey to 2026 Voice Mode (74-Year Complete Guide)'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags:
   [
     'History of Voice AI',
@@ -271,7 +272,7 @@ The invention of the **Transformer** (Vaswani et al.) and **Conformer** (Gulati 
 End-to-End Speech Models:
 
 1. Connectionist Temporal Classification (CTC Loss):
-   - Eliminated complex HMM alignment lattices, training neural networks directly on audio-\text pairs.
+   - Eliminated complex HMM alignment lattices, training neural networks directly on audio-text pairs.
 
 2. 2022: OpenAI Whisper
    - Trained on 680,000 hours of multilingual audio, achieving human parity on clean English audio (WER under 3.0%).
@@ -304,7 +305,7 @@ Continuous Audio Waveform x(t)
 └────────────────────────────────────────────────────────────────────────┘
               │
               ▼
-[HiFi-GAN Adversarial Vocoder Outputting 24kHz Studio Audio (under 40ms TTFA)]
+[HiFi-GAN Adversarial Vocoder Outputting 24kHz Studio Audio (streamed)]
 ```
 
 The state transition matrices are discretized via Zero-Order Hold (ZOH):
@@ -313,7 +314,7 @@ $$
 \bar{\mathbf{A}} = \exp(\Delta \mathbf{A}), \quad \bar{\mathbf{B}} = (\Delta \mathbf{A})^{-1}(\exp(\Delta \mathbf{A}) - \mathbf{I}) \cdot (\Delta \mathbf{B})
 $$
 
-Because sequence recurrence is computed linearly ($\mathcal{O}(N)$), modern voice foundation engines stream audio packets in **&lt;40ms Time-to-First-Audio (TTFA)**.
+Because sequence recurrence is computed linearly ($\mathcal{O}(N)$), modern voice foundation engines can stream audio packets with a low Time-to-First-Audio (TTFA).
 
 ### Universal Multilingual Pre-Training and Global Accent Invariance
 
@@ -329,7 +330,7 @@ The final frontier arrived in 2024 to 2026 with the collapse of the cascaded pip
 The Unified Multimodal Speech Paradigm:
 
 [Continuous Audio In] ──► [Neural Audio Codec (RVQ-VAE)] ──► [Multimodal Transformer] ──► [Neural Vocoder] ──► [Audio Out]
-- Eliminates intermediate \text conversions.
+- Eliminates intermediate text conversions.
 - Response Latency drops from 1,200ms to under 180ms.
 - Preserves native human laughter, emotional tone, and instant full-duplex interruptions.
 ```

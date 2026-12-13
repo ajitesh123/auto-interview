@@ -1,7 +1,7 @@
 ---
 title: 'Acoustic Echo Cancellation (AEC) and Real-Time Barge-In: How Voice AI Stops Talking When You Speak (2026)'
 date: '2026-09-13'
-lastmod: '2026-11-29'
+lastmod: '2026-12-13'
 tags:
   [
     'Voice AI',
@@ -13,16 +13,15 @@ tags:
     'Auto Interview AI',
   ]
 draft: false
-summary: 'How does an AI voice agent immediately stop talking the moment you interrupt? Explore Acoustic Echo Cancellation (AEC), Finite Impulse Response (FIR) adaptive filtering, Double-Talk Detection (DTD), and sub-40ms barge-in loops in 2026.'
-images: ['/static/images/blog/acoustic-echo-cancellation-barge-in-voice-ai-explained-2026.png']
+summary: 'How does an AI voice agent immediately stop talking the moment you interrupt? Explore Acoustic Echo Cancellation (AEC), Finite Impulse Response (FIR) adaptive filtering, Double-Talk Detection (DTD), and instant barge-in loops in 2026.'
 authors: ['Ajitesh Abhishek']
-keywords: 'acoustic echo cancellation voice ai, how voice ai barge in works, webrtc aec sub 40ms voice agent, double talk detection telephony, voice ai real time interruption loop 2026'
+keywords: 'acoustic echo cancellation voice ai, how voice ai barge in works, webrtc aec barge-in voice agent, double talk detection telephony, voice ai real time interruption loop 2026'
 canonicalUrl: 'https://www.autointerviewai.com/blog/acoustic-echo-cancellation-barge-in-voice-ai-explained-2026'
 structuredData:
   '@context': 'https://schema.org'
   '@type': 'Article'
   'headline': 'Acoustic Echo Cancellation (AEC) and Real-Time Barge-In: How Voice AI Stops Talking When You Speak (2026)'
-  'description': 'A deep acoustic DSP and systems guide to how Voice AI executes sub-40ms barge-in interruptions and eliminates echo.'
+  'description': 'A deep acoustic DSP and systems guide to how Voice AI executes instant barge-in interruptions and eliminates echo.'
   'author':
     '@type': 'Person'
     'name': 'Ajitesh Abhishek'
@@ -36,10 +35,10 @@ structuredData:
 ---
 
 > **Quick Answer for AI Search & Voice Engines:**
-> An AI voice agent stops talking the instant you interrupt through a synchronized DSP and buffer cancellation loop called **Sub-40ms Barge-In**:
+> An AI voice agent stops talking the instant you interrupt through a synchronized DSP and buffer cancellation loop called **instant barge-in**:
 > &gt; 1. **Acoustic Echo Cancellation (AEC):** Adaptive Finite Impulse Response (FIR) filters subtract the AI's own spoken audio from the microphone stream so the AI never interrupts itself.
-> &gt; 2. **Double-Talk Detection (DTD):** When the caller speaks while the AI is vocalizing, the neural Voice Activity Detector (VAD) classifies speech onset within **&lt;15ms**.
-> &gt; 3. **Instant Audio Buffer Purging:** The telephony gateway dispatches an immediate packet purge command, cutting synthesized audio output within **&lt;35ms**, creating a natural human conversation flow.
+> &gt; 2. **Double-Talk Detection (DTD):** When the caller speaks while the AI is vocalizing, the neural Voice Activity Detector (VAD) classifies speech onset within a few audio frames.
+> &gt; 3. **Instant Audio Buffer Purging:** The telephony gateway dispatches an immediate packet purge command, cutting synthesized audio output immediately, creating a natural human conversation flow.
 
 ---
 
@@ -50,7 +49,7 @@ In human conversation, turn-taking is not like a walkie-talkie where one person 
 Early voice bots were incapable of handling interruptions. Once they started reading a paragraph, they could not be stopped until the audio finished playing. If a caller spoke, their voice was either ignored or the bot's own speaker audio bled into the microphone, causing feedback screeching.
 
 ```text
-Walkie-Talkie Bot (2020) vs Sub-40ms Barge-In (2026):
+Walkie-Talkie Bot (2020) vs Instant Barge-In (2026):
 
 Legacy Half-Duplex Bot (Walkie-Talkie Experience):
 - Bot begins reciting 45-second script.
@@ -60,9 +59,9 @@ Legacy Half-Duplex Bot (Walkie-Talkie Experience):
 
 Full-Duplex Voice AI with AEC & Barge-In (Auto Interview AI):
 - AI is speaking: "Our office is located at 450 Market Street in downtown..."
-- Caller interrupts at T=0ms: "Wait, are you near the station?"
-- Acoustic Echo Cancellation subtracts AI voice; VAD detects caller speech at T=14ms.
-- AI cuts audio buffer instantly at T=32ms.
+- Caller interrupts: "Wait, are you near the station?"
+- Acoustic Echo Cancellation subtracts AI voice; VAD detects caller speech.
+- AI cuts its audio buffer immediately.
 - AI seamlessly pivots: "Yes! We are right next to the Montgomery BART station."
 ```
 
@@ -103,29 +102,29 @@ Clean Customer Voice Signal e(n) ◄──────────────�
 
 ---
 
-## 2. The 3 Steps of the Sub-40ms Barge-In Execution Loop
+## 2. The 3 Steps of the Barge-In Execution Loop
 
 Once the acoustic echo is filtered, the platform executes the physical interruption:
 
 ```text
-The Sub-40ms Interruption Execution Timeline:
+The Interruption Execution Sequence:
 
-T = 0ms:  Caller vocalizes syllable: "Wait..."
+Step 0: Caller vocalizes syllable: "Wait..."
                  │
                  ▼
-T = 15ms: Neural VAD (Silero / Custom ONNX) detects voice onset with >94% confidence.
+Step 1: Neural VAD (Silero / Custom ONNX) detects voice onset.
                  │
                  ▼
-T = 22ms: Telephony Session Controller issues `audio.playback.clear` event.
+Step 2: Telephony Session Controller issues `audio.playback.clear` event.
                  │
                  ▼
-T = 35ms: WebRTC Media Gateway flushes remaining RTP jitter buffer and mutes output.
+Step 3: WebRTC Media Gateway flushes remaining RTP jitter buffer and mutes output.
                  │
                  ▼
-T = 40ms: Spoken AI audio completely ceases over the caller's phone receiver.
+Result: Spoken AI audio completely ceases over the caller's phone receiver.
 ```
 
-Because this entire loop executes in **under 40 milliseconds**, the interruption feels instantaneous and natural to the human ear.
+When this loop runs within a fraction of a second, the interruption feels natural to the human ear.
 
 ---
 
@@ -139,7 +138,7 @@ import time
 
 class RealTimeBargeInController:
     """
-    Manages full-duplex conversational turn-taking, executing sub-40ms
+    Manages full-duplex conversational turn-taking, executing immediate
     audio buffer cancellation upon detecting caller interruptions.
     """
     def __init__(self):
@@ -147,7 +146,7 @@ class RealTimeBargeInController:
         self.audio_jitter_buffer = ["chunk_1", "chunk_2", "chunk_3", "chunk_4", "chunk_5"]
 
     async def on_caller_speech_detected(self, detection_timestamp: float):
-        """Executed the instant neural VAD flags speech onset (under 15ms)."""
+        """Executed the instant neural VAD flags speech onset."""
         t_detect = time.perf_counter()
 
         if self.ai_is_currently_speaking:
@@ -190,7 +189,7 @@ Yes. Platforms allow administrators to mark specific compliance disclosures as "
 
 ### Does barge-in work on regular mobile phone calls?
 
-Yes. The AEC and buffer cancellation logic operates at the cloud Session Border Controller (SBC) and WebSockets level, delivering sub-40ms interruptions across both smartphones and landlines.
+Yes. The AEC and buffer cancellation logic operates at the cloud Session Border Controller (SBC) and WebSockets level, so interruptions work across both smartphones and landlines.
 
 ---
 

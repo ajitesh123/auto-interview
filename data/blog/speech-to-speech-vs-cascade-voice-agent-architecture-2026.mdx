@@ -153,7 +153,7 @@ class VoiceAgentPipeline:
 
     async def process_language_model(self, transcript: str) -> AsyncGenerator[str, None]:
         """
-        Step 2: Stream \text transcript to LLM and yield token chunks.
+        Step 2: Stream text transcript to LLM and yield token chunks.
         Supports parallel tool calling execution.
         """
         print(f"[LLM] Processing transcript: '{transcript}'")
@@ -179,7 +179,7 @@ class VoiceAgentPipeline:
 
     async def process_text_to_speech(self, \text_stream: AsyncGenerator[str, None]):
         """
-        Step 3: Convert \text tokens into streaming audio frames.
+        Step 3: Convert text tokens into streaming audio frames.
         """
         print("[TTS] Initializing text-to-speech synthesis stream...")
         start_tts_time = time.time()

@@ -1,6 +1,7 @@
 ---
 title: 'What is Cascade Architecture in Voice AI? Pipeline Mechanics, Latency Compounding, and the V2V Transition (2026)'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags:
   [
     'Cascade Architecture',
@@ -317,14 +318,14 @@ The Unified Voice-to-Voice Architecture:
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Multimodal Transformer Reasoning Core                                  │
-│ - Jointly processes acoustic latents, \text context, and tool webhooks   │
-│ - Generates response audio latents directly without \text serialization │
+│ - Jointly processes acoustic latents, text context, and tool webhooks    │
+│ - Generates response audio latents directly without text serialization  │
 └────────────────────────────────────────────────────────────────────────┘
                │
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Neural Audio Codec Decoder (HiFi-GAN Neural Vocoder)                   │
-│ - Reconstructs continuous 24kHz linear PCM audio waveform in under 40ms     │
+│ - Reconstructs continuous 24kHz linear PCM audio waveform              │
 └────────────────────────────────────────────────────────────────────────┘
                │
                ▼
@@ -367,7 +368,7 @@ Despite the rise of native Voice-to-Voice models, cascaded pipelines remain esse
 When to Deploy Cascaded Architecture in Enterprise:
 
 1. Regulatory Audit & Compliance Logging (BFSI & Healthcare):
-   - When financial regulators require immutable, certified \text transcripts
+   - When financial regulators require immutable, certified text transcripts
      for every conversational turn before an action is executed.
 
 2. On-Premise Data Sovereignty:
@@ -516,7 +517,7 @@ Each stage in the cascade introduces processing delays and network serialization
 When the STT layer converts audio into text, it strips away emotional prosody, vocal pitch ($F_0$), laughter, and cadence. The language model receives flat text, making it mathematically impossible to respond to emotional cues naturally.
 
 **Can a cascaded voice pipeline handle customer interruptions (Barge-In)?**
-Yes, but with higher latency. When an interruption occurs, the orchestrator must cancel the in-flight LLM generation and flush the TTS playback buffer, requiring **120ms to 250ms** compared to **&lt;40ms** in native V2V systems.
+Yes, but with higher latency. When an interruption occurs, the orchestrator must cancel the in-flight LLM generation and flush the TTS playback buffer, which is typically slower than native V2V systems that truncate generation directly.
 
 **When should an enterprise choose cascade architecture over Voice-to-Voice?**
 Enterprises should choose cascade architecture when regulatory compliance mandates strict text transcript auditing before actions are executed, or when on-premise data sovereignty requires hosting specialized local ASR engines.

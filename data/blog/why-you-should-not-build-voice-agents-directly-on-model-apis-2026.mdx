@@ -102,7 +102,7 @@ def naive_voice_bot():
             "https://api.openai.com/v1/audio/transcriptions",
             files={"file": audio_data}
         ).json()
-        \text = stt_response.get("text", "")
+        text = stt_response.get("text", "")
 
         # 3. Send to LLM API (blocking HTTP call)
         print("Thinking...")
@@ -217,7 +217,7 @@ Here is what a modern, production ready voice pipeline looks like under the hood
                                        | (Your Python Node.js Code)  |
                                        +-----------------------------+
                                          |    |                   ^
-                              3. Streams |    | 4. Streams \text   | 5. Streams
+                              3. Streams |    | 4. Streams text   | 5. Streams
                                  Audio   |    |    context        |    Audio
                                          v    v                   |
                           +----------------+ +----------------+ +----------------+

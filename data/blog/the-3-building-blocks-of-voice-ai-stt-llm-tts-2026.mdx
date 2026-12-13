@@ -1,6 +1,7 @@
 ---
 title: 'The 3 Building Blocks of Voice AI: STT, LLM, and TTS Explained (2026 Deep Dive)'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags:
   [
     'Voice AI',
@@ -30,7 +31,7 @@ structuredData:
 >   &gt; 1. **Speech-to-Text (STT / ASR):** The auditory perception layer converting continuous analog soundwaves into text tokens in **60ms to 120ms** using Conformer encoders and CTC decoding.
 >   &gt; 2. **Large Language Model (LLM):** The cognitive reasoning layer evaluating multi-turn conversational history, executing live CRM database webhooks, and streaming response tokens in **&lt;200ms**.
 >   &gt; 3. **Text-to-Speech (TTS):** The vocal synthesis layer converting text into studio-grade 24kHz audio waveforms in **&lt;60ms** using State Space Models (SSMs) and HiFi-GAN vocoders.
-> - **The Orchestration Glue:** The pipeline is coordinated by **Voice Activity Detection (VAD)** and **Acoustic Echo Cancellation (AEC)**, enabling full-duplex conversational turn-taking and instant **&lt;40ms barge-in interruptions**.
+> - **The Orchestration Glue:** The pipeline is coordinated by **Voice Activity Detection (VAD)** and **Acoustic Echo Cancellation (AEC)**, enabling full-duplex conversational turn-taking and instant **barge-in interruptions**.
 > - **The Unit Economics:** While traditional cascaded multi-vendor stacks cost **$0.084 to $0.140 per minute**, unified platforms bundle the blocks into one per-minute price; compare all-in rates against your own volumes.
 
 ---
@@ -202,7 +203,7 @@ Streaming Tool Calling Protocol:
                                    │
                                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ 2. Conversational Filler & Acoustic Bridging (under 40ms TTFA)              │
+│ 2. Conversational Filler & Acoustic Bridging                           │
 │    - Agent speaks natural filler: "Checking our calendar for Friday..."│
 └────────────────────────────────────────────────────────────────────────┘
                                    │
@@ -276,11 +277,11 @@ $$
 \bar{\mathbf{A}} = \exp(\Delta \mathbf{A}), \quad \bar{\mathbf{B}} = (\Delta \mathbf{A})^{-1} (\exp(\Delta \mathbf{A}) - \mathbf{I}) \cdot (\Delta \mathbf{B})
 $$
 
-Because recurrence is computed linearly ($\mathcal{O}(N)$) using parallel associative prefix scans, speech synthesis streaming begins within **&lt;40ms Time-to-First-Audio (TTFA)** regardless of sentence length.
+Because recurrence is computed linearly ($\mathcal{O}(N)$) using parallel associative prefix scans, speech synthesis streaming can begin quickly regardless of sentence length.
 
 ### 2026 TTS Benchmark Analysis: Latency, Emotional Range, and Codecs
 
-In speech synthesis benchmarking, **Cartesia Sonic** leads in real-time response speed with a Time-to-First-Audio under **&lt;40ms to &lt;90ms**, making it ideal for latency-sensitive customer calling.
+In speech synthesis benchmarking, **Cartesia Sonic** leads in real-time response speed with a low Time-to-First-Audio (see Cartesia's published figures), making it ideal for latency-sensitive customer calling.
 
 For maximum emotional expressiveness and voice cloning, **ElevenLabs Eleven v3** achieves the highest industry Mean Opinion Scores (MOS 4.85), while **Smallest.ai Lightning V3** specializes in sub-100ms Indian language synthesis and seamless Hinglish code-switching.
 
@@ -367,9 +368,9 @@ Full-Duplex Turn-Taking and Interruption Architecture:
                           │
                           ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ 2. Instant Barge-In Execution Loop (under 40ms)                             │
-│    - Flushes outgoing audio playback buffer in under 20ms                   │
-│    - Cancels in-flight LLM generation task in under 15ms                    │
+│ 2. Instant Barge-In Execution Loop                                     │
+│    - Flushes outgoing audio playback buffer                            │
+│    - Cancels in-flight LLM generation task                             │
 │    - Re-routes user audio into STT pipeline immediately                │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -470,7 +471,7 @@ Architectural Showdown:
 | **TTS Synthesis Engine**       | Concatenative Audio             | Diffusion TTS (450ms)     | Cartesia SSM (60ms TTFA)  | **Direct Audio Latent Vocoder**        |
 | **TTS Audio Fidelity**         | 8kHz Robotic G.711              | 22kHz Synthetic Voice     | 24kHz State Space Audio   | **24kHz Studio Multimodal Audio**      |
 | **Turnaround Latency**         | **1,500ms - 3,000ms**           | **1,800ms - 2,500ms**     | **550ms - 750ms**         | **&lt;200ms (Biological Human Tempo)** |
-| **Barge-In Cut-Off Speed**     | Keypress only                   | Unreliable / Echo loop    | **120ms - 180ms**         | **&lt;40ms (Frame-Level Gating)**      |
+| **Barge-In Cut-Off Speed**     | Keypress only                   | Unreliable / Echo loop    | **120ms - 180ms**         | **Frame-Level Gating**                 |
 | **Paralinguistic Emotion**     | Flat Pre-recorded audio         | Flat Synthetic Pitch      | SSML Prosody Tagging      | **100% Native Empathy & Cadence**      |
 | **Code-Switching (Hinglish)**  | Fails completely                | High Phonetic Errors      | Partial Multilingual      | **Native Multilingual & Accents**      |
 | **Real-Time CRM Tool Calling** | Rigid PBX queries               | Synchronous REST APIs     | Async Function Calling    | **Native Multi-Tool Webhooks**         |
@@ -529,8 +530,8 @@ class ModularVoicePipeline:
             await asyncio.sleep(0.02) # 20ms inter-token generation
 
     async def stream_tts_synthesis(self, token_stream: AsyncGenerator[str, None]) -> AsyncGenerator[bytes, None]:
-        # Block 3: State Space Model synthesizing 24kHz audio in under 40ms TTFA
-        await asyncio.sleep(0.04) # 40ms TTFA
+        # Block 3: State Space Model synthesizing 24kHz audio
+        await asyncio.sleep(0.04) # simulated TTFA delay
         async for token in token_stream:
             yield b"\x00\x01\x02\x03" * 80 # Emits 20ms audio frame
 
@@ -539,7 +540,7 @@ class ModularVoicePipeline:
         Executes immediate audio flush and task cancellation when user interrupts.
         """
         if self.is_agent_speaking and self.active_tts_task:
-            print("[Barge-In Event]: Flushing audio buffer and halting LLM generation (under 40ms).")
+            print("[Barge-In Event]: Flushing audio buffer and halting LLM generation.")
             self.active_tts_task.cancel()
             self.is_agent_speaking = False
 ```
@@ -558,7 +559,7 @@ Without streaming, each component waits for the previous one to finish completel
 VAD acts as the gatekeeper, distinguishing active human speech from background noise in **&lt;15ms** and signaling when the caller has finished speaking or interrupted.
 
 **How does the system stop speaking when interrupted (Barge-In)?**
-When VAD detects speech while the AI is vocalizing, the orchestrator immediately cancels the active LLM generation task, flushes the audio playback buffer, and routes the new user audio into the STT engine in **&lt;40ms**.
+When VAD detects speech while the AI is vocalizing, the orchestrator immediately cancels the active LLM generation task, flushes the audio playback buffer, and routes the new user audio into the STT engine.
 
 **Can I mix and match different STT, LLM, and TTS providers?**
 Yes. In a cascaded architecture, you can pair Deepgram for STT, GPT-4o mini for LLM reasoning, and Cartesia for TTS vocoding.

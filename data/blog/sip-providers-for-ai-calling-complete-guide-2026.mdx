@@ -1,7 +1,7 @@
 ---
 title: 'Best SIP Providers for AI Calling (2026) [Ranked & Tested]'
 date: '2026-03-30'
-lastmod: '2026-12-06'
+lastmod: '2026-12-13'
 tags:
   [
     'AI Calling',
@@ -49,7 +49,7 @@ structuredData:
           name: 'What is the most reliable low latency SIP trunk for voice AI?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'For US and European traffic, Telnyx delivers sub-30ms round-trip latency via its private fiber backbone. For India and APAC, Vobiz provides direct telecom carrier interconnects with sub-35ms latency in asia-south1.'
+            text: 'For US and European traffic, Telnyx routes voice over its own private fiber backbone. For India and APAC, Vobiz provides direct telecom carrier interconnects in India. Measure round-trip latency from your own region before you choose.'
         - '@type': 'Question'
           name: 'How much does a SIP trunk cost for AI phone agents?'
           acceptedAnswer:
@@ -221,19 +221,19 @@ Measure the $R$-factor on your own test calls: the higher it is, the closer the 
 
 The following matrix compares the leading SIP trunking providers across 15 technical and commercial dimensions:
 
-| Evaluation Dimension           | Vobiz                           | Telnyx                       | Twilio Elastic SIP          | Plivo                        | SignalWire                  |
-| ------------------------------ | ------------------------------- | ---------------------------- | --------------------------- | ---------------------------- | --------------------------- |
-| **Primary Regional Strength**  | **India & APAC Telephony**      | **US & Europe Backbone**     | **Global Developer Reach**  | **High-Volume Cost Scaling** | **FreeSWITCH Hacker Core**  |
-| **PSTN Ingress Latency**       | **&lt;35ms (Mumbai/Bengaluru)** | **&lt;40ms (Private Fiber)** | **55ms - 85ms (Public IP)** | **50ms - 80ms**              | **45ms - 75ms**             |
-| **Dedicated CLI Number Pools** | **7972 & 92 Series (India)**    | US/EU Local & Toll-Free      | Global 100+ Countries       | Global 65+ Countries         | US/Canada Local             |
-| **TRAI DLT & DNC Scrubbing**   | **Native Automated Scrubbing**  | Manual Configuration         | Add-on Third Party          | Basic Header Support         | Not Supported               |
-| **STIR/SHAKEN Level-A**        | Via US partner routes           | **Full Native Tier-1**       | **Full Native Tier-1**      | Supported                    | Supported                   |
-| **Audio Codecs Supported**     | G.711u/a, Opus, G.729           | G.711u/a, Opus, G.722        | G.711u/a, Opus              | G.711u/a                     | G.711u/a, Opus, Speex       |
-| **WebSocket Media Forking**    | Bi-directional WS               | Bi-directional WS            | Twilio Media Streams        | Audio Streams API            | RELAY WebSocket             |
-| **Concurrent Call Capacity**   | **5,000+ Channels**             | **Unlimited Elastic**        | **Elastic Automatic**       | **3,000+ Channels**          | **Custom Provisioned**      |
-| **Base Pricing per Minute**    | **₹0.35 - ₹0.65 / min**         | **$0.0020 - $0.0070 / min**  | **$0.0040 - $0.0150 / min** | **$0.0025 - $0.0080 / min**  | **$0.0030 - $0.0100 / min** |
-| **Currency Billing**           | **INR (₹) Direct (Zero FX)**    | USD ($)                      | USD ($)                     | USD ($)                      | USD ($)                     |
-| **DevOps Setup Required**      | Medium (SIP URI configuration)  | Medium (Portal + Webhooks)   | High (Complex Console)      | Medium (REST API)            | High (FreeSWITCH knowledge) |
+| Evaluation Dimension           | Vobiz                          | Telnyx                      | Twilio Elastic SIP          | Plivo                        | SignalWire                  |
+| ------------------------------ | ------------------------------ | --------------------------- | --------------------------- | ---------------------------- | --------------------------- |
+| **Primary Regional Strength**  | **India & APAC Telephony**     | **US & Europe Backbone**    | **Global Developer Reach**  | **High-Volume Cost Scaling** | **FreeSWITCH Hacker Core**  |
+| **PSTN Ingress Latency**       | In-country (Mumbai/Bengaluru)  | Private fiber backbone      | Measure from your region    | Measure from your region     | Measure from your region    |
+| **Dedicated CLI Number Pools** | **7972 & 92 Series (India)**   | US/EU Local & Toll-Free     | Global 100+ Countries       | Global 65+ Countries         | US/Canada Local             |
+| **TRAI DLT & DNC Scrubbing**   | **Native Automated Scrubbing** | Manual Configuration        | Add-on Third Party          | Basic Header Support         | Not Supported               |
+| **STIR/SHAKEN Level-A**        | Via US partner routes          | **Full Native Tier-1**      | **Full Native Tier-1**      | Supported                    | Supported                   |
+| **Audio Codecs Supported**     | G.711u/a, Opus, G.729          | G.711u/a, Opus, G.722       | G.711u/a, Opus              | G.711u/a                     | G.711u/a, Opus, Speex       |
+| **WebSocket Media Forking**    | Bi-directional WS              | Bi-directional WS           | Twilio Media Streams        | Audio Streams API            | RELAY WebSocket             |
+| **Concurrent Call Capacity**   | **5,000+ Channels**            | **Unlimited Elastic**       | **Elastic Automatic**       | **3,000+ Channels**          | **Custom Provisioned**      |
+| **Base Pricing per Minute**    | **₹0.35 - ₹0.65 / min**        | **$0.0020 - $0.0070 / min** | **$0.0040 - $0.0150 / min** | **$0.0025 - $0.0080 / min**  | **$0.0030 - $0.0100 / min** |
+| **Currency Billing**           | **INR (₹) Direct (Zero FX)**   | USD ($)                     | USD ($)                     | USD ($)                      | USD ($)                     |
+| **DevOps Setup Required**      | Medium (SIP URI configuration) | Medium (Portal + Webhooks)  | High (Complex Console)      | Medium (REST API)            | High (FreeSWITCH knowledge) |
 
 ---
 
@@ -276,7 +276,7 @@ Vobiz Indian Telecom Architecture:
 
 **Why Telnyx Excels for North America and Europe:**
 
-- **Sub-40ms US Transit Latency:** Voice media enters the Telnyx private fiber backbone at the nearest point of presence (PoP), avoiding public internet jitter.
+- **Low US Transit Latency:** Voice media enters the Telnyx private fiber backbone at the nearest point of presence (PoP), avoiding public internet jitter.
 - **Mission Control Portal:** Real-time visual SIP trunk configuration, TLS/SRTP encryption toggles, and live packet capture debugging.
 - **Aggressive Pricing:** Per-minute SIP rates starting at **$0.0020/min**, significantly undercutting Twilio.
 
@@ -474,7 +474,7 @@ Compare Option A's total against each platform's written quote.
 
 ### What is the lowest latency SIP provider for US voice agents?
 
-**Telnyx** provides the lowest latency in North America due to its privately owned global IP fiber backbone, delivering sub-**40ms** carrier transit to US PSTN endpoints.
+**Telnyx** is a strong low-latency choice in North America because it runs its own private global IP fiber backbone to US PSTN endpoints. Measure latency from your own region before you choose.
 
 ### How much does a SIP trunk cost for AI voice agents?
 

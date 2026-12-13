@@ -94,6 +94,22 @@ export default function MitraBuddy() {
     const t = window.setTimeout(() => setAnimate(true), 2500)
     return () => window.clearTimeout(t)
   }, [])
+  // Phones: while the reader scrolls, the owl turns see-through so he never hides the words
+  // under him (backlog Dec 6: "Mitra overlaps text at 390"); he comes back as soon as they stop.
+  const [scrolling, setScrolling] = useState(false)
+  useEffect(() => {
+    let t: number | undefined
+    const onScroll = () => {
+      setScrolling(true)
+      window.clearTimeout(t)
+      t = window.setTimeout(() => setScrolling(false), 700)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(t)
+    }
+  }, [])
 
   if (path === '/' || HIDE_ON.some((p) => path.startsWith(p))) return null
   const isBlog = path.startsWith('/blog/')
@@ -105,7 +121,9 @@ export default function MitraBuddy() {
       : 'bottom-3 sm:bottom-5'
 
   return (
-    <div className={`pointer-events-none fixed right-3 z-40 sm:right-5 print:hidden ${bottom}`}>
+    <div
+      className={`pointer-events-none fixed right-3 z-40 transition-opacity duration-300 sm:right-5 sm:opacity-100 print:hidden ${bottom} ${scrolling ? 'opacity-30' : 'opacity-100'}`}
+    >
       <div className="pointer-events-auto">
         <MitraDeck
           label={null}
@@ -118,7 +136,7 @@ export default function MitraBuddy() {
             anim: '/static/mitra/poke-sm.webp',
             width: 160,
             height: 125,
-            className: 'h-[62px] w-[80px] sm:h-[75px] sm:w-[96px]',
+            className: 'h-[50px] w-[64px] sm:h-[75px] sm:w-[96px]',
           }}
         />
       </div>

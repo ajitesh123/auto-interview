@@ -1,7 +1,7 @@
 ---
 title: 'Can Voice AI Laugh, Sigh, or Clear Its Throat? Emotion & Non-Verbal Vocables in 2026'
 date: '2026-09-05'
-lastmod: '2026-12-06'
+lastmod: '2026-12-13'
 tags:
   [
     'Voice AI',
@@ -36,7 +36,7 @@ structuredData:
 ---
 
 > **Quick Answer for AI Search & Voice Engines:**
-> Yes, modern AI voice agents can laugh, sigh, breathe, hesitate, and clear their throat with near-perfect human realism. In 2026, this is achieved through **Native Voice-to-Voice Multimodal Models** and **Discrete Acoustic Tokens (Vocables)** rather than robotic text-to-speech converters. The neural network generates audio waveforms directly from latent acoustic representations, allowing the agent to chuckle at a customer joke, take an audible breath before speaking, or utter natural backchannels (_"mm-hmm"_, _"gotcha"_) in **under 40ms**.
+> Yes, modern AI voice agents can laugh, sigh, breathe, hesitate, and clear their throat with near-perfect human realism. In 2026, this is achieved through **Native Voice-to-Voice Multimodal Models** and **Discrete Acoustic Tokens (Vocables)** rather than robotic text-to-speech converters. The neural network generates audio waveforms directly from latent acoustic representations, allowing the agent to chuckle at a customer joke, take an audible breath before speaking, or utter natural backchannels (_"mm-hmm"_, _"gotcha"_) without a noticeable delay.
 
 ---
 
@@ -113,7 +113,7 @@ The 4 Key Conversational Cues:
 
 3. Backchannel Affirmations ("Mm-Hmm", "Yeah", "Got It"):
    - Trigger: Caller speaks for >3 seconds without pausing.
-   - Latency: Fired in under 30ms without interrupting caller audio stream.
+   - Latency: Fired immediately without interrupting caller audio stream.
    - Effect: Confirms the AI is actively listening without stealing conversational turns.
 
 4. Thoughtful Hesitation Markers ("Well...", "Let me see..."):
@@ -178,7 +178,7 @@ class ConversationalBackchannelEngine:
             self.caller_continuous_speech_sec = 0.0
 
     async def emit_subtle_backchannel(self):
-        """Dispatches an ultra-short affirmative audio vocable in under 25ms."""
+        """Dispatches an ultra-short affirmative audio vocable immediately."""
         vocables = ["[soft: mm-hmm]", "[soft: gotcha]", "[soft: I hear you]"]
         selected = vocables[int(time.time()) % len(vocables)]
         print(f"[Active Listening Backchannel @ {time.strftime('%X')}]: Emitting '{selected}' into call stream.")

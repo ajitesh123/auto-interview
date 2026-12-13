@@ -1,7 +1,7 @@
 ---
 title: 'Gemini 3.5 vs OpenAI GPT Live Transcribe (2026 Test)'
 date: '2026-08-28'
-lastmod: '2026-12-06'
+lastmod: '2026-12-13'
 tags:
   [
     'Gemini 3.5 Transcribe',
@@ -79,10 +79,10 @@ structuredData:
 
 **Gemini 3.5 Transcribe vs OpenAI Whisper: Direct Comparison (2026)**
 
-Gemini 3.5 Transcribe provides true real-time WebSocket streaming with **sub-350ms turn-taking**, making it suitable for live voice bots. OpenAI Whisper Large v3 remains a chunked batch model requiring **1.2s to 3.5s per audio segment**. For live telephone conversations, Gemini 3.5 Transcribe eliminates walkie-talkie delay, whereas Whisper retains a 1.8% edge on clean offline audio transcription.
+Gemini 3.5 Transcribe provides true real-time WebSocket streaming for live turn-taking, making it suitable for live voice bots. OpenAI Whisper Large v3 remains a chunked batch model requiring **1.2s to 3.5s per audio segment**. For live telephone conversations, Gemini 3.5 Transcribe eliminates walkie-talkie delay, whereas Whisper retains a 1.8% edge on clean offline audio transcription.
 
 - **Streaming Architecture:** Gemini 3.5 (Full Duplex WebSocket) vs Whisper (Chunked REST / Batch)
-- **Live Turn-Taking:** Gemini (340ms) vs Whisper + Server Chain (1,650ms)
+- **Live Turn-Taking:** Gemini (streams while the caller talks) vs Whisper + Server Chain (waits for each chunk)
 - **Offline WER:** OpenAI Whisper Large v3 (4.2%) vs Gemini 3.5 Transcribe (5.1%)
 
 </KeyFacts>
@@ -403,7 +403,7 @@ Architectural Decision Logic:
    ├── YES ──► Select OpenAI GPT-4o Realtime API (Higher cost, sub-300ms end-to-end).
    └── NO  ──► Proceed to Step 2.
 
-2. Do you need high-accuracy standalone speech-to-\text with diarization and word timestamps?
+2. Do you need high-accuracy standalone speech-to-text with diarization and word timestamps?
    ├── YES ──► Select Google Gemini 3.5 Transcribe (5.50% WER, $0.009/min).
    └── NO  ──► Proceed to Step 3.
 

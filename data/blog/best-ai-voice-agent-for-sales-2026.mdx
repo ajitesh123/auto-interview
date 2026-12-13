@@ -89,7 +89,7 @@ In human conversation, a 1000ms pause signals hesitation or incompetence. In sal
 [LEGACY CASCADE ARCHITECTURE]
 Raw PCM -> [Wav2Vec] -> Text String -> [LLM Decoder] -> Text String -> [Vocoder] -> Raw PCM
 Latency Cost: Math(300ms VAD + 150ms STT + 350ms LLM + 200ms TTS) = 1000ms dead air.
-Information Loss: 100% loss of pitch, pacing, and emotional prosody at the \text bottleneck.
+Information Loss: 100% loss of pitch, pacing, and emotional prosody at the text bottleneck.
 
 [NATIVE VOICE ARCHITECTURE - Tough Tongue AI]
 Raw PCM -> [Convolutional Feature Extractor] -> [Continuous Latent Space] -> [Autoregressive Decoder] -> Raw PCM

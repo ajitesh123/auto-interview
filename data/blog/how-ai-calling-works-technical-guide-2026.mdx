@@ -67,9 +67,9 @@ When a prospect picks up an AI-generated call, here's what happens in the 800ms-
 1. TELEPHONY LAYER    → Call routed via SIP/PSTN to your number
 2. AUDIO CAPTURE      → Raw audio stream extracted from phone call
 3. VAD               → "Has the human stopped speaking?"
-4. STT               → Convert speech audio → \text transcript
-5. LLM INFERENCE     → Generate AI response \text from transcript
-6. TTS SYNTHESIS     → Convert response \text → speech audio
+4. STT               → Convert speech audio → text transcript
+5. LLM INFERENCE     → Generate AI response text from transcript
+6. TTS SYNTHESIS     → Convert response text → speech audio
 7. AUDIO PLAYBACK    → Stream audio back through phone call
 ```
 

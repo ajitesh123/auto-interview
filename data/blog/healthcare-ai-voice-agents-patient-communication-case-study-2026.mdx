@@ -93,7 +93,7 @@ class PHIRedactionHandler:
 
     @classmethod
     def sanitize_transcript(cls, text: str) -> str:
-        sanitized_text = \text
+        sanitized_text = text
         for \phi_type, pattern in cls.PATTERNS.items():
             sanitized_text = re.sub(pattern, f"[REDACTED_{\phi_type}]", sanitized_text, flags=re.IGNORECASE)
         return sanitized_text

@@ -1,6 +1,7 @@
 ---
 title: '50 Voice AI Terms Every Business Leader Should Know (2026 Glossary)'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags:
   ['Voice AI Glossary', 'Voice AI Terms', 'Speech Recognition', 'Text to Speech', 'Tough Tongue AI']
 summary: 'The definitive 2026 executive engineering glossary of Voice AI. 50 essential terms decoded across neural architectures, acoustic signal processing, turn-taking, latency profiling, and carrier telephony infrastructure.'
@@ -21,7 +22,7 @@ structuredData:
 > - **Why Modern Terminology Matters:** As voice interfaces shift from legacy IVR to **Native Voice-to-Voice (V2V)** foundation models, executive decision-makers must understand the technical distinctions that govern latency, accuracy, compliance, and unit economics.
 > - **The 5 Core Pillars:** > &gt; 1. **Neural Speech Architectures:** RVQ-VAE, Conformer-2, State Space Models (Mamba), HiFi-GAN.
 >   &gt; 2. **Acoustic Signal Processing:** Formants ($F_1-F_3$), Log-Mel Spectrograms, LPC, DNS Wiener Filtering.
->   &gt; 3. **Conversational Turn-Taking:** Silero VAD, Semantic Endpointing, Full-Duplex, Sub-40ms Barge-In.
+>   &gt; 3. **Conversational Turn-Taking:** Silero VAD, Semantic Endpointing, Full-Duplex, Instant Barge-In.
 >   &gt; 4. **Latency & Performance Profiling:** TTFT, TTFA, Jitter Buffers, Sub-200ms Turnaround.
 >   &gt; 5. **Carrier Telephony Infrastructure:** SIP Trunking, WebRTC, G.711 $\mu$-law, Opus, STIR/SHAKEN.
 > - **The Economic Baseline:** Unified platforms can replace fragmented multi-vendor stacks (separate STT, LLM, TTS and telephony vendors) with a single bill; compare all-in per-minute pricing, not per-component list prices.
@@ -35,7 +36,7 @@ structuredData:
 3. **Residual Vector Quantization (RVQ-VAE):** A neural audio codec that quantizes continuous speech embeddings into hierarchical multi-codebook representations ($\mathbf{z}_q = \sum_{k=1}^K \mathbf{e}_{k, j_k}$), preserving vocal emotion and timbre.
 4. **Conformer-2:** A neural encoder architecture combining multi-head self-attention with depthwise separable convolutions for resilient acoustic speech recognition.
 5. **Connectionist Temporal Classification (CTC Loss):** A loss function that aligns variable-length acoustic audio frames with text character sequences in linear time ($\mathcal{L}_{CTC}$).
-6. **Selective State Space Models (SSM / Mamba):** A linear-complexity sequence architecture ($\mathcal{O}(N)$) replacing quadratic transformer self-attention in speech synthesis, achieving sub-**40ms TTFA**.
+6. **Selective State Space Models (SSM / Mamba):** A linear-complexity sequence architecture ($\mathcal{O}(N)$) replacing quadratic transformer self-attention in speech synthesis, which keeps Time-to-First-Audio (TTFA) low.
 7. **HiFi-GAN Adversarial Vocoder:** A deep neural network utilizing Multi-Period (MPD) and Multi-Scale (MSD) discriminators to invert Mel-spectrograms into 24kHz studio audio in **&lt;15ms**.
 8. **FlashAttention-3:** A GPU kernel optimization that tiles on-chip SRAM memory reads, reducing High Bandwidth Memory (HBM) traffic by 75% for high-throughput voice inference.
 9. **PagedAttention:** A virtual memory management algorithm that partitions KV-caches into non-contiguous blocks, enabling 500+ concurrent phone calls per GPU node.
@@ -129,7 +130,7 @@ Modern neural speech foundation models maintain continuous formant trajectories 
 21. **Voice Activity Detection (VAD):** An acoustic classifier (such as Silero VAD) that analyzes 10ms audio slices to detect human speech onset in **&lt;15ms**.
 22. **Semantic Endpointing:** A natural language algorithm that evaluates partial sentence syntax to determine whether a speaker has completed their thought or is merely taking a thinking pause.
 23. **Full-Duplex Audio:** Bidirectional simultaneous media streaming allowing both the human caller and the AI agent to vocalize and listen over the same line without mute clamping.
-24. **Barge-In Interruption:** The capability of an AI voice agent to immediately detect human interruption speech, flush its outgoing audio buffer, and yield the floor in **&lt;40ms**.
+24. **Barge-In Interruption:** The capability of an AI voice agent to immediately detect human interruption speech, flush its outgoing audio buffer, and yield the floor immediately.
 25. **Acoustic Echo Cancellation (AEC):** An adaptive Normalized Least Mean Squares (NLMS) DSP filter that subtracts the AI's outgoing voice from the microphone stream by up to **45 dB**.
 26. **Backchanneling:** Short verbal acknowledgments (_"mm-hmm"_, _"got it"_) that signal active listening without taking the conversational floor.
 27. **Zero Dead Air:** A system architecture property ensuring conversational turn gaps remain within the optimal **200ms to 350ms biological human window**.
@@ -155,7 +156,7 @@ $$
 \bar{\mathbf{A}} = \exp(\Delta \mathbf{A}), \quad \bar{\mathbf{B}} = (\Delta \mathbf{A})^{-1}(\exp(\Delta \mathbf{A}) - \mathbf{I}) \cdot (\Delta \mathbf{B})
 $$
 
-The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar{\mathbf{B}} x_t$ emits audio chunks in **&lt;40ms Time-to-First-Audio (TTFA)**, allowing the synthesizer to start and stop instantly without phase distortion.
+The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar{\mathbf{B}} x_t$ emits audio chunks with a low Time-to-First-Audio (TTFA), allowing the synthesizer to start and stop instantly without phase distortion.
 
 ### HiFi-GAN Multi-Period Neural Vocoders and Deep Noise Suppression (DNS)
 
@@ -202,7 +203,7 @@ Applying real-time Wiener acoustic filtering isolates human vocal formants while
 ## Pillar 4: Latency & Performance Profiling (Terms 31 to 40)
 
 31. **Time-to-First-Token (TTFT):** The time in milliseconds for a language model to emit its first token after receiving user input. SOTA target: **&lt;120ms**.
-32. **Time-to-First-Audio (TTFA):** The time in milliseconds for a speech synthesizer to generate its first playable audio frame. SOTA target: **&lt;40ms**.
+32. **Time-to-First-Audio (TTFA):** The time in milliseconds for a speech synthesizer to generate its first playable audio frame. Lower is better; compare the figures vendors publish.
 33. **Turnaround Latency ($P_{50}$):** The total median elapsed time from user speech cessation to first AI vocal output. Best figure in this guide's benchmark table: **~220ms** (Gemini Live).
 34. **Tail Latency ($P_{99}$):** The 99th percentile worst-case latency across millions of turns. Best figure in this guide's benchmark table: **~420ms** (Gemini Live).
 35. **Adaptive Jitter Buffer:** A dynamic media queue that smooths out-of-order UDP audio packets across cellular networks ($D_{\text{jitter}}(t)$).
@@ -317,7 +318,7 @@ The Core Mathematical Equations:
 | **Core Architecture**             | Batch STT $\rightarrow$ LLM $\rightarrow$ TTS | WebSockets Audio Streamer   | **Unified Multimodal Foundation V2V**  |
 | **Turnaround Latency ($P_{50}$)** | **1,400ms - 2,500ms**                         | **450ms - 650ms**           | **~220ms (Gemini Live)**               |
 | **VAD Mechanism**                 | Static Energy Threshold                       | Silero Recurrent VAD        | **Continuous Latent Neural VAD Core**  |
-| **Barge-In Speed**                | **350ms - 600ms (Laggy)**                     | **120ms - 180ms**           | **&lt;40ms (Frame-Level Gating)**      |
+| **Barge-In Speed**                | **350ms - 600ms (Laggy)**                     | **120ms - 180ms**           | **Frame-Level Gating**                 |
 | **Acoustic Nuance / Prosody**     | 100% Lost (Text Flat)                         | Partial Synthetic Prosody   | **100% Preserved (RVQ Audio Vectors)** |
 | **Network Hop Overhead**          | 3 Distinct Cloud API Hops                     | 3 Cloud API Hops            | **Zero (Co-Located GPU Memory Bus)**   |
 | **GPU Optimization**              | PyTorch Standard Eager                        | vLLM PagedAttention         | **FlashAttention-3 + SSM Kernels**     |
@@ -403,7 +404,7 @@ Speech-to-Text converts audio into written text. Native Voice-to-Voice processes
 
 ### What does Time-to-First-Audio (TTFA) mean in Voice AI?
 
-TTFA measures the elapsed time in milliseconds from when text or latent input is received by the speech synthesizer to when the first playable audio chunk is emitted. SOTA models achieve **&lt;40ms TTFA**.
+TTFA measures the elapsed time in milliseconds from when text or latent input is received by the speech synthesizer to when the first playable audio chunk is emitted. A lower TTFA means the caller hears the reply sooner.
 
 ### What is Word Error Rate (WER)?
 
@@ -411,7 +412,7 @@ WER is the percentage of words incorrectly transcribed by an ASR system, calcula
 
 ### Why is Acoustic Echo Cancellation (AEC) critical for voice agents?
 
-AEC subtracts the AI agent's outgoing vocal audio from the incoming microphone signal by up to **45 dB**, preventing the AI from hearing itself and enabling instant **&lt;40ms barge-in interruptions**.
+AEC subtracts the AI agent's outgoing vocal audio from the incoming microphone signal by up to **45 dB**, preventing the AI from hearing itself and enabling instant **barge-in interruptions**.
 
 ### What is the difference between SIP and WebRTC?
 

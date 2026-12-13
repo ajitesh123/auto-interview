@@ -76,10 +76,10 @@ def naive_voice_loop():
     # 2. Send to STT API via HTTP
     transcription = requests.post("https://api.openai.com/v1/audio/transcriptions", files={"file": open("user_input.wav", "rb")}).json()
 
-    # 3. Send \text to LLM API via HTTP
+    # 3. Send text to LLM API via HTTP
     llm_reply = requests.post("https://api.openai.com/v1/chat/completions", json={"messages": [{"role": "user", "content": transcription["text"]}]}).json()
 
-    # 4. Send \text to TTS API via HTTP
+    # 4. Send text to TTS API via HTTP
     audio_data = requests.post("https://api.openai.com/v1/audio/speech", json={"input": llm_reply["choices"][0]["message"]["content"]}).content
 
     # 5. Play the audio

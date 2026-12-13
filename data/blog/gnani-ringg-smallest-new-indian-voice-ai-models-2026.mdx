@@ -201,7 +201,7 @@ API_KEY = "sm_live_secret_key"
 async def stream_smallest_tts():
     async with websockets.connect(SMALLEST_WS_URL, extra_headers={"Authorization": f"Bearer {API_KEY}"}) as ws:
 
-        # We will stream the \text chunk by chunk to simulate an LLM output
+        # We will stream the text chunk by chunk to simulate an LLM output
         \text_chunks = [
             "Namaste! ",
             "Main aapka personal banking assistant bol raha hun. ",
@@ -222,7 +222,7 @@ async def stream_smallest_tts():
         }
         await ws.send(json.dumps(init_payload))
 
-        # Send \text chunks
+        # Send text chunks
         for chunk in \text_chunks:
             await ws.send(json.dumps({"action": "speak", "text": chunk}))
             await asyncio.sleep(0.1) # Simulate token generation delay

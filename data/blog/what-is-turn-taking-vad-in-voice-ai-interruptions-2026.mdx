@@ -1,6 +1,7 @@
 ---
 title: 'What is Turn-Taking (VAD) in Voice AI? Why AI Interrupts Mid-Sentence and How to Fix It (2026)'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags: ['Voice Activity Detection', 'VAD', 'Turn Taking', 'Barge In', 'AEC', 'Tough Tongue AI']
 summary: 'An exhaustive engineering guide to Voice Activity Detection (VAD), conversational turn-taking, and full-duplex barge-in in Voice AI. Explore Silero VAD, semantic endpointing, NLMS acoustic echo cancellation, and fast interruption handling.'
 keywords: 'what is turn taking in voice ai, vad voice ai, why does voice ai interrupt me, semantic endpointing vad 2026, tough tongue ai vad'
@@ -212,7 +213,7 @@ $$
 \bar{\mathbf{A}} = \exp(\Delta \mathbf{A}), \quad \bar{\mathbf{B}} = (\Delta \mathbf{A})^{-1}(\exp(\Delta \mathbf{A}) - \mathbf{I}) \cdot (\Delta \mathbf{B})
 $$
 
-The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar{\mathbf{B}} x_t$ emits audio chunks in **&lt;40ms Time-to-First-Audio (TTFA)**, allowing the synthesizer to start and stop instantly without phase distortion.
+The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar{\mathbf{B}} x_t$ emits audio chunks with a low Time-to-First-Audio (TTFA), allowing the synthesizer to start and stop instantly without phase distortion.
 
 ### Residual Vector Quantization (RVQ) and Latent Turn Gating
 
@@ -265,8 +266,8 @@ Full-Duplex Acoustic Echo Cancellation (AEC) DSP Pipeline:
                                │
                                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ Frame-Level Barge-In Detection (under 15ms)                                 │
-│ - Detects clean speech s(n) and immediately flushes output buffer (under 40ms)│
+│ Frame-Level Barge-In Detection                                         │
+│ - Detects clean speech s(n) and immediately flushes output buffer      │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -497,7 +498,7 @@ class DualStageTurnTakingEngine:
 
                 # Check for Barge-In Interruption
                 if self.is_ai_speaking and self.speech_frame_count >= 2: # 20ms of speech
-                    print("[Barge-In Detected]: Flushing AI output playback buffer (under 40ms).")
+                    print("[Barge-In Detected]: Flushing AI output playback buffer.")
                     self.is_ai_speaking = False
                     yield {"event": "barge_in_flush", "timestamp": time.time()}
             else:
@@ -523,7 +524,7 @@ Older voicebots use static silence timers that trigger as soon as you pause for 
 Voice Activity Detection is a machine learning algorithm that analyzes 10ms to 20ms slices of audio, classifying whether the sound contains human vocal speech or non-speech background noise.
 
 **What is full-duplex barge-in?**
-Full-duplex barge-in allows a human caller to interrupt the AI agent mid-sentence. Acoustic Echo Cancellation (AEC) removes the AI's vocal output from the microphone stream so the system detects the user's interruption in **&lt;40ms**.
+Full-duplex barge-in allows a human caller to interrupt the AI agent mid-sentence. Acoustic Echo Cancellation (AEC) removes the AI's vocal output from the microphone stream so the system can detect the user's interruption immediately.
 
 **How does semantic endpointing work?**
 Semantic endpointing evaluates partial text transcripts in real time. If the user pauses on an incomplete thought (_"I want to..."_), the system extends its silence timer. If the user completes a question, it responds in **150ms**.

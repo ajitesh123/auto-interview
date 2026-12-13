@@ -1,6 +1,7 @@
 ---
 title: 'Timeline of Voice Technology: IVR to Siri to Autonomous AI Voice Agents (2026)'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags:
   [
     'Voice Technology Timeline',
@@ -196,7 +197,7 @@ $$
 \bar{\mathbf{A}} = \exp(\Delta \mathbf{A}), \quad \bar{\mathbf{B}} = (\Delta \mathbf{A})^{-1}(\exp(\Delta \mathbf{A}) - \mathbf{I}) \cdot (\Delta \mathbf{B})
 $$
 
-The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar{\mathbf{B}} x_t$ emits audio chunks in **&lt;40ms Time-to-First-Audio (TTFA)**, allowing modern synthesizers to generate broadcast-grade 24kHz audio in real time.
+The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar{\mathbf{B}} x_t$ emits audio chunks with a low Time-to-First-Audio (TTFA), allowing modern synthesizers to generate broadcast-grade 24kHz audio in real time.
 
 ### Neural Vocoder Waveform Synthesis: HiFi-GAN Multi-Period Discriminators
 
@@ -255,7 +256,7 @@ The Cascaded Modular Pipeline:
 
 [16kHz Caller Audio] ──► [Conformer STT: 120ms] ──► [GPT-4 LLM: 600ms] ──► [TTS Vocoder: 150ms] ──► [Audio Out]
 - Cumulative Latency: 870ms - 1,500ms
-- Structural Failure: Strips vocal pitch (F0), laughter, and emotion at \text boundaries.
+- Structural Failure: Strips vocal pitch (F0), laughter, and emotion at text boundaries.
 ```
 
 While superior to touch-tone IVR, cascaded voicebots suffered from compounding latency, fragmented multi-vendor API bills (**\$0.084 to \$0.140/min**), and frequent conversational collisions.
@@ -315,7 +316,7 @@ Continuous Audio Waveform x(t)
 └────────────────────────────────────────────────────────────────────────┘
               │
               ▼
-[HiFi-GAN Adversarial Vocoder Outputting 24kHz Studio Audio (under 40ms TTFA)]
+[HiFi-GAN Adversarial Vocoder Outputting 24kHz Studio Audio (streamed)]
 ```
 
 Using **Direct Preference Optimization (DPO)** directly on conversational audio trajectories:
@@ -367,7 +368,7 @@ Autonomous Voice-to-Voice Architecture:
                ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ HiFi-GAN Adversarial Vocoder Decoder                                   │
-│ - Reconstructs continuous 24kHz linear PCM audio in under 40ms TTFA         │
+│ - Reconstructs continuous 24kHz linear PCM audio as a stream           │
 └────────────────────────────────────────────────────────────────────────┘
                │
                ▼
@@ -579,7 +580,7 @@ Models trained on multilingual audio can understand and speak natural Hinglish. 
 It depends heavily on the use case, the integrations available to the agent, and how calls are scoped. Measure resolution rate in a pilot on your own call mix rather than relying on vendor averages.
 
 **How does a modern voice agent handle customer speech interruptions?**
-Using Acoustic Echo Cancellation (AEC) and frame-level energy gating, the agent immediately detects speech onset in **&lt;15ms** and silences its output in **&lt;40ms**.
+Using Acoustic Echo Cancellation (AEC) and frame-level energy gating, the agent immediately detects speech onset and silences its output.
 
 **How much do modern voice agents cost compared to human call centers?**
 Human contact center interactions cost **\$5.50 to \$12.00 per completed call**. AI voice agents are priced per minute; compare total cost per resolved call, including escalations, in a pilot. Check current pricing with each vendor, including Tough Tongue AI.

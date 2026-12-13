@@ -1,6 +1,7 @@
 ---
 title: 'What is AI Cold Calling? (2026 Outbound Voice AI Engineering Guide)'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags:
   ['AI Cold Calling', 'Outbound Voice AI', 'Sales Automation', 'TCPA Compliance', 'Tough Tongue AI']
 summary: 'An exhaustive engineering and playbook guide to AI cold calling in 2026. Discover how outbound Voice-to-Voice agents handle real-time objection reframing, TCPA/TRAI compliance, STIR/SHAKEN caller ID reputation, and high daily dial volumes.'
@@ -265,7 +266,7 @@ $$
 \bar{\mathbf{A}} = \exp(\Delta \mathbf{A}), \quad \bar{\mathbf{B}} = (\Delta \mathbf{A})^{-1}(\exp(\Delta \mathbf{A}) - \mathbf{I}) \cdot (\Delta \mathbf{B})
 $$
 
-The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar{\mathbf{B}} x_t$ emits audio chunks in **&lt;40ms Time-to-First-Audio (TTFA)**, allowing the sales agent to start and stop instantly without phase distortion.
+The discrete recurrence $\mathbf{h}_t = \bar{\mathbf{A}} \mathbf{h}_{t-1} + \bar{\mathbf{B}} x_t$ emits audio chunks with a low Time-to-First-Audio (TTFA), allowing the sales agent to start and stop instantly without phase distortion.
 
 ### Telephony Audio Codecs & FlashAttention-3 GPU Memory Optimization
 
@@ -443,8 +444,8 @@ Full-Duplex Interruption Architecture:
                           │
                           ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ 2. Frame-Level Neural VAD Gating (under 15ms)                               │
-│    - Detects vocal onset and immediately silences playback buffer (under 40ms)│
+│ 2. Frame-Level Neural VAD Gating                                       │
+│    - Detects vocal onset and immediately silences playback buffer      │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -625,7 +626,7 @@ On Tough Tongue AI, you configure the agent's instructions, voice and tools in t
 
 ### What happens if a prospect interrupts the AI mid-pitch?
 
-Using Acoustic Echo Cancellation (AEC) and frame-level energy gating, the AI detects prospect speech onset in **&lt;15ms** and silences its output in **&lt;40ms**.
+Using Acoustic Echo Cancellation (AEC) and frame-level energy gating, the AI detects prospect speech onset and silences its output immediately.
 
 ---
 

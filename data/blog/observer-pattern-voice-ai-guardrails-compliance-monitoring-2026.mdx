@@ -77,7 +77,7 @@ from livekit import agents
 client = AsyncOpenAI()
 
 async def naive_inline_generation(prompt: str, tts_engine):
-    # 1. Generate \text
+    # 1. Generate text
     response = await client.chat.completions.create(
         model="gpt-4o",
         messages=[{"role": "user", "content": prompt}],
@@ -99,7 +99,7 @@ async def run_heavy_compliance_check(text: str) -> bool:
     # A secondary LLM call to validate safety
     check = await client.chat.completions.create(
         model="gpt-4o-mini",
-        messages=[{"role": "system", "content": f"Is this \text safe? Yes or No: {text}"}]
+        messages=[{"role": "system", "content": f"Is this text safe? Yes or No: {text}"}]
     )
     return "yes" in check.choices[0].message.content.lower()
 ```
@@ -230,7 +230,7 @@ class BasicObserver:
 
     async def _monitor(self):
         while True:
-            \text = await self.queue.get()
+            text = await self.queue.get()
             try:
                 # Fast regex check
                 if contains_pii(text):

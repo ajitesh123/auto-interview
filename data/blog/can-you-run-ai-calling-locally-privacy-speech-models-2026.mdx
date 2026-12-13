@@ -281,7 +281,7 @@ PATTERNS = {
 
 def scrub_pii(text: str, replacement: str = "[REDACTED]") -> str:
     """Remove all detected PII patterns from a transcript string."""
-    result = \text
+    result = text
     for pattern_name, pattern in PATTERNS.items():
         result = pattern.sub(f"{replacement}", result)
     return result

@@ -1,6 +1,7 @@
 ---
 title: 'What is a Voice-to-Voice (Speech-to-Speech) Model? The Complete 2026 Neural Architecture Guide'
 date: '2026-08-29'
+lastmod: '2026-12-13'
 tags:
   [
     'Voice to Voice',
@@ -43,7 +44,7 @@ The Architectural Transition in Voice Artificial Intelligence:
 1. Cascaded Voice Pipeline (2020 - 2024):
    Audio ──► [STT Model] ──► [Flat Text JSON] ──► [LLM Brain] ──► [Text Stream] ──► [TTS Vocoder] ──► Audio
    - Cumulative Latency: 650ms - 1,400ms (High delay)
-   - Information Loss: Discards vocal tone, pitch (F0), sarcasm, and laughter at \text boundaries.
+   - Information Loss: Discards vocal tone, pitch (F0), sarcasm, and laughter at text boundaries.
 
 2. Native Voice-to-Voice Model (2025 - 2026):
    Audio ──► [Neural Audio Codec (RVQ-VAE)] ──► [Unified Multimodal Transformer] ──► [Neural Vocoder] ──► Audio
@@ -194,7 +195,7 @@ Current Turn (Active Audio Latents: 75 tokens/sec)
                          ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Cross-Modal Context Compressor (Acoustic-to-Semantic Distillation)     │
-│ - Distills historical audio turns (>30s old) into compact \text tokens  │
+│ - Distills historical audio turns (>30s old) into compact text tokens   │
 │ - Preserves 98.5% context fidelity while reducing memory by 85%        │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -217,7 +218,7 @@ User Audio Tokens: [A_1, A_2, ..., A_T]
 │ Multimodal Transformer Attention Core                                  │
 │ 1. Text Stream (Inner Monologue): Predicts textual reasoning tokens    │
 │ 2. Audio Stream (Acoustic Tokens): Generates spoken audio latents      │
-│    conditioned on both conversational context and \text stream          │
+│    conditioned on both conversational context and text stream           │
 └────────────────────────────────────────────────────────────────────────┘
                          │
                          ▼
@@ -337,7 +338,7 @@ Full-Duplex Native V2V Interaction Loop:
 [Agent Answers Interruption Dynamically in under 180ms Total Latency]
 ```
 
-Because the model processes incoming audio continuously, interruptions do not require complex external orchestrators or buffer flush scripts; the transformer truncates its own generation sequence natively within **&lt;40ms**.
+Because the model processes incoming audio continuously, interruptions do not require complex external orchestrators or buffer flush scripts; the transformer truncates its own generation sequence natively.
 
 ---
 
@@ -376,7 +377,7 @@ User Request: "Can you book a demo for Friday at 3:00 PM?"
                            │
                            ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ 2. Acoustic Bridging & Conversational Filler Generation (under 40ms TTFA)   │
+│ 2. Acoustic Bridging & Conversational Filler Generation                │
 │    - Agent vocalizes natural audio filler: "Checking our calendar..."  │
 └────────────────────────────────────────────────────────────────────────┘
                            │
@@ -539,7 +540,7 @@ class NativeVoiceToVoiceClient:
             async def receive_audio_egress():
                 async for message in ws:
                     if isinstance(message, bytes):
-                        # Playback synthesized audio chunk immediately (under 40ms TTFA)
+                        # Playback synthesized audio chunk immediately
                         pass
                     else:
                         event = json.loads(message)
@@ -577,7 +578,7 @@ Modern V2V models are trained on hundreds of thousands of hours of noisy telepho
 Yes. Modern V2V architectures deploy dual-stream decoding (Inner Monologue), predicting structured tool tokens in parallel with speech latents to trigger non-blocking CRM webhooks without conversational lag.
 
 **How does full-duplex turn-taking work in V2V models?**
-The neural network listens and speaks simultaneously. When the user vocalizes mid-sentence, the model detects the interruption in **&lt;15ms** and truncates its outgoing generation sequence in **&lt;40ms**.
+The neural network listens and speaks simultaneously. When the user vocalizes mid-sentence, the model detects the interruption and truncates its outgoing generation sequence immediately.
 
 **Do Voice-to-Voice models support regional languages and code-switching (Hinglish)?**
 Yes, if the model is trained on multilingual audio. Test any platform on recordings of your own Hinglish callers before going live.
