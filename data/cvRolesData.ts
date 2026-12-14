@@ -647,12 +647,12 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'frontend-developer',
     roleName: 'Frontend Developer',
     category: 'Engineering & UI',
-    metaTitle: 'Frontend Developer Resume Template (2026 Free ATS Word)',
+    metaTitle: 'Frontend Developer Resume Examples (3 Levels) + Word CV',
     metaDescription:
-      'Download free ATS-friendly Frontend Developer resume template (Harvard’s free Word template + Google Docs). Features React, Next.js, Core Web Vitals, and performance bullets.',
-    heroTitle: 'Frontend Developer Resume Template (ATS-Friendly)',
+      'Frontend developer resume examples for freshers, engineers and seniors, a free Word CV, 12 bullets to fill in and the words 14 live frontend posts use.',
+    heroTitle: 'Frontend Developer resume (CV): samples, keywords and a free Word template',
     heroDescription:
-      'Built for React, Next.js, and TypeScript UI engineers. Single-column format structured to showcase Core Web Vitals optimization, state architecture, and accessible UX.',
+      'For React and TypeScript frontend engineers in India and the US: features you shipped, speed you measured, and the people you built with.',
     docxUrl:
       'https://cdn-careerservices.fas.harvard.edu/wp-content/uploads/sites/161/2025/09/2025-template_bullet.docx',
     gdocsUrl:
@@ -1372,12 +1372,12 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'business-analyst',
     roleName: 'Business Analyst',
     category: 'Strategy & Operations',
-    metaTitle: 'Business Analyst Resume Template (2026 Free ATS Word Format)',
+    metaTitle: 'Business Analyst Resume Examples (3 Levels) + Word CV',
     metaDescription:
-      'Download free ATS Business Analyst resume template (Harvard’s free Word template + Google Docs). Highlights requirements gathering, SQL, process mapping, and stakeholder management.',
-    heroTitle: 'Business Analyst Resume Template (ATS-Friendly)',
+      'Business analyst resume examples for freshers, BAs and senior BAs, a free Word CV, 12 bullets to fill in and the words 14 live BA job posts use.',
+    heroTitle: 'Business Analyst resume (CV): samples, keywords and a free Word template',
     heroDescription:
-      'Built for Business Systems Analysts, Operations Analysts, and Strategy Consultants. Demonstrates BRD authoring, workflow optimization, and data-backed operational savings.',
+      'For business analysts in banking, IT services, insurance and healthcare: requirements, user stories, UAT and the business result.',
     docxUrl:
       'https://cdn-careerservices.fas.harvard.edu/wp-content/uploads/sites/161/2025/09/2025-template_bullet.docx',
     gdocsUrl:

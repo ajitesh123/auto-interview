@@ -82,7 +82,7 @@ export default function Figure({
             <span className={note ? 'mt-1 block' : 'block'}>
               {sources.length > 0 && 'Source: '}
               {sources.map((s, i) => (
-                <span key={s.label}>
+                <span key={`${s.label}-${i}`}>
                   {i > 0 && ', '}
                   {s.url ? (
                     <a

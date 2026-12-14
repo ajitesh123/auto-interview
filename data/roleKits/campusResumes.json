@@ -763,5 +763,84 @@
       ["Club", "Co-lead, coding club: 6-week Python course for 80 first-years", "2025–26"],
       ["Fest", "Tech lead, college fest website: 9,000 visits in fest week", "2025"]
     ]
+  },
+  "business-analyst": {
+    "education": [
+      [
+        "B.Tech, Information Technology",
+        "Westfield Institute of Engineering (fictional)",
+        "7.9 / 10",
+        "No backlogs"
+      ],
+      ["Class XII", "CBSE", "90.6%", ""],
+      ["Class X", "CBSE", "92.2%", ""]
+    ],
+    "labels": [
+      ["Requirements", "User stories", "UAT", "Analysis"],
+      ["Process", "UAT"]
+    ],
+    "internship": [
+      "Riverside Insurance Services (fictional)",
+      "Business Analysis Intern",
+      "May '20 – Jul '20",
+      [
+        "Process map",
+        "Mapped the claim intake process across 2 teams; 3 duplicate checks found and written up for the ops lead"
+      ]
+    ],
+    "cocurricular": [
+      ["Course", "SQL for data analysis, online course with a capstone on loan data", "2021"],
+      ["Case comp.", "Finalist, inter-college process improvement case (120 teams)", "2020"],
+      [
+        "Project",
+        "Final-year project: library booking app; wrote the requirements and ran user tests with 25 students",
+        "2021"
+      ]
+    ],
+    "extracurricular": [
+      ["Sport", "College cricket team, wicket-keeper", "2019"],
+      ["Volunteering", "Taught spreadsheets to 20 shop owners on weekends", "2020"],
+      ["Debate", "Inter-college debate, 2 wins", "2020"]
+    ],
+    "por": [
+      ["Club", "Secretary, IT club: ran 6 workshops for 150 students", "2020–21"],
+      ["Fest", "Operations lead, college fest: registration desk for 3,000 visitors", "2020"]
+    ]
+  },
+  "frontend-developer": {
+    "education": [
+      [
+        "B.Tech, Computer Science",
+        "Eastbrook Institute of Technology (fictional)",
+        "8.3 / 10",
+        "No backlogs"
+      ],
+      ["Class XII", "CBSE", "93.0%", ""],
+      ["Class X", "CBSE", "94.4%", ""]
+    ],
+    "labels": [
+      ["Features", "Performance", "Design system", "TypeScript"],
+      ["UI", "Testing"]
+    ],
+    "internship": [
+      "Brightpath Learning (fictional)",
+      "Frontend Intern",
+      "Jan '21 – Jun '21",
+      ["React", "Built 4 course-player screens in React; shipped to 12,000 learners"]
+    ],
+    "cocurricular": [
+      ["Open source", "5 merged pull requests to a React component library", "2021"],
+      ["Hackathon", "Top 5 of 140 teams at a 24-hour hackathon (campus events app)", "2020"],
+      ["Project", "Campus bus-pass web app used by 1,100 students; screen-reader tested", "2020"]
+    ],
+    "extracurricular": [
+      ["Sport", "Institute table-tennis team", "2019"],
+      ["Volunteering", "Built a free website for a local NGO", "2020"],
+      ["Music", "Guitar, college band", "2019"]
+    ],
+    "por": [
+      ["Club", "Web lead, coding club: ran a 4-week React course for 70 students", "2020–21"],
+      ["Fest", "Built the college fest website: 9,000 visits in fest week", "2020"]
+    ]
   }
 }

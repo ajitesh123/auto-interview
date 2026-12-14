@@ -402,8 +402,11 @@ export default async function RoleCVPage({ params }: PageProps) {
                     <li className="text-small font-semibold text-fg">
                       {deep.statedTitle ?? 'Pay, quota and book size the posts state'}
                     </li>
-                    {deep.scan.stated.map((x) => (
-                      <li key={x.label} className="rounded-2xl bg-surface p-4 ring-1 ring-border">
+                    {deep.scan.stated.map((x, i) => (
+                      <li
+                        key={`${x.label}-${i}`}
+                        className="rounded-2xl bg-surface p-4 ring-1 ring-border"
+                      >
                         <p className="text-caption text-fg-3">{x.label}</p>
                         <p className="mt-0.5 text-body font-bold text-fg">{x.value}</p>
                         <a
