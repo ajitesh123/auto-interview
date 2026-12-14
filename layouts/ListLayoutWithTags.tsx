@@ -68,6 +68,11 @@ const CAREER_LINKS = [
 const SALES_LINKS = [
   { href: '/voice-ai-calling', label: 'Voice AI calling: the complete guide' },
   {
+    href: '/blog/us-ai-laws-january-2027-ai-voice-agents-ai-interviews-colorado-california',
+    label:
+      'New: US AI laws from 1 Jan 2027. Colorado, California and the FCC opt-out rule for AI calls and AI interviews',
+  },
+  {
     href: '/blog/chatgpt-advanced-voice-retired-gpt-live-limits-vs-gemini-live-claude-2026',
     label:
       'New: ChatGPT retired Advanced voice. GPT-Live limits by plan, and Gemini Live, Claude, Grok ranked',
