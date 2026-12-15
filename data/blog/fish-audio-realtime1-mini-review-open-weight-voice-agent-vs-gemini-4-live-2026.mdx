@@ -1,0 +1,485 @@
+---
+title: 'Fish Audio Realtime1-Mini Review: Open Voice Agent at $1.20/hr'
+date: '2026-12-15'
+lastmod: '2026-12-15'
+tags:
+  - 'Realtime1-Mini'
+  - 'Fish Audio'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'Open Source AI'
+  - 'AI Calling'
+draft: false
+summary: "Fish Audio's Realtime1-Mini (Dec 14, 2026) is the first open-weight, full-duplex voice agent on the Artificial Analysis Speech to Speech Index: 84.9, #5 of 23, at $1.20 an hour. Real cost per minute against Gemini 4 Live, Grok, GPT-Live-1 and Phonic, the licence limit for self-hosting, the top 5 ranked, and who should use it."
+images: []
+authors: ['default']
+keywords: 'fish audio realtime1-mini, realtime1 mini, fish audio realtime, fish audio speech to speech, realtime1-mini pricing, realtime1-mini vs gemini 4 live, open source speech to speech model, open weight voice agent model, self hosted voice agent, cheapest speech to speech api 2026, full duplex voice model'
+canonicalUrl: 'https://www.autointerviewai.com/blog/fish-audio-realtime1-mini-review-open-weight-voice-agent-vs-gemini-4-live-2026'
+layout: 'PostLayout'
+---
+
+**Realtime1-Mini is an open-weight, full-duplex voice agent model that Fish Audio released on December 14, 2026. It scores 84.9 on the Artificial Analysis Speech to Speech Index, fifth of 23 systems and, per Fish, the first open-weight model on it, and Fish's hosted API costs \$1.20 per hour (\$0.02 a minute).** It beats GPT-Live-1 on the Index but trails Phonic 1.1, Gemini 4 Live and Grok Voice 3.0, and it is slow to start speaking (1.45 s). The weights are free for companies under \$500,000 in yearly revenue; above that, or to resell it as a hosted service, you need a separate licence. Fish has tested it on English calls only.
+
+_Published 15 Dec 2026. Fish's facts come from its [launch blog](https://fish.audio/blog/fish-audio-realtime1-mini/) and [model page](https://fish.audio/realtime1-mini/), read that day. Independent scores and the cost per hour come from the [Artificial Analysis Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech) and its [Speech Agent Arena](https://artificialanalysis.ai/speech-to-speech/arena), read 15 Dec 2026. Competitor list prices come from vendor pages read 3–7 Dec 2026, as recorded in our [voice-to-voice ranking](/blog/best-voice-to-voice-ai-models-2026). Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **What it is:** a speech-to-speech voice agent model with a separate turn detector that listens all the time (full duplex). 35B parameters, 3B active per token, built on Qwen3.5-35B-A3B (Fish).
+- **Independent score:** 84.9 on the Artificial Analysis Speech to Speech Index, #5 of 23; 99.7% on Big Bench Audio (spoken reasoning); 1.45 s to first audio (Artificial Analysis).
+- **Agent tasks:** 80.7% on τ-Voice 2.0, as reported by Fish (not yet on Artificial Analysis's public table) (Phonic 1.1 scores 82.8% and Gemini 4 Live 75.0% at Artificial Analysis).
+- **Price:** \$1.20 per hour on Fish's API, billed by the second from session start until it closes, so silent stretches are billed too.
+- **Licence:** Fish Audio Community License v1.1. Free for research and for companies under \$500k yearly revenue; a separate licence above that or to offer it as a hosted API. Products must show "Built with Fish Audio".
+- **Languages:** tested on English calls only. The turn detector was evaluated in 10 languages; Hindi is not one of them.
+
+</KeyFacts>
+
+<LessonCards
+  label="Realtime1-Mini in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'An open voice agent you can download',
+      body: 'Hears the caller, decides when to speak, calls your tools and answers. The weights are on Hugging Face; the hosted version runs on Fish’s API.',
+      tone: 'blue',
+    },
+    {
+      tag: 'The price',
+      title: '$1.20 an hour, about 2 cents a minute',
+      body: 'The lowest price among the top five on the independent index. Gemini 4 Live’s list price is close (about $0.023 a minute); the others are $0.05 or more.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'Slow first word, English only, licence limit',
+      body: '1.45 s to first audio, tested on English calls only, and the free licence stops at $500k yearly revenue.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Test it on your hardest English calls',
+      body: 'It speaks the OpenAI Realtime API, so a test is a base URL change. Keep Gemini 4 Live or Phonic as the benchmark to beat.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What did Fish Audio release on December 14, 2026?
+
+**Two models that together make a phone-ready voice agent: Realtime1-Mini-Thinker, which hears the audio and writes the reply or a tool call, and Fish Audio ATD, a turn detector that listens every 320 ms and decides when the agent should talk.** Fish calls it the "open-weight core" of its full-duplex voice agent. Code is on GitHub (fishaudio/fish-realtime) and the weights are in a [Hugging Face collection](https://huggingface.co/collections/fishaudio/fish-audio-realtime1-mini).
+
+<LessonCards
+  numbered
+  label="What is inside, from Fish's launch blog"
+  cards={[
+    {
+      title: 'The Thinker: 35B, 3B active',
+      body: 'A mixture-of-experts model started from Qwen3.5-35B-A3B, with a streaming audio encoder that is almost fully causal (at most 70 ms look-ahead). Context: 262K tokens.',
+      tone: 'blue',
+    },
+    {
+      title: 'The turn detector (ATD)',
+      body: 'A 0.6B audio encoder plus a 4B backbone. No voice-activity detector: it labels each 320 ms chunk as turn taken, backchannel ("mm-hm"), end of turn, resumed, or background states such as a third person talking.',
+      tone: 'white',
+    },
+    {
+      title: 'The voice',
+      body: 'On Fish’s API the reply is spoken by Fish Audio Live 3. If you self-host, the Thinker gives you text and you add a streaming TTS (Fish suggests its own Fish Speech, S3 Pro or S2).',
+      tone: 'sun',
+    },
+    {
+      title: 'Tools and thinking',
+      body: 'Each turn is either speakable text or a tool call. Fish gives it 512 thinking tokens for replies and read-only lookups, 1,024 for actions that write.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+For phone lines, Fish's model page lists 8 kHz G.711 (μ-law or A-law) and 16-bit PCM audio, interruption handling that ignores short acknowledgements, and a default American English voice (Reese), with any voice from Fish's Voice Library as an option. Telnyx added it to its voice AI platform on launch day, [tested in English only](https://telnyx.com/release-notes/fish-realtime-1-mini).
+
+<StatRow
+  stats={[
+    { label: 'Speech to Speech Index', value: '84.9', sub: '#5 of 23 (Artificial Analysis)' },
+    { label: 'Spoken reasoning', value: '99.7%', sub: 'Big Bench Audio (Artificial Analysis)' },
+    { label: 'First audio', value: '1.45 s', sub: 'Artificial Analysis' },
+    { label: 'Hosted price', value: '$1.20/hr', sub: '$0.02 a minute (Fish)' },
+  ]}
+/>
+
+## How does Realtime1-Mini score against Gemini 4 Live, Grok and GPT-Live-1?
+
+**Fifth overall and fourth by vendor: above every OpenAI and ElevenLabs model, below Phonic 1.1, Gemini 4 Live and Grok Voice 3.0.** The Index combines spoken reasoning, agent tasks and conversation quality. Realtime1-Mini is best in class at spoken reasoning (99.7% on Big Bench Audio, the highest of the 23 systems on the Index) and weakest of the top five at speed.
+
+<Figure
+  label="Artificial Analysis Speech to Speech Index, best model per vendor · higher is better"
+  title="Realtime1-Mini lands fourth by vendor, just behind Grok Voice 3.0 and ahead of GPT-Live-1"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+    {
+      label: 'Fish Audio launch blog (84.9 and named rivals)',
+      url: 'https://fish.audio/blog/fish-audio-realtime1-mini/',
+    },
+  ]}
+  updated="Read 15 Dec 2026"
+  note="Each vendor's best-scoring model or setting. The leaderboard shows whole numbers; Realtime1-Mini's 84.9 is the exact score quoted by Fish and Artificial Analysis. Phonic 1 (High) also scores 89 and sits between Phonic 1.1 and Gemini 4 Live."
+  table={{
+    head: ['Model', 'Vendor', 'Index'],
+    rows: [
+      ['Phonic 1.1 (High)', 'Phonic', 90],
+      ['Gemini 4 Live (High)', 'Google', 87],
+      ['Grok Voice 3.0', 'xAI', 86],
+      ['Realtime1-Mini', 'Fish Audio', 85],
+      ['GPT-Live-1 (Astra, medium)', 'OpenAI', 84],
+      ['Eleven Realtime v1 Max', 'ElevenLabs', 80],
+      ['Qwen Audio 3.0 Realtime Plus', 'Alibaba', 75],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ decimals: 0 }}
+    rows={[
+      { label: 'Phonic 1.1 (High)', value: 90 },
+      { label: 'Gemini 4 Live (High)', value: 87 },
+      { label: 'Grok Voice 3.0', value: 86 },
+      { label: 'Realtime1-Mini (open weights)', value: 85, highlight: true },
+      { label: 'GPT-Live-1 (Astra)', value: 84 },
+      { label: 'Eleven Realtime v1 Max', value: 80 },
+      { label: 'Qwen Audio 3.0 Realtime Plus', value: 75 },
+    ]}
+  />
+</Figure>
+
+Two more independent numbers temper the headline. In the blind-preference [Speech Agent Arena](https://artificialanalysis.ai/speech-to-speech/arena), Realtime1-Mini rates 1008 Elo with an 82.6% task success rate, against 90.7% for Gemini 4 Live and 94.8% for Grok Voice 3.0; Fish itself names task success as its clearest area to improve. And 1.45 s to first audio is more than three times Gemini 4 Live's 0.41 s. On a phone line, that gap is the pause a caller notices after they stop talking.
+
+## What does a call on Realtime1-Mini really cost?
+
+**\$0.02 a minute on Fish's API, billed for every second the session is open.** That is \$200 for 10,000 call minutes a month, the volume of a small support team. Fish's "3.5× more affordable" claim uses a different measure, explained below.
+
+<Figure
+  label="List price per minute of a two-way voice-to-voice call · lower is cheaper"
+  title="By list price, Realtime1-Mini and Gemini 4 Live are close; everything else in the top five costs at least 2.5 times more"
+  source={[
+    {
+      label: 'Fish Audio: Realtime1-Mini ($1.20 per hour)',
+      url: 'https://fish.audio/realtime1-mini/',
+    },
+    {
+      label: 'OpenRouter listing (session-hour billing)',
+      url: 'https://openrouter.ai/fish-audio/realtime-1-mini',
+    },
+    {
+      label: 'Other prices: vendor pages as recorded in our MAI Realtime 1 review',
+      url: 'https://www.autointerviewai.com/blog/microsoft-mai-realtime-1-review-price-vs-gemini-4-live-gpt-realtime-2026',
+    },
+  ]}
+  updated="Fish read 15 Dec 2026; others read 3–7 Dec 2026"
+  note="Model only: no phone number, carrier minutes or platform fee. Realtime1-Mini = $1.20 per session hour ÷ 60. Gemini 4 Live = $0.005 audio in + $0.018 audio out a minute, as reported from Google AI Studio. GPT-Live-1 = $0.05 per active minute before its backend model's tokens. Phonic at its Starter plan."
+  table={{
+    head: ['Model', 'Price as listed', '$ per minute'],
+    rows: [
+      ['Realtime1-Mini (Fish API)', '$1.20 per session hour', 0.02],
+      ['Gemini 4 Live (preview)', '$0.005 in + $0.018 out per min', 0.023],
+      ['Grok Voice 3.0', '$0.05/min flat', 0.05],
+      ['GPT-Live-1', '$0.05/active min + backend', 0.05],
+      ['Phonic 1.1 (Starter)', '$0.07/min', 0.07],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'Realtime1-Mini', value: 0.02, highlight: true },
+      { label: 'Gemini 4 Live', value: 0.023 },
+      { label: 'Grok Voice 3.0', value: 0.05 },
+      { label: 'GPT-Live-1 (+ backend)', value: 0.05 },
+      { label: 'Phonic 1.1 Starter', value: 0.07 },
+    ]}
+  />
+</Figure>
+
+| Model                | Model cost for 10,000 minutes | Can you self-host it?         |
+| -------------------- | ----------------------------- | ----------------------------- |
+| Realtime1-Mini (API) | \$200                         | Yes, under the licence limits |
+| Gemini 4 Live        | about \$230                   | No                            |
+| Grok Voice 3.0       | \$500                         | No                            |
+| GPT-Live-1           | \$500 + backend tokens        | No                            |
+| Phonic 1.1 (Starter) | \$700                         | No                            |
+
+<Insight title="Two prices, two answers">
+
+Artificial Analysis lists a cost per hour that it measures on its own benchmark at each model's tested setting: \$1.20 for Realtime1-Mini against \$4.15 to \$4.80 for the four models above it. That is where "under a third of the price" comes from. By the vendors' list prices per minute, Gemini 4 Live is only about 15% dearer than Fish. Budget with the list price your contract will use, then check the bill after your first week of real calls.
+
+</Insight>
+
+The model is rarely the biggest line once you add a phone number, carrier minutes and a platform. Our [AI calling cost breakdown](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026) adds those up.
+
+## How does it compare with SOV-Omni-1-Mini, the last open voice model?
+
+**Realtime1-Mini is the stronger agent; SOV-Omni-1-Mini has the freer licence.** Salesforce released SOV-Omni-1-Mini eleven days earlier under Apache 2.0, and until now it was the open-weight pick for voice agents in our ranking.
+
+<CompareTable
+  corner="Open model"
+  label="The two open-weight voice agent models of December 2026"
+  caption="Realtime1-Mini: Fish launch blog and model page, Artificial Analysis (read 15 Dec 2026). SOV-Omni-1-Mini: Hugging Face model card and Artificial Analysis as recorded in our review (read 4 Dec 2026). Realtime1-Mini's τ-Voice score is as reported by Fish; it is not yet on Artificial Analysis's public table."
+  columns={[
+    { name: 'Realtime1-Mini', sub: 'Fish Audio', featured: true },
+    { name: 'SOV-Omni-1-Mini', sub: 'Salesforce' },
+  ]}
+  rows={[
+    { label: 'Released', cells: ['14 Dec 2026', '3 Dec 2026'] },
+    {
+      label: 'Licence',
+      cells: [
+        'Fish Community License v1.1 (free under $500k revenue)',
+        { v: 'Apache 2.0', best: true },
+      ],
+    },
+    { label: 'Size', cells: ['35B total, 3B active', '31.4B'] },
+    {
+      label: 'Talk and listen at once',
+      cells: [{ v: 'Yes (full duplex)', best: true }, 'No (turn-based)'],
+    },
+    {
+      label: 'Speaks (audio out)',
+      cells: ['On Fish API; self-hosted gives text, add TTS', 'No, add TTS'],
+    },
+    {
+      label: 'Agent tasks (τ-Voice 2.0)',
+      cells: [{ v: '80.7% (Fish-reported)', best: true }, '47.1%'],
+    },
+    { label: 'Big Bench Audio', cells: [{ v: '99.7%', best: true }, '97.0%'] },
+    { label: 'On the AA Index', cells: [{ v: '84.9 (#5)', best: true }, 'Not listed'] },
+    { label: 'Hosted API', cells: [{ v: '$1.20 per hour', best: true }, 'None from Salesforce'] },
+    { label: 'Languages tested', cells: ['English', 'English'] },
+  ]}
+/>
+
+Full review of the Salesforce model and the other open options: [SOV-Omni-1-Mini review](/blog/salesforce-sov-omni-1-mini-review-open-weight-voice-agent-models-2026).
+
+## Can you self-host Realtime1-Mini for free?
+
+**Yes, if your company and its affiliates earn under \$500,000 a year and you are not offering the model as a hosted API or service.** Fish's model page summarises the Fish Audio Community License v1.1 this way; it is not an OSI open-source licence.
+
+<LessonCards
+  label="The licence, in four lines (Fish model page)"
+  cards={[
+    {
+      tag: 'Free',
+      title: 'Research and non-commercial use',
+      body: 'No revenue test.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Free',
+      title: 'Commercial use under $500k',
+      body: 'Yearly revenue of the company and its affiliates together. Products must show "Built with Fish Audio".',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Paid',
+      title: '$500k revenue or more',
+      body: 'A separate licence from Fish (business@fish.audio). Topcalls’ reading of the licence adds a 30-day notice and a 90-day transition.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Paid',
+      title: 'Offering it as an API or service',
+      body: 'Needs a separate licence at any revenue. Agencies: Topcalls reads the licence as counting your client’s revenue too.',
+      tone: 'sun',
+    },
+  ]}
+/>
+
+What self-hosting means in practice: Fish's numbers come from one NVIDIA B200 for the Thinker (77–85 ms to first token with persistent SGLang sessions) and one H200 for the turn detector (640 calls at once at 53.3 ms p99). It runs on vLLM or SGLang, keeps call audio inside your own servers, and leaves you to add a TTS voice, a phone number, a carrier bridge, recording and compliance. All 35B weights must sit in GPU memory even though only 3B are active per token. Fish's own median reply onset is 1,068 ms in quiet conditions, and its published scores were run on its hosted agent, not on the bare weights.
+
+<QuickCheck
+  q="An AI automation agency with $800k yearly revenue wants to run Realtime1-Mini on its own GPUs and sell AI calling to clients. What does the licence say?"
+  options={[
+    'Free: the weights are open, so any use is allowed',
+    'It needs a separate licence from Fish: it is over $500k revenue and is offering the model as a service',
+    'Free, as long as each client is under $500k revenue',
+  ]}
+  answer={1}
+  why="Open weights are not an open-source licence. Fish's Community License v1.1 is free only under $500k yearly revenue (company and affiliates together), and offering the model as a hosted API or service needs a separate licence at any revenue."
+/>
+
+## The top 5 voice-to-voice models, ranked (December 15, 2026)
+
+**Ranked by the Artificial Analysis Speech to Speech Index, one model per vendor: Phonic 1.1, Gemini 4 Live, Grok Voice 3.0, Realtime1-Mini and GPT-Live-1.** Realtime1-Mini enters at fourth and pushes Eleven Realtime v1 Max (80) out of the top five.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models, 15 December 2026"
+  caption="Index, Big Bench Audio, first audio: Artificial Analysis, read 15 Dec 2026 (whole numbers as shown there). Agent tasks: Artificial Analysis, except Realtime1-Mini (as reported by Fish). Prices: vendor list prices, Fish read 15 Dec, others 3–7 Dec 2026."
+  columns={[
+    { name: 'Index' },
+    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'First audio' },
+    { name: 'Price per minute' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: '1. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: [
+        { v: '90', best: true },
+        { v: '82.8%', best: true },
+        '0.80 s',
+        '$0.07',
+        'Task-heavy support and booking',
+      ],
+    },
+    {
+      label: '2. Gemini 4 Live (High)',
+      sub: 'Google · preview',
+      cells: ['87', '75.0%', { v: '0.41 s', best: true }, '~$0.023', 'Fast, high-volume calls'],
+    },
+    {
+      label: '3. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['86', '71.6%', '0.81 s', '$0.05 flat', 'Simple flat per-minute billing'],
+    },
+    {
+      label: '4. Realtime1-Mini',
+      sub: 'Fish Audio · open weights',
+      cells: [
+        '85',
+        '80.7% (Fish-reported)',
+        '1.45 s',
+        { v: '$0.02', best: true },
+        'Lowest price; the only one you can self-host',
+      ],
+    },
+    {
+      label: '5. GPT-Live-1 (Astra, medium)',
+      sub: 'OpenAI',
+      cells: ['84', '74.5%', '1.34 s', '$0.05 + backend', 'Teams already on OpenAI'],
+    },
+  ]}
+/>
+
+The full ranking with older models and the India notes lives on our owner page: [Best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026).
+
+## Who should use Realtime1-Mini, and who should wait?
+
+<LessonCards
+  label="Pick by your situation"
+  cards={[
+    {
+      tag: 'Use it',
+      title: 'Startups under $500k revenue that need data on their own servers',
+      body: 'The first open model near the top of the independent index. Free to self-host within the licence, so call audio never leaves your environment.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Test it',
+      title: 'Cost-bound English support and status lines',
+      body: 'At $0.02 a minute on Fish’s API it is the cheapest model in the top five. Point your OpenAI Realtime client at it and compare.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Wait',
+      title: 'Hindi, Hinglish and other Indian-language calls',
+      body: 'Fish has evaluated English calls only, and Hindi is not among the 10 languages its turn detector was tested in.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Wait',
+      title: 'Outbound sales where the first second matters',
+      body: '1.45 s to first audio is the slowest in the top five. If callers hang up on a pause, Gemini 4 Live (0.41 s) is the benchmark.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+India note: the [Indian-language AI calling guide](/blog/multilingual-ai-calling-indian-languages-2026) covers which models handle Hindi and Hinglish today, and TRAI's rules for automated calls apply whichever model you use. Topcalls’ reading of Fish's licence adds that calls must not break telemarketing or robocall laws, and that the model's output may not be used to train another voice or speech model.
+
+## How do you test Realtime1-Mini against your current model?
+
+<Flow
+  label="A one-afternoon test before you switch"
+  steps={[
+    {
+      title: 'Point your Realtime client at Fish',
+      body: 'Fish says its API uses the OpenAI Realtime event names, so change the base URL to api.fish.audio/v1 and keep your session code and tools.',
+    },
+    {
+      title: 'Run your 20 hardest English calls',
+      body: 'Interruptions, a noisy line, names and numbers, a refund with a policy check. Use the same script on your current model.',
+    },
+    {
+      title: 'Time the gap after the caller stops',
+      body: 'Artificial Analysis measured 1.45 s to first audio. Check what your callers hear on a real phone line.',
+    },
+    {
+      title: 'Count tasks finished without a human',
+      body: 'The arena task-success rate (82.6%) is lower than the leaders. Your own completion rate is the number that decides.',
+    },
+    {
+      title: 'Check the licence before self-hosting',
+      body: 'Under $500k revenue and not reselling the model: free. Otherwise, write to Fish before you build on the weights.',
+    },
+  ]}
+/>
+
+Our [voice agent testing guide](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026) has a ready test plan, and the [latency guide](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) explains why a one-second pause feels long on a call.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. The models underneath are managed for you, so when a new model such as Realtime1-Mini arrives, testing it against your calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is Fish Audio Realtime1-Mini?</summary>
+
+An open-weight, full-duplex speech-to-speech voice agent model released by Fish Audio on December 14, 2026. It pairs a 35B mixture-of-experts "Thinker" (3B active parameters) that writes replies and tool calls with a turn detector that decides when to speak. Fish runs it as a hosted API at \$1.20 per hour, and the weights are on Hugging Face.
+
+</details>
+
+<details>
+<summary>How much does Realtime1-Mini cost?</summary>
+
+\$1.20 per hour of conversation on Fish's API, billed by the second from session start until it closes, which is \$0.02 a minute. Self-hosting the weights is free for research and for companies under \$500,000 yearly revenue; you pay for your own GPUs, voice, phone line and carrier.
+
+</details>
+
+<details>
+<summary>Is Realtime1-Mini open source?</summary>
+
+It is open-weight, not open source in the OSI sense. The Fish Audio Community License v1.1 allows free commercial use under \$500k yearly revenue with a "Built with Fish Audio" notice, and needs a separate licence above that or to offer the model as a hosted API or service.
+
+</details>
+
+<details>
+<summary>Realtime1-Mini vs Gemini 4 Live: which is better?</summary>
+
+Gemini 4 Live scores higher on the Artificial Analysis Speech to Speech Index (87 against 85 as shown, 86.6 against 84.9 exactly) and starts speaking in 0.41 s against 1.45 s. Realtime1-Mini is a little cheaper by list price (\$0.020 against about \$0.023 a minute), scores higher on spoken reasoning, and is the one you can run on your own servers.
+
+</details>
+
+<details>
+<summary>Does Realtime1-Mini support Hindi?</summary>
+
+Not yet in any tested way. Fish says it has evaluated English calls only; other languages can be set but are not evaluated, and its turn detector was tested in 10 languages that do not include Hindi. Test your own calls before planning an Indian-language launch on it.
+
+</details>
+
+<details>
+<summary>What hardware do I need to self-host Realtime1-Mini?</summary>
+
+Fish published its speed figures on one NVIDIA B200 for the Thinker and one H200 for the turn detector, serving with SGLang or vLLM. It has not published a minimum hardware list. You also need a streaming TTS voice, because the self-hosted Thinker outputs text.
+
+</details>
+
+<details>
+<summary>What is the best open-weight voice agent model in December 2026?</summary>
+
+Realtime1-Mini, by the independent index: per Fish it is the first open-weight model on the Artificial Analysis Speech to Speech Index, and it ranks fifth of 23. If you need the freest licence, Salesforce's SOV-Omni-1-Mini is Apache 2.0, but it is turn-based, English only and scores 47.1% on agent tasks.
+
+</details>
