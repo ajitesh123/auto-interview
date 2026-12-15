@@ -842,5 +842,48 @@
       ["Club", "Web lead, coding club: ran a 4-week React course for 70 students", "2020–21"],
       ["Fest", "Built the college fest website: 9,000 visits in fest week", "2020"]
     ]
+  },
+  "cybersecurity-analyst": {
+    "education": [
+      [
+        "B.Tech, Computer Science",
+        "Lakeview Institute of Technology (fictional)",
+        "8.1 / 10",
+        "No backlogs"
+      ],
+      ["Class XII", "CBSE", "91.4%", ""],
+      ["Class X", "CBSE", "93.2%", ""]
+    ],
+    "labels": [
+      ["Response", "Tuning", "Hunting", "Runbooks"],
+      ["Triage", "Phishing"]
+    ],
+    "internship": [
+      "Shieldline Managed Security (fictional)",
+      "SOC Intern",
+      "Jan '21 – Jun '21",
+      [
+        "Triage",
+        "Triaged 30 L1 alerts a shift on live tickets; 12 true positives escalated with full notes"
+      ]
+    ],
+    "cocurricular": [
+      ["Certificate", "CompTIA Security+ (exam passed)", "2021"],
+      ["CTF", "Top 10 of 180 teams, inter-college capture-the-flag", "2020"],
+      [
+        "Home lab",
+        "Windows + Linux lab sending logs to a SIEM; 8 detections mapped to MITRE ATT&CK",
+        "2020"
+      ]
+    ],
+    "extracurricular": [
+      ["Sport", "Institute badminton team", "2019"],
+      ["Volunteering", "Ran safe-internet sessions for 200 school students", "2020"],
+      ["Quiz", "College quiz club, 3 inter-college wins", "2019"]
+    ],
+    "por": [
+      ["Club", "Lead, cyber security club: weekly CTF practice for 60 students", "2020–21"],
+      ["Fest", "Network lead, college fest: Wi-Fi for 3,000 visitors", "2020"]
+    ]
   }
 }

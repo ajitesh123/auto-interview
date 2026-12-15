@@ -69,7 +69,7 @@ export default function MockInterviewCTA({
               {title}
             </h2>
             <p className="mt-3 max-w-[48ch] text-body-lg text-fg-2">{text}</p>
-            <MockLoopSteps className="mt-6 md:grid-cols-1" />
+            <MockLoopSteps className="mt-6 md:grid-cols-1" roleName={role} />
             <div className="mt-7 flex flex-col items-start gap-3">
               <MockInterviewButton label={label} role={role} />
               {pathname !== '/interview-prep-plan' && (

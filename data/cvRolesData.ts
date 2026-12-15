@@ -988,12 +988,12 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'cybersecurity-analyst',
     roleName: 'Cybersecurity Analyst',
     category: 'Security & IT',
-    metaTitle: 'Cybersecurity Analyst Resume Template (2026 Free ATS Word)',
+    metaTitle: 'Cybersecurity Analyst Resume Examples (3 Levels) + Word CV',
     metaDescription:
-      'Download free ATS Cybersecurity Analyst resume template (Harvard’s free Word template + Google Docs). Highlights SIEM, SOC incident response, NIST frameworks, and threat analysis.',
-    heroTitle: 'Cybersecurity Analyst Resume Template (ATS-Friendly)',
+      'Cybersecurity and SOC analyst resume examples for freshers, L2 and senior analysts, a free Word CV, 12 bullets to fill in and the words 14 live posts use.',
+    heroTitle: 'Cybersecurity Analyst resume (CV): samples, keywords and a free Word template',
     heroDescription:
-      'Engineered for SOC Analysts, Information Security Engineers, and Incident Responders. Demonstrates vulnerability management, SIEM triage, and zero-trust enterprise compliance.',
+      'For SOC and security operations analysts in India and the US: alerts you triaged, incidents you contained, the tools you used and how you wrote it up.',
     docxUrl:
       'https://cdn-careerservices.fas.harvard.edu/wp-content/uploads/sites/161/2025/09/2025-template_bullet.docx',
     gdocsUrl:

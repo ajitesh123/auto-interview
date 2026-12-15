@@ -13,13 +13,29 @@ const STEPS = [
   { title: 'Read the feedback, go again', body: 'What was strong, what was thin, then a retry' },
 ]
 
-export default function MockLoopSteps({ className = '' }: { className?: string }) {
+export default function MockLoopSteps({
+  className = '',
+  roleName,
+}: {
+  className?: string
+  /** When set, step 1 names this role's round instead of the generic list */
+  roleName?: string
+}) {
+  const steps = roleName
+    ? [
+        {
+          title: 'Pick a round',
+          body: `The ${roleName} round: your resume, your projects, the role's questions`,
+        },
+        ...STEPS.slice(1),
+      ]
+    : STEPS
   return (
     <ol
       aria-label="How a practice round works"
       className={`grid gap-2 sm:grid-cols-3 ${className}`}
     >
-      {STEPS.map((s, k) => (
+      {steps.map((s, k) => (
         <li key={s.title} className="rounded-xl border border-border bg-surface px-4 pb-3 pt-3.5">
           <div className="flex items-baseline gap-2">
             <span

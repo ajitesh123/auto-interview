@@ -127,7 +127,7 @@ export default function LearnAiHub() {
           <div className="mt-6 lg:grid lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <div className={`${kicker} text-signal-strong`}>
-                Free · No login · {LESSONS.length} lessons · Updated Nov 2026
+                Free · No login · {LESSONS.length} lessons · Updated Dec 2026
               </div>
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
                 Learn AI, from your first prompt to building agents
