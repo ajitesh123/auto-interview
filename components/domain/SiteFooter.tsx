@@ -38,6 +38,7 @@ export const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: '/software-engineer', label: 'Software Engineer' },
       { href: '/data-scientist', label: 'Data Scientist' },
       { href: '/data-analyst', label: 'Data Analyst' },
+      { href: '/business-analyst', label: 'Business Analyst' },
       { href: '/growth', label: 'Growth Manager' },
       { href: '/founders-office', label: "Founder's Office" },
       { href: '/chief-of-staff', label: 'Chief of Staff' },

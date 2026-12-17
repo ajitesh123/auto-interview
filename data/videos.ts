@@ -15,6 +15,19 @@ export interface VideoShelfData {
 }
 
 export const VIDEO_SHELVES: Record<string, VideoShelfData> = {
+  'business-analyst': {
+    title: 'Watch a requirements interview, start to finish',
+    intro: 'How a working BA runs the conversation that every IT BA interview asks about.',
+    checked: '18 Dec 2026 (oEmbed)',
+    videos: [
+      {
+        id: 'iIAbSOvf96E',
+        title: 'How I Conduct A Requirements Gathering Interview As A Business Analyst',
+        channel: 'Stefano - The Agile Business Analyst',
+        why: 'Problem definition, requirements and prototyping shown on a real scenario: the skill behind half of the IT BA questions on this page.',
+      },
+    ],
+  },
   'data-scientist': {
     title: 'Watch a data science case done right',
     intro:

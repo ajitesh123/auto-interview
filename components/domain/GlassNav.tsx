@@ -31,6 +31,7 @@ const GROUPS: Group[] = [
       { href: '/software-engineer', label: 'Software Engineer' },
       { href: '/data-scientist', label: 'Data Scientist' },
       { href: '/data-analyst', label: 'Data Analyst' },
+      { href: '/business-analyst', label: 'Business Analyst' },
       { href: '/gtm-engineer', label: 'GTM Engineer' },
       { href: '/growth', label: 'Growth' },
       { href: '/strategy-and-operations', label: 'Strategy & Operations' },
