@@ -1,9 +1,9 @@
 ---
 title: 'Best Voice-to-Voice AI Models 2026, Ranked (December)'
 date: '2026-08-16'
-lastmod: '2026-12-15'
+lastmod: '2026-12-17'
 tags: ['Voice AI', 'Voice to Voice', 'OpenAI Realtime', 'Gemini Live', 'Hume AI']
-summary: 'The top voice-to-voice AI models as of December 2026, ranked by the Artificial Analysis Speech-to-Speech Index: Phonic 1.1, Gemini 4 Live, Grok Voice 3.0, Fish Audio Realtime1-Mini (open weights) and GPT-Live-1, with speed, price and India notes.'
+summary: 'The top voice-to-voice AI models as of December 2026, ranked by the Artificial Analysis Speech-to-Speech Index: Gemini Live Duplex 1, Phonic 1.1, Grok Voice 3.0, Fish Audio Realtime1-Mini (open weights) and GPT-Live-1, plus Gemini Live 1, with speed, price and India notes.'
 keywords: 'best voice to voice AI model 2026, native voice AI, OpenAI realtime API, Gemini Live API, Hume EVI 2, voice to voice model comparison'
 authors: ['Ajitesh Abhishek']
 canonicalUrl: 'https://www.autointerviewai.com/blog/best-voice-to-voice-ai-models-2026'
@@ -16,59 +16,61 @@ structuredData:
     name: 'Ajitesh Abhishek'
 ---
 
-As of December 2026, the best voice-to-voice AI model overall is **Phonic 1.1** (Artificial Analysis Speech-to-Speech Index 90.2), the fastest to start speaking is Google's **Gemini 4 Live** (0.39 s), and the cheapest in the top five is Fish Audio's open-weight **Realtime1-Mini** at \$1.20 an hour (\$0.02 a minute). The ranked table below is updated with every major launch.
+As of 17 December 2026, the top voice-to-voice AI model on the Artificial Analysis Speech-to-Speech Index is Google's **Gemini Live Duplex 1** (91), released 16 December, with **Gemini Live 1** and **Phonic 1.1** level at 90. Gemini Live 1 is the practical pick for phone agents at about \$0.023 a minute, and the cheapest in the top five is Fish Audio's open-weight **Realtime1-Mini** at \$1.20 an hour (\$0.02 a minute). The ranked table below is updated with every major launch.
 
 ## December 2026 ranking: the top 5 voice-to-voice models
 
-_Updated 3 Dec 2026 after Google launched Gemini 4 Live; Index scores refreshed 13 Dec 2026 (other columns 7 Dec); Fish Audio Realtime1-Mini added 15 Dec 2026. The model sections further down were written in August 2026 and describe older models; this table is the current ranking._
+_Updated 17 Dec 2026 after Google launched Gemini Live 1 and Gemini Live Duplex 1 (Index, task success and first audio re-read that day); Fish Audio Realtime1-Mini added 15 Dec 2026. The model sections further down were written in August 2026 and describe older models; this table is the current ranking._
 
-**Ranked by the [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech) Speech-to-Speech Index (read 13 Dec 2026), the top 5 voice-to-voice models are Phonic 1.1, Gemini 4 Live, Grok Voice 3.0, Fish Audio Realtime1-Mini and GPT-Live-1.** Eleven Realtime v1 Max (80.2) dropped out on 15 Dec. Rule: one model per vendor, its best-scoring setting, only models with all four Index parts and a public API or public preview.
+**Ranked by the [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech) Speech-to-Speech Index (read 17 Dec 2026), the top 5 voice-to-voice models are Gemini Live Duplex 1, Phonic 1.1, Grok Voice 3.0, Fish Audio Realtime1-Mini and GPT-Live-1.** Gemini 4 Live (87) left the table on 17 Dec because Google now has two higher-scoring models. Rule: one model per vendor, its best-scoring setting, only models with an Index score on Artificial Analysis and a public API or public preview. Artificial Analysis shows no agent-task (τ-Voice 2.0) figure yet for the two new Google models or Realtime1-Mini, so treat their scores as provisional. Google's production model, Gemini Live 1, is shown beside Duplex 1 because it is the one most voice agents will run.
 
 <CompareTable
   corner="Rank"
-  label="Top 5 voice-to-voice models, December 2026"
-  caption="Index: Artificial Analysis, read 13 Dec 2026 (Gemini 4 Live moved above Grok Voice 3.0); agent-task and first-audio columns read 7 Dec 2026. Prices: vendor pages read 3–7 Dec 2026. Realtime1-Mini: Index and first audio from Artificial Analysis, τ-Voice as reported by Fish, price from Fish's page, read 15 Dec 2026. Gemini 4 Live price as reported from Google AI Studio (about $0.023 a minute); not yet on Google’s API pricing page when we checked."
+  label="Top 5 voice-to-voice models, 17 December 2026"
+  caption="Index, task success and first audio: Artificial Analysis, read 17 Dec 2026 (whole Index numbers as shown there). Prices: Google's and xAI's pricing pages read 17 Dec 2026 (Grok Voice 3.0 now lists $0.08 a minute, not the $0.05 we recorded on 3 Dec), Fish 15 Dec, other vendor pages 3–7 Dec 2026. Live 1's price adds audio in ($0.005) and audio out ($0.018) for a full minute each."
   columns={[
     { name: 'Index' },
-    { name: 'Agent tasks', sub: 'τ-Voice 2.0' },
+    { name: 'Task success', sub: 'AA arena' },
     { name: 'First audio' },
     { name: 'Price' },
   ]}
   rows={[
     {
-      label: '1. Phonic 1.1 (High)',
-      sub: 'Phonic',
-      cells: [
-        { v: '90.2', best: true },
-        { v: '82.8%', best: true },
-        '0.80 s',
-        '$0.07/min (Starter)',
-      ],
+      label: '1. Gemini Live Duplex 1',
+      sub: 'Google · v1beta, English first',
+      cells: [{ v: '91', best: true }, '94.7%', '0.58 s', '$0.09/min + reasoning tokens'],
     },
     {
-      label: '2. Gemini 4 Live (High)',
-      sub: 'Google · preview',
-      cells: ['86.6', '75.0%', { v: '0.39 s', best: true }, { v: '~$0.023/min', best: true }],
+      label: 'Also Google: Gemini Live 1',
+      sub: 'Google · production',
+      cells: ['90', { v: '95.8%', best: true }, { v: '0.55 s', best: true }, '~$0.023/min'],
+    },
+    {
+      label: '2. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: ['90', '93.2%', '0.80 s', '$0.07/min (Starter)'],
     },
     {
       label: '3. Grok Voice 3.0',
       sub: 'xAI',
-      cells: ['85.5', '71.6%', '0.81 s', '$0.05/min'],
+      cells: ['86', '94.8%', '0.81 s', '$0.08/min ($4.80/hour)'],
     },
     {
       label: '4. Realtime1-Mini',
       sub: 'Fish Audio · open weights',
-      cells: ['84.9', '80.7% (Fish-reported)', '1.45 s', '$1.20/hour ($0.02/min)'],
+      cells: ['85', '82.6%', '1.45 s', { v: '$1.20/hour ($0.02/min)', best: true }],
     },
     {
       label: '5. GPT-Live-1 (Astra, medium)',
       sub: 'OpenAI',
-      cells: ['83.6', '74.5%', '1.34 s', '$0.05/min active, $0.02 standby (GPT-Live-1.1)'],
+      cells: ['84', '89.6%', '1.34 s', '$0.05/min active, $0.02 standby (GPT-Live-1.1)'],
     },
   ]}
 />
 
-**New open-weight entry (added 15 Dec 2026):** Fish Audio released Realtime1-Mini on 14 Dec, a full-duplex voice agent whose weights are free for companies under \$500k yearly revenue. It scores 84.9 on the Index and costs \$1.20 an hour on Fish's API, but starts speaking in 1.45 s and is tested on English calls only. Cost, licence and who should use it: [Fish Audio Realtime1-Mini review](/blog/fish-audio-realtime1-mini-review-open-weight-voice-agent-vs-gemini-4-live-2026).
+**New #1 (added 17 Dec 2026):** Google released Gemini Live 1 and Gemini Live Duplex 1 on 16 Dec. Duplex 1 listens, watches and talks at once and tops the Index at 91, but costs \$0.09 a minute of open session, is tuned for English and allows 50 calls at once at most. Live 1 keeps Gemini 4 Live's audio price, scores 90 and allows up to 1,000. Gemini 4 Live stays available (0.41 s to first audio, still the fastest of these). Price per call, limits and which to use: [Gemini Live 1 vs Live Duplex 1](/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026).
+
+**New open-weight entry (added 15 Dec 2026):** Fish Audio released Realtime1-Mini on 14 Dec, a full-duplex voice agent whose weights are free for companies under \$500k yearly revenue. It scores 84.9 on the Index (85 as the leaderboard shows it) and costs \$1.20 an hour on Fish's API, but starts speaking in 1.45 s and is tested on English calls only. Cost, licence and who should use it: [Fish Audio Realtime1-Mini review](/blog/fish-audio-realtime1-mini-review-open-weight-voice-agent-vs-gemini-4-live-2026).
 
 **ChatGPT voice change (added 13 Dec 2026):** on 11 Dec ChatGPT retired Advanced and Standard voice, so every ChatGPT voice chat now runs on GPT-Live (GPT-Live-1.1, or the smaller Quip model on Free and Go). Daily hours by plan, the 30-day audio rule and the consumer alternatives ranked: [ChatGPT Advanced voice retired: GPT-Live limits vs Gemini Live, Claude](/blog/chatgpt-advanced-voice-retired-gpt-live-limits-vs-gemini-live-claude-2026).
 

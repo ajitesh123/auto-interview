@@ -1,0 +1,495 @@
+---
+title: 'Gemini Live 1 vs Live Duplex 1: Price, Rank, Which to Use'
+date: '2026-12-17'
+lastmod: '2026-12-17'
+tags:
+  - 'Gemini Live 1'
+  - 'Gemini Live Duplex 1'
+  - 'Google Gemini'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'AI Calling'
+draft: false
+summary: 'Google released Gemini Live 1 and Gemini Live Duplex 1 on December 16, 2026. Duplex 1 is #1 on the Artificial Analysis Speech to Speech Index (91) at $0.09 a minute; Live 1 scores 90 at about $0.023 a minute. Price per call, limits, what changed from Gemini 4 Live, the top 5 ranked, and which one to use for voice agents.'
+images: []
+authors: ['default']
+keywords: 'gemini live 1, gemini live duplex 1, gemini live duplex 1 pricing, gemini live 1 pricing, gemini live 1 vs gemini live duplex 1, gemini live 1 vs gemini 4 live, gemini-live-1, gemini-live-duplex-1, full duplex voice model, live interactions api, best speech to speech model december 2026, gemini live 1 hindi'
+canonicalUrl: 'https://www.autointerviewai.com/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026'
+layout: 'PostLayout'
+---
+
+**Google released two voice models on December 16, 2026. Gemini Live 1 is the production model for voice agents: 70+ languages, about \$0.023 a minute of two-way audio, 90 on the Artificial Analysis Speech to Speech Index. Gemini Live Duplex 1 listens, watches and talks at the same time: it is #1 on that Index at 91, costs \$0.09 a minute, is tuned for English, and is a v1beta release capped at 50 calls at once.** For phone agents, Live 1 is the one to move to. Duplex 1 is for live coaching, tutoring and screen-sharing products where the model must react while the person is still talking.
+
+_Published 17 Dec 2026. Google's facts come from its [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/), [pricing page](https://aistudio.google.com/docs/pricing#gemini-live-1), [rate limits page](https://aistudio.google.com/docs/rate-limits#gemini-live-duplex-1), [Gemini Live 1 model page](https://aistudio.google.com/docs/models/gemini-live-1), [release notes](https://aistudio.google.com/docs/changelog) and [model card](https://deepmind.google/models/model-cards/gemini-live-1/), read that day. Independent scores come from the [Artificial Analysis Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech), read 17 Dec 2026. Grok Voice 3.0's price comes from [xAI's pricing page](https://docs.x.ai/developers/pricing), read 17 Dec 2026. Prices for Phonic and GPT-Live-1 come from vendor pages read 3–7 Dec 2026, and Fish Audio's from its page read 15 Dec, as recorded in our [voice-to-voice ranking](/blog/best-voice-to-voice-ai-models-2026). Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **Gemini Live 1 (`gemini-live-1`):** generally available on free and paid tiers. 70+ languages, 2,000+ voices, tool calls, Google Search grounding. \$0.005 a minute for audio in and \$0.018 a minute for audio out (Google).
+- **Gemini Live Duplex 1 (`gemini-live-duplex-1`):** v1beta, on the new Live Interactions API only. Full duplex, tuned for English. \$0.09 a minute of open session, \$0.105 with video; reasoning tokens are billed on top (Google).
+- **Independent score:** Duplex 1 scores 91 and Live 1 scores 90 on the Artificial Analysis Speech to Speech Index; Phonic 1.1 also shows 90, and Gemini 4 Live 87 (Artificial Analysis).
+- **Speed:** 0.55 s to first audio for Live 1, 0.58 s for Duplex 1; Gemini 4 Live is still faster at 0.41 s (Artificial Analysis).
+- **Limits:** Duplex 1 allows 10, 25 or 50 calls at once on paid tiers and Google says it is not meant for always-on apps. Live 1 allows up to 1,000.
+- **Gemini 4 Live:** still available, with no shutdown date announced. Moving to Live 1 is a change of model name at the same audio prices (Google).
+
+</KeyFacts>
+
+<LessonCards
+  label="The two models in 60 seconds"
+  cards={[
+    {
+      tag: 'Gemini Live 1',
+      title: 'The one for phone and support agents',
+      body: 'Production model, 70+ languages, up to 1,000 calls at once, about $0.023 a minute. Same audio price as Gemini 4 Live, with a higher score.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Gemini Live Duplex 1',
+      title: 'Hears and sees you while it talks',
+      body: 'One stream for your audio, your camera or screen, and its own voice, so it can chime in mid-sentence. #1 on the independent index.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The catch',
+      title: 'Duplex costs about 4 times more',
+      body: '$0.09 a minute for the whole open session, silence included, plus reasoning tokens. English first, beta, 50 calls at once at most.',
+      tone: 'white',
+    },
+    {
+      tag: 'Your move',
+      title: 'Switch agents to Live 1, pilot Duplex 1',
+      body: 'On Gemini 4 Live today? Change the model name and re-run your test calls. Try Duplex 1 where reacting mid-sentence is the product.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+## What did Google release on December 16, 2026?
+
+**Two real-time voice models built on the same upgraded base as Gemini 4 Live, which launched two weeks earlier: Gemini Live 1 for production voice agents and Gemini Live Duplex 1 for full-duplex conversation.** Google's launch post, by Slav Petrov and Tara Sainath of Google DeepMind, says both have warmer, more expressive voices and understand live video and screen sharing. The names follow the new scheme that started with Gemini Transcribe 1, which we covered in the [Gemini Transcribe 1 review](/blog/gemini-transcribe-1-live-1-review-price-vs-scribe-v3-mai-transcribe-2026).
+
+<LessonCards
+  numbered
+  label="What is new, from Google's launch post and docs"
+  cards={[
+    {
+      title: 'Live 1: better at finishing tasks',
+      body: 'Google reports 88.0% on Tau-Bench 3.0 Voice, up from 79.2% for the previous model, with gains in multilingual tasks and multi-step tool calls.',
+      tone: 'blue',
+    },
+    {
+      title: 'Duplex 1: one stream, both directions',
+      body: 'Audio in, video in and the model’s own speech share one stream, so it can handle interruptions, say "mm-hm", and speak up about what it sees.',
+      tone: 'sun',
+    },
+    {
+      title: 'A new API with WebRTC',
+      body: 'The Live Interactions API adds WebRTC and WebSocket streaming with short-lived auth tokens. Duplex 1 runs only there; Live 1 also runs on the existing Live API WebSocket.',
+      tone: 'white',
+    },
+    {
+      title: 'Cheaper repeats, marked audio',
+      body: 'Cached input tokens are 95% off (implicit caching only). Every audio stream carries an inaudible SynthID watermark.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+Live 1 is also rolling out to Gemini Live in the Gemini mobile app. Duplex 1 is for developers only for now. Google names Agora, Fishjam, LiveKit, Pipecat, Stream Agents and Vercel as launch partners.
+
+<StatRow
+  stats={[
+    { label: 'Duplex 1 on the Index', value: '91', sub: '#1 (Artificial Analysis)' },
+    { label: 'Live 1 on the Index', value: '90', sub: 'level with Phonic 1.1' },
+    { label: 'Live 1 audio price', value: '~$0.023/min', sub: '$0.005 in + $0.018 out (Google)' },
+    { label: 'Duplex 1 price', value: '$0.09/min', sub: 'whole open session (Google)' },
+  ]}
+/>
+
+## Gemini Live 1 vs Gemini Live Duplex 1: what is the difference?
+
+**Live 1 takes turns like a phone agent and is built for scale; Duplex 1 never stops listening and is built for presence.** The table puts Gemini 4 Live beside them, because most teams reading this are deciding whether to move off it.
+
+<CompareTable
+  corner="Google voice model"
+  label="Gemini Live 1 vs Gemini Live Duplex 1 vs Gemini 4 Live"
+  caption="Google: pricing page, rate limits page, Gemini Live 1 model page, release notes and launch post, read 17 Dec 2026. Index and first audio: Artificial Analysis, read 17 Dec 2026, at the setting it tested (Live 1 High, Duplex 1 Medium, Gemini 4 Live High). Live 1's per-minute total adds audio in and audio out for a full minute each."
+  columns={[
+    { name: 'Gemini Live 1', sub: 'production', featured: true },
+    { name: 'Gemini Live Duplex 1', sub: 'full duplex, beta' },
+    { name: 'Gemini 4 Live', sub: '2 Dec 2026' },
+  ]}
+  rows={[
+    {
+      label: 'Status',
+      cells: [{ v: 'Generally available', best: true }, 'v1beta', 'Available, no shutdown date'],
+    },
+    { label: 'Speech to Speech Index', cells: ['90', { v: '91', best: true }, '87'] },
+    { label: 'First audio', cells: ['0.55 s', '0.58 s', { v: '0.41 s', best: true }] },
+    {
+      label: 'Audio price',
+      cells: [
+        { v: '$0.005 in + $0.018 out per min', best: true },
+        '$0.09 per session min',
+        '$0.005 in + $0.018 out per min',
+      ],
+    },
+    { label: 'Video at 1 frame a second', cells: ['about $0.015/min', '$0.015/min', '$0.002/min'] },
+    {
+      label: 'Reasoning tokens',
+      cells: [
+        'Inside the output price',
+        '$1.50 in / $7.50 out per 1M, extra',
+        'Inside the output price',
+      ],
+    },
+    {
+      label: 'Billed while silent',
+      cells: [
+        'By audio sent and spoken',
+        'Yes, full rate until standby launches',
+        'By audio sent and spoken',
+      ],
+    },
+    {
+      label: 'Languages',
+      cells: [{ v: '70+', best: true }, 'Tuned for English', 'Not restated on the pages we read'],
+    },
+    {
+      label: 'Calls at once, top paid tier',
+      cells: [{ v: '1,000', best: true }, '50', 'Not listed'],
+    },
+    {
+      label: 'APIs',
+      cells: [
+        'Live API WebSocket + Live Interactions',
+        'Live Interactions only',
+        'Live API WebSocket',
+      ],
+    },
+    { label: 'Talks and listens at once', cells: ['No', { v: 'Yes', best: true }, 'No'] },
+  ]}
+/>
+
+Three details from Google's docs matter in practice. Live 1 keeps a session's state for up to 24 hours while it is active (a disconnected session is dropped after 1 hour), and reasoning is off by default (turn it to low, medium or high and the model can speak short progress updates while it works). Concurrency grows with your paid tier: 100, 250 then 1,000 calls at once for Live 1, against 10, 25 then 50 for Duplex 1. And the Live 1 pages we read say more than 70 languages without naming them, so there is no published Hindi or Indian-language list to quote yet.
+
+## How do they score against Phonic, Grok and GPT-Live-1?
+
+**Google now holds first place on the Artificial Analysis Speech to Speech Index with Duplex 1 at 91, and Live 1 shares second with Phonic 1.1 at 90.** Google's own post calls Live 1 third; the leaderboard shows whole numbers, so the two 90s cannot be split from the page. The Index is an equal-weight average of spoken reasoning, agent tasks, blind listener preference and task success.
+
+<Figure
+  label="Artificial Analysis Speech to Speech Index · higher is better"
+  title="Both new Google models pass Gemini 4 Live; Duplex 1 takes first place from Phonic"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+    {
+      label: 'Google launch post (ranks #1 and #3)',
+      url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/',
+    },
+  ]}
+  updated="Read 17 Dec 2026"
+  note="Whole numbers as the leaderboard shows them, at the setting it tested. Phonic 1 (High) scores 89 and is left out as the older Phonic model. 25 models have an Index score."
+  table={{
+    head: ['Model', 'Vendor', 'Index'],
+    rows: [
+      ['Gemini Live Duplex 1 (Medium)', 'Google', 91],
+      ['Gemini Live 1 (High)', 'Google', 90],
+      ['Phonic 1.1 (High)', 'Phonic', 90],
+      ['Gemini 4 Live (High)', 'Google', 87],
+      ['Grok Voice 3.0', 'xAI', 86],
+      ['Realtime1-Mini', 'Fish Audio', 85],
+      ['GPT-Live-1 (Astra, medium)', 'OpenAI', 84],
+      ['Eleven Realtime v1 Max', 'ElevenLabs', 80],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    emphasis
+    format={{ decimals: 0 }}
+    rows={[
+      { label: 'Gemini Live Duplex 1', value: 91, highlight: true },
+      { label: 'Gemini Live 1', value: 90, highlight: true },
+      { label: 'Phonic 1.1 (High)', value: 90 },
+      { label: 'Gemini 4 Live (High)', value: 87 },
+      { label: 'Grok Voice 3.0', value: 86 },
+      { label: 'Realtime1-Mini (Fish Audio)', value: 85 },
+      { label: 'GPT-Live-1 (Astra)', value: 84 },
+      { label: 'Eleven Realtime v1 Max', value: 80 },
+    ]}
+  />
+</Figure>
+
+The parts tell you more than the total. In the blind-preference arena Duplex 1 rates 1112 Elo, the highest of the models above (Grok Voice 3.0 is 1066, Phonic 1.1 is 1044, Live 1 is 1028). On task success Live 1 leads at 95.8%, ahead of Grok Voice 3.0 (94.8%), Duplex 1 (94.7%) and Phonic 1.1 (93.2%). On spoken reasoning (Big Bench Audio) Duplex 1 scores 98.3% and Live 1 96.9%, both below Phonic 1.1 (99.5%) and Fish Audio's Realtime1-Mini (99.7%).
+
+Two things are not independent yet. Artificial Analysis shows no τ-Voice 2.0 agent-task figure for either new model on its public table, even though its method counts agent tasks as one of the four parts, so treat 91 and 90 as provisional until that cell is filled. The 88.0% is Google's number on a different test version (Tau-Bench 3.0 Voice). The same goes for Duplex 1's 88.4% average on Full-Duplex-Bench v1.5.
+
+## What does a call cost on each model?
+
+**About \$0.023 a minute on Live 1 and \$0.09 a minute on Duplex 1, so Duplex 1 costs roughly four times more before its reasoning tokens.** At 10,000 call minutes a month, the volume of a small support team, that is about \$230 against \$900 for the model alone.
+
+<Figure
+  label="List price per minute of a two-way voice call, model only · lower is cheaper"
+  title="Live 1 is near the bottom of the price range; Duplex 1 is the dearest of the leaders"
+  source={[
+    {
+      label: 'Google AI Studio pricing: Gemini Live 1 and Gemini Live Duplex 1',
+      url: 'https://aistudio.google.com/docs/pricing#gemini-live-1',
+    },
+    {
+      label: 'xAI pricing: Grok Voice 3.0 speech to speech',
+      url: 'https://docs.x.ai/developers/pricing',
+    },
+    {
+      label: 'Other prices: vendor pages as recorded in our voice-to-voice ranking',
+      url: 'https://www.autointerviewai.com/blog/best-voice-to-voice-ai-models-2026',
+    },
+  ]}
+  updated="Google and xAI read 17 Dec 2026; Fish 15 Dec; others 3–7 Dec 2026"
+  note="No phone number, carrier minutes or platform fee. Live 1 = $0.005 audio in + $0.018 audio out, each for a full minute. Duplex 1 = $0.09 per minute the session is open, before reasoning tokens. GPT-Live-1 = $0.05 per active minute before its backend model's tokens. Phonic at its Starter plan. Realtime1-Mini = $1.20 per session hour ÷ 60."
+  table={{
+    head: ['Model', 'Price as listed', '$ per minute'],
+    rows: [
+      ['Realtime1-Mini (Fish API)', '$1.20 per session hour', 0.02],
+      ['Gemini Live 1', '$0.005 in + $0.018 out per min', 0.023],
+      ['GPT-Live-1', '$0.05/active min + backend', 0.05],
+      ['Phonic 1.1 (Starter)', '$0.07/min', 0.07],
+      ['Grok Voice 3.0', '$0.08/min ($4.80/hour)', 0.08],
+      ['Gemini Live Duplex 1', '$0.09 per session min + reasoning tokens', 0.09],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    emphasis
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'Realtime1-Mini (Fish Audio)', value: 0.02 },
+      { label: 'Gemini Live 1', value: 0.023, highlight: true },
+      { label: 'GPT-Live-1 (+ backend)', value: 0.05 },
+      { label: 'Phonic 1.1 Starter', value: 0.07 },
+      { label: 'Grok Voice 3.0', value: 0.08 },
+      { label: 'Gemini Live Duplex 1 (+ reasoning)', value: 0.09, highlight: true },
+    ]}
+  />
+</Figure>
+
+| What you run                     | Gemini Live 1 | Gemini Live Duplex 1 |
+| -------------------------------- | ------------- | -------------------- |
+| One 5-minute voice call          | about \$0.115 | \$0.45               |
+| 10,000 voice minutes a month     | about \$230   | \$900                |
+| One 5-minute call with video     | about \$0.19  | \$0.525              |
+| 5-minute call, agent speaks half | about \$0.07  | \$0.45               |
+
+<Insight title="Duplex 1 bills the open session, not the talking">
+
+Google's pricing page lists a \$0.02 a minute standby rate for Duplex 1 as "coming soon". Until it launches, an open session bills at the full \$0.09 even when nobody is speaking, by the second. A WebRTC session with no conversation still has a 15-second minimum. So close sessions the moment a call ends, and do not park a Duplex 1 session waiting for a user: Google's pricing page says the model is not intended for always-on applications.
+
+</Insight>
+
+Artificial Analysis measures its own cost per hour on its benchmark run: \$3.59 for Live 1, \$4.15 for Gemini 4 Live and \$8.12 for Duplex 1. The order matches the list prices. Long calls also cost more per minute than short ones, because the model re-reads the conversation so far on each turn; the 95% cached-input discount on Live 1 softens that, so check the bill after your first week of real calls. The model is rarely the biggest line once you add a phone number, carrier minutes and a platform; our [AI calling cost breakdown](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026) adds those up.
+
+<QuickCheck
+  q="A support team runs 10,000 minutes of ordinary phone calls a month on Gemini 4 Live. Which move fits Google's own pricing and limits?"
+  options={[
+    'Move everything to Gemini Live Duplex 1, because it is #1 on the index',
+    'Move to Gemini Live 1: same audio price, higher score, up to 1,000 calls at once',
+    'Stay put, because Gemini 4 Live shuts down only next year',
+  ]}
+  answer={1}
+  why="Live 1 lists the same audio prices as Gemini 4 Live ($0.005 in, $0.018 out a minute) and scores 90 against 87 on the Artificial Analysis index. Duplex 1 would cost about $900 instead of $230 for those minutes, is capped at 50 calls at once, and is tuned for English. Google has announced no shutdown date for Gemini 4 Live at all."
+/>
+
+## The top 5 voice-to-voice models, ranked (December 17, 2026)
+
+**Ranked by the Artificial Analysis Speech to Speech Index, one model per vendor: Gemini Live Duplex 1, Phonic 1.1, Grok Voice 3.0, Realtime1-Mini and GPT-Live-1.** Google's production model, Live 1, is shown beside Duplex 1 because it is the one most voice agents will run.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models, 17 December 2026"
+  caption="Index, task success and first audio: Artificial Analysis, read 17 Dec 2026 (whole Index numbers as shown there). Prices: Google and xAI read 17 Dec 2026, Fish 15 Dec, others 3–7 Dec 2026. Rule: one model per vendor, its best-scoring setting, an Index score on Artificial Analysis, public API or public preview."
+  columns={[
+    { name: 'Index' },
+    { name: 'Task success', sub: 'AA arena' },
+    { name: 'First audio' },
+    { name: 'Price per minute' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: '1. Gemini Live Duplex 1',
+      sub: 'Google · v1beta',
+      cells: [
+        { v: '91', best: true },
+        '94.7%',
+        '0.58 s',
+        '$0.09 + reasoning',
+        'Live coaching, tutoring, screen and camera help in English',
+      ],
+    },
+    {
+      label: 'Also Google: Gemini Live 1',
+      sub: 'Google · production',
+      cells: [
+        '90',
+        { v: '95.8%', best: true },
+        { v: '0.55 s', best: true },
+        '~$0.023',
+        'Phone and support agents at volume, many languages',
+      ],
+    },
+    {
+      label: '2. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: ['90', '93.2%', '0.80 s', '$0.07', 'Task-heavy support and booking'],
+    },
+    {
+      label: '3. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['86', '94.8%', '0.81 s', '$0.08 flat', 'Simple flat per-minute billing'],
+    },
+    {
+      label: '4. Realtime1-Mini',
+      sub: 'Fish Audio · open weights',
+      cells: [
+        '85',
+        '82.6%',
+        '1.45 s',
+        { v: '$0.02', best: true },
+        'Lowest price; the only one you can self-host',
+      ],
+    },
+    {
+      label: '5. GPT-Live-1 (Astra, medium)',
+      sub: 'OpenAI',
+      cells: ['84', '89.6%', '1.34 s', '$0.05 + backend', 'Teams already on OpenAI'],
+    },
+  ]}
+/>
+
+Gemini 4 Live (87, 0.41 s to first audio) leaves the table because Google now has two higher-scoring models, but it is still the fastest of these to start speaking. The full ranking with older models lives on our owner page: [Best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026). Reviews of the others: [Gemini 4 Live](/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026) and [Fish Audio Realtime1-Mini](/blog/fish-audio-realtime1-mini-review-open-weight-voice-agent-vs-gemini-4-live-2026).
+
+## Which one should you use?
+
+<LessonCards
+  label="Pick by your situation"
+  cards={[
+    {
+      tag: 'Live 1',
+      title: 'Support, booking and sales calls at volume',
+      body: 'The best task-success rate on the independent arena (95.8%), about $0.023 a minute, and up to 1,000 calls at once on the top paid tier.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Duplex 1',
+      title: 'Coaching, tutoring, live screen or camera help',
+      body: 'When the model should notice a mistake on screen and say so while you are still talking. Budget $0.09 a minute and plan for 50 sessions at once at most.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Test first',
+      title: 'Hindi, Hinglish and other Indian languages',
+      body: 'Live 1 lists 70+ languages without naming them on the pages we read. Duplex 1 is tuned for English. Run your own calls before promising a language.',
+      tone: 'white',
+    },
+    {
+      tag: 'Stay',
+      title: 'If the first half-second decides the call',
+      body: 'Gemini 4 Live still starts speaking fastest (0.41 s against 0.55 s for Live 1) and has no shutdown date. Compare both on a real phone line.',
+      tone: 'leaf',
+    },
+  ]}
+/>
+
+India note: the [Indian-language AI calling guide](/blog/multilingual-ai-calling-indian-languages-2026) covers which models handle Hindi and Hinglish today, and TRAI's rules for automated calls apply whichever model you use.
+
+## How do you move from Gemini 4 Live to Gemini Live 1?
+
+<Flow
+  label="The switch: Google's migration notes plus our checks"
+  steps={[
+    {
+      title: 'Change the model name',
+      body: 'Replace gemini-4-live with gemini-live-1 on the same Live API WebSocket method. Google’s model page describes the move as a model-name change.',
+    },
+    {
+      title: 'Check two differences',
+      body: 'Seeding past conversation turns is not supported on the old WebSocket method (the Live Interactions API supports it at session creation), and media must be sent inline, not as a File API link.',
+    },
+    {
+      title: 'Choose a thinking level',
+      body: 'Reasoning is off by default. Low, medium or high adds background reasoning for harder tasks; test what it does to the pause before the reply.',
+    },
+    {
+      title: 'Re-run your hardest calls',
+      body: 'Interruptions, a noisy line, names and numbers, a tool call with a policy check. Same script on both models.',
+    },
+    {
+      title: 'Time the first word',
+      body: 'Artificial Analysis measured 0.55 s for Live 1 and 0.41 s for Gemini 4 Live. Check what your callers hear.',
+    },
+    {
+      title: 'Watch video cost and caching',
+      body: 'Video at 1 frame a second lists at about $0.015 a minute on Live 1 against $0.002 on Gemini 4 Live. Cached input tokens are 95% off.',
+    },
+  ]}
+/>
+
+Moving to the Live Interactions API over WebRTC is optional for Live 1. Our [voice agent testing guide](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026) has a ready test plan, and the [latency guide](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) explains why a short pause feels long on a call.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. The models underneath are managed for you, so when new models such as Gemini Live 1 arrive, testing them against your calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is Gemini Live 1?</summary>
+
+Google's production real-time voice model for voice agents, released on December 16, 2026 as `gemini-live-1`. It takes audio, video, images and text, replies in audio and text, supports 70+ languages and 2,000+ voices, and is generally available on the Gemini API's free and paid tiers. It is also rolling out to Gemini Live in the Gemini mobile app.
+
+</details>
+
+<details>
+<summary>What is Gemini Live Duplex 1?</summary>
+
+A full-duplex voice model from Google, released the same day as `gemini-live-duplex-1` on v1beta. It listens, watches a camera or screen and talks at the same time, so it can handle interruptions and speak up without waiting for a turn. It is tuned for English and runs only on the Live Interactions API.
+
+</details>
+
+<details>
+<summary>How much does Gemini Live Duplex 1 cost?</summary>
+
+\$0.09 per minute of open session for audio and \$0.105 with video at 1 frame a second, billed by the second, plus reasoning tokens at \$1.50 per million input and \$7.50 per million output. A \$0.02 a minute standby rate is listed as coming soon; until then idle time bills at the full rate. The free tier allows 5 requests a day and one session at a time.
+
+</details>
+
+<details>
+<summary>How much does Gemini Live 1 cost?</summary>
+
+\$0.005 a minute for audio input and \$0.018 a minute for audio output (\$3 and \$12 per million tokens), so about \$0.023 for a minute where both sides' audio runs the whole time. Video input at 1 frame a second is about \$0.015 a minute. Cached input is 95% off. The free tier allows 20 requests a day and 5 sessions at once.
+
+</details>
+
+<details>
+<summary>Is Gemini 4 Live being shut down?</summary>
+
+Not on any published date. Google's Live 1 model page says `gemini-4-live` remains available with no announced shutdown date, and the release notes list none. Reports of a 14-day replacement window are not on Google's pages as of 17 Dec 2026.
+
+</details>
+
+<details>
+<summary>Does Gemini Live 1 support Hindi?</summary>
+
+Google says Live 1 supports more than 70 languages, but the launch post, model page and model card we read on 17 Dec 2026 do not name them. Treat Hindi and other Indian languages as "test it yourself" until Google publishes the list. Duplex 1 is tuned for English.
+
+</details>
+
+<details>
+<summary>Which is the best voice-to-voice model in December 2026?</summary>
+
+By the Artificial Analysis Speech to Speech Index, Gemini Live Duplex 1 (91), followed by Gemini Live 1 and Phonic 1.1 (both 90). For phone agents at volume, Live 1 is the practical pick on price and limits; Phonic 1.1 is the strongest non-Google option; Fish Audio's Realtime1-Mini is the cheapest and the only one you can self-host.
+
+</details>

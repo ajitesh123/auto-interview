@@ -100,6 +100,10 @@ const SALES_LINKS = [
     label: 'New: MAI Transcribe 2.5 at $0.10/hour vs Scribe v3 and GPT-Transcribe',
   },
   {
+    href: '/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026',
+    label: 'New: Gemini Live 1 vs Live Duplex 1, price per call, rank and which to use',
+  },
+  {
     href: '/blog/fish-audio-realtime1-mini-review-open-weight-voice-agent-vs-gemini-4-live-2026',
     label: 'New: Fish Audio Realtime1-Mini, the open voice agent at $1.20/hour, vs Gemini 4 Live',
   },
