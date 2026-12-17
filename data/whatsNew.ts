@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-18',
+    kind: 'role',
+    for: 'jobs',
+    title: 'Data Scientist interview prep',
+    href: '/data-scientist',
+    body: '41 questions candidates reported at Amazon, Flipkart, Swiggy, Meesho, Microsoft, Google and American Express, with model answers, the rounds by company type, first-level pay at 14 employers in India and a 7/14/30 day plan.',
+  },
+  {
     date: '2026-12-10',
     kind: 'role',
     for: 'jobs',

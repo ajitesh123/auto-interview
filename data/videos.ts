@@ -15,6 +15,20 @@ export interface VideoShelfData {
 }
 
 export const VIDEO_SHELVES: Record<string, VideoShelfData> = {
+  'data-scientist': {
+    title: 'Watch a data science case done right',
+    intro:
+      'A live mock interview: framing a vague problem, picking metrics, and defending each choice.',
+    checked: '18 Dec 2026 (oEmbed)',
+    videos: [
+      {
+        id: 'hIMxZyWw6Ug',
+        title: 'Think Like a Senior Data Scientist: Live Mock Interview',
+        channel: 'Jay Feng',
+        why: 'The case round decides most data science offers; this shows how a senior candidate structures one out loud.',
+      },
+    ],
+  },
   'software-engineer': {
     title: 'Watch a coding interview done right',
     intro: 'Google’s own example: clarify, think out loud, start simple, then improve and test.',

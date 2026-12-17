@@ -55,6 +55,7 @@ const RAIL_ORDER = [
   'founders-office',
   'product-manager',
   'software-engineer',
+  'data-scientist',
   'data-analyst',
   'gtm-engineer',
   'growth',
