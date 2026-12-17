@@ -15,6 +15,20 @@ export interface VideoShelfData {
 }
 
 export const VIDEO_SHELVES: Record<string, VideoShelfData> = {
+  'product-analyst': {
+    title: 'Watch a product sense case, start to finish',
+    intro:
+      'A metric-drop case worked through out loud: the question every product analyst loop asks in some form.',
+    checked: '18 Dec 2026 (oEmbed)',
+    videos: [
+      {
+        id: 'JjWxUeakfFI',
+        title: 'Meta (Facebook) Product Sense Mock Interview: Friend Requests Down',
+        channel: 'Jay Feng',
+        why: 'Clarify, check the data, segment, then form hypotheses: the same structure as the Google Chat adoption question on this page.',
+      },
+    ],
+  },
   'business-analyst': {
     title: 'Watch a requirements interview, start to finish',
     intro: 'How a working BA runs the conversation that every IT BA interview asks about.',
