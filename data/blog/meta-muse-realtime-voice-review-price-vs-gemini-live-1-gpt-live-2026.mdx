@@ -1,0 +1,328 @@
+---
+title: 'Meta Muse Realtime Voice Review: $0.02/min, Rank vs Gemini Live 1'
+date: '2026-12-18'
+lastmod: '2026-12-18'
+tags:
+  - 'Muse Realtime Voice'
+  - 'Meta'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'AI Calling'
+  - 'Gemini Live 1'
+draft: false
+summary: 'Meta opened Muse Realtime Voice to developers on December 17, 2026: a speech-to-speech model at $0.02 a minute that hands hard work to your own agent while it keeps talking. It scores 87 on the Artificial Analysis Speech to Speech Index, #3 by vendor, but its task success (82.7%) trails Gemini Live 1 (95.8%). Price per call, scores, Hindi support, the top 5 ranked, and who should use it.'
+images: []
+authors: ['default']
+keywords: 'meta muse realtime voice, muse realtime voice api, muse-realtime-voice-1.0, muse realtime voice pricing, muse realtime voice vs gemini live 1, muse realtime voice vs gpt-live, meta speech to speech model, meta voice agent api, muse realtime voice hindi, muse realtime voice livekit, muse realtime voice pipecat, best speech to speech model december 2026'
+canonicalUrl: 'https://www.autointerviewai.com/blog/meta-muse-realtime-voice-review-price-vs-gemini-live-1-gpt-live-2026'
+layout: 'PostLayout'
+---
+
+**Meta opened Muse Realtime Voice (`muse-realtime-voice-1.0`) to developers on December 17, 2026. It is a speech-to-speech model that does the talking while your own agent, or a Muse text model, does the thinking in the background. It costs \$0.02 a minute on Meta's model page and scores 87 on the Artificial Analysis Speech to Speech Index, third by vendor behind Google (91) and Phonic (90). It is the cheapest of the top five, but on task success it scores 82.7% against 95.8% for Gemini Live 1.** Use it when you already have an agent and want a cheap voice on top; test it on your own calls before you move a phone line.
+
+_Published 18 Dec 2026. Meta's facts come from its [launch post](https://research.meta.ai/blog/muse-realtime-voice) and its [Muse Realtime Voice model page](https://developer.meta.com/ai/models/muse-realtime-voice/) (price \$0.02/min), read that day. Independent scores and the cost per hour come from the [Artificial Analysis Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech), read 18 Dec 2026. The τ-Voice 2.0 figures and the comparison prices for Gemini Live 1 and GPT-Live come from [The New Stack](https://thenewstack.io/meta-muse-realtime-voice/); Google's prices are on [Google's pricing page](https://aistudio.google.com/docs/pricing#gemini-live-1), as we recorded in our [Gemini Live 1 review](/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026). Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<LessonCards
+  label="Muse Realtime Voice in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'A voice for the agent you already run',
+      body: 'Meta’s speech-to-speech model handles the spoken conversation. Harder questions and tool calls go to your agent or a Muse model in the background, and the answer joins the next reply.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Price',
+      title: '$0.02 a minute',
+      body: 'On Meta’s model page. Reasoning is billed on top. Artificial Analysis measured $1.41 an hour of input audio with Meta’s Ember backend, the second lowest of the models it scores.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Score',
+      title: '87 on the index, #3 by vendor',
+      body: 'Level with Google’s Gemini 4 Live, behind Gemini Live Duplex 1 (91), Gemini Live 1 and Phonic 1.1 (90), ahead of Grok Voice 3.0 (86).',
+      tone: 'sun',
+    },
+    {
+      tag: 'Watch out',
+      title: 'Task success is 82.7%',
+      body: 'On Artificial Analysis, Gemini Live 1 completes 95.8% of tasks and Grok Voice 3.0 94.8%. First audio takes 0.88 s against 0.55 s for Live 1.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<KeyFacts>
+
+- **Model:** `muse-realtime-voice-1.0`, speech to speech, released to developers on 17 Dec 2026. It already ran the voice in Meta's Muse app (Meta).
+- **Where:** the Meta Model API, plus LiveKit and Pipecat from launch day (Meta).
+- **Price:** \$0.02 a minute for voice; reasoning by Muse models is billed as text tokens on top (Meta model page; The New Stack).
+- **Languages:** trained on 70+; Meta recommends 11 for now: English, Hindi, Spanish, French, German, Italian, Portuguese, Mandarin, Japanese, Korean and Malay (Meta).
+- **Voices:** more than 200 preset voices; Google lists more than 2,000 for Gemini Live 1 (Meta; Google).
+- **Independent score:** 87 on the Artificial Analysis Speech to Speech Index, 1059 Elo in its preference arena, 82.7% task success, 0.88 s to first audio (Artificial Analysis, read 18 Dec 2026).
+
+</KeyFacts>
+
+## What did Meta release on December 17, 2026?
+
+Meta made the speech-to-speech model behind its Muse assistant available to outside developers. Meta's launch post describes the split plainly: the voice model talks, and when a question needs deeper reasoning or a tool, it hands the job to a text model running in the background. That can be one of Meta's Muse models or the developer's own agent. The conversation carries on while the work runs, and the result comes in on the model's next reply so it does not talk over the caller.
+
+Meta also says the model does a little reasoning of its own before it speaks, which it calls "Fast Thinking", but it publishes no figures for that. Developers can set the persona and style, choose which questions get handed off, set how long a caller may pause before the model answers, and carry the conversation history across sessions.
+
+<StatRow
+  stats={[
+    { label: 'Price', value: '$0.02/min', sub: 'voice; reasoning extra (Meta)' },
+    { label: 'Index', value: '87', sub: '#3 by vendor (Artificial Analysis)' },
+    { label: 'Task success', value: '82.7%', sub: 'Live 1: 95.8%' },
+    { label: 'First audio', value: '0.88 s', sub: 'Live 1: 0.55 s' },
+  ]}
+/>
+
+## How does Muse Realtime Voice score against Gemini, Phonic and Grok?
+
+<Figure
+  label="Artificial Analysis Speech to Speech Index · higher is better"
+  title="Muse enters at 87: level with Gemini 4 Live, three points behind Gemini Live 1"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+    {
+      label: 'Meta launch post (same index, as of 16 Dec)',
+      url: 'https://research.meta.ai/blog/muse-realtime-voice',
+    },
+  ]}
+  updated="Read 18 Dec 2026"
+  note="Whole numbers as the leaderboard shows them, at the setting it tested. Meta's post says the 87 comes from Artificial Analysis's own evaluation of the model."
+  table={{
+    head: ['Model', 'Vendor', 'Index'],
+    rows: [
+      ['Gemini Live Duplex 1 (Medium)', 'Google', 91],
+      ['Gemini Live 1 (High)', 'Google', 90],
+      ['Phonic 1.1 (High)', 'Phonic', 90],
+      ['Muse Realtime Voice', 'Meta', 87],
+      ['Gemini 4 Live (High)', 'Google', 87],
+      ['Grok Voice 3.0', 'xAI', 86],
+      ['Realtime1-Mini', 'Fish Audio', 85],
+      ['GPT-Live-1 (Astra, medium)', 'OpenAI', 84],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    emphasis
+    format={{ decimals: 0 }}
+    rows={[
+      { label: 'Gemini Live Duplex 1', value: 91 },
+      { label: 'Gemini Live 1', value: 90 },
+      { label: 'Phonic 1.1 (High)', value: 90 },
+      { label: 'Muse Realtime Voice', value: 87, highlight: true },
+      { label: 'Gemini 4 Live (High)', value: 87 },
+      { label: 'Grok Voice 3.0', value: 86 },
+      { label: 'Realtime1-Mini (Fish Audio)', value: 85 },
+      { label: 'GPT-Live-1 (Astra)', value: 84 },
+    ]}
+  />
+</Figure>
+
+The parts matter more than the total, and they pull in two directions.
+
+- **Where Muse is strong.** It scores 98.4% on spoken reasoning (Big Bench Audio), above Gemini Live 1 (96.9%) and level with Grok Voice 3.0 (98.5%). In the blind preference arena it rates 1059 Elo, behind Duplex 1 (1112) and Grok Voice 3.0 (1066) but ahead of Phonic 1.1 (1045) and Gemini Live 1 (1028). People like how it sounds.
+- **Where it is weak.** Its task success rate is 82.7%, the lowest of the top five and level with Fish Audio's open model (82.6%); Gemini Live 1 is at 95.8%. It takes 0.88 s to start speaking, against 0.55 s for Live 1 and 0.41 s for Gemini 4 Live.
+
+Artificial Analysis shows no agent-task (τ-Voice 2.0) figure for Muse yet. The New Stack reports 83.8% for Muse on τ-Voice 2.0 against 84.7% for Duplex 1 and 86.9% for Gemini Live 1, close but still behind.
+
+## What does a call cost on Muse Realtime Voice?
+
+<Figure
+  label="Cost per hour of input audio on the same test · lower is better"
+  title="Muse is the second cheapest of the top models, after Fish Audio's open one"
+  source={[
+    {
+      label: 'Artificial Analysis: cost per hour of input audio (Big Bench Audio subset)',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Read 18 Dec 2026"
+  note="Artificial Analysis runs the same 40-question audio test on each model and scales what it paid to one hour of input audio. For Muse this includes Meta's Ember text backend ($1.20 voice + $0.21 tokens, per Meta). Real calls cost more, because both sides speak."
+  table={{
+    head: ['Model', 'Cost per hour of input audio (USD)'],
+    rows: [
+      ['Realtime1-Mini (Fish Audio)', 1.2],
+      ['Muse Realtime Voice', 1.41],
+      ['Gemini Live 1 (High)', 3.59],
+      ['Phonic 1.1 (High)', 4.2],
+      ['Grok Voice 3.0', 4.8],
+      ['GPT-Live-1 (Astra, medium)', 5.83],
+      ['Gemini Live Duplex 1 (Medium)', 8.12],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 2 }}
+    rows={[
+      { label: 'Realtime1-Mini (Fish Audio)', value: 1.2 },
+      { label: 'Muse Realtime Voice', value: 1.41, highlight: true },
+      { label: 'Gemini Live 1 (High)', value: 3.59 },
+      { label: 'Phonic 1.1 (High)', value: 4.2 },
+      { label: 'Grok Voice 3.0', value: 4.8 },
+      { label: 'GPT-Live-1 (Astra)', value: 5.83 },
+      { label: 'Gemini Live Duplex 1', value: 8.12 },
+    ]}
+  />
+</Figure>
+
+At list price, 10,000 minutes of calls a month is about \$200 of voice on Muse (\$0.02 a minute), against about \$230 on Gemini Live 1 (\$0.005 in plus \$0.018 out a minute, if both sides' audio runs the whole minute) and \$500 on GPT-Live at the \$0.05 a minute The New Stack quotes. Muse's reasoning is billed on top: Meta's Ember 1.0 model is \$0.10 per million input tokens and \$0.50 per million output tokens, as reported by The New Stack. If you hand the thinking to your own agent instead, you pay for that model.
+
+<Insight title="The saving is small against Gemini Live 1; the gap in task success is not">
+  On price, Muse beats Gemini Live 1 by roughly 13% at list price. On Artificial Analysis's task
+  success test, it finishes 82.7% of tasks against 95.8%. For a support or sales line where a failed
+  call costs a customer, the cheaper model is not the cheaper choice until it passes your own test
+  calls.
+</Insight>
+
+<QuickCheck
+  q="Your team already has a strong text agent with your tools and policies, and you want to add voice cheaply for English and Hindi callers. Which starting point fits Meta's launch?"
+  options={[
+    'Muse Realtime Voice, with your own agent doing the delegated work, tested on your real calls first',
+    'Gemini Live Duplex 1, because it is #1 on the index',
+    'Skip both: neither supports Hindi',
+  ]}
+  answer={0}
+  why="Meta built Muse to put a voice in front of an agent you already run, lists Hindi among its 11 recommended languages, and charges $0.02 a minute. Duplex 1 costs $0.09 a minute and is tuned for English. Muse's lower task success (82.7% on Artificial Analysis) is why you test it on your own calls before you switch."
+/>
+
+## The top 5 voice-to-voice models, ranked (December 18, 2026)
+
+Ranked by the Artificial Analysis Speech to Speech Index, read 18 Dec 2026. One model per vendor, at its best-scoring setting, and only models with a public API. Muse enters at #3, which moves OpenAI's GPT-Live-1 (84) out of the top five.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models, 18 December 2026"
+  caption="Index, task success and first audio: Artificial Analysis, read 18 Dec 2026. Prices: Meta's model page and Artificial Analysis (Muse) read 18 Dec; Google's and xAI's pricing pages read 17 Dec; Phonic 3–7 Dec; Fish Audio 15 Dec 2026, as recorded in our voice-to-voice ranking."
+  columns={[
+    { name: 'Index' },
+    { name: 'Task success', sub: 'AA arena' },
+    { name: 'First audio' },
+    { name: 'Price' },
+  ]}
+  rows={[
+    {
+      label: '1. Gemini Live Duplex 1',
+      sub: 'Google · v1beta, English first',
+      cells: [
+        { v: '91', best: true },
+        '94.7%',
+        { v: '0.58 s', best: true },
+        '$0.09/min + reasoning tokens',
+      ],
+    },
+    {
+      label: '2. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: ['90', '93.2%', '0.80 s', '$0.07/min (Starter)'],
+    },
+    {
+      label: '3. Muse Realtime Voice',
+      sub: 'Meta · new 17 Dec',
+      cells: ['87', '82.7%', '0.88 s', '$0.02/min + reasoning ($1.41/hour on AA)'],
+    },
+    {
+      label: '4. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['86', { v: '94.8%', best: true }, '0.81 s', '$0.08/min ($4.80/hour)'],
+    },
+    {
+      label: '5. Realtime1-Mini',
+      sub: 'Fish Audio · open weights',
+      cells: ['85', '82.6%', '1.45 s', { v: '$1.20/hour ($0.02/min)', best: true }],
+    },
+  ]}
+/>
+
+Google's production model, Gemini Live 1, scores 90 with the best task success of all (95.8%) and the fastest first audio of the new models (0.55 s) at about \$0.023 a minute. It sits outside the one-per-vendor table only because Duplex 1 is Google's top score; for most phone agents it remains the model to beat. Full ranking with every model's notes: [best voice-to-voice AI models](/blog/best-voice-to-voice-ai-models-2026).
+
+## Who should use Muse Realtime Voice?
+
+<LessonCards
+  label="Pick by what you are building"
+  numbered
+  cards={[
+    {
+      tag: 'Good fit',
+      title: 'You already run a text agent',
+      body: 'Muse is built to sit in front of it. Your tools, policies and workflow stay where they are, and the voice costs $0.02 a minute.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Good fit',
+      title: 'Consumer apps where voice quality matters most',
+      body: 'Its preference score (1059 Elo) is ahead of Gemini Live 1 and Phonic 1.1. Hindi is one of the 11 languages Meta recommends.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Test first',
+      title: 'Support and sales lines with tasks to finish',
+      body: '82.7% task success against 95.8% for Gemini Live 1. Run your own scripted calls on both before you move live traffic.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Look elsewhere',
+      title: 'Fastest replies or many Indian languages',
+      body: 'Gemini 4 Live starts speaking in 0.41 s. For Tamil, Telugu, Bengali or Marathi, Meta names no support yet; test or use a model that lists them.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+Our [voice agent testing guide](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026) has a ready test plan, and the [latency guide](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) explains why 0.3 seconds of extra silence is easy to hear on a call.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. The models underneath are managed for you, so when a new model such as Muse Realtime Voice arrives, testing it against your calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is Meta Muse Realtime Voice?</summary>
+
+A speech-to-speech model from Meta, released to developers on 17 Dec 2026 as `muse-realtime-voice-1.0`. It handles the spoken conversation and hands deeper reasoning or tool calls to a text model in the background: a Muse model or your own agent. It already ran the voice in Meta's Muse assistant.
+
+</details>
+
+<details>
+<summary>How much does Muse Realtime Voice cost?</summary>
+
+\$0.02 a minute on Meta's model page, with reasoning by Muse models billed separately as text tokens. Artificial Analysis measured \$1.41 per hour of input audio on its test, including Meta's Ember backend (\$1.20 for voice and \$0.21 for tokens, per Meta).
+
+</details>
+
+<details>
+<summary>Does Muse Realtime Voice support Hindi?</summary>
+
+Yes. Meta trained it on more than 70 languages and recommends 11 for the first release, and Hindi is one of them. Meta names no other Indian language, so test Tamil, Telugu, Bengali, Marathi and others yourself before relying on them.
+
+</details>
+
+<details>
+<summary>Is Muse Realtime Voice better than Gemini Live 1?</summary>
+
+Not overall. On the Artificial Analysis Speech to Speech Index it scores 87 against 90 for Gemini Live 1, completes fewer tasks (82.7% against 95.8%) and starts speaking later (0.88 s against 0.55 s). It is slightly cheaper (\$0.02 against about \$0.023 a minute), scores higher in the blind preference arena (1059 against 1028 Elo) and on spoken reasoning (98.4% against 96.9%).
+
+</details>
+
+<details>
+<summary>Where can I use Muse Realtime Voice?</summary>
+
+Through the Meta Model API, and from launch day through LiveKit and Pipecat, two common frameworks for building voice agents. Meta's launch post does not list regional limits.
+
+</details>
+
+<details>
+<summary>Which is the best voice-to-voice model in December 2026?</summary>
+
+By the Artificial Analysis Speech to Speech Index, Gemini Live Duplex 1 (91), then Gemini Live 1 and Phonic 1.1 (90), then Muse Realtime Voice and Gemini 4 Live (87). For phone agents at volume, Gemini Live 1 is the practical pick on task success and price; Muse is the cheapest of the top closed models; Fish Audio's Realtime1-Mini is the one you can self-host.
+
+</details>
