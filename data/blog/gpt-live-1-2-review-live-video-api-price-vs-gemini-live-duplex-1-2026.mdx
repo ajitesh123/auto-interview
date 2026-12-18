@@ -1,0 +1,496 @@
+---
+title: 'GPT-Live-1.2 Review: Live Video, API, Price vs Gemini Live'
+date: '2026-12-18'
+lastmod: '2026-12-18'
+tags:
+  - 'GPT-Live-1.2'
+  - 'OpenAI'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'ChatGPT'
+  - 'Gemini Live 1'
+draft: false
+summary: 'OpenAI released GPT-Live-1.2 on December 18, 2026: the first GPT-Live that watches live video or your screen while it listens and talks. Who gets it in ChatGPT, what is in the API, the 15 new voices (Indian English included), what OpenAI has not published yet (price, independent score), price per minute against Gemini Live 1, Duplex 1, Muse and Grok, and the top 5 ranked.'
+images: []
+authors: ['default']
+keywords: 'gpt-live-1.2, gpt live 1.2, gpt-live-1.2 api, gpt-live-1.2 pricing, gpt-live-1.2 quip, gpt-live-1.2 vs gemini live duplex 1, gpt-live-1.2 vs gemini live 1, chatgpt live video, chatgpt voice screen share, chatgpt new voices indian english, speech_eagerness, openai full duplex video, best speech to speech model december 2026'
+canonicalUrl: 'https://www.autointerviewai.com/blog/gpt-live-1-2-review-live-video-api-price-vs-gemini-live-duplex-1-2026'
+layout: 'PostLayout'
+---
+
+**OpenAI released GPT-Live-1.2 on December 18, 2026. It is the first GPT-Live model that understands live video and a shared screen while it listens and speaks, and it is now the default voice in ChatGPT for Plus, Pro, Business and Enterprise users. Free and Go users get the smaller GPT-Live-1.2 Quip; OpenAI lists live video and screen sharing for the paid plans only. Developers get GPT-Live-1.2 in the OpenAI API with video. The copy of OpenAI's pricing page we read (12:26 UTC on 18 Dec) did not yet list a price for 1.2; GPT-Live-1.1 is \$0.05 per active minute and \$0.02 on standby.** If you run a voice agent, wait for the price and an independent score before you move traffic; if you use ChatGPT, update the app and tap the video icon.
+
+_Published 18 Dec 2026, the day of the launch. OpenAI's facts come from its launch post, [Introducing GPT-Live-1.2 with full-duplex video](https://openai.com/index/introducing-gpt-live-1-2/), read that day; its score tables did not load as text for us, so we print no OpenAI benchmark figure except the one in its notes. Prices come from OpenAI's [API pricing page](https://developers.openai.com/api/docs/pricing) (our copy was from 12:26 UTC on 18 Dec and lists GPT-Live-1.1 only) and its [deprecations page](https://developers.openai.com/api/docs/deprecations). Plan and voice counts were cross-checked against [TechCrunch](https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/) and [TechRadar](https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-just-got-a-new-voice-model-that-can-see-listen-and-speak-all-at-the-same-time-on-ios-and-android). Independent scores come from the [Artificial Analysis Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech). Competitor prices are from each vendor's own page, with the date we read it. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<LessonCards
+  label="GPT-Live-1.2 in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'A voice model that can also see',
+      body: 'GPT-Live-1 listened and spoke at the same time. GPT-Live-1.2 adds live video: point the phone camera at something, or share your screen, and keep talking.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Who gets it',
+      title: 'Paid ChatGPT plans get video',
+      body: 'Plus, Pro, Business and Enterprise get GPT-Live-1.2 with video and screen sharing on iOS and Android. Free and Go get GPT-Live-1.2 Quip; video is listed for the paid plans.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Developers',
+      title: 'In the API, with video',
+      body: 'OpenAI says GPT-Live-1.2 is in the API with full-duplex video, 10 new voices (40 in all) and a new speech_eagerness setting.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Not in the pages we read',
+      title: 'API price and an independent score',
+      body: 'The pricing page we read lists only GPT-Live-1.1 ($0.05 active, $0.02 standby a minute). The Artificial Analysis copy we read (17 Dec) had no GPT-Live-1.2 row.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<KeyFacts>
+
+- **Released:** 18 Dec 2026, as GPT-Live-1.2 and GPT-Live-1.2 Quip (OpenAI).
+- **New:** full-duplex video. The model listens, speaks and sees at once, from the phone camera or a shared screen (OpenAI).
+- **ChatGPT:** GPT-Live-1.2 is the default voice on Plus, Pro, Business and Enterprise, with live video and screen sharing on iOS and Android. Quip is the default on Free and Go. GPT-Live-1.2 also runs voice in Codex and dot (OpenAI).
+- **Voices:** 15 new in ChatGPT (English from the UK, India, Australia and Ireland; Egyptian Arabic; Mandarin; Spanish from Spain; Turkish), 41 across 11 languages. In the API: 10 new, 40 in all (OpenAI).
+- **API price:** not on the pricing page we read. GPT-Live-1.1 is \$0.05 per active minute and \$0.02 per standby minute, billed by the second, with the backend model's tokens extra (OpenAI pricing page).
+- **Model ID and video rate:** not given in OpenAI's launch post; its developer guide did not load for us.
+- **Independent score:** none in the copy we read (17 Dec, 23:14 UTC). GPT-Live-1 scores 84 on the Artificial Analysis Speech to Speech Index; the leader, Gemini Live Duplex 1, scores 91 (Artificial Analysis).
+
+</KeyFacts>
+
+## What did OpenAI release on December 18, 2026?
+
+**Two models: GPT-Live-1.2, which adds live video to OpenAI's full-duplex voice model, and GPT-Live-1.2 Quip, a smaller version that is the default for Free and Go users.** The first GPT-Live model brought full-duplex audio: it listens and speaks at the same time. GPT-Live-1.2 keeps that and adds sight: in a ChatGPT voice chat you tap the video icon at the top right to turn the camera on, or open the + menu and choose "Share screen".
+
+OpenAI names the uses it has in mind: step-by-step guidance while you do something with your hands, feedback as it watches, translating text in front of you, and identifying things such as plants or landmarks. The camera is active only while live video is on.
+
+This closes a gap from last week. When ChatGPT [retired Advanced and Standard voice on 11 December](/blog/chatgpt-advanced-voice-retired-gpt-live-limits-vs-gemini-live-claude-2026), live video and screen sharing were the two features still left on the old Advanced voice. They now run on GPT-Live. OpenAI's launch post gives no hours per plan for 1.2; the limits in that article are the ones reported for GPT-Live-1.1.
+
+<StatRow
+  stats={[
+    { label: 'New ChatGPT voices', value: '15', sub: '41 across 11 languages (OpenAI)' },
+    { label: 'API voices', value: '40', sub: '10 new (OpenAI)' },
+    { label: 'GPT-Live-1.1 price', value: '$0.05', sub: 'per active minute; 1.2 not listed' },
+    { label: 'GPT-Live-1 on the index', value: '84', sub: 'leader: 91 (Artificial Analysis)' },
+  ]}
+/>
+
+## What changed from GPT-Live-1.1?
+
+<LessonCards
+  label="Five changes, from OpenAI's launch post"
+  numbered
+  cards={[
+    {
+      tag: 'Sight',
+      title: 'Live video and screen sharing',
+      body: 'Video goes into the same stream as the audio, so the model can comment on what it sees while you are still talking.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Judgement',
+      title: 'Better at when to speak',
+      body: 'OpenAI says it follows instructions more closely, controls how much detail it gives, and chooses better when to chime in.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Hearing',
+      title: 'Noisy rooms and several speakers',
+      body: 'It is better at telling speakers apart, tracking who said what, and knowing when it is the one being addressed.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Sound',
+      title: 'More voices, steadier accents',
+      body: '15 new ChatGPT voices and 10 new API voices. OpenAI says speech is more expressive and accents stay consistent across languages.',
+      tone: 'white',
+    },
+    {
+      tag: 'Control',
+      title: 'speech_eagerness for developers',
+      body: 'A new API setting. Higher gives a faster back-and-forth; lower gives the caller more time to pause before the model answers.',
+      tone: 'blue',
+    },
+  ]}
+/>
+
+OpenAI is also plain about what the video cannot do yet. Its post says GPT-Live-1.2 may miss quick movements, misread small text, or say a step was completed when it was skipped. For anything where a wrong "done" matters (a repair, a medicine label, a form), check with your own eyes.
+
+## Is GPT-Live-1.2 in the API, and what does it cost?
+
+**It is in the API, with video, per OpenAI's launch post. The price for GPT-Live-1.2 was not on OpenAI's pricing page in the copy we read on 18 December, so we do not print one.** What that page does show:
+
+- **GPT-Live-1.1:** \$0.05 per active minute and \$0.02 per standby minute, billed by the second. Standby applies to WebRTC sessions while inference is paused, per OpenAI's [GPT-Live-1 model page](https://developers.openai.com/api/docs/models/gpt-live-1). The backend model that does the reasoning, and any tools, are billed separately.
+- **GPT-Live-1** (the first version) is deprecated and shuts down on 1 June 2027, with GPT-Live-1.1 named as the replacement on OpenAI's deprecations page (our copy was from 05:10 UTC on 18 Dec, before the launch, so it does not mention 1.2).
+- **No video rate for GPT-Live.** The page had no per-minute price for a session with video.
+- **No model ID.** The launch post names the model GPT-Live-1.2 and gives no API model string, and it does not say whether Quip is in the API.
+
+Until OpenAI lists 1.2, the table below is the fair comparison: the per-minute list price of each voice model that publishes one.
+
+<Figure
+  label="List price per minute of a voice session · lower is better"
+  title="GPT-Live sits in the middle: 2.5 times Muse, just over half of Gemini Live Duplex 1"
+  source={[
+    {
+      label: 'OpenAI API pricing (GPT-Live-1.1)',
+      url: 'https://developers.openai.com/api/docs/pricing',
+    },
+    {
+      label: 'Our voice-to-voice ranking, which records each vendor page and read date',
+      url: 'https://www.autointerviewai.com/blog/best-voice-to-voice-ai-models-2026',
+    },
+  ]}
+  updated="OpenAI and Meta read 18 Dec 2026; Google and xAI 17 Dec; Fish Audio 15 Dec; Phonic 3–7 Dec"
+  note="Model list price only: no phone line, platform fee or backend reasoning tokens. GPT-Live-1.1 is the active rate; GPT-Live-1.2 has no listed price yet. Gemini Live 1 = $0.005 audio in + $0.018 audio out a minute, both counted for the whole minute, audio only, before any thinking tokens. Fish Audio = $1.20 per session hour. Phonic = Starter plan rate."
+  table={{
+    head: ['Model', 'Vendor', 'List price per minute (USD)'],
+    rows: [
+      ['Muse Realtime Voice', 'Meta', 0.02],
+      ['Realtime1-Mini', 'Fish Audio', 0.02],
+      ['Gemini Live 1', 'Google', 0.023],
+      ['GPT-Live-1.1 (active)', 'OpenAI', 0.05],
+      ['Phonic 1.1 (Starter)', 'Phonic', 0.07],
+      ['Grok Voice 3.0', 'xAI', 0.08],
+      ['Gemini Live Duplex 1', 'Google', 0.09],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'Muse Realtime Voice', value: 0.02 },
+      { label: 'Realtime1-Mini (Fish Audio)', value: 0.02 },
+      { label: 'Gemini Live 1', value: 0.023 },
+      { label: 'GPT-Live-1.1 (active)', value: 0.05, highlight: true },
+      { label: 'Phonic 1.1 (Starter)', value: 0.07 },
+      { label: 'Grok Voice 3.0', value: 0.08 },
+      { label: 'Gemini Live Duplex 1', value: 0.09 },
+    ]}
+  />
+</Figure>
+
+### What does a video call cost on the models that publish a video price?
+
+Only Google lists one today. Our arithmetic, from Google's pricing page as read on 17 December:
+
+| A 5-minute call                   | Gemini Live 1              | Gemini Live Duplex 1  | GPT-Live-1.1        | GPT-Live-1.2 |
+| --------------------------------- | -------------------------- | --------------------- | ------------------- | ------------ |
+| Voice only                        | about \$0.12 (5 × \$0.023) | \$0.45 (5 × \$0.09)   | \$0.25 (5 × \$0.05) | not listed   |
+| Voice + video at 1 frame a second | about \$0.19 (5 × \$0.038) | \$0.525 (5 × \$0.105) | no video            | not listed   |
+
+Google's video add-on is about \$0.015 a minute on both of its models. If OpenAI prices video the same way, a GPT-Live-1.2 video minute would land somewhere above \$0.05; that is a guess to plan with, not a price.
+
+<Insight title="On day one, a buyer still needs three facts">
+  OpenAI's launch post covers the model, the voices and five customer stories. The pages we could
+  read on launch day did not yet show a price for 1.2, a video rate or an outside score. A consumer
+  can use it tonight. A team budgeting 40,000 call minutes a month should check the pricing page and
+  the leaderboard again before deciding.
+</Insight>
+
+## How good is GPT-Live-1.2? What we can and cannot say
+
+OpenAI's post says GPT-Live-1.2 scored higher than or level with every other model it evaluated on 4 of 5 video benchmarks, and higher than every other model on 4 of 5 voice benchmarks. The benchmarks it names include ProactiveVideoQA, Charades, RepCount-A and AV-SpeakerBench for video, and the Artificial Analysis speech-to-speech tests, τ-bench (including τ-Entity) and Full-Duplex-Bench for voice. Its notes say competitor video scores come from those vendors' own posts or papers, except Gemini Live Duplex 1, which OpenAI ran itself through Google's API.
+
+The tables behind those claims did not load as text for us, so we print one figure only, from OpenAI's notes: GPT-Live-1.2 scores 50.6% on the WEB+EGO part of ProactiveVideoQA, quoted there because Google reported Gemini 4 Live on that part only. Treat every number in that post as vendor-reported until an outside lab repeats it.
+
+OpenAI also quotes early customers, each from the customer's own tests:
+
+- **Fin:** voice hallucinations down by an order of magnitude and answers about 20% more reliable than on GPT-Live-1.1 (Alihan Zihna, Staff ML Scientist).
+- **HubSpot:** the model handed 79 of 80 spoken CRM requests to its Breeze agent (Mehmet Aydar, Software Engineer).
+- **Sable:** its AI employee, Aidan, got the timing of live browser actions right 94% of the time in early tests (Bridget Ma).
+- **noon:** faster, with cleaner handling of interruptions and corrections, and better accuracy with Arabic numbers across dialects (Maneeha Ejaz, Lead PM).
+- **Be My Eyes:** testing live video for people who are blind or have low vision (Mike Buckley, CEO).
+
+The independent picture is one version behind. This is the leaderboard GPT-Live-1.2 has to climb:
+
+<Figure
+  label="Artificial Analysis Speech to Speech Index · higher is better"
+  title="OpenAI's last scored model, GPT-Live-1, is 7 points behind Google's leader"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Read 18 Dec 2026 (page copy from 17 Dec, 23:14 UTC; no GPT-Live-1.2 or 1.1 row)"
+  note="Whole numbers as the leaderboard shows them, at the setting it tested. GPT-Live-1.2 is not drawn because it had no row."
+  table={{
+    head: ['Model', 'Vendor', 'Index'],
+    rows: [
+      ['Gemini Live Duplex 1 (Medium)', 'Google', 91],
+      ['Gemini Live 1 (High)', 'Google', 90],
+      ['Phonic 1.1 (High)', 'Phonic', 90],
+      ['Muse Realtime Voice', 'Meta', 87],
+      ['Grok Voice 3.0', 'xAI', 86],
+      ['Realtime1-Mini', 'Fish Audio', 85],
+      ['GPT-Live-1 (Astra, medium)', 'OpenAI', 84],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    emphasis
+    format={{ decimals: 0 }}
+    rows={[
+      { label: 'Gemini Live Duplex 1', value: 91 },
+      { label: 'Gemini Live 1', value: 90 },
+      { label: 'Phonic 1.1 (High)', value: 90 },
+      { label: 'Muse Realtime Voice', value: 87 },
+      { label: 'Grok Voice 3.0', value: 86 },
+      { label: 'Realtime1-Mini (Fish Audio)', value: 85 },
+      { label: 'GPT-Live-1 (Astra)', value: 84, highlight: true },
+    ]}
+  />
+</Figure>
+
+On the same leaderboard GPT-Live-1 (Astra, medium) takes 1.34 s to start speaking against 0.55 s for Gemini Live 1, and completes 89.6% of tasks against 95.8%. Those are the two gaps to watch when the 1.2 row appears.
+
+## GPT-Live-1.2 vs GPT-Live-1.1 vs Google's two models
+
+<CompareTable
+  corner="Feature"
+  label="GPT-Live-1.2 against its predecessor and Google's December models"
+  caption="OpenAI: launch post and pricing page, read 18 Dec 2026. Google: launch post and pricing page, read 17 Dec 2026, as recorded in our Gemini Live 1 review. Index: Artificial Analysis. 'Not listed' means the vendor page we read did not show it."
+  columns={[
+    { name: 'GPT-Live-1.2', sub: 'OpenAI · 18 Dec' },
+    { name: 'GPT-Live-1.1', sub: 'OpenAI' },
+    { name: 'Gemini Live Duplex 1', sub: 'Google · v1beta' },
+    { name: 'Gemini Live 1', sub: 'Google · GA' },
+  ]}
+  rows={[
+    {
+      label: 'Listens and speaks at once',
+      cells: ['Yes', 'Yes', 'Yes', 'No (Duplex 1 is Google’s full-duplex model)'],
+    },
+    {
+      label: 'Live video in',
+      cells: [{ v: 'Yes, in the same stream', best: true }, 'No', 'Yes', 'Yes'],
+    },
+    {
+      label: 'Price per minute, voice',
+      cells: [
+        'Not listed',
+        '$0.05 active, $0.02 standby',
+        '$0.09',
+        { v: 'about $0.023', best: true },
+      ],
+    },
+    {
+      label: 'Price per minute, with video',
+      cells: ['Not listed', 'No video', '$0.105', { v: 'about $0.038', best: true }],
+    },
+    {
+      label: 'Hard reasoning',
+      cells: [
+        'Handed to a backend agent',
+        'Handed to a backend agent',
+        'Reasoning tokens, billed extra',
+        'Thinking levels, off by default',
+      ],
+    },
+    {
+      label: 'Independent Index',
+      cells: ['No row yet', 'No row', { v: '91', best: true }, '90'],
+    },
+  ]}
+/>
+
+<QuickCheck
+  q="You run a phone support agent on GPT-Live-1.1 and your manager asks whether to switch to GPT-Live-1.2 this week. What is the sound answer on 18 December?"
+  options={[
+    'Switch tonight: OpenAI says it wins 4 of 5 voice benchmarks',
+    'Test it on your own recorded calls now, and decide once OpenAI lists the price and an independent score appears',
+    'Skip it: a phone agent cannot use a model with video',
+  ]}
+  answer={1}
+  why="A phone line does not need video, but 1.2 also claims better hearing in noise and better instruction following, which a support line does need. Those claims are OpenAI's own, the 1.2 price was not on the pricing page we read, and Artificial Analysis had no 1.2 row. So test now on your calls and switch when the price and an outside score are in."
+/>
+
+## The top 5 voice-to-voice models, ranked (December 18, 2026)
+
+Ranked by the Artificial Analysis Speech to Speech Index. One model per vendor, at its best-scoring setting, and only models that have an Index score and a public API. GPT-Live-1.2 is not placed because it has no score yet; OpenAI's scored model, GPT-Live-1 (84), sits just outside at sixth.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models, 18 December 2026"
+  caption="Index, task success and first audio: Artificial Analysis (page copy from 17 Dec 2026, 23:14 UTC). Prices: Meta's model page read 18 Dec; Google's and xAI's pricing pages 17 Dec; Phonic 3–7 Dec; Fish Audio 15 Dec 2026, as recorded in our voice-to-voice ranking."
+  columns={[
+    { name: 'Index' },
+    { name: 'Task success', sub: 'AA arena' },
+    { name: 'First audio' },
+    { name: 'Price' },
+  ]}
+  rows={[
+    {
+      label: '1. Gemini Live Duplex 1',
+      sub: 'Google · v1beta, English first, video',
+      cells: [
+        { v: '91', best: true },
+        '94.7%',
+        { v: '0.58 s', best: true },
+        '$0.09/min + reasoning tokens',
+      ],
+    },
+    {
+      label: '2. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: ['90', '93.2%', '0.80 s', '$0.07/min (Starter)'],
+    },
+    {
+      label: '3. Muse Realtime Voice',
+      sub: 'Meta · Hindi among 11 languages',
+      cells: ['87', '82.7%', '0.88 s', '$0.02/min + reasoning'],
+    },
+    {
+      label: '4. Grok Voice 3.0',
+      sub: 'xAI',
+      cells: ['86', { v: '94.8%', best: true }, '0.81 s', '$0.08/min'],
+    },
+    {
+      label: '5. Realtime1-Mini',
+      sub: 'Fish Audio · open weights',
+      cells: ['85', '82.6%', '1.45 s', { v: '$1.20/hour ($0.02/min)', best: true }],
+    },
+  ]}
+/>
+
+Gemini Live 1 (90, 95.8% task success, 0.55 s, about \$0.023 a minute) sits outside the one-per-vendor table only because Duplex 1 is Google's top score. The full list, with every model's notes, is in our [best voice-to-voice AI models ranking](/blog/best-voice-to-voice-ai-models-2026).
+
+## Who should use GPT-Live-1.2?
+
+<LessonCards
+  label="Pick by what you are building"
+  numbered
+  cards={[
+    {
+      tag: 'Use it now',
+      title: 'ChatGPT users who want a second pair of eyes',
+      body: 'On a paid plan, live video and screen sharing work today on iOS and Android: cooking, assembly, a confusing settings screen, a menu in another language.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Build with it',
+      title: 'Apps where seeing is the product',
+      body: 'Visual assistance, field service, guided setup, tutoring on a shared screen. Video is in the API, and Be My Eyes is already testing it.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Test first',
+      title: 'Phone agents already on GPT-Live-1.1',
+      body: 'The gains OpenAI claims in noise handling and instruction following matter on calls. Run your recorded calls through 1.2 before you change production.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Look elsewhere',
+      title: 'High-volume calls on a tight budget',
+      body: 'Gemini Live 1 lists at about $0.023 a minute for audio, and scores 95.8% on task success at its High setting, where thinking tokens add cost. Muse is $0.02. GPT-Live-1.1 is $0.05 before backend tokens.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+For sales and support calls in India: OpenAI's new voices include Indian English, and its post names no new Hindi voice. Meta lists Hindi among Muse's 11 recommended languages, and Google says Gemini Live 1 supports 70+ languages without publishing the list. Test Hindi and Hinglish calls yourself on each before you choose; our guide to [STT models for Indian accents and Hinglish](/blog/best-stt-models-indian-accents-hinglish-2026) shows what to listen for.
+
+## How to test GPT-Live-1.2 before you switch
+
+<Flow
+  label="A five-step test for a voice agent team"
+  steps={[
+    {
+      title: 'Pick 30 real calls',
+      body: 'Ten easy, ten with noise or two speakers, ten where your current agent failed. Keep the recordings and the correct outcome for each.',
+    },
+    {
+      title: 'Replay them on 1.1 and 1.2',
+      body: 'Same prompt, same tools, same backend model. Change only the voice model, so any difference comes from it.',
+    },
+    {
+      title: 'Score three things',
+      body: 'Was the task finished, how long was the silence before the first word, and did the agent say anything untrue.',
+    },
+    {
+      title: 'Tune speech_eagerness',
+      body: 'Lower it for callers who pause to think, such as older customers or people reading out numbers. Raise it for quick exchanges.',
+    },
+    {
+      title: 'Price it when the page updates',
+      body: 'Multiply your monthly minutes by the 1.2 rate once OpenAI lists it, add backend tokens, and compare with Gemini Live 1 at about $0.023 a minute.',
+    },
+  ]}
+/>
+
+Our [voice agent testing guide](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026) has the full scoring sheet.
+
+## Five voice launches in five days
+
+GPT-Live-1.2 is the fifth voice release from a large lab in one week:
+
+- **14 Dec:** OpenAI announced Skydive, which lets ChatGPT users direct computer tasks by voice in the macOS app ([PYMNTS](https://www.pymnts.com/news/artificial-intelligence/2026/openai-launches-skydive-let-users-direct-chatgpt-voice-real-time/)).
+- **16 Dec:** Google released Gemini Live 1 and Gemini Live Duplex 1 ([our review](/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026)).
+- **17 Dec:** Meta opened Muse Realtime Voice to developers at \$0.02 a minute ([our review](/blog/meta-muse-realtime-voice-review-price-vs-gemini-live-1-gpt-live-2026)).
+- **17 Dec:** Anthropic expanded Claude's voice mode to act on spoken requests, as reported by [Emergent](https://emergent.sh/news/claude-voice-mode-triggers-tasks-drafts-emails); we have not read Anthropic's own page.
+- **18 Dec:** OpenAI released GPT-Live-1.2.
+
+The pattern across all five: the voice model stays in the conversation while a second model or agent does the slow work. What differs is price, how well tasks get finished, and now whether the model can see.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. The models underneath are managed for you, so when a new one such as GPT-Live-1.2 arrives, testing it against your calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is GPT-Live-1.2?</summary>
+
+OpenAI's full-duplex voice model with live video, released on 18 Dec 2026. It listens, speaks and sees at the same time, so you can show it something through your phone camera or share your screen during a voice chat. It is the default voice in ChatGPT on Plus, Pro, Business and Enterprise, and is available in the OpenAI API.
+
+</details>
+
+<details>
+<summary>What is GPT-Live-1.2 Quip?</summary>
+
+The smaller version, and the default voice for ChatGPT Free and Go users. OpenAI says it is more intelligent than GPT-Live-1.1 and hears and follows instructions better. Live video and screen sharing are listed for the paid plans, not for Quip.
+
+</details>
+
+<details>
+<summary>How much does GPT-Live-1.2 cost in the API?</summary>
+
+OpenAI's pricing page, in the copy we read on 18 Dec 2026, did not list GPT-Live-1.2. GPT-Live-1.1 is \$0.05 per active minute and \$0.02 per standby minute, billed by the second, with the backend model and tools billed separately. We will add the 1.2 rate when OpenAI lists it.
+
+</details>
+
+<details>
+<summary>How do I turn on live video in ChatGPT voice?</summary>
+
+Start a voice chat, then tap the video icon at the top right. To share your screen, open the + menu during the voice chat and choose "Share screen". Both need a Plus, Pro, Business or Enterprise plan and the iOS or Android app.
+
+</details>
+
+<details>
+<summary>Is GPT-Live-1.2 better than Gemini Live Duplex 1?</summary>
+
+OpenAI says GPT-Live-1.2 beat or matched every model it tested on 4 of 5 video benchmarks; it ran Duplex 1 itself for those tests. The Artificial Analysis copy we read (17 Dec) had no GPT-Live-1.2 score. On the Artificial Analysis index Duplex 1 leads at 91 and OpenAI's last scored model, GPT-Live-1, is at 84.
+
+</details>
+
+<details>
+<summary>Does GPT-Live-1.2 have Indian or Hindi voices?</summary>
+
+The 15 new ChatGPT voices include Indian English, and the 10 new API voices cover Indian English, Turkish, Mandarin, Spanish, Korean and Egyptian Arabic. OpenAI's launch post names no new Hindi voice. If you need Hindi or Hinglish calls, test them yourself before you commit.
+
+</details>
+
+<details>
+<summary>What happens to GPT-Live-1 and GPT-Live-1.1?</summary>
+
+GPT-Live-1 is deprecated and shuts down on 1 June 2027; OpenAI's deprecations page, as we read it, names GPT-Live-1.1 as the replacement. No shutdown date is listed for GPT-Live-1.1.
+
+</details>
