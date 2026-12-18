@@ -24,9 +24,9 @@ const productAnalyst: RoleHub = {
   slug: 'product-analyst',
   roleName: 'Product Analyst',
   shortName: 'Product Analyst',
-  metaTitle: 'Product Analyst Interview Questions 2026: 21 Real, With Answers',
+  metaTitle: 'Product Analyst Interview Questions 2026: 21 Real Ones',
   metaDescription:
-    'Product analyst interview prep: 21 questions candidates reported at Google, District, NoBroker, magicpin and InCred, with answers, the rounds and pay at 17 Indian companies.',
+    'Product analyst interview prep: 21 questions candidates reported at Google, District, NoBroker and InCred, with answers, rounds and pay at 17 companies.',
   keywords: [
     'product analyst interview questions',
     'product analyst interview questions and answers',

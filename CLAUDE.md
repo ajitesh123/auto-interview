@@ -79,10 +79,12 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   are built on top of that, in the day run: CV pages, salary pages, role hubs and role sub-pages.
   Never a noun-swap clone.
 - Roles still missing a hub, in build order (Rahul, Dec 10: "very common roles... software
-  engineering"). Done: software-engineer, data-scientist, business-analyst, product-analyst (Dec 18).
-  Next: sales (SDR / account executive), marketing-manager, financial-analyst, customer-success,
+  engineering"). Done: software-engineer, data-scientist, business-analyst, product-analyst, sales (/sales, Dec 18).
+  Next: marketing-manager, financial-analyst, customer-success,
   ui-ux-designer, project-manager, hr-recruiter, devops-engineer. Levels.fyi shows a Human Verification
   wall since Dec 18: don't bypass it; use AmbitionBox (base pay, label n and date) and BLS instead.
+  From the cloud AmbitionBox shows salary ranges only (averages are locked): show ranges with the page's own
+  date, and re-read averages in the browser pane before building a salary sub-page.
   One new hub at a time, full depth, then its kit.
 
 ## Country pages (Rahul, Dec 10 2026: "tap almost all the markets")

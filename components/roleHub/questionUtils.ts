@@ -2,7 +2,10 @@
 
 /** "Why us? (Asked at Stupa, per Glassdoor)" -> { text: "Why us?", askedAt: "Stupa", via: "Glassdoor" } */
 export function splitAsked(q: string) {
-  const m = q.match(/\s*\(Asked at ([^,)]+),\s*per ([^)]+)\)\s*$/)
+  // Also matches "(Asked at Google, Product Analyst, per Glassdoor)" and "(Final round at X, SDR, per Y)"
+  const m = q.match(
+    /\s*\((?:Asked|Final round|Interview stage) at ([^,)]+)(?:,[^)]*?)?,\s*per ([^)]+)\)\s*$/
+  )
   if (!m) return { text: q }
   return { text: q.slice(0, m.index).trim(), askedAt: m[1].trim(), via: m[2].trim() }
 }
@@ -55,7 +58,7 @@ export function isReported(q: { q: string; source?: { label: string } }) {
 }
 
 const PLATFORMS =
-  /^(glassdoor|ambitionbox|leetcode|reddit|blind|quora|linkedin|medium|youtube|indeed|igotanoffer|exponent|prepfully)\b/i
+  /^(glassdoor|ambitionbox|naukri|geeksforgeeks|leetcode|reddit|blind|quora|linkedin|medium|youtube|indeed|igotanoffer|exponent|prepfully)\b/i
 
 /** The firm a reported question was asked at, or undefined when only the platform is known. */
 export function askedFirm(q: { q: string; source?: { label: string }; official?: boolean }) {

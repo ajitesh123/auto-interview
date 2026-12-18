@@ -25,9 +25,9 @@ const dataScientist: RoleHub = {
   slug: 'data-scientist',
   roleName: 'Data Scientist',
   shortName: 'Data Scientist',
-  metaTitle: 'Data Scientist Interview Questions 2026: 41 Real, With Answers',
+  metaTitle: 'Data Scientist Interview Questions 2026: 41 Real Ones',
   metaDescription:
-    'Data scientist interview prep: 41 questions candidates reported at Amazon, Flipkart, Swiggy, Meesho, Microsoft and American Express, with answers, the rounds and India pay by company.',
+    'Data scientist interview prep: 41 questions candidates reported at Amazon, Flipkart, Swiggy, Meesho and Microsoft, with answers, rounds and India pay.',
   keywords: [
     'data scientist interview questions',
     'data science interview questions',

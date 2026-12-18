@@ -15,7 +15,7 @@ import {
 const URL = 'https://www.autointerviewai.com/cold-call-practice'
 const TITLE = 'Cold Call Practice: Free Objection Handling Drill'
 const DESC =
-  'Practise four common cold call objections (competitor, "send me an email", budget freeze, "not interested"). Type or speak your reply and get a rule-based check. Free, no sign-up.'
+  'Practise four cold call objections: competitor, "send me an email", budget freeze, "not interested". Type or speak your reply and get a check. Free.'
 const TTAI =
   'https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=tool&utm_campaign=cold-call-practice'
 

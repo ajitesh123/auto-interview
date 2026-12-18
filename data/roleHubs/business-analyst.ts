@@ -24,9 +24,9 @@ const businessAnalyst: RoleHub = {
   slug: 'business-analyst',
   roleName: 'Business Analyst',
   shortName: 'Business Analyst',
-  metaTitle: 'Business Analyst Interview Questions 2026: 34 Real, With Answers',
+  metaTitle: 'Business Analyst Interview Questions 2026: 34 Real Ones',
   metaDescription:
-    'Business analyst interview prep: 34 questions candidates reported at Flipkart, Amazon, Deloitte, Accenture, KPMG and ZS, with answers, the rounds and India pay by company.',
+    'Business analyst interview prep: 34 questions candidates reported at Flipkart, Amazon, Deloitte, Accenture and ZS, with answers, rounds and India pay.',
   keywords: [
     'business analyst interview questions',
     'business analyst interview questions and answers',

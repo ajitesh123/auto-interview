@@ -774,7 +774,11 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                     updated={hub.hiring.asOf}
                     note={`How we counted: ${hub.hiring.method}`}
                     table={{
-                      head: ['Employer', 'Type', hub.hiring.countLabel ?? 'New hires'],
+                      head: [
+                        hub.hiring.segments ? 'Group' : 'Employer',
+                        'Type',
+                        hub.hiring.countLabel ?? 'New hires',
+                      ],
                       rows: hub.hiring.companies.map((c) => [c.name, c.segment, c.count]),
                     }}
                     className="!my-0"
@@ -783,6 +787,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                       rows={hub.hiring.companies.map((c) => ({
                         label: c.name,
                         value: c.count,
+                        display: c.count.toLocaleString('en-US'),
                         note: c.segment,
                       }))}
                     />
