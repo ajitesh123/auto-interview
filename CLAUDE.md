@@ -79,10 +79,11 @@ These are Rahul's standing decisions (Dec 2026). They apply to every run, includ
   are built on top of that, in the day run: CV pages, salary pages, role hubs and role sub-pages.
   Never a noun-swap clone.
 - Roles still missing a hub, in build order (Rahul, Dec 10: "very common roles... software
-  engineering"): software-engineer, data-scientist, business-analyst, product-analyst (research in
-  docs/research/2026-12-07-product-analyst-hub.md), sales (SDR / account executive),
-  marketing-manager, financial-analyst, customer-success, ui-ux-designer, project-manager,
-  hr-recruiter, devops-engineer. One new hub at a time, full depth, then its kit.
+  engineering"). Done: software-engineer, data-scientist, business-analyst, product-analyst (Dec 18).
+  Next: sales (SDR / account executive), marketing-manager, financial-analyst, customer-success,
+  ui-ux-designer, project-manager, hr-recruiter, devops-engineer. Levels.fyi shows a Human Verification
+  wall since Dec 18: don't bypass it; use AmbitionBox (base pay, label n and date) and BLS instead.
+  One new hub at a time, full depth, then its kit.
 
 ## Country pages (Rahul, Dec 10 2026: "tap almost all the markets")
 
