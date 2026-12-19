@@ -5,6 +5,8 @@ import type { RoleHub } from '@/data/roleHubs/types'
 import type { RoleInterviewTips, TipRound } from '@/data/roleInterviewTips/types'
 import { tipStats, fillTips, roundLabel, interviewTipsPath } from '@/data/roleInterviewTips'
 import KitStrip from '@/components/roleKits/KitStrip'
+import { ROLE_KITS } from '@/data/roleKits'
+import { ROLE_SALARIES } from '@/data/roleSalary'
 import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import { ArrowRightIcon } from '@/components/roleHub/icons'
 import { Figure, BarList, CompareTable, StatRow, Flow, Insight } from '@/components/viz'
@@ -119,7 +121,7 @@ function RoundCard({
       <header>
         <div className={`${kicker} text-fg-3`}>
           Card {n} of {total} · {r.minutes}
-          {inLoops > 0 ? ` · in ${inLoops} of ${nFull} mapped loops` : ''}
+          {inLoops > 0 ? ` · in ${inLoops} of ${nFull} complete loops` : ''}
         </div>
         <h3 id={`r-${r.id}-t`} className="mt-2 text-h3 font-semibold text-fg">
           {r.name}
@@ -142,7 +144,7 @@ function RoundCard({
       </div>
 
       <div className="mt-6 rounded-xl bg-muted/60 p-4 md:p-5">
-        <div className={`${kicker} text-fg-3`}>The first 20 seconds · our example</div>
+        <div className={`${kicker} text-fg-3`}>The opening · our example</div>
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <div className="rounded-lg border border-border bg-surface p-4">
             <div className="text-caption font-semibold text-danger">Weak</div>
@@ -326,7 +328,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
 
           <Figure
             label={`Round types · ${st.nFull} complete loops · ${st.nCompanies} companies`}
-            title={`${tops.map((x) => x.label).join(' and ')} show${tops.length === 1 ? 's' : ''} up in ${top.loops === st.nFull ? 'all' : top.loops + ' of'} ${st.nFull} complete loops; prepare ${tops.length === 1 ? 'it' : 'them'} first`}
+            title={`${tops.map((x) => x.label).join(' and ')} show${tops.length === 1 ? 's' : ''} up in ${top.loops === st.nFull ? 'all' : top.loops + ' of'} ${st.nFull} complete loops${t.copy.chartTail ?? `; prepare ${tops.length === 1 ? 'it' : 'them'} first`}`}
             sub="How many of the complete loops we mapped include each round type. Partial loops (a company page, or a review that lists only the first round) are not counted."
             source={[
               {
@@ -460,7 +462,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
                 </thead>
                 <tbody className="divide-y divide-border">
                   {t.loops.map((l) => (
-                    <tr key={l.src.url + l.level} className="align-top">
+                    <tr key={l.src.url + l.level + l.when} className="align-top">
                       <th
                         scope="row"
                         className="sticky left-0 bg-surface px-4 py-3 font-medium text-fg"
@@ -592,14 +594,23 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
                   href: `/${hub.slug}#questions`,
                   label: `${hub.shortName} interview questions with model answers`,
                 },
-                {
-                  href: `/${hub.slug}/resume`,
-                  label: `${hub.shortName} resume (CV) + Word template`,
-                },
-                {
-                  href: `/${hub.slug}/salary`,
-                  label: `${hub.shortName} salary, by level and city`,
-                },
+                ...(ROLE_KITS[hub.slug]
+                  ? [
+                      {
+                        href: `/${hub.slug}/resume`,
+                        label: `${hub.shortName} resume (CV) + Word template`,
+                      },
+                    ]
+                  : []),
+                ...(ROLE_SALARIES[hub.slug]
+                  ? [
+                      {
+                        href: `/${hub.slug}/salary`,
+                        label: `${hub.shortName} salary, by level and city`,
+                      },
+                    ]
+                  : []),
+                ...(t.copy.altLinks ?? []),
               ].map((l) => (
                 <Link
                   key={l.href}

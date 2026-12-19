@@ -81,6 +81,10 @@ export interface TipsCopy {
   officialLabel: string
   /** Stat sub-line wording for official loops, e.g. 'from company prep pages'. */
   officialSub: string
+  /** Used in the closing links when the role has no /resume or /salary sub-page yet. */
+  altLinks?: { href: string; label: string }[]
+  /** Replaces the chart title's default ending ('; prepare it first'). */
+  chartTail?: string
 }
 
 export interface RoleInterviewTips {

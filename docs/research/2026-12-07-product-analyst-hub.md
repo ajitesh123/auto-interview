@@ -1,6 +1,6 @@
 # QUEUED: /product-analyst hub (next role by demand)
 
-Status: QUEUED (day run). Deferred on Dec 7 2026 because the sources reachable that run were too thin for a hub.
+Status: DONE (hub shipped 18 Dec 2026 at /product-analyst). Was: QUEUED (day run). Deferred on Dec 7 2026 because the sources reachable that run were too thin for a hub.
 
 What was found on Dec 7 (cloud run, WebFetch only; the browser pane was not available):
 

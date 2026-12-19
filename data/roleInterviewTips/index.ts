@@ -2,12 +2,14 @@ import type { RoleInterviewTips, RoundType } from './types'
 import PRODUCT_MANAGER_TIPS from './product-manager'
 import FOUNDERS_OFFICE_TIPS from './founders-office'
 import DATA_ANALYST_TIPS from './data-analyst'
+import SALES_TIPS from './sales'
 
 /** Interview tips pages, keyed by role hub slug. Route: /<slug>/interview-tips */
 export const ROLE_INTERVIEW_TIPS: Record<string, RoleInterviewTips> = {
   'product-manager': PRODUCT_MANAGER_TIPS,
   'founders-office': FOUNDERS_OFFICE_TIPS,
   'data-analyst': DATA_ANALYST_TIPS,
+  sales: SALES_TIPS,
 }
 
 export const interviewTipsPath = (slug: string) => `/${slug}/interview-tips`

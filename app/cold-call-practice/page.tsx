@@ -107,6 +107,10 @@ export default function ColdCallPracticePage() {
 
   const related = [
     {
+      href: '/sales/interview-tips',
+      t: 'Sales interview tips: the mock cold call round and eight more',
+    },
+    {
       href: '/blog/ai-roleplay-objection-handling-scripts-scenarios-results-2026',
       t: 'Objection handling: 20 answers and a free checker',
     },

@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-19',
+    kind: 'guide',
+    for: 'jobs',
+    title: 'Sales interview tips, round by round',
+    href: '/sales/interview-tips',
+    body: 'What each round of an SDR, BDR or account executive interview scores: recruiter screen, hiring manager, mock cold call, email or video task, presentation, panel and the final round. Do and avoid, a weak and a strong opening, and a checklist for each, from 19 interview loops at Salesforce, HubSpot, Gong, Oracle, Freshworks, LeadSquared, BYJU’S and Gartner.',
+  },
+  {
     date: '2026-12-18',
     kind: 'role',
     for: 'jobs',

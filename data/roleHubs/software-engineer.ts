@@ -23,9 +23,9 @@ const softwareEngineer: RoleHub = {
   slug: 'software-engineer',
   roleName: 'Software Engineer',
   shortName: 'Software Engineer',
-  metaTitle: 'Software Engineer Interview Questions 2026: 40 Real, With Answers',
+  metaTitle: 'Software Engineer Interview Questions 2026: 40 With Answers',
   metaDescription:
-    'SDE interview prep: 40 questions candidates reported at Amazon, Google, Microsoft, Flipkart, Goldman Sachs and TCS, with answers, the rounds and India pay by company.',
+    'SDE interview prep: 40 questions candidates reported at Amazon, Google, Microsoft, Flipkart, Goldman Sachs and TCS, with answers, rounds and India pay.',
   keywords: [
     'software engineer interview questions',
     'software engineer interview questions for freshers',
