@@ -20,14 +20,14 @@ As of 18 December 2026, the top voice-to-voice AI model on the Artificial Analys
 
 ## December 2026 ranking: the top 5 voice-to-voice models
 
-_Updated 18 Dec 2026 after OpenAI released GPT-Live-1.2 (note added; not ranked until it has a score) and after Meta opened Muse Realtime Voice to developers (Index, task success, first audio and cost re-read that day); 17 Dec 2026 after Google launched Gemini Live 1 and Gemini Live Duplex 1 (Index, task success and first audio re-read that day); Fish Audio Realtime1-Mini added 15 Dec 2026. The model sections further down were written in August 2026 and describe older models; this table is the current ranking._
+_Updated 19 Dec 2026: table redrawn after GPT-Live-1.2 received a score and a price and Thinking Machines' Inkling Interaction (17 Dec) appeared on the leaderboard. Earlier updates: 18 Dec (Meta Muse Realtime Voice), 17 Dec (Gemini Live 1 and Gemini Live Duplex 1), 15 Dec (Fish Audio Realtime1-Mini). The model sections further down were written in August 2026 and describe older models; this table is the current ranking._
 
-**Ranked by the [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech) Speech-to-Speech Index (read 18 Dec 2026), the top 5 voice-to-voice models are Gemini Live Duplex 1, Phonic 1.1, Muse Realtime Voice, Grok Voice 3.0 and Fish Audio Realtime1-Mini.** GPT-Live-1 (84) left the table on 18 Dec when Muse entered at 87. Gemini 4 Live (87) left the table on 17 Dec because Google now has two higher-scoring models. Rule: one model per vendor, its best-scoring setting, only models with an Index score on Artificial Analysis and a public API or public preview. Artificial Analysis shows no agent-task (τ-Voice 2.0) figure yet for the two new Google models, Muse Realtime Voice or Realtime1-Mini, so treat their scores as provisional. Google's production model, Gemini Live 1, is shown beside Duplex 1 because it is the one most voice agents will run.
+**Ranked by the [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech) Speech-to-Speech Index (page copy from 18 Dec 2026, 23:25 UTC), the top 5 voice-to-voice models are Gemini Live Duplex 1, Phonic 1.1, GPT-Live-1.2, Muse Realtime Voice and Inkling Interaction.** Rule: one model per vendor, its best-scoring setting, only models with an Index score on Artificial Analysis and a public API or public preview. Muse and Inkling Interaction are tied at 87; Muse is placed first because it has a public API and a price, while Inkling Interaction is a US-only preview with no price. Grok Voice 3.0 (86) and Fish Audio Realtime1-Mini (85) leave the table and sit sixth and seventh. Gemini 4 Live (87) is not listed because Google has two higher-scoring models. Artificial Analysis shows no agent-task (τ-Voice 2.0) figure for Duplex 1, GPT-Live-1.2, Muse or Inkling Interaction, so treat their scores as provisional. Google's production model, Gemini Live 1, is shown beside Duplex 1 because it is the one most voice agents will run.
 
 <CompareTable
   corner="Rank"
-  label="Top 5 voice-to-voice models, 18 December 2026"
-  caption="Index, task success and first audio: Artificial Analysis, read 18 Dec 2026 (whole Index numbers as shown there). Muse price: Meta's model page, 18 Dec 2026. Other prices: Google's and xAI's pricing pages read 17 Dec 2026 (Grok Voice 3.0 now lists $0.08 a minute, not the $0.05 we recorded on 3 Dec), Fish 15 Dec, other vendor pages 3–7 Dec 2026. Live 1's price adds audio in ($0.005) and audio out ($0.018) for a full minute each."
+  label="Top 5 voice-to-voice models, 19 December 2026"
+  caption="Index and first audio: Artificial Analysis leaderboard (copy from 18 Dec 2026, 23:25 UTC; whole Index numbers as shown there). Task success: Speech Agent Arena (copy from 19 Dec, 09:47 UTC). Prices: OpenAI's pricing page (copy from 19 Dec); Meta's model page 18 Dec; Google's pricing page 17 Dec; Phonic 3–7 Dec 2026. Live 1's price adds audio in ($0.005) and audio out ($0.018) for a full minute each."
   columns={[
     { name: 'Index' },
     { name: 'Task success', sub: 'AA arena' },
@@ -51,22 +51,26 @@ _Updated 18 Dec 2026 after OpenAI released GPT-Live-1.2 (note added; not ranked 
       cells: ['90', '93.2%', '0.80 s', '$0.07/min (Starter)'],
     },
     {
-      label: '3. Muse Realtime Voice',
+      label: '3. GPT-Live-1.2 (Astra, high)',
+      sub: 'OpenAI · full duplex, video · new 18 Dec',
+      cells: ['88', '91.3%', '1.40 s', '$0.05/min + backend model'],
+    },
+    {
+      label: '4. Muse Realtime Voice',
       sub: 'Meta · new 17 Dec',
-      cells: ['87', '82.7%', '0.88 s', '$0.02/min + reasoning ($1.41/hour on AA)'],
+      cells: ['87', '82.7%', '0.88 s', { v: '$0.02/min + reasoning', best: true }],
     },
     {
-      label: '4. Grok Voice 3.0',
-      sub: 'xAI',
-      cells: ['86', '94.8%', '0.81 s', '$0.08/min ($4.80/hour)'],
-    },
-    {
-      label: '5. Realtime1-Mini',
-      sub: 'Fish Audio · open weights',
-      cells: ['85', '82.6%', '1.45 s', { v: '$1.20/hour ($0.02/min)', best: true }],
+      label: '5. Inkling Interaction',
+      sub: 'Thinking Machines · US preview only · new 17 Dec',
+      cells: ['87', '90.4%', '0.63 s', 'Not published'],
     },
   ]}
 />
+
+**New #5 (added 19 Dec 2026):** Thinking Machines released Inkling Interaction on 17 Dec, a full-duplex voice, video and screen model that can run a task in the background while it talks. It scores 87 on the Index and starts speaking in 0.63 s, but it is a free US-only playground (15 sessions a day, 6 minutes each, testing only) with the API on a waitlist and no price, language list or phone path published. What the lab claims, what is independent and whether to wait: [Inkling Interaction review](/blog/inkling-interaction-review-thinking-machines-vs-gpt-live-1-2-gemini-live-duplex-1-2026).
+
+**Sixth and seventh (19 Dec 2026):** Grok Voice 3.0 (xAI) scores 86 with 94.8% task success and 0.81 s to first audio at \$0.08 a minute. Fish Audio Realtime1-Mini scores 85 with open weights at \$1.20 an hour on Fish's API.
 
 **New #3 (added 18 Dec 2026):** Meta opened Muse Realtime Voice to developers on 17 Dec. It talks while your own agent or a Muse model does the thinking in the background, costs \$0.02 a minute, lists Hindi among 11 recommended languages, and scores 87 on the Index. Its task success (82.7%) is well below Gemini Live 1's 95.8%, so test it on your own calls. Price per call, scores and who should use it: [Meta Muse Realtime Voice review](/blog/meta-muse-realtime-voice-review-price-vs-gemini-live-1-gpt-live-2026).
 
@@ -74,7 +78,7 @@ _Updated 18 Dec 2026 after OpenAI released GPT-Live-1.2 (note added; not ranked 
 
 **New open-weight entry (added 15 Dec 2026):** Fish Audio released Realtime1-Mini on 14 Dec, a full-duplex voice agent whose weights are free for companies under \$500k yearly revenue. It scores 84.9 on the Index (85 as the leaderboard shows it) and costs \$1.20 an hour on Fish's API, but starts speaking in 1.45 s and is tested on English calls only. Cost, licence and who should use it: [Fish Audio Realtime1-Mini review](/blog/fish-audio-realtime1-mini-review-open-weight-voice-agent-vs-gemini-4-live-2026).
 
-**GPT-Live-1.2 is now scored and priced (added 19 Dec 2026):** Artificial Analysis gives GPT-Live-1.2 (Astra, high) an Index of 88, with 91.3% task success and 1.40 s to first audio (copy from 18 Dec, 23:25 UTC). OpenAI's pricing page lists it at \$0.05 per active minute, \$0.07 with video and \$0.02 on standby, backend model extra. On a one-per-vendor ranking that places OpenAI third, behind Gemini Live Duplex 1 (91) and Phonic 1.1 (90) and ahead of Muse (87); the table above is as read on 18 Dec and will be redrawn on the next full read. Side by side with Google: [Gemini 4 Live vs GPT-Live-1.2](/blog/gemini-4-live-vs-gpt-live-1-2-price-speed-scores-video-2026).
+**GPT-Live-1.2 is now scored and priced (added 19 Dec 2026):** Artificial Analysis gives GPT-Live-1.2 (Astra, high) an Index of 88, with 91.3% task success and 1.40 s to first audio (copy from 18 Dec, 23:25 UTC). OpenAI's pricing page lists it at \$0.05 per active minute, \$0.07 with video and \$0.02 on standby, backend model extra. On a one-per-vendor ranking that places OpenAI third, behind Gemini Live Duplex 1 (91) and Phonic 1.1 (90) and ahead of Muse (87); the table above was redrawn on 19 Dec with OpenAI in third. Side by side with Google: [Gemini 4 Live vs GPT-Live-1.2](/blog/gemini-4-live-vs-gpt-live-1-2-price-speed-scores-video-2026).
 
 **OpenAI adds video (added 18 Dec 2026):** OpenAI released GPT-Live-1.2 on 18 Dec. It listens, speaks and understands live video or a shared screen at once, is the default voice on paid ChatGPT plans (the smaller GPT-Live-1.2 Quip on Free and Go), and is in the API with 40 voices. It is not ranked above yet: OpenAI's pricing page, as we read it that day, listed only GPT-Live-1.1 (\$0.05 per active minute), and Artificial Analysis had no GPT-Live-1.2 row. What changed, what is still unpublished and price per minute against Google, Meta and xAI: [GPT-Live-1.2 review](/blog/gpt-live-1-2-review-live-video-api-price-vs-gemini-live-duplex-1-2026).
 

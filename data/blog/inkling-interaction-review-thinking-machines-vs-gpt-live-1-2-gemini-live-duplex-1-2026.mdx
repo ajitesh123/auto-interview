@@ -1,0 +1,597 @@
+---
+title: 'Inkling Interaction (Thinking Machines) Review vs GPT-Live-1.2'
+date: '2026-12-19'
+lastmod: '2026-12-19'
+tags:
+  - 'Inkling Interaction'
+  - 'Thinking Machines'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'GPT-Live-1.2'
+  - 'Gemini Live'
+draft: false
+summary: 'Inkling Interaction (Thinking Machines, 17 Dec 2026): Index 87, US-only free preview, no price yet. Scores vs GPT-Live-1.2 and Gemini Live, top 5 ranked.'
+images: []
+authors: ['default']
+keywords: 'inkling interaction, inkling interaction review, thinking machines inkling interaction, inkling interaction vs gpt-live-1.2, inkling interaction vs gemini live, inkling interaction price, inkling interaction pricing, inkling interaction api, inkling interaction playground, inkling interaction benchmark, thinking machines voice model, best voice to voice ai model'
+canonicalUrl: 'https://www.autointerviewai.com/blog/inkling-interaction-review-thinking-machines-vs-gpt-live-1-2-gemini-live-duplex-1-2026'
+layout: 'PostLayout'
+---
+
+**Inkling Interaction is Thinking Machines Lab's real-time voice, video and screen model, released on 17 Dec 2026. It listens, watches and talks at once, and scores 87 on the independent Artificial Analysis Speech to Speech Index: one point behind OpenAI's GPT-Live-1.2 (88) and four behind Google's Gemini Live Duplex 1 (91). You cannot build on it yet. It is a free playground for adults in the United States, limited to 15 sessions a day of 6 minutes each, with the API behind a waitlist and no price published.** If you need a voice agent this quarter, pick from the models you can buy today and put Inkling Interaction on your watch list.
+
+_Published 19 Dec 2026. Sources, with the time of the copy we read: Thinking Machines' [launch post](https://thinkingmachines.ai/news/inkling-interaction/) (19 Dec, 03:34 UTC) and [preview terms](https://thinkingmachines.ai/legal/inkling-interaction-preview-addendum/) (19 Dec, 06:59 UTC); the Artificial Analysis [Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech) (18 Dec, 23:25 UTC) and [Speech Agent Arena](https://artificialanalysis.ai/speech-to-speech/arena) (19 Dec, 09:47 UTC). Rival prices are carried from the vendor pages as dated in our [voice-to-voice ranking](/blog/best-voice-to-voice-ai-models-2026). Numbers from the lab are labelled as the lab's every time. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<LessonCards
+  label="Inkling Interaction in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'One model that hears, sees and speaks at once',
+      body: 'Full duplex across voice, camera and a shared screen. It can start a task in the background and keep talking while the task runs (Thinking Machines, 17 Dec 2026).',
+      tone: 'blue',
+    },
+    {
+      tag: 'Independent score',
+      title: '87, level with Gemini 4 Live and Muse',
+      body: 'Artificial Analysis gives both Inkling Interaction rows an Index of 87. GPT-Live-1.2 has 88, Phonic 1.1 and Gemini Live 1 have 90, Gemini Live Duplex 1 has 91.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Access',
+      title: 'US only, 15 sessions of 6 minutes a day',
+      body: 'A free web playground for people aged 18 or over who are physically in the United States. Testing only: the terms do not allow commercial or production use.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Not published',
+      title: 'Price, languages, phone support',
+      body: 'No price, no list of conversation languages and no mention of telephony in the launch post. The API is a waitlist, with wider release promised “in the coming months”.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<KeyFacts>
+
+- **Released:** 17 Dec 2026 by Thinking Machines Lab, as a limited preview.
+- **What it does:** full-duplex voice, video and screen; real-time tool calls; background tasks that report back into the conversation.
+- **Independent Index:** 87 for Inkling Interaction and 87 for Inkling Interaction (Inkling 2), the version with a larger reasoning model behind it (Artificial Analysis, copy from 18 Dec).
+- **Time to first audio:** 0.63 s standalone and 0.79 s with Inkling 2 on the Artificial Analysis leaderboard. The lab's post quotes 0.55 s.
+- **Blind listener preference:** Elo 1038, rank 10 in the Speech Agent Arena, with 90.4% task success over 680 samples (Artificial Analysis, copy from 19 Dec).
+- **Who can use it:** adults physically in the United States, free, with a verified payment method on file. Up to 15 sessions a day, 6 minutes each.
+- **API:** preview for a small group of design partners; public waitlist.
+- **Price:** not published.
+
+</KeyFacts>
+
+## What is Inkling Interaction?
+
+**Inkling Interaction is a single model that takes in speech, camera video and a shared screen continuously and speaks back continuously, built by Thinking Machines Lab, the AI lab led by Mira Murati.** The lab calls this an interaction model: the timing of a conversation (when to speak, when to wait, when to interrupt) is learned by the model instead of being bolted on by separate turn-detection software.
+
+The launch post describes three behaviours that matter to anyone building an agent:
+
+- **It keeps a loop running.** The model can speak up when something changes on screen, or stay quiet when it is not being addressed.
+- **It forks.** For a task that takes time, the model starts a parallel branch (or hands the work to a larger backend model), keeps talking, and merges the result into the conversation when it arrives.
+- **It calls tools live,** including through MCP. The lab says MCP access will come through the API and not the playground, for security reasons.
+
+The model is part of the lab's Inkling 2 family. The lab states about 410 billion total parameters with about 11.6 billion active. In the playground, the model behind it for longer tasks is Inkling 2 Small at low reasoning effort.
+
+### What changed since the May research preview?
+
+Thinking Machines first showed an interaction model as research in May. According to the launch post, the December model differs in four ways:
+
+- **Half the audio tokens.** The audio rate fell from 20 Hz to 10 Hz, so each 200 ms frame carries 2 audio tokens in and 2 out instead of 4. The lab says this makes the model cheaper to run.
+- **Four times the conversation data.** Full-duplex training data grew to 400 billion tokens.
+- **New training for agents.** Intent awareness, tool calls that run without blocking speech, and forked decoding.
+- **A product around it.** A public playground and an API preview.
+
+## How good is it? The independent numbers
+
+**On the Artificial Analysis Speech to Speech Index, Inkling Interaction scores 87 in both tested versions, which puts it in rows eight and nine of the leaderboard, in a four-way tie at 87 with Gemini 4 Live and Meta's Muse Realtime Voice.** Artificial Analysis shows no agent-task value for it yet, so treat the 87 as provisional. The Index is an equal-weight average of spoken reasoning, agent tasks, blind listener preference and task success, measured by Artificial Analysis and not by the vendor.
+
+<StatRow
+  stats={[
+    { label: 'Index, Inkling Interaction', value: '87', sub: 'GPT-Live-1.2: 88 · Duplex 1: 91' },
+    {
+      label: 'First audio, standalone',
+      value: '0.63 s',
+      sub: 'Artificial Analysis · lab quotes 0.55 s',
+    },
+    { label: 'Arena task success', value: '90.4%', sub: '680 samples · Elo 1038, rank 10' },
+    { label: 'Price', value: 'None yet', sub: 'Free US playground only' },
+  ]}
+/>
+
+<Figure
+  label="Artificial Analysis Speech to Speech Index · higher is better"
+  title="Inkling Interaction lands at 87: one point under GPT-Live-1.2, four under Gemini Live Duplex 1"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Page copy from 18 Dec 2026, 23:25 UTC"
+  note="Whole numbers as the leaderboard shows them, at the setting it tested, in leaderboard order. These are its first ten rows."
+  table={{
+    head: ['Model', 'Vendor', 'Index'],
+    rows: [
+      ['Gemini Live Duplex 1 (Medium)', 'Google', 91],
+      ['Gemini Live 1 (High)', 'Google', 90],
+      ['Phonic 1.1 (High)', 'Phonic', 90],
+      ['Phonic 1 (High)', 'Phonic', 89],
+      ['GPT-Live-1.2 (Astra, high)', 'OpenAI', 88],
+      ['Gemini 4 Live (High)', 'Google', 87],
+      ['Muse Realtime Voice', 'Meta', 87],
+      ['Inkling Interaction (Inkling 2)', 'Thinking Machines', 87],
+      ['Inkling Interaction', 'Thinking Machines', 87],
+      ['Grok Voice 3.0', 'SpaceXAI', 86],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    emphasis
+    format={{ decimals: 0 }}
+    rows={[
+      { label: 'Gemini Live Duplex 1', value: 91 },
+      { label: 'Gemini Live 1', value: 90 },
+      { label: 'Phonic 1.1 (High)', value: 90 },
+      { label: 'Phonic 1 (High)', value: 89 },
+      { label: 'GPT-Live-1.2 (Astra, high)', value: 88 },
+      { label: 'Gemini 4 Live (High)', value: 87 },
+      { label: 'Muse Realtime Voice', value: 87 },
+      { label: 'Inkling Interaction (Inkling 2)', value: 87, highlight: true },
+      { label: 'Inkling Interaction', value: 87, highlight: true },
+      { label: 'Grok Voice 3.0', value: 86 },
+    ]}
+  />
+</Figure>
+
+Two details sit inside that 87.
+
+**Spoken reasoning is near the top.** On Big Bench Audio, Inkling Interaction with Inkling 2 behind it scores 99.1%, and 97.7% standalone. GPT-Live-1.2 scores 97.4% and Gemini Live Duplex 1 98.3% on that leaderboard.
+
+**Listeners preferred the standalone version.** In the Speech Agent Arena, where people talk to two unnamed agents and choose one, standalone Inkling Interaction has an Elo of 1038 (rank 10, 680 samples) and completes the task 90.4% of the time. The version with Inkling 2 behind it has an Elo of 966 (rank 22, 718 samples) and 88.8% task success. For comparison, GPT-Live-1.2 sits at Elo 995 with 91.3% task success, and Gemini Live Duplex 1 leads at 1106 with 94.7%. So the version with the bigger reasoning model scored higher on reasoning and lower with listeners.
+
+The leaderboard row had no agent-task (τ-Voice 2.0) value for either Inkling Interaction version in the copy we read. The lab reports its own; those are in the next section.
+
+## How fast does it answer?
+
+**Artificial Analysis measures 0.63 seconds to first audio for standalone Inkling Interaction and 0.79 seconds with Inkling 2 behind it. That is quicker than GPT-Live-1.2 (1.40 s) and a little slower than Google's Gemini models (0.41 to 0.58 s).** The lab's launch post quotes 0.55 seconds for the standalone model and credits Artificial Analysis for the measurement; the leaderboard copy we read shows 0.63. We print both and chart the leaderboard's figure.
+
+<Figure
+  label="Time to first audio · seconds · lower is better"
+  title="Inkling Interaction starts speaking in about 0.6 s: behind Google, well ahead of GPT-Live-1.2"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Page copy from 18 Dec 2026, 23:25 UTC"
+  note="Measured by Artificial Analysis at the setting it tested. Thinking Machines’ own post quotes 0.55 s for standalone Inkling Interaction. A full-duplex model may also wait on purpose, so first audio is not the whole story."
+  table={{
+    head: ['Model', 'Time to first audio (s)'],
+    rows: [
+      ['Gemini 4 Live (High)', 0.41],
+      ['Gemini Live 1 (High)', 0.55],
+      ['Gemini Live Duplex 1 (Medium)', 0.58],
+      ['Phonic 1 (High)', 0.61],
+      ['Inkling Interaction', 0.63],
+      ['Inkling Interaction (Inkling 2)', 0.79],
+      ['Phonic 1.1 (High)', 0.8],
+      ['Grok Voice 3.0', 0.81],
+      ['Muse Realtime Voice', 0.88],
+      ['GPT-Live-1.2 (Astra, high)', 1.4],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ decimals: 2, suffix: ' s' }}
+    rows={[
+      { label: 'Gemini 4 Live (High)', value: 0.41 },
+      { label: 'Gemini Live 1 (High)', value: 0.55 },
+      { label: 'Gemini Live Duplex 1', value: 0.58 },
+      { label: 'Phonic 1 (High)', value: 0.61 },
+      { label: 'Inkling Interaction', value: 0.63, highlight: true },
+      { label: 'Inkling Interaction (Inkling 2)', value: 0.79, highlight: true },
+      { label: 'Phonic 1.1 (High)', value: 0.8 },
+      { label: 'Grok Voice 3.0', value: 0.81 },
+      { label: 'Muse Realtime Voice', value: 0.88 },
+      { label: 'GPT-Live-1.2 (Astra, high)', value: 1.4 },
+    ]}
+  />
+</Figure>
+
+The lab adds a caution of its own: the model does not always answer that quickly, because it sometimes waits on purpose. That is the point of a full-duplex model. The fair test is whether the pause feels right in your calls, and a stopwatch on one benchmark does not settle it.
+
+## What does Thinking Machines claim?
+
+**The lab's own table puts Inkling Interaction ahead of Gemini 4 Live on live-video tests and, with a reasoning model behind it, ahead of every model it compared on voice agent tasks. These are the lab's numbers, and the rivals in the table were already a generation old within a day.** The table compares against GPT-Live-1 and Gemini 4 Live. Google had released Gemini Live 1 and Live Duplex 1 the day before the launch, and OpenAI released GPT-Live-1.2 the day after.
+
+<CompareTable
+  corner="Lab-reported benchmark"
+  label="Thinking Machines’ own numbers for Inkling Interaction"
+  caption="Source: Thinking Machines’ launch post, 17 Dec 2026 (copy from 19 Dec, 03:34 UTC). Vendor-reported; selected rows and columns of the lab’s table. “With Inkling 2” = an in-house Inkling 2 model at medium reasoning as the backend. * = measured by Thinking Machines itself through the rival’s public API. A dash means not published, or no video input."
+  columns={[
+    { name: 'Inkling Interaction', sub: 'standalone' },
+    { name: 'With Inkling 2', sub: 'backend' },
+    { name: 'GPT-Live-1 + Astra', sub: 'OpenAI' },
+    { name: 'Gemini 4 Live', sub: 'Google' },
+    { name: 'Grok Voice 3', sub: 'SpaceXAI' },
+  ]}
+  rows={[
+    {
+      label: 'Speech to Speech Index',
+      sub: 'Artificial Analysis',
+      cells: ['86.9', { v: '87.4', best: true }, '83.6', '86.6', '85.5'],
+    },
+    {
+      label: 'τ-Voice 2.0',
+      sub: 'voice agent tasks',
+      cells: ['78.9', { v: '88.4', best: true }, '80.4', '79.3', '66.9'],
+    },
+    {
+      label: 'τ-Banking',
+      sub: 'harder agent tasks',
+      cells: ['12.4', { v: '34.0', best: true }, '32.0', '–', '13.4'],
+    },
+    {
+      label: 'Big Bench Audio',
+      sub: 'spoken reasoning',
+      cells: ['97.7', { v: '99.1', best: true }, '90.1', '98.3', '98.5'],
+    },
+    {
+      label: 'QIVD',
+      sub: 'questions about live video',
+      cells: [{ v: '80.9', best: true }, '–', '–', '68.4*', '–'],
+    },
+    {
+      label: 'ProactiveQA',
+      sub: 'speaking up about video',
+      cells: [{ v: '52.3', best: true }, '–', '–', '49.8', '–'],
+    },
+    {
+      label: 'Omni-Interactive',
+      sub: 'video interaction',
+      cells: ['61.2', '–', '–', { v: '62.0', best: true }, '–'],
+    },
+    {
+      label: 'InteractionBench',
+      sub: 'the lab’s interaction test',
+      cells: [{ v: '48.9', best: true }, '–', '–', '31.3*', '–'],
+    },
+  ]}
+/>
+
+Four notes before you quote any of this.
+
+1. **Standalone, it is mid-table on agent tasks.** On τ-Voice 2.0 the standalone model scores 78.9, just under GPT-Live-1 (80.4) and Gemini 4 Live (79.3) in the lab's own table. The headline 88.4 needs the Inkling 2 backend. On the harder τ-Banking set the standalone model scores 12.4, which the lab does not hide.
+2. **OpenAI has moved since.** OpenAI's own figure for GPT-Live-1.2 on τ-Voice 2.0 English is 91.3 (its launch post, as reported by The Decoder on 18 Dec). That is OpenAI's run and the 88.4 is Thinking Machines' run, so they are not a like-for-like test, but the lab's lead over OpenAI in this table belongs to the older model.
+3. **The largest video gaps are self-measured.** The QIVD and InteractionBench figures for Gemini 4 Live carry an asterisk: Thinking Machines ran them through Google's API. InteractionBench is also the lab's own test.
+4. **It does not win every row.** Gemini 4 Live is ahead on Omni-Interactive, 62.0 to 61.2, in the lab's own table.
+
+On live translation, the lab says Inkling Interaction has the shortest delay of any model it tested on speech into English and sits slightly behind Gemini 4 Live Translate on quality. The exact values are in a chart in the launch post, so we do not print them.
+
+<QuickCheck
+  q="Thinking Machines reports 88.4 on τ-Voice 2.0. Artificial Analysis shows an Index of 87 and no τ-Voice value. What is the 88.4?"
+  options={[
+    'An independent score for the model you can try in the playground',
+    'The lab’s own result for Inkling Interaction with a larger Inkling 2 model reasoning behind it; standalone, the lab reports 78.9',
+    'The average of all the benchmarks in the launch post',
+  ]}
+  answer={1}
+  why="The 88.4 is vendor-reported and depends on an in-house Inkling 2 backend at medium reasoning. The standalone model scores 78.9 in that same table. The playground uses a different backend again (Inkling 2 Small at low reasoning). Use the independent Index to shortlist, and your own calls to decide."
+/>
+
+## Who can use Inkling Interaction today?
+
+**Only adults who are physically in the United States, in a free web playground, for testing.** The preview terms, last updated 17 Dec 2026, limit use to "internal, non-commercial, and non-production evaluation and testing". Readers in India, the UK, the UAE, Australia and Singapore cannot use it yet.
+
+<LessonCards
+  label="The preview rules"
+  cards={[
+    {
+      tag: 'Limits',
+      title: '15 sessions a day, 6 minutes each',
+      body: 'That is at most 90 minutes a day, with voice, camera and the full tool set. Some features are not available on mobile. The lab can change the limits at any time.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Cost',
+      title: 'Free, with a payment method on file',
+      body: 'You must add a verified payment method. A hold may appear, but the terms say this does not authorise charges. Fees may be introduced later with notice.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Your data',
+      title: 'Recorded, not used for training',
+      body: 'Sessions are recorded and stored for trust and safety and may be reviewed by the lab and its service providers. The terms say they may be kept for trust and safety, not to train or fine-tune models. No retention period is stated.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Video',
+      title: 'One frame a second, camera off by default',
+      body: 'The playground samples video at 1 frame a second, so it can miss fast events. The lab says the API supports higher frame rates and longer sessions.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+The API is a preview for what the lab calls a small group of design partners, with a public waitlist. API users will be able to bring their own tools and system prompt, connect their own backend model and use MCP. Thinking Machines says it plans to open the API to everyone "in the coming months" and gives no date.
+
+## How much does Inkling Interaction cost?
+
+**Nothing is published. The playground is free, the API has no price list, and Artificial Analysis shows no cost figure for either Inkling Interaction row.** Any per-minute price you see quoted for it today is a guess.
+
+What can be priced is the same amount of talking on the models you can buy. The table takes the playground's daily ceiling, 90 minutes (15 × 6), and prices it at each rival's list rate. It is our arithmetic, and it counts every minute as active.
+
+| Model                         | List price per minute          | 90 minutes of sessions    |
+| ----------------------------- | ------------------------------ | ------------------------- |
+| Inkling Interaction           | not published (free preview)   | \$0 in the US playground  |
+| Muse Realtime Voice (Meta)    | \$0.02 + reasoning tokens      | \$1.80 + reasoning tokens |
+| Gemini Live 1 (Google)        | about \$0.023, before thinking | about \$2.07              |
+| GPT-Live-1.2 (OpenAI), voice  | \$0.05 + backend model         | \$4.50 + backend model    |
+| GPT-Live-1.2 (OpenAI), video  | \$0.07 + backend model         | \$6.30 + backend model    |
+| Gemini Live Duplex 1 (Google) | \$0.09 + reasoning tokens      | \$8.10 + reasoning tokens |
+
+_Prices: OpenAI's pricing page (copy from 19 Dec 2026); Meta's model page (18 Dec); Google's pricing page (17 Dec), as recorded in our reviews of [GPT-Live-1.2](/blog/gpt-live-1-2-review-live-video-api-price-vs-gemini-live-duplex-1-2026), [Muse Realtime Voice](/blog/meta-muse-realtime-voice-review-price-vs-gemini-live-1-gpt-live-2026) and [Gemini Live 1 and Duplex 1](/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026). Gemini Live 1 counts audio in and audio out for the whole minute._
+
+<Insight title="What the free preview tells you about the future price">
+  Nothing yet. The one cost signal in the launch post is that halving the audio token rate makes the
+  model cheaper to run. Full-duplex rivals with video list at \$0.07 to \$0.09 a minute before
+  reasoning tokens. That is their price, not a forecast of this one.
+</Insight>
+
+## Inkling Interaction vs GPT-Live-1.2 vs Gemini Live Duplex 1
+
+**The three full-duplex models that see as well as hear are close on quality and far apart on access. Gemini Live Duplex 1 has the highest independent score, GPT-Live-1.2 is the only one generally sold with phone support, and Inkling Interaction is the second-quickest to answer (0.63 s against 0.58 s for Duplex 1) but cannot be bought.**
+
+<CompareTable
+  corner="At a glance"
+  label="The three full-duplex voice and video models"
+  caption="Index, Big Bench Audio, first audio, Elo and task success: Artificial Analysis leaderboard (copy from 18 Dec 2026) and Speech Agent Arena (copy from 19 Dec). Inkling Interaction shown standalone. Prices and access: OpenAI pricing page and Live guide (19 Dec), Google pricing and model pages (17 Dec), Thinking Machines launch post and preview terms (19 Dec)."
+  columns={[
+    { name: 'Inkling Interaction', sub: 'Thinking Machines · 17 Dec' },
+    { name: 'GPT-Live-1.2', sub: 'OpenAI · 18 Dec' },
+    { name: 'Gemini Live Duplex 1', sub: 'Google · 16 Dec' },
+  ]}
+  rows={[
+    { label: 'Speech to Speech Index', cells: ['87', '88', { v: '91', best: true }] },
+    {
+      label: 'Spoken reasoning (Big Bench Audio)',
+      cells: ['97.7%', '97.4%', { v: '98.3%', best: true }],
+    },
+    { label: 'Time to first audio', cells: ['0.63 s', '1.40 s', { v: '0.58 s', best: true }] },
+    { label: 'Task success (arena)', cells: ['90.4%', '91.3%', { v: '94.7%', best: true }] },
+    { label: 'Listener preference (arena Elo)', cells: ['1038', '995', { v: '1106', best: true }] },
+    {
+      label: 'Price per minute',
+      cells: [
+        'Not published',
+        { v: '$0.05, $0.07 with video', best: true },
+        '$0.09 + reasoning tokens',
+      ],
+    },
+    {
+      label: 'Who can use it',
+      cells: ['US playground; API waitlist', { v: 'API, no waitlist', best: true }, 'API, v1beta'],
+    },
+    {
+      label: 'Commercial use',
+      cells: ['No, testing only', 'Yes', 'Yes'],
+    },
+    {
+      label: 'Phone calls',
+      cells: ['Not mentioned', 'Telephony and SIP listed', 'Live API; needs a telephony layer'],
+    },
+    {
+      label: 'Reasoning for long tasks',
+      cells: [
+        'Forks, or a backend you choose (API)',
+        'A backend model, billed separately',
+        'Reasoning tokens, billed separately',
+      ],
+    },
+  ]}
+/>
+
+Read the first five rows as a snapshot, not a verdict. GPT-Live-1.2 was tested with a heavy backend at high reasoning, which slows its first word. Inkling Interaction is shown standalone; with Inkling 2 behind it, reasoning rises to 99.1% and first audio slows to 0.79 s. Our [GPT-Live-1.2 review](/blog/gpt-live-1-2-review-live-video-api-price-vs-gemini-live-duplex-1-2026) and [Gemini 4 Live vs GPT-Live-1.2](/blog/gemini-4-live-vs-gpt-live-1-2-price-speed-scores-video-2026) cover the two models you can buy.
+
+## The top 5 voice-to-voice models, ranked (19 December 2026)
+
+**Ranked by the Artificial Analysis Speech to Speech Index, the top five are Gemini Live Duplex 1, Phonic 1.1, GPT-Live-1.2, Muse Realtime Voice and Inkling Interaction.** The rule: one model per vendor, at its best-scoring setting, with an Index score and a public API or public preview. Muse and Inkling Interaction are tied at 87; Muse is placed first because it has a public API and a price. Both Inkling Interaction rows score 87; we show the standalone one, which arena listeners rated higher (with Inkling 2: 88.8% task success, 0.79 s). Inkling Interaction enters at five and Grok Voice 3.0 (86) drops to sixth.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models, 19 December 2026"
+  caption="Index and first audio: Artificial Analysis leaderboard (copy from 18 Dec 2026, 23:25 UTC). Task success: Speech Agent Arena (copy from 19 Dec, 09:47 UTC). Prices: OpenAI 19 Dec; Meta 18 Dec; Google 17 Dec; Phonic 3–7 Dec 2026, as recorded in our voice-to-voice ranking."
+  columns={[
+    { name: 'Index' },
+    { name: 'Task success', sub: 'AA arena' },
+    { name: 'First audio' },
+    { name: 'Price' },
+  ]}
+  rows={[
+    {
+      label: '1. Gemini Live Duplex 1',
+      sub: 'Google · v1beta, English first, video',
+      cells: [
+        { v: '91', best: true },
+        { v: '94.7%', best: true },
+        { v: '0.58 s', best: true },
+        '$0.09/min + reasoning tokens',
+      ],
+    },
+    {
+      label: '2. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: ['90', '93.2%', '0.80 s', '$0.07/min (Starter)'],
+    },
+    {
+      label: '3. GPT-Live-1.2 (Astra, high)',
+      sub: 'OpenAI · full duplex, video',
+      cells: ['88', '91.3%', '1.40 s', '$0.05/min + backend model'],
+    },
+    {
+      label: '4. Muse Realtime Voice',
+      sub: 'Meta',
+      cells: ['87', '82.7%', '0.88 s', { v: '$0.02/min + reasoning', best: true }],
+    },
+    {
+      label: '5. Inkling Interaction (standalone)',
+      sub: 'Thinking Machines · US preview only',
+      cells: ['87', '90.4%', '0.63 s', 'Not published'],
+    },
+  ]}
+/>
+
+Google's production model, Gemini Live 1 (Index 90, about \$0.023 a minute), is not in the table only because of the one-per-vendor rule; it is the Google model most voice agents will run. The full list, with the open-weight and cheapest options, is in [best voice-to-voice AI models](/blog/best-voice-to-voice-ai-models-2026).
+
+## What are its limits?
+
+**Thinking Machines lists four limits itself, and the preview adds three more that matter to a buyer.**
+
+From the launch post:
+
+- **Late tool calls.** The model often waits until you finish speaking before it calls a tool, even when what you want is already clear.
+- **Long chains.** Standalone, it can lose track across dozens of dependent tool calls. The lab says a backend model handles these better.
+- **Fast video.** At the playground's 1 frame a second, it can miss quick events.
+- **Small text.** It may invent words that are only roughly legible on screen instead of saying it cannot read them.
+
+From the preview itself:
+
+- **No published language list.** The post mentions multilingual conversation in training and translation into English. It names no supported conversation languages, and gives no Hindi or Indian-language result.
+- **No phone path stated.** The launch post does not mention telephony or SIP.
+- **A fixed set of voices.** The lab says the voices are fixed reference voices and the model is not designed to imitate a real person.
+
+## Should you wait for Inkling Interaction?
+
+<LessonCards
+  label="Pick by what you are building"
+  numbered
+  cards={[
+    {
+      tag: 'Do not wait',
+      title: 'Phone agents for sales and support',
+      body: 'You need a price, a phone path and commercial terms. Gemini Live 1 at about $0.023 a minute or GPT-Live-1.2 at $0.05 are available now. Inkling Interaction has none of the three yet.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Test now, if you are in the US',
+      title: 'Apps where the agent watches a screen',
+      body: 'Guided setup, tutoring, visual support. The lab’s strongest claims are on live video. Use the free sessions to see whether it speaks up at the right moment, then build on GPT-Live-1.2 or Duplex 1 until the API opens.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Join the waitlist',
+      title: 'Agents that work while they talk',
+      body: 'Forking a task and merging the result back is the design idea to watch. If your agent must research, fill forms or run tools mid-conversation, get in the queue and keep your current stack.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Outside the US',
+      title: 'India, UK, UAE, Australia, Singapore',
+      body: 'No access today and no language list. Nothing to decide yet. Re-check when the API opens and a price and languages are published.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<Flow
+  label="If you can reach the playground: a 90-minute test plan"
+  steps={[
+    {
+      title: 'Write 10 real tasks first',
+      body: 'Five voice-only, five with a screen or camera. Six minutes a session goes quickly, so script the opening line of each.',
+    },
+    {
+      title: 'Interrupt it on purpose',
+      body: 'Talk over it, change your mind mid-sentence, go silent. Note whether it stops, waits or carries on.',
+    },
+    {
+      title: 'Give it a slow task',
+      body: 'Ask for something that needs a tool or a search, then keep chatting. Check whether the result comes back and is correct.',
+    },
+    {
+      title: 'Show it small text',
+      body: 'Share a dense screen. The lab says the model can invent text it cannot read, so check every word it reads back.',
+    },
+    {
+      title: 'Run the same script elsewhere',
+      body: 'Repeat the 10 tasks on a model you can buy. Compare tasks finished, awkward pauses and anything untrue. Use no customer data: sessions are recorded.',
+    },
+  ]}
+/>
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. The models underneath are managed for you, so judging a new one such as Inkling Interaction against your calls, once it can be bought, is our work and not yours.
+
+## FAQ
+
+<details>
+<summary>What is Inkling Interaction?</summary>
+
+Inkling Interaction is a real-time model from Thinking Machines Lab, released on 17 Dec 2026 as a limited preview. It takes voice, camera video and a shared screen at once, speaks back while it listens, calls tools, and can run a task in the background while the conversation continues.
+
+</details>
+
+<details>
+<summary>Is Inkling Interaction free?</summary>
+
+The playground is free for people aged 18 or over who are physically in the United States. You must add a verified payment method, and the terms say this does not authorise charges. The limits are 15 sessions a day of up to 6 minutes each. No API price is published.
+
+</details>
+
+<details>
+<summary>Can I use Inkling Interaction in India or the UK?</summary>
+
+Not yet. The preview terms allow use only while you are physically in the United States. The API is a waitlist, and Thinking Machines says it will open more widely "in the coming months".
+
+</details>
+
+<details>
+<summary>Is Inkling Interaction better than GPT-Live-1.2?</summary>
+
+On the independent Artificial Analysis Index they are one point apart: 88 for GPT-Live-1.2 and 87 for Inkling Interaction (copy from 18 Dec 2026). Inkling Interaction starts speaking sooner (0.63 s against 1.40 s) and has the higher listener-preference score in the arena (Elo 1038 against 995, though the ranges overlap). GPT-Live-1.2 finishes slightly more tasks (91.3% against 90.4%) and, unlike Inkling Interaction, has a public API, a price and phone support.
+
+</details>
+
+<details>
+<summary>Is Inkling Interaction better than Gemini Live?</summary>
+
+Not on the independent Index. Gemini Live Duplex 1 scores 91 and Gemini Live 1 scores 90, against 87 for Inkling Interaction, which is level with the older Gemini 4 Live. Thinking Machines' own table shows it ahead of Gemini 4 Live on several live-video tests, some of which the lab measured itself.
+
+</details>
+
+<details>
+<summary>Does Inkling Interaction have an API?</summary>
+
+Yes, as a preview for a small group of design partners, with a public waitlist. The lab says API users can bring their own tools, system prompt and backend model, use MCP, run longer sessions and send video at higher frame rates than the playground.
+
+</details>
+
+<details>
+<summary>Can Inkling Interaction make phone calls?</summary>
+
+The launch post does not mention telephony or SIP. Until Thinking Machines publishes a phone path, plan phone agents on a model that lists one.
+
+</details>
+
+<details>
+<summary>What languages does Inkling Interaction support?</summary>
+
+Thinking Machines has not published a list. The launch post mentions multilingual conversation in training and live translation from other languages into English. There is no published Hindi or Indian-language result.
+
+</details>
+
+<details>
+<summary>Are playground conversations used for training?</summary>
+
+The lab says no. Sessions are recorded and stored for trust and safety, may be reviewed by Thinking Machines and its service providers, and are not used to train or fine-tune models. The terms state no retention period.
+
+</details>
