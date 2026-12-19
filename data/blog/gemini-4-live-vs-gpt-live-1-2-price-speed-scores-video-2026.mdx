@@ -1,0 +1,545 @@
+---
+title: 'Gemini 4 Live vs GPT-Live-1.2: Price, Speed, Scores (2026)'
+date: '2026-12-19'
+lastmod: '2026-12-19'
+tags:
+  - 'Gemini 4 Live'
+  - 'GPT-Live-1.2'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'OpenAI'
+  - 'Google'
+draft: false
+summary: 'Gemini 4 Live vs GPT-Live-1.2: 87 vs 88 on the independent index, 0.41 s vs 1.40 s to first audio, about $0.023 vs $0.05 a minute. Which to pick, and why.'
+images: []
+authors: ['default']
+keywords: 'gemini 4 live vs gpt-live-1.2, gpt-live-1.2 vs gemini 4 live, gemini live vs gpt live, gpt-live-1.2 pricing, gpt-live-1.2 price per minute, gemini 4 live price per minute, gpt-live-1.2 artificial analysis, gemini 4 live latency, best voice model for ai calling, google vs openai voice model, gemini live 1 vs gpt-live-1.2'
+canonicalUrl: 'https://www.autointerviewai.com/blog/gemini-4-live-vs-gpt-live-1-2-price-speed-scores-video-2026'
+layout: 'PostLayout'
+---
+
+**Gemini 4 Live (Google, 2 Dec 2026) and GPT-Live-1.2 (OpenAI, 18 Dec 2026) are almost level on quality and far apart on speed and price. On the independent Artificial Analysis leaderboard GPT-Live-1.2 scores 88 and Gemini 4 Live 87. Gemini 4 Live starts speaking in 0.41 seconds against 1.40 seconds, and lists at about \$0.023 a minute of audio against \$0.05 for GPT-Live-1.2 (\$0.07 with video), before OpenAI's separate charge for the backend model.** Pick Gemini 4 Live for phone calls where silence and cost per minute decide the outcome. Pick GPT-Live-1.2 when the agent must keep listening while it speaks, handle people talking over each other, or watch video in that same full-duplex stream (Gemini 4 Live also takes video, at about \$0.025 a minute).
+
+_Published 19 Dec 2026. Two facts here are new since launch day: OpenAI's [API pricing page](https://developers.openai.com/api/docs/pricing) now lists `gpt-live-1.2` (our copy is from 05:34 UTC on 19 Dec), and the [Artificial Analysis Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech) now has a GPT-Live-1.2 row (copy from 23:25 UTC on 18 Dec). Google's prices are from its Gemini API pricing page as we read it on 17 Dec and recorded in our [Gemini Live 1 review](/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026); the page did not load for us today. OpenAI's own benchmark table is quoted from [The Decoder's report](https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/) of OpenAI's [launch post](https://openai.com/index/introducing-gpt-live-1-2/) and is labelled as OpenAI's numbers every time. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<LessonCards
+  label="Gemini 4 Live vs GPT-Live-1.2 in 60 seconds"
+  cards={[
+    {
+      tag: 'Quality',
+      title: 'Level: 88 against 87',
+      body: 'Artificial Analysis gives GPT-Live-1.2 an Index of 88 and Gemini 4 Live 87. Task success is 91.3% against 90.7%. Neither is the leader: Google’s newer Gemini Live Duplex 1 scores 91.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Speed',
+      title: 'Gemini answers a second sooner',
+      body: 'First audio after 0.41 s for Gemini 4 Live and 1.40 s for GPT-Live-1.2, on the same leaderboard. On a phone line a caller hears that gap on every turn.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Price',
+      title: 'About $0.023 against $0.05 a minute',
+      body: 'Gemini 4 Live lists $0.005 in plus $0.018 out per minute of audio. GPT-Live-1.2 is $0.05 an active minute, $0.07 with video, and the backend model is billed on top.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'What only one does',
+      title: 'GPT-Live-1.2 listens while it talks',
+      body: 'GPT-Live-1.2 is full duplex with live video in the same stream. Gemini 4 Live takes turns; Google’s full-duplex model is Gemini Live Duplex 1.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<KeyFacts>
+
+- **Released:** Gemini 4 Live on 2 Dec 2026 (Google); GPT-Live-1.2 on 18 Dec 2026 (OpenAI).
+- **Independent Index:** GPT-Live-1.2 (Astra, high) 88; Gemini 4 Live (High) 87 (Artificial Analysis, copy from 18 Dec, 23:25 UTC).
+- **Time to first audio:** Gemini 4 Live 0.41 s; GPT-Live-1.2 1.40 s (Artificial Analysis).
+- **Task success in the Speech Agent Arena:** GPT-Live-1.2 91.3%; Gemini 4 Live 90.7% (Artificial Analysis).
+- **Price, audio:** Gemini 4 Live \$0.005 in + \$0.018 out per minute, about \$0.023 if both run the whole minute (Google pricing page, read 17 Dec). GPT-Live-1.2 \$0.05 per active minute, \$0.02 on standby, billed per second, backend model and tools extra (OpenAI pricing page, copy from 19 Dec).
+- **Price, video:** Gemini 4 Live about \$0.002 a minute more at 1 frame a second; GPT-Live-1.2 \$0.02 a minute more, so \$0.07.
+- **Conversation style:** GPT-Live-1.2 listens, speaks and sees at once. Gemini 4 Live takes turns.
+- **Newer Google model:** Gemini Live 1 (16 Dec) has the same audio price as Gemini 4 Live and scores 90. Gemini 4 Live stays available with no shutdown date announced (Google, read 17 Dec).
+
+</KeyFacts>
+
+## Which is better, Gemini 4 Live or GPT-Live-1.2?
+
+**Neither wins outright. They score within one point of each other on the independent Index, Gemini 4 Live is faster and cheaper, and GPT-Live-1.2 does things Gemini 4 Live does not: full-duplex conversation and video in the same stream.**
+
+<StatRow
+  stats={[
+    { label: 'Index, GPT-Live-1.2', value: '88', sub: 'Gemini 4 Live: 87 (Artificial Analysis)' },
+    { label: 'First audio, Gemini 4 Live', value: '0.41 s', sub: 'GPT-Live-1.2: 1.40 s' },
+    { label: 'Audio per minute, Gemini', value: '$0.023', sub: 'GPT-Live-1.2: $0.05 + backend' },
+    { label: 'With video, GPT-Live-1.2', value: '$0.07', sub: 'Gemini 4 Live: about $0.025' },
+  ]}
+/>
+
+<CompareTable
+  corner="At a glance"
+  label="Gemini 4 Live vs GPT-Live-1.2"
+  caption="Scores and first audio: Artificial Analysis Speech to Speech leaderboard and Speech Agent Arena (copies from 18–19 Dec 2026), at the setting it tested: Gemini 4 Live (High) and GPT-Live-1.2 (Astra, high). OpenAI: pricing page (copy from 19 Dec, 05:34 UTC), launch post and Live guide. Google: launch post (2 Dec) and pricing page, read 17 Dec 2026."
+  columns={[
+    { name: 'Gemini 4 Live', sub: 'Google · 2 Dec 2026' },
+    { name: 'GPT-Live-1.2', sub: 'OpenAI · 18 Dec 2026' },
+  ]}
+  rows={[
+    { label: 'Speech to Speech Index', cells: ['87', { v: '88', best: true }] },
+    { label: 'Time to first audio', cells: [{ v: '0.41 s', best: true }, '1.40 s'] },
+    { label: 'Spoken reasoning (Big Bench Audio)', cells: [{ v: '97.9%', best: true }, '97.4%'] },
+    { label: 'Task success (arena)', cells: ['90.7%', { v: '91.3%', best: true }] },
+    { label: 'Listener preference (arena Elo)', cells: [{ v: '1014', best: true }, '995'] },
+    {
+      label: 'Audio price per minute',
+      cells: [{ v: 'about $0.023', best: true }, '$0.05 active, $0.02 standby'],
+    },
+    { label: 'Video price per minute', cells: [{ v: 'about $0.025', best: true }, '$0.07'] },
+    {
+      label: 'Reasoning',
+      cells: ['Thinking levels, inside the output price', 'A backend model, billed separately'],
+    },
+    { label: 'Listens while it speaks', cells: ['No, takes turns', { v: 'Yes', best: true }] },
+    {
+      label: 'Live video',
+      cells: ['Yes; proactive video in preview', 'Yes, in the same full-duplex stream'],
+    },
+    {
+      label: 'Phone calls',
+      cells: ['Live API over WebSocket', 'WebRTC, WebSocket, telephony and SIP'],
+    },
+    { label: 'Model ID', cells: ['gemini-4-live', 'gpt-live-1.2'] },
+  ]}
+/>
+
+## How do they score on the independent leaderboard?
+
+**GPT-Live-1.2 scores 88 and Gemini 4 Live 87 on the Artificial Analysis Speech to Speech Index, one point apart on a whole-number scale, so treat quality as level.** The Index averages spoken reasoning, agent tasks, blind listener preference and task success. Artificial Analysis tested Gemini 4 Live at its High thinking level and GPT-Live-1.2 with GPT-6 Astra as the backend at high reasoning, so both are shown at a high-reasoning setting.
+
+Inside the Index they trade places. Gemini 4 Live is ahead on spoken reasoning (97.9% against 97.4%) and on what blind listeners preferred (Elo 1014 against 995, ranks 14 and 18 in the arena). GPT-Live-1.2 is ahead on finishing the task (91.3% against 90.7%, and its 742 arena samples give a range of 87.5% to 94.0%, which covers Gemini's figure). Gemini 4 Live has an agent-task score of 75.0% on τ-Voice 2.0; the GPT-Live-1.2 row had none in the copy we read. So the 88 and the 87 are not built from exactly the same parts, one more reason to read them as level.
+
+<Figure
+  label="Artificial Analysis Speech to Speech Index · higher is better"
+  title="GPT-Live-1.2 edges Gemini 4 Live by one point; both trail Google’s two newer models"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Page copy from 18 Dec 2026, 23:25 UTC"
+  note="Whole numbers as the leaderboard shows them, at the setting it tested. Phonic 1 (High) at 89 and two Thinking Machines models at 87 are left out to keep the chart to the models discussed here."
+  table={{
+    head: ['Model', 'Vendor', 'Index'],
+    rows: [
+      ['Gemini Live Duplex 1 (Medium)', 'Google', 91],
+      ['Gemini Live 1 (High)', 'Google', 90],
+      ['Phonic 1.1 (High)', 'Phonic', 90],
+      ['GPT-Live-1.2 (Astra, high)', 'OpenAI', 88],
+      ['Gemini 4 Live (High)', 'Google', 87],
+      ['Muse Realtime Voice', 'Meta', 87],
+      ['Grok Voice 3.0', 'xAI', 86],
+      ['GPT-Live-1 (Astra, medium)', 'OpenAI', 84],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    emphasis
+    format={{ decimals: 0 }}
+    rows={[
+      { label: 'Gemini Live Duplex 1', value: 91 },
+      { label: 'Gemini Live 1', value: 90 },
+      { label: 'Phonic 1.1 (High)', value: 90 },
+      { label: 'GPT-Live-1.2 (Astra, high)', value: 88, highlight: true },
+      { label: 'Gemini 4 Live (High)', value: 87, highlight: true },
+      { label: 'Muse Realtime Voice', value: 87 },
+      { label: 'Grok Voice 3.0', value: 86 },
+      { label: 'GPT-Live-1 (Astra)', value: 84 },
+    ]}
+  />
+</Figure>
+
+For OpenAI this is a real step: its last scored model, GPT-Live-1, sat at 84 (tested with Astra at medium, so not the same setting). For a buyer, a one-point gap is not a reason to choose either model. Speed and price are.
+
+## Which one answers faster?
+
+**Gemini 4 Live. Artificial Analysis measures 0.41 seconds to first audio for Gemini 4 Live and 1.40 seconds for GPT-Live-1.2, a gap of about one second on every turn.** Google's own launch figure for Gemini 4 Live was 0.39 seconds.
+
+<Figure
+  label="Time to first audio · seconds · lower is better"
+  title="Gemini 4 Live starts speaking about a second before GPT-Live-1.2"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Page copy from 18 Dec 2026, 23:25 UTC"
+  note="Measured by Artificial Analysis at the setting it tested: Gemini models at High or Medium thinking, GPT-Live-1.2 with GPT-6 Astra at high reasoning. Grok Voice 3.0 (0.81 s) and Muse Realtime Voice (0.88 s) are left out. A lighter backend or thinking level can change these times; test your own setup."
+  table={{
+    head: ['Model', 'Time to first audio (s)'],
+    rows: [
+      ['Gemini 4 Live (High)', 0.41],
+      ['Gemini Live 1 (High)', 0.55],
+      ['Gemini Live Duplex 1 (Medium)', 0.58],
+      ['Phonic 1.1 (High)', 0.8],
+      ['GPT-Live-1 (Astra, medium)', 1.34],
+      ['GPT-Live-1.2 (Astra, high)', 1.4],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ decimals: 2, suffix: ' s' }}
+    rows={[
+      { label: 'Gemini 4 Live (High)', value: 0.41, highlight: true },
+      { label: 'Gemini Live 1 (High)', value: 0.55 },
+      { label: 'Gemini Live Duplex 1', value: 0.58 },
+      { label: 'Phonic 1.1 (High)', value: 0.8 },
+      { label: 'GPT-Live-1 (Astra)', value: 1.34 },
+      { label: 'GPT-Live-1.2 (Astra, high)', value: 1.4, highlight: true },
+    ]}
+  />
+</Figure>
+
+Two things soften the gap in practice. GPT-Live-1.2 is full duplex, and OpenAI added a `speech_eagerness` setting for how readily it speaks. And the 1.40 seconds was measured with a heavy backend at high reasoning. Neither changes the measured result, so if your callers hang up on silence, run both on your own phone line before you decide.
+
+## What does each cost per minute and per call?
+
+**Gemini 4 Live lists at about \$0.023 a minute of audio and GPT-Live-1.2 at \$0.05, so OpenAI's model costs a little over twice as much before its backend model is added.** The two vendors bill differently, which matters more than the headline rate:
+
+- **Gemini 4 Live** bills audio tokens: about \$0.005 a minute for audio in and \$0.018 a minute for audio out, with thinking inside the output price. Our \$0.023 counts both for the whole minute, which is the ceiling: in a real call only one side talks at a time. Video at 1 frame a second adds about \$0.002 a minute. (Google's pricing page, read 17 Dec 2026.)
+- **GPT-Live-1.2** bills session time: \$0.05 per active minute, \$0.07 per active minute while the caller shares video, and \$0.02 per standby minute, billed per second. OpenAI's page says backend model and tool charges are not included. (OpenAI's pricing page, copy from 19 Dec 2026.)
+
+<Figure
+  label="List price per minute · USD · lower is better"
+  title="GPT-Live-1.2 lists at about 2 times Gemini 4 Live for voice and nearly 3 times with video"
+  source={[
+    { label: 'OpenAI API pricing', url: 'https://developers.openai.com/api/docs/pricing' },
+    { label: 'Gemini API pricing', url: 'https://ai.google.dev/gemini-api/docs/pricing' },
+  ]}
+  updated="OpenAI: page copy from 19 Dec 2026, 05:34 UTC. Google: read 17 Dec 2026"
+  note="Model list price only: no phone line, no platform fee. Gemini 4 Live = $0.005 audio in + $0.018 audio out, both counted for the whole minute, plus about $0.002 for video at 1 frame a second. GPT-Live-1.2 excludes the backend model’s tokens, which OpenAI bills separately."
+  table={{
+    head: ['Session type', 'Gemini 4 Live', 'GPT-Live-1.2'],
+    rows: [
+      ['Voice, per minute', 0.023, 0.05],
+      ['Voice + video, per minute', 0.025, 0.07],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'Gemini 4 Live, voice', value: 0.023 },
+      { label: 'Gemini 4 Live, voice + video', value: 0.025 },
+      { label: 'GPT-Live-1.2, voice', value: 0.05, highlight: true },
+      { label: 'GPT-Live-1.2, voice + video', value: 0.07, highlight: true },
+    ]}
+  />
+</Figure>
+
+### Worked example: one call and one month
+
+Our arithmetic from the list prices above. Every minute is counted as active.
+
+| Usage                        | Gemini 4 Live                  | GPT-Live-1.2 (before backend tokens) |
+| ---------------------------- | ------------------------------ | ------------------------------------ |
+| One 5-minute voice call      | about \$0.12 (5 × \$0.023)     | \$0.25 (5 × \$0.05)                  |
+| One 5-minute call with video | about \$0.13 (5 × \$0.025)     | \$0.35 (5 × \$0.07)                  |
+| 10,000 voice minutes a month | about \$230 (10,000 × \$0.023) | \$500 (10,000 × \$0.05)              |
+| 10,000 minutes with video    | about \$250 (10,000 × \$0.025) | \$700 (10,000 × \$0.07)              |
+
+Artificial Analysis also reports what each model cost per hour of input audio on its own benchmark run: \$4.15 for Gemini 4 Live and \$7.50 for GPT-Live-1.2 (Astra, high). That is a benchmark-derived cost, not a list price. It is above list price for both models and points the same way: a bit under twice the cost.
+
+<Insight title="The bill you cannot read off OpenAI’s price list">
+  GPT-Live-1.2 is a voice layer. The thinking is done by a backend model that OpenAI bills by the
+  token, so the same call costs more with a large backend than with a small one. Gemini 4 Live
+  includes its thinking in the audio output price. Before you compare quotes, fix which backend you
+  will run behind GPT-Live-1.2 and price ten real calls on both.
+</Insight>
+
+The model is rarely the biggest line on a calling bill once you add phone numbers, carrier minutes and a platform; our [AI calling cost breakdown](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026) adds those up.
+
+## What does OpenAI say, and how much weight should it get?
+
+**OpenAI's launch post puts GPT-Live-1.2 ahead of Gemini 4 Live on voice agent tasks and on handling interruptions. These are OpenAI's own results, and they are larger than the gap the independent leaderboard shows.** The figures below are from OpenAI's table as reported by The Decoder on 18 Dec. That copy marks some competitor scores with an asterisk and does not include the footnote, so we mark them the same way.
+
+<CompareTable
+  corner="OpenAI-reported benchmark"
+  label="OpenAI’s own numbers: GPT-Live-1.2 vs Gemini 4 Live (High)"
+  caption="Source: OpenAI’s GPT-Live-1.2 launch post, table as reported by The Decoder, 18 Dec 2026. Vendor-reported, not independently repeated. * = marked with an asterisk in that table; the footnote was not in the copy we read."
+  columns={[
+    { name: 'GPT-Live-1.2', sub: 'OpenAI-reported' },
+    { name: 'Gemini 4 Live (High)', sub: 'OpenAI-reported' },
+  ]}
+  rows={[
+    {
+      label: 'τ-Voice 2.0, English',
+      sub: 'agent tasks',
+      cells: [{ v: '91.3', best: true }, '79.3'],
+    },
+    {
+      label: 'τ-Voice 2.0, multilingual',
+      sub: 'agent tasks',
+      cells: [{ v: '88.3', best: true }, '79.0*'],
+    },
+    {
+      label: 'Full-Duplex-Bench 1.5',
+      sub: 'interruptions and backchannels',
+      cells: [{ v: '95.5', best: true }, '92.6'],
+    },
+    {
+      label: 'Full-Duplex-Bench 1.5',
+      sub: 'side conversations and background speech',
+      cells: [{ v: '94.0', best: true }, '21.5*'],
+    },
+    {
+      label: 'ProactiveVideoQA',
+      sub: 'speaking up about live video',
+      cells: [{ v: '52.3', best: true }, '49.8'],
+    },
+    { label: 'OmniInteract', sub: 'video interaction', cells: ['61.5', { v: '62.0', best: true }] },
+  ]}
+/>
+
+Three notes before you quote any of these.
+
+1. **Agent tasks.** OpenAI's 79.3 for Gemini 4 Live on τ-Voice 2.0 is close to Google's own launch figure of 79.6% and above the 75.0% Artificial Analysis measured. OpenAI's 91.3 for its own model has no independent match yet: the Artificial Analysis row for GPT-Live-1.2 had no τ-Voice score when we read it.
+2. **Background speech.** The 94.0 against 21.5 result is the biggest gap in the table and the most relevant to real rooms: a TV on, a colleague talking, a child asking something. It fits how the models are built, since GPT-Live-1.2 is full duplex and Gemini 4 Live is not. It is also an asterisked, vendor-run figure. Test it with your own noisy calls.
+3. **Video.** On ProactiveVideoQA the table shows 52.3 against 49.8. OpenAI's notes say Google reported Gemini 4 Live on one part of that benchmark only (WEB+EGO), so the 49.8 is that part's score; on the same part GPT-Live-1.2 scores 50.6. Like for like, the video gap is under one point, and Gemini 4 Live is ahead on OmniInteract.
+
+<QuickCheck
+  q="OpenAI reports 91.3 for GPT-Live-1.2 and 79.3 for Gemini 4 Live on τ-Voice 2.0. Artificial Analysis shows an Index of 88 against 87. What should a buyer conclude?"
+  options={[
+    'GPT-Live-1.2 is 12 points better, so switch',
+    'The independent overall score is a tie; OpenAI’s agent-task lead is its own result and needs an outside repeat or your own test',
+    'Benchmarks disagree, so none of them is useful',
+  ]}
+  answer={1}
+  why="The two numbers measure different things. The Index is an independent average of four tests and shows one point between them. The τ-Voice figures are OpenAI’s own run of one test, and Artificial Analysis had no τ-Voice score for GPT-Live-1.2 when we read it. Use the independent score to shortlist and your own recorded calls to decide."
+/>
+
+## How do they differ in how a conversation feels?
+
+**GPT-Live-1.2 is full duplex: it keeps listening while it speaks, so it can stop when interrupted, say "mm-hm" while you talk and, OpenAI says, tell when it is the one being addressed. Gemini 4 Live takes turns, and makes up for it by starting each turn very quickly.**
+
+<LessonCards
+  label="What each model is built to do"
+  cards={[
+    {
+      tag: 'Gemini 4 Live',
+      title: 'Fast turns with thinking you can dial',
+      body: 'Adjustable thinking levels: quick for simple turns, deeper for hard ones. On multi-step tool calls it acknowledges the caller and runs the tools in parallel while it keeps talking (Google).',
+      tone: 'blue',
+    },
+    {
+      tag: 'GPT-Live-1.2',
+      title: 'Two models: a voice and a brain',
+      body: 'The voice layer handles the live conversation and hands reasoning and tools to a backend model, run by OpenAI or by you. The backend’s work can continue when the caller interrupts (OpenAI’s Live guide).',
+      tone: 'sun',
+    },
+    {
+      tag: 'Gemini 4 Live',
+      title: 'Voices and watermarking',
+      body: 'More than 2,000 preset voices, custom voice replication for Tier 3 projects with verbal consent, and SynthID on every stream (Google’s launch post).',
+      tone: 'leaf',
+    },
+    {
+      tag: 'GPT-Live-1.2',
+      title: 'Video in the same stream',
+      body: 'Camera or screen video travels over the same WebRTC connection as the audio, and the caller can turn it on and off mid-call. 40 API voices, with Indian English among the 10 new ones (OpenAI).',
+      tone: 'white',
+    },
+  ]}
+/>
+
+OpenAI is open about the limits of the video: its post says GPT-Live-1.2 may miss quick movements, misread small text, or say a step was done when it was skipped. Google's proactive video on Gemini 4 Live, where the model speaks up when the camera or screen changes, was labelled a preview at launch.
+
+## Which is better for AI phone calls and voice agents?
+
+**For ordinary phone calls at volume, Gemini 4 Live: about half the list price and a one-second faster start. For calls with noise, cross-talk or frequent interruptions, GPT-Live-1.2 is worth the test, because full duplex is its main design difference.**
+
+A phone line carries no video, so GPT-Live-1.2's headline feature does not help there. What can help is its hearing: OpenAI says it is better at telling speakers apart and knowing when it is being addressed. On connection, OpenAI's Live guide lists WebRTC, WebSocket, and telephony and SIP. Gemini 4 Live is reached through the Live API over WebSocket, so a phone number needs a telephony layer in between; most voice agent platforms provide one. For call centres, note the billing difference on hold time: GPT-Live-1.2 bills per second and drops to \$0.02 a minute on standby, while Gemini 4 Live bills by audio sent and spoken.
+
+If you are starting a new Google build today, look at Gemini Live 1 before Gemini 4 Live. It has the same audio price, a higher score and published limits, covered in the next section.
+
+For sales and support calls in India: OpenAI's new voices include Indian English, and its post names no new Hindi voice. Google added Indian-accent voices in the Gemini app with Gemini 4 Live and says its newer Gemini Live 1 supports 70+ languages without publishing the list. Neither vendor publishes a Hindi or Hinglish score. Run your own Hindi and Hinglish calls on both; our guide to [STT models for Indian accents and Hinglish](/blog/best-stt-models-indian-accents-hinglish-2026) shows what to listen for, and the [TRAI rules for AI calls](/blog/trai-ai-calls-a2p-rules-fully-in-force-december-2026) apply whichever model you choose.
+
+## Is Gemini 4 Live still Google's latest?
+
+**No. Google released Gemini Live 1 and Gemini Live Duplex 1 on 16 Dec 2026, both built on the same base as Gemini 4 Live. Gemini 4 Live remains available with no shutdown date announced.** If you are choosing between Google and OpenAI today, these are the three Google options beside GPT-Live-1.2:
+
+<CompareTable
+  corner="Model"
+  label="GPT-Live-1.2 beside Google’s three live models"
+  caption="Index, task success and first audio: Artificial Analysis (copies from 18–19 Dec 2026). Prices: OpenAI pricing page (copy from 19 Dec); Google pricing page, read 17 Dec 2026. τ-Voice 2.0 English: OpenAI-reported, via The Decoder."
+  columns={[
+    { name: 'Index' },
+    { name: 'Task success' },
+    { name: 'First audio' },
+    { name: 'Price per minute' },
+    { name: 'τ-Voice 2.0 English', sub: 'OpenAI-reported' },
+  ]}
+  rows={[
+    {
+      label: 'Gemini Live Duplex 1',
+      sub: 'Google · full duplex, v1beta',
+      cells: [{ v: '91', best: true }, '94.7%', '0.58 s', '$0.09 + reasoning tokens', '84.7'],
+    },
+    {
+      label: 'Gemini Live 1',
+      sub: 'Google · generally available',
+      cells: [
+        '90',
+        { v: '95.8%', best: true },
+        '0.55 s',
+        { v: 'about $0.023', best: true },
+        '86.9',
+      ],
+    },
+    {
+      label: 'GPT-Live-1.2',
+      sub: 'OpenAI · full duplex, video',
+      cells: ['88', '91.3%', '1.40 s', '$0.05 + backend model', { v: '91.3', best: true }],
+    },
+    {
+      label: 'Gemini 4 Live',
+      sub: 'Google · 2 Dec',
+      cells: [
+        '87',
+        '90.7%',
+        { v: '0.41 s', best: true },
+        { v: 'about $0.023', best: true },
+        '79.3',
+      ],
+    },
+  ]}
+/>
+
+Read that way, the like-for-like contest for full-duplex conversation is GPT-Live-1.2 against Gemini Live Duplex 1: Google leads the independent Index by three points and is faster, OpenAI is cheaper per minute before backend tokens (\$0.05 against \$0.09) and claims the better agent-task score. Our [GPT-Live-1.2 review](/blog/gpt-live-1-2-review-live-video-api-price-vs-gemini-live-duplex-1-2026) and [Gemini Live 1 vs Live Duplex 1](/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026) cover those two, and the full ranking is in [best voice-to-voice AI models](/blog/best-voice-to-voice-ai-models-2026).
+
+## Which one should you pick?
+
+<LessonCards
+  label="Pick by what you are building"
+  numbered
+  cards={[
+    {
+      tag: 'Gemini 4 Live or Live 1',
+      title: 'High-volume phone calls',
+      body: 'Outbound sales, reminders, order status, lead qualification. About $0.023 a minute and the fastest first word. New builds should start on Gemini Live 1 at the same audio price.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'GPT-Live-1.2',
+      title: 'Apps where the agent must see',
+      body: 'Guided setup, field service, tutoring on a shared screen, visual help. Full duplex with video in one stream, at $0.07 a minute. On OpenAI’s own video scores the two are about level, so the reason to choose it is the duplex conversation, not sharper sight.',
+      tone: 'blue',
+    },
+    {
+      tag: 'GPT-Live-1.2',
+      title: 'Noisy rooms and people talking over each other',
+      body: 'Shop floors, family calls, meetings. Full duplex and the background-speech result (OpenAI’s own) point this way. Confirm it on your recordings.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Either',
+      title: 'Already on one vendor’s stack',
+      body: 'A one-point quality gap does not justify moving clouds. Stay where your tools, data and billing are, and re-test when the next model lands.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<Flow
+  label="A five-step test before you choose"
+  steps={[
+    {
+      title: 'Pick 30 real calls',
+      body: 'Ten easy, ten with noise or two speakers, ten your current agent failed. Keep each recording and its correct outcome.',
+    },
+    {
+      title: 'Run both models',
+      body: 'Same prompt and tools. Fix the backend model behind GPT-Live-1.2 and the thinking level on Gemini 4 Live, and write both down.',
+    },
+    {
+      title: 'Score three things',
+      body: 'Was the task finished, how long was the silence before the first word, and did the agent say anything untrue.',
+    },
+    {
+      title: 'Read the real bill',
+      body: 'Take the cost of those 30 calls from each vendor’s usage page, backend tokens included, and divide by the minutes.',
+    },
+    {
+      title: 'Decide on cost per finished task',
+      body: 'Divide each bill by the calls that ended correctly. The cheaper minute is not always the cheaper outcome.',
+    },
+  ]}
+/>
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. The models underneath are managed for you, so comparing a new one such as GPT-Live-1.2 or Gemini 4 Live against your calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>Is GPT-Live-1.2 better than Gemini 4 Live?</summary>
+
+On overall quality they are level: 88 against 87 on the Artificial Analysis Speech to Speech Index (copy from 18 Dec 2026). GPT-Live-1.2 is full duplex and handles live video in the same stream. Gemini 4 Live starts speaking about a second sooner (0.41 s against 1.40 s) and lists at about half the price per minute.
+
+</details>
+
+<details>
+<summary>How much does GPT-Live-1.2 cost in the API?</summary>
+
+OpenAI's pricing page (copy from 19 Dec 2026) lists `gpt-live-1.2` at \$0.05 per active minute of audio, \$0.07 per active minute of audio and video, and \$0.02 per standby minute, billed per second. Backend model and tool charges are extra.
+
+</details>
+
+<details>
+<summary>How much does Gemini 4 Live cost per minute?</summary>
+
+About \$0.005 a minute for audio in and \$0.018 a minute for audio out on Google's pricing page as we read it on 17 Dec 2026, so about \$0.023 if both run for the whole minute. Video at 1 frame a second adds about \$0.002 a minute.
+
+</details>
+
+<details>
+<summary>Which is faster, Gemini 4 Live or GPT-Live-1.2?</summary>
+
+Gemini 4 Live. Artificial Analysis measures 0.41 seconds to first audio for Gemini 4 Live (High) and 1.40 seconds for GPT-Live-1.2 (Astra, high). Google's own launch figure was 0.39 seconds.
+
+</details>
+
+<details>
+<summary>Can Gemini 4 Live listen and speak at the same time?</summary>
+
+No. Gemini 4 Live takes turns. Google's full-duplex model is Gemini Live Duplex 1, released on 16 Dec 2026 at \$0.09 a minute plus reasoning tokens. GPT-Live-1.2 is full duplex.
+
+</details>
+
+<details>
+<summary>Do both models support live video?</summary>
+
+Yes, in different ways. GPT-Live-1.2 takes camera or screen video over the same connection as the audio, at \$0.07 a minute. Gemini 4 Live accepts video in the Live API at about \$0.002 a minute extra at 1 frame a second, and its proactive video feature was a preview at launch.
+
+</details>
+
+<details>
+<summary>Should I use Gemini 4 Live or Gemini Live 1?</summary>
+
+For a new build, Gemini Live 1: the same audio price, an Index of 90 against 87, and generally available. Gemini 4 Live is still the fastest of Google's models to start speaking (0.41 s against 0.55 s) and has no announced shutdown date.
+
+</details>
+
+<details>
+<summary>Which is better for Hindi and Indian English calls?</summary>
+
+Neither vendor publishes a Hindi score. OpenAI added Indian English voices with GPT-Live-1.2 and names no new Hindi voice; Google added Indian-accent voices in the Gemini app with Gemini 4 Live. Test your own Hindi and Hinglish calls on both before you choose.
+
+</details>

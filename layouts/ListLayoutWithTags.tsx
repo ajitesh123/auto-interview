@@ -100,6 +100,10 @@ const SALES_LINKS = [
     label: 'New: MAI Transcribe 2.5 at $0.10/hour vs Scribe v3 and GPT-Transcribe',
   },
   {
+    href: '/blog/gemini-4-live-vs-gpt-live-1-2-price-speed-scores-video-2026',
+    label: 'New: Gemini 4 Live vs GPT-Live-1.2, price per minute, speed and scores',
+  },
+  {
     href: '/blog/gpt-live-1-2-review-live-video-api-price-vs-gemini-live-duplex-1-2026',
     label: 'New: GPT-Live-1.2, ChatGPT voice with live video, API price vs Gemini Live',
   },
