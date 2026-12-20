@@ -100,6 +100,10 @@ const SALES_LINKS = [
     label: 'New: MAI Transcribe 2.5 at $0.10/hour vs Scribe v3 and GPT-Transcribe',
   },
   {
+    href: '/blog/soniox-omnio-v1-review-price-languages-vs-gpt-live-gemini-live-1-muse-2026',
+    label: 'New: Soniox Omnio v1 at $0.04/min with reasoning included, 10 Indian languages',
+  },
+  {
     href: '/blog/inkling-interaction-review-thinking-machines-vs-gpt-live-1-2-gemini-live-duplex-1-2026',
     label:
       'New: Inkling Interaction (Thinking Machines) reviewed, rank vs GPT-Live-1.2 and Gemini Live',

@@ -1,0 +1,360 @@
+---
+title: 'Soniox Omnio v1 Review: $0.04/min, 60+ Languages vs GPT-Live and Gemini Live 1'
+date: '2026-12-20'
+lastmod: '2026-12-20'
+tags:
+  - 'Soniox Omnio'
+  - 'Voice AI'
+  - 'Speech to Speech'
+  - 'AI Calling'
+  - 'Indian Languages'
+  - 'Gemini Live 1'
+draft: false
+summary: 'Soniox launched Omnio v1 on December 15, 2026: a full-duplex voice model that does its own reasoning and tool calls for $0.04 a connected minute, with 60+ languages including Hindi, Tamil, Telugu and seven more spoken in India. It has no independent score yet. Price per call against Gemini Live 1, Muse, GPT-Live-1.2, Phonic, Grok and Duplex 1, what the token allowance covers, the top 5 ranked and a test plan.'
+images: []
+authors: ['default']
+keywords: 'soniox omnio, soniox omnio v1, soniox omnio pricing, omnio-v1-preview, soniox omnio vs gpt-live, soniox omnio vs gemini live 1, soniox voice agent, full duplex voice model, speech to speech model hindi, voice agent tamil telugu, real-time interaction model, cheapest voice agent model december 2026'
+canonicalUrl: 'https://www.autointerviewai.com/blog/soniox-omnio-v1-review-price-languages-vs-gpt-live-gemini-live-1-muse-2026'
+layout: 'PostLayout'
+---
+
+**Soniox launched Omnio v1 on December 15, 2026. It is a "real-time interaction model": it listens and speaks at the same time, so a caller can cut in, and it does its own reasoning and tool calls without a separate LLM. It costs \$0.04 per connected minute with audio and a text-token allowance included, and Soniox lists more than 60 languages, ten of them spoken in India (Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Bengali, Punjabi and Urdu).** That is twice Meta Muse's \$0.02 and about 1.7 times Gemini Live 1's \$0.023, but Omnio's price includes its reasoning; Muse bills reasoning on top, and Gemini Live 1's reasoning is off by default. Soniox publishes no latency or benchmark figure, and no independent leaderboard scores it yet, so treat it as the model to test for Indian-language calls, not one to switch to blind.
+
+_Published 20 Dec 2026. Soniox's facts come from its [launch post](https://soniox.com/blog/introducing-soniox-omnio) (dated 15 Dec 2026), its [Omnio page](https://soniox.com/omnio) and its [pricing page](https://soniox.com/pricing), read 19–20 Dec 2026. The model id and connection details come from the [Pipecat Omnio docs](https://docs.pipecat.ai/api-reference/server/services/s2s/soniox-omnio). Session and tool limits come from [Voice AI Space](https://www.voiceaispace.com/articles/soniox-omnio-v1-real-time-interaction-model) (16 Dec), which states that Soniox sponsors it. Scores for other models: the [Artificial Analysis Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech), copy from 19 Dec 2026. Other vendors' prices are as recorded in our reviews, with dates in each caption. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<LessonCards
+  label="Soniox Omnio v1 in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'One model for the whole call',
+      body: 'Listens and talks at once, tells a quick “uh-huh” from a real interruption, reasons and calls your tools itself. No separate speech-to-text, LLM or voice service in the pipeline.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Price',
+      title: '$0.04 a connected minute',
+      body: '$2.40 an hour, audio in and out included, plus 200,000 input and 20,000 output text tokens per hour. Extra text is $5.00 per million tokens.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'India',
+      title: '10 languages spoken in India on the list',
+      body: 'Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Bengali, Punjabi and Urdu, with switching mid-sentence. Of the top-ranked models, Muse names only Hindi and Gemini Live 1 publishes no list.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Watch out',
+      title: 'No independent score yet',
+      body: 'Not on the Artificial Analysis leaderboard, and Soniox publishes no latency or accuracy figure for Omnio. The model id still says preview.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+<KeyFacts>
+
+- **Launched:** 15 Dec 2026, "available today through the Soniox API" (Soniox launch post). The model id in the Pipecat integration is `omnio-v1-preview`.
+- **What it does:** full duplex (listens while it speaks), turn detection and barge-in, reasoning and orchestration in the model, client-side tools that run in parallel, optional hand-off of long tasks to an outside LLM through a tool call (Soniox; Pipecat).
+- **Price:** \$0.04 per connected minute (\$2.40 an hour), all input and output audio included; 200,000 input and 20,000 output text tokens per connected hour, prorated; extra text \$5.00 per million tokens. A 10-minute call within the allowance is \$0.40 (Soniox).
+- **Languages:** more than 60, per Soniox, with mixing and switching inside a sentence (Soniox).
+- **Voices:** Soniox voices plus custom voice cloning, with control over tone, style and speed (Soniox).
+- **Privacy:** zero audio retention, no training on customer content; SOC 2 Type 2, ISO/IEC 27001:2022, HIPAA- and GDPR-compliant deployments supported. Transcripts are kept in an interaction log you can delete; Voice AI Space reports it is deleted 30 days after the interaction ends (Soniox; Voice AI Space).
+- **Limits:** 1 hour per session by default, 2 hours when configured, up to 64 tool definitions per interaction, at most 8 of them MCP servers; tools and instructions share a 32,000-character limit (Voice AI Space, a Soniox-sponsored site, 16 Dec).
+- **Independent score:** none. Omnio has no row on the Artificial Analysis Speech to Speech leaderboard (copy from 19 Dec 2026).
+
+</KeyFacts>
+
+<StatRow
+  stats={[
+    { label: 'Price', value: '$0.04/min', sub: 'reasoning included (Soniox)' },
+    { label: 'Languages', value: '60+', sub: '10 spoken in India' },
+    { label: 'Session', value: '1–2 h', sub: 'Voice AI Space' },
+    { label: 'Independent score', value: 'None yet', sub: 'Artificial Analysis, 19 Dec' },
+  ]}
+/>
+
+## What did Soniox launch on December 15, 2026?
+
+Soniox is best known for speech-to-text and translation APIs. Omnio v1 is a voice-to-voice conversation model. Soniox calls it a "real-time interaction model" rather than a speech-to-speech model, because it takes in more than speech: typed text, what is on the user's screen, your application's state and events from your app, as well as the passage of time. It can answer in speech, update your interface, or call a tool.
+
+Three things set it apart from the other voice models launched this month:
+
+1. **The thinking is inside the price.** Meta's Muse and Google's Gemini Live Duplex 1 bill reasoning tokens on top, Gemini Live 1 keeps reasoning off by default, and OpenAI's GPT-Live-1.2 adds a backend model. Soniox says Omnio "handles the entire interaction, including reasoning, orchestration, and tool use, without requiring an external LLM". You can still hand a long task to another LLM through a tool call; that provider bills you for it.
+2. **Interruptions are part of the design.** It listens while it speaks, and Soniox says it tells a brief "uh-huh" apart from a real interruption. Pipecat's docs add that an interruption does not cancel a tool call already running.
+3. **The language list is long and names Indian languages.** More than 60 languages, mid-sentence switching, and ten languages spoken in India on the list.
+
+**How it compares with its predecessor.** The name is not new: in October 2024 Soniox released an "Omnio" chat model that understood audio files and answered in text (its [limits page](https://soniox.com/docs/omnio/limitations) still shows `omnio-chat-audio-preview`, with up to 45 minutes of input audio). That model analysed recordings. Omnio v1 talks back in real time, which makes it a voice agent model rather than an audio analysis tool.
+
+**How you connect.** Through the Soniox API over WebSocket (`wss://interactions-rt.soniox.com/v1/interactions-websocket`), or through Pipecat, which supports it as a speech-to-speech service. Per Pipecat's docs, tools are fixed when the interaction starts, speaking speed can be set from 0.7 to 1.3, and no separate voice-activity, speech-to-text or text-to-speech service is needed. Soniox's named voices include Sky, Amara, Tobias and Yuki, and you can clone your own.
+
+## What does a call cost on Omnio, next to the other voice models?
+
+<Figure
+  label="List price per minute of a voice session · lower is better"
+  title="Omnio is mid-priced, and the only one here with reasoning in the price"
+  source={[
+    { label: 'Soniox pricing page (Omnio v1)', url: 'https://soniox.com/pricing' },
+    {
+      label: 'Our Gemini Live 1 and Duplex 1 review (Google pricing page, 17 Dec)',
+      url: '/blog/gemini-live-1-vs-gemini-live-duplex-1-review-price-rank-vs-gemini-4-live-2026',
+    },
+    {
+      label: 'Our Muse Realtime Voice review (Meta model page, 18 Dec)',
+      url: '/blog/meta-muse-realtime-voice-review-price-vs-gemini-live-1-gpt-live-2026',
+    },
+    {
+      label: 'Our voice-to-voice ranking (OpenAI 19 Dec, Phonic 3–7 Dec, xAI)',
+      url: '/blog/best-voice-to-voice-ai-models-2026',
+    },
+  ]}
+  updated="Soniox read 20 Dec 2026; others as dated in the table"
+  note="Model list price only: no phone line or platform fee. Gemini Live 1 = $0.005 audio in + $0.018 audio out a minute, both counted for the full minute. Phonic = Starter plan rate. Omnio includes its own reasoning up to the token allowance; the others bill reasoning or a backend model on top where marked."
+  table={{
+    head: ['Model', 'Vendor', 'Price per minute (USD)', 'Reasoning', 'Price read'],
+    rows: [
+      ['Muse Realtime Voice', 'Meta', 0.02, 'Extra', '18 Dec 2026'],
+      ['Gemini Live 1', 'Google', 0.023, 'Optional (off by default)', '17 Dec 2026'],
+      ['Omnio v1', 'Soniox', 0.04, 'Included (allowance)', '20 Dec 2026'],
+      ['GPT-Live-1.2', 'OpenAI', 0.05, 'Backend model extra', '19 Dec 2026'],
+      ['Phonic 1.1', 'Phonic', 0.07, 'Plan rate', '3–7 Dec 2026'],
+      ['Grok Voice 3.0', 'xAI', 0.08, 'As listed', '19 Dec 2026'],
+      ['Gemini Live Duplex 1', 'Google', 0.09, 'Extra', '17 Dec 2026'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'Muse (+ reasoning)', value: 0.02 },
+      { label: 'Gemini Live 1', value: 0.023 },
+      { label: 'Omnio v1 (all-in)', value: 0.04, highlight: true },
+      { label: 'GPT-Live-1.2 (+ backend)', value: 0.05 },
+      { label: 'Phonic 1.1 (Starter)', value: 0.07 },
+      { label: 'Grok Voice 3.0', value: 0.08 },
+      { label: 'Live Duplex 1 (+ reasoning)', value: 0.09 },
+    ]}
+  />
+</Figure>
+
+At list price, 10,000 minutes of calls a month costs **\$400 on Omnio**, against \$200 on Muse before its reasoning tokens, about \$230 on Gemini Live 1 with reasoning left off, and \$500 on GPT-Live-1.2 before its backend model. Soniox's own calculator shows \$2,400 for 1,000 hours.
+
+**What the token allowance covers.** Per connected hour you get 200,000 input text tokens and 20,000 output text tokens, prorated to the session. That works out to about 3,300 input and 330 output text tokens per minute of call. A 5-minute call therefore includes about 16,700 input and 1,700 output text tokens. Long instructions, big tool results or a knowledge base pasted into every turn can use that up; anything beyond is \$5.00 per million tokens, so an extra 100,000 tokens on a call adds \$0.50.
+
+<Insight title="Compare the bill, not the sticker">
+  Omnio's \$0.04 is the whole model cost if you stay inside the allowance. Muse's \$0.02 is a voice
+  price with reasoning on top, and Gemini Live 1's \$0.023 assumes its reasoning stays off. If your
+  agent thinks a lot on every turn, the gap narrows; if it mostly talks, the cheaper voices stay
+  cheaper. Price your own transcript on each before deciding.
+</Insight>
+
+<QuickCheck
+  q="Your support agent averages 4-minute calls. Its instructions and tool results add about 20,000 input text tokens per call. Will a typical call stay inside Omnio's included allowance?"
+  options={[
+    'No: 4 minutes includes only about 13,300 input text tokens, so about 6,700 tokens are billed at $5.00 per million',
+    'Yes: the allowance is 200,000 tokens per call',
+    'Yes: Omnio has no token charges at all',
+  ]}
+  answer={0}
+  why="The 200,000 input tokens are per connected hour, prorated: 200,000 × 4/60 ≈ 13,300 for a 4-minute call. The extra ~6,700 tokens cost about $0.03 at $5.00 per million, so the call is about $0.19 instead of $0.16. Small, but it grows with long prompts."
+/>
+
+## How does Omnio rank against the top voice models?
+
+It does not rank yet. The ranking below is the Artificial Analysis Speech to Speech Index, one model per vendor, and Omnio has no row on it (copy from 19 Dec 2026). Soniox's launch post and Omnio page give no latency, task-success or accuracy figure for Omnio either. So the table shows where the leaders stand on independent tests, and Omnio sits below it until it is measured.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 voice-to-voice models, and where Omnio stands, 20 December 2026"
+  caption="Index and first audio: Artificial Analysis leaderboard (copy from 19 Dec 2026, 23:36 UTC). Task success: Speech Agent Arena on Artificial Analysis (copy from 19 Dec). Prices: Google 17 Dec, Phonic 3–7 Dec, OpenAI 19 Dec, Meta 18 Dec, Soniox 20 Dec 2026. Languages: vendors' own pages as recorded in our reviews."
+  columns={[
+    { name: 'Index' },
+    { name: 'Task success' },
+    { name: 'First audio' },
+    { name: 'Price' },
+    { name: 'Indian languages named' },
+  ]}
+  rows={[
+    {
+      label: '1. Gemini Live Duplex 1',
+      sub: 'Google · v1beta, English first',
+      cells: [
+        { v: '91', best: true },
+        '94.7%',
+        { v: '0.58 s', best: true },
+        '$0.09/min + reasoning',
+        'Tuned for English',
+      ],
+    },
+    {
+      label: '2. Phonic 1.1 (High)',
+      sub: 'Phonic',
+      cells: ['90', '93.2%', '0.80 s', '$0.07/min (Starter)', 'Not listed by us'],
+    },
+    {
+      label: '3. GPT-Live-1.2 (Astra, high)',
+      sub: 'OpenAI',
+      cells: [
+        '88',
+        '91.3%',
+        '1.40 s',
+        '$0.05/min + backend',
+        'Indian English voices; no Hindi voice named',
+      ],
+    },
+    {
+      label: '4. Muse Realtime Voice',
+      sub: 'Meta',
+      cells: ['87', '82.7%', '0.88 s', '$0.02/min + reasoning', 'Hindi'],
+    },
+    {
+      label: '5. Inkling Interaction',
+      sub: 'Thinking Machines · US preview',
+      cells: ['87', '90.4%', '0.63 s', 'Not published', 'No list published'],
+    },
+    {
+      label: 'Not ranked: Omnio v1',
+      sub: 'Soniox · new 15 Dec',
+      cells: [
+        'No score',
+        'No score',
+        'Not published',
+        '$0.04/min, reasoning included',
+        { v: '10 (Hindi, Tamil, Telugu +7)', best: true },
+      ],
+    },
+  ]}
+/>
+
+Google's production model, Gemini Live 1, scores 90 with 95.8% task success at about \$0.023 a minute and says it supports 70+ languages without publishing the list. For most phone agents it is still the model to beat; Omnio's case is the named Indian-language list and reasoning in one price. Full ranking and notes: [best voice-to-voice AI models](/blog/best-voice-to-voice-ai-models-2026).
+
+## Who should use Soniox Omnio?
+
+<LessonCards
+  label="Pick by what you are building"
+  numbered
+  cards={[
+    {
+      tag: 'Test first',
+      title: 'Calls in Indian languages',
+      body: 'Ten languages spoken in India are on Soniox’s list, with mid-sentence switching, which suits Hinglish and Tanglish callers. Nobody has published a score for them yet: run your own calls.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Good fit',
+      title: 'Teams without their own LLM agent',
+      body: 'Reasoning and tool calls are in the model and the price. One bill, one connection, no speech-to-text or voice service to stitch together.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Good fit',
+      title: 'In-app and website assistants',
+      body: 'Omnio reads app state, events and typed text, and can update your interface while it talks. Soniox’s demos include web and in-app assistants.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Look elsewhere',
+      title: 'Lowest cost or proven scores',
+      body: 'Muse ($0.02) and Gemini Live 1 (~$0.023) are cheaper, Microsoft’s MAI Realtime 1 lists $0.01 plus reasoning in a limited preview, and Gemini Live 1 has the best measured task success (95.8%).',
+      tone: 'white',
+    },
+  ]}
+/>
+
+**For sales and support lines in India:** Soniox's page mentions telephony integrations and a phone demo, but says nothing about SIP. Check how you will connect a phone number before you build. Our guide to [Hindi voice AI for calls](/blog/best-tts-stt-models-indian-languages-hinglish-trai-compliance-2026) covers what to listen for in Hindi and Hinglish, and India's calling rules are in our [TRAI AI calls post](/blog/trai-ai-calls-a2p-rules-fully-in-force-december-2026).
+
+## How to test Omnio before you move a phone line
+
+<Flow
+  label="A one-week test, five steps"
+  steps={[
+    {
+      title: 'Pick 20 real calls',
+      body: 'Take transcripts from your own line: easy ones, angry ones, ones with numbers and names, and at least five in the Indian language you need.',
+    },
+    {
+      title: 'Write one scenario',
+      body: 'Same instructions, tools and test data for Omnio and for the model you use today, so only the model changes.',
+    },
+    {
+      title: 'Run each call on both',
+      body: 'Score: task finished, facts right, interruptions handled, language switches handled, how long until it starts speaking.',
+    },
+    {
+      title: 'Price the transcripts',
+      body: 'Count connected minutes and text tokens per call. Check whether long prompts or tool results go past the hourly allowance.',
+    },
+    {
+      title: 'Decide on your numbers',
+      body: 'Move traffic only if Omnio wins on task success in your languages at a cost you accept. Re-check when an independent score appears.',
+    },
+  ]}
+/>
+
+Our [voice agent testing guide](/blog/how-to-test-measure-ai-calling-audio-quality-latency-2026) has a fuller test plan, and the [latency guide](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) explains why a few hundred milliseconds of extra silence is easy to hear on a call.
+
+## What Soniox has not published yet
+
+- **No latency figure.** The pages say "real time" and give no number for time to first audio.
+- **No benchmark for Omnio.** Soniox links to its general benchmarks; none of them is for Omnio.
+- **No independent score.** Not on the Artificial Analysis Speech to Speech leaderboard as of 19 Dec 2026.
+- **No SIP details.** Telephony is mentioned, SIP is not.
+- **"v1" and "preview".** The launch post says available today; the model id in Pipecat's docs is `omnio-v1-preview`. Expect changes.
+
+We will add Omnio to the ranking when an independent score is published.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. The models underneath are managed for you, so when a new model such as Omnio arrives, testing it against your calls and languages is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is Soniox Omnio v1?</summary>
+
+A real-time interaction model from Soniox, launched on 15 Dec 2026. It listens and speaks at the same time, handles interruptions, reasons and calls tools itself, and can also take typed text, app state and events as input. It is available through the Soniox API; the model id in Pipecat's integration is `omnio-v1-preview`.
+
+</details>
+
+<details>
+<summary>How much does Soniox Omnio cost?</summary>
+
+\$0.04 per connected minute (\$2.40 an hour), including all input and output audio. Each connected hour includes 200,000 input and 20,000 output text tokens, prorated to the session; extra text costs \$5.00 per million tokens. A 10-minute call within the allowance is \$0.40.
+
+</details>
+
+<details>
+<summary>Does Soniox Omnio support Hindi and other Indian languages?</summary>
+
+Yes, on Soniox's list: Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Bengali, Punjabi and Urdu, among more than 60 languages, with switching inside a sentence. Soniox publishes no accuracy figures for these in Omnio, so test them on your own calls.
+
+</details>
+
+<details>
+<summary>Is Soniox Omnio better than GPT-Live-1.2 or Gemini Live 1?</summary>
+
+Nobody can say yet. Omnio has no independent score, and Soniox publishes no latency or benchmark figure for it. On price, it is cheaper than GPT-Live-1.2 (\$0.05 a minute plus a backend model) and dearer than Gemini Live 1 (about \$0.023, reasoning off by default), with its reasoning included. It is the only one of the three that names Indian languages beyond Hindi or Indian English.
+
+</details>
+
+<details>
+<summary>Do I need a separate LLM with Omnio?</summary>
+
+No. Soniox says Omnio handles reasoning, orchestration and tool use without an external LLM. You can hand longer tasks to another LLM through a tool call if you want, and that provider bills you separately.
+
+</details>
+
+<details>
+<summary>Can Omnio make phone calls?</summary>
+
+Soniox mentions telephony integrations and shows a phone-agent demo, but publishes no SIP details on its launch pages. It connects over WebSocket, and Pipecat supports it, so you can join it to a phone line through a voice-agent framework or a platform that handles calls.
+
+</details>
+
+<details>
+<summary>Which is the best voice-to-voice model in December 2026?</summary>
+
+On the Artificial Analysis Speech to Speech Index: Gemini Live Duplex 1 (91), then Gemini Live 1 and Phonic 1.1 (90), GPT-Live-1.2 (88), and Muse and Inkling Interaction (87). For phone agents at volume, Gemini Live 1 leads on task success at a low price. Omnio is not scored yet; its strengths on paper are reasoning in the price and a named list of Indian languages.
+
+</details>
