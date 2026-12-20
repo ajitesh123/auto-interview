@@ -40,7 +40,7 @@ const productAnalyst: RoleHub = {
   ],
   heroTitle: 'Product Analyst interview prep',
   heroDescription:
-    'The person who tells a product team what users actually do and whether a change worked. 21 questions candidates reported at Google, District, NoBroker, magicpin, InCred and DeltaX, each with a model answer and what the interviewer listens for, the rounds, and pay at 17 Indian companies from employee reports.',
+    'Tell a product team what users do and whether a change worked. 21 questions reported at Google, District and NoBroker, each with a model answer, the rounds, and pay at 17 Indian companies.',
   directAnswer:
     'A product analyst measures how people use a product and turns it into decisions: which metric matters, why it moved, and whether a new feature worked. Interviews test four things: product metrics (success metrics, north star, churn, retention), diagnosing a metric drop, SQL, and experiments (A/B tests), often with a guesstimate or a product design question.',
   lastUpdated: '2026-12-18',

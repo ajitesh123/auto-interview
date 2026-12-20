@@ -37,7 +37,7 @@ const dataAnalyst: RoleHub = {
   ],
   heroTitle: 'Data Analyst interview prep',
   heroDescription:
-    'The person who turns a business question into a query, a number and a decision. 50 questions, 41 of them reported by candidates at Amazon, Meta, Flipkart, Swiggy, EY, Deloitte, ZS and Uber, each with a model answer and what the interviewer listens for, the rounds by company, and pay from 28 real job posts.',
+    'Turn a business question into a query, a number and a decision. 50 questions (41 reported at Amazon, Meta, Flipkart and Swiggy) with model answers, the rounds, and pay from 28 real job posts.',
   directAnswer:
     'A data analyst answers business questions with data: they pull it with SQL, clean and explore it in Excel or Python, show it in Power BI or Tableau, and say what to do next. Almost every loop tests four things: SQL, Excel or a BI tool, a metric or product case, and how you explain numbers to people who are not analysts.',
   lastUpdated: '2026-11-09',

@@ -41,7 +41,7 @@ const businessAnalyst: RoleHub = {
   ],
   heroTitle: 'Business Analyst interview prep',
   heroDescription:
-    'The person who turns what the business needs into something a team can build or a decision a manager can make. 34 questions candidates reported at Flipkart, Amazon, Deloitte, Accenture, KPMG, ZS and OYO, each with a model answer and what the interviewer listens for, the rounds by company type, and pay at 9 employers in India.',
+    'Turn what the business needs into something a team can build. 34 questions candidates reported at Flipkart, Amazon, Deloitte and ZS, each with a model answer, the rounds, and pay at 9 employers in India.',
   directAnswer:
     'A business analyst finds out what the business needs and makes it buildable or decidable. In India the title means two different jobs: IT business analysts (Accenture, Deloitte, Infosys, banks) write requirements, user stories and process maps for software teams; analytics business analysts (Flipkart, Amazon, OYO, ZS) answer business questions with SQL, Excel and cases. Most loops test SQL or Excel, a business case or guesstimate, and how you work with stakeholders.',
   lastUpdated: '2026-12-18',

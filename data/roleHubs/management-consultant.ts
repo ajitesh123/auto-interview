@@ -59,7 +59,7 @@ const managementConsultant: RoleHub = {
   ],
   heroTitle: 'Management consulting interview prep',
   heroDescription:
-    'The case, the guesstimate and the fit round, explained with the firms’ own practice cases and questions candidates report from McKinsey, BCG, Bain, Kearney, EY-Parthenon, Accenture Strategy and ZS. Two official cases worked through with numbers that add up, pay by firm and level, and a one-page CV template.',
+    'The case, the guesstimate and the fit round, with questions candidates report from McKinsey, BCG and Bain, two official cases worked through, pay by firm and level, and a one-page CV template.',
   directAnswer:
     'A management consulting interview is a live business problem (the case), a quick estimate (the guesstimate) and a personal-experience round. Firms say they score how you structure, do maths out loud and communicate, not whether you reach one right answer. Consulting is the largest recruiting sector at the IIMs whose 2026 reports we opened (IIM Indore 41% of offers, IIM Calcutta 38%). At IIM Bangalore in 2026, 24 consulting firms made 267 of 664 final offers, led by Accenture Strategy (94), BCG (27) and Bain (23).',
   lastUpdated: '2026-12-01',

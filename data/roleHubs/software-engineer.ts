@@ -39,7 +39,7 @@ const softwareEngineer: RoleHub = {
   ],
   heroTitle: 'Software Engineer interview prep',
   heroDescription:
-    'The person who turns a problem into working, tested code. 40 questions candidates reported at Amazon, Google, Microsoft, Flipkart, Walmart, Atlassian, Uber, JPMorgan, Goldman Sachs, PhonePe, Infosys and TCS, each with a model answer and what the interviewer listens for, the rounds by company type, and pay at 20 named employers in India.',
+    'Turn a problem into working, tested code. 40 questions reported at Amazon, Google, Microsoft and Flipkart, each with a model answer and what the interviewer listens for, the rounds, and pay at 20 employers in India.',
   directAnswer:
     'A software engineer designs, writes, tests and runs the code behind a product. Almost every loop tests four things: coding on data structures and algorithms, design (a class model in a machine coding round, or a whole system for experienced hires), computer science basics such as OS, DBMS and OOP, and how you work with people, judged in behavioural and project rounds.',
   lastUpdated: '2026-12-10',

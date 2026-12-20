@@ -42,7 +42,7 @@ const dataScientist: RoleHub = {
   ],
   heroTitle: 'Data Scientist interview prep',
   heroDescription:
-    'The person who turns data into a model, a test or a forecast that changes a decision. 41 questions candidates reported at Amazon, Flipkart, Swiggy, Meesho, Microsoft, Google, Uber and American Express, each with a model answer and what the interviewer listens for, the rounds by company type, and pay at 14 employers in India.',
+    'Turn data into a model, a test or a forecast that changes a decision. 41 questions reported at Amazon, Flipkart, Google and Uber, each with a model answer, the rounds, and pay at 14 employers in India.',
   directAnswer:
     'A data scientist uses statistics, machine learning and code to answer questions that a dashboard cannot: will this customer default, what happens if we change the price, how long will delivery take. Almost every loop tests four things: statistics and experiments, machine learning depth, coding in Python and SQL, and a business case where you design a model from a vague problem.',
   lastUpdated: '2026-12-18',
