@@ -42,6 +42,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
+  const img = CV_DEEP[roleData.slug]?.image
+  const shareImage = img
+    ? {
+        url: `https://www.autointerviewai.com${img.src}`,
+        width: img.width,
+        height: img.height,
+        alt: `${roleData.roleName} resume example: one-page Word CV filled with a made-up sample`,
+      }
+    : {
+        url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
+        width: 1200,
+        height: 630,
+        alt: `${roleData.roleName} Resume Template`,
+      }
+
   return {
     title: roleData.metaTitle,
     description: roleData.metaDescription,
@@ -53,14 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: roleData.metaDescription,
       url: `https://www.autointerviewai.com/cv-templates/${roleData.slug}`,
       siteName: 'Auto Interview AI',
-      images: [
-        {
-          url: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
-          width: 1200,
-          height: 630,
-          alt: `${roleData.roleName} Resume Template`,
-        },
-      ],
+      images: [shareImage],
       locale: 'en_US',
       type: 'website',
     },
@@ -68,7 +76,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: roleData.metaTitle,
       description: roleData.metaDescription,
-      images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
+      images: [shareImage.url],
       creator: '@ajiteshleo',
     },
   }
@@ -236,6 +244,20 @@ export default async function RoleCVPage({ params }: PageProps) {
     ],
   }
 
+  const imageSchema = deep?.image
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'ImageObject',
+        contentUrl: `https://www.autointerviewai.com${deep.image.src}`,
+        width: deep.image.width,
+        height: deep.image.height,
+        name: `${short} resume example (sample)`,
+        description: `A one-page ${short} resume in the Word template on this page, filled with a made-up sample.`,
+        creditText: 'Auto Interview AI',
+        acquireLicensePage: `https://www.autointerviewai.com/cv-templates/${roleData.slug}#template`,
+      }
+    : null
+
   const ctaQuestions = [
     'Walk me through your resume in two minutes.',
     'Pick one bullet on your CV. How did you measure that result?',
@@ -252,6 +274,12 @@ export default async function RoleCVPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {imageSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }}
+        />
+      )}
 
       <div className="bg-bg text-fg">
         <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">
@@ -485,6 +513,23 @@ export default async function RoleCVPage({ params }: PageProps) {
               intro="The one-page table CV used by Indian campuses and many recruiters: education with marks, experience with a label on each line, activities and positions of responsibility. Every name, company and number in it is made up; replace each line with your own."
             >
               <CampusResumePreview slug={roleData.slug} sample={deep.sample} />
+              {deep.image && (
+                <figure className="mx-auto mt-6 max-w-xl rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={deep.image.src}
+                    width={deep.image.width}
+                    height={deep.image.height}
+                    loading="lazy"
+                    alt={`${short} resume example: one-page Word CV with education, experience, projects and skills, filled with a made-up sample`}
+                    className="h-auto w-full rounded-xl ring-1 ring-border"
+                  />
+                  <figcaption className="mt-3 text-caption text-fg-2">
+                    Page 1 of the Word file above, as it downloads. Every name, company and number
+                    is made up.
+                  </figcaption>
+                </figure>
+              )}
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={deep.docx}

@@ -5,7 +5,7 @@ import type { CvDeep } from './types'
 // Raw scan: docs/research/cv-scans/2026-12-12-financial-analyst.md
 const financialAnalyst: CvDeep = {
   updated: '12 Dec 2026',
-  lastmod: '2026-12-12',
+  lastmod: '2026-12-21',
   answer:
     'A Financial Analyst resume should prove you can forecast, budget and explain the numbers: the forecasts and budgets you owned, how close they came to actuals, the variances you found and what changed because of them. In the 14 live Financial Analyst and FP&A posts we read on 12 Dec 2026, forecasting appeared in all 14, financial modelling and budgeting in 13, but valuation in only 1, so lead with planning work, not DCFs.',
   firstSkim: [
@@ -382,6 +382,11 @@ const financialAnalyst: CvDeep = {
   },
   statedTitle: 'Pay the posts state (US posts only; no India post stated pay)',
   docx: '/downloads/resume-templates/financial-analyst-resume-template.docx',
+  image: {
+    src: '/static/images/cv-samples/financial-analyst-resume-example.webp',
+    width: 884,
+    height: 955,
+  },
   related: [
     {
       href: '/interview-questions/financial-analyst',

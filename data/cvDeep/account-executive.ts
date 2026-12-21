@@ -4,7 +4,7 @@ import type { CvDeep } from './types'
 // Counts = number of posts that mention the term (or an obvious variant) in the job text.
 const accountExecutive: CvDeep = {
   updated: '11 Dec 2026',
-  lastmod: '2026-12-11',
+  lastmod: '2026-12-21',
   answer:
     'An Account Executive resume should prove you can close: quota attainment as a percentage, the deals or revenue you closed, your deal size and sales cycle, and the whole cycle you ran from discovery to signature. In the 14 live AE job posts we read on 11 Dec 2026, "closing" appeared in 13, "full sales cycle" in 12 and "pipeline" in 12, so those are the words your bullets should carry.',
   firstSkim: [
@@ -376,6 +376,11 @@ const accountExecutive: CvDeep = {
     education: 'B.Com (Hons), Northfield College of Commerce (fictional), 2022',
   },
   docx: '/downloads/resume-templates/account-executive-resume-template.docx',
+  image: {
+    src: '/static/images/cv-samples/account-executive-resume-example.webp',
+    width: 884,
+    height: 955,
+  },
   related: [
     {
       href: '/interview-questions/account-executive',

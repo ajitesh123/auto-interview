@@ -1147,7 +1147,7 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'account-executive',
     roleName: 'Account Executive (AE)',
     category: 'Sales & GTM',
-    metaTitle: 'Account Executive Resume Examples (3 Levels) + Word CV',
+    metaTitle: 'Account Executive Resume Examples 2026 (3 Levels) + Free Word CV',
     metaDescription:
       'Account Executive resume samples for SDR-to-AE, mid-market and enterprise, a free Word CV, 12 bullets to fill in and the keywords 14 live AE job posts use.',
     heroTitle: 'Account Executive resume (CV): samples, keywords and a free Word template',
@@ -1299,7 +1299,7 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'financial-analyst',
     roleName: 'Financial Analyst',
     category: 'Finance & Banking',
-    metaTitle: 'Financial Analyst & FP&A Resume Samples + Word CV',
+    metaTitle: 'Financial Analyst Resume Examples 2026: 3 Samples + Free Word CV',
     metaDescription:
       'Financial Analyst resume samples for CA/MBA freshers, FP&A analysts and senior analysts, a free Word CV, 12 bullets to fill in and the words 14 live FP&A posts use.',
     heroTitle: 'Financial Analyst resume (CV): samples, keywords and a free Word template',
