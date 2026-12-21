@@ -1,0 +1,450 @@
+---
+title: 'Microsoft Foundry Voice Agents on the Phone: Twilio, Teams or SIP vs Vapi and Retell'
+date: '2026-12-21'
+lastmod: '2026-12-21'
+tags:
+  - 'Microsoft Foundry'
+  - 'Voice AI'
+  - 'AI Calling'
+  - 'Voice Agents'
+  - 'SIP'
+  - 'Azure'
+draft: false
+summary: 'Microsoft Foundry voice agents now take and make phone calls through Twilio, Teams Phone or Direct SIP (preview). What works today, which model to pick, what it costs, and how it ranks against Vapi, Retell and ElevenLabs.'
+images: []
+authors: ['default']
+keywords: 'microsoft foundry voice agent, foundry voice agent phone, foundry voice agent twilio, foundry teams phone voice agent, azure voice live telephony, foundry direct sip, microsoft realtime flash 1, realtime flash 1 pricing, foundry vs vapi, foundry vs retell, azure ai phone agent, voice live api pricing, gpt-live foundry, gpt-realtime-2.1 phone'
+canonicalUrl: 'https://www.autointerviewai.com/blog/microsoft-foundry-voice-agents-phone-twilio-teams-sip-realtime-flash-1-vs-vapi-retell-2026'
+layout: 'PostLayout'
+---
+
+**Voice agents built in Microsoft Foundry can now answer and place phone calls: connect a Twilio number, route Microsoft Teams Phone calls, or point your own SIP trunk at the agent (Direct SIP, still in preview). Microsoft prints no per-minute price (Foundry bills by tokens, plus your phone provider), so it suits companies already on Azure and Teams; Retell (from \$0.07 a minute for the agent) and Vapi (\$0.05 a minute platform fee plus providers) are still simpler to cost.**
+
+<LessonCards
+  label="Foundry phone agents in 60 seconds"
+  cards={[
+    {
+      tag: 'What changed',
+      title: 'Foundry agents take phone calls',
+      body: 'Connect a Twilio number, route Teams Phone calls, or point your own SIP trunk at the agent (preview). Outbound calls through the SDK or REST API; campaigns in preview.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Phone tools',
+      title: 'Transfer, keypad digits, SMS, hang up',
+      body: 'Built-in tools for GPT-Realtime voice agents: transfer to a number, Teams target or SIP address; collect DTMF; collect an SMS; end the call. A failed transfer keeps the caller on the line.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Price',
+      title: 'Billed by tokens, not minutes',
+      body: 'Voice Live bills per million tokens in Pro, Standard and Lite tiers, set by the model you pick. Microsoft prints no per-minute figure; your phone provider bills on top.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Watch out',
+      title: 'Several parts are preview',
+      body: 'Direct SIP, outbound SIP, campaigns, GPT-Live and Realtime Flash 1 are preview. GPT-Live phone sessions do not get the built-in call controls.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+_Published 21 Dec 2026. Microsoft's facts come from its Foundry blog posts ["Put Your Voice Agent on the Phone in Minutes"](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/put-your-voice-agent-on-the-phone-in-minutes-with-microsoft-foundry/4577857) (dated 13–15 Dec 2026) and ["Bring your own telephony to voice agents via SIP"](https://techcommunity.microsoft.com/blog/-/bring-your-own-telephony-to-voice-agents-via-sip/4562702) (29 Oct 2026), the [Voice Live page on Microsoft Learn](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live) (last updated 19 Nov 2026) and the [Azure Speech pricing page](https://azure.microsoft.com/pricing/details/speech/), read 21 Dec 2026. GA dates and Teams Phone requirements come from [UC Today](https://uctoday.com/microsoft-ignite-2026-foundry-voice-agents-teams-phone-twilio-genesys) (11 Dec 2026). Realtime Flash 1 prices come from [OpenRouter](https://openrouter.ai/microsoft/realtime-flash-1) (copy from 18 Dec). Scores: the [Artificial Analysis Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech) (copy from 21 Dec 2026, 04:24 UTC). Other platforms' prices come from [Vapi's docs](https://docs.vapi.ai/pricing), [Retell's pricing page](https://retellai.com/pricing) and [ElevenLabs' agents pricing page](https://elevenlabs.io/pricing/agents), read 20–21 Dec 2026. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **Status:** voice agents in Foundry Agent Service generally available since 18 Nov 2026 (Ignite). Direct SIP, outbound SIP, outbound campaigns and GPT-Live are labelled preview (Microsoft; UC Today).
+- **Phone channels:** Twilio (an existing number from your Twilio account), Microsoft Teams Phone (through Teams Phone extensibility, powered by Azure Communication Services; numbers stay in Teams), Direct SIP (PBXs, SBCs and carrier trunks over SIP with TLS signalling and SRTP media) (Microsoft).
+- **Models:** GPT-Realtime 2.1 in Microsoft's walkthrough; GPT-5 and GPT-6 text models; GPT-Live (preview) for full duplex; Microsoft Realtime Flash 1 (preview) in the Lite tier (Microsoft; Microsoft Learn).
+- **Call features:** eight built-in system tools (Microsoft names transfer, collect DTMF, collect SMS and end conversation), live language detection that switches language mid-call, spoken-digit recognition, an office background sound the caller hears (Microsoft).
+- **Outbound:** single calls by SDK or REST with a caller ID and destination; campaigns (preview) from a recipient list or Foundry dataset with a time window and retry interval (Microsoft).
+- **Monitoring:** time to first audio, latency, session length, tool calls and errors in Application Insights; recorded audio and transcripts for replay and evaluation when content capture is on (Microsoft).
+- **Not published:** a per-minute price, a language list for phone agents, phone-channel regions. Neither phone channel works in network-isolated Foundry projects (UC Today).
+
+</KeyFacts>
+
+<StatRow
+  stats={[
+    { label: 'Phone channels', value: '3', sub: 'Twilio · Teams · SIP (preview)' },
+    { label: 'System tools', value: '8', sub: 'transfer, DTMF, SMS, end…' },
+    { label: 'Agents GA', value: '18 Nov', sub: 'Ignite 2026' },
+    { label: 'Per-minute price', value: 'None', sub: 'token-billed (Voice Live)' },
+  ]}
+/>
+
+## What did Microsoft add to Foundry voice agents in December 2026?
+
+Foundry is Microsoft's platform for building AI agents on Azure. Foundry agents could already talk through Voice Live, Microsoft's speech service for real-time voice, and on 18 November voice agents became generally available. What was missing was a phone line. The December post closes that gap: you build the agent once, test it in the Foundry playground, then bind a phone number to it under **Channels → Phone numbers**.
+
+Three things matter for anyone running calls:
+
+1. **You keep the number you have.** Microsoft's own guidance is "choose the provider that owns your number" (Microsoft Learn, quoted by UC Today). A Twilio number, a Teams Phone number or a SIP trunk from your carrier all work, so you do not port numbers to try it.
+2. **The agent can act like a phone agent.** Transfer to a person, read keypad digits, take an SMS reply and hang up are built in for GPT-Realtime agents. If a transfer is not answered, the agent gets `transfer_not_answered` and the caller stays connected.
+3. **It dials out.** One call at a time through the SDK or REST API, or a campaign (preview) with a recipient list, a calling window and retries.
+
+**How it compares with what came before.** Before this, putting a Foundry agent on a phone meant code in between: Twilio's Agent Connect package for Foundry ([Twilio docs](https://www.twilio.com/docs/conversations/agent-connect/integrations/microsoft-foundry)) or your own bridge to Azure Communication Services. Now the binding is a setting in the Foundry portal.
+
+## Twilio, Teams Phone or Direct SIP: which phone channel should you use?
+
+<CompareTable
+  corner="Channel"
+  label="The three ways to connect a Foundry voice agent to a phone line, December 2026"
+  caption="Microsoft Foundry blog (13–15 Dec 2026) and Direct SIP post (29 Oct 2026); Teams requirements and network-isolation note from UC Today (11 Dec 2026)."
+  columns={[
+    { name: 'Status' },
+    { name: 'Who owns the number' },
+    { name: 'What you need' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: 'Twilio',
+      sub: 'Existing cloud number',
+      cells: [
+        'Not labelled preview',
+        'Your Twilio account',
+        'A Twilio connection in the Foundry project',
+        'Teams already on Twilio; quickest test',
+      ],
+    },
+    {
+      label: 'Teams Phone',
+      sub: 'Auto attendants, call queues',
+      cells: [
+        'Not labelled preview',
+        'Microsoft Teams',
+        'A service number, Azure Communication Services, Event Grid permissions, a Teams or Microsoft 365 admin',
+        'Companies whose phones already run on Teams',
+      ],
+    },
+    {
+      label: 'Direct SIP',
+      sub: 'PBX, SBC, carrier trunk',
+      cells: [
+        { v: 'Preview', best: false },
+        'Your carrier or PBX',
+        'A SIP trunk with TLS signalling and SRTP media; the SIP binding URL given to your provider',
+        'Contact centres and local carriers',
+      ],
+    },
+  ]}
+/>
+
+Genesys Cloud connects separately, through AudioHook as a Voice Live audio connector (UC Today). For readers in India, Direct SIP is the channel to watch: it is how a local trunk would reach the agent. Check two things with your provider before you plan on it: that the trunk supports SIP over TLS with SRTP media, which Microsoft requires, and that your calling still follows India's DLT and DND rules, which do not change because the agent sits on Azure. Our [India AI calling compliance guide](/blog/ai-calling-india-dpdp-trai-dlt-compliance-complete-guide-2026) covers those rules, and [how to choose a SIP trunk](/blog/how-to-choose-sip-trunk-provider-ai-voice-agents-2026) covers the trunk.
+
+## Which model should a Foundry phone agent use?
+
+The model you pick sets both what the agent can do on a call and the Voice Live price tier.
+
+- **GPT-Realtime 2.1** (Pro tier) is the model in Microsoft's phone walkthrough, and the built-in call tools (transfer, keypad digits, SMS, hang up) are listed for Realtime voice agents. Pick it when the agent must hand calls to people.
+- **GPT-Live** (preview) is OpenAI's full-duplex model: it listens while it speaks. Microsoft says GPT-Live phone sessions do not support the built-in call controls used in its walkthrough. A [roundup on Microsoft's Tech Hub](https://tech.hub.ms/ai/roundups/weekly-ai-roundup-2026-12-21) (21 Dec) lists GPT-Live-1.2 in Foundry through the Azure OpenAI Realtime API.
+- **Microsoft Realtime Flash 1** (preview) sits in the Lite tier on Microsoft Learn. OpenRouter lists it from 11 Dec 2026 at \$4.00 per million audio input tokens and \$25.00 per million audio output tokens, through Azure only. It has no row on the independent leaderboard yet, and Microsoft's own benchmark claims reached us only through a competing vendor's blog, so we do not print them.
+- **GPT-Realtime 2.1 mini** and other mini models sit in the Standard tier, for cheaper calls with simpler tasks.
+
+<Figure
+  label="Artificial Analysis Speech to Speech Index · higher is better"
+  title="The full-duplex model in Foundry scores 15 points above GPT-Realtime-2.1"
+  source={[
+    {
+      label: 'Artificial Analysis Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+    {
+      label: 'Voice Live models and tiers (Microsoft Learn)',
+      url: 'https://learn.microsoft.com/azure/ai-services/speech-service/voice-live',
+    },
+    {
+      label: 'Foundry phone post (names GPT-Live, preview)',
+      url: 'https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/put-your-voice-agent-on-the-phone-in-minutes-with-microsoft-foundry/4577857',
+    },
+    {
+      label: 'Microsoft Tech Hub roundup, 21 Dec (GPT-Live-1.2 in Foundry)',
+      url: 'https://tech.hub.ms/ai/roundups/weekly-ai-roundup-2026-12-21',
+    },
+  ]}
+  updated="Leaderboard copy from 21 Dec 2026, 04:24 UTC"
+  note="Bars marked 'in Foundry' are models Microsoft lists for Foundry voice agents (GPT-Live-1.2 per Microsoft's Tech Hub roundup, 21 Dec). The leaderboard row is OpenAI's own GPT-Live-1.2 setting, which may not be the exact variant Foundry serves. The other bars are selected leaders shown for comparison (Phonic 1, at 89, is left out); they are not offered in Foundry. Realtime Flash 1 has no leaderboard row."
+  table={{
+    head: ['Model', 'Vendor', 'Index', 'Big Bench Audio', 'First audio (s)', 'In Foundry'],
+    rows: [
+      ['Gemini Live Duplex 1 (Medium)', 'Google', 91, '98.3%', 0.58, 'No'],
+      ['Gemini Live 1 (High)', 'Google', 90, '96.9%', 0.55, 'No'],
+      ['Phonic 1.1 (High)', 'Phonic', 90, '99.5%', 0.8, 'No'],
+      ['GPT-Live-1.2 (Astra, high)', 'OpenAI', 88, '97.4%', 1.4, 'Yes (preview)'],
+      ['Muse Realtime Voice', 'Meta', 87, '98.4%', 0.88, 'No'],
+      ['GPT-Realtime-2.1 High', 'OpenAI', 73, '95.8%', 1.21, 'Yes'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    rows={[
+      { label: 'Gemini Live Duplex 1', value: 91 },
+      { label: 'Gemini Live 1', value: 90 },
+      { label: 'Phonic 1.1', value: 90 },
+      { label: 'GPT-Live-1.2 (in Foundry)', value: 88, highlight: true },
+      { label: 'Muse Realtime Voice', value: 87 },
+      { label: 'GPT-Realtime-2.1 (in Foundry)', value: 73, highlight: true },
+    ]}
+  />
+</Figure>
+
+<Insight title="The trade-off on a phone line">
+  The higher-scoring model in Foundry, GPT-Live, is the one without the built-in transfer and keypad
+  tools on the phone. If your calls end in a hand-off to a person, you either use GPT-Realtime 2.1
+  and accept a lower score, or build the hand-off yourself.
+</Insight>
+
+<QuickCheck
+  q="Your Foundry agent answers a bank's phone line and must pass angry callers to a human and read account numbers typed on the keypad. Which model fits the built-in phone tools today?"
+  options={[
+    'GPT-Realtime 2.1: the transfer and DTMF tools are listed for Realtime voice agents',
+    'GPT-Live: it scores higher, so it gets every phone tool',
+    'Any model: Foundry gives every model the same phone tools',
+  ]}
+  answer={0}
+  why="Microsoft's post says GPT-Live phone sessions do not support the built-in call controls used in its walkthrough. Transfer and collect-DTMF are listed for Realtime voice agents such as GPT-Realtime 2.1."
+/>
+
+## What does a Foundry phone call cost?
+
+Microsoft does not publish a per-minute price for Foundry phone agents. The bill has two parts:
+
+1. **Voice Live**, billed per million tokens of text and audio, input and output, in three tiers: **Pro** (GPT-Realtime 2.1, GPT-Realtime, GPT-4o, GPT-4.1, GPT-5 family), **Standard** (mini models such as GPT-Realtime 2.1 mini), and **Lite** (nano models such as GPT-4.1 nano and GPT-5 nano, plus Realtime Flash 1 and Phi-4 multimodal realtime, both preview). The tier follows the model you choose. On 21 Dec 2026 the [Azure Speech pricing page](https://azure.microsoft.com/pricing/details/speech/) showed the tier rows but not the figures in a readable copy, so check it in your Azure region before you budget.
+2. **The phone line**: your Twilio, Teams Phone or SIP carrier charges as usual.
+
+The one model price we could read is Realtime Flash 1 on OpenRouter: \$4.00 per million audio input tokens and \$25.00 per million audio output tokens (copy from 18 Dec 2026, marked alpha and subject to change). Microsoft does not say how many audio tokens a minute of speech uses for this model, so we do not turn it into a per-minute figure.
+
+The voice-agent platforms print per-minute prices instead:
+
+<Figure
+  label="Price per minute before models, voice and phone line · lower is better"
+  title="Platform fees are close; models and the phone line make the difference"
+  source={[
+    { label: 'Vapi pricing (docs)', url: 'https://docs.vapi.ai/pricing' },
+    { label: 'Retell AI pricing', url: 'https://retellai.com/pricing' },
+  ]}
+  updated="Read 21 Dec 2026"
+  note="Vapi = its own fee; speech-to-text, LLM, voice and telephony are billed at cost on top. Retell Voice Infra = its own fee before LLM and voice. Retell agent low end = the bottom of its stated $0.07–$0.44 range for an agent, which depends on models, voice and add-ons; its US Twilio minutes ($0.015) are extra unless you bring your own SIP. Foundry has no per-minute price, so it is not on the chart."
+  table={{
+    head: ['Item', 'Price per minute (USD)', 'What it covers', 'Read'],
+    rows: [
+      ['Vapi platform fee', 0.05, 'Vapi only; providers at cost; numbers $2/month', '21 Dec 2026'],
+      ['Retell Voice Infra', 0.055, 'Retell only; LLM and voice on top', '21 Dec 2026'],
+      [
+        'Retell agent, low end',
+        0.07,
+        'Agent at cheapest models and voice; telephony extra',
+        '21 Dec 2026',
+      ],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ prefix: '$', decimals: 3 }}
+    rows={[
+      { label: 'Vapi platform fee', value: 0.05 },
+      { label: 'Retell Voice Infra', value: 0.055 },
+      { label: 'Retell agent, low end', value: 0.07 },
+    ]}
+  />
+</Figure>
+
+## How does Foundry rank against Vapi, Retell and ElevenLabs for phone agents?
+
+We ranked five ways to put a voice agent on a phone line for a team that wants a live, priced line this month. The order weighs how quickly you can price and launch a call, then how much control you get. It is our judgement; every number comes from the vendor's own page.
+
+<CompareTable
+  corner="Rank"
+  label="5 ways to put a voice agent on a phone line, ranked, 21 December 2026"
+  caption="Prices from Vapi docs (21 Dec), Retell pricing (21 Dec), ElevenLabs agents pricing (20 Dec 2026; the plan table lists $0.08 per included call minute for every plan, but its columns did not read cleanly, so confirm on the page). Foundry facts from Microsoft's Foundry blog (13–15 Dec) and UC Today (11 Dec). Ranking is ours, for speed to a priced live line."
+  columns={[
+    { name: 'Price' },
+    { name: 'Phone line' },
+    { name: 'Best for' },
+    { name: 'Hard detail' },
+  ]}
+  rows={[
+    {
+      label: '1. Retell AI',
+      sub: 'Managed voice agent platform',
+      cells: [
+        '$0.07–$0.44/min per agent minute',
+        'US Twilio numbers $0.015/min; own SIP free',
+        'A live, priced line fastest',
+        '20 concurrent calls free, then $8 per call a month',
+      ],
+    },
+    {
+      label: '2. Vapi',
+      sub: 'Developer voice platform',
+      cells: [
+        '$0.05/min + providers at cost',
+        'Numbers $2/month, or bring your own',
+        'Developers who pick every provider',
+        '$10 free credit, no card',
+      ],
+    },
+    {
+      label: '3. ElevenLabs Agents',
+      sub: 'Voice-first agent platform',
+      cells: [
+        '$0.08 per call minute on its plan table (check the page) + LLM',
+        'Telephony at cost',
+        'Voice quality and voice choice',
+        'Plans from 15 free minutes to 12,375 on Business',
+      ],
+    },
+    {
+      label: '4. Microsoft Foundry voice agents',
+      sub: 'Azure agent platform',
+      cells: [
+        'Per token (Voice Live tiers); no per-minute price',
+        'Twilio, Teams Phone, Direct SIP (preview)',
+        'Azure and Teams companies',
+        'Transfer to a Teams target or SIP address built in',
+      ],
+    },
+    {
+      label: '5. Build your own',
+      sub: 'Pipecat or LiveKit + SIP trunk',
+      cells: [
+        'Model + trunk at cost, no platform fee',
+        'Any SIP trunk',
+        'Full control, in-house engineers',
+        'You run hosting, scaling and monitoring',
+      ],
+    },
+  ]}
+/>
+
+Foundry is fourth here because you cannot price a call before you build one, and the strongest model in it lacks the phone tools. For a company whose phones, data and security reviews already live in Azure and Teams, it can be the first choice: calls from Teams queues reach the agent with no new vendor, and the monitoring sits in Application Insights you already use. For the build-your-own route, see [how to build an in-house AI calling stack](/blog/how-to-build-in-house-ai-calling-stack-livekit-pipecat-sip-mcp-2026).
+
+## Who should use Foundry for phone agents?
+
+<LessonCards
+  label="Pick by situation"
+  cards={[
+    {
+      tag: 'Use Foundry',
+      title: 'Your phones run on Teams',
+      body: 'Route an auto attendant or call queue to the agent and keep your numbers in Teams. You need a Teams or Microsoft 365 admin for the setup.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Use Foundry',
+      title: 'Azure is your approved cloud',
+      body: 'Agents, call recordings, transcripts and evaluations stay in your Azure project, under the security reviews you already passed.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Test first',
+      title: 'Your carrier is local (India, Gulf)',
+      body: 'Direct SIP is preview and needs TLS and SRTP from the trunk. Run a test call on your own trunk before you plan a launch date.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Look elsewhere',
+      title: 'You need a price per call today',
+      body: 'Retell and Vapi print per-minute prices and include phone numbers. Foundry is billed by tokens, so you learn the cost only after test calls.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+## How do you put a Foundry voice agent on the phone?
+
+<Flow
+  label="From playground to phone line, as Microsoft describes it"
+  steps={[
+    {
+      title: 'Build and test the agent',
+      body: 'Create a Voice agent in the Foundry portal, pick a voice model, write instructions, add knowledge and tools, and talk to it in the playground.',
+    },
+    {
+      title: 'Turn on the phone tools',
+      body: 'Enable the system tools you need (transfer, collect DTMF, collect SMS, end conversation) through the Python SDK or REST API.',
+    },
+    {
+      title: 'Bind a number',
+      body: 'Channels → Phone numbers: add a Twilio number, a Teams Phone route, or a Direct SIP trunk and give the SIP binding URL to your provider.',
+    },
+    {
+      title: 'Watch real calls',
+      body: 'Connect Application Insights for time to first audio, latency and errors; turn on conversation storage to replay calls and run evaluations.',
+    },
+  ]}
+/>
+
+Before you move a real line, run 20 of your own calls through it: easy ones, angry ones, ones with account numbers, and ones in every language your callers use. Count the tokens each call used in Azure, add the phone provider's charge, and compare that per-call cost with what Retell or Vapi would charge for the same calls.
+
+## What Microsoft has not published yet
+
+- **A per-minute price** for Foundry phone agents, or audio tokens per minute for Realtime Flash 1.
+- **A language list for phone agents.** Voice Live says it supports more than 140 locales for speech to text and 600+ voices across 150+ locales; the Learn page (19 Nov) names no Indian language, and the phone post only shows a switch to Spanish.
+- **Regions** for the phone channels, and a general-availability date for Direct SIP, campaigns and GPT-Live.
+- **An independent score** for Realtime Flash 1.
+- **Concurrency and latency** for Foundry phone calls.
+
+Do not confuse this with **Teams Phone Agent**, a separate Microsoft product that began rolling out to general availability on 30 Sep 2026 and is billed through Copilot Credits (UC Today).
+
+We will update this post when Microsoft publishes them.
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and every session ends with a scored report against your rubric. Phone numbers and the models underneath are set up for you, so comparing a new option such as Foundry against your own calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>Can Microsoft Foundry voice agents make phone calls?</summary>
+
+Yes. Since the December 2026 update, Foundry voice agents answer calls on a Twilio number, a Teams Phone route or a Direct SIP trunk (preview), and place outbound calls through the Python SDK or REST API. Outbound campaigns with a recipient list, calling window and retries are in preview.
+
+</details>
+
+<details>
+<summary>How much does a Microsoft Foundry phone agent cost?</summary>
+
+Microsoft prints no per-minute price. Voice Live is billed per million text and audio tokens in Pro, Standard or Lite tiers, set by the model you choose, and your phone provider bills the line on top. Run test calls and read the token use in Azure to get your own cost per call.
+
+</details>
+
+<details>
+<summary>What is Microsoft Realtime Flash 1?</summary>
+
+A realtime voice model from Microsoft, in preview in the Voice Live Lite tier; in Voice Live its audio output uses Azure text-to-speech voices. OpenRouter lists it from 11 Dec 2026 at \$4.00 per million audio input tokens and \$25.00 per million audio output tokens, served by Azure. It has no independent leaderboard score yet.
+
+</details>
+
+<details>
+<summary>Does a Foundry phone agent work with Microsoft Teams?</summary>
+
+Yes. Calls from Teams auto attendants and call queues can be routed to a Foundry voice agent through Teams Phone extensibility, powered by Azure Communication Services, and the numbers stay in Teams. The agent can also transfer a call to a Teams target.
+
+</details>
+
+<details>
+<summary>Can I use GPT-Live on a Foundry phone line?</summary>
+
+GPT-Live is in preview in Foundry. Microsoft says GPT-Live phone sessions do not support the built-in call controls (such as transfer and keypad digits) used in its walkthrough, so use GPT-Realtime 2.1 if the agent must hand calls to people.
+
+</details>
+
+<details>
+<summary>Is Foundry better than Vapi or Retell for AI calling?</summary>
+
+For companies already on Azure and Teams, Foundry keeps calls, recordings and evaluations in one place with no new vendor. For a team that wants a priced, live line quickly, Retell (from \$0.07 a minute for the agent, phone line extra unless you bring SIP) and Vapi (\$0.05 a minute platform fee plus providers) are simpler, because they print per-minute prices and sell numbers.
+
+</details>
+
+<details>
+<summary>Can I connect an Indian phone number to a Foundry voice agent?</summary>
+
+Through Direct SIP (preview), if your Indian trunk provider supports SIP with TLS signalling and SRTP media, which Microsoft requires. Microsoft does not list Indian languages for phone agents, so test Hindi and other languages yourself, and follow India's DLT and DND rules for outbound calls.
+
+</details>
+
+**Related:** [Best voice-to-voice AI models, ranked](/blog/best-voice-to-voice-ai-models-2026) · [MAI Realtime 1 review](/blog/microsoft-mai-realtime-1-review-price-vs-gemini-4-live-gpt-realtime-2026) · [GPT-Live-1.2 review](/blog/gpt-live-1-2-review-live-video-api-price-vs-gemini-live-duplex-1-2026) · [AI calling pricing breakdown](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026)

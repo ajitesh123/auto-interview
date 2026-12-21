@@ -100,6 +100,11 @@ const SALES_LINKS = [
     label: 'New: MAI Transcribe 2.5 at $0.10/hour vs Scribe v3 and GPT-Transcribe',
   },
   {
+    href: '/blog/microsoft-foundry-voice-agents-phone-twilio-teams-sip-realtime-flash-1-vs-vapi-retell-2026',
+    label:
+      'New: Microsoft Foundry voice agents on the phone (Twilio, Teams, SIP) vs Vapi and Retell',
+  },
+  {
     href: '/blog/soniox-omnio-v1-review-price-languages-vs-gpt-live-gemini-live-1-muse-2026',
     label: 'New: Soniox Omnio v1 at $0.04/min with reasoning included, 10 Indian languages',
   },
