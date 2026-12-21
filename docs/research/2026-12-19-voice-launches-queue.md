@@ -12,6 +12,8 @@ Status: QUEUED. One new post per night, biggest first. Re-open every vendor page
 3. **OpenRouter Realtime Audio** (16 Dec): 12 voice models behind one API (alpha).
 4. **Gradium full-duplex TTS** (19 Dec): multi-speaker dialogue.
 
+Also shipped 21 Dec (not in this queue): Microsoft Foundry voice agents on the phone + Realtime Flash 1. Next night: item 2 (Vapi Sapien), then Grok price corrections.
+
 Still open from earlier runs: Grok Voice 3.0 $0.05 -> $0.08 corrections in the Fish, MAI Realtime 1 and
 Qwen-Audio posts; ElevenLabs India vs Sarvam post; Google pricing page re-read (redirects to aistudio).
 Inkling Interaction: re-read when the API opens (price, languages, phone path) and update the review + owner.
