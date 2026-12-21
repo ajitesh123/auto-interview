@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-21',
+    kind: 'role',
+    for: 'jobs',
+    title: 'Marketing manager interview prep: brand, product and performance marketing',
+    href: '/marketing-manager',
+    body: '33 questions candidates reported at HUL, Unilever, Google, Microsoft, Salesforce, HubSpot and Nykaa: the consumer, a pricing case, a ₹10 crore budget, ROAS, attribution, positioning and launch plans, with model answers, the rounds and pay ranges from AmbitionBox and the US Bureau of Labor Statistics.',
+  },
+  {
     date: '2026-12-19',
     kind: 'guide',
     for: 'jobs',

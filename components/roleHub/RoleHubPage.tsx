@@ -807,13 +807,15 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 intro={hub.getHired.intro}
                 next={nextOf('get-hired')}
               >
-                <Block
-                  id="documents"
-                  title="Your resume and recommendation letter"
-                  sub="Full guides for this role, with samples you can copy."
-                >
-                  <KitLinks hub={hub} />
-                </Block>
+                {ROLE_KITS[hub.slug] && (
+                  <Block
+                    id="documents"
+                    title="Your resume and recommendation letter"
+                    sub="Full guides for this role, with samples you can copy."
+                  >
+                    <KitLinks hub={hub} />
+                  </Block>
+                )}
                 <Block
                   title="Rewrite your resume bullets"
                   sub="Weak bullets list duties. Strong ones show a result with a number."
@@ -1134,7 +1136,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
               title="Your prep plan and resources"
               intro="Pick the plan that matches the time you have. Then learn the AI skills this role now expects, and go deeper with the best free resources."
             >
-              {!hub.getHired && (
+              {!hub.getHired && ROLE_KITS[hub.slug] && (
                 <Block
                   id="documents"
                   title="Your resume and recommendation letter"

@@ -41,6 +41,7 @@ export const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: '/business-analyst', label: 'Business Analyst' },
       { href: '/product-analyst', label: 'Product Analyst' },
       { href: '/sales', label: 'Sales (SDR, AE)' },
+      { href: '/marketing-manager', label: 'Marketing Manager' },
       { href: '/growth', label: 'Growth Manager' },
       { href: '/founders-office', label: "Founder's Office" },
       { href: '/chief-of-staff', label: 'Chief of Staff' },

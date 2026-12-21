@@ -1526,7 +1526,7 @@ export const CV_ROLES: Record<string, CVRoleData> = {
       'Download free ATS Marketing Manager resume template (Harvard’s free Word template + Google Docs). Features CAC reduction, demand gen, pipeline ROI, and performance marketing bullets.',
     heroTitle: 'Marketing Manager Resume Template (ATS-Friendly)',
     heroDescription:
-      'Built for Performance Marketers, Growth Leads, and Brand Managers. Proves customer acquisition cost (CAC) reduction, pipeline pipeline generation, and campaign ROI.',
+      'Built for Performance Marketers, Growth Leads, and Brand Managers. Proves customer acquisition cost (CAC) reduction, pipeline generation, and campaign ROI.',
     docxUrl:
       'https://cdn-careerservices.fas.harvard.edu/wp-content/uploads/sites/161/2025/09/2025-template_bullet.docx',
     gdocsUrl:

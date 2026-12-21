@@ -1652,7 +1652,7 @@ export const ROLE_INTERVIEW_QUESTIONS: Record<string, RoleQuestionData> = {
     slug: 'marketing-manager',
     roleName: 'Marketing Manager',
     category: 'Growth & GTM',
-    metaTitle: 'Marketing Manager Interview Questions (2026 Growth & Strategy)',
+    metaTitle: 'Marketing Manager Growth Cases: CAC, Attribution, Launches (2026)',
     metaDescription:
       'Top Marketing Manager interview questions and model answers. CAC/LTV payback, multi-touch attribution, product marketing launches, and brand positioning.',
     heroTitle: 'Marketing Manager Interview Questions & Growth Playbooks',
