@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-22',
+    kind: 'role',
+    for: 'jobs',
+    title: 'Financial analyst interview prep: accounting, FP&A, valuation and the Excel round',
+    href: '/financial-analyst',
+    body: '37 questions candidates reported at Amazon, Google, Apple, Goldman Sachs, Morgan Stanley, Deloitte, PwC, Oracle, TCS and Capgemini: the three statements, budget vs forecast, explaining a variance or a margin fall, WACC and DCF, break-even and Excel tests, with model answers, the rounds and pay ranges from AmbitionBox and the US Bureau of Labor Statistics.',
+  },
+  {
     date: '2026-12-21',
     kind: 'role',
     for: 'jobs',

@@ -1504,10 +1504,10 @@ export const ROLE_INTERVIEW_QUESTIONS: Record<string, RoleQuestionData> = {
     slug: 'financial-analyst',
     roleName: 'Financial Analyst',
     category: 'Finance & Strategy',
-    metaTitle: 'Financial Analyst Interview Questions (2026 Model Answers)',
+    metaTitle: 'Financial Modeling & FP&A Interview Questions: DCF, Variance, SaaS',
     metaDescription:
       'Top Financial Analyst interview questions and answers. DCF modeling, 3-statement financial models, variance analysis, SaaS metrics (ARR/CAC/LTV), and FP&A.',
-    heroTitle: 'Financial Analyst Interview Questions & Financial Modeling',
+    heroTitle: 'Financial Modeling & FP&A Interview Questions',
     heroDescription:
       'Prepare for FP&A, Corporate Finance, and Investment Banking interview loops. Master 3-statement modeling, EBITDA adjustments, and executive variance presentations.',
     topQuestions: [
