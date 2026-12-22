@@ -1,0 +1,395 @@
+---
+title: 'Vapi Sapien Review: Best LLMs for Voice Agents, Ranked on CALLM (Dec 2026)'
+date: '2026-12-22'
+lastmod: '2026-12-22'
+tags:
+  - 'Vapi'
+  - 'Voice AI'
+  - 'Voice Agents'
+  - 'LLM'
+  - 'AI Calling'
+  - 'Benchmarks'
+draft: false
+summary: 'Vapi Sapien is Vapi’s own LLM for voice agents (15 Dec 2026): about 240 ms to first token and 50.0% pass^5 on Bluejay’s CALLM phone-agent benchmark. How it ranks against Moss fastlane-1, Retell Tell-1, Claude Haiku 5.5 and DeepSeek V4.1 Flash, what each costs, and how to switch safely.'
+images: []
+authors: ['default']
+keywords: 'vapi sapien, vapi sapien review, vapi own llm, sapien llm voice agents, best llm for voice agents, best llm for voice ai 2026, callm benchmark, callm leaderboard, retell tell-1, moss fastlane-1, sapien vs gpt-4.1, voice agent llm latency, time to first token voice agent, claude haiku 5.5 voice agent, deepseek v4.1 flash voice'
+canonicalUrl: 'https://www.autointerviewai.com/blog/vapi-sapien-review-best-llm-voice-agents-callm-vs-retell-tell-1-moss-fastlane-2026'
+layout: 'PostLayout'
+---
+
+**Vapi Sapien is Vapi's own language model for voice agents, live for every Vapi customer since 15 December 2026 (beta in Vapi's docs). Vapi reports about 240 ms to first token, and on Bluejay's independent CALLM phone-agent benchmark it passed 50.0% of tasks on all five tries, fourth of 33 models, behind Moss fastlane-1 (64.5%), Retell Tell-1 (53.9%) and Claude Haiku 5.5 (53.3%). It is level with fastlane-1 as the fastest of those four, but Vapi publishes no price per token or minute, only "more than 15% below comparable models".**
+
+<LessonCards
+  label="Sapien in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'Vapi’s own LLM for calls',
+      body: 'Pick provider “vapi”, model “sapien” in any assistant. Your tools and messages carry over; expect some prompt edits.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Speed',
+      title: 'About 240 ms to first token',
+      body: 'Vapi’s test at a 10,000-token prompt: ~240 ms median, ~420 ms p95. Bluejay measured the same ~240 ms median on CALLM.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Reliability',
+      title: '50.0% pass^5, 4th of 33',
+      body: 'Passed half of CALLM’s 180 phone tasks on all five attempts. Moss fastlane-1 (64.5%) and Retell Tell-1 (53.9%) lead.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Watch out',
+      title: 'No published price yet',
+      body: 'Vapi says “more than 15% below comparable models” without naming them. Beta: Vapi warns behaviour and settings may change.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+_Published 22 Dec 2026. Vapi's facts come from its launch post ["Introducing Vapi Sapien"](https://vapi.ai/blog/introducing-vapi-sapien) (15 Dec 2026), its [GPT-4.1 to Sapien migration guide](https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien.md) (beta, updated Nov 2026) and its [pricing docs](https://docs.vapi.ai/pricing), read 21–22 Dec 2026. CALLM scores come from [Moss's fastlane-1 post](https://www.moss.dev/blog/moss-fastlane) (CALLM run of 1 Dec 2026) and the [Voice AI Space article on Sapien](https://www.voiceaispace.com/articles/vapi-sapien-own-llm-voice-agents) (leaderboard read 16 Dec 2026; the site accepts paid "Partner content" and this article carries no such label). The CALLM method is in [Bluejay's public repo](https://github.com/bluejay-ai-dev/callm-bench). Prices: [Retell's Tell-1 changelog](https://www.retellai.com/changelog/tell-1), [Anthropic's pricing page](https://platform.claude.com/docs/en/about-claude/pricing) and [DeepSeek's pricing page](https://api-docs.deepseek.com/quick_start/pricing), read 21–22 Dec 2026. Tough Tongue AI, which runs this site, builds voice agents and sales roleplay; it appears only in the section marked "our product"._
+
+<KeyFacts>
+
+- **Launched:** 15 Dec 2026, in every Vapi customer's model dropdown. Vapi's docs label it beta (Vapi).
+- **Background:** Vapi says it has run "more than a billion calls" and that Sapien reflects what they taught it. Vapi does not name a base model, context length or language list.
+- **Latency (Vapi's test):** ~240 ms median time to first token, ~420 ms p95, at a 10,000-token prompt; "more than 2x as fast to first token as comparable models" (Vapi, self-reported).
+- **Quality (Vapi's own suite):** 97 of 105, median model 94, level with GPT-6.1 Terra at under a third of Terra's latency (Vapi, self-reported).
+- **Independent score:** CALLM (Bluejay Labs) pass^5 50.0%, median time to first token ~240 ms, and, in Vapi's words, top quartile for tool calling, handoff and final database checks (Vapi, self-reported).
+- **Price:** not published. "More than 15% below comparable models, and up to 50% below on some workloads" (Vapi). Vapi's pricing page lists a \$0.05 per minute platform fee for all calls, with models billed at cost (Vapi docs; the page does not mention Sapien).
+
+</KeyFacts>
+
+<StatRow
+  stats={[
+    { label: 'First token', value: '~240 ms', sub: 'median, Vapi + CALLM' },
+    { label: 'p95 first token', value: '~420 ms', sub: 'Vapi’s own test' },
+    { label: 'CALLM pass^5', value: '50.0%', sub: '4th of 33 models' },
+    { label: 'Price per token', value: 'None', sub: 'not published yet' },
+  ]}
+/>
+
+## What is Vapi Sapien?
+
+Sapien is the "brain" in a Vapi voice agent: the language model that reads what the caller said (after speech to text), decides what to say and which tool to call, and streams the reply to the voice. Until now a Vapi customer picked someone else's model and paid for it at cost. Sapien is Vapi's first model of its own. In the dashboard you open an assistant, go to **Model**, choose **Vapi** as the provider and **Sapien** as the model; in the API you set `provider` to `vapi` and `model` to `sapien`.
+
+**How it compares with what Vapi customers used before.** Vapi's migration guide is written for teams moving from GPT-4.1, which tells you who it is aimed at. On CALLM, GPT-4.1 passed 35.0% of tasks on all five tries with a 548 ms median first token (Moss, CALLM run of 1 Dec). Sapien's 50.0% at ~240 ms is better on both counts.
+
+**It is the third platform model in six weeks.** Retell launched Tell-1 on 12 November at \$0.035 a minute (Retell quotes about 150 ms to first token on its own stack; CALLM measured 358 ms), and Moss Inference launched fastlane-1 on 8 December as the top model on CALLM. Voice platforms now compete on their own models, not only on which outside models they connect.
+
+## What is CALLM, and why does pass^5 matter on a phone line?
+
+CALLM Bench is Bluejay Labs' benchmark for LLMs that run phone agents. The model runs a front desk for three fictional businesses (healthcare, legal and customer support) while a fixed simulator plays the caller. The model sees only what a speech recognizer would have heard, with dropped words and misheard names and digits, calibrated against 5,289 real caller turns. A checker then looks at three things: the required tool calls, the hand-off path and the final database state. A task passes only if all three are right ([Bluejay repo](https://github.com/bluejay-ai-dev/callm-bench)).
+
+The full suite has 180 tasks, and each model tries each task five times (900 calls per model). **Pass^5** is the share of tasks a model gets right on all five tries. That is the number that matters for a phone line: a model that books the appointment four times out of five still fails one caller in five.
+
+<QuickCheck
+  q="Model A passes a booking task on 4 of 5 tries. Model B passes it on 5 of 5. How does CALLM's pass^5 count that task?"
+  options={[
+    'Pass for B only: pass^5 needs all five tries right',
+    'Pass for both: four of five is a pass',
+    'Pass for A and B, weighted 80% and 100%',
+  ]}
+  answer={0}
+  why="Pass^5 counts a task only when the model gets it right on every one of its five attempts, so it measures how reliably the agent repeats the right action, not whether it can do it once."
+/>
+
+## How does Sapien rank against the other voice-agent LLMs?
+
+<Figure
+  label="CALLM pass^5 · share of 180 phone tasks passed on all 5 tries · higher is better"
+  title="Sapien is fourth; Moss fastlane-1 leads by more than 10 points"
+  source={[
+    {
+      label: 'Moss fastlane-1 post (CALLM run 1 Dec 2026)',
+      url: 'https://www.moss.dev/blog/moss-fastlane',
+    },
+    {
+      label: 'Voice AI Space on Sapien (leaderboard read 16 Dec 2026)',
+      url: 'https://www.voiceaispace.com/articles/vapi-sapien-own-llm-voice-agents',
+    },
+    { label: 'Vapi Sapien launch post', url: 'https://vapi.ai/blog/introducing-vapi-sapien' },
+  ]}
+  updated="CALLM figures as published 8–16 Dec 2026"
+  note="Moss's post covers 32 models before Sapien was added (its chart shows 31); Voice AI Space read 33. Open-weights option not shown: Gemma 4 31B at 43.4% and 199 ms (Moss). Only the models named in text are shown."
+  table={{
+    head: ['Model', 'Maker', 'Pass^5', 'Median first token'],
+    rows: [
+      ['fastlane-1', 'Moss', '64.5%', '242 ms'],
+      ['Tell-1', 'Retell AI', '53.9%', '358 ms'],
+      ['Claude Haiku 5.5', 'Anthropic', '53.3%', '1,060 ms'],
+      ['Sapien', 'Vapi', '50.0%', '240 ms'],
+      ['DeepSeek V4.1 Flash', 'DeepSeek', '48.9%', '168 ms'],
+      ['GPT-4.1', 'OpenAI', '35.0%', '548 ms'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    emphasis
+    format={{ suffix: '%', decimals: 1 }}
+    rows={[
+      { label: 'Moss fastlane-1', value: 64.5 },
+      { label: 'Retell Tell-1', value: 53.9 },
+      { label: 'Claude Haiku 5.5', value: 53.3 },
+      { label: 'Vapi Sapien', value: 50.0, highlight: true },
+      { label: 'DeepSeek V4.1 Flash', value: 48.9 },
+      { label: 'OpenAI GPT-4.1', value: 35.0 },
+    ]}
+  />
+</Figure>
+
+<Figure
+  label="Median time to first token on CALLM · milliseconds · lower is better"
+  title="Sapien and fastlane-1 answer in about a quarter of a second; Claude Haiku 5.5 takes a full second"
+  source={[
+    { label: 'Moss fastlane-1 post', url: 'https://www.moss.dev/blog/moss-fastlane' },
+    {
+      label: 'Voice AI Space on Sapien',
+      url: 'https://www.voiceaispace.com/articles/vapi-sapien-own-llm-voice-agents',
+    },
+  ]}
+  updated="CALLM figures as published 8–16 Dec 2026"
+  note="Measured by Bluejay; for fastlane-1 from Bluejay's US West machines to Moss's US East servers. Your own latency depends on region, prompt length and the rest of the pipeline (speech to text and voice add their own time)."
+  table={{
+    head: ['Model', 'Median first token (ms)'],
+    rows: [
+      ['DeepSeek V4.1 Flash', 168],
+      ['Vapi Sapien', 240],
+      ['Moss fastlane-1', 242],
+      ['Retell Tell-1', 358],
+      ['OpenAI GPT-4.1', 548],
+      ['Claude Haiku 5.5', 1060],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    emphasis
+    format={{ suffix: ' ms', decimals: 0 }}
+    rows={[
+      { label: 'DeepSeek V4.1 Flash', value: 168 },
+      { label: 'Vapi Sapien', value: 240, highlight: true },
+      { label: 'Moss fastlane-1', value: 242 },
+      { label: 'Retell Tell-1', value: 358 },
+      { label: 'OpenAI GPT-4.1', value: 548 },
+      { label: 'Claude Haiku 5.5', value: 1060 },
+    ]}
+  />
+</Figure>
+
+<Insight title="The Pareto view">
+  Of the models named here, none is both faster and more reliable than Sapien. Moss fastlane-1 is
+  level on speed (242 vs 240 ms) and passes 14.5 points more tasks. Vapi's claim that "no faster
+  model on the leaderboard passed more tasks" holds for the models named here.
+</Insight>
+
+## Top 5 LLMs for phone voice agents, ranked (December 2026)
+
+We ranked by CALLM pass^5 first, because a phone agent that gets the booking right four times in five is still losing callers, then by time to first token. Every score is from CALLM as published; every price is from the maker's own page. The order is ours.
+
+<CompareTable
+  corner="Rank"
+  label="Top 5 LLMs for phone voice agents by CALLM pass^5, 22 December 2026"
+  caption="CALLM pass^5 and median time to first token from Moss (8 Dec, run 1 Dec) and Voice AI Space (read 16 Dec). Prices from Retell's Tell-1 changelog, Anthropic and DeepSeek pricing pages and Vapi's launch post, read 21–22 Dec 2026. Moss's launch post links a pricing page but prints no figure."
+  columns={[
+    { name: 'Pass^5' },
+    { name: 'First token' },
+    { name: 'Published price' },
+    { name: 'Where you can use it' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: '1. Moss fastlane-1',
+      sub: 'Moss Inference, 8 Dec',
+      cells: [
+        { v: '64.5%', best: true },
+        '242 ms',
+        'Not on the launch post',
+        'Moss’s OpenAI-compatible API (moss/fastlane-1)',
+        'Teams on any stack that can call an OpenAI-compatible endpoint',
+      ],
+    },
+    {
+      label: '2. Retell Tell-1',
+      sub: 'Retell AI, 12 Nov',
+      cells: [
+        '53.9%',
+        '358 ms',
+        '$0.035 per minute',
+        'Retell agents only (beta)',
+        'Contact centres already on Retell',
+      ],
+    },
+    {
+      label: '3. Claude Haiku 5.5',
+      sub: 'Anthropic',
+      cells: [
+        '53.3%',
+        '1,060 ms',
+        '$0.10 in / $0.50 out per million tokens (prompts up to 100K)',
+        'Anthropic API',
+        'Careful calls where a pause is acceptable, such as legal intake',
+      ],
+    },
+    {
+      label: '4. Vapi Sapien',
+      sub: 'Vapi, 15 Dec',
+      cells: [
+        '50.0%',
+        { v: '240 ms', best: true },
+        'Not published (“15%+ below comparable”)',
+        'Vapi assistants only (beta)',
+        'Vapi teams moving off GPT-4.1',
+      ],
+    },
+    {
+      label: '5. DeepSeek V4.1 Flash',
+      sub: 'DeepSeek',
+      cells: [
+        '48.9%',
+        '168 ms',
+        '$0.15 in (cache miss) / $0.60 out per million tokens off-peak; double at peak (01–04 and 06–10 UTC weekdays)',
+        'DeepSeek API',
+        'Fastest first token (168 ms); half price off-peak',
+      ],
+    },
+  ]}
+/>
+
+**Why Sapien is fourth, not first.** It is level with fastlane-1 as the fastest of the top four and the easiest switch for anyone already on Vapi, but Tell-1 and Claude Haiku 5.5 pass a few more tasks, fastlane-1 passes many more, and Sapien and fastlane-1 are the two in the five with no published price. If Vapi prints a price that is clearly below Tell-1's \$0.035 a minute, it moves up for Vapi users.
+
+**A note on Claude Haiku 5.5.** It ties Moss fastlane-1 on CALLM's legal tasks (45% pass^5, Moss), but a one-second first token is long on a phone line. Use it with a short filler line from the voice, or where callers expect a pause.
+
+## Should you switch your Vapi assistant to Sapien?
+
+<LessonCards
+  label="Pick by situation"
+  cards={[
+    {
+      tag: 'Switch',
+      title: 'You run GPT-4.1 on Vapi',
+      body: 'Sapien beats GPT-4.1 on CALLM on both reliability (50.0% vs 35.0%) and speed (~240 ms vs 548 ms), and Vapi wrote the migration guide for you.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Test first',
+      title: 'Your agent leans on tools',
+      body: 'Vapi’s own guide says Sapien more often says it will transfer or text and then ends its turn without calling the tool. Put the action rule in the prompt.',
+      tone: 'sun',
+    },
+    {
+      tag: 'Wait',
+      title: 'You budget per call',
+      body: 'No per-token or per-minute price yet. Run test calls and read the model line on your Vapi bill before moving all traffic.',
+      tone: 'blue',
+    },
+    {
+      tag: 'Look elsewhere',
+      title: 'You need the top CALLM score',
+      body: 'Moss fastlane-1 passes 64.5% at the same speed, but it is not in Vapi’s model dropdown. It runs on Moss’s OpenAI-compatible API, so check your platform accepts a custom endpoint.',
+      tone: 'white',
+    },
+  ]}
+/>
+
+## How do you move a Vapi assistant to Sapien safely?
+
+<Flow
+  label="Switching from GPT-4.1 to Sapien, following Vapi's guide"
+  steps={[
+    {
+      title: 'Change two fields',
+      body: 'In the model object set provider to “vapi” and model to “sapien”. Keep messages and tools. Remove OpenAI-only fields such as reasoningEffort and any GPT-4.1 entry in fallbackModels.',
+    },
+    {
+      title: 'Fix the prompt where Sapien differs',
+      body: 'State when to act on every path and put the caller-facing line in the tool’s start message; keep each rule in one place; place wrap-up questions after the action’s result.',
+    },
+    {
+      title: 'Test the hard calls',
+      body: 'Upset callers, failed lookups, judgement calls such as what counts as an emergency, and questions your prompt does not cover. Vapi says Sapien adds more apologies and stock phrases.',
+    },
+    {
+      title: 'Move traffic in steps',
+      body: 'Vapi’s launch post: test core scenarios, send a small share of traffic first, then the rest.',
+    },
+  ]}
+/>
+
+Vapi's guide also lists what got better in its tests: Sapien invents fewer answers, keeps required steps that GPT-4.1 sometimes skipped, keeps replies as short as GPT-4.1's or shorter, rarely uses markdown or numbered lists, and usually asks one question per turn. Those are Vapi's own observations, so check them on your calls.
+
+## What Vapi has not published yet
+
+- **A price** per token or per minute, and which "comparable models" the 15% saving is measured against.
+- **Languages.** Nothing on Hindi or other Indian languages; test them yourself before an India launch.
+- **Base model, context length and regions.**
+- **A date for leaving beta.**
+
+We will update this post when Vapi publishes them. For the full speech-to-speech side (models that listen and speak without a separate LLM), see our [ranking of voice-to-voice AI models](/blog/best-voice-to-voice-ai-models-2026); for every other Vapi option, see [Vapi alternatives](/blog/best-vapi-ai-alternatives-voice-agents-2026).
+
+## How Tough Tongue AI does this (our product)
+
+Tough Tongue AI, which runs this site, builds AI voice agents that take phone calls and join meetings, and AI sales roleplay where reps practise calls before they make them. You write the scenario, pick the voice and language, and each session ends with a scored report against your rubric. The model underneath is chosen and tested for you, so comparing a new model such as Sapien or Tell-1 against your own calls is our work, not yours.
+
+## FAQ
+
+<details>
+<summary>What is Vapi Sapien?</summary>
+
+Sapien is Vapi's own large language model for voice agents, launched on 15 December 2026 and available to every Vapi customer from the model dropdown (provider "vapi", model "sapien"). It is labelled beta in Vapi's docs.
+
+</details>
+
+<details>
+<summary>How fast is Vapi Sapien?</summary>
+
+Vapi reports about 240 ms median time to first token and about 420 ms at p95 with a 10,000-token prompt. Bluejay's CALLM benchmark measured the same ~240 ms median.
+
+</details>
+
+<details>
+<summary>How much does Vapi Sapien cost?</summary>
+
+Vapi has not published a per-token or per-minute price. It says Sapien is "more than 15% below comparable models, and up to 50% below on some workloads". Vapi's pricing page lists a \$0.05 per minute platform fee for all calls, on top of the model.
+
+</details>
+
+<details>
+<summary>What is the best LLM for voice agents in December 2026?</summary>
+
+On Bluejay's CALLM phone-agent benchmark, Moss fastlane-1 leads with 64.5% pass^5 at 242 ms to first token, followed by Retell Tell-1 (53.9%, 358 ms), Claude Haiku 5.5 (53.3%, 1,060 ms), Vapi Sapien (50.0%, 240 ms) and DeepSeek V4.1 Flash (48.9%, 168 ms). The best one for you also depends on the platform you use, since Tell-1 runs only on Retell and Sapien only on Vapi.
+
+</details>
+
+<details>
+<summary>Is Vapi Sapien better than GPT-4.1?</summary>
+
+On CALLM, yes: 50.0% pass^5 against GPT-4.1's 35.0%, and about 240 ms to first token against 548 ms. Vapi's migration guide notes Sapien sometimes says it will take an action and ends its turn without calling the tool, so test tool-heavy flows before switching.
+
+</details>
+
+<details>
+<summary>What is the CALLM benchmark?</summary>
+
+CALLM Bench, from Bluejay Labs, tests LLMs as phone agents: 180 tasks across healthcare, legal and customer support, a simulated caller, and transcripts with realistic speech-recognition errors. A task passes only if the tool calls, hand-off path and final database state are all right. Each model tries each task five times; pass^5 is the share passed every time.
+
+</details>
+
+<details>
+<summary>Is Retell Tell-1 or Vapi Sapien better?</summary>
+
+Tell-1 passes slightly more CALLM tasks (53.9% vs 50.0%) and has a published price of \$0.035 a minute; Sapien is faster to first token (~240 ms vs 358 ms) but has no published price. Each runs only on its own platform, so the choice usually follows whether you build on Retell or Vapi.
+
+</details>
+
+<details>
+<summary>Does Vapi Sapien speak Hindi?</summary>
+
+Vapi has not published a language list for Sapien. If your callers speak Hindi or another Indian language, test it on your own calls, and keep your current model as a fallback until you have results.
+
+</details>

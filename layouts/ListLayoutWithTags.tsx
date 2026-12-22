@@ -100,6 +100,11 @@ const SALES_LINKS = [
     label: 'New: MAI Transcribe 2.5 at $0.10/hour vs Scribe v3 and GPT-Transcribe',
   },
   {
+    href: '/blog/vapi-sapien-review-best-llm-voice-agents-callm-vs-retell-tell-1-moss-fastlane-2026',
+    label:
+      'New: Vapi Sapien vs Retell Tell-1, Moss fastlane-1 and Claude Haiku 5.5, ranked on CALLM',
+  },
+  {
     href: '/blog/microsoft-foundry-voice-agents-phone-twilio-teams-sip-realtime-flash-1-vs-vapi-retell-2026',
     label:
       'New: Microsoft Foundry voice agents on the phone (Twilio, Teams, SIP) vs Vapi and Retell',
