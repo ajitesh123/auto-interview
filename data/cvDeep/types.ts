@@ -52,8 +52,6 @@ export interface CvDeep {
   /** Feeds the Word template and the on-page preview (one-page Indian table CV) */
   sample: ResumeKit['sample']
   docx: string // public path of our own Word template
-  /** Page 1 of that Word file rendered as an image (made-up sample), for image search and sharing */
-  image?: { src: string; width: number; height: number }
   related: { href: string; title: string; body: string }[]
   /** Heading over the stated pay cards (default: sales wording) */
   statedTitle?: string
