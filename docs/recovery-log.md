@@ -67,3 +67,10 @@ Summary for Rahul:
   Was at position ~22 before the drop, so not a page-1 page.
 - Found, not changed: the builder's "upload your existing resume" step reads the file with Gemini (an AI
   model) on the server. Rahul wants no LLM for scoring; the upload-to-prefill step is a separate decision.
+- 24 Dec 00:15 (Rahul: "give the score, point out the good, point out the bad, that's it; do not mark a good
+  resume down"): calibrated the ATS score against what Resume Worded's public pages and open-source checkers
+  measure (quantified lines, action openers, weak verbs, filler, length, sections, ATS parsing). Changes:
+  action opener = any verb (past -ed, irregulars, present tense), not a whitelist; "numbers" passes at 30% of
+  lines (a healthy share, not every line); length passes from 200 words (one-page fresher resumes); two new
+  rules (repeated opening verb, lines over 38 words); numbers and action openers count double. Results now
+  open with two cards: "What is good" and "What to fix". Still no AI model and nothing uploaded.

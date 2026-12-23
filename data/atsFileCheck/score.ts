@@ -7,11 +7,24 @@
 import type { Check, Status } from './checks'
 import type { Extracted } from './extract'
 
-const STRONG = new Set(
-  `achieved analysed analyzed automated built closed coached created cut delivered designed developed drove grew improved increased launched led managed migrated negotiated organised organized owned planned presented raised reduced resolved saved scaled shipped sold solved streamlined taught tested trained won wrote`.split(
+// A line "starts with an action" when its first word is a verb: past tense (-ed), a common
+// irregular past form, or a present-tense verb used for a current job. A whitelist of "power
+// verbs" would mark good resumes down for using a verb we did not list.
+const IRREGULAR = new Set(
+  `built led won wrote ran cut grew drove sold taught set made took gave began held kept brought sent spent oversaw undertook rebuilt redid spoke chose found got met paid put read saw stood told understood withdrew arose became bought caught dealt drew fed flew forecast froze hit hung knew laid left lent lost meant overcame rose shot shrank sought spun spread stuck struck swept swore threw undid upheld wove`.split(
     ' '
   )
 )
+const PRESENT = new Set(
+  `manage lead build design develop own run drive analyse analyze create deliver support maintain write plan coordinate handle prepare present review train mentor test deploy monitor negotiate sell research track report oversee conduct implement optimise optimize automate`.split(
+    ' '
+  )
+)
+const NOT_VERB = new Set(
+  `based related skilled experienced interested needed dedicated motivated`.split(' ')
+)
+export const startsWithAction = (w: string) =>
+  !NOT_VERB.has(w) && (/[a-z]{2,}ed$/.test(w) || IRREGULAR.has(w) || PRESENT.has(w))
 const WEAK =
   /^(responsible for|worked on|helped|assisted|involved in|duties included|tasked with|participated in)\b/i
 const FILLER =
@@ -44,9 +57,9 @@ export function contentChecks(ex: Extracted): Check[] {
   add(
     'numbers',
     'Lines with a number',
-    numShare >= 40 ? 'pass' : numShare >= 15 ? 'warn' : 'fail',
+    numShare >= 30 ? 'pass' : numShare >= 12 ? 'warn' : 'fail',
     `${withNum} of ${lines.length} full lines carry a number (${numShare}%). Years are not counted.`,
-    numShare >= 40
+    numShare >= 30
       ? undefined
       : 'Add how many, how much or how fast to your experience and project lines: team size, money, time saved, users.'
   )
@@ -57,15 +70,15 @@ export function contentChecks(ex: Extracted): Check[] {
         ?.toLowerCase()
         .replace(/[^a-z]/g, '') ?? ''
   )
-  const strong = first.filter((w) => STRONG.has(w)).length
   const weak = lines.filter((l) => WEAK.test(l)).length
+  const strong = lines.filter((l, i) => !WEAK.test(l) && startsWithAction(first[i])).length
   const strongShare = pct(strong, lines.length)
   add(
     'verbs',
     'Lines that start with an action',
-    weak === 0 && strongShare >= 30 ? 'pass' : weak > 3 || strongShare < 10 ? 'fail' : 'warn',
-    `${strong} lines start with a strong verb (built, led, reduced…); ${weak} start with a weak opener such as "responsible for" or "worked on".`,
-    weak === 0 && strongShare >= 30
+    weak <= 1 && strongShare >= 45 ? 'pass' : weak >= 3 || strongShare < 20 ? 'fail' : 'warn',
+    `${strong} of ${lines.length} full lines start with a verb (built, led, reduced…); ${weak} start with a weak opener such as "responsible for" or "worked on".`,
+    weak <= 1 && strongShare >= 45
       ? undefined
       : 'Start each line with what you did: "Built", "Led", "Reduced". Replace "Responsible for X" with the result of X.'
   )
@@ -73,11 +86,11 @@ export function contentChecks(ex: Extracted): Check[] {
   add(
     'length',
     'Length',
-    total >= 250 && total <= 900 ? 'pass' : total < 150 || total > 1300 ? 'fail' : 'warn',
-    `${total} words. One full page is usually 350 to 700 words.`,
-    total < 250
+    total >= 200 && total <= 1000 ? 'pass' : total < 120 || total > 1400 ? 'fail' : 'warn',
+    `${total} words. One page is usually 250 to 700 words; two pages up to about 1,000.`,
+    total < 200
       ? 'Too thin to judge you on. Add projects, internships or positions of responsibility with results.'
-      : total > 900
+      : total > 1000
         ? 'Cut older or weaker lines so the strongest ones are seen in a 10-second skim.'
         : undefined
   )
@@ -115,13 +128,47 @@ export function contentChecks(ex: Extracted): Check[] {
       ? undefined
       : 'Delete the adjectives and show the trait in a line with a result. Drop "I" and "my": resume lines start with the verb.'
   )
+  const counts = new Map<string, number>()
+  first.filter(startsWithAction).forEach((w) => counts.set(w, (counts.get(w) ?? 0) + 1))
+  const repeated = [...counts.entries()].filter(([, n]) => n >= 4).map(([w, n]) => `${w} (${n})`)
+  add(
+    'repeat',
+    'Varied opening words',
+    repeated.length === 0 ? 'pass' : 'warn',
+    repeated.length === 0
+      ? 'No opening verb is used four or more times.'
+      : `Used four or more times to open a line: ${repeated.join(', ')}.`,
+    repeated.length === 0 ? undefined : 'Swap some for a more exact verb: what did you actually do?'
+  )
+
+  const long = lines.filter((l) => words(l).length > 38).length
+  add(
+    'long',
+    'Lines short enough to skim',
+    long === 0 ? 'pass' : long <= 2 ? 'warn' : 'fail',
+    long === 0
+      ? 'No line runs past about two printed lines.'
+      : `${long} line${long === 1 ? ' runs' : 's run'} past 38 words.`,
+    long === 0 ? undefined : 'Split long lines in two, or cut the setup and keep the result.'
+  )
   return c
 }
 
+/** Numbers and action openers matter most to a recruiter, so they count double. */
+const WEIGHT: Record<string, number> = { numbers: 2, verbs: 2 }
+
 const VALUE: Record<Status, number | null> = { pass: 1, warn: 0.5, fail: 0, na: null }
 const avg = (checks: Check[]) => {
-  const v = checks.map((c) => VALUE[c.status]).filter((x): x is number => x !== null)
-  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null
+  let sum = 0
+  let weight = 0
+  for (const c of checks) {
+    const v = VALUE[c.status]
+    if (v === null) continue
+    const w = WEIGHT[c.id] ?? 1
+    sum += v * w
+    weight += w
+  }
+  return weight ? sum / weight : null
 }
 
 export type Score = {

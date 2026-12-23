@@ -564,6 +564,44 @@ export default function AtsFileChecker() {
             </div>
           </div>
 
+          {(() => {
+            const all = [...checks, ...content].filter((c) => c.status !== 'na')
+            const good = all.filter((c) => c.status === 'pass')
+            const bad = all.filter((c) => c.status !== 'pass')
+            return (
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-3xl bg-leaf-soft p-5 ring-1 ring-border">
+                  <div className={`${kicker} text-fg-3`}>What is good ({good.length})</div>
+                  <ul className="mt-3 space-y-1.5 text-small text-fg">
+                    {good.map((c) => (
+                      <li key={c.id + c.label} className="flex gap-2">
+                        <span aria-hidden="true" className="font-bold text-leaf">
+                          ✓
+                        </span>
+                        {c.label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-3xl bg-sun-soft p-5 ring-1 ring-border">
+                  <div className={`${kicker} text-fg-3`}>What to fix ({bad.length})</div>
+                  {bad.length === 0 ? (
+                    <p className="mt-3 text-small text-fg">Nothing flagged. Send it.</p>
+                  ) : (
+                    <ul className="mt-3 space-y-2 text-small text-fg">
+                      {bad.map((c) => (
+                        <li key={c.id + c.label}>
+                          <span className="font-semibold">{c.label}.</span>{' '}
+                          <span className="text-fg-2">{c.fix ?? c.detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            )
+          })()}
+
           {content.length > 0 && (
             <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
               <div className={`${kicker} text-fg-3`}>Your lines: what a recruiter skims for</div>
