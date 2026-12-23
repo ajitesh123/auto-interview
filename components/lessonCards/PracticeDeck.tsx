@@ -22,10 +22,13 @@ export default function PracticeDeck({
   cards,
   title = 'Warm up with real questions',
   compact = false,
+  outLoudHref = '/free-mock-interview',
 }: {
   cards: DeckCard[]
   title?: string
   compact?: boolean
+  /** Where "Say it out loud" goes; on the mock interview page itself, the picker's anchor */
+  outLoudHref?: string
 }) {
   const [i, setI] = useState(0)
   const [open, setOpen] = useState(false)
@@ -148,7 +151,7 @@ export default function PracticeDeck({
 
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
-            href="/free-mock-interview"
+            href={outLoudHref}
             className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong"
           >
             Say it out loud
