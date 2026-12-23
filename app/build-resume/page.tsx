@@ -178,8 +178,7 @@ export default function BuildResume() {
             Free resume (CV) builder.
           </h1>
           <p className="mt-4 max-w-[56ch] text-body-lg text-fg-2">
-            Fill in seven short sections, pick a template and download a Word file. Start typing
-            below.
+            Fill in seven short sections, pick a template and download a Word file. Start below.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {PROMISES.map((p) => (
