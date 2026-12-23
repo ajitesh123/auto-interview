@@ -3,6 +3,38 @@
 These are Rahul's standing decisions (Dec 2026). They apply to every run, including the scheduled
 "Auto Interview build" task.
 
+## RECOVERY MODE (Rahul, Dec 23 2026): this section overrides everything below AND the task prompt
+
+Google demoted the whole site on Dec 21 2026 (impressions 3,000/day to under 400; pages still indexed, no
+manual action). Cause: too many AI-written pages published too fast, many "best/vs/alternatives" lists that
+put our product first, mixed topics, 709 pages Google refused to index. Research and numbers:
+docs/research/2026-12-23-google-demotion-recovery-plan.md. Read it every run (if it is missing, do
+nothing but the rules below).
+
+Until Rahul lifts this:
+
+- NO new blog posts, NO new role hubs, NO new country pages, NO new sub-pages, even if the task
+  prompt asks for one. The nightly-post rule, the 24-hour launch-post rule, the hub build order and
+  the country batches below are all PAUSED.
+- Every run does ONE thing well: improve, merge or update existing pages. At most 3 pages a run.
+  Quality over count: a run that fixes one page properly is a good run.
+- Useful to a person who wants to practise, learn and crack the interview: that is the only test.
+  Each page must have something a reader cannot get from ten other sites (a working tool, sourced
+  questions, real pay data, a worked example). If it has nothing, merge it into a stronger page.
+- One place for each job: a few strong top-level pages people are routed to (free mock interview,
+  free CV / resume builder, role guides, salary, interview questions). Do not create sub-pages of
+  sub-pages; fold thin sub-pages into their parent.
+- Keep the Paul Graham and MBA sections (Rahul: do not delete). Merge thin pages inside them into
+  fewer, fuller pages when their turn comes.
+- Removal rule (Rahul): only posts that are off-topic, published 6+ months ago AND with zero
+  impressions in the last 6 months of Search Console. Never remove anything in a scheduled run:
+  the list goes to Rahul first.
+- Do not touch pages that still get impressions or clicks except to improve them, one at a time.
+- No "our pick"/ranked-first self-promotion in lists. Tough Tongue AI may appear once, labelled
+  "our product", outside the ranking.
+- Never bump lastmod without a real content change. No IndexNow kicks for cosmetic edits.
+- Log every run in docs/recovery-log.md: page, what changed, why.
+
 ## Look and feel: Lesson Cards + Mitra
 
 - Lesson Cards theme everywhere: bg #F7F5F0, white cards, ink #141414, blue #4A6CF7, sun #FFD338,
