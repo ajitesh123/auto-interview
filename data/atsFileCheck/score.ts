@@ -138,8 +138,13 @@ export function scoreOf(fileChecks: Check[], content: Check[]): Score {
   const file = f === null ? null : Math.round(f * 100)
   const cont = k === null ? null : Math.round(k * 100)
   // If no text could be read, the lines cannot be judged: the file part alone, capped low.
-  const total =
+  // A file problem a parser trips on (two columns, text boxes, no selectable text) caps the score:
+  // good lines do not help if software cannot read them in order.
+  const fails = fileChecks.filter((c) => c.status === 'fail').length
+  const cap = fails === 0 ? 100 : fails === 1 ? 69 : 49
+  const raw =
     k === null ? Math.min(35, Math.round((f ?? 0) * 60)) : Math.round((f ?? 0) * 60 + k * 40)
+  const total = Math.min(raw, cap)
   const band =
     k === null
       ? 'Hard to read'
