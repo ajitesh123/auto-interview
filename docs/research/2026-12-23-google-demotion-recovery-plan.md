@@ -75,3 +75,45 @@ sales-reps-wasting-80-percent-day-leads-never-buy-fix 4 · sales-training-non-sa
 sales-training-not-boring-yours-is-how-to-fix-2026 4 · what-is-ai-cold-calling-outbound-voice-ai-guide-2026 1 ·
 what-is-ai-sales-roleplay-training-why-top-teams-use-it-2026 5 · will-ai-ever-close-sales-deals-replace-human-closers 3 ·
 will-customers-hate-ai-calls-prospect-experience-truth-2026 3
+
+## Hand research, 23 Dec 2026 (Google India, Bing India, Brave) — this REPLACES the order of work above
+
+Full document for Rahul: https://claude.ai/artifact/DDKJiVGf3n438PKgxYAUEL
+
+- Google only: Bing still ranks us (4th "founders office salary india", 4th "gtm engineer resume example";
+  1,220 pages listed). Brave unclear (partial results, then blocked).
+- Every Google page-1 result for the big searches is a working tool, not an article.
+  free mock interview: Internshala, Pramp, Huru, HackerRank, freemockinterview.com (one-person site, #1 on
+  Google and Bing: pick 1 of 133 profiles, Start, speak, submit, feedback, no login; 2,400 words below the
+  tool), Mocklingo, InterviewBit. Winnable.
+  ats resume checker free: Enhancv, Naukri, Toptal, Jobscan, cvscan.in (one upload button, 0-100 score,
+  under 600 words). Possible.
+  free resume builder / cv maker / templates / cover letter: Canva, Adobe, Microsoft, FlowCV, Naukri.
+  Head terms very hard; role-specific versions are open.
+- Our gaps: /free-mock-interview has 4 voice interviews (winners 100+ roles, no mic needed);
+  /build-resume sends only 113 words in the HTML (builder is client-side: looks empty to Google);
+  three checker pages for one job (/ats-resume-checker, /ats-score, /resume-keyword-checker);
+  /cover-letter is strong but 5,000 words; /interview-questions has no practise-in-place.
+
+### Page standard (every page touched must pass all six)
+
+1. Something to do in the first screen, no login. 2. Works for the visitor's own role. 3. Little text up
+   top; reading below the tool in short blocks and cards. 4. Light motion and Mitra, never a wall of text.
+2. Everything visible in the server HTML. 6. Reviewed by a named person (Ajitesh Abhishek or Rahul Umare)
+   with the date — add the line only when Rahul confirms the review; never invent it.
+
+### Order of work (one page per run; check Google first, leave page-1 pages alone)
+
+1. /free-mock-interview: any of the 19 roles, typed practice mode without a mic, feedback on the page.
+2. /build-resume: builder content in the server HTML; one promise up top (free, Word and PDF, no login).
+3. ATS checker: PROPOSE folding the three pages into one (redirects need Rahul's OK; do not do it in a run).
+4. /interview-questions: pick role, real questions, practise each in place.
+5. /cover-letter: keep the builder, cut and space the reading.
+6. /resources: one page routing to all of the above, with free PDFs of our own material.
+7. Role guides, salary, Paul Graham, MBA: bring to the standard; merge thin pages inside a section.
+8. Sales / AI calling posts: merge the 47 weakest, group by group, after a Google check and Rahul's OK.
+
+### Goals (targets, not forecasts)
+
+Recover: Google impressions above 2,500/day and clicks above 10/day by end of March 2027. Then page 1 on
+Google India for "free mock interview" by June 2027. Then 100 clicks/day. 1,000/day stays the long-term aim.
