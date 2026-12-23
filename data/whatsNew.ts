@@ -31,6 +31,15 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2026-12-23',
+    kind: 'role',
+    for: 'jobs',
+    title:
+      'Customer success manager interview prep: adoption, renewals, escalations and the mock QBR',
+    href: '/customer-success-manager',
+    body: '45 questions candidates reported at HubSpot, Salesforce, Microsoft, Zendesk, Okta, Gainsight, Datadog, Freshworks and Adobe: adoption plans, churn and renewals, your KPIs and ARR, escalations and outages, trust with executives and technical CSM basics, with model answers, NRR/GRR and renewal-discount practice questions, the presentation round and pay ranges from AmbitionBox and US job posts.',
+  },
+  {
     date: '2026-12-22',
     kind: 'role',
     for: 'jobs',

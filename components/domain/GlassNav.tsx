@@ -36,6 +36,7 @@ const GROUPS: Group[] = [
       { href: '/sales', label: 'Sales (SDR, AE)' },
       { href: '/marketing-manager', label: 'Marketing Manager' },
       { href: '/financial-analyst', label: 'Financial Analyst' },
+      { href: '/customer-success-manager', label: 'Customer Success Manager' },
       { href: '/gtm-engineer', label: 'GTM Engineer' },
       { href: '/growth', label: 'Growth' },
       { href: '/strategy-and-operations', label: 'Strategy & Operations' },

@@ -62,6 +62,7 @@ const RAIL_ORDER = [
   'sales',
   'marketing-manager',
   'financial-analyst',
+  'customer-success-manager',
   'gtm-engineer',
   'growth',
   'strategy-and-operations',
