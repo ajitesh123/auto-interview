@@ -555,10 +555,10 @@ export default function AtsFileChecker() {
                   </div>
                 </dl>
                 <p className="mt-3 max-w-[60ch] text-caption leading-relaxed text-fg-3">
-                  Counted by fixed rules in your browser, with no AI model: 60 points for the file
-                  checks below, 40 for your lines. One file problem marked Fix caps the score at 69,
-                  two or more at 49. It is our score, not an ATS's. Real hiring systems do not show
-                  candidates a score.
+                  Counted by fixed rules in your browser, with no AI model. Every check earns points
+                  (about 40% for whether software can read the file, 60% for your lines), and
+                  serious file problems pull the whole score down. It is our score, not an ATS's:
+                  real hiring systems do not show candidates a score.
                 </p>
               </div>
             </div>

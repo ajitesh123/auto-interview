@@ -74,3 +74,9 @@ Summary for Rahul:
   lines (a healthy share, not every line); length passes from 200 words (one-page fresher resumes); two new
   rules (repeated opening verb, lines over 38 words); numbers and action openers count double. Results now
   open with two cards: "What is good" and "What to fix". Still no AI model and nothing uploaded.
+- 24 Dec 00:40 (Rahul: "everything is 69, 98 or 49"): he was right, the hard caps made scores cluster. Replaced
+  with graded scoring: every content rule earns partial credit (0 to 1) from the actual share or count, each
+  check has its own points (numbers 40, action openers 20, readable text 12, columns 9 …; file about 40% of
+  the total, lines about 60%), and a failed file check scales the whole score (two columns x0.86, text box
+  x0.9, no readable text x0.4) instead of capping it. Tested on 11 made-up variations: scores from 37 to 100
+  with no two clusters. Chips (Pass/Check/Fix) are derived from the same credit as the points.

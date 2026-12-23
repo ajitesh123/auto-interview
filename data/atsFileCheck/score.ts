@@ -49,19 +49,30 @@ export function contentChecks(ex: Extracted): Check[] {
   if (total < 40) return []
   const lines = bodyLines(ex)
   const c: Check[] = []
-  const add = (id: string, label: string, status: Status, detail: string, fix?: string) =>
-    c.push({ id, label, status, detail, fix, sources: [] })
+  const clamp = (x: number) => Math.max(0, Math.min(1, x))
+  /** status comes from the credit, so the chip and the points always agree */
+  const add = (id: string, label: string, credit: number, detail: string, fix: string) => {
+    const k = clamp(credit)
+    const status: Status = k >= 0.85 ? 'pass' : k >= 0.45 ? 'warn' : 'fail'
+    c.push({
+      id,
+      label,
+      status,
+      detail,
+      fix: status === 'pass' ? undefined : fix,
+      sources: [],
+      credit: k,
+    })
+  }
 
   const withNum = lines.filter((l) => /\d/.test(l.replace(YEAR, ''))).length
   const numShare = pct(withNum, lines.length)
   add(
     'numbers',
     'Lines with a number',
-    numShare >= 30 ? 'pass' : numShare >= 12 ? 'warn' : 'fail',
+    numShare / 60,
     `${withNum} of ${lines.length} full lines carry a number (${numShare}%). Years are not counted.`,
-    numShare >= 30
-      ? undefined
-      : 'Add how many, how much or how fast to your experience and project lines: team size, money, time saved, users.'
+    'Add how many, how much or how fast to your experience and project lines: team size, money, time saved, users.'
   )
 
   const first = lines.map(
@@ -76,45 +87,39 @@ export function contentChecks(ex: Extracted): Check[] {
   add(
     'verbs',
     'Lines that start with an action',
-    weak <= 1 && strongShare >= 45 ? 'pass' : weak >= 3 || strongShare < 20 ? 'fail' : 'warn',
+    strongShare / 75 - weak * 0.12,
     `${strong} of ${lines.length} full lines start with a verb (built, led, reduced…); ${weak} start with a weak opener such as "responsible for" or "worked on".`,
-    weak <= 1 && strongShare >= 45
-      ? undefined
-      : 'Start each line with what you did: "Built", "Led", "Reduced". Replace "Responsible for X" with the result of X.'
+    'Start each line with what you did: "Built", "Led", "Reduced". Replace "Responsible for X" with the result of X.'
   )
 
   add(
     'length',
     'Length',
-    total >= 200 && total <= 1000 ? 'pass' : total < 120 || total > 1400 ? 'fail' : 'warn',
+    total < 200 ? (total - 80) / 120 : total <= 1000 ? 1 : 1 - (total - 1000) / 850,
     `${total} words. One page is usually 250 to 700 words; two pages up to about 1,000.`,
     total < 200
       ? 'Too thin to judge you on. Add projects, internships or positions of responsibility with results.'
-      : total > 1000
-        ? 'Cut older or weaker lines so the strongest ones are seen in a 10-second skim.'
-        : undefined
+      : 'Cut older or weaker lines so the strongest ones are seen in a 10-second skim.'
   )
 
   const years = new Set(text.match(YEAR) ?? []).size
   add(
     'dates',
     'Dates a system can place',
-    years >= 2 ? 'pass' : years === 1 ? 'warn' : 'fail',
+    years >= 2 ? 1 : years * 0.5,
     `${years} different year${years === 1 ? '' : 's'} found in the text.`,
-    years >= 2
-      ? undefined
-      : 'Give start and end dates (month and year) for each job, internship and degree.'
+    'Give start and end dates (month and year) for each job, internship and degree.'
   )
 
   const hasLink = LINK.test(text) || LINK.test(ex.headerFooter.text)
   add(
     'link',
     'A link to more of your work',
-    hasLink ? 'pass' : 'warn',
+    hasLink ? 1 : 0.5,
     hasLink
       ? 'A LinkedIn, GitHub or portfolio link was found.'
       : 'No LinkedIn, GitHub or portfolio link was found in the text.',
-    hasLink ? undefined : 'Add your LinkedIn URL as plain text next to your email.'
+    'Add your LinkedIn URL as plain text next to your email.'
   )
 
   const filler = (text.match(FILLER) ?? []).length
@@ -122,11 +127,9 @@ export function contentChecks(ex: Extracted): Check[] {
   add(
     'filler',
     'No filler words',
-    filler <= 1 && firstPerson <= 3 ? 'pass' : filler > 4 || firstPerson > 10 ? 'fail' : 'warn',
+    1 - filler * 0.15 - Math.max(0, firstPerson - 2) * 0.06,
     `${filler} filler phrase${filler === 1 ? '' : 's'} (hard-working, team player, passionate…) and ${firstPerson} use${firstPerson === 1 ? '' : 's'} of "I", "my" or "me".`,
-    filler <= 1 && firstPerson <= 3
-      ? undefined
-      : 'Delete the adjectives and show the trait in a line with a result. Drop "I" and "my": resume lines start with the verb.'
+    'Delete the adjectives and show the trait in a line with a result. Drop "I" and "my": resume lines start with the verb.'
   )
   const counts = new Map<string, number>()
   first.filter(startsWithAction).forEach((w) => counts.set(w, (counts.get(w) ?? 0) + 1))
@@ -134,71 +137,108 @@ export function contentChecks(ex: Extracted): Check[] {
   add(
     'repeat',
     'Varied opening words',
-    repeated.length === 0 ? 'pass' : 'warn',
+    1 - repeated.length * 0.3,
     repeated.length === 0
       ? 'No opening verb is used four or more times.'
       : `Used four or more times to open a line: ${repeated.join(', ')}.`,
-    repeated.length === 0 ? undefined : 'Swap some for a more exact verb: what did you actually do?'
+    'Swap some for a more exact verb: what did you actually do?'
   )
 
   const long = lines.filter((l) => words(l).length > 38).length
   add(
     'long',
     'Lines short enough to skim',
-    long === 0 ? 'pass' : long <= 2 ? 'warn' : 'fail',
+    1 - long * 0.25,
     long === 0
       ? 'No line runs past about two printed lines.'
       : `${long} line${long === 1 ? ' runs' : 's run'} past 38 words.`,
-    long === 0 ? undefined : 'Split long lines in two, or cut the setup and keep the result.'
+    'Split long lines in two, or cut the setup and keep the result.'
   )
   return c
 }
 
-/** Numbers and action openers matter most to a recruiter, so they count double. */
-const WEIGHT: Record<string, number> = { numbers: 2, verbs: 2 }
-
+/**
+ * Points per check. File checks: can software read it (about 40% of the total). Content checks:
+ * are the lines concrete (about 60%). Weights follow how much each problem costs a candidate:
+ * unreadable text and jumbled columns most, file size and page count least.
+ */
+const POINTS: Record<string, number> = {
+  text: 12,
+  columns: 9,
+  contact: 7,
+  headings: 7,
+  type: 6,
+  tables: 5,
+  boxes: 5,
+  password: 4,
+  header: 4,
+  glyphs: 3,
+  images: 2,
+  size: 1,
+  pages: 1,
+  numbers: 40,
+  verbs: 20,
+  filler: 9,
+  length: 8,
+  dates: 6,
+  long: 5,
+  repeat: 4,
+  link: 3,
+}
+/** A failed file check also scales the whole score: good lines help less if software cannot read them. */
+const DAMP: Record<string, number> = {
+  text: 0.4,
+  password: 0.3,
+  type: 0.45,
+  columns: 0.86,
+  boxes: 0.9,
+  tables: 0.92,
+  contact: 0.9,
+  headings: 0.93,
+  header: 0.95,
+  glyphs: 0.93,
+}
 const VALUE: Record<Status, number | null> = { pass: 1, warn: 0.5, fail: 0, na: null }
-const avg = (checks: Check[]) => {
-  let sum = 0
-  let weight = 0
+
+function tally(checks: Check[]) {
+  let got = 0
+  let max = 0
   for (const c of checks) {
-    const v = VALUE[c.status]
+    const v = c.credit ?? VALUE[c.status]
     if (v === null) continue
-    const w = WEIGHT[c.id] ?? 1
-    sum += v * w
-    weight += w
+    const w = POINTS[c.id] ?? 2
+    got += v * w
+    max += w
   }
-  return weight ? sum / weight : null
+  return { got, max }
 }
 
 export type Score = {
   total: number
   file: number | null
   content: number | null
-  band: 'Strong' | 'Good, with fixes' | 'Needs work' | 'Hard to read'
+  band: 'Strong' | 'Good, with fixes' | 'Needs work' | 'Weak' | 'Hard to read'
 }
 
-/** 60 points for "can software read the file", 40 for "are the lines concrete". */
 export function scoreOf(fileChecks: Check[], content: Check[]): Score {
-  const f = avg(fileChecks)
-  const k = content.length ? avg(content) : null
-  const file = f === null ? null : Math.round(f * 100)
-  const cont = k === null ? null : Math.round(k * 100)
-  // If no text could be read, the lines cannot be judged: the file part alone, capped low.
-  // A file problem a parser trips on (two columns, text boxes, no selectable text) caps the score:
-  // good lines do not help if software cannot read them in order.
-  const fails = fileChecks.filter((c) => c.status === 'fail').length
-  const cap = fails === 0 ? 100 : fails === 1 ? 69 : 49
-  const raw =
-    k === null ? Math.min(35, Math.round((f ?? 0) * 60)) : Math.round((f ?? 0) * 60 + k * 40)
-  const total = Math.min(raw, cap)
-  const band =
-    k === null
-      ? 'Hard to read'
-      : total >= 85
-        ? 'Strong'
-        : total >= 65
-          ? 'Good, with fixes'
-          : 'Needs work'
+  const f = tally(fileChecks)
+  const k = tally(content)
+  const file = f.max ? Math.round((f.got / f.max) * 100) : null
+  const cont = k.max ? Math.round((k.got / k.max) * 100) : null
+  const damp = fileChecks
+    .filter((c) => c.status === 'fail')
+    .reduce((m, c) => m * (DAMP[c.id] ?? 1), 1)
+  // No readable text: the lines cannot be judged, so they earn nothing.
+  const max = f.max + (k.max || 95)
+  const total = max ? Math.round(((f.got + k.got) / max) * 100 * damp) : 0
+  const band = !k.max
+    ? 'Hard to read'
+    : total >= 85
+      ? 'Strong'
+      : total >= 68
+        ? 'Good, with fixes'
+        : total >= 50
+          ? 'Needs work'
+          : 'Weak'
   return { total, file, content: cont, band }
 }

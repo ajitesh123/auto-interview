@@ -15,6 +15,8 @@ export type Check = {
   detail: string
   fix?: string
   sources: SourceKey[]
+  /** 0 to 1: how much of this check's points the resume earns (content checks; see score.ts). */
+  credit?: number
 }
 
 export const PARSE_LIMIT_MB = 2.5
