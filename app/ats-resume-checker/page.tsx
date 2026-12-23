@@ -19,9 +19,9 @@ import SAMPLES from '@/data/atsFileCheck/sampleResults.json'
 
 const PAGE_URL = 'https://www.autointerviewai.com/ats-resume-checker'
 const UPDATED = '2026-11-24'
-const TITLE = 'Free ATS Resume Checker: See What the Parser Reads'
+const TITLE = 'Free ATS Resume Checker & Score: No AI, No Upload'
 const DESC =
-  'Drop a PDF or Word resume and see the text an ATS pulls out, line by line. Up to 12 checks: columns, tables, headers, text boxes, icons. Nothing uploaded.'
+  'Free ATS resume checker: drop your PDF or Word resume and get a 0–100 score, the plain text a parser reads and the exact fixes. Fixed rules, no AI, and the file never leaves your browser.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -235,10 +235,11 @@ export default function AtsResumeCheckerPage() {
                 24 Nov 2026
               </div>
               <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                ATS resume checker: see what the parser reads
+                Free ATS resume checker and score
               </h1>
               <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Drop your resume. See the plain text an ATS actually reads.
+                Drop your resume. Get a score out of 100, see the text an ATS actually reads, and
+                what to fix.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a

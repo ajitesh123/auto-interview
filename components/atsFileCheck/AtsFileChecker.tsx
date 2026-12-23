@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { contentChecks, scoreOf, type Score } from '@/data/atsFileCheck/score'
 import {
   blank,
   extractDocx,
@@ -81,6 +82,64 @@ export const SAMPLE_FILES = [
 ]
 
 type Result = { ex: Extracted; checks: Check[]; data: Uint8Array | null }
+
+const SCAN_STEPS = [
+  'Reading the file',
+  'Finding your sections',
+  'Checking the layout',
+  'Scoring your lines',
+]
+const SCAN_MS = 1800
+
+/** Score ring: counts up to the score once, unless the visitor prefers reduced motion. */
+function ScoreRing({ score }: { score: Score }) {
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setN(score.total)
+      return
+    }
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 900)
+      setN(Math.round(score.total * (1 - Math.pow(1 - k, 3))))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [score.total])
+  const R = 52
+  const C = 2 * Math.PI * R
+  const tone = score.total >= 85 ? 'text-leaf' : score.total >= 65 ? 'text-signal' : 'text-sun-ink'
+  return (
+    <div
+      className="relative h-36 w-36 shrink-0"
+      role="img"
+      aria-label={`Score ${score.total} out of 100`}
+    >
+      <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
+        <circle cx="60" cy="60" r={R} fill="none" strokeWidth="10" className="stroke-muted" />
+        <circle
+          cx="60"
+          cy="60"
+          r={R}
+          fill="none"
+          strokeWidth="10"
+          strokeLinecap="round"
+          stroke="currentColor"
+          className={tone}
+          strokeDasharray={C}
+          strokeDashoffset={C * (1 - n / 100)}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-[2.25rem] font-bold tabular-nums leading-none text-fg">{n}</span>
+        <span className="text-caption text-fg-3">out of 100</span>
+      </div>
+    </div>
+  )
+}
 type View = 'rows' | 'stream' | 'hf' | 'boxes'
 
 function Chip({ s }: { s: Status }) {
@@ -145,6 +204,17 @@ export default function AtsFileChecker() {
   const [res, setRes] = useState<Result | null>(null)
   const [view, setView] = useState<View>('rows')
   const [copied, setCopied] = useState(false)
+  const [scanStep, setScanStep] = useState(0)
+
+  useEffect(() => {
+    if (phase !== 'reading') return
+    setScanStep(0)
+    const id = window.setInterval(
+      () => setScanStep((x) => Math.min(x + 1, SCAN_STEPS.length - 1)),
+      SCAN_MS / SCAN_STEPS.length
+    )
+    return () => window.clearInterval(id)
+  }, [phase])
   const inputRef = useRef<HTMLInputElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
@@ -153,6 +223,7 @@ export default function AtsFileChecker() {
     setPhase('reading')
     setNote(`Reading ${name}…`)
     setRes(null)
+    const started = Date.now()
     try {
       const kind = kindOf(name, data)
       let ex: Extracted
@@ -162,6 +233,9 @@ export default function AtsFileChecker() {
         ex = await extractDocx(data, name, JSZip)
       } else ex = blank(kind, name, data.byteLength)
       const checks = runChecks(ex)
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const wait = reduce ? 0 : SCAN_MS - (Date.now() - started)
+      if (wait > 0) await new Promise((r) => window.setTimeout(r, wait))
       setRes({ ex, checks, data: kind === 'pdf' ? data : null })
       setView(ex.kind === 'pdf' ? (ex.columnPages.length ? 'rows' : 'stream') : 'stream')
       const s = summary(checks)
@@ -252,6 +326,8 @@ export default function AtsFileChecker() {
   const ex = res?.ex
   const checks = res?.checks ?? []
   const s = summary(checks)
+  const content = ex && !ex.error && !ex.password ? contentChecks(ex) : []
+  const score = scoreOf(checks, content)
   const jumps = ex ? columnJumps(ex, 1) : { jumps: 0, lines: 0 }
   const split = ex?.columnPages.find((c) => c.page === 1)
   const isPdf = ex?.kind === 'pdf'
@@ -379,6 +455,53 @@ export default function AtsFileChecker() {
         </div>
       </div>
 
+      {phase === 'reading' && (
+        <div
+          className="kc-in overflow-hidden rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border"
+          aria-hidden="true"
+        >
+          <div className="mx-auto flex max-w-md items-center gap-5">
+            <div className="relative h-24 w-[4.5rem] shrink-0 overflow-hidden rounded-lg bg-bg ring-1 ring-border-strong">
+              <div className="space-y-1.5 p-2.5">
+                {[100, 70, 100, 85, 60, 100, 75, 90].map((w, i) => (
+                  <span
+                    key={i}
+                    className="block h-1 rounded-full bg-fg-3/40"
+                    style={{ width: `${w}%` }}
+                  />
+                ))}
+              </div>
+              <span className="ats-scan absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-signal/0 via-signal/35 to-signal/0" />
+            </div>
+            <ol className="min-w-0 space-y-1.5">
+              {SCAN_STEPS.map((t, i) => (
+                <li
+                  key={t}
+                  className={`flex items-center gap-2 text-small transition-colors duration-base ${
+                    i < scanStep
+                      ? 'text-fg-3'
+                      : i === scanStep
+                        ? 'font-semibold text-fg'
+                        : 'text-fg-3/60'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-2 w-2 rounded-full ${
+                      i < scanStep
+                        ? 'bg-leaf'
+                        : i === scanStep
+                          ? 'animate-pulse bg-signal'
+                          : 'bg-border-strong'
+                    }`}
+                  />
+                  {t}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      )}
+
       <p aria-live="polite" className="min-h-[1.5rem] text-small text-fg-2">
         {note}
       </p>
@@ -408,6 +531,60 @@ export default function AtsFileChecker() {
               </span>
             </div>
           </div>
+
+          <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-7">
+            <div className="flex flex-col items-center gap-6 sm:flex-row">
+              <ScoreRing key={ex.fileName + score.total} score={score} />
+              <div className="min-w-0 text-center sm:text-left">
+                <div className={`${kicker} text-fg-3`}>Your resume score</div>
+                <div className="mt-1 text-h3 font-bold tracking-[-0.01em] text-fg">
+                  {score.band}
+                </div>
+                <dl className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-small sm:justify-start">
+                  <div>
+                    <dt className="inline text-fg-3">Can software read it: </dt>
+                    <dd className="inline font-semibold tabular-nums text-fg">
+                      {score.file ?? '–'}/100
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline text-fg-3">Are the lines concrete: </dt>
+                    <dd className="inline font-semibold tabular-nums text-fg">
+                      {score.content ?? '–'}/100
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-3 max-w-[60ch] text-caption leading-relaxed text-fg-3">
+                  Counted by fixed rules in your browser, with no AI model: 60 points for the file
+                  checks below, 40 for your lines. It is our score, not an ATS's. Real hiring
+                  systems do not show candidates a score.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {content.length > 0 && (
+            <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
+              <div className={`${kicker} text-fg-3`}>Your lines: what a recruiter skims for</div>
+              <ul className="mt-3 divide-y divide-border">
+                {content.map((c) => (
+                  <li key={c.id} className="flex gap-3 py-3">
+                    <Chip s={c.status} />
+                    <div className="min-w-0">
+                      <div className="text-small font-semibold text-fg">{c.label}</div>
+                      <p className="mt-0.5 text-small leading-relaxed text-fg-2">{c.detail}</p>
+                      {c.fix && (
+                        <p className="mt-1 text-small leading-relaxed text-fg">
+                          <span className="font-semibold">Fix: </span>
+                          {c.fix}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {readable && <Fields ex={ex} />}
 

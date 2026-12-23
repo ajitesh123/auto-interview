@@ -59,3 +59,11 @@ Summary for Rahul:
   old address; builder steps stay under /build-resume/\*). Menu label "Free resume builder". Added a 3-round
   "Would you shortlist it?" game (QuickCheck, made-up numbers labelled). Rahul's standard for every page:
   the reader is a person; not a wall of text; cards, a small game or a tool that teaches; real new value.
+- 23 Dec, late (Rahul): /ats-resume-checker now gives a 0–100 score. Rule-based, in the browser, no AI model
+  (data/atsFileCheck/score.ts): 60 points from the existing file checks, 40 from six content rules (lines
+  with a number, action-verb openers, length, dates, a link, filler words). Scan animation while the file is
+  read, score ring that counts up, a "Your lines" card with fixes. The page says plainly it is our score and
+  that real ATSs show candidates no score. Title: "Free ATS Resume Checker & Score: No AI, No Upload".
+  Was at position ~22 before the drop, so not a page-1 page.
+- Found, not changed: the builder's "upload your existing resume" step reads the file with Gemini (an AI
+  model) on the server. Rahul wants no LLM for scoring; the upload-to-prefill step is a separate decision.

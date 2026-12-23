@@ -1528,3 +1528,21 @@ html.lcm h2[data-lcm]:not(.lcm-in) {
     transform: scaleY(0.6);
   }
 }
+
+/* ATS checker: scan line over the little page while a resume is being read (Dec 2026) */
+@keyframes ats-scan {
+  0% {
+    transform: translateY(-24px);
+  }
+  100% {
+    transform: translateY(96px);
+  }
+}
+.ats-scan {
+  animation: ats-scan 900ms ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ats-scan {
+    animation: none;
+  }
+}
