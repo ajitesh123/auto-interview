@@ -95,6 +95,8 @@ module.exports = () => {
     },
     async redirects() {
       return [
+        // Dec 23 2026 (Rahul): the builder's landing page is /free-resume-builder; builder steps stay under /build-resume/*
+        { source: '/build-resume', destination: '/free-resume-builder', permanent: true },
         // Nov 2026 clean-up: removed third-party casebook, internal docs and the old job scraper results page
         {
           source: '/downloads/IIMC_Casebook_24-25.pdf',
@@ -160,7 +162,7 @@ module.exports = () => {
         },
         {
           source: '/tags/ats-data',
-          destination: '/build-resume',
+          destination: '/free-resume-builder',
           permanent: true,
         },
         {
@@ -175,7 +177,7 @@ module.exports = () => {
         },
         {
           source: '/ats-checker',
-          destination: '/build-resume',
+          destination: '/free-resume-builder',
           permanent: true,
         },
         {

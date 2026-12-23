@@ -65,7 +65,7 @@ const GROUPS: Group[] = [
     tone: 'bg-leaf-soft',
     items: [
       { href: '/cv-templates', label: 'CV templates', note: 'Word, by role' },
-      { href: '/build-resume', label: 'Resume builder' },
+      { href: '/free-resume-builder', label: 'Free resume builder' },
       { href: '/ats-resume-checker', label: 'ATS resume checker' },
       { href: '/resume-keyword-checker', label: 'Keyword checker' },
       { href: '/cover-letter', label: 'Cover letter' },

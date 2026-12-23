@@ -30,7 +30,7 @@ export default function ContentPage() {
   }
 
   return (
-    <DomainLayout currentPath="/build-resume">
+    <DomainLayout currentPath="/free-resume-builder">
       <ResumeBuilder initialTemplate={selectedTemplate} />
     </DomainLayout>
   )

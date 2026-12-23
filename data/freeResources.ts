@@ -96,7 +96,7 @@ export const FREE_RESOURCE_SECTIONS: ResourceSection[] = [
       },
     ],
     ours: [
-      { label: 'Build your resume (free)', href: '/build-resume' },
+      { label: 'Build your resume (free)', href: '/free-resume-builder' },
       { label: 'Role-based resume templates', href: '/cv-templates' },
     ],
   },

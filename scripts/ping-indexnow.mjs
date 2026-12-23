@@ -72,7 +72,7 @@ function getAllCanonicalUrls() {
     `https://${host}/cv-templates`,
     `https://${host}/free-mock-interview`,
     `https://${host}/ats-score`,
-    `https://${host}/build-resume`,
+    `https://${host}/free-resume-builder`,
     `https://${host}/resume-job-matcher`,
     `https://${host}/ai-calling-roi-calculator`,
     `https://${host}/cold-call-practice`,

@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import DomainLayout from '@/components/domain/DomainLayout'
 import Link from 'next/link'
 import { BuildResumePage } from '@/features/build-resume'
+import QuickCheck from '@/components/blog/QuickCheck'
 
 const PROMISES = [
   'Free, no sign-up',
@@ -47,6 +48,37 @@ const FIXES = [
     strong:
       'Built a weekly sales report in SQL and Excel used by 3 regional managers; cut reporting time from 4 hours to 30 minutes.',
     why: 'Shows the skill in use instead of listing it.',
+  },
+]
+
+// "Would you shortlist it?" game: one line of each pair is stronger. Numbers are made up.
+const GAME = [
+  {
+    q: 'Round 1. Two interns worked on the same project. Whose line gets the interview?',
+    options: [
+      'Helped the marketing team with social media posts and campaigns.',
+      'Wrote 24 Instagram posts for a product launch; the launch reel reached 41,000 views, 3 times the page average.',
+    ],
+    answer: 1,
+    why: 'The second line says exactly what was done, how much, and what came of it. "Helped with" hides your part.',
+  },
+  {
+    q: 'Round 2. Which skills line is stronger for a data analyst job?',
+    options: [
+      'SQL (joins, window functions), Excel (pivot tables, XLOOKUP), Power BI, Python (pandas)',
+      'Hard-working, quick learner, team player, good communication, MS Office',
+    ],
+    answer: 0,
+    why: 'Recruiters and resume scanners search for the tools named in the job post. Soft-skill words are on every resume and prove nothing; show them in your experience lines instead.',
+  },
+  {
+    q: 'Round 3. You have no work experience. Which project line is stronger?',
+    options: [
+      'Made a website for my final-year project using HTML, CSS and JavaScript.',
+      'Built a canteen pre-order site (HTML, CSS, JavaScript) used by 180 students in its first month; cut the lunch queue from 20 minutes to 6.',
+    ],
+    answer: 1,
+    why: 'A project counts as experience when it shows who used it and what changed. Same project, same skills, very different line.',
   },
 ]
 
@@ -125,12 +157,12 @@ export const metadata: Metadata = {
   keywords:
     'resume builder, cv builder, professional resume, resume templates, ATS resume, free resume builder, resume creator, online resume builder',
   alternates: {
-    canonical: 'https://www.autointerviewai.com/build-resume',
+    canonical: 'https://www.autointerviewai.com/free-resume-builder',
   },
   openGraph: {
     title: 'Free Resume Builder — Auto Interview AI',
     description: 'Free resume builder with one-column Word templates.',
-    url: 'https://www.autointerviewai.com/build-resume',
+    url: 'https://www.autointerviewai.com/free-resume-builder',
     siteName: 'Auto Interview AI',
     images: [
       {
@@ -154,7 +186,7 @@ export const metadata: Metadata = {
 
 export default function BuildResume() {
   return (
-    <DomainLayout currentPath="/build-resume">
+    <DomainLayout currentPath="/free-resume-builder">
       {/* FAQ Schema for AI Search Engines */}
       <script
         type="application/ld+json"
@@ -258,6 +290,25 @@ export default function BuildResume() {
               </details>
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="game-title" className="mt-16 max-w-3xl">
+          <h2 id="game-title" className="text-h3 font-bold tracking-[-0.01em] text-fg">
+            Would you shortlist it? A 1-minute game
+          </h2>
+          <p className="mt-2 text-body text-fg-2">
+            Recruiters spend seconds on a resume. Pick the line you would call for an interview.
+          </p>
+          {GAME.map((g, i) => (
+            <QuickCheck
+              key={g.q}
+              q={g.q}
+              options={g.options}
+              answer={g.answer}
+              why={g.why}
+              label={`Round ${i + 1} of ${GAME.length}`}
+            />
+          ))}
         </section>
 
         <section aria-labelledby="roles-title" className="mt-16">

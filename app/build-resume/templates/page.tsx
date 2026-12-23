@@ -17,7 +17,7 @@ export default function TemplatesPage() {
   }
 
   return (
-    <DomainLayout currentPath="/build-resume">
+    <DomainLayout currentPath="/free-resume-builder">
       <InitialTemplateSelection onSelect={handleTemplateSelected} />
     </DomainLayout>
   )

@@ -283,7 +283,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         </p>
         <CampusResumePreview slug={hub.slug} sample={kit.sample} />
         <Link
-          href="/build-resume"
+          href="/free-resume-builder"
           className="inline-flex h-10 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline"
         >
           Prefer to fill it in online? Use the free resume builder <ArrowRightIcon />

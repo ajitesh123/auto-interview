@@ -55,3 +55,7 @@ Summary for Rahul:
   fictional "Sparrow Hawk" author file (used by no post). "Reviewed by" lines are NOT added to pages yet:
   only after Rahul confirms he reviewed that page.
 - Goal (Rahul, 23 Dec): stays 1,000 clicks a day. Do not lower it in plans or reports.
+- 23 Dec, later (Rahul asked for the name change): /build-resume is now /free-resume-builder (permanent redirect from the
+  old address; builder steps stay under /build-resume/\*). Menu label "Free resume builder". Added a 3-round
+  "Would you shortlist it?" game (QuickCheck, made-up numbers labelled). Rahul's standard for every page:
+  the reader is a person; not a wall of text; cards, a small game or a tool that teaches; real new value.

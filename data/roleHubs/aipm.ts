@@ -657,7 +657,7 @@ const aipm: RoleHub = {
   related: [
     { label: 'Product manager resume template', href: '/cv-templates/product-manager' },
     { label: 'Free AI mock interview', href: '/free-mock-interview' },
-    { label: 'Free resume builder', href: '/build-resume' },
+    { label: 'Free resume builder', href: '/free-resume-builder' },
     { label: 'Product Manager hub', href: '/product-manager' },
   ],
   faqs: [

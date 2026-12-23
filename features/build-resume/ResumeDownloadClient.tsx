@@ -30,7 +30,7 @@ const ResumeDownloadClient = () => {
     ) as TemplateOption | null
 
     if (!storedData || !storedId) {
-      router.replace('/build-resume')
+      router.replace('/free-resume-builder')
       return
     }
 
@@ -43,7 +43,7 @@ const ResumeDownloadClient = () => {
       setIsReady(true)
     } catch (error) {
       console.error('Failed to parse stored resume data', error)
-      router.replace('/build-resume')
+      router.replace('/free-resume-builder')
     }
   }, [router])
 
@@ -62,7 +62,7 @@ const ResumeDownloadClient = () => {
     <TemplateSelectionPage
       resumeData={resumeData}
       resumeId={resumeId}
-      onBack={() => router.push('/build-resume')}
+      onBack={() => router.push('/free-resume-builder')}
       initialTemplate={initialTemplate}
     />
   )

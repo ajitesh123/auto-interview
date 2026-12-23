@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function BuildResumeDownloadPage() {
   return (
-    <DomainLayout currentPath="/build-resume">
+    <DomainLayout currentPath="/free-resume-builder">
       <ResumeDownloadClient />
       <RelatedTools currentPage="/build-resume/download" />
     </DomainLayout>
