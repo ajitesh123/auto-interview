@@ -41,3 +41,17 @@ Summary for Rahul:
 1. The free mock interview page now gives people something to do without a mic or a login: practice cards with real questions from all 19 roles.
 2. It also explains how to tell a good answer from a weak one, with a before-and-after example, and shows two real questions for each role.
 3. Same address and title, nothing deleted, deploy is live. Next up is the resume builder and CV templates pages.
+
+## 2026-12-23 (night, from the chat with Rahul): /build-resume
+
+- Google check first: /build-resume was not on page 1 for "free resume builder" or "free cv maker" (Canva,
+  Adobe, FlowCV, Naukri hold those), so it was safe to change.
+- Before: old plain shell, and only 113 words in the server HTML because the builder loads in the browser.
+- Now: Lesson Cards shell; promise chips (free, no sign-up, Word download, one column); builder still first;
+  3 "how it works" cards; 3 tap-to-fix weak-vs-strong bullets (made-up numbers, labelled); 15 role links to
+  /cv-templates/<role>; 5 FAQs (also in FAQ schema); next-step cards (templates, ATS check, cover letter,
+  mock interview). Title: "Free Resume Builder & CV Maker: Word Download, No Sign-Up". Same address.
+- Authors: added data/authors/rahul-umare.mdx (LinkedIn from Rahul; no photo yet). Removed the template's
+  fictional "Sparrow Hawk" author file (used by no post). "Reviewed by" lines are NOT added to pages yet:
+  only after Rahul confirms he reviewed that page.
+- Goal (Rahul, 23 Dec): stays 1,000 clicks a day. Do not lower it in plans or reports.

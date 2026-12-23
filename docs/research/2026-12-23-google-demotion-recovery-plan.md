@@ -115,5 +115,5 @@ Full document for Rahul: https://claude.ai/artifact/DDKJiVGf3n438PKgxYAUEL
 
 ### Goals (targets, not forecasts)
 
-Recover: Google impressions above 2,500/day and clicks above 10/day by end of March 2027. Then page 1 on
+Goal (Rahul, 23 Dec): 1,000 clicks a day; do not lower it. Milestones on the way: Google impressions back above 2,500/day, then page 1 on
 Google India for "free mock interview" by June 2027. Then 100 clicks/day. 1,000/day stays the long-term aim.
