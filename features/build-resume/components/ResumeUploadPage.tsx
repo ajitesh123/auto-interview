@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import { ResumeData } from '../../../lib/resumeStore'
+import { Icon, errorBox, kickerCls, okBox, primaryBtn, secondaryBtn } from './ui'
 
 interface ResumeUploadPageProps {
   onUploadComplete: (parsedData: Partial<ResumeData>) => void
@@ -140,43 +141,39 @@ const ResumeUploadPage = ({ onUploadComplete, onBack }: ResumeUploadPageProps) =
     fileInputRef.current?.click()
   }
 
+  const messageIsError =
+    !!uploadMessage && (uploadMessage.includes('Error') || uploadMessage.includes('failed'))
+
   return (
     <div className="w-full">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
-        <div className="mb-8">
-          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.071em] text-[#666666]">
-            RESUME IMPORT
-          </p>
-          <h2 className="mb-2 text-2xl font-normal tracking-tight text-[#171717] sm:text-3xl">
-            Upload your resume.
-          </h2>
-          <p className="text-sm text-[#4d4d4d]">
-            Upload an existing document. We will extract your work experience, education, and skills
-            into our ATS builder automatically.
+        <div className="mb-6">
+          <p className={kickerCls}>Bring your old resume</p>
+          <h2 className="mt-2 text-h2 font-bold text-fg">Upload your resume</h2>
+          <p className="mt-2 text-body text-fg-2">
+            We read your experience, education and skills from the file and fill the builder for
+            you. Then you check and edit each step.
           </p>
         </div>
 
         {/* Upload Message */}
         {uploadMessage && (
           <div
-            className={`mb-6 rounded-[6px] p-4 text-sm ${
-              uploadMessage.includes('Error') || uploadMessage.includes('failed')
-                ? 'border border-red-200 bg-red-50 text-red-700'
-                : 'border border-emerald-200 bg-emerald-50 text-emerald-800'
-            }`}
+            role={messageIsError ? 'alert' : 'status'}
+            className={`mb-6 ${messageIsError ? errorBox : okBox}`}
           >
             {uploadMessage}
           </div>
         )}
 
         {/* Upload Area */}
-        <div className="mb-8">
+        <div className="mb-6">
           <div
-            className={`relative cursor-pointer rounded-[8px] border-2 border-dashed p-10 text-center transition-all ${
+            className={`relative cursor-pointer rounded-3xl border-2 border-dashed p-6 text-center transition-colors sm:p-10 ${
               dragActive
-                ? 'border-[#171717] bg-[#f5f5f5]'
-                : 'border-[#ebebeb] bg-[#fafafa] hover:border-[#171717]'
+                ? 'border-signal bg-signal-tint'
+                : 'border-border-strong bg-bg hover:border-signal'
             }`}
             onDragEnter={handleDrag}
             onDragLeave={handleDrag}
@@ -184,29 +181,18 @@ const ResumeUploadPage = ({ onUploadComplete, onBack }: ResumeUploadPageProps) =
             onDrop={handleDrop}
             onClick={openFileDialog}
           >
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#ebebeb] bg-white text-[#171717]">
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.75}
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
-                />
-              </svg>
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-sun text-fg">
+              <Icon name="upload" className="h-5 w-5" />
             </div>
 
-            <h3 className="mb-1 text-base font-medium text-[#171717]">
-              {isUploading ? 'Processing your resume...' : 'Drag and drop your resume file here'}
+            <h3 className="text-h4 font-bold text-fg">
+              {isUploading ? 'Reading your resume...' : 'Drop your resume file here'}
             </h3>
-            <p className="mb-3 text-xs text-[#666666]">
-              or click to{' '}
-              <span className="font-medium text-[#171717] underline underline-offset-4">
-                browse files
-              </span>
-            </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.05em] text-[#999999]">
-              Supports PDF, DOCX, DOC • Max 10MB
-            </p>
+            {/* A real button for keyboards; its click bubbles to the drop area, which opens the picker */}
+            <button type="button" disabled={isUploading} className={`mt-4 ${primaryBtn}`}>
+              Choose a file
+            </button>
+            <p className="mt-3 text-caption text-fg-3">PDF, DOCX or DOC. Up to 10 MB.</p>
 
             <input
               ref={fileInputRef}
@@ -215,67 +201,47 @@ const ResumeUploadPage = ({ onUploadComplete, onBack }: ResumeUploadPageProps) =
               onChange={handleFileInputChange}
               className="hidden"
               disabled={isUploading}
+              aria-label="Resume file"
             />
           </div>
         </div>
 
         {/* Upload Progress */}
         {isUploading && (
-          <div className="mb-8 rounded-[6px] border border-[#ebebeb] bg-white p-4">
-            <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#666666]">
-              <span>PARSING RESUME CONTENT...</span>
-              <span>PLEASE WAIT</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ebebeb]">
-              <div className="h-full w-full animate-pulse rounded-full bg-[#171717]"></div>
+          <div role="status" className="mb-6 rounded-3xl bg-surface p-5 ring-1 ring-border">
+            <p className="mb-2 text-small font-semibold text-fg">
+              Reading your resume. Please wait, this can take a few seconds.
+            </p>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+              <div className="h-full w-full animate-pulse rounded-full bg-leaf motion-reduce:animate-none"></div>
             </div>
           </div>
         )}
 
         {/* Supported Formats */}
-        <div className="mb-8 rounded-[8px] border border-[#ebebeb] bg-white p-5">
-          <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.071em] text-[#666666]">
-            Supported Formats
-          </h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="flex items-center space-x-3 rounded-[6px] border border-[#ebebeb] bg-[#fafafa] p-3">
-              <span className="rounded bg-[#171717] px-2 py-0.5 font-mono text-xs font-medium text-white">
-                PDF
-              </span>
-              <div>
-                <div className="text-xs font-medium text-[#171717]">PDF Files</div>
-                <div className="text-[11px] text-[#666666]">Universal layout</div>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3 rounded-[6px] border border-[#ebebeb] bg-[#fafafa] p-3">
-              <span className="rounded border border-[#171717] px-2 py-0.5 font-mono text-xs font-medium text-[#171717]">
-                DOCX
-              </span>
-              <div>
-                <div className="text-xs font-medium text-[#171717]">Word Doc</div>
-                <div className="text-[11px] text-[#666666]">Modern XML format</div>
-              </div>
-            </div>
-            <div className="flex items-center space-x-3 rounded-[6px] border border-[#ebebeb] bg-[#fafafa] p-3">
-              <span className="rounded border border-[#ebebeb] bg-white px-2 py-0.5 font-mono text-xs font-medium text-[#666666]">
-                DOC
-              </span>
-              <div>
-                <div className="text-xs font-medium text-[#171717]">Legacy Word</div>
-                <div className="text-[11px] text-[#666666]">Classic format</div>
-              </div>
-            </div>
-          </div>
+        <div className="mb-6 rounded-3xl bg-surface p-5 ring-1 ring-border">
+          <h3 className="text-small font-bold text-fg">File types that work</h3>
+          <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[
+              ['PDF', 'Saved from Word or Google Docs, not a photo or scan'],
+              ['DOCX', 'Word file, the usual kind'],
+              ['DOC', 'Older Word file'],
+            ].map(([type, note]) => (
+              <li key={type} className="flex items-start gap-3 rounded-2xl bg-bg p-3">
+                <span className="rounded-full bg-fg px-2.5 py-0.5 text-caption font-bold text-white">
+                  {type}
+                </span>
+                <span className="text-caption text-fg-2">{note}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex justify-between border-t border-[#ebebeb] pt-6">
-          <button
-            onClick={onBack}
-            disabled={isUploading}
-            className="flex items-center rounded-[6px] border border-[#ebebeb] bg-white px-4 py-2 text-sm font-medium text-[#171717] transition-colors hover:bg-[#f5f5f5] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            &larr; Back to Options
+        <div className="flex justify-start">
+          <button type="button" onClick={onBack} disabled={isUploading} className={secondaryBtn}>
+            <span aria-hidden="true">&larr;</span>
+            Back
           </button>
         </div>
       </div>

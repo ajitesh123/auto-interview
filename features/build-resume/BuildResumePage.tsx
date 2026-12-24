@@ -6,6 +6,7 @@ import ResumeBuilder from './components/ResumeBuilder'
 import ResumeUploadPage from './components/ResumeUploadPage'
 import InitialTemplateSelection from './components/InitialTemplateSelection'
 import { ResumeData } from '../../lib/resumeStore'
+import { Icon, kickerCls, primaryBtn, secondaryBtn } from './components/ui'
 
 const BuildResumePage = () => {
   const router = useRouter()
@@ -57,130 +58,64 @@ const BuildResumePage = () => {
     return (
       <div className="w-full">
         {/* Main Action Cards */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {/* Card 1: Create from Scratch */}
-          <div className="flex flex-col justify-between rounded-[8px] border border-[#ebebeb] bg-white p-6 transition-all hover:border-[#171717] hover:shadow-sm sm:p-8">
+          <div className="flex flex-col justify-between rounded-3xl bg-sun-soft p-5 sm:p-8">
             <div>
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-[6px] border border-[#ebebeb] bg-[#fafafa] text-[#171717]">
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.75}
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
-              </div>
-              <span className="ml-3 font-mono text-[11px] uppercase tracking-[0.071em] text-[#666666]">
-                RECOMMENDED
-              </span>
-              <h2 className="mt-2 text-xl font-normal tracking-tight text-[#171717]">
-                Create resume from scratch
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#666666]">
-                Fill in your details step by step in a one-column template (Harvard, LBS or Stanford
-                style) and download it as a Word file. No AI, no sign-up.
+              <p className={kickerCls}>Recommended</p>
+              <h2 className="mt-2 text-h3 font-bold text-fg">Make a new resume</h2>
+              <p className="mt-2 text-body text-fg-2">
+                Fill in 7 short steps and download a Word file. Pick from three one-column layouts:
+                Classic, Business school or Compact. No AI, no sign-up.
               </p>
             </div>
 
-            <div className="mt-8 border-t border-[#ebebeb] pt-6">
-              <button
-                onClick={handleStartBuilding}
-                type="button"
-                className="w-full rounded-[6px] bg-[#171717] px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-[#333333]"
-              >
-                Choose Template &amp; Start &rarr;
-              </button>
-            </div>
+            <button
+              onClick={handleStartBuilding}
+              type="button"
+              className={`mt-6 w-full ${primaryBtn}`}
+            >
+              Pick a layout and start
+              <span aria-hidden="true">&rarr;</span>
+            </button>
           </div>
 
-          {/* Card 2: Upload Existing Resume */}
-          <div className="flex flex-col justify-between rounded-[8px] border border-[#ebebeb] bg-white p-6 transition-all hover:border-[#171717] hover:shadow-sm sm:p-8">
+          {/* Card 2: Check the resume you have */}
+          <div className="flex flex-col justify-between rounded-3xl bg-bg p-5 ring-1 ring-border sm:p-8">
             <div>
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-[6px] border border-[#ebebeb] bg-[#fafafa] text-[#171717]">
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.75}
-                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
-                  />
-                </svg>
-              </div>
-              <span className="ml-3 font-mono text-[11px] uppercase tracking-[0.071em] text-[#666666]">
-                ALREADY HAVE ONE
-              </span>
-              <h2 className="mt-2 text-xl font-normal tracking-tight text-[#171717]">
-                Check the resume you have
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#666666]">
+              <p className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-2">
+                Already have one
+              </p>
+              <h2 className="mt-2 text-h3 font-bold text-fg">Check the resume you have</h2>
+              <p className="mt-2 text-body text-fg-2">
                 Paste your resume and a job post into the free keyword checker to see which skills
                 are missing and 8 format checks. It runs in your browser.
               </p>
             </div>
 
-            <div className="mt-8 border-t border-[#ebebeb] pt-6">
-              <a
-                href="/resume-keyword-checker"
-                className="block w-full rounded-[6px] border border-[#ebebeb] bg-white px-4 py-2.5 text-center text-sm font-medium text-[#171717] transition-colors hover:bg-[#f5f5f5]"
-              >
-                Open the keyword checker &rarr;
-              </a>
-            </div>
+            <a href="/resume-keyword-checker" className={`mt-6 w-full ${secondaryBtn}`}>
+              Open the keyword checker
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
 
         {/* Feature checklist */}
-        <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#ebebeb] pt-6 sm:grid-cols-3">
-          <div className="flex items-center text-xs text-[#666666]">
-            <svg
-              className="mr-2 h-4 w-4 text-[#171717]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {[
+            'Free, no sign-up',
+            'One column, plain text a parser can read',
+            'Download as Word (.docx)',
+          ].map((t) => (
+            <li
+              key={t}
+              className="inline-flex items-center gap-1.5 rounded-full bg-leaf-soft px-3 py-1.5 text-caption font-semibold text-leaf-ink"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-            Free • No sign-up
-          </div>
-          <div className="flex items-center text-xs text-[#666666]">
-            <svg
-              className="mr-2 h-4 w-4 text-[#171717]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-            One column, plain text a parser can read
-          </div>
-          <div className="flex items-center text-xs text-[#666666]">
-            <svg
-              className="mr-2 h-4 w-4 text-[#171717]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-            Download as Word (.docx)
-          </div>
-        </div>
+              <Icon name="check" className="h-3.5 w-3.5" />
+              {t}
+            </li>
+          ))}
+        </ul>
       </div>
     )
   }

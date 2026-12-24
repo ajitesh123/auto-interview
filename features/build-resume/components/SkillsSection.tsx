@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { SkillsData } from '../../../lib/resumeStore'
 import BoldButton from './BoldButton'
+import { AddButton, Icon, SectionHeader, Tip, checkboxCls, focusRing, inputCls } from './ui'
 
 interface SkillsSectionProps {
   data?: SkillsData
@@ -157,34 +158,34 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
 
     return (
       <div
-        className={`space-y-3 rounded-[8px] border border-[#ebebeb] bg-white p-4 transition-opacity ${!isEnabled ? 'bg-[#fafafa] opacity-60' : ''}`}
+        className={`rounded-3xl p-4 ring-1 ring-border transition-colors sm:p-6 ${isEnabled ? 'bg-surface' : 'bg-bg'}`}
       >
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <div className="flex items-center gap-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#171717]">
-              {title}
-            </label>
+            <h3 className="text-h4 font-bold text-fg">{title}</h3>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                isEnabled ? 'bg-[#171717] text-white' : 'bg-[#ebebeb] text-[#666666]'
+              className={`rounded-full px-2.5 py-0.5 text-caption font-semibold ${
+                isEnabled ? 'bg-leaf-soft text-leaf-ink' : 'bg-muted text-fg-2'
               }`}
             >
-              {isEnabled ? 'Included' : 'Excluded'}
+              {isEnabled ? 'On your resume' : 'Left out'}
             </span>
           </div>
-          <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#666666]">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-small font-semibold text-fg">
             <input
               type="checkbox"
               checked={isEnabled}
               onChange={(e) => handleFieldToggle(field, e.target.checked)}
-              className="h-4 w-4 rounded border-[#ebebeb] text-[#171717] focus:ring-[#171717]"
+              className={checkboxCls}
             />
-            <span>Include in resume</span>
+            <span>
+              Add to my resume<span className="sr-only">: {title}</span>
+            </span>
           </label>
         </div>
 
         {isEnabled && (
-          <div className="space-y-2 pt-1">
+          <div className="mt-3 space-y-3">
             {skills.map((skill, index) => (
               <div key={`${field}-${index}`} className="flex items-center gap-2">
                 <input
@@ -196,11 +197,12 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
                   type="text"
                   defaultValue={skill}
                   onChange={(e) => updateSkill(field, index, e.target.value)}
-                  className="flex-1 rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                  className={`${inputCls} min-w-0 flex-1`}
                   placeholder={placeholder}
+                  aria-label={`${title}: line ${index + 1}`}
                 />
 
-                <div className="flex flex-shrink-0 items-center gap-1.5">
+                <div className="flex flex-shrink-0 items-center gap-2">
                   <BoldButton
                     inputRef={{ current: inputRefs.current[field][index] }}
                     onBold={(selectedText, startPos, endPos) =>
@@ -208,54 +210,24 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
                     }
                   />
 
-                  {index === skills.length - 1 && skills.length < 10 && (
-                    <button
-                      type="button"
-                      onClick={() => addSkill(field)}
-                      className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-[#ebebeb] bg-white text-[#666666] transition-colors hover:border-[#171717] hover:text-[#171717]"
-                      title="Add item"
-                    >
-                      <svg
-                        className="h-4 w-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                        />
-                      </svg>
-                    </button>
-                  )}
-
                   {skills.length > 1 && (
                     <button
                       type="button"
                       onClick={() => removeSkill(field, index)}
-                      className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-[#ebebeb] bg-white text-[#999999] transition-colors hover:border-red-500 hover:text-red-500"
-                      title="Remove item"
+                      className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-fg-2 ring-1 ring-border-strong transition-colors hover:bg-[#FDECEC] hover:text-[#B42318] ${focusRing}`}
+                      title="Remove this line"
+                      aria-label={`Remove ${title} line ${index + 1}`}
                     >
-                      <svg
-                        className="h-4 w-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M6 18L18 6M6 6l12 12"
-                        />
-                      </svg>
+                      <Icon name="close" />
                     </button>
                   )}
                 </div>
               </div>
             ))}
+
+            {skills.length < 10 && (
+              <AddButton onClick={() => addSkill(field)}>Add another line</AddButton>
+            )}
           </div>
         )}
       </div>
@@ -264,58 +236,39 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-6 xl:flex-row xl:gap-8">
-        {/* Main Content - Left Side */}
-        <div className="flex-1 space-y-4">
-          <SkillInput
-            field="technical"
-            title="Technical Skills"
-            placeholder="e.g., TypeScript, Next.js, Node.js, PostgreSQL, Docker"
-          />
+      <SectionHeader
+        title="Skills and interests"
+        hint="Tick a group to add it. Put related skills on one line with commas between them."
+      />
 
-          <SkillInput
-            field="languages"
-            title="Languages"
-            placeholder="e.g., English (Native), Spanish (Fluent), German (Basic)"
-          />
+      <div className="space-y-4">
+        <SkillInput
+          field="technical"
+          title="Technical skills"
+          placeholder="e.g., Python, SQL, Excel, Power BI, Tally"
+        />
 
-          <SkillInput
-            field="interests"
-            title="Interests & Activities"
-            placeholder="e.g., Open Source, System Architecture, Competitive Chess"
-          />
-        </div>
+        <SkillInput
+          field="languages"
+          title="Languages"
+          placeholder="e.g., English (fluent), Hindi (native), Tamil (basic)"
+        />
 
-        {/* Tips Section - Right Side */}
-        <div className="w-full xl:w-72 xl:flex-shrink-0">
-          <div className="sticky top-6 rounded-[8px] border border-[#ebebeb] bg-[#fafafa] p-4 text-xs text-[#666666]">
-            <div className="flex items-start gap-2.5">
-              <svg
-                className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#171717]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-              <div>
-                <h4 className="mb-1.5 font-semibold text-[#171717]">Skills Tips</h4>
-                <ul className="space-y-1.5 leading-relaxed text-[#666666]">
-                  <li>• Group related technical tools logically</li>
-                  <li>• Only list skills you can comfortably defend in interviews</li>
-                  <li>• Add languages with realistic fluency indicators</li>
-                  <li>• Keep interests authentic and concise</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <SkillInput
+          field="interests"
+          title="Interests and activities"
+          placeholder="e.g., Cricket, chess, blogging, open source"
+        />
       </div>
+
+      <Tip title="Skills tips">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>List only skills you can answer questions on in an interview.</li>
+          <li>Group related tools together on one line.</li>
+          <li>Give an honest level for each language.</li>
+          <li>Keep interests real and short.</li>
+        </ul>
+      </Tip>
     </div>
   )
 }

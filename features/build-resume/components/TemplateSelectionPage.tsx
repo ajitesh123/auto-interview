@@ -1,7 +1,17 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Image from 'next/image'
+import TemplateCards, { templateName } from './TemplateCards'
+import {
+  Icon,
+  Spinner,
+  errorBox,
+  focusRing,
+  kickerCls,
+  okBox,
+  primaryBtn,
+  secondaryBtn,
+} from './ui'
 import { ResumeData } from '../../../lib/resumeStore'
 import { generateDOCX } from '../../../lib/docxGenerator'
 
@@ -122,368 +132,71 @@ const TemplateSelectionPage = ({
     }
   }
 
+  const messageIsError = !!downloadMessage && downloadMessage.includes('Error')
+
   return (
     <div className="w-full">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         {/* Header */}
-        <div className="mb-8 max-w-3xl">
-          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.071em] text-[#666666]">
-            STEP 3 OF 3 • EXPORT
-          </p>
-          <h1 className="mb-3 text-3xl font-normal tracking-tight text-[#171717] sm:text-4xl">
-            Your resume is ready.
-          </h1>
-          <p className="text-sm text-[#4d4d4d]">
-            Pick a layout, check the live preview and download a Word (.docx) file.
+        <div className="mb-6 max-w-3xl sm:mb-8">
+          <p className={kickerCls}>Step 3 of 3: Download</p>
+          <h1 className="mt-2 text-h1 font-bold text-fg">Your resume is ready</h1>
+          <p className="mt-3 text-body text-fg-2">
+            Pick a layout, look at the preview and download a Word (.docx) file.
           </p>
         </div>
 
         {/* Success Message */}
-        <div className="mb-8 rounded-xl bg-signal-tint p-4 text-sm ring-1 ring-inset ring-signal/15">
-          <div className="flex items-center">
-            <svg
-              className="mr-3 h-5 w-5 flex-shrink-0 text-signal-strong"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-            <div>
-              <h3 className="font-medium text-fg">Your sections are filled in</h3>
-              <p className="mt-0.5 text-xs text-fg-2">
-                Before you send it, paste it and the job post into the free resume keyword checker.
-              </p>
-            </div>
+        <div className="mb-6 flex items-start gap-3 rounded-3xl bg-leaf-soft p-5 sm:mb-8">
+          <Icon name="check" className="mt-0.5 h-5 w-5 text-leaf-ink" />
+          <div>
+            <h2 className="text-h4 font-bold text-fg">Your sections are filled in</h2>
+            <p className="mt-1 text-small text-fg-2">
+              Before you send it, paste it and the job post into the free resume keyword checker.
+            </p>
           </div>
         </div>
 
-        {/* Template Selection Grid */}
-        <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {/* Harvard Template */}
-          <div
-            className={`group cursor-pointer rounded-[8px] border bg-white p-5 transition-all ${
-              selectedTemplate === 'harvard'
-                ? 'border-[#171717] shadow-sm ring-1 ring-[#171717]'
-                : 'border-[#ebebeb] hover:border-[#171717]'
-            }`}
-            onClick={() => handleTemplateSelect('harvard')}
-          >
-            <div className="mb-4 overflow-hidden rounded-[6px] border border-[#ebebeb] bg-[#fafafa]">
-              <div className="relative aspect-[8.5/11] w-full">
-                <Image
-                  src="/static/images/Harvard_Screenshot.png"
-                  alt="Harvard Resume Template Preview"
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-            </div>
-            <div>
-              <div className="mb-1.5 flex items-center justify-between">
-                <h3 className="text-base font-medium text-[#171717]">Harvard Template</h3>
-                {selectedTemplate === 'harvard' && (
-                  <span className="rounded-full bg-[#171717] px-2 py-0.5 font-mono text-[11px] text-white">
-                    Selected
-                  </span>
-                )}
-              </div>
-              <p className="mb-4 text-xs leading-relaxed text-[#666666]">
-                Clean, classic design favored by academic institutions and Fortune 500 recruiters.
-              </p>
-              <div className="space-y-1.5 border-t border-[#ebebeb] pt-3 text-xs text-[#666666]">
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-3.5 w-3.5 text-[#171717]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Single-column ATS layout
-                </div>
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-3.5 w-3.5 text-[#171717]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  High contrast serif typography
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* LBS Template */}
-          <div
-            className={`group cursor-pointer rounded-[8px] border bg-white p-5 transition-all ${
-              selectedTemplate === 'lbs'
-                ? 'border-[#171717] shadow-sm ring-1 ring-[#171717]'
-                : 'border-[#ebebeb] hover:border-[#171717]'
-            }`}
-            onClick={() => handleTemplateSelect('lbs')}
-          >
-            <div className="mb-4 overflow-hidden rounded-[6px] border border-[#ebebeb] bg-[#fafafa]">
-              <div className="relative aspect-[8.5/11] w-full">
-                <Image
-                  src="/static/images/LBS_Screenshot.png"
-                  alt="London Business School Resume Template Preview"
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-            </div>
-            <div>
-              <div className="mb-1.5 flex items-center justify-between">
-                <h3 className="text-base font-medium text-[#171717]">LBS Template</h3>
-                {selectedTemplate === 'lbs' && (
-                  <span className="rounded-full bg-[#171717] px-2 py-0.5 font-mono text-[11px] text-white">
-                    Selected
-                  </span>
-                )}
-              </div>
-              <p className="mb-4 text-xs leading-relaxed text-[#666666]">
-                Executive-style format modeled after London Business School corporate standards.
-              </p>
-              <div className="space-y-1.5 border-t border-[#ebebeb] pt-3 text-xs text-[#666666]">
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-3.5 w-3.5 text-[#171717]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Executive leadership format
-                </div>
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-3.5 w-3.5 text-[#171717]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Times New Roman typography
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Stanford Template */}
-          <div
-            className={`group cursor-pointer rounded-[8px] border bg-white p-5 transition-all ${
-              selectedTemplate === 'stanford'
-                ? 'border-[#171717] shadow-sm ring-1 ring-[#171717]'
-                : 'border-[#ebebeb] hover:border-[#171717]'
-            }`}
-            onClick={() => handleTemplateSelect('stanford')}
-          >
-            <div className="mb-4 overflow-hidden rounded-[6px] border border-[#ebebeb] bg-[#fafafa]">
-              <div className="relative aspect-[8.5/11] w-full">
-                <Image
-                  src="/static/images/Stanford_Screenshot.png"
-                  alt="Stanford Resume Template Preview"
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-            </div>
-            <div>
-              <div className="mb-1.5 flex items-center justify-between">
-                <h3 className="text-base font-medium text-[#171717]">Stanford Template</h3>
-                {selectedTemplate === 'stanford' && (
-                  <span className="rounded-full bg-[#171717] px-2 py-0.5 font-mono text-[11px] text-white">
-                    Selected
-                  </span>
-                )}
-              </div>
-              <p className="mb-4 text-xs leading-relaxed text-[#666666]">
-                Modern layout engineered for technical roles, engineering leadership, and tech
-                careers.
-              </p>
-              <div className="space-y-1.5 border-t border-[#ebebeb] pt-3 text-xs text-[#666666]">
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-3.5 w-3.5 text-[#171717]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Engineering &amp; research layout
-                </div>
-                <div className="flex items-center">
-                  <svg
-                    className="mr-2 h-3.5 w-3.5 text-[#171717]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Project &amp; skill hierarchy
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <TemplateCards selected={selectedTemplate} onSelect={handleTemplateSelect} />
 
         {/* Download Message / Status */}
         {downloadMessage && (
           <div
-            className={`mb-6 rounded-[6px] p-4 text-sm ${
-              downloadMessage.includes('Error')
-                ? 'border border-red-200 bg-red-50 text-red-700'
-                : 'border border-emerald-200 bg-emerald-50 text-emerald-800'
-            }`}
+            role={messageIsError ? 'alert' : 'status'}
+            className={`mt-6 flex items-center gap-2.5 ${messageIsError ? errorBox : okBox}`}
           >
-            <div className="flex items-center">
-              {downloadMessage.includes('Error') ? (
-                <svg className="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              ) : (
-                <svg className="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              )}
-              {downloadMessage}
-            </div>
+            <Icon name={messageIsError ? 'alert' : 'check'} className="h-5 w-5" />
+            {downloadMessage}
           </div>
         )}
 
         {/* Action Buttons */}
-        <div className="flex flex-col justify-between gap-4 border-t border-[#ebebeb] pt-6 sm:flex-row">
-          <button
-            onClick={onBack}
-            className="flex items-center justify-center rounded-[6px] border border-[#ebebeb] bg-white px-5 py-2.5 text-sm font-medium text-[#171717] transition-colors hover:bg-[#f5f5f5]"
-          >
-            &larr; Back to Builder
+        <div className="mt-6 flex flex-col-reverse justify-between gap-3 sm:flex-row sm:items-center">
+          <button type="button" onClick={onBack} className={secondaryBtn}>
+            <span aria-hidden="true">&larr;</span>
+            Builder home
           </button>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <button
-              onClick={handlePreview}
-              className="flex items-center justify-center rounded-[6px] border border-[#171717] bg-white px-5 py-2.5 text-sm font-medium text-[#171717] transition-colors hover:bg-[#fafafa]"
-            >
-              <svg className="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                />
-              </svg>
-              Preview Resume
+            <button type="button" onClick={handlePreview} className={secondaryBtn}>
+              Preview resume
             </button>
 
             <button
+              type="button"
               onClick={handleDownload}
               disabled={isGenerating}
-              className="flex items-center justify-center rounded-[6px] bg-[#171717] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#333333] disabled:cursor-not-allowed disabled:opacity-50"
+              className={primaryBtn}
             >
               {isGenerating ? (
                 <>
-                  <svg
-                    className="-ml-1 mr-2 h-4 w-4 animate-spin text-white"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    ></circle>
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    ></path>
-                  </svg>
-                  Generating DOCX...
+                  <Spinner />
+                  Making your file...
                 </>
               ) : (
                 <>
-                  <svg
-                    className="mr-2 h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                    />
-                  </svg>
-                  Download DOCX Resume
+                  <Icon name="download" />
+                  Download Word file (.docx)
                 </>
               )}
             </button>
@@ -493,53 +206,46 @@ const TemplateSelectionPage = ({
 
       {/* Preview Modal */}
       {showPreview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
-          <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[8px] border border-[#ebebeb] bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#ebebeb] px-5 py-4">
-              <h3 className="text-sm font-medium text-[#171717]">
-                Resume Preview —{' '}
-                {selectedTemplate === 'harvard'
-                  ? 'Harvard'
-                  : selectedTemplate === 'lbs'
-                    ? 'London Business School'
-                    : 'Stanford'}{' '}
-                Template
-              </h3>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resume-preview-title"
+          className="fixed inset-0 z-[60] flex items-end justify-center bg-fg/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+        >
+          <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-surface shadow-lift ring-1 ring-border sm:rounded-3xl">
+            <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+              <h2 id="resume-preview-title" className="text-h4 font-bold text-fg">
+                Preview: {templateName(selectedTemplate)} layout
+              </h2>
               <button
+                type="button"
                 onClick={() => setShowPreview(false)}
-                className="text-[#666666] transition-colors hover:text-[#171717]"
+                aria-label="Close preview"
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-fg-2 ring-1 ring-border transition-colors hover:bg-sun-soft ${focusRing}`}
               >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+                <Icon name="close" className="h-5 w-5" />
               </button>
             </div>
-            <div className="max-h-[75vh] overflow-auto bg-[#fafafa] p-4">
+            <div className="min-h-0 flex-1 overflow-auto bg-bg p-3 sm:p-4">
               <div
-                className="min-h-[60vh] w-full rounded-[6px] border border-[#ebebeb] bg-white p-6 shadow-sm"
+                className="min-h-[50vh] w-full overflow-x-auto rounded-2xl bg-white p-4 ring-1 ring-border sm:p-6"
+                style={{ color: '#000000' }}
                 dangerouslySetInnerHTML={{ __html: previewHTML }}
               />
             </div>
-            <div className="flex justify-end gap-3 border-t border-[#ebebeb] bg-white px-5 py-3.5">
-              <button
-                onClick={() => setShowPreview(false)}
-                className="rounded-[6px] border border-[#ebebeb] bg-white px-4 py-2 text-sm font-medium text-[#171717] hover:bg-[#f5f5f5]"
-              >
+            <div className="flex justify-end gap-3 border-t border-border bg-surface px-5 py-3">
+              <button type="button" onClick={() => setShowPreview(false)} className={secondaryBtn}>
                 Close
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setShowPreview(false)
                   handleDownload()
                 }}
-                className="rounded-[6px] bg-[#171717] px-4 py-2 text-sm font-medium text-white hover:bg-[#333333]"
+                className={primaryBtn}
               >
-                Download DOCX
+                Download Word file
               </button>
             </div>
           </div>

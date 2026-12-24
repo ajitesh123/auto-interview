@@ -6,6 +6,7 @@ import TemplateSelectionPage from './components/TemplateSelectionPage'
 import { ResumeData } from '@/lib/resumeStore'
 import { scoreBuiltResume } from '@/data/atsFileCheck/builderScore'
 import Link from 'next/link'
+import { Spinner, cardCls, kickerCls, primaryBtn, secondaryBtn } from './components/ui'
 
 type TemplateOption = 'harvard' | 'lbs' | 'stanford'
 
@@ -51,10 +52,10 @@ const ResumeDownloadClient = () => {
 
   if (!isReady || !resumeData || !resumeId) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center">
-        <div className="text-center">
-          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-[#171717] border-t-transparent"></div>
-          <p className="text-sm text-[#666666]">Preparing your download options...</p>
+      <div className="flex min-h-[50vh] items-center justify-center" role="status">
+        <div className="text-center text-fg">
+          <Spinner className="mx-auto mb-4 h-8 w-8" />
+          <p className="text-small text-fg-2">Preparing your download options...</p>
         </div>
       </div>
     )
@@ -65,33 +66,32 @@ const ResumeDownloadClient = () => {
   return (
     <>
       {built && (
-        <div className="mx-auto mt-28 max-w-3xl px-4">
-          <div className="rounded-3xl bg-white p-6 shadow-[0_10px_30px_-12px_rgba(20,20,20,0.18)] ring-1 ring-[#ebebeb] sm:p-8">
+        <div className="mx-auto max-w-3xl px-4 pt-8 sm:pt-12">
+          <div className={cardCls}>
             <div className="flex flex-wrap items-center gap-5">
               <div
-                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-2xl font-bold text-[#141414] ${
+                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-h2 font-bold text-fg ${
                   built.score >= 85
-                    ? 'bg-[#E8F5EC]'
+                    ? 'bg-leaf-soft'
                     : built.score >= 60
-                      ? 'bg-[#FFF6D6]'
+                      ? 'bg-sun-soft'
                       : 'bg-[#FDECEC]'
                 }`}
+                role="img"
                 aria-label={`Writing score ${built.score} out of 100`}
               >
                 {built.score}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#4A6CF7]">
-                  Before you download
-                </p>
-                <p className="mt-1 text-xl font-bold text-[#141414]">
+                <p className={kickerCls}>Before you download</p>
+                <p className="mt-1 text-h3 font-bold text-fg">
                   {built.score >= 85
                     ? 'Your lines are strong. Ready to send.'
                     : built.score >= 60
                       ? 'Good. One or two fixes will lift it.'
                       : 'Worth ten more minutes before you send it.'}
                 </p>
-                <p className="mt-1 text-sm text-[#666666]">
+                <p className="mt-1 text-small text-fg-2">
                   Writing score out of 100, by the same rules as our ATS checker. {built.good} of{' '}
                   {built.total} checks pass. The score is worked out in your browser by fixed rules,
                   with no AI.
@@ -101,29 +101,22 @@ const ResumeDownloadClient = () => {
             {built.fixes.length > 0 && (
               <ol className="mt-5 space-y-3">
                 {built.fixes.map((f, i) => (
-                  <li key={f.label} className="flex gap-3 rounded-2xl bg-[#F7F5F0] p-4">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#141414] text-xs font-bold text-white">
+                  <li key={f.label} className="flex gap-3 rounded-2xl bg-sun-soft p-4">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-fg text-caption font-bold text-white">
                       {i + 1}
                     </span>
-                    <span className="text-sm text-[#666666]">
-                      <span className="font-semibold text-[#141414]">{f.label}.</span> {f.detail}{' '}
-                      {f.fix}
+                    <span className="text-small text-fg-2">
+                      <span className="font-semibold text-fg">{f.label}.</span> {f.detail} {f.fix}
                     </span>
                   </li>
                 ))}
               </ol>
             )}
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href="/build-resume/content"
-                className="inline-flex min-h-11 items-center rounded-full bg-[#141414] px-5 text-sm font-semibold text-white"
-              >
+              <Link href="/build-resume/content" className={primaryBtn}>
                 Go back and fix
               </Link>
-              <a
-                href="#download-options"
-                className="inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold text-[#141414] ring-1 ring-[#d4d4d4]"
-              >
+              <a href="#download-options" className={secondaryBtn}>
                 Download as it is ↓
               </a>
             </div>

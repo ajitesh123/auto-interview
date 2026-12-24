@@ -1,6 +1,17 @@
 'use client'
 
-import { useState, ReactNode } from 'react'
+import { useEffect, useRef, useState, ReactNode } from 'react'
+import {
+  Icon,
+  Spinner,
+  errorBox,
+  focusRing,
+  kickerCls,
+  okBox,
+  primaryPill,
+  secondaryBtn,
+  secondaryPill,
+} from './ui'
 
 interface ResumeBuilderLayoutProps {
   children: ReactNode
@@ -17,14 +28,16 @@ interface ResumeBuilderLayoutProps {
   previewPanel?: ReactNode
 }
 
+// `short` is the pill label on a phone; `required` matches the checks in ResumeBuilder
+// (only Contact and Education stop you from moving on).
 const SECTIONS = [
-  'Contact',
-  'Education',
-  'Experience',
-  'Positions of Responsibility',
-  'Projects',
-  'Certifications',
-  'Skills and Interests',
+  { name: 'Contact', short: 'Contact', required: true },
+  { name: 'Education', short: 'Education', required: true },
+  { name: 'Experience', short: 'Experience', required: false },
+  { name: 'Positions of Responsibility', short: 'Positions', required: false },
+  { name: 'Projects', short: 'Projects', required: false },
+  { name: 'Certifications', short: 'Certificates', required: false },
+  { name: 'Skills and Interests', short: 'Skills', required: false },
 ]
 
 const ResumeBuilderLayout = ({
@@ -37,84 +50,146 @@ const ResumeBuilderLayout = ({
   isSaving = false,
   saveMessage = null,
   totalSections = SECTIONS.length,
-  isResumeSaved = false,
   validationErrors = [],
   previewPanel,
 }: ResumeBuilderLayoutProps) => {
   const progress = ((currentSection + 1) / totalSections) * 100
+  const step = SECTIONS[currentSection]
+  const [showPreview, setShowPreview] = useState(false)
+  const pillsRef = useRef<HTMLOListElement>(null)
+  const topRef = useRef<HTMLDivElement>(null)
+  const firstRender = useRef(true)
+
+  // Keep the current pill in view inside its own scroller, and start each new step from its top
+  // (on a phone "Next" is pressed at the bottom of a long form).
+  useEffect(() => {
+    const list = pillsRef.current
+    const pill = list?.querySelector<HTMLElement>('[aria-current="step"]')
+    if (list && pill && typeof list.scrollTo === 'function') {
+      list.scrollTo({
+        left: pill.offsetLeft - (list.clientWidth - pill.offsetWidth) / 2,
+        behavior: 'smooth',
+      })
+    }
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    topRef.current?.scrollIntoView({ block: 'start' })
+  }, [currentSection])
+
+  const isLast = currentSection >= totalSections - 1
+  const saveIsError =
+    !!saveMessage && (saveMessage.includes('Error') || saveMessage.includes('Failed'))
 
   return (
-    <div className="w-full bg-[#fafafa]">
-      {/* Header with Progress Bar */}
-      <div className="sticky top-0 z-30 border-b border-[#ebebeb] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
-          {/* Progress Bar */}
-          <div className="mb-3">
-            <div className="mb-1.5 flex items-center justify-between font-mono text-xs">
-              <span className="text-[#666666]">
-                SECTION {currentSection + 1} OF {totalSections}
-              </span>
-              <span className="font-medium text-[#171717]">{Math.round(progress)}% COMPLETE</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ebebeb]">
-              <div
-                className="h-full rounded-full bg-[#171717] transition-all duration-300 ease-in-out"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
+    <div className="w-full bg-bg">
+      {/* Where am I: step count, progress bar, step pills */}
+      <div ref={topRef} className="scroll-mt-16 border-b border-border bg-bg">
+        <div className="mx-auto max-w-7xl px-4 pb-3 pt-5 sm:px-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <p className={kickerCls}>
+              Step {currentSection + 1} of {totalSections}
+              {step ? `: ${step.name}` : ''}
+            </p>
+            {step && (
+              <p className="text-caption font-semibold text-fg-2">
+                {step.required ? 'Required step' : 'Optional step: skip it if it does not apply'}
+              </p>
+            )}
+          </div>
+          <div
+            role="progressbar"
+            aria-label="Resume progress"
+            aria-valuemin={1}
+            aria-valuemax={totalSections}
+            aria-valuenow={currentSection + 1}
+            aria-valuetext={`Step ${currentSection + 1} of ${totalSections}`}
+            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted"
+          >
+            <div
+              className="h-full rounded-full bg-leaf transition-[width] duration-300 ease-out motion-reduce:transition-none"
+              style={{ width: `${progress}%` }}
+            />
           </div>
 
-          {/* Section Navigation */}
-          <div className="scrollbar-none flex items-center gap-1.5 overflow-x-auto pb-1">
-            {SECTIONS.map((section, index) => (
-              <button
-                key={index}
-                onClick={() => onSectionChange(index)}
-                type="button"
-                className={`whitespace-nowrap rounded-[6px] px-3 py-1.5 text-xs font-medium transition-colors ${
-                  index === currentSection
-                    ? 'bg-[#171717] text-white'
-                    : index < currentSection
-                      ? 'border border-[#ebebeb] bg-white text-[#171717] hover:bg-[#f5f5f5]'
-                      : 'text-[#666666] hover:bg-[#f5f5f5] hover:text-[#171717]'
-                }`}
-              >
-                {index + 1}. {section}
-              </button>
-            ))}
-          </div>
+          <nav aria-label="Resume steps" className="-mx-4 mt-3 sm:mx-0">
+            <ol
+              ref={pillsRef}
+              className="relative flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:px-0 [&::-webkit-scrollbar]:hidden"
+            >
+              {SECTIONS.map((section, index) => {
+                const isCurrent = index === currentSection
+                const isBefore = index < currentSection
+                return (
+                  <li key={section.name} className="shrink-0">
+                    <button
+                      onClick={() => onSectionChange(index)}
+                      type="button"
+                      aria-current={isCurrent ? 'step' : undefined}
+                      className={`inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-small font-semibold ring-1 transition-colors ${focusRing} ${
+                        isCurrent
+                          ? 'bg-fg text-white ring-fg'
+                          : isBefore
+                            ? 'bg-leaf-soft text-fg ring-border hover:bg-sun-soft'
+                            : 'bg-surface text-fg-2 ring-border hover:bg-sun-soft'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-6 w-6 items-center justify-center rounded-full text-caption font-bold ${
+                          isCurrent
+                            ? 'bg-white text-fg'
+                            : isBefore
+                              ? 'bg-leaf text-white'
+                              : 'bg-bg text-fg-2 ring-1 ring-border'
+                        }`}
+                      >
+                        {isBefore ? <Icon name="check" className="h-3.5 w-3.5" /> : index + 1}
+                      </span>
+                      <span className="sm:hidden">{section.short}</span>
+                      <span className="hidden sm:inline">{section.name}</span>
+                      {isBefore && <span className="sr-only">(earlier step)</span>}
+                      {isCurrent && <span className="sr-only">(current step)</span>}
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+          </nav>
+          <p className="mt-2 text-caption text-fg-3">
+            Contact and Education are required. The other five steps are optional.
+          </p>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="mx-auto max-w-[1800px] px-4 py-8 sm:px-6">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_500px] xl:grid-cols-[1.3fr_550px]">
+      <div className="mx-auto max-w-[1800px] px-3 pb-28 pt-5 sm:px-6 sm:pt-8">
+        {previewPanel && (
+          <div className="mb-4 lg:hidden">
+            <button
+              type="button"
+              aria-expanded={showPreview}
+              aria-controls="resume-live-preview"
+              onClick={() => setShowPreview((v) => !v)}
+              className={`${secondaryBtn} w-full`}
+            >
+              {showPreview ? 'Hide preview' : 'Preview my resume'}
+            </button>
+          </div>
+        )}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.2fr_500px] lg:gap-6 xl:grid-cols-[1.3fr_550px]">
           {/* Left Column - Form Content */}
-          <div className="min-w-0">
+          <div className="order-2 min-w-0 lg:order-1">
             {/* Validation Errors */}
             {validationErrors.length > 0 && (
-              <div className="mb-4 rounded-[6px] border border-red-200 bg-red-50 p-4 text-sm">
-                <div className="flex items-start">
-                  <svg
-                    className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-red-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
+              <div role="alert" className={`mb-4 ${errorBox}`}>
+                <div className="flex items-start gap-2.5">
+                  <Icon name="alert" className="mt-0.5 h-5 w-5" />
                   <div>
-                    <h4 className="mb-1 font-medium text-red-800">
-                      Please complete required fields:
-                    </h4>
-                    <ul className="space-y-0.5 text-xs text-red-700">
+                    <h3 className="font-bold">Fill these in to move on:</h3>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5">
                       {validationErrors.map((error, index) => (
-                        <li key={index}>• {error}</li>
+                        <li key={index}>{error}</li>
                       ))}
                     </ul>
                   </div>
@@ -125,121 +200,86 @@ const ResumeBuilderLayout = ({
             {/* Save Message */}
             {saveMessage && (
               <div
-                className={`mb-4 rounded-[6px] p-4 text-sm ${
-                  saveMessage.includes('Error')
-                    ? 'border border-red-200 bg-red-50 text-red-700'
-                    : 'border border-emerald-200 bg-emerald-50 text-emerald-800'
-                }`}
+                role={saveIsError ? 'alert' : 'status'}
+                className={`mb-4 flex items-center gap-2.5 ${saveIsError ? errorBox : okBox}`}
               >
-                <div className="flex items-center">
-                  {saveMessage.includes('Error') ? (
-                    <svg
-                      className="mr-2 h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                  ) : (
-                    <svg
-                      className="mr-2 h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  )}
-                  {saveMessage}
-                </div>
+                <Icon name={saveIsError ? 'alert' : 'check'} className="h-5 w-5" />
+                {saveMessage}
               </div>
             )}
 
-            <div className="rounded-[8px] border border-[#ebebeb] bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border sm:p-8">
               {children}
             </div>
           </div>
 
-          {/* Right Column - Preview Panel */}
-          {previewPanel && <div className="hidden lg:block">{previewPanel}</div>}
+          {/* Right Column - Preview Panel: beside the form on desktop, behind the toggle on a phone */}
+          {previewPanel && (
+            <div
+              id="resume-live-preview"
+              className={`order-1 min-w-0 lg:order-2 lg:block ${showPreview ? 'block' : 'hidden'}`}
+            >
+              {previewPanel}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="sticky bottom-0 z-30 border-t border-[#ebebeb] bg-white/95 px-4 py-3.5 backdrop-blur-md sm:px-6">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
+      {/* Navigation Buttons. The owl sits above this bar (bottom-24), so keep the bar one row tall. */}
+      <div className="sticky bottom-0 z-30 border-t border-border bg-bg/95 px-3 py-2.5 backdrop-blur-md sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
           <button
             onClick={onPrevious}
             disabled={currentSection === 0}
             type="button"
-            className="flex items-center rounded-[6px] border border-[#ebebeb] bg-white px-4 py-2 text-sm font-medium text-[#171717] transition-colors hover:bg-[#f5f5f5] disabled:cursor-not-allowed disabled:opacity-40"
+            className={`${secondaryPill} px-4 sm:px-5`}
           >
-            &larr; Previous
+            <span aria-hidden="true">&larr;</span>
+            <span className="sm:hidden">Back</span>
+            <span className="hidden sm:inline">Previous</span>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <button
               onClick={onSave}
               disabled={isSaving}
               type="button"
-              className="flex items-center rounded-[6px] border border-[#ebebeb] bg-white px-4 py-2 text-sm font-medium text-[#171717] transition-colors hover:bg-[#f5f5f5] disabled:cursor-not-allowed disabled:opacity-40"
+              className={`${secondaryPill} px-4 sm:px-5`}
             >
               {isSaving ? (
                 <>
-                  <svg
-                    className="-ml-0.5 mr-2 h-3.5 w-3.5 animate-spin text-[#171717]"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    ></circle>
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    ></path>
-                  </svg>
+                  <Spinner />
                   Saving...
                 </>
               ) : (
-                'Save Draft'
+                <>
+                  <span className="sm:hidden">Save</span>
+                  <span className="hidden sm:inline">Save Draft</span>
+                </>
               )}
             </button>
 
-            {currentSection < totalSections - 1 ? (
-              <button
-                onClick={onNext}
-                type="button"
-                className="flex items-center rounded-[6px] bg-[#171717] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
-              >
-                Next &rarr;
+            {!isLast ? (
+              <button onClick={onNext} type="button" className={`${primaryPill} px-4 sm:px-6`}>
+                Next
+                <span aria-hidden="true">&rarr;</span>
               </button>
             ) : (
               <button
                 onClick={onNext}
                 disabled={isSaving}
                 type="button"
-                className="flex items-center rounded-[6px] bg-[#171717] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#333333] disabled:cursor-wait disabled:opacity-60"
+                className={`${primaryPill} px-4 disabled:cursor-wait sm:px-6`}
               >
-                {isSaving ? 'Saving…' : <>Finish &amp; Download &rarr;</>}
+                {isSaving ? (
+                  'Saving…'
+                ) : (
+                  <>
+                    <span className="sm:hidden">Finish</span>
+                    <span className="hidden sm:inline">Finish &amp; Download</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </>
+                )}
               </button>
             )}
           </div>

@@ -1,14 +1,17 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useId, useState, useRef } from 'react'
 import BoldButton from './BoldButton'
 import { coachBullet } from '@/data/atsFileCheck/score'
+import { AddButton, Icon, focusRing, inputCls } from './ui'
 
 interface BulletPointsInputProps {
   bullets: string[]
   onChange: (bullets: string[]) => void
   placeholder?: string
   maxBullets?: number
+  /** Heading above the lines. Looks only. */
+  label?: string
 }
 
 /**
@@ -18,28 +21,31 @@ interface BulletPointsInputProps {
 function BulletCoachLine({ text }: { text: string }) {
   const c = coachBullet(text)
   if (!c) return null
-  const tone =
-    c.strength === 3 ? 'bg-[#2FA45B]' : c.strength === 2 ? 'bg-[#FFD338]' : 'bg-[#E5A3A3]'
+  const tone = c.strength === 3 ? 'bg-leaf' : c.strength === 2 ? 'bg-sun' : 'bg-[#E5A3A3]'
   return (
-    <div
-      className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 pl-0.5 text-xs"
-      aria-live="polite"
-    >
-      <span className="flex items-center gap-0.5" aria-label={`Line strength ${c.strength} of 3`}>
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-caption" aria-live="polite">
+      <span
+        className="flex items-center gap-0.5"
+        role="img"
+        aria-label={`Line strength ${c.strength} of 3`}
+      >
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className={`h-1.5 w-5 rounded-full transition-colors ${i < c.strength ? tone : 'bg-[#ebebeb]'}`}
+            className={`h-2 w-5 rounded-full transition-colors ${i < c.strength ? tone : 'bg-muted'}`}
           />
         ))}
       </span>
       {c.good.map((g) => (
-        <span key={g} className="rounded-full bg-[#E8F5EC] px-2 py-0.5 font-medium text-[#1E7A41]">
+        <span
+          key={g}
+          className="rounded-full bg-leaf-soft px-2.5 py-0.5 font-semibold text-leaf-ink"
+        >
           ✓ {g}
         </span>
       ))}
       {c.fix.map((f) => (
-        <span key={f} className="rounded-full bg-[#FFF6D6] px-2 py-0.5 font-medium text-[#6B5200]">
+        <span key={f} className="rounded-full bg-sun-soft px-2.5 py-0.5 font-semibold text-sun-ink">
           {f}
         </span>
       ))}
@@ -52,11 +58,13 @@ const BulletPointsInput = ({
   onChange,
   placeholder = 'Enter bullet point...',
   maxBullets = 15,
+  label = 'Bullet points',
 }: BulletPointsInputProps) => {
+  const uid = useId()
   const [localBullets, setLocalBullets] = useState<string[]>(bullets.length > 0 ? bullets : [''])
 
   // Create refs for all possible bullet inputs (up to maxBullets)
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+  const inputRefs = useRef<(HTMLTextAreaElement | null)[]>([])
 
   const handleBulletChange = (index: number, value: string) => {
     const newBullets = [...localBullets]
@@ -97,32 +105,45 @@ const BulletPointsInput = ({
     }
   }
 
+  const filled = localBullets.filter((bullet) => bullet.trim() !== '').length
+
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <label className="block font-mono text-xs uppercase tracking-[0.05em] text-[#666666]">
-          Bullet Points ({localBullets.filter((bullet) => bullet.trim() !== '').length}/{maxBullets}
-          )
-        </label>
-      </div>
+    <div className="space-y-4" role="group" aria-labelledby={`${uid}-label`}>
+      <p id={`${uid}-label`} className="text-small font-semibold text-fg">
+        {label}{' '}
+        <span className="font-normal text-fg-3">
+          ({filled} of {maxBullets})
+        </span>
+      </p>
 
       {localBullets.map((bullet, index) => (
-        <div key={index}>
-          <div className="flex items-center space-x-2">
-            <div className="flex-1">
-              <input
-                ref={(el) => {
-                  inputRefs.current[index] = el
-                }}
-                type="text"
-                value={bullet}
-                onChange={(e) => handleBulletChange(index, e.target.value)}
-                className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                placeholder={placeholder}
-              />
+        <div key={index} data-bold-scope>
+          <label htmlFor={`${uid}-line-${index}`} className="sr-only">
+            {label}: line {index + 1}
+          </label>
+          {/* A textarea so a long line wraps on a phone. It stays one line of text: Enter and
+              pasted line breaks never reach the value. */}
+          <textarea
+            id={`${uid}-line-${index}`}
+            ref={(el) => {
+              inputRefs.current[index] = el
+            }}
+            rows={2}
+            value={bullet}
+            onChange={(e) => handleBulletChange(index, e.target.value.replace(/[\r\n]+/g, ' '))}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.preventDefault()
+            }}
+            className={`${inputCls} block min-h-[4.5rem] resize-none [field-sizing:content]`}
+            placeholder={placeholder}
+          />
+
+          <div className="mt-2 flex items-start justify-between gap-2">
+            <div className="min-w-0 flex-1 pt-1">
+              <BulletCoachLine text={bullet} />
             </div>
 
-            <div className="flex flex-shrink-0 space-x-1.5">
+            <div className="flex shrink-0 items-center gap-2">
               <BoldButton
                 inputRef={{ current: inputRefs.current[index] }}
                 onBold={(selectedText, startPos, endPos) =>
@@ -130,51 +151,30 @@ const BulletPointsInput = ({
                 }
               />
 
-              {index === localBullets.length - 1 && localBullets.length < maxBullets && (
-                <button
-                  type="button"
-                  onClick={addBullet}
-                  className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-[#ebebeb] bg-white text-[#666666] transition-colors hover:border-[#171717] hover:bg-[#fafafa] hover:text-[#171717]"
-                  title="Add bullet point"
-                >
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                    />
-                  </svg>
-                </button>
-              )}
-
               {localBullets.length > 1 && (
                 <button
                   type="button"
                   onClick={() => removeBullet(index)}
-                  className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-[#ebebeb] bg-white text-[#999999] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-                  title="Remove bullet point"
+                  className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-fg-2 ring-1 ring-border-strong transition-colors hover:bg-[#FDECEC] hover:text-[#B42318] ${focusRing}`}
+                  title="Remove this line"
+                  aria-label={`Remove line ${index + 1}`}
                 >
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
+                  <Icon name="close" />
                 </button>
               )}
             </div>
           </div>
-          <BulletCoachLine text={bullet} />
         </div>
       ))}
 
-      <div className="rounded-[6px] border border-[#ebebeb] bg-[#fafafa] p-3 text-xs text-[#666666]">
-        <strong>Live coach:</strong> each line is checked as you type against the same rules as our
-        ATS checker: an action word first, a number, a length a person can skim. Three green bars is
-        a strong line. Click <strong>B</strong> to bold keywords.
+      {localBullets.length < maxBullets && (
+        <AddButton onClick={addBullet}>Add another line</AddButton>
+      )}
+
+      <div className="rounded-2xl bg-sun-soft p-4 text-small text-fg-2">
+        <strong className="text-fg">Live coach:</strong> each line is checked as you type against
+        the same rules as our ATS checker: an action word first, a number, a length a person can
+        skim. Three green bars is a strong line. Click <strong>B</strong> to bold keywords.
       </div>
     </div>
   )

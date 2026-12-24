@@ -1,6 +1,18 @@
 'use client'
 
 import { useState } from 'react'
+import {
+  AddButton,
+  CheckRow,
+  EmptyState,
+  EntryCard,
+  Field,
+  MONTHS,
+  SectionHeader,
+  Tip,
+  inputCls,
+  selectCls,
+} from './ui'
 import BulletPointsInput from './BulletPointsInput'
 
 interface LeadershipEntry {
@@ -73,20 +85,7 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
     onChange(updatedEntries)
   }
 
-  const months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ]
+  const months = MONTHS
 
   const currentYear = new Date().getFullYear()
   const years = Array.from(
@@ -96,197 +95,84 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
 
   return (
     <div className="space-y-6">
-      <div className="mb-6">
-        <h2 className="text-xl font-normal tracking-tight text-[#171717]">
-          Positions of Responsibility
-        </h2>
-        <p className="mt-1 text-xs text-[#666666]">
-          Highlight leadership roles in clubs, committees, non-profits, or student initiatives.
-        </p>
-      </div>
+      <SectionHeader
+        title="Positions of responsibility"
+        hint="Club roles, college fest committees, class representative, NSS or NCC, volunteering. Nothing to add? Press Next."
+      />
 
       <div className="space-y-4">
         {leadershipEntries.length === 0 ? (
-          <div className="rounded-[8px] border border-[#ebebeb] bg-[#fafafa] p-8 text-center">
-            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-[#ebebeb] bg-white text-[#171717]">
-              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.75}
-                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                />
-              </svg>
-            </div>
-            <h3 className="text-sm font-medium text-[#171717]">
-              No Positions of Responsibility Added
-            </h3>
-            <p className="mx-auto mt-1 max-w-md text-xs text-[#666666]">
-              Showcase student government, club leadership, mentoring, or community initiatives.
-            </p>
-            <button
-              type="button"
-              onClick={addLeadershipEntry}
-              className="mt-4 inline-flex items-center rounded-[6px] bg-[#171717] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#333333]"
-            >
-              + Add Position of Responsibility
-            </button>
-          </div>
+          <EmptyState
+            title="No positions added yet"
+            body="Recruiters like to see that you took charge of something, even a small college event."
+            action="Add a position"
+            onAdd={addLeadershipEntry}
+          />
         ) : (
           leadershipEntries.map((entry, index) => (
-            <div key={entry.id} className="rounded-[8px] border border-[#ebebeb] bg-[#fafafa] p-5">
-              <div className="mb-4 flex items-center justify-between border-b border-[#ebebeb] pb-3">
-                <h3 className="font-mono text-xs uppercase tracking-[0.05em] text-[#171717]">
-                  Leadership #{index + 1}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => removeLeadershipEntry(entry.id)}
-                  className="flex items-center gap-1 text-xs text-[#999999] transition-colors hover:text-red-600"
-                >
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                    />
-                  </svg>
-                  Remove
-                </button>
-              </div>
-
-              <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {/* Title */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor={`title-${entry.id}`}
-                    className="block text-xs font-medium text-[#171717]"
-                  >
-                    Role / Title *
-                  </label>
+            <EntryCard
+              key={entry.id}
+              title={`Position ${index + 1}`}
+              onRemove={() => removeLeadershipEntry(entry.id)}
+              removeLabel={`Remove position ${index + 1}`}
+            >
+              <div className="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <Field id={`title-${entry.id}`} label="Your role">
                   <input
                     id={`title-${entry.id}`}
                     type="text"
                     value={entry.title}
                     onChange={(e) => handleEntryChange(entry.id, 'title', e.target.value)}
-                    className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                    placeholder="e.g., President, Tech Lead, Volunteer Coordinator"
+                    className={inputCls}
+                    placeholder="e.g., President, Event Head, Volunteer"
                   />
-                </div>
+                </Field>
 
-                {/* Organization */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor={`organization-${entry.id}`}
-                    className="block text-xs font-medium text-[#171717]"
-                  >
-                    Organization / Club *
-                  </label>
+                <Field id={`organization-${entry.id}`} label="Club or organisation">
                   <input
                     id={`organization-${entry.id}`}
                     type="text"
                     value={entry.organization}
                     onChange={(e) => handleEntryChange(entry.id, 'organization', e.target.value)}
-                    className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                    placeholder="e.g., ACM Student Chapter, Red Cross"
+                    className={inputCls}
+                    placeholder="e.g., Coding Club, NSS, Rotaract"
                   />
-                </div>
+                </Field>
 
-                {/* Location */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor={`location-${entry.id}`}
-                    className="block text-xs font-medium text-[#171717]"
-                  >
-                    Location
-                  </label>
+                <Field id={`location-${entry.id}`} label="City" optional className="sm:col-span-2">
                   <input
                     id={`location-${entry.id}`}
                     type="text"
                     value={entry.location}
                     onChange={(e) => handleEntryChange(entry.id, 'location', e.target.value)}
-                    className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                    placeholder="e.g., University Campus"
+                    className={inputCls}
+                    placeholder="e.g., Pune"
                   />
-                </div>
+                </Field>
 
-                {/* Current Position Checkbox */}
-                <div className="flex items-end pb-2">
-                  <label className="flex cursor-pointer select-none items-center">
-                    <input
-                      type="checkbox"
-                      checked={entry.isCurrent}
-                      onChange={(e) => handleEntryChange(entry.id, 'isCurrent', e.target.checked)}
-                      className="h-4 w-4 rounded border-[#ebebeb] text-[#171717] focus:ring-1 focus:ring-[#171717]"
-                    />
-                    <span className="ml-2 text-xs font-medium text-[#171717]">
-                      I currently hold this position
-                    </span>
-                  </label>
-                </div>
+                <CheckRow
+                  id={`current-${entry.id}`}
+                  checked={entry.isCurrent}
+                  onChange={(checked) => handleEntryChange(entry.id, 'isCurrent', checked)}
+                  className="sm:col-span-2"
+                >
+                  I hold this position now
+                </CheckRow>
 
-                {/* Date Range */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor={`startMonth-${entry.id}`}
-                    className="block text-xs font-medium text-[#171717]"
-                  >
-                    Start Month
-                  </label>
-                  <select
-                    id={`startMonth-${entry.id}`}
-                    value={entry.startMonth}
-                    onChange={(e) => handleEntryChange(entry.id, 'startMonth', e.target.value)}
-                    className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                  >
-                    <option value="">Select Month</option>
-                    {months.map((month) => (
-                      <option key={month} value={month}>
-                        {month}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor={`startYear-${entry.id}`}
-                    className="block text-xs font-medium text-[#171717]"
-                  >
-                    Start Year
-                  </label>
-                  <select
-                    id={`startYear-${entry.id}`}
-                    value={entry.startYear}
-                    onChange={(e) => handleEntryChange(entry.id, 'startYear', e.target.value)}
-                    className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                  >
-                    <option value="">Select Year</option>
-                    {years.map((year) => (
-                      <option key={year} value={year.toString()}>
-                        {year}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {!entry.isCurrent && (
-                  <>
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor={`endMonth-${entry.id}`}
-                        className="block text-xs font-medium text-[#171717]"
-                      >
-                        End Month
+                <fieldset className="min-w-0">
+                  <legend className="mb-1.5 text-small font-semibold text-fg">Start date</legend>
+                  <div className="grid grid-cols-[1.3fr_1fr] gap-3">
+                    <div>
+                      <label htmlFor={`startMonth-${entry.id}`} className="sr-only">
+                        Start month
                       </label>
                       <select
-                        id={`endMonth-${entry.id}`}
-                        value={entry.endMonth}
-                        onChange={(e) => handleEntryChange(entry.id, 'endMonth', e.target.value)}
-                        className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                        id={`startMonth-${entry.id}`}
+                        value={entry.startMonth}
+                        onChange={(e) => handleEntryChange(entry.id, 'startMonth', e.target.value)}
+                        className={selectCls}
                       >
-                        <option value="">Select Month</option>
+                        <option value="">Month</option>
                         {months.map((month) => (
                           <option key={month} value={month}>
                             {month}
@@ -294,21 +180,17 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
                         ))}
                       </select>
                     </div>
-
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor={`endYear-${entry.id}`}
-                        className="block text-xs font-medium text-[#171717]"
-                      >
-                        End Year
+                    <div>
+                      <label htmlFor={`startYear-${entry.id}`} className="sr-only">
+                        Start year
                       </label>
                       <select
-                        id={`endYear-${entry.id}`}
-                        value={entry.endYear}
-                        onChange={(e) => handleEntryChange(entry.id, 'endYear', e.target.value)}
-                        className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                        id={`startYear-${entry.id}`}
+                        value={entry.startYear}
+                        onChange={(e) => handleEntryChange(entry.id, 'startYear', e.target.value)}
+                        className={selectCls}
                       >
-                        <option value="">Select Year</option>
+                        <option value="">Year</option>
                         {years.map((year) => (
                           <option key={year} value={year.toString()}>
                             {year}
@@ -316,68 +198,78 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
                         ))}
                       </select>
                     </div>
-                  </>
+                  </div>
+                </fieldset>
+
+                {!entry.isCurrent && (
+                  <fieldset className="min-w-0">
+                    <legend className="mb-1.5 text-small font-semibold text-fg">End date</legend>
+                    <div className="grid grid-cols-[1.3fr_1fr] gap-3">
+                      <div>
+                        <label htmlFor={`endMonth-${entry.id}`} className="sr-only">
+                          End month
+                        </label>
+                        <select
+                          id={`endMonth-${entry.id}`}
+                          value={entry.endMonth}
+                          onChange={(e) => handleEntryChange(entry.id, 'endMonth', e.target.value)}
+                          className={selectCls}
+                        >
+                          <option value="">Month</option>
+                          {months.map((month) => (
+                            <option key={month} value={month}>
+                              {month}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor={`endYear-${entry.id}`} className="sr-only">
+                          End year
+                        </label>
+                        <select
+                          id={`endYear-${entry.id}`}
+                          value={entry.endYear}
+                          onChange={(e) => handleEntryChange(entry.id, 'endYear', e.target.value)}
+                          className={selectCls}
+                        >
+                          <option value="">Year</option>
+                          {years.map((year) => (
+                            <option key={year} value={year.toString()}>
+                              {year}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  </fieldset>
                 )}
               </div>
 
-              {/* Bullet Points */}
-              <div className="border-t border-[#ebebeb] pt-4">
+              <div className="border-t border-border pt-5">
                 <BulletPointsInput
                   bullets={entry.bullets}
                   onChange={(bullets) => handleEntryChange(entry.id, 'bullets', bullets)}
-                  placeholder="e.g., Organized annual hackathon for 400+ participants and raised ₹5 lakh in sponsorships..."
+                  placeholder="e.g., Organised the annual hackathon for 400+ students and raised ₹5 lakh in sponsorships"
                   maxBullets={15}
+                  label="What you did"
                 />
               </div>
-            </div>
+            </EntryCard>
           ))
         )}
 
-        {/* Add Leadership Button */}
         {leadershipEntries.length > 0 && (
-          <button
-            type="button"
-            onClick={addLeadershipEntry}
-            className="flex w-full items-center justify-center gap-1.5 rounded-[6px] border border-dashed border-[#ebebeb] bg-white py-3 text-xs font-medium text-[#171717] transition-colors hover:border-[#171717] hover:bg-[#fafafa]"
-          >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-              />
-            </svg>
-            Add Another Position of Responsibility
-          </button>
+          <AddButton onClick={addLeadershipEntry}>Add another position</AddButton>
         )}
       </div>
 
-      {/* Tips Section */}
-      <div className="mt-6 rounded-[6px] border border-[#ebebeb] bg-[#fafafa] p-4 text-xs text-[#666666]">
-        <div className="flex items-start">
-          <svg
-            className="mr-2.5 mt-0.5 h-4 w-4 flex-shrink-0 text-[#171717]"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-          <div>
-            <h4 className="font-medium text-[#171717]">Leadership Tips</h4>
-            <ul className="mt-1 space-y-0.5 text-[#666666]">
-              <li>• Focus on team scale, budget managed, or event reach.</li>
-              <li>• Demonstrates soft skills, initiative, and cross-functional leadership.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <Tip title="What to write here">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Say how big it was: team size, budget in rupees, number of people who came.</li>
+          <li>Show that you started something or solved a problem, not only the title you held.</li>
+        </ul>
+      </Tip>
     </div>
   )
 }

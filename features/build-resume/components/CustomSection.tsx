@@ -107,9 +107,12 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
         {/* Main Content - Left Side */}
         <div className="flex-1 space-y-4">
           {/* Section Title Configuration */}
-          <div className="rounded-[8px] border border-[#ebebeb] bg-white p-4 shadow-sm">
-            <div className="space-y-1.5">
-              <label htmlFor="section-title" className="block text-xs font-medium text-[#444444]">
+          <div className="rounded-3xl bg-surface p-4 ring-1 ring-border sm:p-6">
+            <div className="min-w-0">
+              <label
+                htmlFor="section-title"
+                className="mb-1.5 block text-small font-semibold text-fg"
+              >
                 Custom Section Title
               </label>
               <input
@@ -117,15 +120,15 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
                 type="text"
                 value={customTitle}
                 onChange={(e) => handleTitleChange(e.target.value)}
-                className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                className="w-full rounded-2xl border-0 bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal"
                 placeholder="e.g., Publications, Patents, Volunteer Work, Honors"
               />
             </div>
           </div>
 
           {customEntries.length === 0 ? (
-            <div className="rounded-[8px] border border-dashed border-[#ebebeb] bg-[#fafafa] py-10 text-center">
-              <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[#ebebeb] bg-white text-[#666666]">
+            <div className="rounded-3xl bg-bg p-6 text-center ring-1 ring-border sm:p-8">
+              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-sun text-fg">
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
@@ -135,14 +138,14 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
                   />
                 </svg>
               </div>
-              <h3 className="mb-1 text-sm font-semibold text-[#171717]">No Entries Added Yet</h3>
-              <p className="mb-4 text-xs text-[#666666]">
+              <h3 className="mb-1.5 text-h4 font-bold text-fg">No Entries Added Yet</h3>
+              <p className="mb-5 text-small text-fg-2">
                 Add custom items such as publications, patents, awards, or volunteer experience.
               </p>
               <button
                 type="button"
                 onClick={addCustomEntry}
-                className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#171717] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#333333]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -157,18 +160,13 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
             </div>
           ) : (
             customEntries.map((entry, index) => (
-              <div
-                key={entry.id}
-                className="rounded-[8px] border border-[#ebebeb] bg-white p-5 shadow-sm"
-              >
-                <div className="mb-4 flex items-center justify-between border-b border-[#f0f0f0] pb-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#666666]">
-                    Entry {index + 1}
-                  </span>
+              <div key={entry.id} className="rounded-3xl bg-surface p-4 ring-1 ring-border sm:p-6">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <span className="text-h4 font-bold text-fg">Entry {index + 1}</span>
                   <button
                     type="button"
                     onClick={() => removeCustomEntry(entry.id)}
-                    className="inline-flex items-center gap-1 text-xs text-[#999999] transition-colors hover:text-red-500"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-small font-semibold text-fg-2 ring-1 ring-border transition-colors hover:bg-[#FDECEC] hover:text-[#B42318]"
                     title="Remove entry"
                   >
                     <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -185,26 +183,24 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
 
                 <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                   {/* Title */}
-                  <div className="space-y-1.5">
+                  <div className="min-w-0">
                     <label
                       htmlFor={`title-${entry.id}`}
-                      className="block text-xs font-medium text-[#444444]"
+                      className="mb-1.5 block text-small font-semibold text-fg"
                     >
                       Title / Role / Honor
                     </label>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <input
                         id={`title-${entry.id}`}
                         type="text"
                         value={entry.title}
                         onChange={(e) => handleEntryChange(entry.id, 'title', e.target.value)}
-                        className="flex-1 rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                        className="min-w-0 flex-1 rounded-2xl border-0 bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal"
                         placeholder="e.g., Best Research Paper Award"
                         ref={(el) => {
                           if (el) {
-                            ;(
-                              el as HTMLInputElement & { boldButtonRef?: HTMLInputElement }
-                            ).boldButtonRef = el
+                            Object.assign(el, { boldButtonRef: el })
                           }
                         }}
                       />
@@ -217,26 +213,24 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
                   </div>
 
                   {/* Subtitle */}
-                  <div className="space-y-1.5">
+                  <div className="min-w-0">
                     <label
                       htmlFor={`subtitle-${entry.id}`}
-                      className="block text-xs font-medium text-[#444444]"
+                      className="mb-1.5 block text-small font-semibold text-fg"
                     >
-                      Organization / Subtitle (Optional)
+                      Organization / Subtitle (optional)
                     </label>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <input
                         id={`subtitle-${entry.id}`}
                         type="text"
                         value={entry.subtitle}
                         onChange={(e) => handleEntryChange(entry.id, 'subtitle', e.target.value)}
-                        className="flex-1 rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                        className="min-w-0 flex-1 rounded-2xl border-0 bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal"
                         placeholder="e.g., IEEE Computer Society"
                         ref={(el) => {
                           if (el) {
-                            ;(
-                              el as HTMLInputElement & { boldButtonRef?: HTMLInputElement }
-                            ).boldButtonRef = el
+                            Object.assign(el, { boldButtonRef: el })
                           }
                         }}
                       />
@@ -251,29 +245,29 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
 
                 {/* Date Range */}
                 <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-end">
-                  <div className="space-y-1.5">
+                  <div className="min-w-0">
                     <label
                       htmlFor={`start-date-${entry.id}`}
-                      className="block text-xs font-medium text-[#444444]"
+                      className="mb-1.5 block text-small font-semibold text-fg"
                     >
-                      Start Date (Optional)
+                      Start Date (optional)
                     </label>
                     <input
                       id={`start-date-${entry.id}`}
                       type="text"
                       value={entry.startDate}
                       onChange={(e) => handleEntryChange(entry.id, 'startDate', e.target.value)}
-                      className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                      className="w-full rounded-2xl border-0 bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal"
                       placeholder="e.g., Jan 2023"
                     />
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="min-w-0">
                     <label
                       htmlFor={`end-date-${entry.id}`}
-                      className="block text-xs font-medium text-[#444444]"
+                      className="mb-1.5 block text-small font-semibold text-fg"
                     >
-                      End Date (Optional)
+                      End Date (optional)
                     </label>
                     <input
                       id={`end-date-${entry.id}`}
@@ -281,22 +275,22 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
                       value={entry.endDate}
                       onChange={(e) => handleEntryChange(entry.id, 'endDate', e.target.value)}
                       disabled={entry.isCurrent}
-                      className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717] disabled:bg-[#f5f5f5] disabled:text-[#999999]"
+                      className="w-full rounded-2xl border-0 bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal disabled:bg-muted disabled:text-fg-3"
                       placeholder={entry.isCurrent ? 'Present' : 'e.g., Dec 2023'}
                     />
                   </div>
 
-                  <div className="flex h-9 items-center">
+                  <div className="flex min-h-11 items-center">
                     <label
                       htmlFor={`current-${entry.id}`}
-                      className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#666666]"
+                      className="flex cursor-pointer items-center gap-3 text-small font-semibold text-fg"
                     >
                       <input
                         id={`current-${entry.id}`}
                         type="checkbox"
                         checked={entry.isCurrent}
                         onChange={(e) => handleEntryChange(entry.id, 'isCurrent', e.target.checked)}
-                        className="h-4 w-4 rounded border-[#ebebeb] text-[#171717] focus:ring-[#171717]"
+                        className="h-5 w-5 shrink-0 rounded border-border-strong text-signal focus:ring-2 focus:ring-signal focus:ring-offset-0"
                       />
                       <span>Ongoing / Current</span>
                     </label>
@@ -319,7 +313,7 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
             <button
               type="button"
               onClick={addCustomEntry}
-              className="flex w-full items-center justify-center gap-1.5 rounded-[6px] border border-dashed border-[#ebebeb] bg-white py-3 text-xs font-medium text-[#171717] transition-colors hover:border-[#171717] hover:bg-[#fafafa]"
+              className="flex min-h-[3.5rem] w-full items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-border-strong px-4 py-3 text-small font-semibold text-fg transition-colors hover:border-signal hover:bg-signal-tint"
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -336,10 +330,10 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
 
         {/* Tips Section - Right Side */}
         <div className="w-full xl:w-72 xl:flex-shrink-0">
-          <div className="sticky top-6 rounded-[8px] border border-[#ebebeb] bg-[#fafafa] p-4 text-xs text-[#666666]">
+          <div className="rounded-3xl bg-sun-soft p-5 text-small text-fg-2">
             <div className="flex items-start gap-2.5">
               <svg
-                className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#171717]"
+                className="mt-0.5 h-4 w-4 flex-shrink-0 text-fg"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -352,8 +346,8 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
                 />
               </svg>
               <div>
-                <h4 className="mb-1.5 font-semibold text-[#171717]">Custom Section Tips</h4>
-                <ul className="space-y-1.5 leading-relaxed text-[#666666]">
+                <h4 className="mb-1.5 font-bold text-fg">Custom Section Tips</h4>
+                <ul className="space-y-1 text-fg-2">
                   <li>• Use for patents, awards, publications, or volunteer work</li>
                   <li>• Keep entries structured chronologically</li>
                   <li>• Highlight impact and scope in bullet points</li>

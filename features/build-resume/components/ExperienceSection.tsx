@@ -1,6 +1,17 @@
 'use client'
 
 import { useState } from 'react'
+import {
+  AddButton,
+  CheckRow,
+  EntryCard,
+  Field,
+  MONTHS,
+  SectionHeader,
+  Tip,
+  inputCls,
+  selectCls,
+} from './ui'
 import BulletPointsInput from './BulletPointsInput'
 
 interface ExperienceEntry {
@@ -90,20 +101,7 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
     }
   }
 
-  const months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ]
+  const months = MONTHS
 
   const currentYear = new Date().getFullYear()
   const years = Array.from(
@@ -113,175 +111,78 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
 
   return (
     <div className="space-y-6">
-      <div className="mb-6">
-        <h2 className="text-xl font-normal tracking-tight text-[#171717]">Work Experience</h2>
-        <p className="mt-1 text-xs text-[#666666]">
-          Detail your career history with measurable accomplishments and keywords.
-        </p>
-      </div>
+      <SectionHeader
+        title="Work experience"
+        hint="Internships, part-time work and freelance jobs all count. No experience yet? Leave this blank and press Next."
+      />
 
-      {/* Main Content */}
       <div className="space-y-4">
         {experienceEntries.map((entry, index) => (
-          <div key={entry.id} className="rounded-[8px] border border-[#ebebeb] bg-[#fafafa] p-5">
-            <div className="mb-4 flex items-center justify-between border-b border-[#ebebeb] pb-3">
-              <h3 className="font-mono text-xs uppercase tracking-[0.05em] text-[#171717]">
-                Experience #{index + 1}
-              </h3>
-              {experienceEntries.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => removeExperienceEntry(entry.id)}
-                  className="flex items-center gap-1 text-xs text-[#999999] transition-colors hover:text-red-600"
-                >
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                    />
-                  </svg>
-                  Remove
-                </button>
-              )}
-            </div>
-
-            <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {/* Job Title */}
-              <div className="space-y-1.5">
-                <label
-                  htmlFor={`job-title-${entry.id}`}
-                  className="block text-xs font-medium text-[#171717]"
-                >
-                  Job Title *
-                </label>
+          <EntryCard
+            key={entry.id}
+            title={`Experience ${index + 1}`}
+            onRemove={
+              experienceEntries.length > 1 ? () => removeExperienceEntry(entry.id) : undefined
+            }
+            removeLabel={`Remove experience ${index + 1}`}
+          >
+            <div className="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <Field id={`job-title-${entry.id}`} label="Job title">
                 <input
                   id={`job-title-${entry.id}`}
                   type="text"
                   value={entry.jobTitle}
                   onChange={(e) => handleEntryChange(entry.id, 'jobTitle', e.target.value)}
-                  className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                  placeholder="e.g., Senior Full-Stack Engineer"
+                  className={inputCls}
+                  placeholder="e.g., Software Engineer Intern"
                 />
-              </div>
+              </Field>
 
-              {/* Company */}
-              <div className="space-y-1.5">
-                <label
-                  htmlFor={`company-${entry.id}`}
-                  className="block text-xs font-medium text-[#171717]"
-                >
-                  Company Name *
-                </label>
+              <Field id={`company-${entry.id}`} label="Company name">
                 <input
                   id={`company-${entry.id}`}
                   type="text"
                   value={entry.company}
                   onChange={(e) => handleEntryChange(entry.id, 'company', e.target.value)}
-                  className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                  className={inputCls}
                   placeholder="e.g., Infosys, Flipkart, a startup"
                 />
-              </div>
+              </Field>
 
-              {/* Location */}
-              <div className="space-y-1.5">
-                <label
-                  htmlFor={`location-${entry.id}`}
-                  className="block text-xs font-medium text-[#171717]"
-                >
-                  Location
-                </label>
+              <Field id={`location-${entry.id}`} label="City" optional className="sm:col-span-2">
                 <input
                   id={`location-${entry.id}`}
                   type="text"
                   value={entry.location}
                   onChange={(e) => handleEntryChange(entry.id, 'location', e.target.value)}
-                  className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                  className={inputCls}
                   placeholder="e.g., Bengaluru (or Remote)"
                 />
-              </div>
+              </Field>
 
-              {/* Current Position Checkbox */}
-              <div className="flex items-end pb-2">
-                <label
-                  htmlFor={`current-${entry.id}`}
-                  className="flex cursor-pointer select-none items-center"
-                >
-                  <input
-                    id={`current-${entry.id}`}
-                    type="checkbox"
-                    checked={entry.isCurrent}
-                    onChange={(e) => handleEntryChange(entry.id, 'isCurrent', e.target.checked)}
-                    className="h-4 w-4 rounded border-[#ebebeb] text-[#171717] focus:ring-1 focus:ring-[#171717]"
-                  />
-                  <span className="ml-2 text-xs font-medium text-[#171717]">
-                    I currently work in this role
-                  </span>
-                </label>
-              </div>
+              <CheckRow
+                id={`current-${entry.id}`}
+                checked={entry.isCurrent}
+                onChange={(checked) => handleEntryChange(entry.id, 'isCurrent', checked)}
+                className="sm:col-span-2"
+              >
+                I work here now
+              </CheckRow>
 
-              {/* Date Range */}
-              <div className="space-y-1.5">
-                <label
-                  htmlFor={`start-month-${entry.id}`}
-                  className="block text-xs font-medium text-[#171717]"
-                >
-                  Start Month *
-                </label>
-                <select
-                  id={`start-month-${entry.id}`}
-                  value={entry.startMonth}
-                  onChange={(e) => handleEntryChange(entry.id, 'startMonth', e.target.value)}
-                  className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                >
-                  <option value="">Select Month</option>
-                  {months.map((month) => (
-                    <option key={month} value={month}>
-                      {month}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label
-                  htmlFor={`start-year-${entry.id}`}
-                  className="block text-xs font-medium text-[#171717]"
-                >
-                  Start Year *
-                </label>
-                <select
-                  id={`start-year-${entry.id}`}
-                  value={entry.startYear}
-                  onChange={(e) => handleEntryChange(entry.id, 'startYear', e.target.value)}
-                  className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                >
-                  <option value="">Select Year</option>
-                  {years.map((year) => (
-                    <option key={year} value={year.toString()}>
-                      {year}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {!entry.isCurrent && (
-                <>
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor={`end-month-${entry.id}`}
-                      className="block text-xs font-medium text-[#171717]"
-                    >
-                      End Month *
+              <fieldset className="min-w-0">
+                <legend className="mb-1.5 text-small font-semibold text-fg">Start date</legend>
+                <div className="grid grid-cols-[1.3fr_1fr] gap-3">
+                  <div>
+                    <label htmlFor={`start-month-${entry.id}`} className="sr-only">
+                      Start month
                     </label>
                     <select
-                      id={`end-month-${entry.id}`}
-                      value={entry.endMonth}
-                      onChange={(e) => handleEntryChange(entry.id, 'endMonth', e.target.value)}
-                      className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                      id={`start-month-${entry.id}`}
+                      value={entry.startMonth}
+                      onChange={(e) => handleEntryChange(entry.id, 'startMonth', e.target.value)}
+                      className={selectCls}
                     >
-                      <option value="">Select Month</option>
+                      <option value="">Month</option>
                       {months.map((month) => (
                         <option key={month} value={month}>
                           {month}
@@ -289,21 +190,17 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                       ))}
                     </select>
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor={`end-year-${entry.id}`}
-                      className="block text-xs font-medium text-[#171717]"
-                    >
-                      End Year *
+                  <div>
+                    <label htmlFor={`start-year-${entry.id}`} className="sr-only">
+                      Start year
                     </label>
                     <select
-                      id={`end-year-${entry.id}`}
-                      value={entry.endYear}
-                      onChange={(e) => handleEntryChange(entry.id, 'endYear', e.target.value)}
-                      className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+                      id={`start-year-${entry.id}`}
+                      value={entry.startYear}
+                      onChange={(e) => handleEntryChange(entry.id, 'startYear', e.target.value)}
+                      className={selectCls}
                     >
-                      <option value="">Select Year</option>
+                      <option value="">Year</option>
                       {years.map((year) => (
                         <option key={year} value={year.toString()}>
                           {year}
@@ -311,68 +208,76 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                       ))}
                     </select>
                   </div>
-                </>
+                </div>
+              </fieldset>
+
+              {!entry.isCurrent && (
+                <fieldset className="min-w-0">
+                  <legend className="mb-1.5 text-small font-semibold text-fg">End date</legend>
+                  <div className="grid grid-cols-[1.3fr_1fr] gap-3">
+                    <div>
+                      <label htmlFor={`end-month-${entry.id}`} className="sr-only">
+                        End month
+                      </label>
+                      <select
+                        id={`end-month-${entry.id}`}
+                        value={entry.endMonth}
+                        onChange={(e) => handleEntryChange(entry.id, 'endMonth', e.target.value)}
+                        className={selectCls}
+                      >
+                        <option value="">Month</option>
+                        {months.map((month) => (
+                          <option key={month} value={month}>
+                            {month}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor={`end-year-${entry.id}`} className="sr-only">
+                        End year
+                      </label>
+                      <select
+                        id={`end-year-${entry.id}`}
+                        value={entry.endYear}
+                        onChange={(e) => handleEntryChange(entry.id, 'endYear', e.target.value)}
+                        className={selectCls}
+                      >
+                        <option value="">Year</option>
+                        {years.map((year) => (
+                          <option key={year} value={year.toString()}>
+                            {year}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </fieldset>
               )}
             </div>
 
-            {/* Bullet Points */}
-            <div className="border-t border-[#ebebeb] pt-4">
+            <div className="border-t border-border pt-5">
               <BulletPointsInput
                 bullets={entry.bullets}
                 onChange={(bullets) => handleEntryChange(entry.id, 'bullets', bullets)}
-                placeholder="e.g., Engineered real-time WebSocket backend scaling to 50k concurrent users..."
+                placeholder="e.g., Built a Python script that sends fee reminders, saving the accounts team 6 hours a week"
                 maxBullets={15}
+                label="What you did"
               />
             </div>
-          </div>
+          </EntryCard>
         ))}
 
-        {/* Add Experience Button */}
-        <button
-          type="button"
-          onClick={addExperienceEntry}
-          className="flex w-full items-center justify-center gap-1.5 rounded-[6px] border border-dashed border-[#ebebeb] bg-white py-3 text-xs font-medium text-[#171717] transition-colors hover:border-[#171717] hover:bg-[#fafafa]"
-        >
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-            />
-          </svg>
-          Add Another Work Experience Entry
-        </button>
+        <AddButton onClick={addExperienceEntry}>Add another job or internship</AddButton>
       </div>
 
-      {/* Tips Section */}
-      <div className="mt-6 rounded-[6px] border border-[#ebebeb] bg-[#fafafa] p-4 text-xs text-[#666666]">
-        <div className="flex items-start">
-          <svg
-            className="mr-2.5 mt-0.5 h-4 w-4 flex-shrink-0 text-[#171717]"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-          <div>
-            <h4 className="font-medium text-[#171717]">
-              Experience Impact Formula (Google XYZ formula)
-            </h4>
-            <p className="mt-1 text-[#666666]">
-              Accomplished <strong>[X]</strong> as measured by <strong>[Y]</strong> by doing{' '}
-              <strong>[Z]</strong>. Always front-load strong power verbs and include tangible
-              percentage or revenue gains.
-            </p>
-          </div>
-        </div>
-      </div>
+      <Tip title="A simple formula for each line">
+        <p>
+          Did <strong>[X]</strong>, measured by <strong>[Y]</strong>, by doing <strong>[Z]</strong>.
+          Start with an action word and add a number where you can: a percentage, rupees, hours
+          saved or people reached.
+        </p>
+      </Tip>
     </div>
   )
 }

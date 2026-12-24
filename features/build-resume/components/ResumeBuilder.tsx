@@ -138,10 +138,10 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
     const errors: string[] = []
     const { name, email, phone, location } = resumeData.contact
 
-    if (!name.trim()) errors.push('Full Name is required')
-    if (!email.trim()) errors.push('Email Address is required')
-    if (!phone.trim()) errors.push('Phone Number is required')
-    if (!location.trim()) errors.push('Location is required')
+    if (!name.trim()) errors.push('Full name is required')
+    if (!email.trim()) errors.push('Email address is required')
+    if (!phone.trim()) errors.push('Phone number is required')
+    if (!location.trim()) errors.push('City is required')
 
     return errors
   }
@@ -150,18 +150,18 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
     const errors: string[] = []
 
     if (resumeData.education.length === 0) {
-      errors.push('At least one education entry is required')
+      errors.push('Add at least one degree or course')
       return errors
     }
 
     resumeData.education.forEach((edu, index) => {
-      if (!edu.degree.trim()) errors.push(`Education ${index + 1}: Degree/Program is required`)
+      if (!edu.degree.trim()) errors.push(`Education ${index + 1}: Degree or course is required`)
       if (!edu.university.trim())
-        errors.push(`Education ${index + 1}: University/Institution is required`)
+        errors.push(`Education ${index + 1}: College or university is required`)
       if (!edu.graduationMonth.trim())
-        errors.push(`Education ${index + 1}: Graduation Month is required`)
+        errors.push(`Education ${index + 1}: Graduation month is required`)
       if (!edu.graduationYear.trim())
-        errors.push(`Education ${index + 1}: Graduation Year is required`)
+        errors.push(`Education ${index + 1}: Graduation year is required`)
     })
 
     return errors

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { ResumeData } from '../../../lib/resumeStore'
+import { Spinner, errorBox, kickerCls } from './ui'
 
 interface PreviewPanelProps {
   resumeData: ResumeData
@@ -53,53 +54,36 @@ const PreviewPanel = ({ resumeData, template, resumeId }: PreviewPanelProps) => 
   }, [resumeData, template, resumeId])
 
   return (
-    <div className="sticky top-24 h-[calc(100vh-8rem)] w-full overflow-hidden rounded-[8px] border border-[#ebebeb] bg-white shadow-sm">
+    <div className="h-[70vh] w-full overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border lg:sticky lg:top-20 lg:h-[calc(100vh-11rem)]">
       <div className="flex h-full flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#ebebeb] bg-[#fafafa] px-4 py-2.5">
-          <h3 className="font-mono text-xs uppercase tracking-[0.05em] text-[#171717]">
-            LIVE PREVIEW • {template.toUpperCase()}
-          </h3>
-          {isLoading && (
-            <div className="flex items-center font-mono text-[11px] text-[#666666]">
-              <svg
-                className="mr-1.5 h-3.5 w-3.5 animate-spin text-[#171717]"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                ></circle>
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                ></path>
-              </svg>
-              UPDATING...
-            </div>
-          )}
+        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+          <h3 className={kickerCls}>Live preview</h3>
+          <p className="text-caption text-fg-3" role="status">
+            {isLoading ? (
+              <span className="inline-flex items-center gap-1.5">
+                <Spinner className="h-3.5 w-3.5" />
+                Updating...
+              </span>
+            ) : (
+              'Updates as you type'
+            )}
+          </p>
         </div>
 
         {/* Simple scrollable preview */}
         <div className="flex-1 overflow-auto bg-white p-4">
           {error ? (
             <div className="flex h-full items-center justify-center">
-              <div className="p-4 text-center">
-                <p className="text-xs text-red-600">{error}</p>
-              </div>
+              <p role="alert" className={`text-center ${errorBox}`}>
+                {error}
+              </p>
             </div>
           ) : previewHTML ? (
             <div dangerouslySetInnerHTML={{ __html: previewHTML }} style={{ color: '#000000' }} />
           ) : (
             <div className="flex h-full items-center justify-center">
-              <p className="text-xs text-[#999999]">Loading live preview...</p>
+              <p className="text-small text-fg-3">Loading live preview...</p>
             </div>
           )}
         </div>

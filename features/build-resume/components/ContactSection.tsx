@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Field, SectionHeader, Tip, inputCls } from './ui'
 
 interface ContactData {
   name: string
@@ -34,132 +35,99 @@ const ContactSection = ({ data, onChange }: ContactSectionProps) => {
 
   return (
     <div className="space-y-6">
-      <div className="mb-6">
-        <h2 className="text-xl font-normal tracking-tight text-[#171717]">Contact Information</h2>
-        <p className="mt-1 text-xs text-[#666666]">
-          Enter your accurate contact details for recruiters and ATS parsers.
-        </p>
-      </div>
+      <SectionHeader
+        title="Contact details"
+        hint="This goes at the top of your resume, so a recruiter can call or email you."
+      />
 
-      {/* Form Fields - 2 Column Grid for compact layout */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {/* Name */}
-        <div className="space-y-1.5 sm:col-span-2">
-          <label htmlFor="name" className="block text-xs font-medium text-[#171717]">
-            Full Name *
-          </label>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <Field id="name" label="Full name" required className="sm:col-span-2">
           <input
             type="text"
             id="name"
+            autoComplete="name"
             value={contactData.name}
             onChange={(e) => handleInputChange('name', e.target.value)}
-            className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+            className={inputCls}
             placeholder="e.g., Asha Verma"
           />
-        </div>
+        </Field>
 
-        {/* Email */}
-        <div className="space-y-1.5">
-          <label htmlFor="email" className="block text-xs font-medium text-[#171717]">
-            Email Address *
-          </label>
+        <Field id="email" label="Email address" required hint="Use one you check every day.">
           <input
             type="email"
             id="email"
+            autoComplete="email"
+            inputMode="email"
             value={contactData.email}
             onChange={(e) => handleInputChange('email', e.target.value)}
-            className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+            className={inputCls}
             placeholder="asha.verma@example.com"
           />
-        </div>
+        </Field>
 
-        {/* Phone */}
-        <div className="space-y-1.5">
-          <label htmlFor="phone" className="block text-xs font-medium text-[#171717]">
-            Phone Number *
-          </label>
+        <Field id="phone" label="Phone number" required hint="Start with the country code, +91.">
           <input
             type="tel"
             id="phone"
+            autoComplete="tel"
+            inputMode="tel"
             value={contactData.phone}
             onChange={(e) => handleInputChange('phone', e.target.value)}
-            className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+            className={inputCls}
             placeholder="+91 98765 43210"
           />
-        </div>
+        </Field>
 
-        {/* Location */}
-        <div className="space-y-1.5">
-          <label htmlFor="location" className="block text-xs font-medium text-[#171717]">
-            Location *
-          </label>
+        <Field
+          id="location"
+          label="City"
+          required
+          hint="City and country are enough. No full address."
+        >
           <input
             type="text"
             id="location"
+            autoComplete="address-level2"
             value={contactData.location}
             onChange={(e) => handleInputChange('location', e.target.value)}
-            className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+            className={inputCls}
             placeholder="Bengaluru, India"
           />
-        </div>
+        </Field>
 
-        {/* LinkedIn */}
-        <div className="space-y-1.5">
-          <label htmlFor="linkedin" className="block text-xs font-medium text-[#171717]">
-            LinkedIn URL (optional)
-          </label>
+        <Field id="linkedin" label="LinkedIn link" optional>
           <input
             type="url"
             id="linkedin"
+            inputMode="url"
             value={contactData.linkedin}
             onChange={(e) => handleInputChange('linkedin', e.target.value)}
-            className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+            className={inputCls}
             placeholder="linkedin.com/in/username"
           />
-        </div>
+        </Field>
 
-        {/* Portfolio */}
-        <div className="space-y-1.5 sm:col-span-2">
-          <label htmlFor="portfolio" className="block text-xs font-medium text-[#171717]">
-            Portfolio / GitHub Website (Optional)
-          </label>
+        <Field id="portfolio" label="Portfolio or GitHub link" optional className="sm:col-span-2">
           <input
             type="url"
             id="portfolio"
+            inputMode="url"
             value={contactData.portfolio}
             onChange={(e) => handleInputChange('portfolio', e.target.value)}
-            className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
+            className={inputCls}
             placeholder="https://github.com/username"
           />
-        </div>
+        </Field>
       </div>
 
-      {/* Tips Section */}
-      <div className="mt-6 rounded-[6px] border border-[#ebebeb] bg-[#fafafa] p-4 text-xs text-[#666666]">
-        <div className="flex items-start">
-          <svg
-            className="mr-2.5 mt-0.5 h-4 w-4 flex-shrink-0 text-[#171717]"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-          <div>
-            <h4 className="font-medium text-[#171717]">Contact Tips for ATS</h4>
-            <ul className="mt-1 space-y-0.5 text-[#666666]">
-              <li>• Always include a standardized phone number with country code.</li>
-              <li>• Make sure your email address is professional (e.g. firstname.lastname@...).</li>
-              <li>• Use a clean LinkedIn vanity URL without tracking queries.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <Tip title="Before you move on">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Use an email that looks professional, such as firstname.lastname@...</li>
+          <li>Check the phone number twice. One wrong digit and the call never reaches you.</li>
+          <li>Keep the LinkedIn link short and clean, without tracking text after it.</li>
+        </ul>
+      </Tip>
     </div>
   )
 }
