@@ -128,5 +128,12 @@ Summary for Rahul:
 1. The interview questions page now lets people practise right there: pick a role, answer one question with a timer, tick what they covered, and compare with an example answer.
 2. Same address and title, nothing deleted; the only mention of our product is labelled "our product". The deploy is live.
 3. One proposal waits for you: fold the keyword checker page into the ATS checker. Next run: the cover letter page.
+
 - 24 Dec, 11:30 (ATS score, round 3): added a target-role picker (13 roles, rule-based term lists) so Job match
   works without a job post; 21 regression checks.
+- 24 Dec, 21:45 (Rahul approved): Search Console checked: 22 Dec 237 impressions, 23–24 Dec 118 together, no manual
+  action, 985 indexed. Research (Google's scaled-content policy, Dec 2026 spam + core updates, recovery cases) says
+  the lever is taking low-value pages out of the index, not polishing. Done: 350 posts + 50 /ai-calling/<country>
+  pages set to noindex,follow and removed from the sitemap (data/noindex.ts); 73 posts stay indexed. Lists built
+  from 6 months of Search Console clicks. Scheduled task cut to one run a day, one page. Nothing deleted, nothing
+  redirected, toughtongueai.com untouched. Re-check around 10 Mar 2027 and after the next core update.

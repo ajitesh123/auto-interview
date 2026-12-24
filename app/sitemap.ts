@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { NOINDEX_POSTS, NOINDEX_CALLING_COUNTRIES } from '@/data/noindex'
 import { SALES_MARKETS } from '@/data/markets/salesTraining'
 import { MARKETS as CALLING_MARKETS, CHECKED as CALLING_CHECKED } from '@/data/markets/aiCalling'
 import fs from 'fs'
@@ -51,6 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const redirected = redirectedBlogPaths()
   const blogRoutes = allBlogs
     .filter((post) => !post.draft && !redirected.has(post.path))
+    // noindexed posts stay live but are not offered to search engines (data/noindex.ts)
+    .filter((post) => !NOINDEX_POSTS.has(post.slug))
     .map((post) => ({
       url: `${siteUrl}/${post.path}`,
       lastModified: post.lastmod || post.date,
@@ -266,7 +269,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
-  const callingMarketRoutes = CALLING_MARKETS.map((m) => ({
+  const callingMarketRoutes = (NOINDEX_CALLING_COUNTRIES ? [] : CALLING_MARKETS).map((m) => ({
     url: `${siteUrl}/ai-calling/${m.slug}`,
     lastModified: CALLING_CHECKED,
     changeFrequency: 'monthly' as const,

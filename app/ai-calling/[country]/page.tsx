@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { NOINDEX_CALLING_COUNTRIES } from '@/data/noindex'
 import { notFound } from 'next/navigation'
 import {
   CallingMarketPage,
@@ -31,6 +32,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url, types: { 'text/markdown': `${url}/llm.txt` } },
+    ...(NOINDEX_CALLING_COUNTRIES ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description,

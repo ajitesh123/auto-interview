@@ -16,7 +16,7 @@ Until Rahul lifts this:
 - NO new blog posts, NO new role hubs, NO new country pages, NO new sub-pages, even if the task
   prompt asks for one. The nightly-post rule, the 24-hour launch-post rule, the hub build order and
   the country batches below are all PAUSED.
-- Every run does ONE thing well: improve, merge or update existing pages. At most 3 pages a run.
+- Every run does ONE thing well: improve, merge or update ONE existing page (was 3 until Dec 24).
   Quality over count: a run that fixes one page properly is a good run.
 - Useful to a person who wants to practise, learn and crack the interview: that is the only test.
   Each page must have something a reader cannot get from ten other sites (a working tool, sourced
@@ -26,6 +26,15 @@ Until Rahul lifts this:
   sub-pages; fold thin sub-pages into their parent.
 - Keep the Paul Graham and MBA sections (Rahul: do not delete). Merge thin pages inside them into
   fewer, fuller pages when their turn comes.
+- NOINDEX (Rahul approved, Dec 24): 350 blog posts and the 50 /ai-calling/<country> pages are noindex,follow
+  and out of the sitemap. They stay live; nothing is deleted or redirected. The list and the reasons are in
+  data/noindex.ts (31 "Tough Tongue AI vs X", 78 self-ranking best/top lists under 5 clicks, 241 zero-click posts).
+  A post leaves the list only after it is rewritten to the standard here; never add or remove slugs in a
+  scheduled run without saying so in the log. 73 posts stay indexed: improve those first, starting with
+  the self-ranking lists that still earn clicks.
+- Pace (Rahul approved, Dec 24): ONE run a day, ONE page a run. Daily machine edits across many pages are
+  themselves a scale signal.
+- Do not change anything on toughtongueai.com (Rahul, Dec 24).
 - Removal rule (Rahul): only posts that are off-topic, published 6+ months ago AND with zero
   impressions in the last 6 months of Search Console. Never remove anything in a scheduled run:
   the list goes to Rahul first.

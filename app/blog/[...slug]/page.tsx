@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { NOINDEX_POSTS } from '@/data/noindex'
 import path from 'node:path'
 import 'css/prism.css'
 import 'katex/dist/katex.css'
@@ -75,6 +76,7 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
+    ...(NOINDEX_POSTS.has(slug) ? { robots: { index: false, follow: true } } : {}),
     authors: authorDetails.map((author) => ({
       name: author.name,
       url: author.twitter || author.linkedin || `${siteMetadata.siteUrl}/about`,
