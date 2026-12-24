@@ -105,7 +105,9 @@ export function JourneyRail({ slug, chapters }: { slug: string; chapters: Chapte
   const done = chapters.filter((c) => seen.includes(c.id)).length
   return (
     <nav aria-label="Your path through this guide" className="sticky top-24">
-      <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">Your path</div>
+      <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
+        Your path
+      </div>
       <ol className="mt-4 space-y-1">
         {chapters.map((c, i) => {
           const isCurrent = c.id === current
@@ -123,14 +125,14 @@ export function JourneyRail({ slug, chapters }: { slug: string; chapters: Chapte
               <a
                 href={`#${c.id}`}
                 aria-current={isCurrent ? 'step' : undefined}
-                className={`group flex items-start gap-3 rounded-lg px-1 py-2 transition-colors duration-fast ${
+                className={`group flex items-start gap-3 rounded-2xl px-1 py-2 transition-colors duration-fast ${
                   isCurrent ? 'text-fg' : 'text-fg-2 hover:text-fg'
                 }`}
               >
                 <span
-                  className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[11px] transition-colors duration-base ${
+                  className={`relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-caption tabular-nums transition-colors duration-base ${
                     isCurrent
-                      ? 'bg-signal text-white shadow-e1'
+                      ? 'bg-signal text-white'
                       : isSeen
                         ? 'bg-signal-tint text-signal-strong'
                         : 'border border-border bg-surface text-fg-3'
@@ -151,10 +153,10 @@ export function JourneyRail({ slug, chapters }: { slug: string; chapters: Chapte
           )
         })}
       </ol>
-      <div className="mt-6 rounded-xl border border-border bg-surface p-4">
+      <div className="mt-6 rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border">
         <div className="flex items-baseline justify-between text-caption text-fg-2">
           <span>Progress</span>
-          <span className="font-mono tabular-nums">
+          <span className="tabular-nums">
             {done}/{chapters.length}
           </span>
         </div>
@@ -203,7 +205,7 @@ export function JourneyMobileBar({ slug, chapters }: { slug: string; chapters: C
         aria-label={`Step ${idx + 1} of ${chapters.length}: ${c?.label}. Show all steps`}
         className="flex h-11 w-full items-center gap-2 text-left"
       >
-        <span className="font-mono text-caption tabular-nums text-signal-strong">
+        <span className="text-caption tabular-nums text-signal-strong">
           {idx + 1}/{chapters.length}
         </span>
         <span className="min-w-0 flex-1 truncate text-small font-medium text-fg">{c?.label}</span>
@@ -224,15 +226,15 @@ export function JourneyMobileBar({ slug, chapters }: { slug: string; chapters: C
               <a
                 href={`#${ch.id}`}
                 onClick={() => setOpen(false)}
-                className={`flex min-h-11 items-center gap-3 rounded-lg px-2 ${
-                  i === idx ? 'bg-surface font-semibold text-fg shadow-e1' : 'text-fg-2'
+                className={`flex min-h-11 items-center gap-3 rounded-2xl px-2 ${
+                  i === idx ? 'bg-surface font-semibold text-fg ring-1 ring-border' : 'text-fg-2'
                 }`}
               >
-                <span className="font-mono text-caption text-fg-3">
+                <span className="text-caption tabular-nums text-fg-3">
                   {String(ch.n).padStart(2, '0')}
                 </span>
-                <span className="text-small">{ch.label}</span>
-                <span className="ml-auto text-caption text-fg-3">{ch.meta}</span>
+                <span className="min-w-0 flex-1 text-small">{ch.label}</span>
+                <span className="shrink-0 text-caption text-fg-3">{ch.meta}</span>
               </a>
             </li>
           ))}
@@ -256,7 +258,7 @@ export function ResumeJourney({ slug, chapters }: { slug: string; chapters: Chap
       <button
         type="button"
         onClick={() => openQuestion(stats.due[0])}
-        className="group mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-signal-tint px-4 py-3 text-left text-small text-signal-ink ring-1 ring-inset ring-signal/15"
+        className="group mt-5 flex min-h-11 w-full items-center justify-between gap-3 rounded-2xl bg-signal-tint px-4 py-3 text-left text-small text-signal-ink ring-1 ring-inset ring-signal/15"
       >
         <span>
           <span className="font-semibold">Welcome back.</span> {stats.due.length}{' '}
@@ -269,7 +271,7 @@ export function ResumeJourney({ slug, chapters }: { slug: string; chapters: Chap
   return (
     <a
       href={`#${next.id}`}
-      className="group mt-5 flex items-center justify-between gap-3 rounded-xl bg-signal-tint px-4 py-3 text-small text-signal-ink ring-1 ring-inset ring-signal/15"
+      className="group mt-5 flex min-h-11 items-center justify-between gap-3 rounded-2xl bg-signal-tint px-4 py-3 text-small text-signal-ink ring-1 ring-inset ring-signal/15"
     >
       <span>
         <span className="font-semibold">Welcome back.</span> Pick up at step {next.n}: {next.label}
@@ -304,7 +306,10 @@ export function PayExplorer({ tables }: { tables: PayTable[] }) {
     [active, tables.length]
   )
   return (
-    <div data-reveal className="overflow-hidden rounded-2xl border border-border bg-surface">
+    <div
+      data-reveal
+      className="overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border"
+    >
       <div
         role="tablist"
         aria-label="Pay by country"
@@ -321,9 +326,9 @@ export function PayExplorer({ tables }: { tables: PayTable[] }) {
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             onKeyDown={onKey}
-            className={`h-9 shrink-0 rounded-full px-4 text-small transition-colors duration-fast ${
+            className={`min-h-11 shrink-0 rounded-full px-4 text-small transition-colors duration-fast ${
               i === active
-                ? 'bg-surface font-semibold text-fg shadow-e1'
+                ? 'bg-surface font-semibold text-fg ring-1 ring-border'
                 : 'text-fg-2 hover:text-fg'
             }`}
           >
@@ -344,7 +349,7 @@ export function PayExplorer({ tables }: { tables: PayTable[] }) {
             className="p-5 md:p-6"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h4 className="text-h4 font-semibold text-fg">{t.region}</h4>
+              <h4 className="text-h4 font-bold text-fg">{t.region}</h4>
               <span className="text-caption text-fg-3">{t.currency}</span>
             </div>
             <ul className="mt-3 divide-y divide-border">
@@ -358,7 +363,7 @@ export function PayExplorer({ tables }: { tables: PayTable[] }) {
                         <div className="text-small font-medium text-fg">
                           {r.experience}
                           {isMedian && (
-                            <span className="ml-2 rounded-full bg-signal-tint px-2 py-0.5 align-middle text-[11px] font-medium text-signal-ink">
+                            <span className="ml-2 rounded-full bg-signal-tint px-2 py-0.5 align-middle text-caption font-medium text-signal-ink">
                               Median
                             </span>
                           )}
@@ -378,7 +383,7 @@ export function PayExplorer({ tables }: { tables: PayTable[] }) {
                           )}
                         </div>
                       </div>
-                      <div className="shrink-0 text-right font-mono text-small font-semibold tabular-nums text-fg">
+                      <div className="shrink-0 text-right text-small font-semibold tabular-nums text-fg">
                         {r.value}
                       </div>
                     </div>
@@ -504,14 +509,14 @@ export function PracticeCounter({ slug, total }: { slug: string; total: number }
   const n = stats.practised
   const due = stats.due
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
+    <div className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="text-small font-medium text-fg">
           {n === 0
             ? 'Answer out loud, reveal, then rate yourself. Weak answers come back for review.'
             : `${n} of ${total} practised · ${stats.strong} strong${due.length ? ` · ${due.length} due for review` : ''}`}
         </span>
-        <span className="font-mono text-caption tabular-nums text-fg-3">
+        <span className="text-caption tabular-nums text-fg-3">
           {n}/{total}
         </span>
       </div>
@@ -529,7 +534,7 @@ export function PracticeCounter({ slug, total }: { slug: string; total: number }
         <button
           type="button"
           onClick={() => openQuestion(due[0])}
-          className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-signal px-4 text-small font-semibold text-white hover:bg-signal-strong"
+          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-signal px-4 text-small font-semibold text-white hover:bg-signal-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
         >
           Review {due.length} due {due.length === 1 ? 'question' : 'questions'}
           <ArrowRightIcon />
@@ -587,11 +592,11 @@ export function QuestionItem({
     <details
       id={`qa-${qid}`}
       open={defaultOpen}
-      className="group scroll-mt-32 rounded-xl border border-border bg-surface transition-shadow duration-base open:shadow-e1"
+      className="group scroll-mt-32 rounded-3xl bg-surface ring-1 ring-border transition-shadow duration-base open:shadow-lift open:ring-sun/60"
     >
-      <summary className="flex min-h-12 cursor-pointer list-none items-start gap-3 px-4 py-4 sm:px-5 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-14 cursor-pointer list-none items-start gap-3 rounded-3xl px-4 py-4 hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:px-5 [&::-webkit-details-marker]:hidden">
         <span
-          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] ${
+          className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-caption tabular-nums ${
             entry?.r === 'strong'
               ? 'bg-signal text-white'
               : entry
@@ -601,10 +606,10 @@ export function QuestionItem({
         >
           {entry?.r === 'strong' ? <CheckIcon className="h-3.5 w-3.5" /> : index}
         </span>
-        <span className="flex-1">
-          <span className="block text-body font-medium text-fg">{q}</span>
+        <span className="min-w-0 flex-1 break-words">
+          <span className="block text-body font-semibold text-fg">{q}</span>
           {tags.length > 0 && (
-            <span className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-medium text-fg-3">
+            <span className="mt-1 flex flex-wrap gap-1.5 text-caption font-medium text-fg-3">
               {tags.map((t) => (
                 <span key={t} className="rounded-full border border-border px-2 py-0.5">
                   {t}
@@ -613,7 +618,7 @@ export function QuestionItem({
             </span>
           )}
           {entry && (
-            <span className="mt-1 inline-flex flex-wrap gap-1.5 text-[11px] font-medium">
+            <span className="mt-1 inline-flex flex-wrap gap-1.5 text-caption font-medium">
               <span className="rounded-full bg-muted px-2 py-0.5 text-fg-2">
                 {RATING_LABEL[entry.r]}
               </span>
@@ -625,12 +630,12 @@ export function QuestionItem({
             </span>
           )}
         </span>
-        <ChevronDownIcon className="mt-1 h-4 w-4 shrink-0 text-fg-3 transition-transform duration-base group-open:rotate-180" />
+        <ChevronDownIcon className="mt-1 h-5 w-5 shrink-0 text-fg-2 transition-transform duration-base group-open:rotate-180" />
       </summary>
-      <div className="space-y-4 px-4 pb-5 sm:px-5 sm:pl-14">
+      <div className="space-y-4 px-4 pb-5 sm:px-5 sm:pl-[3.75rem]">
         {!revealed && (
-          <div className="rounded-lg border border-dashed border-border-strong p-4">
-            <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+          <div className="rounded-2xl border border-dashed border-border-strong p-4">
+            <div className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
               Your turn first
             </div>
             <p className="mt-1.5 text-small leading-relaxed text-fg-2">
@@ -640,7 +645,7 @@ export function QuestionItem({
             <button
               type="button"
               onClick={() => setRevealed(true)}
-              className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-small font-semibold text-bg transition-colors duration-fast hover:bg-fg/90"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-4 text-small font-semibold text-bg transition-colors duration-fast hover:bg-fg/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
             >
               Reveal how you could answer
             </button>
@@ -648,7 +653,7 @@ export function QuestionItem({
         )}
         <div className={revealed ? 'space-y-4' : 'hidden'}>
           <div>
-            <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
               How you could answer
             </div>
             <div className="mt-2 max-w-[68ch] space-y-3">
@@ -656,7 +661,7 @@ export function QuestionItem({
                 p.startsWith('```') ? (
                   <pre
                     key={i}
-                    className="overflow-x-auto rounded-lg bg-ink p-3.5 font-mono text-caption leading-relaxed text-ink-fg"
+                    className="overflow-x-auto rounded-2xl bg-bg p-4 text-caption leading-relaxed text-fg ring-1 ring-border"
                   >
                     <code>{p.replace(/^```[a-z]*\n?/, '').replace(/\n?```$/, '')}</code>
                   </pre>
@@ -685,8 +690,8 @@ export function QuestionItem({
             )}
           </div>
           {lookFor && (
-            <div className="rounded-lg bg-signal-tint p-3.5 ring-1 ring-inset ring-signal/15">
-              <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-ink">
+            <div className="rounded-2xl bg-signal-tint p-3.5 ring-1 ring-inset ring-signal/15">
+              <div className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
                 What the interviewer is listening for
               </div>
               <p className="sr-only">{lookFor}</p>
@@ -696,7 +701,7 @@ export function QuestionItem({
                   const on = hit.includes(i)
                   return (
                     <li key={c}>
-                      <label className="flex min-h-9 cursor-pointer items-start gap-2.5 text-small leading-relaxed text-fg">
+                      <label className="flex min-h-11 cursor-pointer items-start gap-2.5 text-small leading-relaxed text-fg">
                         <input
                           type="checkbox"
                           checked={on}
@@ -715,7 +720,7 @@ export function QuestionItem({
           )}
         </div>
         {revealed && (
-          <div className="rounded-lg border border-border p-3.5">
+          <div className="rounded-2xl p-4 ring-1 ring-border">
             <div className="text-small font-medium text-fg">
               How did your answer compare?
               {suggested && !entry && (
@@ -732,7 +737,7 @@ export function QuestionItem({
                   type="button"
                   onClick={() => rate(qid, r)}
                   aria-pressed={entry?.r === r}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-small font-medium transition-colors duration-fast ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-small font-medium transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
                     entry?.r === r
                       ? 'bg-fg text-bg'
                       : 'bg-surface text-fg ring-1 ring-inset ring-border-strong hover:bg-muted'
@@ -757,7 +762,7 @@ export function QuestionItem({
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <a
             href="/free-mock-interview"
-            className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-small font-medium text-signal-strong hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-small font-medium text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             <MicIcon className="h-4 w-4" />
             Say it out loud in a mock interview
@@ -841,14 +846,14 @@ export function PlanTracker({
     <details
       data-reveal
       open={defaultOpen}
-      className="group rounded-xl border border-border bg-surface p-5 open:shadow-e1"
+      className="group rounded-3xl bg-surface p-5 ring-1 ring-border open:shadow-lift open:ring-sun/60"
     >
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
         <span>
-          <span className="block font-mono text-h3 font-semibold text-fg">{days}</span>
+          <span className="block text-h3 font-bold tabular-nums text-fg">{days}</span>
           <span className="mt-0.5 block text-small text-fg-2">{title}</span>
         </span>
-        <span className="mt-1 font-mono text-caption tabular-nums text-fg-3">
+        <span className="mt-1 text-caption tabular-nums text-fg-3">
           {count}/{tasks.length}
         </span>
       </summary>
@@ -857,12 +862,12 @@ export function PlanTracker({
           const on = done.includes(t)
           return (
             <li key={t}>
-              <label className="flex min-h-10 cursor-pointer items-start gap-3 rounded-lg py-1.5 text-small leading-relaxed text-fg-2">
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl py-1.5 text-small leading-relaxed text-fg-2">
                 <input
                   type="checkbox"
                   checked={on}
                   onChange={() => toggle(t)}
-                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-border-input text-signal accent-signal"
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-border-input text-signal accent-signal"
                 />
                 <span className={on ? 'text-fg-3 line-through' : ''}>{t}</span>
               </label>
@@ -873,7 +878,7 @@ export function PlanTracker({
       <button
         type="button"
         onClick={addToCalendar}
-        className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+        className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >
         Add {n} sessions to my calendar
       </button>

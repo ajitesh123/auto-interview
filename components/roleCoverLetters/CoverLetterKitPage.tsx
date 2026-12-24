@@ -82,10 +82,10 @@ function letterText(s: CoverLetterSample) {
 function Letter({ s, annotate = true }: { s: CoverLetterSample; annotate?: boolean }) {
   const words = letterWords(s.paragraphs)
   return (
-    <div className="rounded-xl border border-border bg-surface">
+    <div className="rounded-3xl bg-surface shadow-lift ring-1 ring-border">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4 md:px-6">
         <div>
-          <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+          <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
             {s.level} · {words} words · {s.paragraphs.length} paragraphs
           </div>
           <div className="mt-1 text-small font-semibold text-fg">{s.who}</div>
@@ -98,7 +98,7 @@ function Letter({ s, annotate = true }: { s: CoverLetterSample; annotate?: boole
         {s.paragraphs.map((p) => (
           <div key={p.role} className="grid gap-1.5 md:grid-cols-[9.5rem_1fr] md:gap-5">
             {annotate ? (
-              <div className="font-mono text-caption leading-snug text-signal-strong md:pt-1">
+              <div className="text-caption tabular-nums leading-snug text-signal-strong md:pt-1">
                 {p.role}
                 <span className="text-fg-3"> · {wordCount(p.text)} w</span>
               </div>
@@ -252,17 +252,20 @@ export default function CoverLetterKitPage({
         </Figure>
         <ul className="space-y-3 md:hidden">
           {kit.decision.map((d) => (
-            <li key={d.situation} className="rounded-xl border border-border bg-surface p-4">
+            <li
+              key={d.situation}
+              className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border"
+            >
               <div className="text-small font-semibold text-fg">{d.situation}</div>
               <p className="mt-1.5 text-small leading-relaxed text-fg-2">{d.doThis}</p>
-              <div className="mt-2 font-mono text-caption text-fg-3">
+              <div className="mt-2 text-caption tabular-nums text-fg-3">
                 {d.length} · effort {d.effort.toLowerCase()}
               </div>
             </li>
           ))}
         </ul>
         <div
-          className="hidden overflow-x-auto rounded-xl border border-border bg-surface md:block"
+          className="hidden overflow-x-auto rounded-2xl bg-surface ring-1 ring-border md:block"
           role="region"
           aria-label="When to write a cover letter"
         >
@@ -270,18 +273,18 @@ export default function CoverLetterKitPage({
             <caption className="sr-only">
               When to write a cover letter, how long, and the effort
             </caption>
-            <thead className="bg-muted text-fg-2">
+            <thead className="bg-sun-soft text-fg">
               <tr>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="px-4 py-3 font-bold">
                   If this is your situation
                 </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="px-4 py-3 font-bold">
                   Do this
                 </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="px-4 py-3 font-bold">
                   Length
                 </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="px-4 py-3 font-bold">
                   Effort
                 </th>
               </tr>
@@ -397,14 +400,14 @@ export default function CoverLetterKitPage({
       <Section id="story" n={3} title={copy.storyTitle} sub={copy.storySub}>
         <Flow label={copy.storyFlowLabel} steps={kit.story} />
         <Card>
-          <h3 className="text-h4 font-semibold text-fg">Find your own numbers</h3>
+          <h3 className="text-h4 font-bold text-fg">Find your own numbers</h3>
           <p className="mt-1 text-small text-fg-2">
             Most people say they have no numbers. Ask these five questions about your best piece of
             work, and write down only what you could defend in the interview.
           </p>
           <ul className="mt-4 space-y-3 md:hidden">
             {kit.metricFinder.map((r) => (
-              <li key={r.kind} className="rounded-xl bg-muted p-4">
+              <li key={r.kind} className="rounded-2xl bg-muted p-4">
                 <div className="text-small font-semibold text-fg">{r.kind}</div>
                 <p className="mt-1 text-small leading-relaxed text-fg-2">{r.ask}</p>
                 <p className="mt-2 text-caption leading-relaxed text-fg-2">
@@ -424,18 +427,18 @@ export default function CoverLetterKitPage({
             aria-label="Questions to find your numbers"
           >
             <table className="w-full min-w-[720px] text-left text-small">
-              <thead className="bg-muted text-fg-2">
+              <thead className="bg-sun-soft text-fg">
                 <tr>
-                  <th scope="col" className="px-3 py-2.5 font-medium">
+                  <th scope="col" className="px-3 py-2.5 font-bold">
                     Kind
                   </th>
-                  <th scope="col" className="px-3 py-2.5 font-medium">
+                  <th scope="col" className="px-3 py-2.5 font-bold">
                     Ask yourself
                   </th>
-                  <th scope="col" className="px-3 py-2.5 font-medium">
+                  <th scope="col" className="px-3 py-2.5 font-bold">
                     Example (sample)
                   </th>
-                  <th scope="col" className="px-3 py-2.5 font-medium">
+                  <th scope="col" className="px-3 py-2.5 font-bold">
                     No job yet?
                   </th>
                 </tr>
@@ -467,7 +470,10 @@ export default function CoverLetterKitPage({
       >
         <ul className="space-y-3 md:hidden">
           {kit.rewrite.moves.map((mv) => (
-            <li key={mv.label} className="rounded-xl border border-border bg-surface p-4">
+            <li
+              key={mv.label}
+              className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border"
+            >
               <div className="text-small font-semibold text-fg">{mv.label}</div>
               <p className="mt-1.5 text-caption leading-relaxed text-fg-3">
                 <span className="font-semibold">Before: </span>
@@ -488,12 +494,12 @@ export default function CoverLetterKitPage({
             rows={kit.rewrite.moves.map((mv) => ({ label: mv.label, cells: [mv.weak, mv.strong] }))}
           />
         </div>
-        <details className="group rounded-xl border border-border bg-surface open:shadow-e1">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
+        <details className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-5 py-4 text-body font-medium text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
             Read the “before” letter ({weakWords} words)
             <span
               aria-hidden="true"
-              className="font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg text-body font-semibold leading-none text-fg-2 transition-transform duration-base group-open:rotate-45"
             >
               +
             </span>
@@ -527,10 +533,10 @@ export default function CoverLetterKitPage({
           <Card>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+                <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
                   Email note · {wordCount(kit.emailNote.body)} words
                 </div>
-                <h3 className="mt-1 text-h4 font-semibold text-fg">When you email a person</h3>
+                <h3 className="mt-1 text-h4 font-bold text-fg">When you email a person</h3>
               </div>
               <CopyButton text={`Subject: ${kit.emailNote.subject}\n\n${kit.emailNote.body}`} />
             </div>
@@ -542,12 +548,10 @@ export default function CoverLetterKitPage({
           <Card>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+                <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
                   Portal answer · {wordCount(kit.portalAnswer.body)} words
                 </div>
-                <h3 className="mt-1 text-h4 font-semibold text-fg">
-                  “{kit.portalAnswer.question}”
-                </h3>
+                <h3 className="mt-1 text-h4 font-bold text-fg">“{kit.portalAnswer.question}”</h3>
               </div>
               <CopyButton text={kit.portalAnswer.body} />
             </div>
@@ -619,7 +623,7 @@ export default function CoverLetterKitPage({
         <div className="grid gap-3 md:grid-cols-2">
           {kit.portals.map((p) => (
             <Card key={p.name}>
-              <h3 className="text-h4 font-semibold text-fg">{p.name}</h3>
+              <h3 className="text-h4 font-bold text-fg">{p.name}</h3>
               <p className="mt-2 text-small leading-relaxed text-fg-2">{p.whatWeFound}</p>
               <p className="mt-2 text-small leading-relaxed text-fg">
                 <span className="font-semibold">Do this: </span>
@@ -635,11 +639,11 @@ export default function CoverLetterKitPage({
             </Card>
           ))}
         </div>
-        <h3 className="pt-4 text-h3 font-semibold text-fg">Applying in India</h3>
+        <h3 className="pt-4 text-h3 font-bold text-fg">Applying in India</h3>
         <div className="grid gap-3 md:grid-cols-2">
           {kit.india.map((i) => (
             <Card key={i.title}>
-              <h4 className="text-h4 font-semibold text-fg">{i.title}</h4>
+              <h4 className="text-h4 font-bold text-fg">{i.title}</h4>
               <p className="mt-2 text-small leading-relaxed text-fg-2">{i.body}</p>
             </Card>
           ))}
@@ -664,8 +668,11 @@ export default function CoverLetterKitPage({
         </PullQuote>
         <ul className="grid gap-3 md:grid-cols-3">
           {kit.ai.whatToDo.map((w, i) => (
-            <li key={w} className="flex gap-3 rounded-xl border border-border bg-surface p-5">
-              <span className="font-mono text-h4 text-signal">0{i + 1}</span>
+            <li
+              key={w}
+              className="flex gap-3 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
+            >
+              <span className="text-h4 font-bold tabular-nums text-signal">0{i + 1}</span>
               <span className="text-small leading-relaxed text-fg-2">{w}</span>
             </li>
           ))}
@@ -682,7 +689,7 @@ export default function CoverLetterKitPage({
       >
         <Card className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-xl">
-            <h3 className="text-h4 font-semibold text-fg">
+            <h3 className="text-h4 font-bold text-fg">
               {hub.roleName} cover letter template (.docx)
             </h3>
             <p className="mt-1 text-small leading-relaxed text-fg-2">{copy.templateBlurb}</p>
@@ -690,23 +697,23 @@ export default function CoverLetterKitPage({
           <a
             href={kit.template.href}
             download={kit.template.fileName}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Download Word (.docx) <ArrowRightIcon />
           </a>
         </Card>
-        <h3 className="pt-4 text-h3 font-semibold text-fg">Mistakes that cost the interview</h3>
+        <h3 className="pt-4 text-h3 font-bold text-fg">Mistakes that cost the interview</h3>
         <div className="grid gap-3 md:grid-cols-2">
           {kit.mistakes.map((mi) => (
             <Card key={mi.mistake}>
-              <h4 className="text-h4 font-semibold text-fg">{mi.mistake}</h4>
+              <h4 className="text-h4 font-bold text-fg">{mi.mistake}</h4>
               <p className="mt-2 text-small leading-relaxed text-fg-2">{mi.fix}</p>
             </Card>
           ))}
         </div>
-        <div className="mt-6 flex flex-col gap-4 rounded-xl border border-border bg-surface p-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col gap-4 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
-            <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
               After the letter
             </div>
             <p className="mt-2 text-h3 font-bold text-fg">

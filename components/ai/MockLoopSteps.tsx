@@ -36,12 +36,12 @@ export default function MockLoopSteps({
       className={`grid gap-2 sm:grid-cols-3 ${className}`}
     >
       {steps.map((s, k) => (
-        <li key={s.title} className="rounded-xl border border-border bg-surface px-4 pb-3 pt-3.5">
+        <li
+          key={s.title}
+          className="rounded-3xl bg-surface px-4 pb-3 pt-3.5 shadow-lift ring-1 ring-border"
+        >
           <div className="flex items-baseline gap-2">
-            <span
-              aria-hidden="true"
-              className="font-mono text-kicker tabular-nums text-signal-strong"
-            >
+            <span aria-hidden="true" className="text-caption font-bold tabular-nums text-signal">
               {String(k + 1).padStart(2, '0')}
             </span>
             <span className="text-small font-semibold text-fg">{s.title}</span>

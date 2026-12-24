@@ -38,28 +38,28 @@ export default function KitStrip({ hub, current }: { hub: RoleHub; current: stri
   return (
     <nav
       aria-label={`Your ${hub.shortName} kit`}
-      className="rounded-xl border border-border bg-surface p-4"
+      className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border"
     >
-      <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+      <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
         Your {hub.shortName} kit · {items.length} pages
       </div>
       <ol className="mt-3 flex flex-wrap gap-2">
         {items.map((it, i) => (
-          <li key={it.key}>
+          <li key={it.key} className="max-w-full">
             {it.key === current ? (
               <span
                 aria-current="page"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-fg px-3.5 text-small font-medium text-bg"
+                className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full bg-fg px-4 py-1.5 text-small font-semibold text-bg"
               >
-                <span className="font-mono text-caption opacity-70">{i + 1}</span>
+                <span className="text-caption tabular-nums opacity-70">{i + 1}</span>
                 {it.label}
               </span>
             ) : (
               <Link
                 href={it.href}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong"
+                className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full bg-surface px-4 py-1.5 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
-                <span className="font-mono text-caption text-fg-3">{i + 1}</span>
+                <span className="text-caption tabular-nums text-fg-3">{i + 1}</span>
                 {it.label}
               </Link>
             )}

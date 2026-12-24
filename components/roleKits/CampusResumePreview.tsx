@@ -76,7 +76,7 @@ export default function CampusResumePreview({
         className="overflow-x-auto rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal md:p-8"
       >
         <div className="min-w-[640px] text-caption leading-snug text-fg">
-          <p className="text-kicker italic text-fg-3">
+          <p className="text-caption italic text-fg-3">
             SAMPLE: every name, company, college and number is made up. Replace each line with your
             own.
           </p>

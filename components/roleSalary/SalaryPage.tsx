@@ -12,9 +12,10 @@ import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import DomainLayout from '@/components/domain/DomainLayout'
 import ReportedPay, { lakh as lakhR } from './ReportedPay'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
+import { linkCard, tint } from '@/components/roleHub/tones'
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -82,8 +83,8 @@ function Section({
       className="scroll-mt-32 border-t border-border py-14 md:py-20"
     >
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <div className={`${kicker} text-signal`}>{meta}</div>
+        <h2 id={`${id}-t`} className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
         {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
@@ -113,16 +114,16 @@ function Table({
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         aria-label={label}
-        className="overflow-x-auto rounded-xl border border-border bg-surface"
+        className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
       >
         <table className={`w-full ${min} text-left text-small tabular-nums`}>
-          <thead className="bg-muted text-fg-2">
+          <thead className="bg-sun-soft text-fg">
             <tr>
               {head.map((h, i) => (
                 <th
                   key={h}
                   scope="col"
-                  className={`px-4 py-3 font-medium ${i === 0 ? 'sticky left-0 bg-muted' : ''}`}
+                  className={`px-4 py-3 font-bold ${i === 0 ? 'sticky left-0 bg-sun-soft' : ''}`}
                 >
                   {h}
                 </th>
@@ -367,10 +368,13 @@ function StatTiles({ s, region }: { s: RoleSalary; region: 'india' | 'us' }) {
     tiles[3] = ['Median in hand', `${inr(inHand(st.median))}/mo`, 'At the median CTC, new regime']
   return (
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {tiles.map(([k, v, sub]) => (
-        <div key={k} className="rounded-xl border border-border bg-surface p-4 md:p-5">
+      {tiles.map(([k, v, sub], i) => (
+        <div
+          key={k}
+          className={`min-w-0 break-words rounded-3xl p-4 shadow-lift md:p-5 ${tint(i)}`}
+        >
           <dt className="text-small text-fg-2">{k}</dt>
-          <dd className="mt-1 text-h3 font-semibold tabular-nums text-fg md:text-h2">{v}</dd>
+          <dd className="mt-1 text-h3 font-bold tabular-nums text-fg md:text-h2">{v}</dd>
           <dd className="mt-1 text-caption text-fg-3">{sub}</dd>
         </div>
       ))}
@@ -667,11 +671,17 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-caption text-fg-3"
           >
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href={`/${hub.slug}`} className="hover:text-fg">
+            <Link
+              href={`/${hub.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               {hub.roleName}
             </Link>
             <span aria-hidden="true">/</span>
@@ -680,7 +690,7 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
 
           <div className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <header className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
+              <div className={`${kicker} text-signal`}>
                 Salary ·{' '}
                 {rp
                   ? `Reported pay at ${new Set(rp.sets.flatMap((x) => x.companies.map((c) => c.slug))).size} known companies + ${total} job posts`
@@ -696,13 +706,13 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href={rp ? '#reported' : `#${regions[0]}`}
-                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                  className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   {rp ? 'See pay at companies you know' : 'See every posted offer'}
                 </a>
                 <Link
                   href="/salary-calculator"
-                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                  className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   CTC to in-hand calculator
                 </Link>
@@ -723,7 +733,7 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
             <KitStrip hub={hub} current="salary" />
           </div>
 
-          <div className="mt-6 flex max-w-3xl flex-col gap-3 rounded-xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex max-w-3xl flex-col gap-3 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:flex-row sm:items-center sm:justify-between">
             <p className="text-small text-fg-2">
               <span className="font-semibold text-fg">Interview coming up?</span> The pay
               conversation starts after you clear the rounds. Practise them out loud first.
@@ -731,8 +741,8 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
             <MockInterviewButton role={hub.shortName} caption={false} />
           </div>
 
-          <div className="mt-10 max-w-3xl rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className={`${kicker} text-signal-ink`}>How we got these numbers</div>
+          <div className="mt-10 max-w-3xl rounded-2xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
+            <div className={`${kicker} text-signal`}>How we got these numbers</div>
             <p className="mt-2 text-body text-fg">
               {rp && (
                 <>
@@ -783,7 +793,7 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
               <a
                 key={x.id}
                 href={`#${x.id}`}
-                className="inline-flex h-9 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-small text-fg-2 hover:bg-muted hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
                 {x.label}
               </a>
@@ -845,10 +855,8 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
           >
             <Bullets items={s.patterns} />
             {levels.length > 0 && (
-              <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
-                <h3 className="text-h4 font-semibold text-fg">
-                  Cross-check with self-reported pay
-                </h3>
+              <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6">
+                <h3 className="text-h4 font-bold text-fg">Cross-check with self-reported pay</h3>
                 <p className="mt-1 max-w-prose text-small text-fg-2">
                   Job posts show what employers offer; self-reported data shows what people say they
                   earn. The {hub.shortName} guide has both:
@@ -891,16 +899,16 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
                 ...siblings.map((x) => [`/${x.slug}/salary`, 'Salary', `${x.roleName} salary`]),
               ]
                 .filter(Boolean)
-                .map((x) => {
+                .map((x, i) => {
                   const [href, k, t] = x as string[]
                   return (
                     <Link
                       key={href}
                       href={href}
-                      className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                      className={`min-w-0 px-5 py-4 ${linkCard} ${tint(i)}`}
                     >
-                      <span className={`block ${kicker} text-fg-3`}>Up next · {k}</span>
-                      <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                      <span className={`block ${kicker} text-fg-2`}>Up next · {k}</span>
+                      <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                     </Link>
                   )
                 })}
@@ -913,9 +921,9 @@ export default function SalaryPage({ hub, s }: { hub: RoleHub; s: RoleSalary }) 
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60"
                 >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-5 py-4 font-medium text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal">
                     <h3 className="text-body font-medium">{f.q}</h3>
                     <span
                       aria-hidden="true"

@@ -165,7 +165,7 @@ export function LetterChecker({
   }, [letter, post, company, terms, range, storyHint])
 
   const field =
-    'w-full rounded-lg border border-border-input bg-surface px-3.5 py-3 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none'
+    'w-full rounded-2xl border border-border-input bg-surface px-3.5 py-3 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/30'
   return (
     <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
       <div className="space-y-3">
@@ -204,10 +204,10 @@ export function LetterChecker({
           Runs in your browser with fixed rules. Nothing is sent or saved.
         </p>
       </div>
-      <div aria-live="polite" className="rounded-xl border border-border bg-surface p-5">
+      <div aria-live="polite" className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border">
         {!result ? (
           <div className="text-small leading-relaxed text-fg-2">
-            <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
               Waiting for a letter
             </div>
             <p className="mt-2">
@@ -217,7 +217,7 @@ export function LetterChecker({
           </div>
         ) : (
           <>
-            <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
               {result.passed} of {result.checks.length} checks passed
             </div>
             <ul className="mt-3 space-y-3">
@@ -225,7 +225,7 @@ export function LetterChecker({
                 <li key={c.title} className="relative flex gap-3">
                   <span
                     aria-hidden="true"
-                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-caption font-semibold ${
                       c.ok
                         ? 'bg-signal text-white'
                         : 'bg-muted text-fg-2 ring-1 ring-inset ring-border-strong'

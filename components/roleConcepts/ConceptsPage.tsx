@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
+import { linkCard, tint } from '@/components/roleHub/tones'
 import type { RoleHub } from '@/data/roleHubs/types'
 import type { RoleConcepts, Concept } from '@/data/roleConcepts/types'
 import type { HubQuestion } from '@/data/roleHubs/types'
@@ -26,7 +27,7 @@ import QuickCheck from '@/components/blog/QuickCheck'
 
 const SITE = 'https://www.autointerviewai.com'
 const container = 'mx-auto w-full max-w-[1100px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -73,19 +74,19 @@ function Table({
 }) {
   return (
     <figure className="min-w-0">
-      <figcaption className="mb-1.5 font-mono text-caption text-fg-3">{caption}</figcaption>
+      <figcaption className="mb-1.5 text-caption tabular-nums text-fg-3">{caption}</figcaption>
       <div
-        className="overflow-x-auto rounded-lg border border-border bg-surface"
+        className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
         role="region"
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         aria-label={caption}
       >
         <table className="w-full text-left text-caption tabular-nums sm:text-small">
-          <thead className="bg-muted text-fg-2">
+          <thead className="bg-sun-soft text-fg">
             <tr>
               {head.map((h) => (
-                <th key={h} scope="col" className="whitespace-nowrap px-3 py-2 font-medium">
+                <th key={h} scope="col" className="whitespace-nowrap px-3 py-2 font-bold">
                   {h}
                 </th>
               ))}
@@ -97,7 +98,7 @@ function Table({
                 {r.map((v, j) => (
                   <td
                     key={j}
-                    className={`whitespace-nowrap px-3 py-1.5 ${v === 'NULL' || v === 'NaN' ? 'font-mono text-fg-3' : 'text-fg'}`}
+                    className={`whitespace-nowrap px-3 py-1.5 ${v === 'NULL' || v === 'NaN' ? 'tabular-nums text-fg-3' : 'text-fg'}`}
                   >
                     {typeof v === 'number' ? v.toLocaleString('en-IN') : v}
                   </td>
@@ -123,8 +124,10 @@ function Code({ lang, text }: { lang: string; text: string }) {
     )
   return (
     <figure className="min-w-0">
-      <figcaption className="mb-1.5 font-mono text-caption uppercase text-fg-3">{lang}</figcaption>
-      <pre className="overflow-x-auto rounded-lg bg-ink p-4 font-mono text-caption leading-relaxed text-ink-fg sm:text-small">
+      <figcaption className="mb-1.5 text-caption uppercase tabular-nums text-fg-3">
+        {lang}
+      </figcaption>
+      <pre className="overflow-x-auto rounded-2xl bg-bg p-4 text-caption leading-relaxed text-fg ring-1 ring-border sm:text-small">
         <code>{text}</code>
       </pre>
     </figure>
@@ -466,14 +469,14 @@ function ConceptCard({
     <article
       id={`c-${c.id}`}
       aria-labelledby={`c-${c.id}-t`}
-      className="scroll-mt-36 rounded-2xl border border-border bg-surface p-5 md:p-7"
+      className="scroll-mt-36 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-7"
     >
       <header>
         <div className={`${kicker} text-fg-3`}>
           Concept {String(n).padStart(2, '0')} · asked in {asked.length} question
           {asked.length === 1 ? '' : 's'} on our {hub.shortName} page
         </div>
-        <h3 id={`c-${c.id}-t`} className="mt-2 text-h3 font-semibold text-fg">
+        <h3 id={`c-${c.id}-t`} className="mt-2 text-h3 font-bold text-fg">
           {c.name}
         </h3>
         <p className="mt-3 max-w-[68ch] text-body-lg leading-relaxed text-fg">{c.definition}</p>
@@ -484,8 +487,8 @@ function ConceptCard({
         {c.listensFor}
       </div>
 
-      <div className="mt-6 rounded-xl bg-muted/60 p-4 md:p-5">
-        <div className={`${kicker} text-signal-strong`}>Worked example</div>
+      <div className="mt-6 rounded-2xl bg-muted/60 p-4 md:p-5">
+        <div className={`${kicker} text-signal`}>Worked example</div>
         <p className="mt-2 text-small text-fg-2">{ex.setup}</p>
         {(ex.inputs?.length || ex.code || ex.result) && (
           <div
@@ -508,7 +511,7 @@ function ConceptCard({
         </div>
       )}
 
-      <div className="mt-5 flex gap-3 rounded-xl bg-warn-soft p-4 text-small ring-1 ring-inset ring-warn/20">
+      <div className="mt-5 flex gap-3 rounded-2xl bg-warn-soft p-4 text-small ring-1 ring-inset ring-warn/20">
         <svg
           aria-hidden="true"
           viewBox="0 0 20 20"
@@ -528,9 +531,7 @@ function ConceptCard({
 
       {c.fromSource && (
         <blockquote className="mt-5 border-t border-border pt-4">
-          <p className="font-serif text-body-lg italic leading-relaxed text-fg">
-            “{c.fromSource.quote}”
-          </p>
+          <p className="text-body-lg italic leading-relaxed text-fg">“{c.fromSource.quote}”</p>
           <footer className="mt-1.5 text-caption text-fg-3">
             <a
               href={c.fromSource.source.url}
@@ -546,8 +547,11 @@ function ConceptCard({
       )}
 
       {asked.length > 0 && (
-        <details className="group mt-5 rounded-xl border border-border bg-surface" open={n <= 2}>
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-small font-semibold text-fg [&::-webkit-details-marker]:hidden">
+        <details
+          className="group mt-5 rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60"
+          open={n <= 2}
+        >
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-4 py-3 text-small font-semibold text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
             <span>
               Where it was asked (
               {[
@@ -562,7 +566,7 @@ function ConceptCard({
             </span>
             <span
               aria-hidden="true"
-              className="font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg text-body font-semibold leading-none text-fg-2 transition-transform duration-base group-open:rotate-45"
             >
               +
             </span>
@@ -651,8 +655,8 @@ function Section({
       className="scroll-mt-32 border-t border-border py-12 md:py-16"
     >
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <div className={`${kicker} text-signal`}>{meta}</div>
+        <h2 id={`${id}-t`} className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
         {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
@@ -731,21 +735,29 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-caption text-fg-3"
           >
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href={`/${hub.slug}`} className="hover:text-fg">
+            <Link
+              href={`/${hub.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               {hub.roleName}
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">Concepts</span>
           </nav>
           <header className="mt-8 max-w-3xl">
-            <div className={`${kicker} text-signal-strong`}>
+            <div className={`${kicker} text-signal`}>
               {c.kicker} · Updated {fmtDate(c.lastUpdated)}
             </div>
-            <h1 className="mt-4 font-serif text-h1 font-medium text-fg md:text-display">{c.h1}</h1>
+            <h1 className="mt-4 text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
+              {c.h1}
+            </h1>
           </header>
           <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <div className="lg:order-2 [&>section]:my-0">
@@ -759,7 +771,7 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
             </div>
             <div className="lg:order-1">
               <div className="lc-answer rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
-                <div className={`${kicker} text-signal-ink`}>The short answer</div>
+                <div className={`${kicker} text-signal`}>The short answer</div>
                 <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg md:text-body-lg">
                   {c.directAnswer}
                 </p>
@@ -767,13 +779,13 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="#quiz"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   Take the {c.quiz.length}-question quiz <ArrowRightIcon />
                 </a>
                 <Link
                   href={`/${hub.slug}#questions`}
-                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+                  className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   {st.totalQ} {hub.shortName} questions with answers
                 </Link>
@@ -843,7 +855,7 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
                 <li key={g.id} className="shrink-0">
                   <a
                     href={`#g-${g.id}`}
-                    className="inline-flex h-9 items-center rounded-full px-3 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg"
+                    className="inline-flex min-h-11 items-center rounded-full px-4 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     {g.label}
                   </a>
@@ -852,7 +864,7 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
               <li className="shrink-0">
                 <a
                   href="#quiz"
-                  className="inline-flex h-9 items-center rounded-full px-3 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg"
+                  className="inline-flex min-h-11 items-center rounded-full px-4 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   Quiz
                 </a>
@@ -918,11 +930,11 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
                     label: 'Use AI for analysis, and catch its mistakes',
                   },
                 ]
-              ).map((l) => (
+              ).map((l, i) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-surface p-5 text-small font-semibold text-fg transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className={`group flex min-h-11 min-w-0 items-center justify-between gap-3 p-5 text-small font-semibold text-fg ${linkCard} ${tint(i)}`}
                 >
                   {l.label}
                   <ArrowRightIcon className="h-4 w-4 shrink-0 text-fg-3 transition-transform duration-fast group-hover:translate-x-0.5" />
@@ -936,7 +948,7 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
             aria-labelledby="faq-t"
             className="scroll-mt-32 border-t border-border py-12 md:py-16"
           >
-            <h2 id="faq-t" className="text-h2 font-semibold text-fg">
+            <h2 id="faq-t" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               Frequently asked questions
             </h2>
             <div className="mt-6 max-w-3xl space-y-2.5">
@@ -944,13 +956,13 @@ export default function ConceptsPage({ hub, c }: { hub: RoleHub; c: RoleConcepts
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60"
                 >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 rounded-3xl px-5 py-4 text-body font-medium text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
                     <span>{f.q}</span>
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg text-body font-semibold leading-none text-fg-2 transition-transform duration-base group-open:rotate-45"
                     >
                       +
                     </span>

@@ -59,8 +59,8 @@ export default function OfferCheck({
   }, [valid, lakh, mids, cities, city])
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
-      <h2 className="text-h3 font-semibold text-fg">Where does your offer sit?</h2>
+    <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6">
+      <h2 className="text-h3 font-bold text-fg">Where does your offer sit?</h2>
       <p className="mt-1 max-w-prose text-small text-fg-2">
         Type the fixed part of a {roleName} offer. You get monthly in-hand pay and where it falls
         against the {mids.length} Indian posts on this page. Nothing leaves your browser.
@@ -78,7 +78,7 @@ export default function OfferCheck({
             placeholder="e.g. 6.5"
             value={ctc}
             onChange={(e) => setCtc(e.target.value)}
-            className="mt-1 block h-11 w-44 rounded-lg border border-border-input bg-surface px-3 text-body tabular-nums text-fg"
+            className="mt-1 block h-11 w-44 max-w-full rounded-2xl border border-border-input bg-surface px-3 text-body tabular-nums text-fg focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/30"
           />
         </label>
         {cities && cities.length > 0 && (
@@ -88,7 +88,7 @@ export default function OfferCheck({
               id={`${id}-city`}
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="mt-1 block h-11 w-48 rounded-lg border border-border-input bg-surface px-3 text-body text-fg"
+              className="mt-1 block h-11 w-48 max-w-full rounded-2xl border border-border-input bg-surface px-3 text-body text-fg focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/30"
             >
               <option value="">Pick a city</option>
               {cities.map((c) => (
@@ -103,16 +103,16 @@ export default function OfferCheck({
       <div aria-live="polite" className="mt-4">
         {out ? (
           <dl className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg bg-muted p-4">
+            <div className="min-w-0 rounded-2xl bg-sun-soft p-4">
               <dt className="text-small text-fg-2">In hand a month</dt>
-              <dd className="mt-1 text-h3 font-semibold tabular-nums text-fg">{inr(out.inHand)}</dd>
+              <dd className="mt-1 text-h3 font-bold tabular-nums text-fg">{inr(out.inHand)}</dd>
               <dd className="mt-1 text-caption text-fg-3">
                 New regime, 50% basic, PF on ₹25,000, gratuity in CTC
               </dd>
             </div>
-            <div className="rounded-lg bg-muted p-4">
+            <div className="min-w-0 rounded-2xl bg-leaf-soft p-4">
               <dt className="text-small text-fg-2">Against the posts here</dt>
-              <dd className="mt-1 text-h3 font-semibold tabular-nums text-fg">
+              <dd className="mt-1 text-h3 font-bold tabular-nums text-fg">
                 Above {out.below} of {mids.length}
               </dd>
               <dd className="mt-1 text-caption text-fg-3">Posted range midpoints below your CTC</dd>

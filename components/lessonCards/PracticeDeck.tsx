@@ -104,7 +104,7 @@ export default function PracticeDeck({
                   setOpen(true)
                   setTicks(card.criteria.map(() => false))
                 }}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-5 text-small font-semibold text-white transition-transform duration-fast hover:-translate-y-0.5"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-5 text-small font-semibold text-white transition-transform duration-fast hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
                 Reveal what they listen for
               </button>
@@ -152,7 +152,7 @@ export default function PracticeDeck({
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
             href={outLoudHref}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Say it out loud
             <span aria-hidden="true">→</span>
@@ -160,7 +160,7 @@ export default function PracticeDeck({
           <button
             type="button"
             onClick={next}
-            className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+            className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Next card
           </button>

@@ -20,7 +20,7 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
           /* clipboard blocked: the text is on the page to select by hand */
         }
       }}
-      className="inline-flex h-9 shrink-0 items-center rounded-full bg-surface px-3.5 text-caption font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+      className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-surface px-4 text-caption font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       aria-live="polite"
     >
       {done ? 'Copied' : label}
@@ -68,8 +68,8 @@ export function KeywordChecker({
   const hits = result ? result.reduce((n, g) => n + g.terms.filter((x) => x.hit).length, 0) : 0
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-5 md:p-6">
-      <label htmlFor="resume-text" className="text-h4 font-semibold text-fg">
+    <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6">
+      <label htmlFor="resume-text" className="text-h4 font-bold text-fg">
         Check your resume against these keywords
       </label>
       <p className="mt-1 text-small text-fg-2">
@@ -81,7 +81,7 @@ export function KeywordChecker({
         onChange={(e) => setText(e.target.value)}
         rows={6}
         placeholder={`Paste your ${roleName} resume here…`}
-        className="mt-3 w-full rounded-xl border border-border-input bg-bg p-3 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none"
+        className="mt-3 w-full rounded-2xl border border-border-input bg-bg p-3 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/30"
       />
       {result && (
         <div className="mt-4 space-y-4" aria-live="polite">
@@ -166,7 +166,7 @@ h1{font-size:18pt;margin:0}.meta{color:#525252;margin:.2em 0 1em}h2{font-size:10
         )
         w.document.close()
       }}
-      className="inline-flex h-10 items-center rounded-full bg-fg px-4 text-small font-semibold text-bg transition-colors duration-fast hover:bg-fg/90"
+      className="inline-flex min-h-11 items-center rounded-full bg-fg px-4 text-small font-semibold text-bg transition-colors duration-fast hover:bg-fg/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
     >
       Print or save as PDF
     </button>

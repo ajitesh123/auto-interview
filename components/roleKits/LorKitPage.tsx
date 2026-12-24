@@ -52,7 +52,7 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
         <div className="grid gap-3 md:grid-cols-3">
           {kit.whoShouldWrite.map((w) => (
             <Card key={w.who}>
-              <h3 className="text-h4 font-semibold text-fg">{w.who}</h3>
+              <h3 className="text-h4 font-bold text-fg">{w.who}</h3>
               <p className="mt-2 text-small leading-relaxed text-fg-2">{w.why}</p>
             </Card>
           ))}
@@ -68,11 +68,11 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
         <div className="grid gap-3 md:grid-cols-2">
           {kit.whatToHighlight.map((h) => (
             <Card key={h.quality}>
-              <div className="flex items-center gap-2 text-h4 font-semibold text-fg">
+              <div className="flex items-center gap-2 text-h4 font-bold text-fg">
                 <CheckIcon className="h-4 w-4 text-signal-strong" />
                 {h.quality}
               </div>
-              <p className="mt-2 border-l-0 font-serif text-body-lg italic leading-relaxed text-fg-2">
+              <p className="mt-2 border-l-0 text-body-lg italic leading-relaxed text-fg-2">
                 {h.evidence}
               </p>
             </Card>
@@ -81,14 +81,14 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
       </Section>
 
       <Section id="structure" n={3} title="Structure: one page, five short parts">
-        <ol className="space-y-0 overflow-hidden rounded-xl border border-border bg-surface">
+        <ol className="space-y-0 overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border">
           {kit.structure.map((s, i) => (
             <li
               key={s.part}
               className="grid gap-1 border-b border-border p-4 last:border-b-0 md:grid-cols-[200px_1fr] md:gap-6 md:p-5"
             >
               <span className="flex items-center gap-3 text-small font-semibold text-fg">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-fg font-mono text-[11px] text-bg">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-fg text-caption tabular-nums text-bg">
                   {i + 1}
                 </span>
                 {s.part}
@@ -110,7 +110,7 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
         </div>
         <article
           aria-label="Sample letter"
-          className="mx-auto max-w-[760px] rounded-2xl border border-border bg-white p-6 shadow-e2 md:p-10"
+          className="mx-auto max-w-[760px] rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-10"
         >
           <div className="space-y-4">
             {kit.sampleLetter.paragraphs.map((p, i) => (
@@ -148,7 +148,7 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
               </div>
               <CopyButton text={`Subject: ${kit.askEmail.subject}\n\n${kit.askEmail.body}`} />
             </div>
-            <p className="mt-3 whitespace-pre-line rounded-lg bg-muted p-4 text-small leading-relaxed text-fg">
+            <p className="mt-3 whitespace-pre-line rounded-2xl bg-muted p-4 text-small leading-relaxed text-fg">
               {kit.askEmail.body}
             </p>
           </Card>
@@ -178,7 +178,7 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
         <div className="grid gap-3 md:grid-cols-2">
           {kit.variants.map((v) => (
             <Card key={v.context}>
-              <h3 className="text-h4 font-semibold text-fg">{v.context}</h3>
+              <h3 className="text-h4 font-bold text-fg">{v.context}</h3>
               <p className="mt-2 text-small leading-relaxed text-fg-2">{v.tweak}</p>
             </Card>
           ))}
@@ -190,9 +190,9 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
           {kit.mistakes.map((x) => (
             <li
               key={x}
-              className="flex gap-3 rounded-xl border border-border bg-surface p-4 text-small leading-relaxed text-fg-2"
+              className="flex gap-3 rounded-3xl bg-surface p-4 text-small leading-relaxed text-fg-2 shadow-lift ring-1 ring-border"
             >
-              <span aria-hidden="true" className="font-mono text-fg-3">
+              <span aria-hidden="true" className="tabular-nums text-fg-3">
                 ×
               </span>
               <span>{x}</span>
@@ -201,7 +201,7 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
         </ul>
         <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="text-h4 font-semibold text-fg">Fix your resume next</div>
+            <div className="text-h4 font-bold text-fg">Fix your resume next</div>
             <p className="mt-1 text-small text-fg-2">
               Bullet bank, keywords from real job posts and a sample one-page {hub.shortName}{' '}
               resume.
@@ -209,7 +209,7 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
           </div>
           <Link
             href={KIT_PATHS.resume(hub.slug)}
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             {hub.shortName} resume (CV) guide <ArrowRightIcon />
           </Link>

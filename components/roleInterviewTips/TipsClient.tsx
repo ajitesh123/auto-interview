@@ -79,7 +79,7 @@ export function SelfScore({
   const done = ids.filter((id) => ticks.includes(id)).length
   const firstMissing = items.find((_, i) => !ticks.includes(ids[i]))
   return (
-    <fieldset className="rounded-xl border border-border bg-surface p-4">
+    <fieldset className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border">
       <legend className="px-1 text-small font-semibold text-fg">
         Score one practice answer out loud
       </legend>
@@ -88,7 +88,7 @@ export function SelfScore({
           const on = ticks.includes(ids[i])
           return (
             <li key={it}>
-              <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg px-1 py-2 text-small text-fg-2 hover:bg-muted/60">
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl px-1 py-2 text-small text-fg-2 hover:bg-muted/60">
                 <input
                   type="checkbox"
                   className="peer sr-only"
@@ -106,7 +106,7 @@ export function SelfScore({
         className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-caption"
         aria-live="polite"
       >
-        <span className="font-mono tabular-nums text-fg-2">
+        <span className="tabular-nums text-fg-2">
           {done} of {items.length}
           {done === items.length
             ? ' · ready for this round'
@@ -144,7 +144,7 @@ export function WeekChecklist({
       <div className="mb-4 max-w-md">
         <div className="flex items-baseline justify-between text-caption text-fg-2">
           <span>Your interview week</span>
-          <span className="font-mono tabular-nums">
+          <span className="tabular-nums">
             {Math.min(done, total)} of {total} done
           </span>
         </div>
@@ -157,8 +157,11 @@ export function WeekChecklist({
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {groups.map((g) => (
-          <fieldset key={g.when} className="rounded-xl border border-border bg-surface p-4">
-            <legend className="px-1 font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+          <fieldset
+            key={g.when}
+            className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border"
+          >
+            <legend className="px-1 text-caption font-semibold uppercase tracking-[0.08em] text-signal">
               {g.when}
             </legend>
             <ul className="mt-1 space-y-1">
@@ -167,7 +170,7 @@ export function WeekChecklist({
                 const on = ticks.includes(id)
                 return (
                   <li key={it}>
-                    <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg px-1 py-2 text-small text-fg-2 hover:bg-muted/60">
+                    <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl px-1 py-2 text-small text-fg-2 hover:bg-muted/60">
                       <input
                         type="checkbox"
                         className="peer sr-only"

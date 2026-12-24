@@ -73,7 +73,7 @@ export default function GuessPay({
               setGuess(Number(e.target.value))
               setShown(false)
             }}
-            className="w-full accent-[rgb(var(--fg))]"
+            className="h-11 w-full accent-[rgb(var(--fg))]"
           />
         </label>
         <div className="mt-1 flex items-center justify-between text-caption font-medium">
@@ -87,7 +87,7 @@ export default function GuessPay({
           <button
             type="button"
             onClick={() => setShown(true)}
-            className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-fg px-5 text-small font-semibold text-white transition-transform duration-fast hover:-translate-y-0.5"
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-fg px-5 text-small font-semibold text-white transition-transform duration-fast hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Reveal the real number
           </button>

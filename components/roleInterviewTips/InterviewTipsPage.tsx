@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
+import { linkCard, tint } from '@/components/roleHub/tones'
 import type { RoleHub } from '@/data/roleHubs/types'
 import type { RoleInterviewTips, TipRound } from '@/data/roleInterviewTips/types'
 import { tipStats, fillTips, roundLabel, interviewTipsPath } from '@/data/roleInterviewTips'
@@ -51,8 +52,8 @@ function Section({
       className="scroll-mt-32 border-t border-border py-12 md:py-16"
     >
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <div className={`${kicker} text-signal`}>{meta}</div>
+        <h2 id={`${id}-t`} className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
         {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
@@ -82,7 +83,7 @@ function List({ items, mark }: { items: string[]; mark: 'do' | 'avoid' }) {
         <li key={it} className="flex gap-2.5 text-small leading-relaxed text-fg-2">
           <span
             aria-hidden="true"
-            className={`mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-caption font-bold ${
               mark === 'do' ? 'bg-success-soft text-success' : 'bg-danger-soft text-danger'
             }`}
           >
@@ -116,14 +117,14 @@ function RoundCard({
     <article
       id={`r-${r.id}`}
       aria-labelledby={`r-${r.id}-t`}
-      className="scroll-mt-36 rounded-2xl border border-border bg-surface p-5 md:p-7"
+      className="scroll-mt-36 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-7"
     >
       <header>
         <div className={`${kicker} text-fg-3`}>
           Card {n} of {total} · {r.minutes}
           {inLoops > 0 ? ` · in ${inLoops} of ${nFull} complete loops` : ''}
         </div>
-        <h3 id={`r-${r.id}-t`} className="mt-2 text-h3 font-semibold text-fg">
+        <h3 id={`r-${r.id}-t`} className="mt-2 text-h3 font-bold text-fg">
           {r.name}
         </h3>
         <p className="mt-3 max-w-[68ch] text-body leading-relaxed text-fg">
@@ -143,14 +144,14 @@ function RoundCard({
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl bg-muted/60 p-4 md:p-5">
+      <div className="mt-6 rounded-2xl bg-muted/60 p-4 md:p-5">
         <div className={`${kicker} text-fg-3`}>The opening · our example</div>
         <div className="mt-3 grid gap-3 md:grid-cols-2">
-          <div className="rounded-lg border border-border bg-surface p-4">
+          <div className="rounded-2xl bg-surface p-4 ring-1 ring-border">
             <div className="text-caption font-semibold text-danger">Weak</div>
             <p className="mt-1.5 text-small leading-relaxed text-fg-2">{r.weak}</p>
           </div>
-          <div className="rounded-lg border border-signal/30 bg-surface p-4">
+          <div className="rounded-2xl bg-surface p-4 ring-1 ring-signal/30">
             <div className="text-caption font-semibold text-signal-strong">Strong</div>
             <p className="mt-1.5 text-small leading-relaxed text-fg">{r.strong}</p>
           </div>
@@ -182,7 +183,7 @@ function RoundCard({
         {r.practice && (
           <Link
             href={r.practice.href}
-            className="group inline-flex min-h-11 items-center gap-2 self-end rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+            className="group inline-flex min-h-11 items-center gap-2 self-end rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Practise: {r.practice.label}
             <ArrowRightIcon className="h-4 w-4 shrink-0 text-fg-3 transition-transform duration-fast group-hover:translate-x-0.5" />
@@ -249,11 +250,17 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-caption text-fg-3"
           >
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href={`/${hub.slug}`} className="hover:text-fg">
+            <Link
+              href={`/${hub.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               {hub.roleName}
             </Link>
             <span aria-hidden="true">/</span>
@@ -261,12 +268,12 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
           </nav>
           <div className="mt-8 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <header className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
+              <div className={`${kicker} text-signal`}>
                 {fillTips(t, t.kicker)} · Updated {fmtDate(t.checked)}
               </div>
               <h1 className="mt-4 text-h1 font-bold text-fg md:text-display">{t.h1}</h1>
               <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
-                <div className={`${kicker} text-signal-ink`}>The short answer</div>
+                <div className={`${kicker} text-signal`}>The short answer</div>
                 <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg md:text-body-lg">
                   {fillTips(t, t.directAnswer)}
                 </p>
@@ -363,7 +370,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
                 <li key={r.id} className="shrink-0">
                   <a
                     href={`#r-${r.id}`}
-                    className="inline-flex h-9 items-center rounded-full px-3 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg"
+                    className="inline-flex min-h-11 items-center rounded-full px-4 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     {r.short}
                   </a>
@@ -372,7 +379,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
               <li className="shrink-0">
                 <a
                   href="#week"
-                  className="inline-flex h-9 items-center rounded-full px-3 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg"
+                  className="inline-flex min-h-11 items-center rounded-full px-4 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   Interview week
                 </a>
@@ -440,22 +447,22 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
               Swipe the table sideways to see dates and sources →
             </p>
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
               role="region"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
               aria-label={t.copy.loopsAria}
             >
               <table className="w-full min-w-[640px] text-left text-small">
-                <thead className="bg-muted text-fg-2">
+                <thead className="bg-sun-soft text-fg">
                   <tr>
-                    <th scope="col" className="sticky left-0 bg-muted px-4 py-2.5 font-medium">
+                    <th scope="col" className="sticky left-0 bg-sun-soft px-4 py-2.5 font-bold">
                       Company
                     </th>
-                    <th scope="col" className="px-4 py-2.5 font-medium">
+                    <th scope="col" className="px-4 py-2.5 font-bold">
                       Rounds, in order
                     </th>
-                    <th scope="col" className="whitespace-nowrap px-4 py-2.5 font-medium">
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5 font-bold">
                       When · source
                     </th>
                   </tr>
@@ -502,8 +509,11 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
           <Section id="india" meta={t.copy.indiaMeta} title="If you are interviewing in India">
             <div className="grid gap-4 md:grid-cols-2">
               {t.india.map((x) => (
-                <div key={x.title} className="rounded-xl border border-border bg-surface p-5">
-                  <h3 className="text-h4 font-semibold text-fg">{x.title}</h3>
+                <div
+                  key={x.title}
+                  className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
+                >
+                  <h3 className="text-h4 font-bold text-fg">{x.title}</h3>
                   <p className="mt-2 text-small leading-relaxed text-fg-2">{x.body}</p>
                   {x.src && (
                     <p className="mt-2 text-caption text-fg-3">
@@ -522,7 +532,10 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
           >
             <div className="space-y-3 md:hidden">
               {t.decision.map((d) => (
-                <div key={d.you} className="rounded-xl border border-border bg-surface p-4">
+                <div
+                  key={d.you}
+                  className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border"
+                >
                   <div className="text-small font-semibold text-fg">{d.you}</div>
                   <p className="mt-2 text-small text-fg-2">
                     <span className="font-medium text-fg">Focus: </span>
@@ -536,20 +549,20 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
                 </div>
               ))}
             </div>
-            <div className="hidden overflow-hidden rounded-xl border border-border bg-surface md:block">
+            <div className="hidden overflow-x-auto rounded-2xl bg-surface ring-1 ring-border md:block">
               <table className="w-full text-left text-small">
-                <thead className="bg-muted text-fg-2">
+                <thead className="bg-sun-soft text-fg">
                   <tr>
-                    <th scope="col" className="px-4 py-2.5 font-medium">
+                    <th scope="col" className="px-4 py-2.5 font-bold">
                       If you are…
                     </th>
-                    <th scope="col" className="px-4 py-2.5 font-medium">
+                    <th scope="col" className="px-4 py-2.5 font-bold">
                       Focus on
                     </th>
-                    <th scope="col" className="px-4 py-2.5 font-medium">
+                    <th scope="col" className="px-4 py-2.5 font-bold">
                       First step this week
                     </th>
-                    <th scope="col" className="px-4 py-2.5 font-medium">
+                    <th scope="col" className="px-4 py-2.5 font-bold">
                       Effort
                     </th>
                   </tr>
@@ -611,11 +624,11 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
                     ]
                   : []),
                 ...(t.copy.altLinks ?? []),
-              ].map((l) => (
+              ].map((l, i) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-surface p-5 text-small font-semibold text-fg transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className={`group flex min-h-11 min-w-0 items-center justify-between gap-3 p-5 text-small font-semibold text-fg ${linkCard} ${tint(i)}`}
                 >
                   {l.label}
                   <ArrowRightIcon className="h-4 w-4 shrink-0 text-fg-3 transition-transform duration-fast group-hover:translate-x-0.5" />
@@ -629,7 +642,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
             aria-labelledby="faq-t"
             className="scroll-mt-32 border-t border-border py-12 md:py-16"
           >
-            <h2 id="faq-t" className="text-h2 font-semibold text-fg">
+            <h2 id="faq-t" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               Frequently asked questions
             </h2>
             <div className="mt-6 max-w-3xl space-y-2.5">
@@ -637,9 +650,9 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60"
                 >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 rounded-3xl px-5 py-4 text-body font-medium text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
                     <span>{f.q}</span>
                     <span
                       aria-hidden="true"
@@ -661,7 +674,7 @@ export default function InterviewTipsPage({ hub, t }: { hub: RoleHub; t: RoleInt
             aria-labelledby="sources-t"
             className="border-t border-border pb-16 pt-12"
           >
-            <h2 id="sources-t" className="text-h3 font-semibold text-fg">
+            <h2 id="sources-t" className="text-h3 font-bold text-fg">
               Sources (all opened {fmtDate(t.checked)})
             </h2>
             <ol className="mt-4 grid list-decimal gap-1.5 pl-5 text-small text-fg-2 md:grid-cols-2">

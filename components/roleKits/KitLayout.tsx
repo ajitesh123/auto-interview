@@ -5,6 +5,7 @@ import type { RoleHub } from '@/data/roleHubs/types'
 import { KIT_PATHS } from '@/data/roleKits'
 import { ArrowRightIcon } from '@/components/roleHub/icons'
 import KitStrip from './KitStrip'
+import { linkCard, tint } from '@/components/roleHub/tones'
 import MockInterviewButton from '@/components/ai/MockInterviewButton'
 
 // Shared Signal Paper layout for role kit pages (resume / CV and letter of recommendation).
@@ -32,22 +33,24 @@ export function Section({
       className="scroll-mt-24 border-t border-border py-12 md:py-16"
     >
       <div className="max-w-2xl">
-        <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+        <div className="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-sun px-2.5 text-small font-bold tabular-nums text-fg">
           {String(n).padStart(2, '0')}
         </div>
-        <h2 id={`${id}-t`} className="mt-2 text-h2 font-semibold text-fg">
+        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
         {sub && <p className="mt-2 text-body text-fg-2">{sub}</p>}
       </div>
-      <div className="mt-7 space-y-4">{children}</div>
+      <div className="mt-7 min-w-0 space-y-4">{children}</div>
     </section>
   )
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-xl border border-border bg-surface p-5 md:p-6 ${className}`}>
+    <div
+      className={`rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6 ${className}`}
+    >
       {children}
     </div>
   )
@@ -97,26 +100,32 @@ export function KitShell({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-caption text-fg-3"
           >
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href={`/${hub.slug}`} className="hover:text-fg">
+            <Link
+              href={`/${hub.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               {hub.roleName}
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">{crumb}</span>
           </nav>
           <div className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <header className="lg:col-span-7">
-              <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+            <header className="min-w-0 lg:col-span-7">
+              <div className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
                 {kicker}
               </div>
-              <h1 className="mt-3 text-[clamp(2rem,1.3rem+2.6vw,3.25rem)] font-bold leading-[1.04] tracking-[-0.035em] text-fg">
+              <h1 className="mt-3 break-words text-[clamp(2rem,1.3rem+2.6vw,3.25rem)] font-bold leading-[1.04] tracking-[-0.035em] text-fg">
                 {h1}
               </h1>
               <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
-                <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-ink">
+                <div className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
                   The short answer
                 </div>
                 <p className="speakable-direct-answer mt-2 text-body-lg leading-relaxed text-fg">
@@ -126,13 +135,13 @@ export function KitShell({
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href={primary.href}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   {primary.label} <ArrowRightIcon />
                 </a>
                 <Link
                   href={`/${hub.slug}`}
-                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+                  className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   Full {hub.shortName} interview guide
                 </Link>
@@ -179,12 +188,12 @@ export function KitShell({
             <div className="text-caption font-medium text-fg-3">On this page</div>
             <ol className="mt-2 flex flex-wrap gap-2">
               {toc.map((t, i) => (
-                <li key={t.id}>
+                <li key={t.id} className="max-w-full">
                   <a
                     href={`#${t.id}`}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong"
+                    className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full bg-surface px-4 py-1.5 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
-                    <span className="font-mono text-caption text-fg-3">{i + 1}</span>
+                    <span className="text-caption tabular-nums text-fg-3">{i + 1}</span>
                     {t.label}
                   </a>
                 </li>
@@ -196,7 +205,7 @@ export function KitShell({
         <div className={container}>{children}</div>
 
         <div className={`${container} border-t border-border py-12 md:py-16`}>
-          <h2 className="text-h2 font-semibold text-fg">Keep going</h2>
+          <h2 className="text-h2 font-bold tracking-[-0.02em] text-fg">Keep going</h2>
           <div className="mt-6 grid gap-3 md:grid-cols-3">
             {[
               other,
@@ -208,11 +217,11 @@ export function KitShell({
                 href: '/free-mock-interview',
                 label: 'Practise out loud in a free AI mock interview',
               },
-            ].map((l) => (
+            ].map((l, i) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-surface p-5 text-small font-semibold text-fg transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                className={`group flex min-h-11 min-w-0 items-center justify-between gap-3 p-5 text-small font-semibold text-fg ${linkCard} ${tint(i)}`}
               >
                 {l.label}
                 <ArrowRightIcon className="h-4 w-4 shrink-0 text-fg-3 transition-transform duration-fast group-hover:translate-x-0.5" />
@@ -220,7 +229,7 @@ export function KitShell({
             ))}
           </div>
 
-          <h2 id="faq" className="mt-14 text-h2 font-semibold text-fg">
+          <h2 id="faq" className="mt-14 text-h2 font-bold tracking-[-0.02em] text-fg">
             Frequently asked questions
           </h2>
           <div className="mt-6 max-w-3xl space-y-2.5">
@@ -228,13 +237,13 @@ export function KitShell({
               <details
                 key={f.q}
                 open={i === 0}
-                className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60"
               >
-                <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 rounded-3xl px-5 py-4 text-body font-medium text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
                   <span>{f.q}</span>
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg text-body font-semibold leading-none text-fg-2 transition-transform duration-base group-open:rotate-45"
                   >
                     +
                   </span>

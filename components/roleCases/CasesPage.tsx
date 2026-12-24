@@ -102,9 +102,9 @@ function CaseCard({
               <li key={s.title}>
                 <details
                   open={i === 0}
-                  className="group rounded-2xl bg-bg ring-1 ring-border open:bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-bg ring-1 ring-border open:bg-surface open:shadow-lift open:ring-sun/60"
                 >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 text-body font-semibold text-fg [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-3xl px-4 py-3 text-body font-semibold text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal text-caption font-bold text-white">
                       {i + 1}
                     </span>
@@ -121,7 +121,7 @@ function CaseCard({
                       {s.body}
                     </p>
                     {s.say && (
-                      <p className="max-w-[66ch] rounded-xl bg-sun-soft px-4 py-3 text-small leading-relaxed text-fg">
+                      <p className="max-w-[66ch] rounded-2xl bg-sun-soft px-4 py-3 text-small leading-relaxed text-fg">
                         <span className="font-semibold">Say it like this: </span>“{s.say}”
                       </p>
                     )}
@@ -145,7 +145,7 @@ function CaseCard({
                 <li key={m} className="flex gap-2.5 text-small leading-relaxed text-fg-2">
                   <span
                     aria-hidden="true"
-                    className="mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-danger-soft text-[10px] font-bold text-danger"
+                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-danger-soft text-caption font-bold text-danger"
                   >
                     ×
                   </span>
@@ -173,7 +173,7 @@ function CaseCard({
           {c.practice && (
             <Link
               href={c.practice.href}
-              className="inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
             >
               {c.practice.label} <ArrowRightIcon className="h-4 w-4" />
             </Link>
@@ -232,11 +232,17 @@ export default function CasesPage({ hub, data }: { hub: RoleHub; data: RoleCases
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-caption text-fg-3"
           >
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href={`/${hub.slug}`} className="hover:text-fg">
+            <Link
+              href={`/${hub.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               {hub.roleName}
             </Link>
             <span aria-hidden="true">/</span>
@@ -284,14 +290,14 @@ export default function CasesPage({ hub, data }: { hub: RoleHub; data: RoleCases
 
         <div className={`${container} pb-20`}>
           <section aria-labelledby="how-t" className="border-t border-border py-12">
-            <h2 id="how-t" className="text-h2 font-semibold text-fg">
+            <h2 id="how-t" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               How to use these cases
             </h2>
             <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {data.method.map((m, i) => (
                 <li
                   key={m.title}
-                  className="rounded-3xl bg-surface p-5 shadow-e1 ring-1 ring-border"
+                  className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
                 >
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sun text-small font-bold text-fg">
                     {i + 1}
@@ -304,7 +310,7 @@ export default function CasesPage({ hub, data }: { hub: RoleHub; data: RoleCases
           </section>
 
           <section aria-labelledby="cases-t" className="space-y-8 border-t border-border py-12">
-            <h2 id="cases-t" className="text-h2 font-semibold text-fg">
+            <h2 id="cases-t" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               The {data.cases.length} cases
             </h2>
             {data.cases.map((c, i) => (
@@ -322,7 +328,7 @@ export default function CasesPage({ hub, data }: { hub: RoleHub; data: RoleCases
           <VideoShelf shelf={hub.slug} />
 
           <section aria-labelledby="faq-t" className="border-t border-border py-12">
-            <h2 id="faq-t" className="text-h2 font-semibold text-fg">
+            <h2 id="faq-t" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               Questions people ask
             </h2>
             <div className="mt-6 space-y-3">
@@ -330,9 +336,9 @@ export default function CasesPage({ hub, data }: { hub: RoleHub; data: RoleCases
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-2xl bg-surface ring-1 ring-border open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60"
                 >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-body font-semibold text-fg [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-5 py-4 text-body font-semibold text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
                     {f.q}
                     <span
                       aria-hidden="true"
@@ -359,7 +365,7 @@ export default function CasesPage({ hub, data }: { hub: RoleHub; data: RoleCases
               <MockInterviewButton role={hub.roleName} />
               <Link
                 href={`/${hub.slug}`}
-                className="inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
                 Back to the full {hub.shortName} guide <ArrowRightIcon className="h-4 w-4" />
               </Link>

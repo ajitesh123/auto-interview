@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { RoleSalary, ReportedSet, ReportedCompany } from '@/data/roleSalary'
 import { Figure, BarList, RangeList } from '@/components/viz'
 import { inHandMonthly } from './reportedMath'
+import { tint } from '@/components/roleHub/tones'
 
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
@@ -42,10 +43,13 @@ function Tiles({ set }: { set: ReportedSet }) {
   ]
   return (
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {tiles.map(([k, v, sub]) => (
-        <div key={k} className="rounded-xl border border-border bg-surface p-4 md:p-5">
+      {tiles.map(([k, v, sub], i) => (
+        <div
+          key={k}
+          className={`min-w-0 break-words rounded-3xl p-4 shadow-lift md:p-5 ${tint(i)}`}
+        >
           <dt className="text-small text-fg-2">{k}</dt>
-          <dd className="mt-1 text-h3 font-semibold tabular-nums text-fg md:text-h2">{v}</dd>
+          <dd className="mt-1 text-h3 font-bold tabular-nums text-fg md:text-h2">{v}</dd>
           <dd className="mt-1 text-caption text-fg-3">{sub}</dd>
         </div>
       ))}
@@ -251,7 +255,7 @@ export default function ReportedPay({
       </ul>
       {r.sets.map((set) => (
         <div key={set.designation} className="space-y-6">
-          <h3 className="text-h3 font-semibold text-fg">
+          <h3 className="text-h3 font-bold text-fg">
             {set.label}{' '}
             <span className="text-body font-normal text-fg-3">
               (reported as &ldquo;{set.designation}&rdquo;)

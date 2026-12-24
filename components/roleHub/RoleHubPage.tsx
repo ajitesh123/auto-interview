@@ -31,6 +31,7 @@ import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, SparkIcon } from './icons'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import PracticeDeck from '@/components/lessonCards/PracticeDeck'
 import CrackPath from './CrackPath'
+import { linkCard, tint } from './tones'
 import { crackPath } from './crackPath'
 import { CASE_GAMES } from '@/data/caseGames'
 import CaseGames from '@/components/caseGame/CaseGames'
@@ -240,15 +241,15 @@ function KitLinks({ hub }: { hub: RoleHub }) {
   ]
   return (
     <div className={`grid gap-3 md:grid-cols-2 ${items.length === 3 ? 'lg:grid-cols-3' : ''}`}>
-      {items.map((it) => (
+      {items.map((it, i) => (
         <Link
           key={it.href}
           href={it.href}
           data-reveal
-          className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+          className={`group flex h-full min-w-0 flex-col p-5 ${linkCard} ${tint(i)}`}
         >
           <span className="text-caption font-semibold text-signal-strong">{it.kicker}</span>
-          <span className="mt-1.5 flex items-center justify-between gap-2 text-h4 font-semibold text-fg">
+          <span className="mt-1.5 flex items-center justify-between gap-2 text-h4 font-bold text-fg">
             {it.title}
             <ArrowRightIcon className="h-4 w-4 shrink-0 text-fg-3 transition-transform duration-fast group-hover:translate-x-0.5" />
           </span>
@@ -420,7 +421,10 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
         {/* ---------- Hero ---------- */}
         <div className={`${container} pb-10 pt-8 md:pb-16 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center rounded-full hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
@@ -429,7 +433,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
 
           <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+              <div className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
                 Free guide · {chapters.length} steps · about {totalMin} min · Updated{' '}
                 {fmtDate(hub.lastUpdated)}
               </div>
@@ -441,7 +445,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 <MockInterviewButton caption={false} />
                 <a
                   href={`#${chapters[0].id}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   Start the guide
                   <ArrowRightIcon />
@@ -569,7 +573,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                       className="relative grid grid-cols-[20px_1fr] gap-4 pb-8 last:pb-0 sm:grid-cols-[120px_20px_1fr]"
                       style={{ transitionDelay: `${i * 60}ms` }}
                     >
-                      <div className="hidden pt-0.5 text-right font-mono text-caption text-fg-3 sm:block">
+                      <div className="hidden pt-0.5 text-right text-caption tabular-nums text-fg-3 sm:block">
                         {m.when}
                       </div>
                       <div className="relative flex justify-center">
@@ -582,8 +586,10 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                         )}
                       </div>
                       <div>
-                        <div className="font-mono text-caption text-fg-3 sm:hidden">{m.when}</div>
-                        <div className="text-h4 font-semibold text-fg">{m.title}</div>
+                        <div className="text-caption tabular-nums text-fg-3 sm:hidden">
+                          {m.when}
+                        </div>
+                        <div className="text-h4 font-bold text-fg">{m.title}</div>
                         <p className="mt-1 max-w-[60ch] text-small leading-relaxed text-fg-2 sm:text-body">
                           {m.detail}
                         </p>
@@ -597,12 +603,15 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   ))}
                 </ol>
 
-                <div data-reveal className="rounded-2xl border border-border bg-surface p-5 md:p-6">
-                  <h3 className="text-h4 font-semibold text-fg">Why it took off</h3>
+                <div
+                  data-reveal
+                  className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6"
+                >
+                  <h3 className="text-h4 font-bold text-fg">Why it took off</h3>
                   <ol className="mt-4 grid gap-5 md:grid-cols-3 md:gap-6">
                     {story.why.map((w, i) => (
                       <li key={w} className="flex gap-3 md:block">
-                        <span className="font-mono text-h3 font-medium text-signal">0{i + 1}</span>
+                        <span className="text-h3 font-bold tabular-nums text-signal">0{i + 1}</span>
                         <p className="text-small leading-relaxed text-fg-2 md:mt-2">{w}</p>
                       </li>
                     ))}
@@ -639,9 +648,9 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                     <div
                       key={s.area}
                       data-reveal
-                      className="rounded-xl border border-border bg-surface p-5"
+                      className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
                     >
-                      <h4 className="text-h4 font-semibold text-fg">{s.area}</h4>
+                      <h4 className="text-h4 font-bold text-fg">{s.area}</h4>
                       <div className="mt-3">
                         <Ticks items={s.items} />
                       </div>
@@ -659,8 +668,8 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                       <div
                         key={k}
                         data-reveal
-                        className={`rounded-xl bg-surface p-5 md:p-6 ${
-                          primary ? 'border border-fg/80' : 'border border-border'
+                        className={`rounded-3xl bg-surface p-5 shadow-lift md:p-6 ${
+                          primary ? 'ring-2 ring-fg' : 'ring-1 ring-border'
                         }`}
                       >
                         <div className="flex flex-wrap items-center gap-2">
@@ -677,7 +686,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                             </span>
                           )}
                         </div>
-                        <h4 className="mt-3 text-h4 font-semibold text-fg">{e.headline}</h4>
+                        <h4 className="mt-3 text-h4 font-bold text-fg">{e.headline}</h4>
                         <div className="mt-3">
                           <Ticks items={e.points} />
                         </div>
@@ -687,7 +696,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                             {e.metrics.map((m) => (
                               <span
                                 key={m}
-                                className="inline-flex h-7 items-center rounded-full bg-muted px-2.5 text-caption font-medium text-fg-2"
+                                className="inline-flex min-h-7 items-center rounded-full bg-muted px-2.5 text-caption font-medium text-fg-2"
                               >
                                 {m}
                               </span>
@@ -698,8 +707,11 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                     )
                   })}
                 </div>
-                <div data-reveal className="rounded-xl border border-border bg-surface p-5 md:p-6">
-                  <h4 className="text-h4 font-semibold text-fg">
+                <div
+                  data-reveal
+                  className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6"
+                >
+                  <h4 className="text-h4 font-bold text-fg">
                     {exp.differenceTitle ??
                       `How it differs from a classic ${hub.roleName.replace(/^AI /, '')} role`}
                   </h4>
@@ -732,8 +744,11 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
             >
               {medians.length > 1 && (
                 <div data-reveal className="lc-tiles grid grid-cols-2 gap-3 md:grid-cols-4">
-                  {medians.map(({ t, m }) => (
-                    <div key={t.region} className="rounded-xl border border-border bg-surface p-4">
+                  {medians.map(({ t, m }, i) => (
+                    <div
+                      key={t.region}
+                      className={`min-w-0 rounded-3xl p-4 shadow-lift ${tint(i)}`}
+                    >
                       <div className="text-caption text-fg-3">{tabLabel(t)} median</div>
                       <div className="mt-1 text-h3 font-bold tabular-nums text-fg">{m!.value}</div>
                       <div className="mt-0.5 text-caption text-fg-3">{t.sourceLabel}</div>
@@ -846,7 +861,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                       <div
                         key={b.strong}
                         data-reveal
-                        className="grid overflow-hidden rounded-xl border border-border bg-surface md:grid-cols-2"
+                        className="grid overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border md:grid-cols-2"
                       >
                         <div className="p-4 md:p-5">
                           <div className="text-caption font-medium text-fg-3">Before</div>
@@ -863,12 +878,12 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   </div>
                   <div
                     data-reveal
-                    className="grid gap-6 rounded-xl border border-border bg-surface p-5 md:grid-cols-[1fr_auto] md:items-end md:p-6"
+                    className="grid gap-6 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:grid-cols-[1fr_auto] md:items-end md:p-6"
                   >
                     <Ticks items={hub.getHired.resumeTips} />
                     <Link
                       href="/free-resume-builder"
-                      className="inline-flex h-10 items-center gap-2 self-start rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+                      className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                     >
                       Free resume builder <ArrowRightIcon />
                     </Link>
@@ -877,7 +892,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
 
                 <Block title="Where the jobs are">
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                    {hub.getHired.channels.map((c) => {
+                    {hub.getHired.channels.map((c, ci) => {
                       const inner = (
                         <>
                           <div className="flex items-center gap-1 text-small font-semibold text-fg">
@@ -887,8 +902,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                           <p className="mt-1 text-caption leading-relaxed text-fg-2">{c.how}</p>
                         </>
                       )
-                      const cls =
-                        'block rounded-xl border border-border bg-surface p-4 transition-[border-color,box-shadow] duration-fast'
+                      const cls = `block min-w-0 rounded-3xl p-4 shadow-lift ${tint(ci)}`
                       return c.url ? (
                         <a
                           key={c.name}
@@ -896,7 +910,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                           href={c.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`${cls} hover:border-border-strong hover:shadow-e2`}
+                          className={`${cls} ${linkCard}`}
                         >
                           {inner}
                         </a>
@@ -912,15 +926,15 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 <div className="grid items-start gap-4 lg:grid-cols-2">
                   <div
                     data-reveal
-                    className="rounded-xl border border-border bg-surface p-5 md:p-6"
+                    className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6"
                   >
                     <div className="text-caption font-semibold text-signal-strong">
                       Message the hiring manager
                     </div>
-                    <h3 className="mt-1.5 text-h4 font-semibold text-fg">
+                    <h3 className="mt-1.5 text-h4 font-bold text-fg">
                       {hub.getHired.outreach.title}
                     </h3>
-                    <p className="mt-3 whitespace-pre-line rounded-lg bg-muted p-4 text-small leading-relaxed text-fg">
+                    <p className="mt-3 whitespace-pre-line rounded-2xl bg-muted p-4 text-small leading-relaxed text-fg">
                       {hub.getHired.outreach.body}
                     </p>
                     {hub.getHired.outreach.note && (
@@ -929,11 +943,14 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                       </p>
                     )}
                   </div>
-                  <div data-reveal className="rounded-xl border border-fg/80 bg-surface p-5 md:p-6">
+                  <div
+                    data-reveal
+                    className="rounded-3xl bg-surface p-5 shadow-lift ring-2 ring-fg md:p-6"
+                  >
                     <div className="text-caption font-semibold text-signal-strong">
                       Proof of work
                     </div>
-                    <h3 className="mt-1.5 text-h4 font-semibold text-fg">
+                    <h3 className="mt-1.5 text-h4 font-bold text-fg">
                       {hub.getHired.proofOfWork.title}
                     </h3>
                     <p className="mt-2 text-small leading-relaxed text-fg-2">
@@ -945,7 +962,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                           key={st}
                           className="flex items-start gap-3 text-small leading-relaxed text-fg-2"
                         >
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-fg font-mono text-[11px] text-bg">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-fg text-caption tabular-nums text-bg">
                             {i + 1}
                           </span>
                           {st}
@@ -977,9 +994,9 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                     <div
                       key={p.companyType}
                       data-reveal
-                      className="rounded-xl border border-border bg-surface p-5"
+                      className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
                     >
-                      <h4 className="text-h4 font-semibold text-fg">{p.companyType}</h4>
+                      <h4 className="text-h4 font-bold text-fg">{p.companyType}</h4>
                       <ol className="mt-4 space-y-0">
                         {p.rounds.map((r, i) => (
                           <li key={r} className="relative flex gap-3 pb-4 last:pb-0">
@@ -989,7 +1006,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                                 className="absolute left-[11px] top-6 h-[calc(100%-20px)] w-px bg-border"
                               />
                             )}
-                            <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-surface font-mono text-[11px] text-fg-2">
+                            <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-caption tabular-nums text-fg-2">
                               {i + 1}
                             </span>
                             <span className="pt-0.5 text-small leading-relaxed text-fg-2">{r}</span>
@@ -1079,10 +1096,12 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                     <a
                       key={g.id}
                       href={`#q-${g.id}`}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-4 text-small text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                     >
                       {g.title}
-                      <span className="font-mono text-caption text-fg-3">{g.questions.length}</span>
+                      <span className="text-caption tabular-nums text-fg-3">
+                        {g.questions.length}
+                      </span>
                     </a>
                   ))}
                 </div>
@@ -1091,7 +1110,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   return hub.questionGroups.map((g, gi) => (
                     <div key={g.id} id={`q-${g.id}`} className="scroll-mt-32 space-y-3 pt-2">
                       <div data-reveal>
-                        <h4 className="text-h4 font-semibold text-fg">{g.title}</h4>
+                        <h4 className="text-h4 font-bold text-fg">{g.title}</h4>
                         <p className="mt-1 text-small text-fg-2">{g.blurb}</p>
                       </div>
                       <div className="space-y-2.5">
@@ -1131,7 +1150,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   className="flex flex-col gap-4 rounded-2xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15 sm:flex-row sm:items-center sm:justify-between md:p-6"
                 >
                   <div>
-                    <div className="text-h4 font-semibold text-fg">
+                    <div className="text-h4 font-bold text-fg">
                       Reading answers is not practice.
                     </div>
                     <p className="mt-1 text-small text-fg-2">
@@ -1140,7 +1159,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   </div>
                   <Link
                     href="/free-mock-interview"
-                    className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 hover:bg-signal-strong"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white hover:bg-signal-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     Start a mock interview <ArrowRightIcon />
                   </Link>
@@ -1205,11 +1224,11 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   <Callout kicker="Why it matters for this role">{hub.aiAngle}</Callout>
                 )}
                 {roleLessons.length > 0 && (
-                  <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
-                    <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+                  <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6">
+                    <div className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
                       Learn AI · {roleLessons.length} free lessons · in this order
                     </div>
-                    <h3 className="mt-2 text-h3 font-semibold text-fg">
+                    <h3 className="mt-2 text-h3 font-bold text-fg">
                       The AI you will be asked about as{' '}
                       {/^[AEIOU]/i.test(hub.shortName) ? 'an' : 'a'} {hub.shortName}
                     </h3>
@@ -1220,12 +1239,12 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                             href={`/learn-ai/${lesson.slug}`}
                             className="group flex items-start gap-3 py-3.5"
                           >
-                            <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-caption font-semibold text-fg-2">
+                            <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-caption font-semibold tabular-nums text-fg-2">
                               {i + 1}
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="flex flex-wrap items-baseline gap-x-2">
-                                <span className="text-h4 font-semibold text-fg group-hover:underline">
+                                <span className="text-h4 font-bold text-fg group-hover:underline">
                                   {lesson.title}
                                 </span>
                                 <span className="text-caption text-fg-3">
@@ -1243,34 +1262,34 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                     </ol>
                     <Link
                       href="/learn-ai"
-                      className="mt-2 inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline"
+                      className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-full text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                     >
                       The full Learn AI path · {LEARN_AI_COUNT} lessons, free <ArrowRightIcon />
                     </Link>
                   </div>
                 )}
                 <ol className="grid gap-3 md:grid-cols-2">
-                  {ai.map((r) => (
-                    <li key={r.id} data-reveal>
+                  {ai.map((r, i) => (
+                    <li key={r.id} data-reveal className="min-w-0">
                       <a
                         href={r.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                        className={`group flex h-full flex-col p-5 ${linkCard} ${tint(i)}`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-semibold ${
+                            className={`inline-flex min-h-7 items-center rounded-full px-2.5 text-caption font-semibold ${
                               r.level === 'Start here'
                                 ? 'bg-signal-tint text-signal-ink'
-                                : 'bg-muted text-fg-2'
+                                : 'bg-white/85 text-fg'
                             }`}
                           >
                             {r.level}
                           </span>
                           <span className="text-caption text-fg-3">{r.publisher}</span>
                         </div>
-                        <div className="mt-3 flex items-start gap-1 text-h4 font-semibold text-fg group-hover:underline">
+                        <div className="mt-3 flex items-start gap-1 text-h4 font-bold text-fg group-hover:underline">
                           {r.title}
                           <ArrowUpRightIcon className="mt-1 h-3.5 w-3.5 shrink-0 text-fg-3" />
                         </div>
@@ -1288,7 +1307,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 </ol>
                 <Link
                   href="/free-resources#ai-skills"
-                  className="inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   All free AI and interview resources <ArrowRightIcon />
                 </Link>
@@ -1299,12 +1318,12 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                   <Callout kicker="The one thing to understand">{hub.mustKnow}</Callout>
                 )}
                 <div className="grid gap-3 md:grid-cols-2">
-                  {hub.resources.map((r) => {
+                  {hub.resources.map((r, ri) => {
                     const internal = r.url.startsWith('/')
                     const body = (
                       <>
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex h-6 items-center rounded-full bg-muted px-2.5 text-[11px] font-semibold text-fg-2">
+                          <span className="inline-flex min-h-7 items-center rounded-full bg-white/85 px-2.5 text-caption font-semibold text-fg">
                             {r.kind}
                           </span>
                           {r.free && (
@@ -1313,7 +1332,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                             </span>
                           )}
                         </div>
-                        <div className="mt-3 flex items-start gap-1 text-h4 font-semibold text-fg group-hover:underline">
+                        <div className="mt-3 flex items-start gap-1 text-h4 font-bold text-fg group-hover:underline">
                           {r.title}
                           {!internal && (
                             <ArrowUpRightIcon className="mt-1 h-3.5 w-3.5 shrink-0 text-fg-3" />
@@ -1325,8 +1344,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                         </p>
                       </>
                     )
-                    const cls =
-                      'group block h-full rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2'
+                    const cls = `group block h-full min-w-0 p-5 ${linkCard} ${tint(ri)}`
                     return internal ? (
                       <Link key={r.title} href={r.url} data-reveal className={cls}>
                         {body}
@@ -1350,7 +1368,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                     <Link
                       key={r.href}
                       href={r.href}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-small text-fg ring-1 ring-inset ring-border hover:ring-border-strong"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface px-4 text-small text-fg ring-1 ring-inset ring-border hover:ring-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                     >
                       {r.label} <ArrowRightIcon className="h-3.5 w-3.5" />
                     </Link>
@@ -1372,9 +1390,9 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 ROLE_KITS[hub.slug]?.resume.keywords.flatMap((g) => g.terms)
               )}
             />
-            <div className="mt-8 flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+            <div className="mt-8 flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:flex-row sm:items-center sm:justify-between md:p-6">
               <div className="max-w-xl">
-                <div className="text-h4 font-semibold text-fg">
+                <div className="text-h4 font-bold text-fg">
                   Practise the interview out loud, here
                 </div>
                 <p className="mt-1 text-small text-fg-2">
@@ -1398,17 +1416,17 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
         <div className={`${container} space-y-16 py-16 md:py-24`}>
           {/* More role hubs */}
           <section aria-labelledby="more-hubs" className="space-y-5">
-            <h2 id="more-hubs" className="text-h2 font-semibold text-fg">
+            <h2 id="more-hubs" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               Prepare for another new-age role
             </h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {ROLE_HUB_LIST.filter((h) => h.slug !== hub.slug).map((h) => (
+              {ROLE_HUB_LIST.filter((h) => h.slug !== hub.slug).map((h, i) => (
                 <Link
                   key={h.slug}
                   href={`/${h.slug}`}
-                  className="group rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className={`group min-w-0 p-5 ${linkCard} ${tint(i)}`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-h4 font-semibold text-fg">
+                  <div className="flex items-center justify-between gap-2 text-h4 font-bold text-fg">
                     {h.roleName}
                     <ArrowRightIcon className="h-4 w-4 text-fg-3 transition-transform duration-fast group-hover:translate-x-0.5" />
                   </div>
@@ -1426,7 +1444,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
 
           {/* FAQ */}
           <section id="faq" aria-labelledby="faq-title" className="scroll-mt-28 space-y-5">
-            <h2 id="faq-title" className="text-h2 font-semibold text-fg">
+            <h2 id="faq-title" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               {hub.roleName}: frequently asked questions
             </h2>
             <div className="max-w-3xl space-y-2.5">
@@ -1434,13 +1452,13 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60"
                 >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 rounded-3xl px-5 py-4 text-body font-medium text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
                     <span>{f.q}</span>
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg text-body font-semibold leading-none text-fg-2 transition-transform duration-base group-open:rotate-45"
                     >
                       +
                     </span>

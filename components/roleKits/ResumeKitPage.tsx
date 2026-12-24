@@ -58,8 +58,11 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
       >
         <ol className="grid gap-3 md:grid-cols-2">
           {kit.recruiterLens.map((r, i) => (
-            <li key={r} className="flex gap-4 rounded-xl border border-border bg-surface p-5">
-              <span className="font-mono text-h3 font-medium text-signal">0{i + 1}</span>
+            <li
+              key={r}
+              className="flex gap-4 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
+            >
+              <span className="text-h3 font-bold tabular-nums text-signal">0{i + 1}</span>
               <span className="text-body leading-relaxed text-fg-2">{r}</span>
             </li>
           ))}
@@ -82,14 +85,14 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
       <Section id="format" n={2} title="Format and section order" sub={kit.format.length}>
         <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
           <Card>
-            <h3 className="text-h4 font-semibold text-fg">Section order</h3>
+            <h3 className="text-h4 font-bold text-fg">Section order</h3>
             <ol className="mt-4 space-y-3">
               {kit.format.sections.map((s, i) => (
                 <li
                   key={s}
                   className="flex items-start gap-3 text-small leading-relaxed text-fg-2 sm:text-body"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border font-mono text-[11px] text-fg-2">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-caption tabular-nums text-fg-2">
                     {i + 1}
                   </span>
                   {s}
@@ -139,7 +142,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
           {kit.bulletBank.map((g) => (
             <Card key={g.area}>
               <div className="flex items-center justify-between gap-3">
-                <h3 className="text-h4 font-semibold text-fg">{g.area}</h3>
+                <h3 className="text-h4 font-bold text-fg">{g.area}</h3>
                 <CopyButton text={g.bullets.map((b) => `• ${b}`).join('\n')} label="Copy all" />
               </div>
               <ul className="mt-3 space-y-2.5">
@@ -165,7 +168,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
           {kit.beforeAfter.map((b) => (
             <div
               key={b.strong}
-              className="overflow-hidden rounded-xl border border-border bg-surface"
+              className="overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border"
             >
               <div className="grid md:grid-cols-2">
                 <div className="p-4 md:p-5">
@@ -243,7 +246,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         <div className="grid gap-3 md:grid-cols-3">
           {kit.projects.map((p) => (
             <Card key={p.title}>
-              <h3 className="text-h4 font-semibold text-fg">{p.title}</h3>
+              <h3 className="text-h4 font-bold text-fg">{p.title}</h3>
               <p className="mt-2 text-small leading-relaxed text-fg-2">{p.what}</p>
               <p className="mt-3 border-t border-border pt-3 text-small text-fg">
                 <span className="font-semibold">Proves: </span>
@@ -260,11 +263,9 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         title={`Free ${hub.shortName} resume template (Word) with a sample`}
         sub="One Word file in the one-page table format that Indian recruiters, placement cells and founders know, filled with a made-up example for this role. Replace every line with your own."
       >
-        <div className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+        <div className="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:flex-row sm:items-center sm:justify-between md:p-6">
           <div>
-            <div className="text-h4 font-semibold text-fg">
-              {hub.roleName} resume template (.docx)
-            </div>
+            <div className="text-h4 font-bold text-fg">{hub.roleName} resume template (.docx)</div>
             <p className="mt-1 text-small leading-relaxed text-fg-2">
               Education with marks, experience with a label beside every bullet, co-curriculars,
               extra-curriculars, positions of responsibility and skills. One page.
@@ -273,7 +274,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
           <a
             href={`/downloads/resume-templates/${hub.slug}-resume-template.docx`}
             download
-            className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 hover:bg-signal-strong sm:self-auto"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full bg-signal px-5 text-small font-semibold text-white hover:bg-signal-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:self-auto"
           >
             Download Word template
           </a>
@@ -287,7 +288,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         <StartInBuilderButton data={sampleToResumeData(kit.sample)} roleName={hub.shortName} note />
         <Link
           href="/free-resume-builder"
-          className="inline-flex h-10 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline"
+          className="inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
         >
           Prefer to fill it in online? Use the free resume builder <ArrowRightIcon />
         </Link>
@@ -313,13 +314,13 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
               </div>
               <CopyButton text={`Subject: ${kit.coverLetter.subject}\n\n${kit.coverLetter.body}`} />
             </div>
-            <p className="mt-3 whitespace-pre-line rounded-lg bg-muted p-4 text-small leading-relaxed text-fg">
+            <p className="mt-3 whitespace-pre-line rounded-2xl bg-muted p-4 text-small leading-relaxed text-fg">
               {kit.coverLetter.body}
             </p>
             {ROLE_COVER_LETTERS[hub.slug] && (
               <Link
                 href={coverLetterPath(hub.slug)}
-                className="mt-3 inline-flex h-10 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
                 Full cover letter guide: 3 samples, Word template, checker <ArrowRightIcon />
               </Link>
@@ -341,7 +342,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
       </Section>
 
       <Section id="mistakes" n={10} title="Mistakes that get resumes rejected">
-        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+        <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border">
           {kit.mistakes.map((x) => (
             <li key={x.mistake} className="grid gap-1 p-4 md:grid-cols-[1fr_1.4fr] md:gap-6 md:p-5">
               <span className="text-small font-semibold text-fg">{x.mistake}</span>
@@ -354,14 +355,14 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         </ul>
         <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="text-h4 font-semibold text-fg">Need a recommendation letter too?</div>
+            <div className="text-h4 font-bold text-fg">Need a recommendation letter too?</div>
             <p className="mt-1 text-small text-fg-2">
               Who to ask, what they should say, a sample letter and the email to send.
             </p>
           </div>
           <Link
             href={KIT_PATHS.lor(hub.slug)}
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Letter of recommendation guide <ArrowRightIcon />
           </Link>

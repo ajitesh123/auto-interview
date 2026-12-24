@@ -40,7 +40,7 @@ export function ExplainTick({ slug, id }: { slug: string; id: string }) {
         setOn(cur.has(id))
         window.dispatchEvent(new Event('concepts-progress'))
       }}
-      className={`inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-caption font-semibold ring-1 ring-inset transition-colors duration-fast ${
+      className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-caption font-semibold ring-1 ring-inset transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
         on
           ? 'bg-signal-tint text-signal-ink ring-signal/30'
           : 'bg-surface text-fg-2 ring-border-strong hover:bg-muted'
@@ -79,10 +79,10 @@ export function ExplainProgress({ slug, total }: { slug: string; total: number }
     return () => window.removeEventListener('concepts-progress', upd)
   }, [key])
   return (
-    <div className="rounded-xl border border-border bg-surface p-4" aria-live="polite">
+    <div className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border" aria-live="polite">
       <div className="flex items-baseline justify-between gap-3 text-small">
         <span className="font-semibold text-fg">Your progress</span>
-        <span className="font-mono tabular-nums text-fg-2">
+        <span className="tabular-nums text-fg-2">
           {n} of {total} ticked
         </span>
       </div>
@@ -113,16 +113,16 @@ export function Quiz({
   const missed = items.filter((it, i) => picked[i] !== null && picked[i] !== it.answer)
   return (
     <div className="space-y-4">
-      <div className="sticky top-[7.5rem] z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface/95 px-4 py-3 text-small">
+      <div className="sticky top-[7.5rem] z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface/95 px-4 py-3 text-small shadow-lift ring-1 ring-border backdrop-blur">
         <span className="font-semibold text-fg">
-          Score: <span className="font-mono tabular-nums">{right}</span> of {done} answered
+          Score: <span className="tabular-nums">{right}</span> of {done} answered
           <span className="text-fg-3"> · {items.length} questions</span>
         </span>
         {done > 0 && (
           <button
             type="button"
             onClick={() => setPicked(items.map(() => null))}
-            className="inline-flex h-9 items-center rounded-full bg-surface px-3.5 text-caption font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+            className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-caption font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Start again
           </button>
@@ -132,9 +132,9 @@ export function Quiz({
         {items.map((it, qi) => {
           const p = picked[qi]
           return (
-            <li key={it.q} className="rounded-xl border border-border bg-surface p-5">
+            <li key={it.q} className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border">
               <div className="flex gap-3">
-                <span className="font-mono text-caption text-fg-3">
+                <span className="text-caption tabular-nums text-fg-3">
                   {String(qi + 1).padStart(2, '0')}
                 </span>
                 <p className="text-body font-medium text-fg">{it.q}</p>
@@ -164,7 +164,7 @@ export function Quiz({
                         if (p !== null) return
                         setPicked((cur) => cur.map((c, i) => (i === qi ? oi : c)))
                       }}
-                      className={`flex min-h-11 items-center justify-between gap-2 rounded-lg px-3.5 py-2 text-left text-small ring-1 ring-inset transition-colors duration-fast ${state}`}
+                      className={`flex min-h-11 items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-left text-small ring-1 ring-inset transition-colors duration-fast ${state}`}
                     >
                       <span>{o}</span>
                       {p !== null && isAns && (
@@ -195,7 +195,7 @@ export function Quiz({
       </ol>
       {done === items.length && (
         <div
-          className="rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15"
+          className="rounded-2xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15"
           aria-live="polite"
         >
           <p className="text-body font-semibold text-fg">
