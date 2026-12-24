@@ -232,19 +232,50 @@ export const MISSPELLINGS: Record<string, string> = {
   writting: 'writing',
   wroking: 'working',
 }
-/** Misspelled words found in the text, each once, with the fix. */
+const CAP = /^[A-Z][a-z]+$/
+/**
+ * Misspelled words found in the text, each once, with the fix.
+ * Names are not spelling mistakes: email addresses and links are removed first, and a capitalised
+ * word in the middle of a line that sits next to another capitalised word is skipped ("Daniel Teh",
+ * "Wich & Manger Foods"). A capitalised word that opens a line is still checked ("Recieved 450…").
+ */
 export function findMisspellings(text: string): { wrong: string; right: string }[] {
   const seen = new Set<string>()
   const out: { wrong: string; right: string }[] = []
-  for (const w of text.toLowerCase().match(/[a-z]+/g) ?? []) {
-    // hasOwn: a plain object also answers for "constructor", "toString" and the like
-    const right = Object.prototype.hasOwnProperty.call(MISSPELLINGS, w)
-      ? MISSPELLINGS[w]
-      : undefined
-    if (right && !seen.has(w)) {
+  const clean = text
+    .replace(/\S+@\S+/g, ' ')
+    .replace(
+      /\bhttps?:\/\/\S+|\bwww\.\S+|\b[\w-]+(\.[\w-]+)*\.(com|in|org|net|io|co|dev|me|ai)\b\S*/gi,
+      ' '
+    )
+  for (const line of clean.split('\n')) {
+    const tokens = [...line.matchAll(/[A-Za-z]+/g)]
+    tokens.forEach((m, i) => {
+      const word = m[0]
+      const w = word.toLowerCase()
+      // hasOwn: a plain object also answers for "constructor", "toString" and the like
+      const right = Object.prototype.hasOwnProperty.call(MISSPELLINGS, w)
+        ? MISSPELLINGS[w]
+        : undefined
+      if (!right || seen.has(w)) return
+      if (i > 0 && CAP.test(word)) {
+        const between = (a: number, b: number) => line.slice(a, b)
+        const prev = tokens[i - 1]
+        const next = tokens[i + 1]
+        const nearPrev =
+          /^[A-Z]/.test(prev[0]) &&
+          /^[\s.&]+$/.test(between(prev.index! + prev[0].length, m.index!))
+        const nearNext =
+          !!next &&
+          /^[A-Z]/.test(next[0]) &&
+          /^[\s&]+$/.test(between(m.index! + word.length, next.index!))
+        // "Mr. Alot Banerjee", "Daniel Teh": part of a name. The first word of a line is exempt
+        // from this rule only as a neighbour when it is itself a sentence opener followed by a name.
+        if (nearNext || (nearPrev && (i > 1 || !next || !/^[a-z]/.test(next[0])))) return
+      }
       seen.add(w)
       out.push({ wrong: w, right })
-    }
+    })
   }
   return out
 }

@@ -4,8 +4,19 @@
  * The libraries are passed in, so the same code runs in the browser and in our tsx tests.
  */
 
-/** side: on a two-column page, L = left column only, R = right only, B = both on one line. */
-export type Line = { text: string; page: number; y: number; side?: 'L' | 'R' | 'B' }
+/**
+ * side: on a two-column page, L = left column only, R = right only, B = both on one line.
+ * x / end: PDF only, where the row's text starts and stops across the page; score.ts uses them to
+ * tell a bullet that wrapped onto a second row from a new line.
+ */
+export type Line = {
+  text: string
+  page: number
+  y: number
+  side?: 'L' | 'R' | 'B'
+  x?: number
+  end?: number
+}
 
 export type Extracted = {
   kind: 'pdf' | 'docx' | 'doc' | 'image' | 'other'
@@ -49,7 +60,26 @@ export const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
 export const PHONE_RE = /(\+?\d[\d \t().\-\u2011\u2013]{8,}\d)/g
 
 export function hasPhone(s: string): boolean {
-  return s.split('\n').some((line) => phoneOnLine(line))
+  const lines = s.split('\n')
+  if (lines.some((line) => phoneOnLine(line))) return true
+  // a narrow column or text box can wrap a number: "+91 98200" on one row, "99117" on the next
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const tail = lines[i].match(/\+?\d[\d ()+.-]*$/)?.[0]
+    const headPart = lines[i + 1].match(/^\s*\d[\d ().-]*/)?.[0]
+    if (!tail || !headPart) continue
+    const t = tail.replace(/\D/g, '').length
+    const h = headPart.replace(/\D/g, '').length
+    // both halves must look like parts of one number, not a year above a figure
+    if (
+      t >= 4 &&
+      h >= 4 &&
+      t + h >= 10 &&
+      t + h <= 15 &&
+      phoneOnLine(`${tail.trim()} ${headPart.trim()}`)
+    )
+      return true
+  }
+  return false
 }
 
 function phoneOnLine(s: string): boolean {
@@ -69,10 +99,15 @@ export function contactFound(s: string): string[] {
   return out
 }
 
+/** Word's Symbol and Wingdings list bullets as they come out of a PDF: not icons, wherever they sit. */
+const BULLET_PUA = new Set([
+  0xf0b7, 0xf0a7, 0xf0d8, 0xf076, 0xf0fc, 0xf0a8, 0xf06e, 0xf071, 0xf0b2, 0xf0e0, 0xf0d7,
+])
 /**
  * Private-use (icon font) and unreadable characters. A private-use character that starts a line
  * is a list bullet (Word's Symbol bullet extracts as U+F0B7), which parsers drop harmlessly, so
- * it is not counted.
+ * it is not counted. The known bullet code points are not counted in the middle of a row either:
+ * in a table layout the heading cell and the first bullet share a row ("Projects   • Winner…").
  */
 export function countPua(s: string) {
   let pua = 0
@@ -84,7 +119,7 @@ export function countPua(s: string) {
     for (const ch of line.trimStart()) {
       const c = ch.codePointAt(0) ?? 0
       if (c >= 0xe000 && c <= 0xf8ff) {
-        if (!(i === 0 && c === first)) pua++
+        if (!(i === 0 && c === first) && !BULLET_PUA.has(c)) pua++
       } else if (c === 0xfffd) rep++
       else if (c >= 0xfb00 && c <= 0xfb06) lig++
       i++
@@ -158,7 +193,7 @@ export type PdfJs = {
       numPages: number
       getPage: (n: number) => Promise<{
         view: number[]
-        getTextContent: () => Promise<{ items: unknown[] }>
+        getTextContent: (opts?: { disableNormalization?: boolean }) => Promise<{ items: unknown[] }>
         getOperatorList: () => Promise<{ fnArray: number[] }>
       }>
       destroy: () => Promise<void>
@@ -285,6 +320,7 @@ export async function extractPdf(
   ex.pages = doc.numPages
   const stream: string[] = []
   const rowLines: string[] = []
+  let rawLigatures = 0
   const imgOps = new Set(
     [
       'paintImageXObject',
@@ -331,7 +367,23 @@ export async function extractPdf(
         const rt = r.items.some((i) => i.x >= split)
         side = l && rt ? 'B' : l ? 'L' : 'R'
       }
-      ex.lines.push({ text: t, page: p, y: r.y, side })
+      ex.lines.push({
+        text: t,
+        page: p,
+        y: r.y,
+        side,
+        x: r.items[0]?.x,
+        end: Math.max(...r.items.map((i) => i.end)),
+      })
+    }
+    // pdf.js turns "ﬁ" into "fi" by default, so the text above never shows a ligature. Read the
+    // page once more as it is stored, only to count them. Never let this stop the extraction.
+    try {
+      const raw = await page.getTextContent({ disableNormalization: true })
+      for (const it of raw.items as PdfItem[])
+        if (typeof it.str === 'string') rawLigatures += countPua(it.str).lig
+    } catch {
+      /* the count stays at what the normalised text shows */
     }
     try {
       const ops = await page.getOperatorList()
@@ -346,7 +398,7 @@ export async function extractPdf(
   const g = countPua(ex.streamText)
   ex.privateUse = g.pua
   ex.replacement = g.rep
-  ex.ligatures = g.lig
+  ex.ligatures = Math.max(g.lig, rawLigatures)
   return ex
 }
 

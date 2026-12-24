@@ -196,3 +196,21 @@ Summary for Rahul:
     sitemap, find jobs, footer, related tools). Cold call practice labels that claimed "AI rubric" and "Top 1% SDR
     benchmark" were replaced with plain ones.
   - One privacy item is with Rahul directly (not written here).
+- 25 Dec, about 03:15 (second review, then a realism test of the ATS score on 38 fictional files; method doc updated):
+  - Scoring recalibrated on evidence: weak resumes in a clean file scored 57 to 67 ("Needs work"); they now score
+    45 to 53. Strong files stay 99 to 100; average 74 to 80. Impact is now numbers 55, verbs 30, length 15, with
+    spelling, filler, dates, long lines, repeats and link as deductions only. 135 checks pass.
+  - Rules fixed: Word-style bullet marks, present-tense verbs ("Lead", "Close", "Teach"), wrapped PDF lines joined
+    before judging, dates like Jun'22, "2000 records" counts as a number, more heading names, names not read as
+    typos, ligatures now detected, one penalty (not two) for contact in a Word header.
+  - Builder: Skills inputs rebuilt (correct after removing a line; bold works); a sample CV cannot be finished with
+    "Your Name" and other sample text left in; the download card warns about leftover sample text.
+  - The resume store no longer reads the file kept in the repo, uses random ids, checks size and shape on save, and
+    the unused delete route is gone. Preview route no longer writes a debug file or logs what people type
+    (the Business school preview had been failing because of that write).
+  - Cold call practice: privacy line corrected (speaking uses the browser's speech service); words-to-avoid are
+    matched as whole words and shown.
+  - Checked live: sample CV opens in the builder and is blocked until the sample name is replaced; all three
+    template previews return 200; the list endpoints return 404/400.
+    OPEN for Rahul: cap the no-role score near 90 so not every good resume reads 100? Real Microsoft Word exports are
+    still untested. Rahul's own CV now reads 88 (was 92), still "Strong".

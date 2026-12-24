@@ -39,6 +39,11 @@ export function matchRole(roleId: string, resumeText: string): Match | null {
     titleFound: m.titleFound,
     keywords: m.role.terms.length,
     source: 'role',
+    // under a quarter of the list and no title: very likely the wrong role was picked
+    warning:
+      m.share < 0.25 && !m.titleFound
+        ? `Your resume shares few words with ${m.role.label}. Check you picked the right role, or add the skills you really have.`
+        : undefined,
   }
 }
 

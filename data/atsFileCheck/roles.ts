@@ -205,13 +205,42 @@ export const ROLES: Role[] = [
       t('Prospecting', 'cold calling', 'cold calls', 'outbound', 'cold email'),
       t('CRM', 'Salesforce', 'HubSpot', 'Zoho'),
       t('Lead generation', 'leads', 'lead qualification', 'qualified'),
-      t('Closing', 'closed', 'deals', 'closed-won'),
+      t('Closing', 'closed', 'deals', 'closed-won', 'order booking', 'taking orders'),
       t('Negotiation', 'negotiated'),
       t('Revenue', 'ARR', 'MRR', 'bookings'),
       t('Demos', 'demo', 'discovery calls', 'discovery'),
       t('B2B', 'SaaS', 'enterprise'),
-      t('Account management', 'upsell', 'cross-sell', 'renewals'),
+      t(
+        'Account management',
+        'upsell',
+        'cross-sell',
+        'renewals',
+        'key accounts',
+        'key account',
+        'existing clients',
+        'existing customers'
+      ),
       t('Sales methodology', 'MEDDIC', 'MEDDPICC', 'BANT', 'SPIN'),
+      // field and channel sales (FMCG, pharma, building materials): the words differ from SaaS sales
+      t(
+        'Channel sales',
+        'field sales',
+        'retail sales',
+        'dealers',
+        'dealer',
+        'distributors',
+        'distributor',
+        'territory',
+        'FMCG',
+        'trade marketing'
+      ),
+      t(
+        'Collections',
+        'collection of payments',
+        'payment collection',
+        'payment follow-up',
+        'outstanding'
+      ),
     ],
   },
   {
@@ -1055,6 +1084,7 @@ export const ROLES: Role[] = [
         'injection molding',
         'injection moulding',
         'sheet metal',
+        'sheet-metal',
         'welding',
         'casting'
       ),
@@ -1065,6 +1095,8 @@ export const ROLES: Role[] = [
         'quality control',
         'Six Sigma',
         'FMEA',
+        'DFMEA',
+        'PFMEA',
         'root cause analysis',
         'RCA',
         '8D',
@@ -1429,14 +1461,23 @@ export const ROLES: Role[] = [
   {
     id: 'fresher-campus',
     label: 'Fresher / Campus (general)',
+    // Tightened 25 Dec 2026: with ordinary words as alternates ("project", "Master", "analysis",
+    // "presented", "led", "winner") this list matched a senior PM's resume at 74.
     titles: [
       'intern',
       'trainee',
       'graduate trainee',
       'management trainee',
+      'graduate engineer trainee',
       'fresher',
-      'graduate',
-      'student',
+      'final year student',
+      'final-year student',
+      'B.Tech student',
+      'B.E student',
+      'B.Com student',
+      'BBA student',
+      'MBA student',
+      'undergraduate',
     ],
     terms: [
       t(
@@ -1447,7 +1488,19 @@ export const ROLES: Role[] = [
         'industrial training',
         'apprenticeship'
       ),
-      t('Projects', 'project', 'capstone', 'final year project', 'thesis', 'dissertation'),
+      t(
+        'Academic projects',
+        'academic project',
+        'final year project',
+        'final-year project',
+        'course project',
+        'mini project',
+        'major project',
+        'minor project',
+        'capstone',
+        'thesis',
+        'dissertation'
+      ),
       t(
         'Degree',
         'B.Tech',
@@ -1456,19 +1509,16 @@ export const ROLES: Role[] = [
         'B.Com',
         'BBA',
         'BCA',
-        'MBA',
         'M.Tech',
         'M.Sc',
         'MCA',
         'Bachelor',
         'Bachelors',
         "Bachelor's",
-        'Master',
-        'Masters',
         "Master's",
         'Diploma'
       ),
-      t('CGPA', 'GPA', 'percentage', 'first class', 'distinction', 'honours', 'honors'),
+      t('CGPA', 'GPA', 'first class', 'distinction', 'honours', 'honors'),
       t(
         'Excel',
         'MS Excel',
@@ -1479,54 +1529,53 @@ export const ROLES: Role[] = [
         'PowerPoint'
       ),
       t('Programming', 'Python', 'Java', 'C++', 'SQL', 'JavaScript', 'HTML', 'MATLAB'),
-      t('Data analysis', 'analysis', 'analysed', 'analyzed', 'research', 'survey'),
-      t('Communication', 'presentation', 'presentations', 'presented', 'public speaking', 'debate'),
+      t('Data analysis', 'survey', 'research project', 'research paper', 'term paper'),
+      t(
+        'Communication',
+        'presentation skills',
+        'presented a paper',
+        'paper presentation',
+        'public speaking',
+        'debate',
+        'elocution'
+      ),
       t(
         'Leadership',
-        'Led',
-        'led',
         'president',
         'captain',
-        'coordinator',
-        'organised',
-        'organized',
         'class representative',
-        'secretary'
+        'secretary',
+        'treasurer',
+        'positions of responsibility',
+        'club coordinator',
+        'student coordinator',
+        'overall coordinator',
+        'head boy',
+        'head girl'
       ),
       t(
         'Teamwork',
-        'team of',
         'team project',
         'group project',
-        'collaborated',
         'club',
-        'society',
-        'committee'
+        'student society',
+        'student council',
+        'college fest',
+        'techfest'
       ),
-      t(
-        'Certifications',
-        'certification',
-        'certificate',
-        'certified',
-        'Coursera',
-        'NPTEL',
-        'Udemy'
-      ),
+      t('Certifications', 'certification', 'certificate', 'Coursera', 'NPTEL', 'Udemy'),
       t(
         'Competitions',
         'competition',
         'hackathon',
         'hackathons',
-        'winner',
         'finalist',
-        'ranked',
         'olympiad',
         'scholarship',
-        'award',
-        'awards'
+        'quiz'
       ),
       t('Volunteering', 'volunteer', 'volunteered', 'NSS', 'NCC', 'NGO', 'community service'),
-      t('Problem solving', 'problem-solving', 'case competition', 'DSA', 'aptitude', 'analytical'),
+      t('Problem solving', 'problem-solving', 'DSA', 'aptitude', 'competitive programming'),
     ],
   },
 ]

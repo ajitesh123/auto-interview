@@ -17,21 +17,31 @@ export type Check = {
   sources: SourceKey[]
   /** 0 to 1: how much of this check's points the resume earns (content checks; see score.ts). */
   credit?: number
+  /** Show this fix first, whatever its points (a resume too thin to judge). */
+  first?: boolean
+  /** This check fails for the same cause as another one (its id): one fix, one score factor. */
+  sameFixAs?: string
 }
 
 export const PARSE_LIMIT_MB = 2.5
 export const MB = 1024 * 1024
 
+// Headings people really use (QA on 38 files, 25 Dec 2026): "Teaching Experience", "Career History",
+// "Work Ex", "Areas of Expertise", "Computer Knowledge" are as plain as "Experience" and "Skills".
+// "Academic Projects" is a projects heading, not an education one.
 const HEADS: [string, RegExp][] = [
   [
     'Experience',
-    /^(work |professional |relevant )?(experience|employment|work history|internships?)\b/i,
+    /^(([\w/-]+\s(&\s)?){0,2}experience|employment|work history|work ex|career (history|summary|progression|profile)|professional background|internships?)\b/i,
   ],
   [
     'Education',
-    /^(educational qualifications?|education|academics?|academic (background|details|qualifications?)|qualifications)\b/i,
+    /^(educational (qualifications?|background|details|profile|credentials)|education|academics?(?!\s+projects?\b)|academic (background|details|qualifications?|record|profile|credentials)|scholastic|qualifications)\b/i,
   ],
-  ['Skills', /^(([\w&/+-]+\s){0,3}skills|(core )?competencies|tools|tech stack)\b/i],
+  [
+    'Skills',
+    /^(([\w&/+-]+\s){0,3}skills|skill ?sets?|(core )?competencies|(areas? of |technical |key |core )?(expertise|proficienc(y|ies))|tools|tech stack|technologies|computer (knowledge|proficiency|literacy))\b/i,
+  ],
   ['Projects', /^(academic |personal |key )?projects?\b/i],
   ['Summary', /^(summary|profile|professional summary|about me|objective)\b/i],
 ]
@@ -190,6 +200,7 @@ export function runChecks(ex: Extracted): Check[] {
       : undefined,
     sources: ['greenhouseParse', 'talview'],
   })
+  const contactMissing = missing.length > 0
 
   // 6. header / footer (docx only)
   if (isDocx) {
@@ -208,6 +219,8 @@ export function runChecks(ex: Extracted): Check[] {
                 : ''
           }`,
       fix: hf ? 'Move that text into the first lines of the page body.' : undefined,
+      // contact details in the header already fail the check above: same cause, same fix
+      sameFixAs: hfOnly.length && contactMissing ? 'contact' : undefined,
       sources: ['greenhouseParse', 'talview', 'buffalo'],
     })
   } else {

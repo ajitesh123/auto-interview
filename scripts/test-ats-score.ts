@@ -3,13 +3,21 @@
  * These are properties the score must always keep, so a rule change cannot quietly hurt candidates:
  * stronger lines never score lower, a file problem never raises the score, scores do not cluster.
  */
-import { scoreBuiltResume } from '../data/atsFileCheck/builderScore'
+import { builtResumeText, scoreBuiltResume } from '../data/atsFileCheck/builderScore'
 import { coachBullet } from '../data/atsFileCheck/score'
 import { findMisspellings } from '../data/atsFileCheck/misspellings'
 import { contentChecks, lineFeedback, scoreOf } from '../data/atsFileCheck/score'
 import { fileCheckLine, fixesChecklist, matchOf, matchRole } from '../data/atsFileCheck/match'
 import { COMMON_ROLE_IDS, ROLES, rolePickerGroups } from '../data/atsFileCheck/roles'
-import { stripLabel, looksLikeResume } from '../data/atsFileCheck/score'
+import {
+  bodyLines,
+  hasQuantity,
+  looksLikeResume,
+  opensWithAction,
+  stripLabel,
+} from '../data/atsFileCheck/score'
+import { headingsFound } from '../data/atsFileCheck/checks'
+import { countPua, hasPhone } from '../data/atsFileCheck/extract'
 import { SAMPLES } from '../data/keywordChecker/samples'
 import { cvRoleToResumeData, findSampleText, isPlaceholder } from '../lib/cvPrefill'
 
@@ -784,6 +792,577 @@ ok('clear typos are still flagged', findMisspellings('recieved managment award')
   ok(
     'phone placeholder is found whatever the spacing',
     isPlaceholder.phone('+919000000000') && !isPlaceholder.phone('+91 98200 11111')
+  )
+}
+
+// ---------------------------------------------------------------------------------------------
+// QA on 38 test files, 25 Dec 2026 (docs/research/2026-12-24-ats-score-method.md, "QA on 38 files").
+// One block per defect found there. Each test is a line or a layout a real resume had.
+// ---------------------------------------------------------------------------------------------
+{
+  const ck = (ex: never, id: string) => contentChecks(ex).find((c) => c.id === id)!
+  const filler40 =
+    '\nEducation 2019 2021\nSkills\n' +
+    Array.from({ length: 45 }, () => 'quality planning review').join(' ')
+  const doc = (lines: string[]) => mk(head + lines.join('\n') + filler40) as never
+
+  // 1. Word's Symbol bullet (U+F0B7) in front of every line of a PDF made from Word
+  const wordBullets = strong.map((l) => '\uf0b7  ' + l)
+  ok(
+    'a Word-exported PDF bullet glyph is not the first word',
+    ck(doc(wordBullets), 'verbs').credit === 1,
+    ck(doc(wordBullets), 'verbs').detail
+  )
+  ok(
+    'other list marks are stripped too',
+    stripLabel('➢ Built 4 dashboards') === 'Built 4 dashboards'
+  )
+  ok(
+    'a weak opener behind a Word bullet is still a weak opener',
+    /1 start with a weak opener/.test(
+      ck(
+        doc(['\uf0b7 Responsible for sales of company products in the area', ...wordBullets]),
+        'verbs'
+      ).detail
+    )
+  )
+  ok(
+    'a Word bullet in the middle of a row is not an icon font',
+    countPua('Projects    \uf0b7  Winner, national hackathon among 180 teams').pua === 0 &&
+      countPua('Phone \ue0cd 98450 12345').pua === 1
+  )
+
+  // 2. present-tense and irregular verbs for a current job
+  const present = [
+    'Close an average of Rs 1.4 crore in new ARR every quarter against quota',
+    'Head the BFSI vertical, which grew from 4 to 19 enterprise logos in 2 years',
+    'Generate 60% of pipeline through outbound prospecting and 35 cold calls a day',
+    'Coach new hires on discovery calls; 5 of 6 hit quota within 2 quarters',
+    'Beat annual quota 3 years in a row: 118%, 131% and 124% attainment',
+    'Teach mathematics to 180 students in Classes 11 and 12 across 5 sections',
+    'Rewrote the OrderService constructor and retry logic, removing 40 tickets a month',
+    'Ship weekly releases to 40,000 users with a team of 6 engineers',
+  ]
+  ok(
+    'present-tense and irregular verbs open an action line',
+    present.every((l) => opensWithAction(l)),
+    present.filter((l) => !opensWithAction(l)).join(' | ')
+  )
+  const titles = [
+    'Head of Sales for the North region',
+    'Program manager for the payments platform',
+    'Process owner for order-to-cash',
+    'Lead Engineer, Payments',
+    'Design Engineer at Torquewell Automotive',
+    'Research Intern, Power Systems Lab',
+    'Model United Nations delegate for two years',
+    'Volunteer, National Service Scheme',
+    'Training Manager for 40 stores',
+  ]
+  ok(
+    'a verb/noun word followed by a job word is a title, not an action',
+    titles.every((l) => !opensWithAction(l)),
+    titles.filter((l) => opensWithAction(l)).join(' | ')
+  )
+
+  // 3. descriptions that end in -ed / -ing, and title lines with a date range
+  const describes = [
+    'Seasoned operations professional with rich experience',
+    'Accomplished sales leader in enterprise software',
+    'Certified Scrum Master with a passion for delivery',
+    'Chartered accountant with 8 years in audit',
+    'Marketing manager with 7 years in consumer brands',
+    'Engineering graduate looking for a first role',
+    'Detail-oriented analyst with strong Excel skills',
+    'Organised and punctual person with good skills',
+  ]
+  ok(
+    'adjectives and field names do not count as an action',
+    describes.every((l) => !opensWithAction(l)) && opensWithAction('Organised 14 pop-up events'),
+    describes.filter((l) => opensWithAction(l)).join(' | ')
+  )
+  const titleLines = [
+    'Marketing Manager, Hearthbox Meals (fictional)   Sep 2021 - Present',
+    'Research Intern, Power Systems Lab, IIT Indore (fictional) Dec’23 – Jan’24',
+    'Marketing Trainee, Sunrise Marketing (fictional) 2017 - 2018',
+    'PGT Mathematics, Greenfield Public School (fictional), CBSE 2021-23',
+    'Audit Sampling Tool, personal project   2025',
+    'WORK EXPERIENCE (5 YEARS 4 MONTHS)',
+    'National Institute of Technology Trichy (fictional details)',
+  ]
+  const judgedTitles = lineFeedback(doc([...titleLines, ...strong]))
+  ok(
+    'job-title, degree and heading lines are not judged as bullets',
+    /6 of 6 full lines/.test(ck(doc([...titleLines, ...strong]), 'verbs').detail) &&
+      judgedTitles.rewrite.length === 0,
+    ck(doc([...titleLines, ...strong]), 'verbs').detail
+  )
+
+  // 4. a bullet that wraps onto a second printed row (PDF)
+  const rows = (items: { t: string; x?: number; end?: number }[]) => {
+    const text = items.map((i) => i.t).join('\n')
+    return {
+      ...(mk(head + text + filler40) as object),
+      lines: [
+        { text: 'Ananya Rao ananya@example.com +91 98765 43210', page: 1, y: 800, x: 40, end: 400 },
+        { text: 'EXPERIENCE', page: 1, y: 770, x: 40, end: 120 },
+        ...items.map((i, n) => ({
+          text: i.t,
+          page: 1,
+          y: 750 - n * 13,
+          x: i.x ?? 52,
+          end: i.end ?? 555,
+        })),
+      ],
+    } as never
+  }
+  const wrapped = rows([
+    {
+      t: '• Rewrote the OrderService constructor and retry logic, removing a class of bugs that cost',
+    },
+    { t: '40 support tickets a month.', end: 190 },
+    { t: '• Migrated 23 microservices from EC2 to' },
+    {
+      t: 'Kubernetes with zero downtime, lowering the AWS bill by 28% across three regions.',
+      end: 470,
+    },
+    { t: '• Cut p95 API latency from 820 ms to 190 ms by moving hot reads to a cache', end: 500 },
+    { t: '• Built a route-pricing API used by 1,200 fleet owners every single day', end: 480 },
+    { t: 'PROJECTS', x: 40, end: 110 },
+    {
+      t: '• Designed a Kafka pipeline that ingests 9 million GPS pings a day with low lag',
+      end: 500,
+    },
+    { t: '• Raised unit test coverage from 41% to 86% and halved the release time', end: 470 },
+  ])
+  const wrappedNum = ck(wrapped, 'numbers')
+  ok(
+    'a wrapped bullet is one line: the number on its second row counts',
+    /^6 of 6 full lines/.test(wrappedNum.detail),
+    wrappedNum.detail
+  )
+  ok(
+    'the joined line is shown whole, and a row that starts with a capital is not a line of its own',
+    lineFeedback(wrapped).strong.some((s) =>
+      /that cost 40 support tickets a month\.$/.test(s.text)
+    ) && lineFeedback(wrapped).rewrite.length === 0
+  )
+  const longRow = rows([
+    {
+      t: '• I am heading the complete plant operations including production, maintenance, quality, stores',
+    },
+    {
+      t: 'and dispatch for the Howrah unit with a team of around 350 people, and I am also the single',
+    },
+    {
+      t: 'point of contact for all the customer audits, statutory inspections and management reviews that',
+    },
+    { t: 'take place at the plant during the year.', end: 240 },
+    ...strong.map((t) => ({ t: '• ' + t, end: 480 })),
+  ])
+  ok(
+    'the long-line check works in a PDF',
+    /1 line runs past 38 words/.test(ck(longRow, 'long').detail),
+    ck(longRow, 'long').detail
+  )
+  const noJoin = rows([
+    { t: '• Automated 14 recurring reports and saved the team 22 hours every month', end: 300 },
+    { t: 'Senior Analyst, Lumen Ledger (fictional)   Jun 2021 - Present' },
+    { t: '• Led variance reviews that found 9.6 crore of yearly cloud spend above plan' },
+    { t: 'Awards And Recognition', end: 180 },
+    ...strong.slice(0, 4).map((t) => ({ t: '• ' + t, end: 480 })),
+  ])
+  ok(
+    'a heading or a title line is never joined to the bullet above it',
+    /^6 of 6 full lines/.test(ck(noJoin, 'numbers').detail),
+    ck(noJoin, 'numbers').detail
+  )
+
+  // 5. lines that are not sentences
+  const notSentences = [
+    'Platforms: AWS, Kubernetes, Docker, Kafka, Redis, PostgreSQL, MongoDB',
+    'Java, Spring Boot, JavaScript, HTML, CSS, MySQL, Git, Eclipse, REST API, Agile',
+    "Father's Name : Shri Ram Kumar Yadav",
+    'Languages Known : Hindi, English and Maithili',
+    'Address : Road No. 4, Rajendra Nagar, Patna 800016',
+    'B.Tech (Electrical   Indian Institute of Technology Indore (fictional',
+    'Class XII (CBSE)   Delhi Public Academy, Jaipur   ’21   95.4%',
+    'Operations leader with 15 years across e-commerce and manufacturing. Ran P&Ls of up to Rs 450 crore and teams of 1,200. Known for building dark-store networks and developing managers who now run regions and for cutting cost per order.',
+  ]
+  const ns = doc([...notSentences, ...strong])
+  ok(
+    'skill lists, personal details, table rows and summary paragraphs are not judged as bullets',
+    /^6 of 6 full lines/.test(ck(ns, 'numbers').detail) &&
+      ck(ns, 'long').credit === 1 &&
+      lineFeedback(ns).rewrite.length === 0,
+    ck(ns, 'numbers').detail
+  )
+  const firstPersonSummary = doc([
+    'I am a product manager with four years of experience. I enjoy working with engineers and I have led my products from idea to launch.',
+    ...strong,
+  ])
+  ok(
+    'a summary paragraph is still judged for "I" and filler',
+    lineFeedback(firstPersonSummary).rewrite.some((r) => r.tags.join() === 'uses “I” or “my”') &&
+      ck(firstPersonSummary, 'filler').credit! < 1
+  )
+
+  // 6. short Indian date forms
+  const shortDates = mk(
+    'Ishaan Gupta ishaan@example.com\nWork Experience\nProduct Analyst Intern, QuickBasket May’24 – Jul’24\n' +
+      strong.map((x) => '• ' + x).join('\n') +
+      "\nSecretary, Robotics Club Apr'22 – Mar'23\nEducation\nB.Tech\nSkills\nPython SQL Excel"
+  ) as never
+  ok(
+    '"May’24 – Jul’24" and "Apr\'22" are dates',
+    ck(shortDates, 'dates').credit === 1,
+    ck(shortDates, 'dates').detail
+  )
+  const span2 = mk(
+    'A B a@example.com\nTeaching Experience\nPGT Mathematics, Greenfield School 2021-23\n' +
+      strong.map((x) => '• ' + x).join('\n') +
+      '\nEducation\nSkills\nPython SQL Excel'
+  ) as never
+  ok('"2021-23" is two dates', ck(span2, 'dates').credit === 1, ck(span2, 'dates').detail)
+
+  // 7 and 8. what is a number
+  const real = [
+    'Created a script to import 2000 legacy patient records into the new database',
+    'Trained 1950 field agents across North India on the new CRM',
+    'Served 2000+ customers during the festive sale',
+    'Grew revenue from Rs 2 crore to Rs 5 crore',
+    'Taught Class 2 with 32 students',
+  ]
+  const notReal = [
+    'Shipped the driver payout module to new cities in 2021',
+    'Introduced Google Classroom to teachers during the 2020 lockdown',
+    'Conducted the annual spelling bee in 2022 and 2023 for the primary classes',
+    'Managed B2B accounts and Web3 clients for the H1 planning cycle',
+    'Spearheaded 5S and kaizen initiatives across the shop floor',
+    'Maintained ISO 9001 and ISO 27001 documents for the plant',
+    'Taught mathematics to Classes 11 and 12',
+    'Installed Windows 10 and Office 365 on staff laptops',
+    'Moved to Flat 12, Green Park, Kanpur 208001',
+    'Call me on +91 98450 12345 any time',
+    'Day to day accounting entries in Tally ERP 9',
+  ]
+  ok(
+    'a quantity is a number, even between 1900 and 2099',
+    real.every((l) => hasQuantity(l)),
+    real.filter((l) => !hasQuantity(l)).join(' | ')
+  )
+  ok(
+    'years, phone numbers, PIN codes and labels (B2B, 5S, ISO 9001, Class 12) are not numbers',
+    notReal.every((l) => !hasQuantity(l)),
+    notReal.filter((l) => hasQuantity(l)).join(' | ')
+  )
+
+  // 9. headings people use
+  const heads = (h: string) => headingsFound([h])
+  const expHeads = [
+    'Teaching Experience',
+    'Career History',
+    'Work Ex',
+    'Professional Background',
+    'Sales & Marketing Experience',
+    'Work Experience & Internships',
+  ]
+  const skillHeads = [
+    'Skill Set',
+    'Technical Proficiency',
+    'Technologies',
+    'Areas of Expertise',
+    'Computer Knowledge',
+    'Core Competencies',
+  ]
+  ok(
+    'common experience headings are recognised',
+    expHeads.every((h) => heads(h).includes('Experience')),
+    expHeads.filter((h) => !heads(h).includes('Experience')).join(' | ')
+  )
+  ok(
+    'common skills headings are recognised',
+    skillHeads.every((h) => heads(h).includes('Skills')),
+    skillHeads.filter((h) => !heads(h).includes('Skills')).join(' | ')
+  )
+  ok(
+    '"Educational Background" is education; "Academic Projects" is projects, not education',
+    heads('Educational Background').includes('Education') &&
+      heads('Academic Projects').join() === 'Projects' &&
+      heads('Academics').includes('Education')
+  )
+
+  // 10. spelling: names and addresses are not mistakes; typos cost more
+  ok(
+    'a name, a company and an email are not spelling mistakes',
+    findMisspellings(
+      'Daniel Teh\ndaniel.teh@example.com | linkedin.com/in/daniel-teh\nFinance Intern, Wich & Manger Foods Pvt. Ltd.\nPresented a summary to the CFO, Mr. Alot Banerjee.'
+    ).length === 0
+  )
+  ok(
+    'a real typo is still found, at the start of a line and inside it',
+    findMisspellings('Recieved 450 invoices\nPrepared the sheet for the finance managment team')
+      .map((t) => t.wrong)
+      .join() === 'recieved,managment'
+  )
+  const twoTypos = doc([
+    'Recieved and checked 450 vendor invoices against purchase orders in Tally Prime',
+    'Prepared the weekly cash-flow sheet for the finance managment team of 6',
+    ...strong,
+  ])
+  ok(
+    'one typo is a warning, two are a fail',
+    ck(twoTypos, 'spelling').status === 'fail' &&
+      ck(doc(['Recieved and checked 450 vendor invoices in Tally Prime', ...strong]), 'spelling')
+        .status === 'warn'
+  )
+  ok(
+    'a line with a spelling mistake is never one of the strongest',
+    !lineFeedback(twoTypos).strong.some((s) => /Recieved/.test(s.text)) &&
+      lineFeedback(twoTypos).rewrite.some((r) => r.tags.includes('spelling'))
+  )
+  ok(
+    'two typos cost real points',
+    scoreOf(file(), contentChecks(doc(strong))).total -
+      scoreOf(file(), contentChecks(twoTypos)).total >=
+      5
+  )
+
+  // 13. contact details in the Word header: one factor, one fix
+  const hdr = (sameFixAs?: string) =>
+    (file({ contact: 'fail', header: 'fail' }) as { id: string; sameFixAs?: string }[]).map((c) =>
+      c.id === 'header' ? { ...c, sameFixAs } : c
+    ) as never
+  const once = scoreOf(hdr('contact'), contentChecks(doc(strong)))
+  const twice = scoreOf(hdr(), contentChecks(doc(strong)))
+  ok(
+    'contact in the Word header: one score factor and one fix line',
+    once.total > twice.total &&
+      once.fixes.filter((f) => f.id === 'contact' || f.id === 'header').length === 1 &&
+      twice.fixes.filter((f) => f.id === 'contact' || f.id === 'header').length === 2,
+    `${once.total} ${twice.total}`
+  )
+
+  // 15. a phone number wrapped over two rows
+  ok(
+    'a phone number split across two rows is found',
+    hasPhone('rebecca@example.com | +91 98200\n99117 | Goa, India') &&
+      !hasPhone('B.Tech 2014 - 2018\n2019 joined as trainee') &&
+      !hasPhone('Shipped to 18 cities in 2021\n1,200 fleet owners use it')
+  )
+
+  // 16. thin resumes and short bullets
+  const thin = mk(
+    'Sandeep Patil sandeep@example.com 9822011223\nObjective\nTo get a job in a good company where I can learn new things.\nExperience 2023\n• Working in the production department.\n• Machine operating and checking of parts.\n• Helped maintenance team.\nEducation\nDiploma in Mechanical Engineering, Government Polytechnic 2023\nSkills\nAutoCAD, MS Office\nHobbies\nCricket, bike riding and reading books in my free time at home and outside'
+  ) as never
+  const thinScore = scoreOf(file(), contentChecks(thin))
+  ok(
+    'a thin resume is told to add content first',
+    thinScore.fixes[0]?.id === 'length',
+    thinScore.fixes.map((f) => f.id).join()
+  )
+  ok('a half-page resume in a clean file is Weak', thinScore.total < 50, String(thinScore.total))
+  const shortDuties = doc([
+    'Handling customer queries and complaints.',
+    'Visiting retail shops and taking orders.',
+    'Preparing daily sales report.',
+    ...mid,
+  ])
+  ok(
+    'short duty bullets (4 to 6 words) are judged, not invisible',
+    /of 9 full lines/.test(ck(shortDuties, 'numbers').detail),
+    ck(shortDuties, 'numbers').detail
+  )
+  ok(
+    'a short heading or certificate is not judged as a bullet',
+    /^6 of 6 full lines/.test(
+      ck(
+        doc([
+          'AWS Certified Solutions Architect',
+          'Google Data Analytics Certificate',
+          'Positions of Responsibility',
+          ...strong,
+        ]),
+        'numbers'
+      ).detail
+    )
+  )
+
+  // 14. role lists
+  const fieldSales =
+    'Sales Executive. Responsible for sales of company products in the assigned area. Achieving the monthly sales targets. Worked on field sales, visiting retail shops and taking orders. Collection of payments from the dealers and distributors. Maintaining good relations with the existing clients.'
+  const fs = matchRole('sales', fieldSales)!
+  ok('a field-sales resume matches the Sales role', fs.matched.length >= 5, fs.matched.join(', '))
+  const mech = matchRole(
+    'mechanical-engineer',
+    'Design Engineer. Led DFMEA reviews and value engineering on 9 sheet-metal assemblies in SolidWorks.'
+  )!
+  ok(
+    '"DFMEA" counts as FMEA and "sheet-metal" as sheet metal',
+    mech.matched.some((m) => /DFMEA/.test(m)) && mech.matched.some((m) => /sheet-metal/.test(m)),
+    mech.matched.join(', ')
+  )
+  const seniorPm =
+    'Senior Product Manager. Launched a QR settlement product for 1.2 lakh merchants. Led the launch in 6 cities. Analysed Rs 400 crore of spend and presented findings to 12 leaders. Winner of a national product case award. Scrum Master certified. MBA. Managed a project team of 18 and organised 8 workshops. Research with 45 users.'
+  const sponge = matchRole('fresher-campus', seniorPm)!
+  ok(
+    'the fresher list does not soak up a senior resume through ordinary words',
+    sponge.matched.length <= 2,
+    sponge.matched.join(', ')
+  )
+  ok(
+    'a wrong role gives a plain warning; the right role does not',
+    /shares few words with Accountant/.test(matchRole('accountant', seniorPm)!.warning ?? '') &&
+      !matchRole(
+        'product-manager',
+        seniorPm + ' Roadmap, SQL, A/B testing, Jira, user research, pricing'
+      )!.warning &&
+      !fs.warning
+  )
+
+  // calibration: Impact = numbers 55 + action words 30 + length 15, less deductions
+  const impactOf = (ex: never) => scoreOf(file(), contentChecks(ex)).content!
+  ok('perfect lines give Impact 100', impactOf(doc(strong)) === 100, String(impactOf(doc(strong))))
+  ok(
+    'duties with clean dates and no typos earn only the length points',
+    impactOf(mk(text(weak)) as never) <= 15,
+    String(impactOf(mk(text(weak)) as never))
+  )
+  ok(
+    'weak lines in a clean file are in the Weak band',
+    S(weak).total < 50 && S(weak).band === 'Weak',
+    String(S(weak).total)
+  )
+  const noLinkDoc = mk(
+    'Ananya Rao ananya@example.com +91 98765 43210\nExperience 2022 2024\n' +
+      strong.map((x) => '• ' + x).join('\n') +
+      filler40
+  ) as never
+  const noLink = scoreOf(file(), contentChecks(noLinkDoc))
+  ok(
+    'a deduction takes points and its fix gives them back',
+    noLink.content === 98 || noLink.content === 99,
+    String(noLink.content)
+  )
+  const gains = S(weak).fixes
+  ok(
+    'fix gains match the new points: numbers is worth more than action words, and no gain is over its share',
+    gains[0].id === 'numbers' &&
+      gains[0].gain === 33 &&
+      gains.find((f) => f.id === 'verbs')!.gain === 18,
+    gains.map((f) => `${f.id}+${f.gain}`).join(' ')
+  )
+
+  // 11. builder: the coach and the score use the same rules
+  const full = (l: string) => {
+    const c = coachBullet(l)!
+    return c.strength === 3 && c.fix.length === 0
+  }
+  ok(
+    'coach: a pasted bullet mark is not the first word',
+    full('• Built a route-pricing API in Go used by 1,200 fleet owners every day') &&
+      full('- Built a route-pricing API in Go used by 1,200 fleet owners every day')
+  )
+  ok(
+    'coach: a short line with an action and a result number gets full bars',
+    full('Reduced power cost by 11% in 2022.') &&
+      full('Improved capacity utilisation from 70% to 85%.')
+  )
+  ok(
+    'coach: a short line with no number is still asked for the result',
+    coachBullet('Supervised shift production and manpower planning.')!.fix.some((f) =>
+      /Add the result/.test(f)
+    )
+  )
+  ok(
+    'coach: same number and verb rules as the checker',
+    full('Created a script to import 2000 legacy patient records into the new database') &&
+      full('Teach mathematics to 180 students in Classes 11 and 12 across 5 sections') &&
+      coachBullet('Managed B2B accounts and Web3 clients for the H1 planning cycle')!.fix.some(
+        (f) => /Add a number/.test(f)
+      ) &&
+      coachBullet('Head of Sales for the North region and West region')!.fix.some((f) =>
+        /Start with what you did/.test(f)
+      )
+  )
+  const builtData = {
+    contact: {
+      name: 'A B',
+      email: 'a@example.com',
+      phone: '98200 11111',
+      linkedin: 'linkedin.com/in/ab',
+      portfolio: '',
+      location: 'Pune',
+    },
+    education: [
+      {
+        id: '1',
+        degree: 'B.Tech',
+        major: 'Marketing',
+        university: 'Pune College',
+        location: 'Pune',
+        graduationMonth: 'May',
+        graduationYear: '2020',
+        gpa: '8.4',
+      },
+    ],
+    experience: [
+      {
+        id: '1',
+        jobTitle: 'Research Intern',
+        company: 'Power Systems Lab, IIT Indore',
+        location: 'Indore',
+        startMonth: 'Dec',
+        startYear: '2023',
+        endMonth: 'Jan',
+        endYear: '2024',
+        isCurrent: false,
+        bullets: strong,
+      },
+      {
+        id: '2',
+        jobTitle: 'Marketing Manager',
+        company: 'Hearthbox Meals',
+        location: 'Pune',
+        startMonth: 'Feb',
+        startYear: '2024',
+        endMonth: '',
+        endYear: '',
+        isCurrent: true,
+        bullets: strong.slice(0, 3),
+      },
+    ],
+    leadership: [],
+    projects: [],
+    certifications: { bullets: [] },
+    skills: {
+      technical: [
+        'Java',
+        'Go',
+        'Python',
+        'TypeScript',
+        'SQL',
+        'AWS',
+        'Kubernetes',
+        'Docker',
+        'Kafka',
+        'System design',
+      ],
+      languages: ['English', 'Hindi', 'Marathi'],
+      interests: ['Chess', 'Running', 'Reading'],
+    },
+  } as never
+  const built = scoreBuiltResume(builtData)
+  const builtLines = bodyLines({
+    kind: 'docx',
+    streamText: builtResumeText(builtData),
+    lines: [],
+    headerFooter: { text: '' },
+  } as never)
+  ok(
+    'builder score counts only the bullets: not the skills line, not the title lines',
+    !!built && built.good === built.total && builtLines.length === 9,
+    builtLines.join(' | ')
   )
 }
 
