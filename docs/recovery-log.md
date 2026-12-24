@@ -137,3 +137,6 @@ Summary for Rahul:
   pages set to noindex,follow and removed from the sitemap (data/noindex.ts); 73 posts stay indexed. Lists built
   from 6 months of Search Console clicks. Scheduled task cut to one run a day, one page. Nothing deleted, nothing
   redirected, toughtongueai.com untouched. Re-check around 10 Mar 2027 and after the next core update.
+- 24 Dec, 23:20 (ATS checker): spelling check added without AI: a fixed list of 233 common resume misspellings
+  (data/atsFileCheck/misspellings.ts), so names, tools and British spellings are never flagged. 6 of the Impact
+  points. 23 regression checks pass. Goal unchanged: 1,000 clicks a day (Rahul, 24 Dec).

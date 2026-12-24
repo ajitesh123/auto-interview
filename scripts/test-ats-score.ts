@@ -214,5 +214,21 @@ ok(
   ] as never)
 )
 
+// spelling
+const withTypos = contentChecks(
+  mk(pmText + ' Improved teh managment proccess and recieved an award for the team this year.')
+)
+const noTypos = contentChecks(
+  mk(
+    pmText +
+      ' Organised a Kubernetes programme at Razorpay with Rahul Umare and optimised colour modelling.'
+  )
+)
+ok('common misspellings are caught', withTypos.find((c) => c.id === 'spelling')?.status === 'fail')
+ok(
+  'names, tools and British spellings are not flagged',
+  noTypos.find((c) => c.id === 'spelling')?.status === 'pass'
+)
+
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed')
 process.exit(failed ? 1 : 0)

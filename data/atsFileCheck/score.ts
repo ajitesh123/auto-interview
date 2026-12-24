@@ -5,6 +5,7 @@
  * candidates a score, and the UI says so.
  */
 import type { Check, Status } from './checks'
+import { findMisspellings } from './misspellings'
 import type { Extracted } from './extract'
 
 // A line "starts with an action" when its first word is a verb: past tense (-ed), a common
@@ -187,6 +188,19 @@ export function contentChecks(ex: Extracted): Check[] {
       : `${long} line${long === 1 ? ' runs' : 's run'} past 38 words.`,
     'Split long lines in two, or cut the setup and keep the result.'
   )
+  const typos = findMisspellings(text)
+  add(
+    'spelling',
+    'No common spelling mistakes',
+    1 - typos.length * 0.34,
+    typos.length === 0
+      ? 'None of the 233 most common resume misspellings appear.'
+      : `Found: ${typos
+          .slice(0, 6)
+          .map((t) => `${t.wrong} (should be ${t.right})`)
+          .join(', ')}.`,
+    'Fix these, then read the whole resume aloud once: this check knows only the most common mistakes.'
+  )
   return c
 }
 
@@ -216,6 +230,7 @@ const POINTS: Record<string, number> = {
   dates: 6,
   long: 5,
   repeat: 4,
+  spelling: 6,
   link: 3,
 }
 /** A failed file check also scales the whole score: good lines help less if software cannot read them. */
