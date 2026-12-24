@@ -417,7 +417,8 @@ function createLBSEducationSection(education: ResumeData['education']) {
         new Paragraph({
           children: [
             new TextRun({
-              text: `\t${edu.degree || ''} in ${edu.major || ''}`,
+              // no dangling "in" when the specialisation is left empty
+              text: `\t${[edu.degree, edu.major].filter(Boolean).join(' in ')}`,
               bold: true,
               size: 20, // 10pt
               color: '000000',
