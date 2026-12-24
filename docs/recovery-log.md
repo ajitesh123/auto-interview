@@ -161,3 +161,20 @@ Summary for Rahul:
   customer-success-manager, strategy-and-operations, founders-office): 28 cases in all, 286 arithmetic checks pass.
   ATS checker: 34 target roles (10 as chips, the rest in a list), "N of 13 file checks passed", "Copy my fixes".
   /cover-letter rebuilt in Lesson Cards: builder first, new "Spot the weak line" game, all samples, sources and FAQ kept.
+- 25 Dec, 04:10 (testing as a user, plus parallel restyles; all existing addresses):
+  - FIXED a crash I had shipped at 02:05: the download step threw for any resume without a link (score card).
+    Live about 2 hours. The score now fails safe and has a regression test. A build failure from the test script
+    (top-level await) delayed the fix by one deploy.
+  - FIXED an old bug: the Skills step never saved what was typed (nothing called its save). Now saved when focus
+    leaves a field or the step.
+  - Resume builder restyled to Lesson Cards: "Step 3 of 7" with progress, required/optional in words, bullets as
+    wrapping boxes, preview toggle on phones, templates shown as Classic / Business school / Compact.
+  - 14 tool pages restyled to Lesson Cards with the tool first: STAR, tell me about yourself, why hire you,
+    guesstimates, prep plan, referral message, behavioural questions, salary calculator, salary negotiation,
+    gratuity, notice period, offer comparison, LinkedIn headline checker, resume keyword checker, ATS checker shell.
+    No calculation, rule, source or FAQ text changed. Shared closing band (MockInterviewCTA) moved to the theme.
+  - /free-resources: six-step "job-ready path" with ticks saved on the device; role guides with case counts.
+  - Checked live: 21 pages load with no crash and no sideways overflow.
+    FOR RAHUL: template preview images in public/static/images still show "Harvard University" / "Stanford" inside the
+    picture (rule: no affiliation claims): need neutral images. Salary calculator prints "saves ₹0" when both tax
+    regimes are equal. Start year after end year is accepted in the builder.

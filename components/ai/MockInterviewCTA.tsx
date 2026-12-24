@@ -62,10 +62,10 @@ export default function MockInterviewCTA({
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">
         <div className="grid grid-cols-1 overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border md:grid-cols-[1.05fr_1fr]">
           <div className="p-6 md:p-10">
-            <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+            <div className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
               Free to start · runs in your browser · by Tough Tongue AI
             </div>
-            <h2 id="mi-cta-title" className="mt-3 font-serif text-h1 font-medium text-fg">
+            <h2 id="mi-cta-title" className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg">
               {title}
             </h2>
             <p className="mt-3 max-w-[48ch] text-body-lg text-fg-2">{text}</p>
@@ -96,12 +96,12 @@ export default function MockInterviewCTA({
                 </span>
                 Mock interview in progress
               </span>
-              <span className="font-mono tabular-nums text-fg-3">{clock}</span>
+              <span className="tabular-nums text-fg-3">{clock}</span>
             </div>
 
             <div className="rounded-xl border border-border bg-surface p-5 shadow-e1">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-signal font-mono text-caption font-semibold text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-signal text-caption font-semibold text-white">
                   AI
                 </span>
                 <div>
@@ -113,7 +113,7 @@ export default function MockInterviewCTA({
               </div>
               <p
                 key={i}
-                className="cta-q mt-4 min-h-[3.5rem] font-serif text-h3 font-medium leading-snug text-fg"
+                className="cta-q mt-4 min-h-[3.5rem] text-h3 font-bold leading-snug text-fg"
               >
                 “{qs[i]}”
               </p>
@@ -144,7 +144,7 @@ export default function MockInterviewCTA({
             {/* What comes back after the answer (shown at md+ where the panel has room) */}
             <div className="hidden rounded-xl border border-border bg-surface p-5 shadow-e1 md:block">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+                <span className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
                   What you get back
                 </span>
                 <span className="text-caption text-fg-3">example</span>

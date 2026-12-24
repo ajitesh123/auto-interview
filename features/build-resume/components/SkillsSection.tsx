@@ -44,8 +44,31 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
     interests: data?.interests?.some((skill) => skill.trim() !== '') || false,
   })
 
+  // What we last sent up, so the sync below does not reset the inputs with our own data.
+  const lastSentRef = useRef<string>('')
+
+  /**
+   * Send what was typed to the resume (25 Dec 2026). Before this, nothing called saveData(), so
+   * skills never reached the preview, the saved resume or the Word file. Runs when focus leaves a
+   * field and when the step is left, not on every key, so typing never loses focus.
+   */
+  const commit = useCallback(() => {
+    const copy: SkillsData = {
+      technical: [...(skillsDataRef.current.technical ?? [])],
+      languages: [...(skillsDataRef.current.languages ?? [])],
+      interests: [...(skillsDataRef.current.interests ?? [])],
+    }
+    const json = JSON.stringify(copy)
+    if (json === lastSentRef.current) return
+    lastSentRef.current = json
+    onChangeRef.current(copy)
+  }, [])
+
+  useEffect(() => () => commit(), [commit])
+
   // Sync with external data changes
   useEffect(() => {
+    if (data && JSON.stringify(data) === lastSentRef.current) return
     if (data) {
       skillsDataRef.current = data
       setEnabledFields({
@@ -235,7 +258,7 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" onBlur={commit}>
       <SectionHeader
         title="Skills and interests"
         hint="Tick a group to add it. Put related skills on one line with commas between them."
