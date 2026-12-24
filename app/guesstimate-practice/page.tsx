@@ -3,7 +3,6 @@ import VideoShelf from '@/components/videos/VideoShelf'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import GuesstimatePractice from '@/components/guesstimate/GuesstimatePractice'
 import { BarList, Figure, Flow, Insight, PullQuote } from '@/components/viz'
@@ -39,7 +38,9 @@ export const metadata: Metadata = {
 }
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
+const chip =
+  'inline-flex min-h-8 items-center rounded-full bg-surface px-3 text-caption font-semibold text-fg-2 ring-1 ring-border'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -158,28 +159,36 @@ function Section({
   meta,
   title,
   intro,
+  lead,
   children,
 }: {
   id: string
   meta: string
   title: string
   intro?: ReactNode
+  /** The tool section: sits right under the hero, so its heading stays small. */
+  lead?: boolean
   children: ReactNode
 }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-t`}
-      className="scroll-mt-32 border-t border-border py-14 md:py-20"
+      className={`scroll-mt-28 ${lead ? 'pb-10 pt-6 md:pb-14' : 'py-10 md:py-14'}`}
     >
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <p className={`${kicker} text-signal`}>{meta}</p>
+        <h2
+          id={`${id}-t`}
+          className={`mt-2 font-bold tracking-[-0.02em] text-fg ${lead ? 'text-h3' : 'text-h2'}`}
+        >
           {title}
         </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
+        {intro && (
+          <p className={`mt-2 text-fg-2 ${lead ? 'text-small' : 'text-body-lg'}`}>{intro}</p>
+        )}
       </header>
-      <div className="mt-8 space-y-8">{children}</div>
+      <div className={`${lead ? 'mt-5' : 'mt-6'} space-y-6`}>{children}</div>
     </section>
   )
 }
@@ -250,8 +259,8 @@ export default function GuesstimatePracticePage() {
           />
         ))}
 
-        {/* ---------- Hero ---------- */}
-        <div className={`${container} pb-10 pt-8 md:pb-14 md:pt-12`}>
+        {/* ---------- Hero: short, the tool comes right after ---------- */}
+        <div className={`${container} pt-8 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
             <Link href="/" className="hover:text-fg">
               Home
@@ -259,32 +268,67 @@ export default function GuesstimatePracticePage() {
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">Guesstimate practice</span>
           </nav>
+          <header className="mt-6 max-w-3xl">
+            <p className={`${kicker} text-signal`}>Free tool · Updated 2 Dec 2026</p>
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              Guesstimate questions with answers you can check
+            </h1>
+            <p className="mt-3 max-w-2xl text-body-lg text-fg-2">
+              Pick a question, change each assumption and check your number against the real one.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {[`${PROMPTS.length} questions`, 'No login', 'Saved on this device'].map((c) => (
+                <li key={c} className={chip}>
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </header>
+        </div>
 
-          <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
-                Free tool · {PROMPTS.length} questions · No login · Updated 2 Dec 2026
-              </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                Guesstimate questions with answers you can check
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Pick a question, change each assumption and check your number against the real one.
+        <div className={container}>
+          <Section
+            lead
+            id="practice"
+            meta={`The tool · ${PROMPTS.length} questions · about 3 minutes each`}
+            title="Build your estimate, then check it"
+            intro="Facts load filled; the guesses are yours. Type the number you would say in the room and the working updates as you type. Then check it against the published figure."
+          >
+            <GuesstimatePractice />
+            <div className="lc-rules-wrap mt-8">
+              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <p className="mt-3 max-w-prose text-body text-fg-2">
+                A guesstimate is a number you build from assumptions you say out loud: people ×
+                share × how often, divided by what one unit can serve. Pick a question, change each
+                assumption, watch the maths, then check your number against the one RBI, IDC or the
+                government published.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#practice"
-                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-                >
-                  Start practising
-                </a>
-                <MockInterviewButton caption={false} label="Practise a case out loud" />
-              </div>
+              <ul className="lc-rules mt-3">
+                <li>
+                  <strong className="font-semibold">The method:</strong> clarify the scope, write
+                  the formula, state round assumptions, do the maths out loud, then sanity-check
+                  from a second angle.
+                </li>
+                <li>
+                  <strong className="font-semibold">What is scored:</strong> structure and
+                  reasoning, not the exact number. Bain says it is “not looking for a single right
+                  answer”.
+                </li>
+                <li>
+                  <strong className="font-semibold">What is different here:</strong> each question
+                  has a published answer (RBI, IDC, PIB, BLS, company results), and after you check,
+                  the tool shows the value each assumption would need to match it, and which are
+                  plausible.
+                </li>
+              </ul>
             </div>
+          </Section>
 
+          {/* ---------- After the tool: how it works + jump list ---------- */}
+          <div className="grid gap-5 pb-4 lg:grid-cols-12">
             <aside
               aria-label="Worked example"
-              className="hidden rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5 lg:block"
+              className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-8 lg:col-span-7"
             >
               <div className={`${kicker} text-fg-3`}>Worked example · {ATM.q}</div>
               <ol className="mt-4 space-y-1.5 text-small text-fg-2">
@@ -322,60 +366,25 @@ export default function GuesstimatePracticePage() {
                 and after you check it shows which ones could plausibly explain the gap.
               </p>
             </aside>
-          </header>
-        </div>
-
-        {/* ---------- In-page nav ---------- */}
-        <nav aria-label="On this page" className="sticky top-16 z-40 border-y border-border bg-bg">
-          <div className={`${container} flex gap-1 overflow-x-auto py-2`}>
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="inline-flex h-9 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        <div className={container}>
-          <Section
-            id="practice"
-            meta={`The tool · ${PROMPTS.length} questions · about 3 minutes each`}
-            title="Build your estimate, then check it"
-            intro="Facts load filled; the guesses are yours. Type the number you would say in the room and the working updates as you type. Then check it against the published figure."
-          >
-            <GuesstimatePractice />
-            <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
-              <p className="mt-3 max-w-prose text-body text-fg-2">
-                A guesstimate is a number you build from assumptions you say out loud: people ×
-                share × how often, divided by what one unit can serve. Pick a question, change each
-                assumption, watch the maths, then check your number against the one RBI, IDC or the
-                government published.
-              </p>
-              <ul className="lc-rules mt-3">
-                <li>
-                  <strong className="font-semibold">The method:</strong> clarify the scope, write
-                  the formula, state round assumptions, do the maths out loud, then sanity-check
-                  from a second angle.
-                </li>
-                <li>
-                  <strong className="font-semibold">What is scored:</strong> structure and
-                  reasoning, not the exact number. Bain says it is “not looking for a single right
-                  answer”.
-                </li>
-                <li>
-                  <strong className="font-semibold">What is different here:</strong> each question
-                  has a published answer (RBI, IDC, PIB, BLS, company results), and after you check,
-                  the tool shows the value each assumption would need to match it, and which are
-                  plausible.
-                </li>
+            <nav
+              aria-label="On this page"
+              className="min-w-0 rounded-3xl bg-sun-soft p-5 sm:p-8 lg:col-span-5"
+            >
+              <p className={`${kicker} text-sun-ink`}>On this page</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {SECTIONS.map((x) => (
+                  <li key={x.id}>
+                    <a
+                      href={`#${x.id}`}
+                      className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-border-strong transition-colors duration-fast hover:bg-muted"
+                    >
+                      {x.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
-            </div>
-          </Section>
+            </nav>
+          </div>
 
           <Section
             id="method"
@@ -480,7 +489,7 @@ export default function GuesstimatePracticePage() {
             intro="Use them after you have tried the question, not before. Where we could not open the publisher’s own page, the source is a news report quoting it, and we say so."
           >
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
               role="region"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
@@ -549,7 +558,7 @@ export default function GuesstimatePracticePage() {
             title="Guesstimates candidates say they were asked"
             intro="From interview reviews on Glassdoor, newest first. Practise them with the same steps; most have no published answer, so the sanity check is your second method."
           >
-            <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
+            <ul className="divide-y divide-border rounded-3xl bg-surface ring-1 ring-border">
               {REPORTED.map((r) => (
                 <li key={r.q} className="px-5 py-4">
                   <p className="text-body font-medium text-fg">{r.q}</p>
@@ -579,10 +588,10 @@ export default function GuesstimatePracticePage() {
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="rounded-3xl bg-surface px-5 py-4 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
                   <span className={`block ${kicker} text-fg-3`}>Role guide · {k}</span>
-                  <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                 </Link>
               ))}
             </div>
@@ -594,7 +603,7 @@ export default function GuesstimatePracticePage() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg [&::-webkit-details-marker]:hidden">
                     <h3 className="text-body font-medium">{f.q}</h3>
@@ -618,10 +627,10 @@ export default function GuesstimatePracticePage() {
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="rounded-3xl bg-surface px-5 py-4 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
                   <span className={`block ${kicker} text-fg-3`}>Up next · {k}</span>
-                  <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                 </Link>
               ))}
             </div>

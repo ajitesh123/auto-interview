@@ -29,13 +29,13 @@ import {
 } from '@/data/referralMessage/engine'
 
 const KEY = 'aia.referralBuilder.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 w-full min-w-0 rounded-lg border border-border-input bg-surface px-3 text-small text-fg placeholder:text-fg-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 w-full min-w-0 rounded-2xl bg-bg px-4 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
 const btn1 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-fg/85 disabled:opacity-50'
 
 const STATUS: Record<Status, { label: string; cls: string; icon: string }> = {
   pass: { label: 'Pass', cls: 'bg-success-soft text-success-strong', icon: 'M3.5 8.5l3 3 6-7' },
@@ -111,7 +111,7 @@ export function Checks({ text, channel }: { text: string; channel: Channel }) {
           {res.passed} of {res.checks.length} pass
         </div>
       </div>
-      <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-surface">
+      <ul className="mt-3 divide-y divide-border rounded-3xl bg-surface ring-1 ring-border">
         {res.checks.map((c) => (
           <li key={c.id} className="flex items-start gap-3 px-4 py-3">
             <Badge s={c.status} />
@@ -316,7 +316,7 @@ export default function ReferralBuilder() {
       {/* ---------- Inputs ---------- */}
       <form
         id="ref-form"
-        className="min-w-0 scroll-mt-32 space-y-6 lg:col-span-5"
+        className="min-w-0 scroll-mt-28 space-y-6 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-6 lg:col-span-5"
         onSubmit={(e) => e.preventDefault()}
         aria-label="Your details"
       >
@@ -328,7 +328,7 @@ export default function ReferralBuilder() {
                 key={s.id}
                 type="button"
                 onClick={() => loadSample(i)}
-                className="inline-flex min-h-9 items-center rounded-full bg-muted px-3 py-1.5 text-left text-caption font-medium text-fg-2 transition-colors duration-fast hover:bg-signal-tint hover:text-signal-ink"
+                className="inline-flex min-h-11 items-center rounded-full bg-sun-soft px-4 py-1.5 text-left text-small font-semibold text-fg transition-colors duration-fast hover:bg-sun"
               >
                 {s.label}
               </button>
@@ -336,7 +336,7 @@ export default function ReferralBuilder() {
             <button
               type="button"
               onClick={clear}
-              className="inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-caption font-medium text-fg-2 underline decoration-border-strong underline-offset-2 hover:text-fg"
+              className="inline-flex min-h-11 items-center rounded-full px-3 py-1.5 text-caption font-medium text-fg-2 underline decoration-border-strong underline-offset-2 hover:text-fg"
             >
               Clear
             </button>
@@ -349,10 +349,10 @@ export default function ReferralBuilder() {
             {RELS.map((r) => (
               <label
                 key={r.id}
-                className={`cursor-pointer rounded-xl border px-3 py-2.5 transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+                className={`min-w-0 cursor-pointer rounded-2xl px-3 py-2.5 transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
                   inputs.rel === r.id
-                    ? 'border-signal bg-signal-tint'
-                    : 'border-border bg-surface hover:border-border-strong'
+                    ? 'bg-signal-tint ring-2 ring-signal'
+                    : 'bg-bg ring-1 ring-border hover:ring-border-strong'
                 }`}
               >
                 <input
@@ -372,7 +372,7 @@ export default function ReferralBuilder() {
 
         <fieldset className="min-w-0">
           <legend className="text-small font-medium text-fg">What do you ask for first?</legend>
-          <div className="mt-2 inline-flex rounded-full bg-muted p-1">
+          <div className="mt-2 inline-flex max-w-full flex-wrap rounded-3xl bg-muted p-1">
             {(
               [
                 ['direct', 'The referral'],
@@ -381,8 +381,8 @@ export default function ReferralBuilder() {
             ).map(([id, label]) => (
               <label
                 key={id}
-                className={`cursor-pointer rounded-full px-4 py-2 text-small font-medium transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
-                  inputs.ask === id ? 'bg-surface text-fg shadow-e1' : 'text-fg-2 hover:text-fg'
+                className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-small font-semibold transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+                  inputs.ask === id ? 'bg-fg text-white' : 'text-fg-2 hover:text-fg'
                 }`}
               >
                 <input
@@ -406,7 +406,7 @@ export default function ReferralBuilder() {
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Their first name">
             <input
-              className={`${field} h-11`}
+              className={`${field} h-12`}
               value={inputs.theirName}
               onChange={(e) => set('theirName', e.target.value)}
               placeholder="Arjun"
@@ -415,7 +415,7 @@ export default function ReferralBuilder() {
           </Field>
           <Field label="Company">
             <input
-              className={`${field} h-11`}
+              className={`${field} h-12`}
               value={inputs.company}
               onChange={(e) => set('company', e.target.value)}
               placeholder="Company name"
@@ -424,7 +424,7 @@ export default function ReferralBuilder() {
           </Field>
           <Field label="Role title, as posted">
             <input
-              className={`${field} h-11`}
+              className={`${field} h-12`}
               value={inputs.role}
               onChange={(e) => set('role', e.target.value)}
               placeholder="Data Analyst II"
@@ -433,7 +433,7 @@ export default function ReferralBuilder() {
           </Field>
           <Field label="Job ID" hint="At the end of the posting">
             <input
-              className={`${field} h-11`}
+              className={`${field} h-12`}
               value={inputs.jobId}
               onChange={(e) => set('jobId', e.target.value)}
               placeholder="JR-48213"
@@ -443,7 +443,7 @@ export default function ReferralBuilder() {
         </div>
         <Field label="Job link">
           <input
-            className={`${field} h-11`}
+            className={`${field} h-12`}
             type="url"
             inputMode="url"
             value={inputs.jobUrl}
@@ -454,7 +454,7 @@ export default function ReferralBuilder() {
         </Field>
         <Field label="What you share with them" hint="College, old team, a post of theirs you read">
           <input
-            className={`${field} h-11`}
+            className={`${field} h-12`}
             value={inputs.hook}
             onChange={(e) => set('hook', e.target.value)}
             placeholder="we both studied at NIT Trichy"
@@ -466,7 +466,7 @@ export default function ReferralBuilder() {
           hint={`Start with "I". One result with a number. ${words(inputs.fit)} words (aim for 15–30).`}
         >
           <textarea
-            className={`${field} min-h-[88px] py-2.5`}
+            className={`${field} min-h-[88px] py-3`}
             value={inputs.fit}
             onChange={(e) => set('fit', e.target.value)}
             placeholder="I've spent 3 years as an analyst and cut a weekly report from 6 hours to 40 minutes with SQL"
@@ -475,7 +475,7 @@ export default function ReferralBuilder() {
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Your name">
             <input
-              className={`${field} h-11`}
+              className={`${field} h-12`}
               value={inputs.myName}
               onChange={(e) => set('myName', e.target.value)}
               placeholder="Priya Nair"
@@ -484,7 +484,7 @@ export default function ReferralBuilder() {
           </Field>
           <Field label="Resume link" hint="View-only Drive or Dropbox link">
             <input
-              className={`${field} h-11`}
+              className={`${field} h-12`}
               type="url"
               inputMode="url"
               value={inputs.resumeUrl}
@@ -494,7 +494,7 @@ export default function ReferralBuilder() {
             />
           </Field>
         </div>
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface p-3">
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl bg-bg p-3 ring-1 ring-border">
           <input
             type="checkbox"
             checked={inputs.connected}
@@ -510,7 +510,7 @@ export default function ReferralBuilder() {
             </span>
           </span>
         </label>
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface p-3">
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl bg-bg p-3 ring-1 ring-border">
           <input
             type="checkbox"
             checked={inputs.applied}
@@ -531,11 +531,11 @@ export default function ReferralBuilder() {
       <div className="order-first min-w-0 space-y-6 lg:order-none lg:col-span-7">
         <a
           href="#ref-form"
-          className="inline-flex text-small font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 lg:hidden"
+          className="inline-flex min-h-11 items-center text-small font-semibold text-signal-strong underline decoration-signal/30 underline-offset-2 lg:hidden"
         >
           A sample is loaded. Put in your details ↓
         </a>
-        <div className="rounded-2xl border border-border bg-surface shadow-e1">
+        <div className="rounded-3xl bg-surface shadow-lift ring-1 ring-border">
           <div
             role="tablist"
             aria-label="Messages"
@@ -552,7 +552,7 @@ export default function ReferralBuilder() {
                 tabIndex={tab === t.id ? 0 : -1}
                 onKeyDown={onTabKey}
                 onClick={() => setTab(t.id)}
-                className={`flex shrink-0 flex-col items-start rounded-lg px-3 py-2 text-left transition-colors duration-fast ${
+                className={`flex min-h-11 shrink-0 flex-col items-start justify-center rounded-2xl px-3 py-2 text-left transition-colors duration-fast ${
                   tab === t.id ? 'bg-signal-tint' : 'hover:bg-muted'
                 }`}
               >
@@ -581,7 +581,7 @@ export default function ReferralBuilder() {
                     ? 'You are already connected, so skip this and send the LinkedIn message.'
                     : 'Send with your connection request. A free account gets only a few personalised notes, so use them on the people most likely to help.'}
                 </p>
-                <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted p-4 font-sans text-body text-fg">
+                <pre className="mt-3 whitespace-pre-wrap break-words rounded-2xl bg-bg p-4 font-sans text-body text-fg ring-1 ring-border">
                   {out.note}
                 </pre>
                 <NoteMeter n={chars(out.note)} />
@@ -595,16 +595,16 @@ export default function ReferralBuilder() {
                     : `Once ${nameOf} ${nameOf === 'they' ? 'accept' : 'accepts'}, send this.`}{' '}
                   {inputs.ask === 'direct' && 'The copy button includes the form summary under it.'}
                 </p>
-                <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted p-4 font-sans text-body text-fg">
+                <pre className="mt-3 whitespace-pre-wrap break-words rounded-2xl bg-bg p-4 font-sans text-body text-fg ring-1 ring-border">
                   {out.dm}
                 </pre>
                 {inputs.ask === 'direct' && (
-                  <div className="mt-3 rounded-xl border border-dashed border-border-strong p-4">
+                  <div className="mt-3 rounded-3xl border border-dashed border-border-strong p-4">
                     <div className={`${kicker} text-fg-3`}>For the referral form</div>
                     <p className="mt-1.5 break-words text-small text-fg">{out.blurb}</p>
                     <button
                       type="button"
-                      className={`${btn2} mt-3 h-9 text-caption`}
+                      className={`${btn2} mt-3`}
                       onClick={() => copy(out.blurb, 'Form summary')}
                     >
                       Copy summary
@@ -619,7 +619,7 @@ export default function ReferralBuilder() {
                 <p className="text-small text-fg-2">
                   Only for people who already have your number. Shorter than LinkedIn, same facts.
                 </p>
-                <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted p-4 font-sans text-body text-fg">
+                <pre className="mt-3 whitespace-pre-wrap break-words rounded-2xl bg-bg p-4 font-sans text-body text-fg ring-1 ring-border">
                   {out.wa}
                 </pre>
                 <p className="mt-2 text-caption tabular-nums text-fg-3">{words(out.wa)} words</p>
@@ -627,11 +627,11 @@ export default function ReferralBuilder() {
             )}
             {tab === 'email' && (
               <>
-                <div className="rounded-xl border border-border px-4 py-2.5 text-small">
+                <div className="rounded-2xl px-4 py-2.5 text-small ring-1 ring-border">
                   <span className="text-fg-3">Subject: </span>
                   <span className="break-words font-medium text-fg">{out.subject}</span>
                 </div>
-                <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted p-4 font-sans text-body text-fg">
+                <pre className="mt-3 whitespace-pre-wrap break-words rounded-2xl bg-bg p-4 font-sans text-body text-fg ring-1 ring-border">
                   {out.emailFull}
                 </pre>
                 <p className="mt-2 text-caption tabular-nums text-fg-3">
@@ -645,20 +645,20 @@ export default function ReferralBuilder() {
                   No reply after {FOLLOW_UP_WORKING_DAYS} working days? Send one nudge in the same
                   thread. Still nothing a week later: thank them and ask someone else.
                 </p>
-                <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted p-4 font-sans text-body text-fg">
+                <pre className="mt-3 whitespace-pre-wrap break-words rounded-2xl bg-bg p-4 font-sans text-body text-fg ring-1 ring-border">
                   {out.follow}
                 </pre>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                   <div className={`${kicker} text-fg-3`}>When they refer you</div>
                   <button
                     type="button"
-                    className={`${btn2} h-9 text-caption`}
+                    className={`${btn2}`}
                     onClick={() => copy(out.thanks, 'Thank-you note')}
                   >
                     Copy thank-you
                   </button>
                 </div>
-                <pre className="mt-2 whitespace-pre-wrap break-words rounded-xl bg-muted p-4 font-sans text-small text-fg">
+                <pre className="mt-2 whitespace-pre-wrap break-words rounded-2xl bg-bg p-4 font-sans text-small text-fg ring-1 ring-border">
                   {out.thanks}
                 </pre>
               </>
@@ -689,27 +689,25 @@ export default function ReferralBuilder() {
 
       {/* ---------- Tracker ---------- */}
       <div className="min-w-0 lg:col-span-12" id="tracker">
-        <div className="rounded-2xl border border-border bg-surface p-4 md:p-6">
+        <div className="rounded-3xl bg-surface p-4 ring-1 ring-border md:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <div className={`${kicker} text-fg-3`}>
                 Your referral tracker · saved on this device
               </div>
-              <h3 className="mt-1 text-h4 font-semibold text-fg">
-                Who you asked, and when to nudge
-              </h3>
+              <h3 className="mt-1 text-h4 font-bold text-fg">Who you asked, and when to nudge</h3>
             </div>
             <span className="text-small tabular-nums text-fg-2">
               {asked.length} asked · {asked.filter((a) => a.status === 'referred').length} referred
             </span>
           </div>
           {asked.length === 0 ? (
-            <p className="mt-4 rounded-xl border border-dashed border-border-strong p-6 text-center text-small text-fg-2">
+            <p className="mt-4 rounded-3xl border border-dashed border-border-strong p-6 text-center text-small text-fg-2">
               Nobody yet. After you send a message, press &ldquo;I sent it&rdquo; and the follow-up
               date shows here.
             </p>
           ) : (
-            <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
+            <ul className="mt-4 divide-y divide-border rounded-2xl ring-1 ring-border">
               {asked.map((a) => {
                 const due = dueFor(a)
                 const overdue = a.status === 'waiting' && now && due <= now
@@ -739,7 +737,7 @@ export default function ReferralBuilder() {
                     <span className="flex items-center gap-2">
                       <select
                         aria-label={`Status for ${a.name}`}
-                        className={`${field} mt-0 h-9 w-auto`}
+                        className={`${field} mt-0 h-11 w-auto`}
                         value={a.status}
                         onChange={(e) =>
                           setAsked((all) =>
@@ -758,7 +756,7 @@ export default function ReferralBuilder() {
                       <button
                         type="button"
                         aria-label={`Remove ${a.name}`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-fg-3 hover:bg-muted hover:text-fg"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-body text-fg-3 hover:bg-muted hover:text-fg"
                         onClick={() => setAsked((all) => all.filter((x) => x.id !== a.id))}
                       >
                         ×
@@ -774,12 +772,13 @@ export default function ReferralBuilder() {
 
       {/* ---------- Check your own ---------- */}
       <div className="min-w-0 lg:col-span-12" id="check-own">
-        <div className="grid gap-6 rounded-2xl border border-border bg-surface p-4 md:p-6 lg:grid-cols-2">
+        <div className="grid gap-6 rounded-3xl bg-surface p-4 ring-1 ring-border md:p-6 lg:grid-cols-2">
           <div className="min-w-0">
             <div className={`${kicker} text-fg-3`}>Already wrote one?</div>
-            <h3 className="mt-1 text-h4 font-semibold text-fg">Paste it and run the same checks</h3>
+            <h3 className="mt-1 text-h4 font-bold text-fg">Paste it and run the same checks</h3>
             <div
-              className="mt-3 inline-flex rounded-full bg-muted p-1"
+              className="mt-3 inline-flex max-w-full flex-wrap rounded-3xl bg-muted p-1"
+              role="radiogroup"
               aria-label="Where you will send it"
             >
               {(
@@ -791,8 +790,8 @@ export default function ReferralBuilder() {
               ).map(([id, label]) => (
                 <label
                   key={id}
-                  className={`cursor-pointer rounded-full px-3 py-1.5 text-caption font-medium transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
-                    ownCh === id ? 'bg-surface text-fg shadow-e1' : 'text-fg-2 hover:text-fg'
+                  className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-3 text-center text-caption font-semibold transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+                    ownCh === id ? 'bg-fg text-white' : 'text-fg-2 hover:text-fg'
                   }`}
                 >
                   <input
@@ -809,7 +808,7 @@ export default function ReferralBuilder() {
             </div>
             <textarea
               aria-label="Your message"
-              className={`${field} mt-3 min-h-[180px] py-2.5`}
+              className={`${field} mt-3 min-h-[180px] py-3`}
               value={own}
               onChange={(e) => setOwn(e.target.value)}
               placeholder="Paste your referral message here"
@@ -822,7 +821,7 @@ export default function ReferralBuilder() {
             {own.trim() ? (
               <Checks text={own} channel={ownCh} />
             ) : (
-              <p className="rounded-xl border border-dashed border-border-strong p-6 text-center text-small text-fg-2">
+              <p className="rounded-3xl border border-dashed border-border-strong p-6 text-center text-small text-fg-2">
                 Your checks appear here as you paste. Nothing leaves this browser.
               </p>
             )}

@@ -25,7 +25,7 @@ export default function SplitBar({
   return (
     <div>
       <div
-        className="flex h-8 w-full gap-[2px] overflow-hidden rounded-md bg-muted"
+        className="flex h-8 w-full gap-[2px] overflow-hidden rounded-lg bg-muted"
         role="img"
         aria-label={
           total ? PARTS.map((p) => `${p.name} ${share(p.key)}%`).join(', ') : 'No words yet'

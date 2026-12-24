@@ -10,16 +10,59 @@ import {
 } from '@/data/interviewQuestionsData'
 import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
-import {
-  Crumbs,
-  Faq,
-  SectionHead,
-  btnSecondary,
-  container,
-  kicker,
-  link,
-  toolFor,
-} from '@/components/interviewQuestions/ui'
+import { Crumbs, container, link, toolFor } from '@/components/interviewQuestions/ui'
+
+// Lesson Cards versions of the shared pieces, local to this page (the shared file serves other pages).
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
+const btnSecondary =
+  'inline-flex min-h-12 items-center rounded-full bg-surface px-6 text-small font-semibold text-fg ring-1 ring-border-strong transition-colors duration-fast hover:bg-muted'
+
+function SectionHead({
+  id,
+  k,
+  title,
+  sub,
+}: {
+  id?: string
+  k: string
+  title: string
+  sub?: string
+}) {
+  return (
+    <header className="max-w-2xl">
+      <p className={`${kicker} text-signal`}>{k}</p>
+      <h2 id={id} className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
+        {title}
+      </h2>
+      {sub && <p className="mt-2 text-body text-fg-2">{sub}</p>}
+    </header>
+  )
+}
+
+function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
+  return (
+    <div className="space-y-3">
+      {faqs.map((f, i) => (
+        <details
+          key={f.q}
+          open={i === 0}
+          className="group rounded-3xl bg-surface p-5 ring-1 ring-border"
+        >
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-fg [&::-webkit-details-marker]:hidden">
+            <h3 className="min-w-0 text-body font-semibold">{f.q}</h3>
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-fg-3 transition-transform duration-base group-open:rotate-180"
+            >
+              ▾
+            </span>
+          </summary>
+          <p className="mt-2 max-w-prose text-body text-fg-2">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  )
+}
 
 interface PageProps {
   params: Promise<{
@@ -267,7 +310,7 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
       />
 
       <div className="bg-bg text-fg">
-        <div className={`${container} pb-10 pt-8 md:pt-12`}>
+        <div className={`${container} pb-6 pt-8 md:pt-12`}>
           <Crumbs
             items={[
               { label: 'Home', href: '/' },
@@ -275,15 +318,21 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
               { label: qData.questionText },
             ]}
           />
-          <header className="mt-8 max-w-3xl">
-            <div className={`${kicker} text-signal-strong`}>
+          <header className="mt-6 max-w-3xl">
+            <div className={`${kicker} text-signal`}>
               Behavioral question {qIndex + 1} of {allQuestions.length} · Updated 23 Nov 2026
             </div>
-            <h1 className="mt-4 font-serif text-h1 font-medium text-fg md:text-display">
+            <h1 className="mt-3 break-words text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
               How to answer &ldquo;{qData.questionText}&rdquo;
             </h1>
-            <p className="mt-5 max-w-[60ch] text-body-lg text-fg-2">{qData.metaDescription}</p>
-            <div className="lc-answer mt-6 rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-7">
+            <p className="mt-3 max-w-[60ch] text-body-lg text-fg-2">{qData.metaDescription}</p>
+            <div className="mt-5 flex flex-wrap items-start gap-3">
+              <MockInterviewButton label="Practise this question free" />
+              <Link href={tool.href} className={btnSecondary}>
+                {tool.title}
+              </Link>
+            </div>
+            <div className="lc-answer mt-6 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8">
               <div className={`${kicker} text-signal-ink`}>The short answer</div>
               <p className="speakable-direct-answer mt-2 text-body leading-relaxed text-fg">
                 {SHORT[qData.slug] ??
@@ -306,32 +355,26 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
                 </Link>
               </p>
             )}
-            <div className="mt-6 flex flex-wrap items-start gap-3">
-              <MockInterviewButton label="Practise this question free" />
-              <Link href={tool.href} className={btnSecondary}>
-                {tool.title}
-              </Link>
-            </div>
           </header>
         </div>
 
         {/* Strong vs weak (story questions only) */}
         {isStory && (
-          <section aria-labelledby="sw-title" className="border-t border-border py-14 md:py-20">
+          <section aria-labelledby="sw-title" className="py-10 md:py-14">
             <div className={container}>
               <SectionHead
                 id="sw-title"
                 k="Strong vs weak · coaching rules of thumb, not measured data"
                 title="What a strong answer does differently"
               />
-              <figure className="mt-8 max-w-3xl">
+              <figure className="mt-6 max-w-3xl">
                 <div
                   role="region"
                   // Scrollable table must be keyboard-focusable (WCAG 2.1.1)
                   // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
                   tabIndex={0}
                   aria-label="Strong vs weak answer comparison"
-                  className="overflow-x-auto rounded-xl border border-border bg-surface"
+                  className="overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <table className="w-full min-w-[560px] text-left text-small">
                     <thead className="bg-muted text-fg-2">
@@ -373,21 +416,21 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
         )}
 
         {/* Why they ask */}
-        <section aria-labelledby="why-title" className="border-t border-border py-14 md:py-20">
+        <section aria-labelledby="why-title" className="py-10 md:py-14">
           <div className={container}>
             <SectionHead
               id="why-title"
               k="Why they ask"
               title="What the interviewer is really testing"
             />
-            <p className="mt-5 max-w-prose text-body-lg leading-relaxed text-fg-2">
+            <p className="mt-6 max-w-3xl rounded-3xl bg-sun-soft p-5 text-body-lg leading-relaxed text-fg sm:p-8">
               {qData.psychologyInsight}
             </p>
           </div>
         </section>
 
         {/* Model answer */}
-        <section aria-labelledby="model-title" className="border-t border-border py-14 md:py-20">
+        <section aria-labelledby="model-title" className="py-10 md:py-14">
           <div className={container}>
             <SectionHead
               id="model-title"
@@ -395,17 +438,15 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
               title="A strong sample answer, and why it works"
               sub="Made-up example to show the shape. Swap in your own story and numbers."
             />
-            <blockquote className="mt-8 max-w-3xl rounded-xl border border-border bg-surface p-5 md:p-6">
-              <p className="font-serif text-body-lg leading-relaxed text-fg md:text-h4">
+            <blockquote className="mt-6 max-w-3xl rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8">
+              <p className="text-body-lg leading-relaxed text-fg">
                 {qData.goodSampleAnswer.script}
               </p>
             </blockquote>
             <ol className="mt-4 grid max-w-3xl gap-3 sm:grid-cols-3">
               {qData.goodSampleAnswer.breakdown.map((item) => (
-                <li key={item.step} className="rounded-xl border border-border bg-surface p-4">
-                  <div className="font-mono text-caption font-semibold text-signal-strong">
-                    {item.step}
-                  </div>
+                <li key={item.step} className="rounded-3xl bg-surface p-4 ring-1 ring-border">
+                  <div className={`${kicker} text-signal`}>{item.step}</div>
                   <p className="mt-2 text-small leading-relaxed text-fg-2">{item.content}</p>
                 </li>
               ))}
@@ -414,10 +455,10 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
         </section>
 
         {/* Weak answer */}
-        <section aria-labelledby="weak-title" className="border-t border-border py-14 md:py-20">
+        <section aria-labelledby="weak-title" className="py-10 md:py-14">
           <div className={container}>
             <SectionHead id="weak-title" k="Weak answer" title="The answer that loses points" />
-            <div className="mt-8 max-w-3xl rounded-xl bg-danger-soft p-5 ring-1 ring-inset ring-danger/15 md:p-6">
+            <div className="mt-6 max-w-3xl rounded-3xl bg-danger-soft p-5 ring-1 ring-inset ring-danger/15 sm:p-8">
               <div className={`${kicker} text-danger`}>Avoid saying</div>
               <p className="mt-2 text-body italic leading-relaxed text-fg">
                 {qData.badAnswerExample.script}
@@ -431,14 +472,14 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
         </section>
 
         {/* Tips + mistakes + tool */}
-        <section aria-labelledby="tips-title" className="border-t border-border py-14 md:py-20">
+        <section aria-labelledby="tips-title" className="py-10 md:py-14">
           <div className={container}>
             <h2 id="tips-title" className="sr-only">
               Tips and mistakes
             </h2>
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
-                <h3 className="text-h4 font-semibold text-fg">Do</h3>
+              <div className="rounded-3xl bg-leaf-soft p-5 sm:p-8">
+                <h3 className="text-h4 font-bold text-fg">Do</h3>
                 <ul className="mt-4 space-y-3 text-body text-fg-2">
                   {qData.proTips.map((tip) => (
                     <li key={tip} className="flex gap-3">
@@ -450,8 +491,8 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
-                <h3 className="text-h4 font-semibold text-fg">Avoid</h3>
+              <div className="rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-8">
+                <h3 className="text-h4 font-bold text-fg">Avoid</h3>
                 <ul className="mt-4 space-y-3 text-body text-fg-2">
                   {qData.commonMistakes.map((m) => (
                     <li key={m} className="flex gap-3">
@@ -466,13 +507,13 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
             </div>
             <Link
               href={tool.href}
-              className="group mt-4 flex flex-col gap-3 rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15 transition-shadow duration-fast hover:shadow-e2 sm:flex-row sm:items-center sm:justify-between md:p-6"
+              className="group mt-4 flex flex-col gap-3 rounded-3xl bg-sun-soft p-5 transition hover:-translate-y-0.5 hover:shadow-lift sm:flex-row sm:items-center sm:justify-between sm:p-8"
             >
               <span>
-                <span className={`${kicker} block text-signal-ink`}>
+                <span className={`${kicker} block text-sun-ink`}>
                   Free tool · no AI, no sign-up
                 </span>
-                <span className="mt-1 block text-h4 font-semibold text-fg">{tool.title}</span>
+                <span className="mt-1 block text-h4 font-bold text-fg">{tool.title}</span>
                 <span className="mt-1 block max-w-[60ch] text-small text-fg-2">{tool.body}</span>
               </span>
               <span className="shrink-0 font-semibold text-signal-strong">Open →</span>
@@ -481,9 +522,9 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
         </section>
 
         {/* Related */}
-        <section aria-labelledby="rel-title" className="border-t border-border py-14 md:py-20">
+        <section aria-labelledby="rel-title" className="py-10 md:py-14">
           <div className={container}>
-            <h2 id="rel-title" className="text-h2 font-semibold text-fg">
+            <h2 id="rel-title" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               Next questions to prepare
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -491,7 +532,7 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
                 <li key={item.slug}>
                   <Link
                     href={`/interview-questions/behavioral/${item.slug}`}
-                    className="group block h-full rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                    className="group block h-full rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                   >
                     <span className="block font-semibold text-fg group-hover:text-signal-strong">
                       &ldquo;{item.questionText}&rdquo;
@@ -513,10 +554,10 @@ export default async function BehavioralQuestionPage({ params }: PageProps) {
         </section>
 
         {/* FAQ */}
-        <section aria-labelledby="faq-title" className="border-t border-border py-14 md:py-20">
+        <section aria-labelledby="faq-title" className="py-10 md:py-14">
           <div className={container}>
             <div className="max-w-3xl">
-              <h2 id="faq-title" className="text-h2 font-semibold text-fg">
+              <h2 id="faq-title" className="text-h2 font-bold tracking-[-0.02em] text-fg">
                 Questions people ask
               </h2>
               <div className="mt-6">

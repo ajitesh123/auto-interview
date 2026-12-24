@@ -22,16 +22,17 @@ import {
 } from '@/data/guesstimate/engine'
 
 const KEY = 'aia.guesstimate.v2'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 h-11 w-full min-w-0 rounded-lg border bg-surface px-3 text-small tabular-nums text-fg placeholder:text-fg-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 h-12 w-full min-w-0 rounded-2xl bg-bg px-4 text-body tabular-nums text-fg ring-1 placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const linkCls =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong disabled:opacity-50'
 const btn1 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
-const textBtn = 'text-small font-medium text-fg-2 underline underline-offset-2 hover:text-fg'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-fg/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
+const textBtn =
+  'inline-flex min-h-11 items-center text-small font-medium text-fg-2 underline underline-offset-2 hover:text-fg'
 
 type Saved = { slug: string; values: Record<string, Values>; revealed: string[] }
 
@@ -101,7 +102,7 @@ function DriverField({
           inputMode={d.kind === 'count' ? 'text' : 'decimal'}
           autoComplete="off"
           className={`${field} ${d.kind === 'pct' || d.unit === '×' ? 'pr-8' : ''} ${
-            warn ? 'border-danger' : 'border-border-input'
+            warn ? 'ring-danger' : 'ring-border'
           }`}
           value={text}
           placeholder="Your guess"
@@ -118,7 +119,7 @@ function DriverField({
         {(d.kind === 'pct' || d.unit === '×') && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 mt-[3px] -translate-y-1/2 text-small text-fg-3"
+            className="pointer-events-none absolute right-4 top-1/2 mt-[3px] -translate-y-1/2 text-small text-fg-3"
           >
             {d.kind === 'pct' ? '%' : '×'}
           </span>
@@ -149,7 +150,7 @@ function Timer() {
   const ss = String(left % 60).padStart(2, '0')
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="min-w-[3.5rem] font-mono text-small tabular-nums text-fg">
+      <span className="min-w-[3.5rem] text-small tabular-nums text-fg">
         {left === 0 ? 'Time' : `${mm}:${ss}`}
       </span>
       <button type="button" className={btn2} onClick={() => setOn((o) => !o)} disabled={left === 0}>
@@ -244,7 +245,7 @@ function Reveal({ p, v }: { p: Prompt; v: Values }) {
           Published number · {p.answer.asOf} ·{' '}
           {p.answer.primary ? 'primary source' : 'news report quoting the publisher'}
         </div>
-        <p className="mt-2 text-h3 font-semibold tabular-nums text-fg">
+        <p className="mt-2 text-h3 font-bold tabular-nums tracking-[-0.01em] text-fg">
           {answerText(p)} {p.unit}
         </p>
         <p className="mt-1 text-small text-fg-2">
@@ -301,7 +302,7 @@ function Reveal({ p, v }: { p: Prompt; v: Values }) {
       </div>
 
       <div>
-        <h4 className="text-h4 font-semibold text-fg">What each assumption would need to be</h4>
+        <h4 className="text-h4 font-bold text-fg">What each assumption would need to be</h4>
         <p className="mt-1 max-w-prose text-small text-fg-2">
           One at a time, everything else as you set it. Inside one chain of × and ÷, every
           assumption needs the same size of change, so the useful question is which one could
@@ -324,7 +325,7 @@ function Reveal({ p, v }: { p: Prompt; v: Values }) {
           )}
         </p>
         <div
-          className="mt-3 overflow-x-auto rounded-xl border border-border bg-surface"
+          className="mt-3 overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
           role="region"
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
@@ -377,11 +378,11 @@ function Reveal({ p, v }: { p: Prompt; v: Values }) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl bg-signal-tint p-4 ring-1 ring-inset ring-signal/15">
+        <div className="rounded-2xl bg-signal-tint p-4 ring-1 ring-inset ring-signal/15">
           <div className={`${kicker} text-signal-ink`}>What this one teaches</div>
           <p className="mt-2 text-small text-fg">{p.lesson}</p>
         </div>
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-3xl bg-surface p-4 ring-1 ring-border">
           <div className={`${kicker} text-fg-3`}>Say a second angle</div>
           <p className="mt-2 text-small text-fg-2">{p.check}</p>
         </div>
@@ -458,7 +459,7 @@ export default function GuesstimatePractice() {
   ]
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-4 shadow-e1 md:p-6">
+    <div className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border md:p-6">
       <p className="sr-only" aria-live="polite">
         {announce}
       </p>
@@ -482,7 +483,7 @@ export default function GuesstimatePractice() {
                 setSlug(x.slug)
                 setAnnounce('')
               }}
-              className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-small transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong ${
+              className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-small transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong ${
                 on ? 'bg-fg text-bg' : 'bg-muted text-fg-2 hover:bg-border hover:text-fg'
               }`}
             >
@@ -499,7 +500,7 @@ export default function GuesstimatePractice() {
       </div>
 
       <div className="mt-5">
-        <div className={`${kicker} text-signal-strong`}>
+        <div className={`${kicker} text-signal`}>
           {p.reported ? (
             <>
               Asked at {p.reported.who} · {p.reported.date} ·{' '}
@@ -516,7 +517,7 @@ export default function GuesstimatePractice() {
             'Classic practice question'
           )}
         </div>
-        <h3 className="mt-2 text-h3 font-semibold text-fg">{p.q}</h3>
+        <h3 className="mt-2 text-h3 font-bold tracking-[-0.01em] text-fg">{p.q}</h3>
         {p.reported && p.reported.text !== p.q && (
           <p className="mt-1 text-small text-fg-2">
             Reported as: “{p.reported.text}” Practise the national version here; it has a published
@@ -568,7 +569,7 @@ export default function GuesstimatePractice() {
         <div className="lg:col-span-5">
           <div
             id="g-working"
-            className="scroll-mt-32 rounded-xl border border-border bg-bg p-4 md:p-5 lg:sticky lg:top-32"
+            className="scroll-mt-32 rounded-2xl bg-bg p-4 ring-1 ring-border md:p-5 lg:sticky lg:top-24"
           >
             <div className={`${kicker} text-fg-3`}>Your working</div>
             <div className="mt-3">
@@ -578,7 +579,7 @@ export default function GuesstimatePractice() {
               <div className="text-small text-fg-2">
                 {isExample ? 'Our worked example' : 'Your estimate'}
               </div>
-              <div className="mt-1 text-h2 font-semibold tabular-nums text-fg">
+              <div className="mt-1 text-h2 font-bold tabular-nums tracking-[-0.02em] text-fg">
                 {r.ok ? fmtCount(r.estimate, p.locale) : '—'}{' '}
                 <span className="text-body font-normal text-fg-2">{p.unit}</span>
               </div>

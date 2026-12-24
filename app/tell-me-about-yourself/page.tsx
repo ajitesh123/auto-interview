@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
 import type { ReactNode } from 'react'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import TmayBuilder from '@/components/tmayBuilder/TmayBuilder'
 import TmaySplit from '@/components/tmayBuilder/TmaySplit'
@@ -39,7 +38,9 @@ export const metadata: Metadata = {
 }
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
+const chip =
+  'inline-flex min-h-8 items-center rounded-full bg-surface px-3 text-caption font-semibold text-fg-2 ring-1 ring-border'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -203,28 +204,36 @@ function Section({
   meta,
   title,
   intro,
+  lead,
   children,
 }: {
   id: string
   meta: string
   title: string
   intro?: ReactNode
+  /** The tool section: sits right under the hero, so its heading stays small. */
+  lead?: boolean
   children: ReactNode
 }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-t`}
-      className="scroll-mt-32 border-t border-border py-14 md:py-20"
+      className={`scroll-mt-28 ${lead ? 'pb-10 pt-6 md:pb-14' : 'py-10 md:py-14'}`}
     >
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <p className={`${kicker} text-signal`}>{meta}</p>
+        <h2
+          id={`${id}-t`}
+          className={`mt-2 font-bold tracking-[-0.02em] text-fg ${lead ? 'text-h3' : 'text-h2'}`}
+        >
           {title}
         </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
+        {intro && (
+          <p className={`mt-2 text-fg-2 ${lead ? 'text-small' : 'text-body-lg'}`}>{intro}</p>
+        )}
       </header>
-      <div className="mt-8 space-y-8">{children}</div>
+      <div className={`${lead ? 'mt-5' : 'mt-6'} space-y-6`}>{children}</div>
     </section>
   )
 }
@@ -298,8 +307,8 @@ export default function TellMeAboutYourselfPage() {
           />
         ))}
 
-        {/* ---------- Hero ---------- */}
-        <div className={`${container} pb-10 pt-8 md:pb-14 md:pt-12`}>
+        {/* ---------- Hero: short, the tool comes right after ---------- */}
+        <div className={`${container} pt-8 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
             <Link href="/" className="hover:text-fg">
               Home
@@ -307,76 +316,27 @@ export default function TellMeAboutYourselfPage() {
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">Tell me about yourself</span>
           </nav>
-
-          <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
-                Free tool · 8 checks · 11 sources quoted · No AI, no upload · Updated 22 Nov 2026
-              </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                &ldquo;Tell me about yourself&rdquo; answer builder
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Write your answer in three parts and see how long it runs out loud.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#builder"
-                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-                >
-                  Build my answer
-                </a>
-                <MockInterviewButton caption={false} label="Then say it: free mock interview" />
-              </div>
-            </div>
-
-            <aside
-              aria-label="The three parts of the answer"
-              className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5"
-            >
-              <div className={`${kicker} text-fg-3`}>The three parts · fresher example</div>
-              <ol className="mt-4 space-y-4">
-                {ORDERS['present-first'].keys.map((k, i) => (
-                  <li key={k} className="flex items-start gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-tint font-mono text-small font-semibold text-signal-ink">
-                      {i + 1}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-small font-semibold text-fg">
-                        {PARTS[k].name} · {PARTS[k].ask.toLowerCase()}
-                      </span>
-                      <span className="block text-caption text-fg-2">
-                        &ldquo;{firstSentence(STRONG.answer[k])}&rdquo;
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-4 text-caption text-fg-3">
-                Fictional sample. {A_STRONG.totalWords} words, {fmtSec(A_STRONG.seconds)} at{' '}
-                {DEFAULT_WPM} words a minute, {A_STRONG.passed} of {A_STRONG.checks.length} checks.
-              </p>
-            </aside>
+          <header className="mt-6 max-w-3xl">
+            <p className={`${kicker} text-signal`}>Free tool · Updated 22 Nov 2026</p>
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              &ldquo;Tell me about yourself&rdquo; answer builder
+            </h1>
+            <p className="mt-3 max-w-2xl text-body-lg text-fg-2">
+              Write your answer in three parts and see how long it runs out loud.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {['8 checks', '11 sources quoted', 'No AI, no upload'].map((c) => (
+                <li key={c} className={chip}>
+                  {c}
+                </li>
+              ))}
+            </ul>
           </header>
         </div>
 
-        {/* ---------- In-page nav ---------- */}
-        <nav aria-label="On this page" className="sticky top-16 z-40 border-y border-border bg-bg">
-          <div className={`${container} flex gap-1 overflow-x-auto py-2`}>
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="inline-flex h-9 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-
         <div className={container}>
           <Section
+            lead
             id="builder"
             meta="The builder · about 10 minutes"
             title="Write your answer, part by part"
@@ -408,6 +368,55 @@ export default function TellMeAboutYourselfPage() {
               </ul>
             </div>
           </Section>
+
+          {/* ---------- After the tool: how it works + jump list ---------- */}
+          <div className="grid gap-5 pb-4 lg:grid-cols-12">
+            <aside
+              aria-label="The three parts of the answer"
+              className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-8 lg:col-span-7"
+            >
+              <div className={`${kicker} text-fg-3`}>The three parts · fresher example</div>
+              <ol className="mt-4 space-y-4">
+                {ORDERS['present-first'].keys.map((k, i) => (
+                  <li key={k} className="flex items-start gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-tint text-small font-semibold text-signal-ink">
+                      {i + 1}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-small font-semibold text-fg">
+                        {PARTS[k].name} · {PARTS[k].ask.toLowerCase()}
+                      </span>
+                      <span className="block text-caption text-fg-2">
+                        &ldquo;{firstSentence(STRONG.answer[k])}&rdquo;
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 text-caption text-fg-3">
+                Fictional sample. {A_STRONG.totalWords} words, {fmtSec(A_STRONG.seconds)} at{' '}
+                {DEFAULT_WPM} words a minute, {A_STRONG.passed} of {A_STRONG.checks.length} checks.
+              </p>
+            </aside>
+            <nav
+              aria-label="On this page"
+              className="min-w-0 rounded-3xl bg-sun-soft p-5 sm:p-8 lg:col-span-5"
+            >
+              <p className={`${kicker} text-sun-ink`}>On this page</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {SECTIONS.map((x) => (
+                  <li key={x.id}>
+                    <a
+                      href={`#${x.id}`}
+                      className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-border-strong transition-colors duration-fast hover:bg-muted"
+                    >
+                      {x.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
 
           <Section
             id="length"
@@ -515,7 +524,7 @@ export default function TellMeAboutYourselfPage() {
               ]}
             />
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
               role="region"
               aria-label="What career services and employers say"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -592,7 +601,7 @@ export default function TellMeAboutYourselfPage() {
                   }}
                 >
                   <TmaySplit words={a.words} order={s.order} />
-                  <details className="group mt-4 rounded-lg border border-border">
+                  <details className="group mt-4 rounded-2xl ring-1 ring-border">
                     <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-small font-medium text-fg">
                       Read the {name.toLowerCase()}
                       <span
@@ -608,7 +617,7 @@ export default function TellMeAboutYourselfPage() {
               ))}
             </div>
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
               role="region"
               aria-label="Checks, weak vs strong"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -664,7 +673,7 @@ export default function TellMeAboutYourselfPage() {
             intro="Interviewers rarely say it the same way twice. The same three parts answer all of these."
           >
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
               role="region"
               aria-label="Variants of the question"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -724,7 +733,7 @@ export default function TellMeAboutYourselfPage() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg">
                     <h3 className="text-body font-medium">{f.q}</h3>
@@ -748,10 +757,10 @@ export default function TellMeAboutYourselfPage() {
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="rounded-3xl bg-surface px-5 py-4 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
                   <span className={`block ${kicker} text-fg-3`}>Up next · {k}</span>
-                  <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                 </Link>
               ))}
             </div>

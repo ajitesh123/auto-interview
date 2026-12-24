@@ -20,7 +20,7 @@ export default function TmaySplit({
   const share = (k: PartKey) => (total ? Math.round((words[k] / total) * 100) : 0)
   return (
     <div
-      className="flex h-8 w-full gap-[2px] overflow-hidden rounded-md bg-muted"
+      className="flex h-8 w-full gap-[2px] overflow-hidden rounded-lg bg-muted"
       role="img"
       aria-label={
         total ? keys.map((k) => `${PARTS[k].name} ${share(k)}%`).join(', ') : 'No words yet'

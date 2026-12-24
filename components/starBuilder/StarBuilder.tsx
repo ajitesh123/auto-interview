@@ -20,13 +20,13 @@ import { COMPETENCIES, SAMPLES } from '@/data/starMethod/questions'
 import SplitBar, { SEG } from './SplitBar'
 
 const KEY = 'aia.starBuilder.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 w-full rounded-lg border border-border-input bg-surface px-3 text-small text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 w-full rounded-2xl bg-bg px-4 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
 const btn1 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-fg/85 disabled:opacity-50'
 
 const BLANK: Story = { id: '', title: '', tags: [], s: '', t: '', a: '', r: '' }
 
@@ -217,14 +217,14 @@ export default function StarBuilder() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
       {/* ---------- Left: the answer ---------- */}
       <div className="min-w-0 space-y-5 lg:col-span-7">
-        <div className="rounded-xl border border-border bg-surface p-4 md:p-5">
+        <div className="rounded-3xl bg-surface p-4 ring-1 ring-border md:p-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block min-w-0 sm:col-span-2">
               <span className="text-small font-medium text-fg">Question you are answering</span>
               <select
                 value={questionId}
                 onChange={(e) => setQuestionId(e.target.value)}
-                className={`${field} h-11 pr-9`}
+                className={`${field} h-12 pr-9`}
               >
                 {COMPETENCIES.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -238,7 +238,7 @@ export default function StarBuilder() {
               <select
                 value={mode}
                 onChange={(e) => setMode(e.target.value as Mode)}
-                className={`${field} h-11 pr-9`}
+                className={`${field} h-12 pr-9`}
               >
                 <option value="standard">Most interviews: 1 to 2 min</option>
                 <option value="amazon">Amazon loop: 2 to 3 min</option>
@@ -249,7 +249,7 @@ export default function StarBuilder() {
               <select
                 value={wpm}
                 onChange={(e) => setWpm(Number(e.target.value))}
-                className={`${field} h-11 pr-9`}
+                className={`${field} h-12 pr-9`}
               >
                 {paces.map((p) => (
                   <option key={p.wpm} value={p.wpm}>
@@ -281,7 +281,7 @@ export default function StarBuilder() {
                 key={s.id}
                 type="button"
                 onClick={() => loadSample(i)}
-                className="inline-flex h-9 items-center rounded-full bg-muted px-3 text-caption font-medium text-fg-2 transition-colors duration-fast hover:bg-signal-tint hover:text-signal-ink"
+                className="inline-flex min-h-11 items-center rounded-full bg-sun-soft px-4 text-small font-semibold text-fg transition-colors duration-fast hover:bg-sun"
               >
                 {s.label}
               </button>
@@ -297,7 +297,7 @@ export default function StarBuilder() {
             maxLength={80}
             placeholder="e.g. Refund report the night before the review"
             onChange={(e) => set('title', e.target.value)}
-            className={`${field} h-11`}
+            className={`${field} h-12`}
           />
         </label>
 
@@ -305,11 +305,11 @@ export default function StarBuilder() {
           const w = res.words[p.key]
           const sec = res.totalWords ? (w / wpm) * 60 : 0
           return (
-            <div key={p.key} className="rounded-xl border border-border bg-surface p-4 md:p-5">
+            <div key={p.key} className="rounded-3xl bg-surface p-4 ring-1 ring-border md:p-5">
               <label htmlFor={`star-${p.key}`} className="flex items-start gap-3">
                 <span
                   aria-hidden="true"
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-small font-semibold ${SEG[p.key]}`}
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-small font-semibold ${SEG[p.key]}`}
                 >
                   {p.letter}
                 </span>
@@ -326,7 +326,7 @@ export default function StarBuilder() {
                 rows={p.key === 'a' ? 6 : 3}
                 value={draft[p.key]}
                 onChange={(e) => set(p.key, e.target.value)}
-                className={`${field} py-2.5 leading-relaxed`}
+                className={`${field} py-3 leading-relaxed`}
               />
               <div className="mt-2 flex flex-wrap justify-between gap-2 text-caption tabular-nums text-fg-3">
                 <span>
@@ -338,7 +338,7 @@ export default function StarBuilder() {
           )
         })}
 
-        <fieldset className="min-w-0 rounded-xl border border-border bg-surface p-4 md:p-5">
+        <fieldset className="min-w-0 rounded-3xl bg-surface p-4 ring-1 ring-border md:p-5">
           <legend className="px-1 text-small font-medium text-fg">
             Which questions could this story answer?
           </legend>
@@ -351,7 +351,7 @@ export default function StarBuilder() {
               return (
                 <label
                   key={c.id}
-                  className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-3 text-caption font-medium ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-caption font-medium ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
                     on
                       ? 'bg-signal-tint text-signal-ink ring-signal/30'
                       : 'bg-surface text-fg-2 ring-border-strong hover:bg-muted'
@@ -373,7 +373,7 @@ export default function StarBuilder() {
 
         <a
           href="#live-report"
-          className="sticky bottom-3 z-30 flex items-center justify-between gap-3 rounded-full border border-border bg-surface px-4 py-2.5 text-small shadow-e2 lg:hidden"
+          className="sticky bottom-3 z-30 flex min-h-12 items-center justify-between gap-3 rounded-full bg-surface px-5 py-2.5 text-small shadow-lift ring-1 ring-border-strong lg:hidden"
         >
           <span className="tabular-nums text-fg">
             <span className="font-semibold">{fmtTime(res.seconds)}</span>
@@ -407,11 +407,11 @@ export default function StarBuilder() {
         aria-label="Live report"
         className="min-w-0 scroll-mt-32 lg:col-span-5"
       >
-        <div className="space-y-5 rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:sticky lg:top-32">
+        <div className="space-y-5 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6 lg:sticky lg:top-24">
           <div>
             <div className={`${kicker} text-fg-3`}>Out loud, at {wpm} words a minute</div>
             <div className="mt-2 flex items-baseline gap-3">
-              <span className="text-[2.75rem] font-semibold tabular-nums leading-none text-fg">
+              <span className="text-display font-bold tabular-nums leading-none text-fg">
                 {fmtTime(res.seconds)}
               </span>
               <span className="text-small text-fg-2">
@@ -453,7 +453,7 @@ export default function StarBuilder() {
           <div>
             <div className="flex items-baseline justify-between gap-2">
               <div className={`${kicker} text-fg-3`}>Checks</div>
-              <div className="text-small font-semibold tabular-nums text-fg">
+              <div className="text-small font-semibold tabular-nums text-fg" aria-live="polite">
                 {res.empty ? 'Start writing' : `${res.passed} of ${res.checks.length} pass`}
               </div>
             </div>
@@ -493,7 +493,7 @@ export default function StarBuilder() {
             </ul>
           </div>
 
-          <div className="rounded-xl bg-muted p-4">
+          <div className="rounded-2xl bg-leaf-soft p-4">
             <div className="text-small font-semibold text-fg">Read it aloud and time it</div>
             <p className="mt-1 text-caption text-fg-2">
               Press start, read your answer at interview speed, press stop. We work out your real
@@ -512,7 +512,10 @@ export default function StarBuilder() {
                 />
                 {running ? 'Stop' : 'Start reading'}
               </button>
-              <span className="text-h3 font-semibold tabular-nums text-fg" aria-live="off">
+              <span
+                className="text-h3 font-bold tabular-nums tracking-[-0.01em] text-fg"
+                aria-live="off"
+              >
                 {fmtTime(elapsed)}
               </span>
             </div>
@@ -543,13 +546,11 @@ export default function StarBuilder() {
 
       {/* ---------- Story bank ---------- */}
       <div id="story-bank" className="scroll-mt-32 lg:col-span-12">
-        <div className="rounded-2xl border border-border bg-surface p-5 md:p-6">
+        <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
-              <div className={`${kicker} text-signal-strong`}>
-                Your story bank · saved on this device
-              </div>
-              <h3 className="mt-2 text-h3 font-semibold text-fg">
+              <div className={`${kicker} text-signal`}>Your story bank · saved on this device</div>
+              <h3 className="mt-2 text-h3 font-bold tracking-[-0.01em] text-fg">
                 {stories.length
                   ? `${stories.length} stor${stories.length === 1 ? 'y covers' : 'ies cover'} ${coveredN} of ${COMPETENCIES.length} common questions`
                   : 'Save 3 to 5 stories and most questions are covered'}
@@ -563,7 +564,7 @@ export default function StarBuilder() {
           </div>
 
           {stories.length === 0 ? (
-            <div className="mt-5 rounded-xl border border-dashed border-border-strong p-6 text-center">
+            <div className="mt-5 rounded-3xl border border-dashed border-border-strong p-6 text-center">
               <p className="text-small font-medium text-fg">No saved stories yet</p>
               <p className="mx-auto mt-1 max-w-md text-caption text-fg-2">
                 Write one above (or load a sample) and press “Save to story bank”. Stories stay in
@@ -575,7 +576,7 @@ export default function StarBuilder() {
               {stories.map((s) => {
                 const a = analyse(s, wpm, mode)
                 return (
-                  <li key={s.id} className="min-w-0 rounded-xl border border-border p-4">
+                  <li key={s.id} className="min-w-0 rounded-2xl p-4 ring-1 ring-border">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="truncate text-small font-semibold text-fg">{s.title}</div>
@@ -600,7 +601,7 @@ export default function StarBuilder() {
                               400
                             )
                           }}
-                          className="inline-flex h-9 items-center rounded-full px-3 text-caption font-semibold text-signal-strong hover:bg-signal-tint"
+                          className="inline-flex min-h-11 items-center rounded-full px-3 text-caption font-semibold text-signal-strong hover:bg-signal-tint"
                         >
                           Edit
                         </button>
@@ -611,7 +612,7 @@ export default function StarBuilder() {
                             setStories((all) => all.filter((x) => x.id !== s.id))
                             if (draft.id === s.id) setDraft({ ...draft, id: '' })
                           }}
-                          className="inline-flex h-9 items-center rounded-full px-3 text-caption font-medium text-fg-2 hover:bg-muted"
+                          className="inline-flex min-h-11 items-center rounded-full px-3 text-caption font-medium text-fg-2 hover:bg-muted"
                           aria-label={`Delete ${s.title}`}
                         >
                           Delete
@@ -643,7 +644,7 @@ export default function StarBuilder() {
                 <li key={c.id} className="flex items-start gap-2.5 border-b border-border py-2.5">
                   <span
                     aria-hidden="true"
-                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-caption font-semibold ${
                       by.length ? 'bg-signal text-white' : 'bg-muted text-fg-3'
                     }`}
                   >

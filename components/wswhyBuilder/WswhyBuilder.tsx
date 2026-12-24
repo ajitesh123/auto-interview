@@ -20,11 +20,11 @@ import { SAMPLES } from '@/data/wswhy/samples'
 import WswhySplit, { NeedMap, SEG } from './WswhySplit'
 
 const KEY = 'aia.wswhyBuilder.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 w-full rounded-lg border border-border-input bg-surface px-3 text-small text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 w-full rounded-2xl bg-bg px-4 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
 const pill = (on: boolean) =>
   `inline-flex min-h-11 items-center rounded-full px-4 text-small font-medium ring-1 ring-inset transition-colors duration-fast ${
     on
@@ -198,7 +198,7 @@ export default function WswhyBuilder() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
       {/* ---------- Left: inputs ---------- */}
       <div className="min-w-0 space-y-5 lg:col-span-7">
-        <div className="rounded-xl border border-border bg-surface p-4 md:p-5">
+        <div className="rounded-3xl bg-surface p-4 ring-1 ring-border md:p-5">
           <fieldset>
             <legend className="text-small font-medium text-fg">Where you are</legend>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -228,7 +228,7 @@ export default function WswhyBuilder() {
                 value={draft.role}
                 onChange={(e) => set('role', e.target.value)}
                 placeholder="e.g. software engineer"
-                className={`${field} h-11`}
+                className={`${field} h-12`}
               />
             </label>
             <label className="block min-w-0">
@@ -239,7 +239,7 @@ export default function WswhyBuilder() {
                 value={draft.company}
                 onChange={(e) => set('company', e.target.value)}
                 placeholder="e.g. the company name"
-                className={`${field} h-11`}
+                className={`${field} h-12`}
               />
             </label>
             <label className="block min-w-0 sm:col-span-2">
@@ -251,7 +251,7 @@ export default function WswhyBuilder() {
                 value={draft.needs}
                 onChange={(e) => set('needs', e.target.value)}
                 placeholder="e.g. Java, REST APIs, debugging"
-                className={`${field} h-11`}
+                className={`${field} h-12`}
               />
             </label>
           </div>
@@ -262,7 +262,7 @@ export default function WswhyBuilder() {
               <select
                 value={length}
                 onChange={(e) => setLength(e.target.value as Length)}
-                className={`${field} h-11`}
+                className={`${field} h-12`}
               >
                 {(Object.keys(LENGTHS) as Length[]).map((l) => (
                   <option key={l} value={l}>
@@ -276,7 +276,7 @@ export default function WswhyBuilder() {
               <select
                 value={wpm}
                 onChange={(e) => setWpm(Number(e.target.value))}
-                className={`${field} h-11`}
+                className={`${field} h-12`}
               >
                 {paces.map((p) => (
                   <option key={p.wpm} value={p.wpm}>
@@ -294,7 +294,7 @@ export default function WswhyBuilder() {
                 key={s.id}
                 type="button"
                 onClick={() => loadSample(i)}
-                className="inline-flex h-11 items-center rounded-full bg-muted px-4 text-caption font-medium text-fg-2 transition-colors duration-fast hover:bg-signal-tint hover:text-signal-ink"
+                className="inline-flex h-11 items-center rounded-full bg-sun-soft px-4 text-small font-semibold text-fg transition-colors duration-fast hover:bg-sun"
               >
                 {s.label}
               </button>
@@ -303,11 +303,11 @@ export default function WswhyBuilder() {
         </div>
 
         {keys.map((k: PartKey, i) => (
-          <div key={k} className="rounded-xl border border-border bg-surface p-4 md:p-5">
+          <div key={k} className="rounded-3xl bg-surface p-4 ring-1 ring-border md:p-5">
             <label htmlFor={`wswhy-${k}`} className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-2 font-mono text-small font-semibold ${SEG[k]}`}
+                className={`flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-2 text-small font-semibold ${SEG[k]}`}
               >
                 {i + 1}
               </span>
@@ -324,7 +324,7 @@ export default function WswhyBuilder() {
               onChange={(e) => set(k, e.target.value)}
               rows={k === 'proof' ? 5 : 3}
               placeholder={PARTS[k].placeholder[stage]}
-              className={`${field} mt-3 py-2.5 leading-relaxed`}
+              className={`${field} mt-3 py-3 leading-relaxed`}
             />
             <div className="mt-2 flex flex-wrap justify-between gap-2 text-caption tabular-nums text-fg-3">
               <span>
@@ -338,7 +338,7 @@ export default function WswhyBuilder() {
         {/* mobile: jump to report */}
         <a
           href="#wswhy-report"
-          className="sticky bottom-3 z-30 flex min-h-11 items-center justify-between gap-3 rounded-full border border-border bg-surface px-4 py-2.5 text-small shadow-e2 lg:hidden"
+          className="sticky bottom-3 z-30 flex min-h-12 items-center justify-between gap-3 rounded-full bg-surface px-5 py-2.5 text-small shadow-lift ring-1 ring-border-strong lg:hidden"
         >
           <span className="tabular-nums text-fg">
             <span className="font-semibold">{fmtSec(res.seconds)}</span>
@@ -366,11 +366,11 @@ export default function WswhyBuilder() {
         aria-label="Live report"
         className="min-w-0 scroll-mt-32 lg:col-span-5"
       >
-        <div className="space-y-5 rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:sticky lg:top-32">
+        <div className="space-y-5 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6 lg:sticky lg:top-24">
           <div>
             <div className={`${kicker} text-fg-3`}>Out loud, at {wpm} words a minute</div>
             <div className="mt-2 flex items-baseline gap-3">
-              <span className="text-[2.75rem] font-semibold tabular-nums leading-none text-fg">
+              <span className="text-display font-bold tabular-nums leading-none text-fg">
                 {fmtSec(res.seconds)}
               </span>
               <span className="text-small text-fg-2">
@@ -413,7 +413,7 @@ export default function WswhyBuilder() {
           <div>
             <div className="flex items-baseline justify-between gap-2">
               <div className={`${kicker} text-fg-3`}>Checks</div>
-              <div className="text-small font-semibold tabular-nums text-fg">
+              <div className="text-small font-semibold tabular-nums text-fg" aria-live="polite">
                 {res.empty ? 'Start writing' : `${res.passed} of ${res.checks.length} pass`}
               </div>
             </div>
@@ -455,7 +455,7 @@ export default function WswhyBuilder() {
 
           {!res.empty && (
             <div className="space-y-3">
-              <details className="group rounded-xl border border-border" open>
+              <details className="group rounded-2xl ring-1 ring-border" open>
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 text-small font-semibold text-fg">
                   Your full answer · {fmtSec(res.seconds)}
                   <span
@@ -476,7 +476,7 @@ export default function WswhyBuilder() {
                   </button>
                 </div>
               </details>
-              <details className="group rounded-xl border border-border">
+              <details className="group rounded-2xl ring-1 ring-border">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 text-small font-semibold text-fg">
                   Short version (first line of each part) · {fmtSec(res.shortSeconds)}
                   <span
@@ -504,7 +504,7 @@ export default function WswhyBuilder() {
             </div>
           )}
 
-          <div className="rounded-xl bg-muted p-4">
+          <div className="rounded-2xl bg-leaf-soft p-4">
             <div className="text-small font-semibold text-fg">Read it aloud and time it</div>
             <p className="mt-1 text-caption text-fg-2">
               Press start, say your answer at interview speed, press stop. We work out your real
@@ -523,7 +523,10 @@ export default function WswhyBuilder() {
                 />
                 {running ? 'Stop' : 'Start reading'}
               </button>
-              <span className="text-h3 font-semibold tabular-nums text-fg" aria-live="off">
+              <span
+                className="text-h3 font-bold tabular-nums tracking-[-0.01em] text-fg"
+                aria-live="off"
+              >
                 {fmtSec(elapsed)}
               </span>
             </div>

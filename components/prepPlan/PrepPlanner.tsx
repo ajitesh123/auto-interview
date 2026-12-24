@@ -25,13 +25,13 @@ import {
 } from '@/data/prepPlan/engine'
 
 const KEY = 'aia.prepPlan.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 h-11 w-full min-w-0 rounded-lg border border-border-input bg-surface px-3 text-small text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 h-12 w-full min-w-0 rounded-2xl bg-bg px-4 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
 const btn1 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-fg/85 disabled:opacity-50'
 
 interface Saved {
   inputs: Inputs
@@ -246,7 +246,7 @@ export default function PrepPlanner() {
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* ---------- Inputs ---------- */}
       <form
-        className="min-w-0 space-y-6 lg:sticky lg:top-32 lg:col-span-4 lg:self-start"
+        className="min-w-0 space-y-6 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-6 lg:sticky lg:top-24 lg:col-span-4 lg:self-start"
         onSubmit={(e) => e.preventDefault()}
         aria-label="Your interview"
       >
@@ -287,7 +287,7 @@ export default function PrepPlanner() {
 
         <fieldset className="min-w-0">
           <legend className="text-small font-medium text-fg">Rounds you will face</legend>
-          <div className="mt-1.5 divide-y divide-border rounded-xl border border-border bg-surface px-3">
+          <div className="mt-1.5 divide-y divide-border rounded-2xl bg-bg px-3 ring-1 ring-border">
             {ROUNDS.map((r) => (
               <Check
                 key={r.id}
@@ -339,7 +339,7 @@ export default function PrepPlanner() {
             ).map(([v, label]) => (
               <label
                 key={v}
-                className={`flex h-11 cursor-pointer items-center justify-center rounded-full text-small font-medium ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+                className={`flex min-h-11 cursor-pointer items-center justify-center rounded-full px-3 text-center text-small font-semibold ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
                   inputs.mode === v
                     ? 'bg-signal-tint text-signal-ink ring-signal/40'
                     : 'bg-surface text-fg-2 ring-border-strong hover:bg-muted'
@@ -367,26 +367,26 @@ export default function PrepPlanner() {
       <div className="min-w-0 space-y-6 lg:col-span-8">
         {!loaded ? (
           <div
-            className="h-[28rem] animate-pulse rounded-2xl border border-border bg-surface motion-reduce:animate-none"
+            className="h-[28rem] animate-pulse rounded-3xl bg-surface ring-1 ring-border motion-reduce:animate-none"
             aria-label="Building your plan"
           />
         ) : left < 0 ? (
-          <div className="rounded-xl border border-dashed border-border-strong bg-surface p-8 text-center">
-            <p className="text-h4 font-semibold text-fg" aria-live="polite">
+          <div className="rounded-3xl border border-dashed border-border-strong bg-surface p-8 text-center">
+            <p className="text-h4 font-bold text-fg" aria-live="polite">
               That date has passed. Pick the date of your next round.
             </p>
           </div>
         ) : plan.error ? (
-          <div className="rounded-xl border border-dashed border-border-strong bg-surface p-8 text-center">
-            <p className="text-h4 font-semibold text-fg" aria-live="polite">
+          <div className="rounded-3xl border border-dashed border-border-strong bg-surface p-8 text-center">
+            <p className="text-h4 font-bold text-fg" aria-live="polite">
               {plan.error}
             </p>
             <p className="mt-2 text-small text-fg-2">Your plan appears here as soon as you do.</p>
           </div>
         ) : left === 0 ? (
-          <div className="rounded-2xl border border-border bg-surface p-5 md:p-6">
-            <div className={`${kicker} text-signal-strong`}>Your interview is today</div>
-            <h3 className="mt-2 text-h3 font-semibold text-fg">
+          <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
+            <div className={`${kicker} text-signal`}>Your interview is today</div>
+            <h3 className="mt-2 text-h3 font-bold tracking-[-0.01em] text-fg">
               No new topics now. Do these and go.
             </h3>
             <ul className="mt-3 divide-y divide-border">
@@ -402,13 +402,13 @@ export default function PrepPlanner() {
         ) : (
           <>
             {/* summary */}
-            <div className="rounded-2xl border border-border bg-surface p-5 md:p-6">
+            <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                 <div>
                   <div className={`${kicker} text-fg-3`}>
                     {role?.name} · interview {fmtDay(inputs.interview)}
                   </div>
-                  <p className="mt-1 text-h3 font-semibold text-fg">
+                  <p className="mt-1 text-h3 font-bold tracking-[-0.01em] text-fg">
                     {left === 1 && plan.days.length === 1
                       ? 'Interview tomorrow: today is your one prep day'
                       : dayNo
@@ -443,7 +443,7 @@ export default function PrepPlanner() {
                 ].map(([k, v]) => (
                   <div key={k} className="min-w-0">
                     <dt className="text-caption text-fg-3">{k}</dt>
-                    <dd className="text-h4 font-semibold tabular-nums text-fg">{v}</dd>
+                    <dd className="text-h4 font-bold tabular-nums text-fg">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -465,13 +465,13 @@ export default function PrepPlanner() {
                 <button type="button" onClick={download} className={btn1}>
                   Add to my calendar
                 </button>
-                <label className="inline-flex h-11 items-center gap-2 rounded-full px-3 text-small text-fg-2 ring-1 ring-inset ring-border">
+                <label className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-small text-fg-2 ring-1 ring-inset ring-border-strong has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal">
                   at
                   <input
                     type="time"
                     value={time}
                     onChange={(e) => e.target.value && setTime(e.target.value)}
-                    className="border-0 bg-transparent p-0 text-small text-fg focus:outline-none focus:ring-0"
+                    className="border-0 bg-transparent p-0 text-body text-fg focus:outline-none focus:ring-0"
                     aria-label="Daily session start time"
                   />
                 </label>
@@ -487,7 +487,7 @@ export default function PrepPlanner() {
             </div>
 
             {plan.dropped.length > 0 && (
-              <div className="rounded-xl bg-warn-soft p-4 ring-1 ring-inset ring-warn/20 md:p-5">
+              <div className="rounded-2xl bg-warn-soft p-4 ring-1 ring-inset ring-warn/20 md:p-5">
                 <p className="text-small font-semibold text-fg">
                   Your time covers the most important tasks, not all of them.
                 </p>
@@ -520,13 +520,13 @@ export default function PrepPlanner() {
                   <li key={d.date}>
                     <details
                       open={isToday || (todayIdx < 0 && d.index === 1) || plan.days.length <= 2}
-                      className={`group rounded-xl border bg-surface open:shadow-e1 ${
-                        isToday ? 'border-signal/50 ring-1 ring-signal/30' : 'border-border'
+                      className={`group rounded-3xl bg-surface ${
+                        isToday ? 'ring-2 ring-signal' : 'ring-1 ring-border'
                       }`}
                     >
                       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
                         <span
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-small font-semibold tabular-nums ${
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-small font-semibold tabular-nums ${
                             n === ids.length && ids.length
                               ? 'bg-signal text-white'
                               : isToday
@@ -556,7 +556,7 @@ export default function PrepPlanner() {
                           </span>
                         </span>
                         {ids.length > 0 && (
-                          <span className="font-mono text-caption tabular-nums text-fg-3">
+                          <span className="text-caption tabular-nums text-fg-3">
                             {n}/{ids.length}
                           </span>
                         )}
@@ -581,7 +581,7 @@ export default function PrepPlanner() {
                                     >
                                       {t.title}
                                     </span>
-                                    <span className="shrink-0 font-mono text-caption tabular-nums text-fg-3">
+                                    <span className="shrink-0 text-caption tabular-nums text-fg-3">
                                       {t.minutes}m
                                     </span>
                                   </span>
@@ -624,7 +624,7 @@ export default function PrepPlanner() {
                   items: afterChecklist(),
                 },
               ].map((b) => (
-                <div key={b.k} className="min-w-0 rounded-xl border border-border bg-surface p-4">
+                <div key={b.k} className="min-w-0 rounded-3xl bg-surface p-4 ring-1 ring-border">
                   <div className={`${kicker} text-fg-3`}>{b.title}</div>
                   <ul className="mt-2 divide-y divide-border">
                     {b.items.map((c) => (
