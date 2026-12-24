@@ -39,7 +39,6 @@ export const MISSPELLINGS: Record<string, string> = {
   buisness: 'business',
   bussiness: 'business',
   busines: 'business',
-  calender: 'calendar',
   campain: 'campaign',
   campaing: 'campaign',
   carreer: 'career',
@@ -132,13 +131,11 @@ export const MISSPELLINGS: Record<string, string> = {
   ledership: 'leadership',
   liason: 'liaison',
   liasion: 'liaison',
-  lisence: 'licence',
   maintainance: 'maintenance',
   maintenence: 'maintenance',
   managment: 'management',
   mangement: 'management',
   managemnt: 'management',
-  manger: 'manager',
   mangaer: 'manager',
   mananger: 'manager',
   marketting: 'marketing',
@@ -178,7 +175,6 @@ export const MISSPELLINGS: Record<string, string> = {
   proficency: 'proficiency',
   progam: 'program',
   projet: 'project',
-  publically: 'publicly',
   recieve: 'receive',
   recieved: 'received',
   recomend: 'recommend',
@@ -243,7 +239,10 @@ export function findMisspellings(text: string): { wrong: string; right: string }
   const seen = new Set<string>()
   const out: { wrong: string; right: string }[] = []
   for (const w of text.toLowerCase().match(/[a-z]+/g) ?? []) {
-    const right = MISSPELLINGS[w]
+    // hasOwn: a plain object also answers for "constructor", "toString" and the like
+    const right = Object.prototype.hasOwnProperty.call(MISSPELLINGS, w)
+      ? MISSPELLINGS[w]
+      : undefined
     if (right && !seen.has(w)) {
       seen.add(w)
       out.push({ wrong: w, right })

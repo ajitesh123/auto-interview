@@ -34,8 +34,35 @@ export default function ContentPage() {
     return null
   }
 
+  const savedName =
+    (saved as { contact?: { name?: string } } | undefined)?.contact?.name?.trim() || ''
+  const startNew = () => {
+    try {
+      for (const k of ['lastResumeData', 'lastResumeId', 'lastTemplate'])
+        window.sessionStorage.removeItem(`resumeBuilder:${k}`)
+    } catch {
+      /* ignore */
+    }
+    window.location.reload()
+  }
+
   return (
     <DomainLayout currentPath="/free-resume-builder">
+      {saved && (
+        <div className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+          <p className="rounded-2xl bg-sun-soft px-4 py-2.5 text-small text-fg">
+            We brought back the resume you were working on in this tab
+            {savedName ? ` (${savedName})` : ''}. Not yours?
+          </p>
+          <button
+            type="button"
+            onClick={startNew}
+            className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-border-strong hover:bg-sun-soft"
+          >
+            Start a new resume
+          </button>
+        </div>
+      )}
       <ResumeBuilder initialTemplate={selectedTemplate} initialData={saved as never} />
     </DomainLayout>
   )

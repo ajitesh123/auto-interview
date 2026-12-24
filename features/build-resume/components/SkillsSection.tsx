@@ -104,6 +104,7 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
     skillsDataRef.current = { ...skillsDataRef.current, [field]: value }
     setHasUnsavedChanges(true)
     setRenderTrigger((prev) => prev + 1) // Trigger re-render to update display
+    commit()
   }, [])
 
   const handleFieldToggle = useCallback(
@@ -116,6 +117,7 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
           skillsDataRef.current = { ...skillsDataRef.current, [field]: [''] }
           setHasUnsavedChanges(true)
           setRenderTrigger((prev) => prev + 1)
+          commit()
         }
       } else {
         // When disabling, clear all skills
@@ -133,6 +135,7 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
       skillsDataRef.current = { ...skillsDataRef.current, [field]: newSkills }
       setHasUnsavedChanges(true)
       setRenderTrigger((prev) => prev + 1)
+      commit()
     }
   }, [])
 
@@ -143,6 +146,7 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
       skillsDataRef.current = { ...skillsDataRef.current, [field]: newSkills }
       setHasUnsavedChanges(true)
       setRenderTrigger((prev) => prev + 1)
+      commit()
     }
   }, [])
 
@@ -172,11 +176,14 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
       skillsDataRef.current = { ...skillsDataRef.current, [field]: currentSkills }
       setHasUnsavedChanges(true)
       setRenderTrigger((prev) => prev + 1) // Trigger re-render for bold text display
+      commit()
     },
     []
   )
 
-  const SkillInput = ({
+  // A render function, not a component: a component declared in here is a new type on every
+  // render, so React remounted every input and the keyboard closed after one letter.
+  const renderSkillInput = ({
     field,
     title,
     placeholder,
@@ -282,23 +289,29 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
       )}
 
       <div className="space-y-4">
-        <SkillInput
-          field="technical"
-          title="Technical skills"
-          placeholder="e.g., Python, SQL, Excel, Power BI, Tally"
-        />
+        <div key="technical">
+          {renderSkillInput({
+            field: 'technical',
+            title: 'Technical skills',
+            placeholder: 'e.g., Python, SQL, Excel, Power BI, Tally',
+          })}
+        </div>
 
-        <SkillInput
-          field="languages"
-          title="Languages"
-          placeholder="e.g., English (fluent), Hindi (native), Tamil (basic)"
-        />
+        <div key="languages">
+          {renderSkillInput({
+            field: 'languages',
+            title: 'Languages',
+            placeholder: 'e.g., English (fluent), Hindi (native), Tamil (basic)',
+          })}
+        </div>
 
-        <SkillInput
-          field="interests"
-          title="Interests and activities"
-          placeholder="e.g., Cricket, chess, blogging, open source"
-        />
+        <div key="interests">
+          {renderSkillInput({
+            field: 'interests',
+            title: 'Interests and activities',
+            placeholder: 'e.g., Cricket, chess, blogging, open source',
+          })}
+        </div>
       </div>
 
       <Tip title="Skills tips">

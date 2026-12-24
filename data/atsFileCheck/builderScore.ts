@@ -23,6 +23,20 @@ export function builtResumeText(d: ResumeData): string {
     endYear: string
     isCurrent: boolean
   }) => `${e.startMonth} ${e.startYear} - ${e.isCurrent ? 'Present' : `${e.endMonth} ${e.endYear}`}`
+  L.push('Education')
+  for (const e of d.education ?? [])
+    L.push(
+      [
+        e.degree,
+        e.major,
+        e.university,
+        e.location,
+        `${e.graduationMonth} ${e.graduationYear}`,
+        e.gpa,
+      ]
+        .filter(Boolean)
+        .join(', ')
+    )
   L.push('Experience')
   for (const e of d.experience ?? []) {
     L.push(`${e.jobTitle}, ${e.company} ${span(e)}`)
@@ -39,7 +53,12 @@ export function builtResumeText(d: ResumeData): string {
     L.push(...(e.bullets ?? []))
   }
   L.push('Certifications', ...(d.certifications?.bullets ?? []))
-  L.push('Skills', (d.skills?.technical ?? []).join(', '), (d.skills?.languages ?? []).join(', '))
+  L.push(
+    'Skills',
+    (d.skills?.technical ?? []).join(', '),
+    (d.skills?.languages ?? []).join(', '),
+    (d.skills?.interests ?? []).join(', ')
+  )
   return L.map((x) => (x ?? '').replace(/\*\*/g, '').trim())
     .filter(Boolean)
     .join('\n')

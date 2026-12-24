@@ -226,6 +226,20 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
       if (savedResumeId) {
         // Update existing resume
         result = await resumeApi.updateResume(savedResumeId, resumeData)
+        if (!result.success) {
+          // The server may have forgotten the earlier copy (it restarts). Save it as a new one
+          // instead of telling the person their work could not be saved.
+          const fresh = await resumeApi.saveResume(resumeData)
+          if (fresh.success && fresh.data) {
+            setSavedResumeId(fresh.data.id)
+            setSaveMessage(SAVED_MESSAGE)
+            setTimeout(() => setSaveMessage(null), 4000)
+            setIsResumeSaved(true)
+            setHasUnsavedChanges(false)
+            cacheInTab(fresh.data.id)
+            return fresh.data.id
+          }
+        }
         if (result.success) {
           setSaveMessage(SAVED_MESSAGE)
           setTimeout(() => setSaveMessage(null), 4000)
@@ -301,15 +315,9 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
       }
       // Handle completion - automatically save and navigate to template selection
       const resumeId = await saveResume()
-      if (resumeId) {
-        persistAndNavigateToDownload(resumeId)
-      } else {
-        // If save failed, show error message and don't proceed to template selection
-        setSaveMessage(
-          'Could not save, so the download did not open. Check your connection and tap Finish again.'
-        )
-        setTimeout(() => setSaveMessage(null), 8000)
-      }
+      // The Word file is made in the browser from what was typed, so a failed save on our server
+      // must not stop the download. Carry on with a local id.
+      persistAndNavigateToDownload(resumeId ?? `local_${Date.now()}`)
     }
   }
 

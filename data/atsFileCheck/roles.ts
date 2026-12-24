@@ -203,7 +203,7 @@ export const ROLES: Role[] = [
       t('Prospecting', 'cold calling', 'cold calls', 'outbound', 'cold email'),
       t('CRM', 'Salesforce', 'HubSpot', 'Zoho'),
       t('Lead generation', 'leads', 'lead qualification', 'qualified'),
-      t('Closing', 'closed', 'deals', 'won'),
+      t('Closing', 'closed', 'deals', 'closed-won'),
       t('Negotiation', 'negotiated'),
       t('Revenue', 'ARR', 'MRR', 'bookings'),
       t('Demos', 'demo', 'discovery calls', 'discovery'),
@@ -1559,12 +1559,22 @@ export function rolePickerGroups(): { common: Role[]; more: Role[] } {
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /**
- * Whole-word match. "C++", "P&L", "A/B" and "CI/CD" need non-letter edges, not \b. Terms of three
- * letters or fewer (Go, CA, ML, R, APM) must match in the same case, or "go-to-market" would count
- * as the Go language.
+ * Whole-word match. "C++", "P&L", "A/B" and "CI/CD" need non-letter edges, not \b.
+ * Case: recruiter search ignores case, so "sql" counts as SQL. The exception is short terms that
+ * are also ordinary words or mean something else in lower case (Go, R, IT, HR in "24 hr", PM in
+ * "5 pm", ML in "50 ml", CA after a US city): those must match in the same case. Short terms are
+ * case-sensitive unless they are on the safe list below.
  */
+const SAFE_SHORT = new Set(
+  `sql aws api gcp css php sap crm erp seo sem kpi okr etl nlp llm rag jwt git uat prd cad plc gst tds sop b2b b2c p&l dcf nps mrr arr cac roi ctr cpc ppc ga4 dax vba dsa oop ios ci/cd a/b sde sdr bdr csm apm brd frd mis kyc aml cfa cpa mba ux ui qa c++ c# .net ssc hsc bom mrp wms tms cnc hv lv ehs iso gmp bim`.split(
+    ' '
+  )
+)
 const has = (text: string, term: string) =>
-  new RegExp(`(^|[^A-Za-z0-9])${esc(term)}(?![A-Za-z0-9])`, term.length <= 3 ? '' : 'i').test(text)
+  new RegExp(
+    `(^|[^A-Za-z0-9])${esc(term)}(?![A-Za-z0-9])`,
+    term.length <= 3 && !SAFE_SHORT.has(term.toLowerCase()) ? '' : 'i'
+  ).test(text)
 
 export function roleMatch(roleId: string, resumeText: string) {
   const role = ROLES.find((r) => r.id === roleId)

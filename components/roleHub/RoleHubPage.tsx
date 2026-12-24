@@ -496,7 +496,7 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
             <section id="play-a-case" className="mt-10 scroll-mt-32">
               <div className="max-w-2xl">
                 <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
-                  Play · {CASE_GAMES[hub.slug].length} cases · about 6 minutes each
+                  Play · {CASE_GAMES[hub.slug].length} cases · 5 to 7 minutes each
                 </p>
                 <h2 className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
                   Play a {hub.shortName} interview case

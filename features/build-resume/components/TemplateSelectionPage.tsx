@@ -37,7 +37,6 @@ const TemplateSelectionPage = ({
   )
 
   // Debug log to track when component is rendered
-  console.log('TemplateSelectionPage rendered with resumeId:', resumeId)
 
   // Preview is now only loaded when user clicks "Preview Resume" button
 
@@ -59,7 +58,6 @@ const TemplateSelectionPage = ({
 
   const loadPreview = async (template: 'harvard' | 'lbs' | 'stanford' = selectedTemplate) => {
     try {
-      console.log('Loading preview with resumeId:', resumeId, 'template:', template)
       const response = await fetch('/api/resume/generate-pdf', {
         method: 'POST',
         headers: {

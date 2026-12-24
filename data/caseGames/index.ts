@@ -361,6 +361,7 @@ const consulting: CaseGame[] = [
       'Population 1.3 crore, 4 people per household.',
       '60% of households own a two-wheeler and replace it every 8 years.',
       '20% of new two-wheelers are electric. An electric scooter sells for ₹1.2 lakh.',
+      'For the cross-check: about 100 two-wheeler showrooms in the city.',
     ],
     rounds: [
       {

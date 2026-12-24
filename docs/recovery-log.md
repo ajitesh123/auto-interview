@@ -178,3 +178,21 @@ Summary for Rahul:
     FOR RAHUL: template preview images in public/static/images still show "Harvard University" / "Stanford" inside the
     picture (rule: no affiliation claims): need neutral images. Salary calculator prints "saves ₹0" when both tax
     regimes are equal. Start year after end year is accepted in the builder.
+- 25 Dec, 01:55 (a separate reviewer went over everything shipped tonight; fixes below, each with a test):
+  - Case game showed each option's reason before a pick (all 28 cases, from 00:19 to about 01:30). Fixed; the
+    hidden attribute now always wins site-wide.
+  - Skills step: keyboard closed after one letter and unticked groups were still saved. Fixed.
+  - Spelling check flagged the word "constructor". Fixed; four doubtful entries removed.
+  - Builder score ignored lines typed in lower case and left out education. Fixed.
+  - A failed save can no longer block the download: Finish carries on (the Word file is made in the browser).
+  - Role match: "sql" now counts as SQL; short ambiguous terms (Go, R, IT, HR, PM, ML, CA) stay case-sensitive.
+    A job post with fewer than 3 known skills no longer hides the chosen role.
+  - "Phase I" is not first person; "dynamic pricing" is not filler. Old preview replies no longer overwrite new ones.
+  - Returning to the builder shows "We brought back the resume you were working on" with "Start a new resume".
+  - CV templates: every role has "Start from this CV in the builder" (31 samples converted and validated).
+  - Builder: drawn template thumbnails replace the pictures that showed university names; start-after-end dates
+    are blocked; "Skip this step" on optional steps.
+  - 10 more pages moved to the theme (interview questions, about, what's new, resources path, cold call practice,
+    sitemap, find jobs, footer, related tools). Cold call practice labels that claimed "AI rubric" and "Top 1% SDR
+    benchmark" were replaced with plain ones.
+  - One privacy item is with Rahul directly (not written here).

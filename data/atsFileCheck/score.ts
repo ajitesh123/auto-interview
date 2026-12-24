@@ -32,8 +32,11 @@ export const startsWithAction = (w: string) =>
 const WEAK =
   /^(responsible for|worked on|helped|assisted|involved in|duties included|tasked with|participated in)\b/i
 const FILLER =
-  /\b(hard[- ]?working|team player|quick learner|go[- ]getter|detail[- ]oriented|self[- ]motivated|results[- ]driven|passionate|dynamic|synergy)\b/gi
+  /\b(hard[- ]?working|team player|quick learner|go[- ]getter|detail[- ]oriented|self[- ]motivated|results[- ]driven|passionate|synergy)\b/gi
 const YEAR = /\b(19|20)\d{2}\b/g
+/** "Phase I", "Class I", "Tier I" are numerals, not the pronoun */
+const ROMAN_ONE =
+  /\b(phase|class|tier|level|part|type|grade|stage|category|schedule|series|world war)\s+I\b/gi
 const LINK = /(linkedin\.com\/in\/|github\.com\/|behance\.net\/|portfolio|https?:\/\/)/i
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean)
@@ -69,7 +72,9 @@ export function bodyLines(ex: Extracted): string[] {
   return src.map(stripLabel).filter((l) => {
     if (words(l).length < 7 || /@/.test(l)) return false
     if ((l.match(/\|/g) ?? []).length >= 2) return false
-    if (/^[a-z]/.test(l)) return false
+    // a lower-case start means the second half of a wrapped line, but only in a parsed file:
+    // text typed into our builder has no wrapped lines
+    if (ex.lines.length && /^[a-z]/.test(l)) return false
     const titleLine =
       (MONTH.test(l) || YEAR.test(l)) && !startsWithAction(firstWord(l)) && !WEAK.test(l)
     YEAR.lastIndex = 0
@@ -157,7 +162,7 @@ export function contentChecks(ex: Extracted): Check[] {
   )
 
   const filler = (text.match(FILLER) ?? []).length
-  const firstPerson = (text.match(/\b(I|my|me)\b/g) ?? []).length
+  const firstPerson = (text.replace(ROMAN_ONE, ' ').match(/\b(I|my|me)\b/g) ?? []).length
   add(
     'filler',
     'No filler words',
@@ -419,7 +424,7 @@ export function lineFeedback(ex: Extracted): { strong: LineNote[]; rewrite: Line
     const action = !weak && startsWithAction(first)
     const filler = FILLER.test(l)
     FILLER.lastIndex = 0
-    const firstPerson = /\b(I|my)\b/.test(l)
+    const firstPerson = /\b(I|my)\b/.test(l.replace(ROMAN_ONE, ' '))
     // skill lists and headers are not sentences: skip lines that are mostly commas
     if ((l.match(/,/g) ?? []).length >= 4 && !hasNum) continue
     const tags: string[] = []
@@ -473,7 +478,7 @@ export function coachBullet(raw: string): BulletCoach | null {
   else if (w.length < 8) fix.push('Add the result: what changed because of it')
   if (FILLER.test(line)) fix.push('Drop the filler words')
   FILLER.lastIndex = 0
-  if (/\b(I|my)\b/.test(line)) fix.push('Drop "I" and "my"')
+  if (/\b(I|my)\b/.test(line.replace(ROMAN_ONE, ' '))) fix.push('Drop "I" and "my"')
   const typos = findMisspellings(line)
   if (typos.length) fix.push(`Spelling: ${typos.map((t) => `${t.wrong} → ${t.right}`).join(', ')}`)
   const strength = ((action ? 1 : 0) + (hasNum ? 1 : 0) + (okLength ? 1 : 0)) as 0 | 1 | 2 | 3

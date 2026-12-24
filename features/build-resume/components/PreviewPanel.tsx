@@ -16,6 +16,8 @@ const PreviewPanel = ({ resumeData, template, resumeId }: PreviewPanelProps) => 
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
+    // a slow earlier reply must not overwrite a newer one
+    const ctrl = new AbortController()
     const generatePreview = async () => {
       setIsLoading(true)
       setError(null)
@@ -32,25 +34,27 @@ const PreviewPanel = ({ resumeData, template, resumeId }: PreviewPanelProps) => 
             data: resumeData,
             preview: true,
           }),
+          signal: ctrl.signal,
         })
 
         if (!response.ok) {
-          const errorText = await response.text()
           throw new Error(`Failed to generate preview: ${response.status}`)
         }
 
         const html = await response.text()
         setPreviewHTML(html)
       } catch (err) {
+        if (ctrl.signal.aborted) return
         console.error('Error generating preview:', err)
         setError(err instanceof Error ? err.message : 'Failed to generate preview')
         setPreviewHTML('')
       } finally {
-        setIsLoading(false)
+        if (!ctrl.signal.aborted) setIsLoading(false)
       }
     }
 
     generatePreview()
+    return () => ctrl.abort()
   }, [resumeData, template, resumeId])
 
   return (

@@ -59,7 +59,8 @@ function OneCase({ game, roleName }: { game: CaseGame; roleName: string }) {
   useEffect(() => {
     try {
       const v = window.localStorage.getItem(key)
-      if (v) setBest(Number(v))
+      const n = v === null ? NaN : Number(v)
+      if (Number.isFinite(n)) setBest(n)
     } catch {
       /* private mode: no saved score */
     }

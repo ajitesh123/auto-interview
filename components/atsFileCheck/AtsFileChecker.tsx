@@ -281,12 +281,13 @@ export default function AtsFileChecker() {
   const checks = res?.checks ?? []
   const s = summary(checks)
   const content = ex && !ex.error && !ex.password ? contentChecks(ex) : []
-  // a real job post wins over the role list
+  // A real job post wins over the role list, but only when we recognise at least 3 skills in it.
+  // Otherwise the chosen role is used, and with no role the thin post result is kept so the page
+  // can say why there is no match score.
+  const postMatch = ex && content.length && jobPost ? matchOf(jobPost, ex.streamText) : null
+  const roleMatched = ex && content.length && roleId ? matchRole(roleId, ex.streamText) : null
   const match =
-    ex && content.length
-      ? ((jobPost ? matchOf(jobPost, ex.streamText) : null) ??
-        (roleId ? matchRole(roleId, ex.streamText) : null))
-      : null
+    (postMatch && postMatch.keywords >= 3 ? postMatch : null) ?? roleMatched ?? postMatch
   const score = scoreOf(checks, content, match)
   const lines = ex && content.length ? lineFeedback(ex) : { strong: [], rewrite: [] }
   const jumps = ex ? columnJumps(ex, 1) : { jumps: 0, lines: 0 }

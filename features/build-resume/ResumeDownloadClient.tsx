@@ -38,7 +38,9 @@ const ResumeDownloadClient = () => {
     }
 
     try {
-      setResumeData(JSON.parse(storedData))
+      const parsed = JSON.parse(storedData)
+      if (!parsed || typeof parsed !== 'object') throw new Error('empty resume data')
+      setResumeData(parsed)
       setResumeId(storedId)
       if (storedTemplate && ['harvard', 'lbs', 'stanford'].includes(storedTemplate)) {
         setInitialTemplate(storedTemplate)

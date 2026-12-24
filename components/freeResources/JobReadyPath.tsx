@@ -67,7 +67,8 @@ export default function JobReadyPath() {
   useEffect(() => {
     try {
       const v = window.localStorage.getItem(KEY)
-      if (v) setDone(JSON.parse(v))
+      const parsed = v ? JSON.parse(v) : null
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) setDone(parsed)
       let n = 0
       for (let i = 0; i < window.localStorage.length; i++)
         if (window.localStorage.key(i)?.startsWith('case-game:')) n++

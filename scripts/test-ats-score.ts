@@ -4,6 +4,8 @@
  * stronger lines never score lower, a file problem never raises the score, scores do not cluster.
  */
 import { scoreBuiltResume } from '../data/atsFileCheck/builderScore'
+import { coachBullet } from '../data/atsFileCheck/score'
+import { findMisspellings } from '../data/atsFileCheck/misspellings'
 import { contentChecks, lineFeedback, scoreOf } from '../data/atsFileCheck/score'
 import { fileCheckLine, fixesChecklist, matchOf, matchRole } from '../data/atsFileCheck/match'
 import { COMMON_ROLE_IDS, ROLES, rolePickerGroups } from '../data/atsFileCheck/roles'
@@ -519,6 +521,82 @@ ok(
     scoreBuiltResume({} as never) === null
   )
 }
+
+// bugs found in review, 25 Dec
+ok(
+  '"constructor" is not a spelling mistake',
+  findMisspellings('Used constructor injection and toString').length === 0
+)
+ok(
+  'lower-case skills count (sql, aws, api)',
+  matchRole('data-analyst', 'worked with sql and excel daily')!.matched.some((m) => /SQL/.test(m))
+)
+ok(
+  '"go-to-market" is still not the Go language',
+  !matchRole('software-engineer', 'ran the go-to-market plan')!.matched.some((m) =>
+    /Programming/.test(m)
+  )
+)
+{
+  const lower = {
+    contact: {
+      name: 'A',
+      email: 'a@example.com',
+      phone: '1',
+      linkedin: '',
+      portfolio: '',
+      location: 'Pune',
+    },
+    education: [
+      {
+        id: '1',
+        degree: 'B.Tech',
+        major: 'CSE',
+        university: 'X College',
+        location: 'Pune',
+        graduationMonth: 'May',
+        graduationYear: '2024',
+        gpa: '',
+      },
+    ],
+    experience: [
+      {
+        id: '1',
+        jobTitle: 'Developer',
+        company: 'X',
+        location: 'Pune',
+        startMonth: 'Jun',
+        startYear: '2024',
+        endMonth: '',
+        endYear: '',
+        isCurrent: true,
+        bullets: Array.from(
+          { length: 8 },
+          (_, k) =>
+            `built a service that handled ${k + 5} thousand requests a day for 20 internal users`
+        ),
+      },
+    ],
+    leadership: [],
+    projects: [],
+    certifications: { bullets: [] },
+    skills: { technical: [], languages: [], interests: [] },
+  }
+  const r = scoreBuiltResume(lower as never)
+  ok('builder bullets typed in lower case are still scored', !!r && r.score >= 70, String(r?.score))
+}
+ok(
+  '"Phase I trial" is not first person',
+  !(
+    coachBullet('Led Phase I trial of 200 patients across 4 hospitals in 2 states')?.fix ?? []
+  ).some((f) => /"I"/.test(f))
+)
+ok(
+  '"dynamic pricing" is not filler',
+  !(
+    coachBullet('Built dynamic pricing engine that raised revenue by 12% in 3 months')?.fix ?? []
+  ).some((f) => /filler/.test(f))
+)
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed')
 process.exit(failed ? 1 : 0)
