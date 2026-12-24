@@ -750,39 +750,72 @@ export default function AtsFileChecker() {
           </details>
 
           {readable && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Link
-                href="/resume-keyword-checker"
-                onClick={sendToKeywordChecker}
-                className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
-              >
-                <span className={`block ${kicker} text-signal-strong`}>Next · keywords</span>
-                <span className="mt-1 block text-h4 font-semibold text-fg">
-                  Check this text against a job post
-                </span>
-                <span className="mt-1 block text-small text-fg-2">
-                  Opens the keyword checker with this text already in it (saved on this device
-                  only).
-                </span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setRes(null)
-                  setPhase('idle')
-                  setNote('')
-                  inputRef.current?.click()
-                }}
-                className="rounded-xl border border-border bg-surface px-5 py-4 text-left transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
-              >
-                <span className={`block ${kicker} text-fg-3`}>Fixed something?</span>
-                <span className="mt-1 block text-h4 font-semibold text-fg">
-                  Check the new version
-                </span>
-                <span className="mt-1 block text-small text-fg-2">
-                  Export again from Word or Google Docs and drop it in.
-                </span>
-              </button>
+            <div>
+              <p className="text-h4 font-bold text-fg">What next?</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRes(null)
+                    setPhase('idle')
+                    setNote('')
+                    inputRef.current?.click()
+                  }}
+                  className="rounded-3xl bg-sun-soft p-5 text-left ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
+                >
+                  <span className="block text-caption font-semibold uppercase tracking-[0.08em] text-sun-ink">
+                    Fixed something?
+                  </span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">
+                    Check the new version
+                  </span>
+                  <span className="mt-1 block text-small text-fg-2">
+                    Export again from Word or Google Docs and drop it in.
+                  </span>
+                </button>
+                <Link
+                  href="/free-resume-builder"
+                  className="rounded-3xl bg-surface p-5 text-left ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
+                >
+                  <span className="block text-caption font-semibold uppercase tracking-[0.08em] text-signal">
+                    Rewrite it
+                  </span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">
+                    Rebuild it in our builder
+                  </span>
+                  <span className="mt-1 block text-small text-fg-2">
+                    One clean column, each line coached as you type, Word file at the end.
+                  </span>
+                </Link>
+                <Link
+                  href="/cover-letter"
+                  className="rounded-3xl bg-surface p-5 text-left ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
+                >
+                  <span className="block text-caption font-semibold uppercase tracking-[0.08em] text-signal">
+                    Next step
+                  </span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">
+                    Write the cover letter
+                  </span>
+                  <span className="mt-1 block text-small text-fg-2">
+                    Part by part, with 10 checks and samples.
+                  </span>
+                </Link>
+                <Link
+                  href="/free-mock-interview"
+                  className="rounded-3xl bg-leaf-soft p-5 text-left ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
+                >
+                  <span className="block text-caption font-semibold uppercase tracking-[0.08em] text-leaf">
+                    Then
+                  </span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">
+                    Practise the interview
+                  </span>
+                  <span className="mt-1 block text-small text-fg-2">
+                    Answer out loud to an AI interviewer and hear what was thin.
+                  </span>
+                </Link>
+              </div>
             </div>
           )}
           {!readable && ex.kind === 'doc' && (
