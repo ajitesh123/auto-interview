@@ -43,35 +43,8 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// GET endpoint to retrieve all saved resumes (for debugging)
+// There is no GET here. A debugging endpoint used to list every saved resume's id, name and email
+// to anyone (closed 25 Dec 2026).
 export async function GET() {
-  try {
-    const resumes = resumeStoreOperations.getAll()
-
-    return NextResponse.json({
-      success: true,
-      data: {
-        resumes: resumes.map((resume) => ({
-          id: resume.id,
-          contact: {
-            name: resume.contact?.name || '',
-            email: resume.contact?.email || '',
-          },
-          createdAt: resume.createdAt,
-          updatedAt: resume.updatedAt,
-        })),
-        total: resumes.length,
-      },
-    })
-  } catch (error) {
-    console.error('Error retrieving resumes:', error)
-    return NextResponse.json(
-      {
-        success: false,
-        message: 'Internal server error',
-        error: error instanceof Error ? error.message : 'Unknown error',
-      },
-      { status: 500 }
-    )
-  }
+  return NextResponse.json({ success: false, message: 'Not found' }, { status: 404 })
 }

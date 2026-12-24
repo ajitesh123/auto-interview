@@ -6,25 +6,13 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url)
     const resumeId = searchParams.get('id')
 
-    // If no ID provided, return all resumes
+    // No id: nothing to return. This used to list every saved resume's id, name and email to
+    // anyone who asked (closed 25 Dec 2026). A resume is reachable only by its own id.
     if (!resumeId) {
-      const resumes = resumeStoreOperations.getAll()
-
-      return NextResponse.json({
-        success: true,
-        data: {
-          resumes: resumes.map((resume) => ({
-            id: resume.id,
-            contact: {
-              name: resume.contact?.name || '',
-              email: resume.contact?.email || '',
-            },
-            createdAt: resume.createdAt,
-            updatedAt: resume.updatedAt,
-          })),
-          total: resumes.length,
-        },
-      })
+      return NextResponse.json(
+        { success: false, message: 'Resume id is required' },
+        { status: 400 }
+      )
     }
 
     // Get specific resume by ID
