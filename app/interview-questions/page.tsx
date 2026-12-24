@@ -2,7 +2,6 @@ import React from 'react'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import { ROLE_HUBS } from '@/data/roleHubs'
 import {
@@ -11,15 +10,55 @@ import {
   SectionHead,
   btnSecondary,
   container,
-  kicker,
   link,
 } from '@/components/interviewQuestions/ui'
 import { BEHAVIORAL_QUESTIONS, ROLE_INTERVIEW_QUESTIONS } from '@/data/interviewQuestionsData'
+import QuestionPractice, {
+  type PracticeSet,
+} from '@/components/interviewQuestions/QuestionPractice'
+
+const unquote = (s: string) => s.replace(/^["“]+|["”]+$/g, '').trim()
+
+// Practise-in-place sets: common behavioral questions first, then one set per role.
+const PRACTICE_SETS: PracticeSet[] = [
+  {
+    id: 'behavioral',
+    label: 'Common questions',
+    questions: Object.values(BEHAVIORAL_QUESTIONS).map((b) => ({
+      q: b.questionText,
+      meta: `Behavioral · ${b.framework}`,
+      checks: [
+        ...b.goodSampleAnswer.breakdown.map(
+          (s) => `${s.step.replace(/^\d+\.\s*/, '')}: ${s.content}`
+        ),
+        'Stayed under about two minutes, with no blame on others',
+      ],
+      model: unquote(b.goodSampleAnswer.script),
+      href: `/interview-questions/behavioral/${b.slug}`,
+    })),
+  },
+  ...Object.values(ROLE_INTERVIEW_QUESTIONS).map((r) => ({
+    id: r.slug,
+    label: r.roleName,
+    questions: r.topQuestions.map((t) => ({
+      q: t.question,
+      meta: `${r.roleName} · ${t.category} · ${t.difficulty}`,
+      checks: [
+        'Answered the question in your first sentence',
+        `Covered the key point: ${t.keyTakeaway}`,
+        `Kept an order the interviewer can follow: ${t.frameworkTip}`,
+        'Gave one example from your own work, with a number if you have one',
+      ],
+      model: unquote(t.modelAnswer),
+      href: `/interview-questions/${r.slug}`,
+    })),
+  })),
+]
 
 export const metadata: Metadata = {
   title: 'Top Interview Questions & Model Answers (2026 Guide)',
   description:
-    '14 behavioral interview questions and 22 role question banks, each with a model answer, a weak answer and why it fails, plus free tools and a free voice mock interview.',
+    'Practise interview questions on the page: pick your role, answer with a timer, tick a checklist and compare with an example answer. 14 common questions and 22 roles, free, no login.',
   keywords: [
     'interview questions and answers',
     'behavioral interview questions',
@@ -80,7 +119,7 @@ export default function InterviewQuestionsHubPage() {
     },
     {
       q: 'Can I practise these questions out loud for free?',
-      a: 'Yes. The free mock interview runs on Tough Tongue AI: a voice interviewer asks the questions, follows up on your answers and tells you what was strong and what was thin.',
+      a: 'Yes, two ways. On this page: pick your role, start the timer, answer out loud (or type), tick the checklist and compare with the example answer; nothing is recorded or sent. For a full round with follow-up questions, the free mock interview uses a voice interviewer from Tough Tongue AI (our product).',
     },
     {
       q: 'Should I memorise the model answers?',
@@ -119,6 +158,25 @@ export default function InterviewQuestionsHubPage() {
       })),
     ],
   }
+
+  const PRACTICE_STEPS = [
+    {
+      t: 'Answer cold (2 min)',
+      d: 'Start the timer and answer before reading anything. This is what you would say today.',
+    },
+    {
+      t: 'Check it (2 min)',
+      d: 'Tick the checklist. Most first answers miss the result or spend too long on the setup.',
+    },
+    {
+      t: 'Compare (3 min)',
+      d: 'Read the example for its shape, not its words. Note the one thing it does that yours did not.',
+    },
+    {
+      t: 'Answer again (3 min)',
+      d: 'Say it once more with your own example and number. Stop when it fits in one to two minutes.',
+    },
+  ]
 
   const tools = [
     {
@@ -162,28 +220,51 @@ export default function InterviewQuestionsHubPage() {
       <div className="bg-bg text-fg">
         <div className={`${container} pb-10 pt-8 md:pt-12`}>
           <Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Interview questions' }]} />
-          <header className="mt-8 max-w-3xl">
-            <div className={`${kicker} text-signal-strong`}>
-              Question bank · {behavioralList.length} behavioral · {roleList.length} roles ·{' '}
-              {nRoleQs} role questions · Free, no login
+          <div className="mt-8 grid items-start gap-10 md:grid-cols-12">
+            <header className="md:col-span-5">
+              <div className="inline-flex rounded-full bg-sun-soft px-3 py-1 text-caption font-semibold text-fg">
+                {behavioralList.length} common · {roleList.length} roles · free, no login
+              </div>
+              <h1 className="mt-4 text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
+                Interview questions, with answers you can say out loud
+              </h1>
+              <p className="mt-4 max-w-[46ch] text-body-lg text-fg-2">
+                Pick your role, answer one question with the timer, tick what you covered, then
+                compare with an example answer.
+              </p>
+              <div className="mt-6 flex flex-wrap items-start gap-3">
+                <a href="#behavioral" className={btnSecondary}>
+                  All common questions
+                </a>
+                <a href="#roles" className={btnSecondary}>
+                  By role
+                </a>
+              </div>
+            </header>
+            <div className="md:col-span-7">
+              <QuestionPractice sets={PRACTICE_SETS} />
             </div>
-            <h1 className="mt-4 font-serif text-h1 font-medium text-fg md:text-display">
-              Interview questions, with answers you can say out loud
-            </h1>
-            <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-              Pick the question that worries you or your role. Every guide shows a model answer, a
-              weak answer and why it fails, then a free tool to write your own.
-            </p>
-            <div className="mt-7 flex flex-wrap items-start gap-3">
-              <MockInterviewButton />
-              <a href="#behavioral" className={btnSecondary}>
-                Behavioral questions
-              </a>
-              <a href="#roles" className={btnSecondary}>
-                By role
-              </a>
-            </div>
-          </header>
+          </div>
+
+          <section aria-labelledby="how-title" className="mt-16">
+            <h2 id="how-title" className="text-h3 font-bold tracking-[-0.01em] text-fg">
+              Ten minutes a question: how to practise
+            </h2>
+            <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {PRACTICE_STEPS.map((p, k) => (
+                <li
+                  key={p.t}
+                  className={`rounded-3xl p-5 shadow-lift ${k === 0 ? 'bg-sun-soft' : 'bg-surface ring-1 ring-border'}`}
+                >
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-fg text-caption font-bold text-white">
+                    {k + 1}
+                  </span>
+                  <h3 className="mt-3 text-body font-semibold leading-snug text-fg">{p.t}</h3>
+                  <p className="mt-1.5 text-small leading-relaxed text-fg-2">{p.d}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
 
         {/* Behavioral */}
