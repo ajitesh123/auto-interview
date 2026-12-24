@@ -1,6 +1,6 @@
 import type { ResumeData } from '@/lib/resumeStore'
 import type { Extracted } from './extract'
-import { contentChecks, scoreOf } from './score'
+import { bodyLines, contentChecks, scoreOf } from './score'
 
 /**
  * Score a resume typed into our builder, before download, with the ATS checker's own writing rules.
@@ -91,15 +91,25 @@ function scoreBuilt(d: ResumeData) {
   const s = scoreOf([], content)
   const impact = s.pillars.find((p) => p.id === 'impact')?.score ?? null
   if (impact === null || Number.isNaN(impact)) return null
+  // Two good bullets are not a strong resume: with under 5 lines to judge the score stops at 60.
+  const judgedLines = bodyLines(ex).length
+  const thin = judgedLines < 5
+  // The builder has date fields only for jobs and positions. With none of those, "add dates" is
+  // advice the person cannot act on here.
+  const noDatedSections = !(d.experience ?? []).length && !(d.leadership ?? []).length
   return {
-    score: impact,
+    score: thin ? Math.min(60, impact) : impact,
+    /** true when fewer than 5 full lines could be judged (the score is capped at 60) */
+    thin,
+    judgedLines,
     fixes: content
-      .filter((c) => c.status !== 'pass')
+      .filter((c) => c.status !== 'pass' && c.status !== 'na')
+      .filter((c) => !(noDatedSections && c.id === 'dates'))
       .sort((a, b) => (a.credit ?? 0) - (b.credit ?? 0))
       .slice(0, 3)
       .map((c) => ({ label: c.label, detail: c.detail, fix: c.fix })),
     good: content.filter((c) => c.status === 'pass').length,
-    total: content.length,
+    total: content.filter((c) => c.status !== 'na').length,
     /** false when the resume is too thin or too long: the page must not call it ready to send */
     lengthOk: content.find((c) => c.id === 'length')?.status === 'pass',
   }

@@ -3,7 +3,7 @@
  * Each check names the help pages it rests on (keys into sources.ts), so the UI can show
  * "Greenhouse, Talview, MIT say so" under every result instead of our opinion.
  */
-import { contactFound, type Extracted } from './extract'
+import { capTokens, contactFound, type Extracted } from './extract'
 import type { SourceKey } from './sources'
 
 export type Status = 'pass' | 'warn' | 'fail' | 'na'
@@ -46,9 +46,18 @@ const HEADS: [string, RegExp][] = [
   ['Summary', /^(summary|profile|professional summary|about me|objective)\b/i],
 ]
 
+// A short sentence is not a heading: "Experience in sales", "Internship at Acme", "Tools used: Excel",
+// "No experience", "Good communication skills", "Profile picture".
+const SENTENCE_TAIL =
+  /\b(experience|employment|internships?|skills|expertise|tools|technologies|education|profile|projects?|summary|objective)\s+(in|at|is|was|are|were|used|i|with|on|as|from|to|done|picture|photo|gap|gained|learned|learnt|include|includes|included)\b/i
+const SENTENCE_HEAD =
+  /^(no|good|great|excellent|strong|basic|my|any|some|have|having|has|with|little|rich|vast|i)\s/i
+const isHeadingLine = (l: string, re: RegExp) =>
+  re.test(l) && !SENTENCE_TAIL.test(l) && !SENTENCE_HEAD.test(l)
+
 export function headingsFound(lines: string[]): string[] {
   const short = lines.map((l) => l.replace(/[:|•]/g, '').trim()).filter((l) => l.length <= 40)
-  return HEADS.filter(([, re]) => short.some((l) => re.test(l))).map(([n]) => n)
+  return HEADS.filter(([, re]) => short.some((l) => isHeadingLine(l, re))).map(([n]) => n)
 }
 
 const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`
@@ -361,7 +370,7 @@ export function runChecks(ex: Extracted): Check[] {
   if (ex.pages !== null)
     c.push({
       id: 'pages',
-      label: 'Length',
+      label: 'Page count',
       status: ex.pages <= 2 ? 'pass' : 'warn',
       detail: `${plural(ex.pages, 'page')}.${ex.pages > 2 ? ' A parser reads every page, but a recruiter skims. Two pages or fewer is easier to read.' : ''}`,
       fix: ex.pages > 2 ? 'Cut older roles to one line each.' : undefined,
@@ -420,7 +429,8 @@ export function parsedFields(ex: Extracted) {
         !/^(resume|curriculum vitae|cv)$/i.test(l) &&
         headingsFound([l]).length === 0
     )
-  const email = ex.streamText.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)?.[0] ?? null
+  const email =
+    capTokens(ex.streamText).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)?.[0] ?? null
   const phoneLine = ex.streamText
     .split('\n')
     .map((l) => l.match(/(\+?\d[\d \t().\-‑–]{8,}\d)/g) ?? [])

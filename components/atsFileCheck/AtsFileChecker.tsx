@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { contentChecks, lineFeedback, looksLikeResume, scoreOf } from '@/data/atsFileCheck/score'
 import { matchOf, matchRole } from '@/data/atsFileCheck/match'
 import ScoreReport from './ScoreReport'
@@ -278,19 +278,38 @@ export default function AtsFileChecker() {
   }, [res, phase])
 
   const ex = res?.ex
-  const checks = res?.checks ?? []
+  const checks = useMemo(() => res?.checks ?? [], [res])
   const s = summary(checks)
-  const content = ex && !ex.error && !ex.password ? contentChecks(ex) : []
-  // A real job post wins over the role list, but only when we recognise at least 3 skills in it.
-  // Otherwise the chosen role is used, and with no role the thin post result is kept so the page
-  // can say why there is no match score.
-  const postMatch = ex && content.length && jobPost ? matchOf(jobPost, ex.streamText) : null
-  const roleMatched = ex && content.length && roleId ? matchRole(roleId, ex.streamText) : null
-  const match =
-    (postMatch && postMatch.keywords >= 3 ? postMatch : null) ?? roleMatched ?? postMatch
-  const score = scoreOf(checks, content, match)
-  const lines = ex && content.length ? lineFeedback(ex) : { strong: [], rewrite: [] }
-  const jumps = ex ? columnJumps(ex, 1) : { jumps: 0, lines: 0 }
+  // Everything that scores is worked out in one place and fails safe: if a rule ever throws on an
+  // odd file, the page still shows the file checks and the text a parser read.
+  const { content, match, score, lines, jumps } = useMemo(() => {
+    const noLines = { strong: [], rewrite: [] } as ReturnType<typeof lineFeedback>
+    try {
+      const content = ex && !ex.error && !ex.password ? contentChecks(ex) : []
+      // A real job post wins over the role list, but only when we recognise at least 3 skills in
+      // it. Otherwise the chosen role is used, and with no role the thin post result is kept so
+      // the page can say why there is no match score.
+      const postMatch = ex && content.length && jobPost ? matchOf(jobPost, ex.streamText) : null
+      const roleMatched = ex && content.length && roleId ? matchRole(roleId, ex.streamText) : null
+      const match =
+        (postMatch && postMatch.keywords >= 3 ? postMatch : null) ?? roleMatched ?? postMatch
+      return {
+        content,
+        match,
+        score: scoreOf(checks, content, match),
+        lines: ex && content.length ? lineFeedback(ex) : noLines,
+        jumps: ex ? columnJumps(ex, 1) : { jumps: 0, lines: 0 },
+      }
+    } catch {
+      let score = scoreOf([], [], null)
+      try {
+        score = scoreOf(checks, [], null)
+      } catch {
+        /* keep the empty score */
+      }
+      return { content: [], match: null, score, lines: noLines, jumps: { jumps: 0, lines: 0 } }
+    }
+  }, [ex, checks, jobPost, roleId])
   const split = ex?.columnPages.find((c) => c.page === 1)
   const isPdf = ex?.kind === 'pdf'
   const isDocx = ex?.kind === 'docx'
@@ -372,7 +391,8 @@ export default function AtsFileChecker() {
         </div>
         <p className="mt-4 text-body-lg font-semibold text-fg">Drop your resume here</p>
         <p className="mt-1 text-small text-fg-2">
-          PDF or Word (.docx). It is read inside this browser tab and never uploaded.
+          PDF or Word (.docx). It is read inside this browser tab and never uploaded. Works for
+          resumes written in English.
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <button

@@ -59,6 +59,9 @@ export const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/
 // no newlines inside a match: a postcode on one line and a phone on the next must not merge
 export const PHONE_RE = /(\+?\d[\d \t().\-\u2011\u2013]{8,}\d)/g
 
+/** A very long unbroken run is not an email or a phone, and it makes the patterns slow. */
+export const capTokens = (s: string) => s.replace(/\S{200,}/g, ' ')
+
 export function hasPhone(s: string): boolean {
   const lines = s.split('\n')
   if (lines.some((line) => phoneOnLine(line))) return true
@@ -92,7 +95,8 @@ function phoneOnLine(s: string): boolean {
   })
 }
 
-export function contactFound(s: string): string[] {
+export function contactFound(raw: string): string[] {
+  const s = capTokens(raw)
   const out: string[] = []
   if (EMAIL_RE.test(s)) out.push('email')
   if (hasPhone(s)) out.push('phone')

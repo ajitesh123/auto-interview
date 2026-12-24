@@ -13,18 +13,18 @@ import type { Extracted } from './extract'
 // mathematics to 180 students"). The lists are long on purpose: a short whitelist of "power verbs"
 // marked good resumes down for using a verb we did not list (QA on 38 files, 25 Dec 2026).
 const IRREGULAR = new Set(
-  `built led won wrote ran cut grew drove sold taught set made took gave began held kept brought sent spent oversaw undertook rebuilt redid spoke chose found got met paid put read saw stood told understood withdrew arose became bought caught dealt drew fed flew forecast froze hit hung knew laid left lent lost meant overcame rose shot shrank sought spun spread stuck struck swept swore threw undid upheld wove rewrote beat split shrunk sped overtook outgrew withstood foresaw strove wound bid bound bred dug fought heard lit rode rang sang sank sat slid stole swam tore woke wore cofounded rethought resold outsold underwent overhauled reset broke thought stuck bore`.split(
+  `built led won wrote ran cut grew drove sold taught set made took gave began held kept brought sent spent oversaw undertook rebuilt redid spoke chose found got met paid put read saw stood told understood withdrew arose became bought caught dealt drew fed flew forecast froze hit hung knew laid left lent lost meant overcame rose shot shrank sought spun spread stuck struck swept swore threw undid upheld wove rewrote beat split shrunk sped overtook outgrew withstood foresaw strove wound bid bound bred dug fought heard lit rode rang sang sank sat slid stole swam tore woke wore cofounded rethought resold outsold underwent overhauled reset broke thought stuck bore upsold`.split(
     ' '
   )
 )
 const PRESENT = new Set(
-  `manage lead build design develop own run drive analyse analyze create deliver support maintain write plan coordinate handle prepare present review train mentor test deploy monitor negotiate sell research track report oversee conduct implement optimise optimize automate teach coach close generate grow head ship partner guide scale serve ensure achieve improve reduce increase launch work collaborate perform execute supervise liaise evaluate assess tutor audit file reconcile source recruit hire onboard draft edit publish host organise organize facilitate champion pioneer secure win earn raise save boost streamline troubleshoot debug refactor code program advise consult define identify resolve respond answer process operate assemble inspect calibrate bring keep hold make take give spend send architect spearhead direct establish administer advocate allocate assist chair compile compute configure contribute control convert counsel cultivate document educate enable engage enforce engineer estimate examine expand forecast formulate foster help integrate interview investigate market measure model orchestrate participate procure produce promote provide qualify schedule screen simplify solve steer use validate verify open offer cover apply act set cut put beat bid adapt approve arrange calculate chase collect communicate complete compose consolidate construct curate decide dispatch distribute diagnose draw file fix forecast gather govern illustrate inform install instruct introduce mediate migrate moderate motivate nurture obtain prioritise prioritize purchase redesign refine represent restructure retain revamp rewrite standardise standardize submit sustain tailor translate transform triage update upgrade volunteer`.split(
+  `manage lead build design develop own run drive analyse analyze create deliver support maintain write plan coordinate handle prepare present review train mentor test deploy monitor negotiate sell research track report oversee conduct implement optimise optimize automate teach coach close generate grow head ship partner guide scale serve ensure achieve improve reduce increase launch work collaborate perform execute supervise liaise evaluate assess tutor audit file reconcile source recruit hire onboard draft edit publish host organise organize facilitate champion pioneer secure win earn raise save boost streamline troubleshoot debug refactor code program advise consult define identify resolve respond answer process operate assemble inspect calibrate bring keep hold make take give spend send architect spearhead direct establish administer advocate allocate assist chair compile compute configure contribute control convert counsel cultivate document educate enable engage enforce engineer estimate examine expand forecast formulate foster help integrate interview investigate market measure model orchestrate participate procure produce promote provide qualify schedule screen simplify solve steer use validate verify open offer cover apply act set cut put beat bid adapt approve arrange calculate chase collect communicate complete compose consolidate construct curate decide dispatch distribute diagnose draw file fix forecast gather govern illustrate inform install instruct introduce mediate migrate moderate motivate nurture obtain prioritise prioritize purchase redesign refine represent restructure retain revamp rewrite standardise standardize submit sustain tailor translate transform triage update upgrade volunteer staff`.split(
     ' '
   )
 )
 /** Words that end in -ed or -ing (or look like a verb) but open a description, not an action. */
 const NOT_VERB = new Set(
-  `based related skilled experienced interested needed dedicated motivated looking seeking willing hardworking outstanding seasoned accomplished certified chartered advanced qualified talented detailoriented resultsoriented goaloriented engineering accounting consulting marketing banking nursing advertising manufacturing publishing proven committed driven focused rounded versed spirited minded`.split(
+  `based related skilled experienced interested needed dedicated motivated looking seeking willing hardworking outstanding seasoned accomplished certified chartered advanced qualified talented detailoriented resultsoriented goaloriented engineering accounting consulting marketing banking nursing advertising manufacturing publishing proven committed driven focused rounded versed spirited minded need speed seed hundred embedded detailed limited unmarried married`.split(
     ' '
   )
 )
@@ -33,21 +33,50 @@ const NOT_VERB = new Set(
 const DESCRIBES = /^(and|professional|individual|person|candidate|graduate|student|fresher)\b/i
 /** One word: does it read as a verb? (Used where only the first word is known.) */
 export const startsWithAction = (w: string) =>
+  w.length <= 40 &&
   !NOT_VERB.has(w) &&
   (/[a-z]{2,}ed$/.test(w) || /[a-z]{4,}ing$/.test(w) || IRREGULAR.has(w) || PRESENT.has(w))
+/** "Self-motivated fresher", "Result-oriented professional", "Well-versed in": a description. */
+const COMPOUND_TRAIT =
+  /-(motivated|oriented|versed|focused|driven|based|minded|spirited|rounded|skilled|organised|organized)$/i
+/**
+ * Words on the NOT_VERB list that are real actions when a count or an object follows:
+ * "Qualified 120 leads", "Motivated a team of 12", "Marketing 6 products".
+ */
+const VERB_IF_OBJECT = new Set(
+  `qualified motivated certified advanced dedicated focused committed marketing consulting`.split(
+    ' '
+  )
+)
 /**
  * Words that are both a verb and a noun ("Head", "Lead", "Program", "Process", "Design", "Research").
  * Followed by a job word they are a title, not an action: "Head of Sales", "Program manager",
  * "Process owner", "Design Engineer", "Research Intern".
  */
 const TITLE_NEXT =
-  /^(of|manager|managers|owner|engineer|engineers|analyst|officer|executive|director|coordinator|co-ordinator|associate|intern|trainee|specialist|consultant|developer|designer|assistant|administrator|supervisor|representative|scientist|lead|head|in-charge|incharge|architect|fellow|scholar|united)$/i
+  /^(of|manager|managers|owner|engineer|engineers|analyst|officer|executive|director|coordinator|co-ordinator|associate|intern|trainee|specialist|consultant|developer|designer|assistant|administrator|supervisor|representative|scientist|lead|head|in-charge|incharge|architect|fellow|scholar|united|nurse|boy|girl)$/i
 /** A whole line: does it open with an action word? */
 export function opensWithAction(line: string): boolean {
-  const w = words(line)
-  const first = (w[0] ?? '').toLowerCase().replace(/[^a-z]/g, '')
+  let w = words(line)
+  // one adverb in front does not hide the action: "Successfully delivered 5 projects"
+  if (w.length > 2 && /^[A-Za-z]{3,}ly$/.test(w[0]) && /^[a-z]+$/.test(w[1])) {
+    const second = w[1].toLowerCase()
+    if (/[a-z]{2,}ed$/.test(second) || IRREGULAR.has(second)) w = w.slice(1)
+  }
+  if (COMPOUND_TRAIT.test((w[0] ?? '').replace(/[^A-Za-z-]/g, ''))) return false
+  const first = (w[0] ?? '')
+    .slice(0, 60)
+    .toLowerCase()
+    .replace(/[^a-z]/g, '')
+  if (VERB_IF_OBJECT.has(first)) {
+    const digit = /^[₹$€£~]?\d/.test(w[1] ?? '')
+    const article = /^(a|an|the)$/i.test(w[1] ?? '')
+    return first.endsWith('ing') ? digit : digit || article
+  }
   if (!startsWithAction(first)) return false
   const next = (w[1] ?? '').replace(/[^A-Za-z-]/g, '')
+  // "Open to relocation" is not something you did
+  if (first === 'open' && /^to$/i.test(next)) return false
   if ((first === 'organised' || first === 'organized') && (/,$/.test(w[0]) || DESCRIBES.test(next)))
     return false
   // past-tense verbs are never titles; base forms and -ing words can be ("Training Manager",
@@ -88,22 +117,45 @@ const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0)
  * from Word or LibreOffice gives U+F0B7 before every bullet, and without stripping it no line
  * "starts with an action".
  */
-const BULLET_MARKS = '\\s•·▪◦\\-–*●○■\\uE000-\\uF8FF➢❖✓✔◆▸►‣⁃□◾➤»'
+const BULLET_MARKS = '\\s•·▪◦\\-–—*●○■\\uE000-\\uF8FF➢❖✓✔◆▸►‣⁃□◾➤»→➔★▶◼⚫✦☑√❑~+>='
 const LEADING_MARKS = new RegExp(`^[${BULLET_MARKS}]+`)
-const STARTS_WITH_BULLET = /^\s*[•·▪◦\-–*●○■\uE000-\uF8FF➢❖✓✔◆▸►‣⁃□◾➤»]/
+/** List numbering in front of a line: "1.", "2)", "(3)", "a)", "(iv)", and Word's hollow bullet "o". */
+const NUMBERING = /^(\(?(\d{1,2}|[A-Za-z]|[ivxIVX]{1,4})[.)]\s+|\(\d{1,2}\)\s*|o\s+(?=[A-Z]))/
+const MARK_FIRST = new RegExp(`^[${BULLET_MARKS.slice(2)}]`)
+const startsWithBullet = (t: string) => {
+  const s = t.trimStart()
+  return MARK_FIRST.test(s) || NUMBERING.test(s)
+}
 export function stripLabel(line: string): string {
-  const l = line.replace(LEADING_MARKS, '').trim()
+  // a mark may carry an invisible variation selector (▪︎): drop those first
+  const l = line
+    .replace(/\uFE0E|\uFE0F/g, '')
+    .replace(LEADING_MARKS, '')
+    .replace(NUMBERING, '')
+    .trim()
   const m = l.match(/^(.{1,40}?)\s+[-–•·▪●]\s+(\S.*)$/)
   if (m && words(m[1]).length <= 4 && !/\d/.test(m[1]) && words(m[2]).length >= 5) {
     if (opensWithAction(m[2]) || WEAK.test(m[2])) return m[2].trim()
   }
+  // "Key achievement: reduced defects by 18%": the sentence starts after the short label
+  const c = l.match(/^([^:]{1,30}):\s+(\S.*)$/)
+  if (c && words(c[1]).length <= 3 && !/\d/.test(c[1]) && words(c[2]).length >= 4) {
+    if (opensWithAction(c[2])) return c[2].trim()
+  }
   return l
 }
 
-const MONTH = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?[\s’'-]*\d{2,4}\b/i
+/** Month names only: "Decreased 15%" and "Marketing 20 campaigns" are not dates. */
+const MONTH_NAME =
+  '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
+const MONTH = new RegExp(`\\b${MONTH_NAME}\\.?[\\s’'-]*\\d{2,4}\\b`, 'i')
+const SHORT_DATES = new RegExp(
+  `\\b${MONTH_NAME}\\.?[\\s’'-]*(\\d{2})\\b(?!\\d)|[’'](\\d{2})\\b(?!\\d)|\\b(?:19|20)\\d{2}\\s*[-–—]\\s*(\\d{2})\\b(?![\\d,.%])`,
+  'gi'
+)
 /** "Jun 2021 - Present", "May’24 – Jul’24", "2019-21", "2018 to 2020": a job, degree or project line. */
 const DATE_RANGE =
-  /((19|20)\d{2}|[’']\d{2})(\s*[-–—]\s*|\s+to\s+)((19|20)\d{2}\b|\d{2}\b(?![,.%\d])|present|till date|to date|current|now\b|ongoing|(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?[\s’'-]*\d{2,4})/i
+  /(\b(19|20)\d{2}|[’']\d{2})(\s*[-–—]\s*|\s+to\s+)((19|20)\d{2}\b|\d{2}\b(?![,.%\d])|present|till date|to date|current|now\b|ongoing|(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?[\s’'-]*\d{2,4})/i
 /** "Father's Name : …", "Date of Birth : …", "Languages Known : …": personal details, not work. */
 const DETAIL =
   /^((father|mother|husband|spouse|guardian)[’']?s?\s+name|date of birth|d\.?o\.?b\.?|gender|sex|marital status|nationality|religion|caste|category|languages?( known)?|address|permanent address|present address|correspondence address|place|date|passport( no\.?| number)?|hobbies|interests|mobile|phone|contact( no\.?)?|e-?mail|linkedin|github)\s*[:\-–]/i
@@ -115,32 +167,56 @@ const YEAR_FOLLOW =
   /^\s+(and|to|till|until|onwards|batch|as|with|at|in|on|for|by|across|through|after|before|when|while|during|the|was|were|from|that|which|where|i|we)\b/i
 /** Digits that label something instead of counting it. */
 const LABEL_NUMBER =
-  /\b(ISO|IEC|IATF|AS|Class|Classes|Std|Standard|Standards|Grade|Grades|Sector|Flat|Plot|House|Road|Street|Block|Ward|Room|No\.?|Windows|Office|Level|Paper|Section|Semester|Phase|Tier|Python|Java|Angular|HTML|CSS|ES|ERP|Form|Schedule)\s*(No\.?\s*)?\d+(\.\d+)?(:\d{4})?(\s*(and|to|&|,|\/|-)\s*\d+\b)*/gi
+  /\b(ISO|IEC|IATF|AS|Class|Classes|Std|Standard|Standards|Grade|Grades|Sector|Flat|Plot|House|Road|Street|Block|Ward|Room|No\.?|Windows|Office|Level|Paper|Section|Semester|Phase|Tier|Python|Java|Angular|HTML|CSS|ES|ERP|Form|Schedule)\s*(No\.?\s*)?\d+(\.\d+)?(:\d{4})?(\s*(and|to|&|,|\/|-)\s*(\d{1,2}|\d{4,5})\b(?!\s+(laptops?|users?|students?|employees?|devices?|machines?|people|seats?|clients?|customers?|servers?|pcs?|desktops?)\b))*/gi
+/** Label words that are also verbs: "Schedule 20 interviews", "Block 12 fraudulent accounts". */
+const VERB_LABEL = /^(schedule|block|house|room)\b/i
 const LABEL_TOKEN =
   /(^|[^A-Za-z0-9])(B2B|B2C|B2G|D2C|C2C|P2P|H[12]|Q[1-4]|5S|8D|[23]D|Web3|S3|EC2|K8s|I2C|[345]G|24x7|24\/7|10\+2|O365|MP[34]|G20|N95)(?![A-Za-z0-9])/gi
+/** Names with a digit in them: a product, a standard or a version, not a count. */
+const NAME_NUMBER =
+  /\b(COVID[- ]?19|360[- ]degree|GPT-?\d(\.\d)?o?|IPv[46]|OAuth\s?2(\.0)?|HTTP\/[123](\.\d)?|S\/4\s?HANA|Llama\s?\d(\.\d)?|v\d+(\.\d+)+|Version\s+\d+(\.\d+)*|Industry\s4\.0|Web\s?2\.0)(?![A-Za-z0-9])/gi
 const PHONE_LIKE = /\+?\d[\d ()-]{8,}\d/g
+/** A word after a number that says the number counts something: "2000 users", "100000 records". */
+const UNIT_AFTER =
+  /^\+?\s*(\+\s*)?(users?|employees?|customers?|clients?|students?|people|members?|records?|orders?|calls?|tickets?|leads?|units?|hours?|hrs?|ms|crores?|lakhs?|rows?|transactions?|stores?|items?|products?|vendors?|accounts?|staff|applicants?|candidates?|participants?|teams?|kg|km|mw|kw|tons?|tonnes?|pages?|files?|devices?|laptops?|servers?|sites?|outlets?|branches|invoices?|skus?|visitors?|subscribers?|followers?|downloads?|installs?|sessions?|queries|requests?|hires|engineers?|developers?|agents?|reps?|workers?|farmers?|patients?|beds?|seats?|villages?|schools?|colleges?|learners?|trainees?|volunteers?|attendees?|delegates?|shipments?|parcels?|deliveries|vehicles?|machines?|parts?|documents?|contracts?|claims?|loans?|cases?|bugs?|issues?|tests?|lines?|emails?|messages?|posts?|articles?|videos?|images?|samples?|rupees|dollars?|euros?)\b/i
+/** "Batch of 2019", "Class of 2020", "FY 2023": a year even when a noun follows. */
+const YEAR_ONLY_LEAD = /\b(batch|class|year|session|fy|ay)\s+(of\s+)?$/i
 /**
  * The line with everything removed that has a digit but is not a quantity: years, phone numbers,
- * PIN codes, "ISO 9001", "Class 12", "Windows 10", "B2B", "5S". What is left answers "does this
- * line say how many, how much or how fast?". A number from 1900 to 2099 stays when it counts
- * something ("import 2000 legacy records"), not when it is a year ("in 2021", "Mar 2022").
+ * PIN codes, "ISO 9001", "Class 12", "Windows 10", "B2B", "5S", "COVID-19". What is left answers
+ * "does this line say how many, how much or how fast?". A number from 1900 to 2099 stays when it
+ * counts something ("import 2000 legacy records", "a portal for 2000 users"), not when it is a
+ * year ("in 2021", "Mar 2022"). Six digits in a row are a PIN code unless a counted thing follows
+ * ("100000 transactions").
  */
 export function quantText(line: string): string {
   let t = line.replace(PHONE_LIKE, (m) => (m.replace(/\D/g, '').length >= 10 ? ' ' : m))
   t = t.replace(/\b(19|20)\d{2}\b/g, (m: string, _c: string, off: number, str: string) => {
     const before = str.slice(0, off)
     const after = str.slice(off + m.length)
+    if (MONTH_END.test(before) || YEAR_ONLY_LEAD.test(before)) return ' '
+    if (UNIT_AFTER.test(after)) return m
     const counts =
       (/^\+/.test(after) || /^\s+[a-z]{3,}/.test(after)) &&
       !YEAR_FOLLOW.test(after) &&
-      !YEAR_LEAD.test(before) &&
-      !MONTH_END.test(before)
+      !YEAR_LEAD.test(before)
     return counts ? m : ' '
   })
   return t
-    .replace(LABEL_NUMBER, ' ')
+    .replace(NAME_NUMBER, ' ')
+    .replace(LABEL_NUMBER, (m: string, word: string, ...rest: unknown[]) => {
+      const off = rest[rest.length - 2] as number
+      const str = rest[rest.length - 1] as string
+      // "as many as 50 clients", "es 6": only the capital form is a standard
+      if (/^(as|es)$/i.test(word) && word !== word.toUpperCase()) return m
+      // a verb that opens the line counts things, it does not label them
+      if (VERB_LABEL.test(word) && !/[A-Za-z0-9]/.test(str.slice(0, off))) return m
+      return ' '
+    })
     .replace(LABEL_TOKEN, '$1 ')
-    .replace(/\b\d{6}\b/g, ' ')
+    .replace(/\b\d{6}\b/g, (m: string, off: number, str: string) =>
+      UNIT_AFTER.test(str.slice(off + m.length)) ? m : ' '
+    )
 }
 /** Does the line carry a real quantity? */
 export const hasQuantity = (line: string) => /\d/.test(quantText(line))
@@ -167,11 +243,14 @@ function standsAlone(t: string): boolean {
  * joined to the item above it only when all of this holds, otherwise the rows stay apart as before:
  * no bullet mark, not a heading or a title/date line, a normal line gap, the row above ran to the
  * right edge (so it wrapped), and the item above is a bullet, or this row starts in lower case.
+ * A row that starts with a capital and sits to the LEFT of the bullet above it is a new title or
+ * paragraph at the page margin, not the bullet's second row, and an item never takes more than
+ * four extra rows.
  * Pages read as two columns are left alone: their rows already mix both columns.
  */
 function joinWrapped(ex: Extracted): { text: string; bullet: boolean }[] {
   const ls = ex.lines
-  const out: { text: string; bullet: boolean }[] = []
+  const out: { text: string; bullet: boolean; x?: number; rows: number }[] = []
   const columnPage = new Set((ex.columnPages ?? []).map((c) => c.page))
   const gaps: number[] = []
   const right = new Map<number, number>()
@@ -188,7 +267,7 @@ function joinWrapped(ex: Extracted): { text: string; bullet: boolean }[] {
     const prevRow = ls[i - 1]
     const prev = out[out.length - 1]
     const text = l.text
-    const bullet = STARTS_WITH_BULLET.test(text)
+    const bullet = startsWithBullet(text)
     let join = false
     if (
       prev &&
@@ -206,15 +285,21 @@ function joinWrapped(ex: Extracted): { text: string; bullet: boolean }[] {
       const wrapped = width > 0 && prevRow.end >= r - width * 0.2
       const lower = /^[a-z]/.test(text.trim())
       const open = !sentenceEnd(prev.text)
+      const atMargin =
+        !lower && typeof l.x === 'number' && typeof prev.x === 'number' && l.x < prev.x - 1
       join =
+        !atMargin &&
+        prev.rows < 5 &&
         gap > 0 &&
         gap <= pitch * 1.35 &&
         wrapped &&
         !standsAlone(prevRow.text.trim()) &&
         ((prev.bullet && (open || lower)) || (lower && open))
     }
-    if (join) prev.text = prev.text.replace(/\s+$/, '') + ' ' + text.trim()
-    else out.push({ text, bullet })
+    if (join) {
+      prev.text = prev.text.replace(/\s+$/, '') + ' ' + text.trim()
+      prev.rows++
+    } else out.push({ text, bullet, x: l.x, rows: 1 })
   }
   return out
 }
@@ -305,15 +390,27 @@ export function contentChecks(ex: Extracted): Check[] {
     })
   }
 
+  // Nothing to judge (another language, or no full sentences): say so instead of scoring 0 of 0.
+  const none = lines.length === 0
+  const notJudged = (id: string, label: string) =>
+    c.push({
+      id,
+      label,
+      status: 'na',
+      detail: 'No full lines were found to judge.',
+      sources: [],
+    })
   const withNum = lines.filter(hasQuantity).length
   const numShare = pct(withNum, lines.length)
-  add(
-    'numbers',
-    'Lines with a number',
-    numShare / 60,
-    `${withNum} of ${lines.length} full lines carry a number (${numShare}%). Years, phone numbers and labels such as "ISO 9001" or "Class 12" are not counted.`,
-    'Add how many, how much or how fast to your experience and project lines: team size, money, time saved, users.'
-  )
+  if (none) notJudged('numbers', 'Lines with a number')
+  else
+    add(
+      'numbers',
+      'Lines with a number',
+      numShare / 60,
+      `${withNum} of ${lines.length} full lines carry a number (${numShare}%). Years, phone numbers and labels such as "ISO 9001" or "Class 12" are not counted.`,
+      'Add how many, how much or how fast to your experience and project lines: team size, money, time saved, users.'
+    )
 
   const first = lines.map(
     (l) =>
@@ -324,17 +421,19 @@ export function contentChecks(ex: Extracted): Check[] {
   const weak = lines.filter((l) => WEAK.test(l)).length
   const strong = lines.filter((l) => !WEAK.test(l) && opensWithAction(l)).length
   const strongShare = pct(strong, lines.length)
-  add(
-    'verbs',
-    'Lines that start with an action',
-    strongShare / 75 - weak * 0.12,
-    `${strong} of ${lines.length} full lines start with a verb (built, led, reduced…); ${weak} start with a weak opener such as "responsible for" or "worked on".`,
-    'Start each line with what you did: "Built", "Led", "Reduced". Replace "Responsible for X" with the result of X.'
-  )
+  if (none) notJudged('verbs', 'Lines that start with an action')
+  else
+    add(
+      'verbs',
+      'Lines that start with an action',
+      strongShare / 75 - weak * 0.12,
+      `${strong} of ${lines.length} full lines start with a verb (built, led, reduced…); ${weak} start with a weak opener such as "responsible for" or "worked on".`,
+      'Start each line with what you did: "Built", "Led", "Reduced". Replace "Responsible for X" with the result of X.'
+    )
 
   add(
     'length',
-    'Length',
+    'Word count',
     total < 200 ? (total - 80) / 120 : total <= 1000 ? 1 : 1 - (total - 1000) / 850,
     `${total} words. One page is usually 250 to 700 words; two pages up to about 1,000.`,
     total < 200
@@ -343,17 +442,14 @@ export function contentChecks(ex: Extracted): Check[] {
   )
   // With under 5 lines to judge, "add numbers" is the wrong first advice: there is too little here.
   const lengthCheck = c[c.length - 1]
-  if (lines.length < 5 && lengthCheck.status !== 'pass') {
+  if (!none && lines.length < 5 && lengthCheck.status !== 'pass') {
     lengthCheck.first = true
     lengthCheck.detail += ` Only ${lines.length} full line${lines.length === 1 ? '' : 's'} could be judged.`
   }
 
   // "2021", and the short forms Indian resumes use: "Jun'22", "May’24 – Jul’24", "2021-23"
   const dateKeys = new Set((text.match(YEAR) ?? []).map((y) => y.slice(-2)))
-  for (const m of text.matchAll(
-    /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?[\s’'-]*(\d{2})\b(?!\d)|[’'](\d{2})\b(?!\d)|\b(?:19|20)\d{2}\s*[-–—]\s*(\d{2})\b(?![\d,.%])/gi
-  ))
-    dateKeys.add(m[1] ?? m[2] ?? m[3])
+  for (const m of text.matchAll(SHORT_DATES)) dateKeys.add(m[1] ?? m[2] ?? m[3])
   const years = dateKeys.size
   add(
     'dates',
@@ -501,7 +597,14 @@ function tallyContent(checks: Check[]) {
   return { got: Math.max(0, got), max }
 }
 
-export type Band = 'Strong' | 'Good, with fixes' | 'Needs work' | 'Weak' | 'Hard to read'
+export type Band =
+  | 'Strong'
+  | 'Good, with fixes'
+  | 'Needs work'
+  | 'Weak'
+  | 'Hard to read'
+  | 'Too short to score'
+  | 'Lines not judged'
 export type Pillar = {
   id: 'parse' | 'impact' | 'match'
   label: string
@@ -529,6 +632,11 @@ export type Score = {
   pillars: Pillar[]
   fixes: Fix[]
   weights: { parse: number; impact: number; match: number }
+  /**
+   * Why there is no Impact score though the text was read: 'short' = under 40 words,
+   * 'nolines' = no full sentence we can judge (another language, or only short phrases).
+   */
+  unscored?: 'short' | 'nolines'
 }
 
 const bandOf = (total: number, readable: boolean): Band =>
@@ -566,7 +674,8 @@ export function looksLikeResume(fileChecks: Check[]): boolean {
   return !(st('contact') === 'fail' && st('headings') === 'fail')
 }
 
-export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | null): Score {
+/** The numbers of one scoring pass. scoreOf runs it again per fix to find what the fix is worth. */
+function totals(fileChecks: Check[], content: Check[], match?: Match | null) {
   const f = tally(fileChecks)
   const k = tallyContent(content)
   // one cause, one factor: a check that only repeats another one's cause (contact details that sit
@@ -574,7 +683,11 @@ export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | n
   const damp = fileChecks
     .filter((c) => c.status === 'fail' && !c.sameFixAs)
     .reduce((m, c) => m * (DAMP[c.id] ?? 1), 1)
-  const readable = k.max > 0
+  // length alone does not make an Impact score: with no line judged there is nothing to rate
+  const judgedLines = content.some(
+    (c) => (c.id === 'numbers' || c.id === 'verbs') && c.status !== 'na'
+  )
+  const readable = k.max > 0 && judgedLines
   const parse = f.max ? Math.round((f.got / f.max) * 100 * damp) : 0
   const impact = readable ? Math.round((k.got / k.max) * 100) : null
   const hasMatch = !!match && match.keywords >= 3
@@ -589,53 +702,99 @@ export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | n
       : { parse: 35, match: 35, impact: 30 }
   // A file a parser trips on also hurts what it extracts from your lines and for search, so part of
   // the same factor (its square root) applies to the whole score, not only to Parsing.
-  const total = Math.round(
+  const raw =
     ((parse * weights.parse + (impact ?? 0) * weights.impact + (matchScore ?? 0) * weights.match) /
       100) *
-      Math.pow(damp, 0.6)
-  )
+    Math.pow(damp, 0.6)
+  const total = Math.max(0, Math.min(100, Math.round(Number.isFinite(raw) ? raw : 0)))
+  return { f, k, readable, parse, impact, hasMatch, matchScore, weights, total }
+}
 
-  // What to fix first: points the resume would gain on the total if each check were perfect.
+const passed = (c: Check): Check => ({
+  ...c,
+  status: 'pass',
+  credit: c.credit === undefined ? undefined : 1,
+})
+
+export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | null): Score {
+  const t = totals(fileChecks, content, match)
+  const { f, readable, parse, impact, hasMatch, matchScore, weights, total } = t
+  // The text was read (the headings check ran) but there is nothing to score the lines on.
+  const textRead = fileChecks.some((c) => c.id === 'headings')
+  const unscored: Score['unscored'] =
+    readable || !textRead ? undefined : content.length === 0 ? 'short' : 'nolines'
+
+  // What to fix first. The gain is what the total really moves when that one thing is put right:
+  // the score is worked out again with the check passed (a deduction on a resume whose Impact is
+  // already 0 gives nothing back, and is shown without points).
+  const gainOf = (fc: Check[], cc: Check[], m: Match | null | undefined) =>
+    Math.max(0, totals(fc, cc, m).total - total)
   const fixes: (Fix & { first?: boolean })[] = []
+  if (unscored === 'short')
+    fixes.push({
+      id: 'short',
+      label: 'Too short to score',
+      fix: 'We found fewer than 40 words. Add your experience, projects and education, then check again.',
+      pillar: 'impact',
+      gain: 0,
+      first: true,
+    })
+  if (unscored === 'nolines')
+    fixes.push({
+      id: 'nolines',
+      label: 'No full lines to judge',
+      fix: 'This checker reads resumes written in English. Write each point as one full line that starts with what you did.',
+      pillar: 'impact',
+      gain: 0,
+      first: true,
+    })
   for (const c of fileChecks) {
     const v = c.credit ?? VALUE[c.status]
     if (v === null || v >= 1 || !f.max) continue
-    const share = ((POINTS[c.id] ?? 2) * (1 - v)) / f.max
-    const dampGain = c.status === 'fail' && !c.sameFixAs ? 1 - (DAMP[c.id] ?? 1) : 0
-    // the same action fixes both checks: one line in the list, with both gains
-    const twin = c.sameFixAs ? fixes.find((x) => x.id === c.sameFixAs) : undefined
-    if (twin) {
-      twin.gain += share * weights.parse
-      continue
-    }
+    // the same action fixes both checks: one line in the list, worth both
+    if (c.sameFixAs && fileChecks.some((x) => x.id === c.sameFixAs && x.status !== 'pass')) continue
     fixes.push({
       id: c.id,
       label: c.label,
       fix: c.fix ?? c.detail,
       pillar: 'parse',
-      gain: (share + dampGain) * weights.parse,
+      gain: gainOf(
+        fileChecks.map((x) => (x.id === c.id || x.sameFixAs === c.id ? passed(x) : x)),
+        content,
+        match
+      ),
     })
   }
   for (const c of content) {
     const v = c.credit ?? VALUE[c.status]
-    if (v === null || v >= 0.85 || !k.max) continue
-    // an earning check gives its missing points; a deduction gives back what it took
+    // with no Impact score there is nothing these would add: the first fix already says why
+    if (v === null || v >= 0.85 || !readable) continue
     fixes.push({
       id: c.id,
       label: c.label,
       fix: c.fix ?? c.detail,
       pillar: 'impact',
-      gain: (((EARN[c.id] ?? LOSE[c.id] ?? 0) * (1 - v)) / k.max) * weights.impact,
+      gain: gainOf(
+        fileChecks,
+        content.map((x) => (x.id === c.id ? passed(x) : x)),
+        match
+      ),
       first: c.first,
     })
   }
   if (hasMatch && match!.missing.length) {
+    const role = match!.source === 'role'
+    const list = `${match!.missing.slice(0, 6).join(', ')}${match!.missing.length > 6 ? '…' : ''}`
     fixes.push({
       id: 'match',
-      label: 'Terms from the job post that are missing',
-      fix: `If you truly have them, add: ${match!.missing.slice(0, 6).join(', ')}${match!.missing.length > 6 ? '…' : ''}. Use the job post's exact words.`,
+      label: role
+        ? `Common words for ${match!.title ?? 'this role'} that are missing`
+        : 'Terms from the job post that are missing',
+      fix: role
+        ? `If you truly have them, add: ${list}. This is our own list for the role, not a job post.`
+        : `If you truly have them, add: ${list}. Use the job post's exact words.`,
       pillar: 'match',
-      gain: ((100 - (matchScore ?? 0)) / 100) * weights.match,
+      gain: gainOf(fileChecks, content, { ...match!, coverage: 100, titleFound: true }),
     })
   }
   fixes.sort((a, b) => Number(!!b.first) - Number(!!a.first) || b.gain - a.gain)
@@ -644,8 +803,14 @@ export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | n
     total,
     file: f.max ? Math.round((f.got / f.max) * 100) : null,
     content: impact,
-    band: bandOf(total, readable),
+    band:
+      unscored === 'short'
+        ? 'Too short to score'
+        : unscored === 'nolines'
+          ? 'Lines not judged'
+          : bandOf(total, readable),
     weights,
+    unscored,
     pillars: [
       { id: 'parse', label: 'Parsing', question: 'Can a hiring system read it?', score: parse },
       {
@@ -656,10 +821,7 @@ export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | n
       },
       { id: 'impact', label: 'Impact', question: 'Will a person keep reading?', score: impact },
     ],
-    fixes: fixes.map(({ first: _first, ...x }) => ({
-      ...x,
-      gain: Math.max(1, Math.round(x.gain)),
-    })),
+    fixes: fixes.map(({ first: _first, ...x }) => x),
   }
 }
 

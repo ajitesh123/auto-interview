@@ -118,6 +118,10 @@ const HEADLINE: Record<Score['band'], string> = {
   'Needs work': 'Fix the items below before you apply.',
   Weak: 'Rewrite the lines below first; they cost the most.',
   'Hard to read': 'Software cannot read this file. Fix the file first.',
+  'Too short to score':
+    'We read the file, but it has too few words to score. Add more, then check again.',
+  'Lines not judged':
+    'We read the file, but found no full English lines to judge. Only the file checks are scored.',
 }
 
 export default function ScoreReport({
@@ -193,7 +197,13 @@ export default function ScoreReport({
                   Pick your role ↓
                 </a>
               ) : (
-                <div className="mt-3 text-small text-fg-3">Could not read the text.</div>
+                <div className="mt-3 text-small text-fg-3">
+                  {score.unscored === 'short'
+                    ? 'Too few words to judge.'
+                    : score.unscored === 'nolines'
+                      ? 'No full lines found to judge.'
+                      : 'Could not read the text.'}
+                </div>
               )
             ) : (
               <>
@@ -257,9 +267,11 @@ export default function ScoreReport({
                     <span className="min-w-0 break-words text-body font-semibold text-fg">
                       {f.label}
                     </span>
-                    <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-caption font-semibold tabular-nums text-fg">
-                      up to +{f.gain}
-                    </span>
+                    {f.gain > 0 && (
+                      <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-caption font-semibold tabular-nums text-fg">
+                        up to +{f.gain}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1 break-words text-small leading-relaxed text-fg-2">{f.fix}</p>
                 </div>
@@ -298,8 +310,8 @@ export default function ScoreReport({
             <div className="min-w-0 rounded-3xl bg-leaf-soft p-5 ring-1 ring-border md:p-6">
               <div className={kicker}>Your strongest lines</div>
               <ul className="mt-3 space-y-3">
-                {lines.strong.map((l) => (
-                  <li key={l.text} className="break-words text-small leading-relaxed text-fg">
+                {lines.strong.map((l, i) => (
+                  <li key={i} className="break-words text-small leading-relaxed text-fg">
                     “{l.text}”
                   </li>
                 ))}
@@ -313,8 +325,8 @@ export default function ScoreReport({
             <div className="min-w-0 rounded-3xl bg-sun-soft p-5 ring-1 ring-border md:p-6">
               <div className={kicker}>Lines to rewrite</div>
               <ul className="mt-3 space-y-3">
-                {lines.rewrite.map((l) => (
-                  <li key={l.text}>
+                {lines.rewrite.map((l, i) => (
+                  <li key={i}>
                     <span className="block break-words text-small leading-relaxed text-fg">
                       “{l.text}”
                     </span>
@@ -424,7 +436,7 @@ export default function ScoreReport({
             disabled={!draft.trim() || tooShort}
             className={`inline-flex min-h-11 items-center rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors hover:bg-signal-strong disabled:opacity-50 ${focusRing}`}
           >
-            {match ? 'Update match' : 'Check my match'}
+            {jobPost ? 'Update match' : 'Check my match'}
           </button>
           {jobPost && (
             <button
@@ -461,7 +473,7 @@ export default function ScoreReport({
             {match.warning}
           </p>
         )}
-        {match && (
+        {match && match.keywords >= 3 && (
           <div className="mt-4 grid gap-3 border-t border-border pt-4 md:grid-cols-2">
             <div className="min-w-0">
               <div className={kicker}>In your resume ({match.matched.length})</div>

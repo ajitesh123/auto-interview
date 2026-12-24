@@ -233,16 +233,21 @@ export const MISSPELLINGS: Record<string, string> = {
   wroking: 'working',
 }
 const CAP = /^[A-Z][a-z]+$/
+/** Entries that are also surnames or brand words: only these are skipped next to a capital. */
+const NAME_LIKE = new Set(['teh', 'alot', 'wich', 'manger'])
 /**
  * Misspelled words found in the text, each once, with the fix.
- * Names are not spelling mistakes: email addresses and links are removed first, and a capitalised
- * word in the middle of a line that sits next to another capitalised word is skipped ("Daniel Teh",
- * "Wich & Manger Foods"). A capitalised word that opens a line is still checked ("Recieved 450…").
+ * Names are not spelling mistakes: email addresses and links are removed first, and a short list of
+ * entries that are also surnames ("Daniel Teh", "Mr. Alot Banerjee") is skipped in the middle of a
+ * line next to another capitalised word. Every other entry is a typo wherever it sits, so a resume
+ * written in Title Case ("Worked With Managment Team") is still checked.
  */
 export function findMisspellings(text: string): { wrong: string; right: string }[] {
   const seen = new Set<string>()
   const out: { wrong: string; right: string }[] = []
+  // a very long unbroken run is not a word, and it makes the patterns below slow
   const clean = text
+    .replace(/\S{200,}/g, ' ')
     .replace(/\S+@\S+/g, ' ')
     .replace(
       /\bhttps?:\/\/\S+|\bwww\.\S+|\b[\w-]+(\.[\w-]+)*\.(com|in|org|net|io|co|dev|me|ai)\b\S*/gi,
@@ -258,7 +263,7 @@ export function findMisspellings(text: string): { wrong: string; right: string }
         ? MISSPELLINGS[w]
         : undefined
       if (!right || seen.has(w)) return
-      if (i > 0 && CAP.test(word)) {
+      if (i > 0 && CAP.test(word) && NAME_LIKE.has(w)) {
         const between = (a: number, b: number) => line.slice(a, b)
         const prev = tokens[i - 1]
         const next = tokens[i + 1]

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState, useRef } from 'react'
 import BoldButton from './BoldButton'
-import { coachBullet } from '@/data/atsFileCheck/score'
+import { coachBullet as coachBulletRaw } from '@/data/atsFileCheck/score'
 import { AddButton, Icon, focusRing, inputCls } from './ui'
 
 interface BulletPointsInputProps {
@@ -12,6 +12,15 @@ interface BulletPointsInputProps {
   maxBullets?: number
   /** Heading above the lines. Looks only. */
   label?: string
+}
+
+// Coaching is a nice-to-have: if a rule ever throws on odd text, the line simply shows no coaching.
+const coachBullet = (text: string) => {
+  try {
+    return coachBulletRaw(text)
+  } catch {
+    return null
+  }
 }
 
 /**

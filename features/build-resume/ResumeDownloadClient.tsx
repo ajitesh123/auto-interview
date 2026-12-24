@@ -115,11 +115,13 @@ const ResumeDownloadClient = () => {
                       ? 'The score below is for the sample lines, not yours yet.'
                       : tier === 3
                         ? 'Your lines are strong. Ready to send.'
-                        : tier === 2
-                          ? built.score >= 85
-                            ? 'Your lines are strong. Fix the length before you send it.'
-                            : 'Good. One or two fixes will lift it.'
-                          : 'Worth ten more minutes before you send it.'}
+                        : built.thin
+                          ? 'A good start, but short. Add a project, internship or position before you send it.'
+                          : tier === 2
+                            ? built.score >= 85
+                              ? 'Your lines are strong. Fix the length before you send it.'
+                              : 'Good. One or two fixes will lift it.'
+                            : 'Worth ten more minutes before you send it.'}
                   </p>
                   <p className="mt-1 text-small text-fg-2">
                     Writing score out of 100, by the same rules as our ATS checker. {built.good} of{' '}
