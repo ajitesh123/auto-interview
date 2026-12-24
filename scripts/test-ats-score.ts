@@ -4,8 +4,8 @@
  * stronger lines never score lower, a file problem never raises the score, scores do not cluster.
  */
 import { contentChecks, lineFeedback, scoreOf } from '../data/atsFileCheck/score'
-import { matchOf, matchRole } from '../data/atsFileCheck/match'
-import { ROLES } from '../data/atsFileCheck/roles'
+import { fileCheckLine, fixesChecklist, matchOf, matchRole } from '../data/atsFileCheck/match'
+import { COMMON_ROLE_IDS, ROLES, rolePickerGroups } from '../data/atsFileCheck/roles'
 import { stripLabel, looksLikeResume } from '../data/atsFileCheck/score'
 import { SAMPLES } from '../data/keywordChecker/samples'
 
@@ -228,6 +228,248 @@ ok('common misspellings are caught', withTypos.find((c) => c.id === 'spelling')?
 ok(
   'names, tools and British spellings are not flagged',
   noTypos.find((c) => c.id === 'spelling')?.status === 'pass'
+)
+
+// the 34 target roles (25 Dec 2026): each new list must fit a plain resume for that role
+const ROLE_SAMPLES: Record<string, { text: string; far: string }> = {
+  'ui-ux-designer': {
+    far: 'accountant',
+    text: 'UX Designer. Designed wireframes and prototypes in Figma for a mobile app, ran usability testing with 14 users, led user research, mapped user flows, built personas, extended the design system, improved accessibility to WCAG AA and handled developer handoff.',
+  },
+  'project-manager': {
+    far: 'graphic-designer',
+    text: 'Project Manager, PMP. Owned the project plan, timeline and milestones for a 2 crore budget, ran risk management with a risk register, managed stakeholders and vendors, led a team of 12 in Agile sprints using Jira, handled resource allocation and change requests, and delivered go-live on schedule.',
+  },
+  'hr-recruiter': {
+    far: 'devops-engineer',
+    text: 'Talent Acquisition Specialist. Handled recruitment for 60 roles, sourced on Naukri and LinkedIn Recruiter, screened and shortlisted candidates in Greenhouse, ran onboarding, payroll inputs in Darwinbox, appraisals, employee engagement surveys, campus hiring and labour law compliance, and cut time to hire from 41 to 28 days.',
+  },
+  'devops-engineer': {
+    far: 'teacher',
+    text: 'DevOps Engineer. Ran AWS infrastructure with Terraform and Ansible, deployed Docker containers on Kubernetes, built CI/CD pipelines in Jenkins, wrote Bash and Python scripts on Linux, set up monitoring with Prometheus and Grafana, managed IAM, and kept uptime at 99.95 percent with on-call incident response.',
+  },
+  'frontend-developer': {
+    far: 'accountant',
+    text: 'Frontend Developer. Built responsive pages in React and TypeScript with HTML, CSS and Tailwind, managed state with Redux, called REST APIs, wrote unit tests in Jest and Cypress, improved Core Web Vitals, fixed accessibility issues against WCAG, used Git and Webpack, and worked from Figma files.',
+  },
+  'backend-developer': {
+    far: 'graphic-designer',
+    text: 'Backend Developer. Built REST APIs in Java and Spring Boot on PostgreSQL and Redis, split a monolith into microservices with Kafka, deployed on AWS with Docker, set up CI/CD in Jenkins, wrote JUnit unit tests, cut latency by 40 percent, added OAuth authentication and reviewed code on GitHub.',
+  },
+  'full-stack-developer': {
+    far: 'civil-engineer',
+    text: 'Full Stack Developer. Built a MERN app with React, Node.js, Express and MongoDB, wrote JavaScript and TypeScript, HTML and CSS, designed REST APIs with JWT authentication, used MySQL for reports, deployed on AWS with Docker and GitHub Actions, and wrote Jest unit tests for a responsive site.',
+  },
+  'qa-test-engineer': {
+    far: 'content-writer',
+    text: 'QA Engineer. Wrote 400 test cases and test plans, did manual testing and regression testing, built test automation in Selenium with Java and TestNG, ran API testing in Postman, logged defects in Jira, ran JMeter load testing, wrote SQL checks, and worked in Agile sprints with Jenkins pipelines through UAT.',
+  },
+  'digital-marketing-seo': {
+    far: 'mechanical-engineer',
+    text: 'SEO Specialist. Grew organic traffic 3x through keyword research, on-page SEO and link building, tracked results in Google Analytics, Google Search Console and Ahrefs, ran Google Ads and Meta Ads with a ROAS of 4.2, managed email marketing in Mailchimp, social media, content marketing and landing page conversion rate.',
+  },
+  'content-writer': {
+    far: 'devops-engineer',
+    text: 'Content Writer. Wrote 120 blog posts and case studies with keyword research for SEO, did copywriting for landing pages, edited and proofread newsletters, researched and interviewed experts, kept an editorial calendar and a style guide, published in WordPress, used Grammarly, and tracked organic traffic in Google Analytics and LinkedIn posts.',
+  },
+  'operations-manager': {
+    far: 'frontend-developer',
+    text: 'Operations Manager. Ran operations for 3 warehouses, led a team of 45, owned a budget of 6 crore, delivered cost savings of 12 percent through process improvement and Lean Six Sigma, tracked KPIs and SLAs in Excel, wrote SOPs, managed vendors and inventory, passed ISO 9001 audits, did capacity planning and used SAP.',
+  },
+  'supply-chain-logistics': {
+    far: 'ui-ux-designer',
+    text: 'Supply Chain Executive. Handled procurement and purchase orders in SAP MM, managed inventory and safety stock, did demand forecasting in Excel, coordinated freight and 3PL logistics, ran warehouse operations, negotiated with suppliers for cost savings of 8 percent, improved OTIF and lead time, and cleared customs for imports.',
+  },
+  accountant: {
+    far: 'frontend-developer',
+    text: 'Accountant. Handled accounts payable and accounts receivable, posted journal entries to the general ledger in Tally, did bank reconciliation, month-end close, GST and TDS returns, prepared the balance sheet and trial balance, supported the statutory audit, ran payroll, and built MIS and budget reports in Excel under Ind AS.',
+  },
+  'investment-banking-analyst': {
+    far: 'qa-test-engineer',
+    text: 'Investment Banking Analyst. Built financial models, DCF and LBO valuation, ran trading comps and precedent transactions, wrote pitch books and an information memorandum for sell-side M&A, managed due diligence in the data room, worked on an IPO, used Excel, PowerPoint, Bloomberg and Capital IQ, and did industry research on EBITDA margins.',
+  },
+  'mechanical-engineer': {
+    far: 'hr-recruiter',
+    text: 'Mechanical Engineer. Designed parts in SolidWorks and AutoCAD with 3D modelling and GD&T, ran FEA in ANSYS, released engineering drawings and the BOM, worked on DFM for sheet metal and CNC machining, led FMEA and root cause analysis, ran Kaizen and 5S, planned preventive maintenance, built prototypes and used MATLAB.',
+  },
+  'civil-engineer': {
+    far: 'digital-marketing-seo',
+    text: 'Site Engineer. Did site supervision for a G+12 RCC building, prepared BOQ and quantity estimation, drafted in AutoCAD and Revit, checked structural design in STAAD Pro and ETABS, planned in Primavera P6, ran QA/QC and material testing, enforced HSE safety, did surveying with a total station, followed IS codes, checked shop drawings and handled contractor billing.',
+  },
+  'electrical-electronics-engineer': {
+    far: 'content-writer',
+    text: 'Electrical Engineer. Did circuit design and PCB design in Altium, programmed PLC and SCADA panels, wrote firmware in Embedded C for an STM32 microcontroller, simulated in MATLAB Simulink, worked on transformers and switchgear, made single line diagrams in AutoCAD Electrical, did commissioning and troubleshooting, VFD motor control, sensors, Modbus and IEC standards.',
+  },
+  'customer-support': {
+    far: 'civil-engineer',
+    text: 'Customer Support Executive. Handled 70 tickets a day in Zendesk over live chat and email support and inbound calls, kept CSAT at 94 percent and first call resolution at 82 percent within SLA, managed escalations, did troubleshooting, updated the CRM in Salesforce, wrote help articles for the knowledge base and scored 96 on quality audits.',
+  },
+  'graphic-designer': {
+    far: 'accountant',
+    text: 'Graphic Designer. Designed brand identity, logos and brand guidelines in Adobe Illustrator, Photoshop and InDesign, made social media creatives and banners in Figma and Canva, strong typography, layout and colour theory, print design for brochures and packaging, motion graphics in After Effects, illustrations and infographics. Portfolio on Behance.',
+  },
+  teacher: {
+    far: 'backend-developer',
+    text: 'Mathematics Teacher, B.Ed, CTET. Wrote lesson plans for the CBSE curriculum for classes 9 and 10, handled classroom management for 40 students, set formative and summative assessments, used differentiated instruction and Google Classroom, held parent-teacher meetings, lifted the pass percentage from 82 to 96, mentored 12 students and ran the olympiad club.',
+  },
+  'fresher-campus': {
+    far: 'investment-banking-analyst',
+    text: 'B.Tech student, CGPA 8.4. Summer internship at a logistics firm. Final year project on demand forecasting in Python and Excel. Led a team of 5 to win a hackathon, coordinator of the coding club, volunteered with NSS, presented a paper, completed a Coursera certification in data analysis, and enjoy problem solving.',
+  },
+}
+const newIds = Object.keys(ROLE_SAMPLES)
+ok('there are 34 target roles', ROLES.length === 34, String(ROLES.length))
+ok(
+  'every new role is in the list',
+  newIds.every((id) => ROLES.some((r) => r.id === id)),
+  newIds.filter((id) => !ROLES.some((r) => r.id === id)).join(' ')
+)
+const lowOwn = newIds
+  .map((id) => `${id} ${matchRole(id, ROLE_SAMPLES[id].text)!.coverage}`)
+  .filter((x) => Number(x.split(' ')[1]) < 90)
+ok(
+  'a plain resume for each new role covers its own list (90+)',
+  lowOwn.length === 0,
+  lowOwn.join(', ')
+)
+const weakGap = newIds
+  .map((id) => {
+    const own = matchRole(id, ROLE_SAMPLES[id].text)!.coverage
+    const far = matchRole(ROLE_SAMPLES[id].far, ROLE_SAMPLES[id].text)!.coverage
+    return { id, own, far }
+  })
+  .filter((x) => x.own - x.far < 40)
+ok(
+  'each new role matches its own resume far better than an unrelated role',
+  weakGap.length === 0,
+  weakGap.map((x) => `${x.id} ${x.own} vs ${x.far}`).join(', ')
+)
+const noTitle = newIds.filter((id) => !matchRole(id, ROLE_SAMPLES[id].text)!.titleFound)
+ok('each new role finds its job title in its own resume', noTitle.length === 0, noTitle.join(' '))
+
+// a resume with none of the skills must not pick up points from loose words
+const chef =
+  'Head Chef. Cooked for 180 covers a night, wrote seasonal menus, trained 9 line cooks, cut food waste by 14 percent, kept hygiene ratings at 5 stars and ordered fresh produce from local farms every morning.'
+const loose = ROLES.map((r) => ({ id: r.id, m: matchRole(r.id, chef)! })).filter(
+  (x) => x.m.matched.length > 1
+)
+ok(
+  'an unrelated resume matches at most one term in any role',
+  loose.length === 0,
+  loose.map((x) => `${x.id}: ${x.m.matched.join(' | ')}`).join('; ')
+)
+
+// list hygiene: nothing a reader would see twice, nothing that can never match
+const lc = (x: string) => (x.length <= 3 ? x : x.toLowerCase())
+const dupes: string[] = []
+const blanks: string[] = []
+for (const r of ROLES) {
+  const seen = new Set<string>()
+  for (const term of r.terms)
+    for (const x of [term.name, ...(term.alt ?? [])]) {
+      if (!x.trim() || x !== x.trim()) blanks.push(`${r.id}: "${x}"`)
+      if (seen.has(lc(x))) dupes.push(`${r.id}: ${x}`)
+      seen.add(lc(x))
+    }
+}
+ok('no spelling is listed twice inside a role', dupes.length === 0, dupes.join(', '))
+ok('no empty or padded spelling', blanks.length === 0, blanks.join(', '))
+ok(
+  'role labels are unique and every role has job titles',
+  new Set(ROLES.map((r) => r.label)).size === ROLES.length &&
+    ROLES.every((r) => r.titles.length > 0)
+)
+ok(
+  'the 10 common roles exist and are not repeated',
+  COMMON_ROLE_IDS.length === 10 &&
+    new Set(COMMON_ROLE_IDS).size === 10 &&
+    COMMON_ROLE_IDS.every((id) => ROLES.some((r) => r.id === id))
+)
+
+// spellings: British and American both count, short terms need their own case
+const brit = matchRole(
+  'operations-manager',
+  'Led process optimisation and cost optimisation across 4 sites'
+)!
+ok(
+  'British spellings count (optimisation)',
+  brit.matched.some((x) => x.startsWith('Process improvement')) &&
+    brit.matched.some((x) => x.startsWith('Cost reduction')),
+  brit.matched.join(' | ')
+)
+ok(
+  'British spellings count (colour, modelling, labour, behaviour)',
+  matchRole('graphic-designer', 'Chose the colour palette')!.matched.length === 1 &&
+    matchRole('mechanical-engineer', 'Did 3D modelling of 40 parts')!.matched.length === 1 &&
+    matchRole('hr-recruiter', 'Advised managers on labour laws')!.matched.length === 1 &&
+    matchRole('teacher', 'Set up behaviour management for year 7')!.matched.length === 1
+)
+ok(
+  'short terms do not match inside other words (QA in Qatar, SEO in Seoul, AR in area)',
+  matchRole('qa-test-engineer', 'Moved from Qatar to Seoul to build a team in the Bay area')!
+    .matched.length === 0 &&
+    matchRole('digital-marketing-seo', 'Moved from Qatar to Seoul to build a team in the Bay area')!
+      .matched.length === 0 &&
+    matchRole('accountant', 'Moved from Qatar to Seoul to build a team in the Bay area')!.matched
+      .length === 0
+)
+ok(
+  'lower-case short words are not read as tools (go, can, arm)',
+  matchRole('devops-engineer', 'I can go the extra mile')!.matched.length === 0 &&
+    matchRole('electrical-electronics-engineer', 'We can arm the team with safe habits')!.matched
+      .length === 0
+)
+ok(
+  'terms with dots and symbols match (B.Ed, .NET, C++, S&OP, QA/QC, GD&T)',
+  matchRole('teacher', 'B.Ed. from Pune University')!.matched.length === 1 &&
+    matchRole('backend-developer', 'Built services in .NET')!.matched.length === 1 &&
+    matchRole('electrical-electronics-engineer', 'Wrote drivers in C/C++')!.matched.length === 1 &&
+    matchRole('supply-chain-logistics', 'Ran the monthly S&OP cycle')!.matched.length === 1 &&
+    matchRole('civil-engineer', 'Owned QA/QC on site')!.matched.length === 1 &&
+    matchRole('mechanical-engineer', 'Applied GD&T to all drawings')!.matched.length === 2
+)
+
+// the picker: 10 chips, the other 24 in an A to Z list, nothing lost or shown twice
+const groups = rolePickerGroups()
+const moreLabels = groups.more.map((r) => r.label)
+ok(
+  'the picker shows every role exactly once',
+  groups.common.length === 10 &&
+    groups.more.length === ROLES.length - 10 &&
+    new Set([...groups.common, ...groups.more].map((r) => r.id)).size === ROLES.length
+)
+ok(
+  'the "More roles" list is in A to Z order',
+  moreLabels.join('|') === [...moreLabels].sort((x, y) => x.localeCompare(y)).join('|')
+)
+
+// the Parsing tile line and the "Copy my fixes" text
+ok(
+  'file check line: all passed',
+  fileCheckLine(file()) === '12 of 12 file checks passed',
+  fileCheckLine(file())
+)
+ok(
+  'file check line: counts warnings and failures as to fix, skips checks that did not run',
+  fileCheckLine(file({ columns: 'fail', tables: 'warn', boxes: 'na' })) ===
+    '9 of 11 file checks passed: 2 to fix',
+  fileCheckLine(file({ columns: 'fail', tables: 'warn', boxes: 'na' }))
+)
+ok('file check line: empty when no check ran', fileCheckLine([]) === '')
+const weakScore = S(weak, { columns: 'fail' })
+const list = fixesChecklist(weakScore.fixes, weakScore.total)
+ok(
+  'copied checklist has every fix, in order, with what to do',
+  weakScore.fixes.length >= 3 &&
+    weakScore.fixes.every(
+      (f, i) => list.includes(`[ ] ${i + 1}. ${f.label}`) && list.includes(f.fix.trim())
+    ) &&
+    list.startsWith(`My resume fixes (score now: ${weakScore.total} out of 100)`),
+  `${weakScore.fixes.length} fixes`
+)
+ok(
+  'copied checklist has no HTML tags and is empty when there is nothing to fix',
+  !/<[a-z/]/i.test(list) && fixesChecklist([]) === ''
 )
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed')

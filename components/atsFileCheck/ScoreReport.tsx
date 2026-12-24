@@ -1,12 +1,43 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { ROLES } from '@/data/atsFileCheck/roles'
+import { useEffect, useRef, useState } from 'react'
+import { ROLES, rolePickerGroups } from '@/data/atsFileCheck/roles'
+import { fileCheckLine, fixesChecklist } from '@/data/atsFileCheck/match'
 import type { Check } from '@/data/atsFileCheck/checks'
 import type { LineNote, Match, Score } from '@/data/atsFileCheck/score'
 
 const kicker = 'text-caption font-bold uppercase tracking-[0.06em] text-fg-3'
 const card = 'rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6'
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal'
+// chips for found / missing words: a long word wraps inside the chip instead of pushing the card wide
+const wordChip = 'max-w-full break-words rounded-2xl px-2.5 py-1 text-caption font-semibold text-fg'
+const PICKER = rolePickerGroups()
+
+async function copyText(text: string) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    // blocked (old browser, in-app browser, no permission): try the older way below
+  }
+  try {
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.setAttribute('readonly', '')
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    const done = document.execCommand('copy')
+    document.body.removeChild(ta)
+    return done
+  } catch {
+    return false
+  }
+}
 
 const toneOf = (n: number) => (n >= 85 ? 'leaf' : n >= 68 ? 'signal' : 'sun')
 const TEXT = { leaf: 'text-leaf', signal: 'text-signal', sun: 'text-sun-ink' }
@@ -72,7 +103,7 @@ function Bar({ value }: { value: number }) {
     return () => window.cancelAnimationFrame(id)
   }, [value])
   return (
-    <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+    <div aria-hidden="true" className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
       <div
         className={`h-full rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none ${BG[toneOf(value)]}`}
         style={{ width: `${w}%` }}
@@ -114,6 +145,19 @@ export default function ScoreReport({
   const good = [...fileChecks, ...content].filter((c) => c.status === 'pass')
   const top = score.fixes.slice(0, 3)
   const tooShort = draft.trim().length > 0 && draft.trim().split(/\s+/).length < 30
+  const checkLine = fileCheckLine(fileChecks)
+  const role = ROLES.find((r) => r.id === roleId)
+  const inMore = PICKER.more.some((r) => r.id === roleId)
+
+  const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle')
+  const copyTimer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(copyTimer.current), [])
+  const copyFixes = async () => {
+    const done = await copyText(fixesChecklist(score.fixes, score.total))
+    setCopied(done ? 'done' : 'failed')
+    window.clearTimeout(copyTimer.current)
+    copyTimer.current = window.setTimeout(() => setCopied('idle'), done ? 2500 : 6000)
+  }
 
   return (
     <div className="space-y-4">
@@ -141,7 +185,7 @@ export default function ScoreReport({
               p.id === 'match' ? (
                 <a
                   href="#job-post"
-                  className="mt-3 inline-flex min-h-11 items-center rounded-full bg-sun-soft px-4 text-small font-semibold text-fg ring-1 ring-border transition-colors hover:bg-sun"
+                  className={`mt-3 inline-flex min-h-11 items-center rounded-full bg-sun-soft px-4 text-small font-semibold text-fg ring-1 ring-border transition-colors hover:bg-sun ${focusRing}`}
                 >
                   Pick your role ↓
                 </a>
@@ -157,6 +201,9 @@ export default function ScoreReport({
                   <span className="text-caption text-fg-3">/100</span>
                 </div>
                 <Bar value={p.score} />
+                {p.id === 'parse' && checkLine && (
+                  <p className="mt-2 text-caption font-semibold text-fg-2">{checkLine}</p>
+                )}
               </>
             )}
           </div>
@@ -166,7 +213,36 @@ export default function ScoreReport({
       {/* 3. fix these first */}
       {top.length > 0 && (
         <div className={card}>
-          <div className={kicker}>Fix these first</div>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <div className={kicker}>Fix these first</div>
+            <button
+              type="button"
+              onClick={copyFixes}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-small font-semibold ring-1 transition-colors ${focusRing} ${
+                copied === 'done'
+                  ? 'bg-leaf-soft text-fg ring-border'
+                  : 'bg-bg text-fg ring-border hover:bg-sun-soft'
+              }`}
+            >
+              {copied === 'done' ? (
+                <>
+                  <span aria-hidden="true" className="font-bold text-leaf">
+                    ✓
+                  </span>
+                  Copied
+                </>
+              ) : (
+                `Copy my fixes (${score.fixes.length})`
+              )}
+            </button>
+          </div>
+          <p role="status" aria-live="polite" className="text-caption text-fg-2">
+            {copied === 'done'
+              ? `${score.fixes.length === 1 ? 'Your fix is' : `All ${score.fixes.length} fixes are`} copied as a checklist. Paste it into Word or your notes.`
+              : copied === 'failed'
+                ? 'Your browser blocked the copy. Select the fixes below and copy them by hand.'
+                : ''}
+          </p>
           <ol className="mt-3 space-y-3">
             {top.map((f, i) => (
               <li key={f.id + f.pillar} className="flex gap-3">
@@ -175,19 +251,23 @@ export default function ScoreReport({
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <span className="text-body font-semibold text-fg">{f.label}</span>
-                    <span className="rounded-full bg-leaf-soft px-2 py-0.5 text-caption font-semibold tabular-nums text-fg">
+                    <span className="min-w-0 break-words text-body font-semibold text-fg">
+                      {f.label}
+                    </span>
+                    <span className="shrink-0 rounded-full bg-leaf-soft px-2 py-0.5 text-caption font-semibold tabular-nums text-fg">
                       up to +{f.gain}
                     </span>
                   </div>
-                  <p className="mt-1 text-small leading-relaxed text-fg-2">{f.fix}</p>
+                  <p className="mt-1 break-words text-small leading-relaxed text-fg-2">{f.fix}</p>
                 </div>
               </li>
             ))}
           </ol>
           {score.fixes.length > 3 && (
             <details className="group mt-4 border-t border-border pt-3">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-small font-semibold text-fg [&::-webkit-details-marker]:hidden">
+              <summary
+                className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-small font-semibold text-fg [&::-webkit-details-marker]:hidden ${focusRing}`}
+              >
                 {score.fixes.length - 3} smaller fix{score.fixes.length - 3 === 1 ? '' : 'es'}
                 <span
                   aria-hidden="true"
@@ -196,7 +276,7 @@ export default function ScoreReport({
                   +
                 </span>
               </summary>
-              <ul className="mt-1 space-y-2 text-small text-fg-2">
+              <ul className="mt-1 space-y-2 break-words text-small text-fg-2">
                 {score.fixes.slice(3).map((f) => (
                   <li key={f.id + f.pillar}>
                     <span className="font-semibold text-fg">{f.label}.</span> {f.fix}
@@ -212,11 +292,11 @@ export default function ScoreReport({
       {(lines.strong.length > 0 || lines.rewrite.length > 0) && (
         <div className="grid gap-3 md:grid-cols-2">
           {lines.strong.length > 0 && (
-            <div className="rounded-3xl bg-leaf-soft p-5 ring-1 ring-border md:p-6">
+            <div className="min-w-0 rounded-3xl bg-leaf-soft p-5 ring-1 ring-border md:p-6">
               <div className={kicker}>Your strongest lines</div>
               <ul className="mt-3 space-y-3">
                 {lines.strong.map((l) => (
-                  <li key={l.text} className="text-small leading-relaxed text-fg">
+                  <li key={l.text} className="break-words text-small leading-relaxed text-fg">
                     “{l.text}”
                   </li>
                 ))}
@@ -227,17 +307,19 @@ export default function ScoreReport({
             </div>
           )}
           {lines.rewrite.length > 0 && (
-            <div className="rounded-3xl bg-sun-soft p-5 ring-1 ring-border md:p-6">
+            <div className="min-w-0 rounded-3xl bg-sun-soft p-5 ring-1 ring-border md:p-6">
               <div className={kicker}>Lines to rewrite</div>
               <ul className="mt-3 space-y-3">
                 {lines.rewrite.map((l) => (
                   <li key={l.text}>
-                    <span className="block text-small leading-relaxed text-fg">“{l.text}”</span>
+                    <span className="block break-words text-small leading-relaxed text-fg">
+                      “{l.text}”
+                    </span>
                     <span className="mt-1 flex flex-wrap gap-1.5">
                       {l.tags.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full bg-surface px-2 py-0.5 text-caption font-semibold text-fg-2 ring-1 ring-border"
+                          className="max-w-full break-words rounded-2xl bg-surface px-2 py-0.5 text-caption font-semibold text-fg-2 ring-1 ring-border"
                         >
                           {t}
                         </span>
@@ -257,14 +339,14 @@ export default function ScoreReport({
         <p className="mt-1 text-small text-fg-2">
           Recruiters search applicants by words. Pick your role to check the common ones.
         </p>
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Target role">
-          {ROLES.map((r) => (
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Common roles">
+          {PICKER.common.map((r) => (
             <button
               key={r.id}
               type="button"
               aria-pressed={roleId === r.id}
               onClick={() => onRole(roleId === r.id ? '' : r.id)}
-              className={`inline-flex min-h-11 items-center rounded-full px-4 text-small font-semibold ring-1 transition-colors ${
+              className={`inline-flex min-h-11 min-w-0 max-w-full items-center break-words rounded-full px-4 py-2 text-left text-small font-semibold ring-1 transition-colors ${focusRing} ${
                 roleId === r.id
                   ? 'bg-fg text-white ring-fg'
                   : 'bg-bg text-fg ring-border hover:bg-sun-soft'
@@ -273,6 +355,49 @@ export default function ScoreReport({
               {r.label}
             </button>
           ))}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <label htmlFor="ats-role-more" className="text-small font-semibold text-fg">
+            Not here?
+          </label>
+          <select
+            id="ats-role-more"
+            value={inMore ? roleId : ''}
+            onChange={(e) => {
+              // "More roles" (empty) only clears a role that was picked from this list
+              if (e.target.value || inMore) onRole(e.target.value)
+            }}
+            className={`min-h-11 w-full min-w-0 max-w-full cursor-pointer rounded-2xl bg-bg px-3 text-body font-semibold text-fg sm:w-auto sm:text-small ${focusRing} ${
+              inMore ? 'border-2 border-fg' : 'border border-border-strong'
+            }`}
+          >
+            <option value="">More roles ({PICKER.more.length})</option>
+            {PICKER.more.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="mt-2 flex min-h-11 flex-wrap items-center gap-x-3">
+          <p role="status" aria-live="polite" className="min-w-0 break-words text-small text-fg-2">
+            {role
+              ? jobPost && match && match.source !== 'role'
+                ? `Role picked: ${role.label}. Your job post is used instead.`
+                : match && match.source === 'role'
+                  ? `Checking ${role.label}: ${match.matched.length} of ${match.keywords} common words found.`
+                  : `Checking ${role.label}.`
+              : 'No role picked yet.'}
+          </p>
+          {role && (
+            <button
+              type="button"
+              onClick={() => onRole('')}
+              className={`min-h-11 rounded-lg text-small font-semibold text-fg-2 underline underline-offset-2 ${focusRing}`}
+            >
+              Clear role
+            </button>
+          )}
         </div>
         <p className="mt-4 text-small font-semibold text-fg">
           Have the job post? Paste it. It beats any list.
@@ -286,14 +411,15 @@ export default function ScoreReport({
           onChange={(e) => setDraft(e.target.value)}
           rows={4}
           placeholder="Paste the job description here"
-          className="mt-3 w-full rounded-2xl border border-border-strong bg-bg p-3 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none"
+          aria-describedby="ats-jd-note"
+          className="mt-3 w-full rounded-2xl border border-border-strong bg-bg p-3 text-body text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none focus-visible:ring-2 focus-visible:ring-signal sm:text-small"
         />
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => onJobPost(draft)}
             disabled={!draft.trim() || tooShort}
-            className="inline-flex min-h-11 items-center rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors hover:bg-signal-strong disabled:opacity-50"
+            className={`inline-flex min-h-11 items-center rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors hover:bg-signal-strong disabled:opacity-50 ${focusRing}`}
           >
             {match ? 'Update match' : 'Check my match'}
           </button>
@@ -304,41 +430,41 @@ export default function ScoreReport({
                 setDraft('')
                 onJobPost('')
               }}
-              className="min-h-11 text-small font-semibold text-fg-2 underline underline-offset-2"
+              className={`min-h-11 rounded-lg text-small font-semibold text-fg-2 underline underline-offset-2 ${focusRing}`}
             >
               Remove job post
             </button>
           )}
-          {tooShort && <span className="text-caption text-fg-3">Paste the full post.</span>}
-          {jobPost && !match && !tooShort && (
-            <span className="text-caption text-fg-3">
-              We found too few known skills in that post to score a match.
-            </span>
-          )}
+          <span
+            id="ats-jd-note"
+            role="status"
+            aria-live="polite"
+            className="text-caption text-fg-2"
+          >
+            {tooShort
+              ? 'Too short to check. Paste the full post (30 words or more).'
+              : jobPost && !match
+                ? 'We found too few known skills in that post to score a match.'
+                : ''}
+          </span>
         </div>
         {match && (
           <div className="mt-4 grid gap-3 border-t border-border pt-4 md:grid-cols-2">
-            <div>
+            <div className="min-w-0">
               <div className={kicker}>In your resume ({match.matched.length})</div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {match.matched.slice(0, 24).map((k) => (
-                  <span
-                    key={k}
-                    className="rounded-full bg-leaf-soft px-2.5 py-1 text-caption font-semibold text-fg"
-                  >
+                  <span key={k} className={`${wordChip} bg-leaf-soft`}>
                     {k}
                   </span>
                 ))}
               </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className={kicker}>Missing ({match.missing.length})</div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {match.missing.slice(0, 24).map((k) => (
-                  <span
-                    key={k}
-                    className="rounded-full bg-sun-soft px-2.5 py-1 text-caption font-semibold text-fg"
-                  >
+                  <span key={k} className={`${wordChip} bg-sun-soft`}>
                     {k}
                   </span>
                 ))}
@@ -363,7 +489,9 @@ export default function ScoreReport({
       {/* 6. what is good */}
       {good.length > 0 && (
         <details className={`group ${card}`}>
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-body font-semibold text-fg [&::-webkit-details-marker]:hidden">
+          <summary
+            className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-body font-semibold text-fg [&::-webkit-details-marker]:hidden ${focusRing}`}
+          >
             What is already good ({good.length})
             <span
               aria-hidden="true"
@@ -374,11 +502,11 @@ export default function ScoreReport({
           </summary>
           <ul className="mt-2 grid gap-x-6 gap-y-1.5 text-small text-fg sm:grid-cols-2">
             {good.map((c) => (
-              <li key={c.id + c.label} className="flex gap-2">
+              <li key={c.id + c.label} className="flex min-w-0 gap-2">
                 <span aria-hidden="true" className="font-bold text-leaf">
                   ✓
                 </span>
-                {c.label}
+                <span className="min-w-0 break-words">{c.label}</span>
               </li>
             ))}
           </ul>
