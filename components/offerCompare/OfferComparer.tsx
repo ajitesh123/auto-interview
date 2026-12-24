@@ -20,8 +20,8 @@ const LETTERS = ['A', 'B', 'C']
 const VIZ = ['bg-viz-1', 'bg-viz-2', 'bg-viz-3'] // data-mark tokens, not UI accents
 
 const field =
-  'mt-1.5 h-11 w-full rounded-lg border border-border-input bg-surface px-3 text-small text-fg tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+  'mt-1.5 tabular-nums w-full rounded-2xl bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 
 /** Number field that keeps what you type while focused and clamps on blur. */
 function Num({
@@ -102,18 +102,18 @@ function OfferCard({
   remove?: () => void
 }) {
   return (
-    <fieldset className="min-w-0 rounded-xl border border-border bg-surface p-4 md:p-5">
+    <fieldset className="min-w-0 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-6">
       <legend className="sr-only">Offer {LETTERS[i]}</legend>
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2">
           <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${VIZ[i]}`} />
-          <span className={`${kicker} text-fg-3`}>Offer {LETTERS[i]}</span>
+          <span className={`${kicker} text-signal`}>Offer {LETTERS[i]}</span>
         </span>
         {remove && (
           <button
             type="button"
             onClick={remove}
-            className="h-8 rounded-full px-3 text-caption text-fg-2 hover:bg-muted hover:text-fg"
+            className="min-h-11 rounded-full px-3 text-caption text-fg-2 hover:bg-muted hover:text-fg"
           >
             Remove
           </button>
@@ -129,7 +129,7 @@ function OfferCard({
           className={field}
         />
       </label>
-      <div className="mt-3 grid grid-cols-2 gap-3">
+      <div className="mt-3 grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))]">
         <Num
           label="Fixed CTC"
           unit="₹L/yr"
@@ -180,8 +180,8 @@ function OfferCard({
         />
       </div>
 
-      <details className="group mt-4 rounded-lg border border-border">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-3 text-small font-medium text-fg">
+      <details className="group mt-4 rounded-2xl bg-bg ring-1 ring-border">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 text-small font-medium text-fg">
           Equity, notice buyout, raises
           <span
             aria-hidden="true"
@@ -190,8 +190,8 @@ function OfferCard({
             ▾
           </span>
         </summary>
-        <div className="grid grid-cols-2 gap-3 border-t border-border p-3">
-          <label className="col-span-2 block">
+        <div className="grid gap-3 border-t border-border p-4 [grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))]">
+          <label className="col-span-full block">
             <span className="text-small font-medium text-fg">Equity</span>
             <select
               value={offer.equityType}
@@ -264,7 +264,7 @@ function OfferCard({
             max={60}
             onChange={(v) => set({ clawbackMonths: v })}
           />
-          <label className="col-span-2 flex min-h-11 items-center gap-3 text-small text-fg">
+          <label className="col-span-full flex min-h-11 items-center gap-3 text-small text-fg">
             <input
               type="checkbox"
               checked={offer.buyoutReimbursed}
@@ -290,7 +290,7 @@ function OfferCard({
             max={100}
             onChange={(v) => set({ basicPct: v })}
           />
-          <label className="col-span-2 flex min-h-11 items-center gap-3 text-small text-fg">
+          <label className="col-span-full flex min-h-11 items-center gap-3 text-small text-fg">
             <input
               type="checkbox"
               checked={offer.pfFull}
@@ -299,7 +299,7 @@ function OfferCard({
             />
             PF on full basic (not capped at ₹25,000 a month)
           </label>
-          <label className="col-span-2 flex min-h-11 items-center gap-3 text-small text-fg">
+          <label className="col-span-full flex min-h-11 items-center gap-3 text-small text-fg">
             <input
               type="checkbox"
               checked={offer.metro}
@@ -331,10 +331,10 @@ function Bars({
         {rows.map((r, i) => (
           <li key={i}>
             <div className="flex items-baseline justify-between gap-3 text-small">
-              <span className="truncate text-fg-2">
+              <span className="min-w-0 break-words text-fg-2">
                 {LETTERS[i]} · {r.name || `Offer ${LETTERS[i]}`}
                 {i === best && (
-                  <span className="ml-2 inline-flex h-5 items-center rounded-full bg-signal-tint px-2 text-caption font-medium text-signal-ink">
+                  <span className="ml-2 inline-flex h-5 items-center rounded-full bg-leaf-soft px-2 text-caption font-semibold text-leaf-ink">
                     Highest
                   </span>
                 )}
@@ -469,7 +469,7 @@ export default function OfferComparer() {
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 [&>*]:min-w-0">
       <a
         href="#offer-result"
-        className="flex items-center justify-between gap-3 rounded-xl bg-signal-tint px-4 py-3 text-small text-fg ring-1 ring-inset ring-signal/15 lg:hidden"
+        className="flex min-h-11 items-center justify-between gap-3 rounded-2xl bg-sun-soft px-4 py-3 text-small text-fg lg:hidden"
       >
         <span>
           <span className="font-semibold">{nameOf(bestThreeYear)}</span> wins over 3 years
@@ -498,7 +498,7 @@ export default function OfferComparer() {
               onClick={() =>
                 setOffers((p) => [...p, { ...BLANK_OFFER, name: `Offer ${LETTERS[p.length]}` }])
               }
-              className="inline-flex h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+              className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
             >
               + Add a third offer
             </button>
@@ -506,7 +506,7 @@ export default function OfferComparer() {
           <button
             type="button"
             onClick={() => setOffers(SAMPLE_OFFERS)}
-            className="inline-flex h-11 items-center rounded-full px-4 text-small text-fg-2 hover:bg-muted hover:text-fg"
+            className="inline-flex min-h-11 items-center rounded-full px-4 text-small text-fg-2 hover:bg-muted hover:text-fg"
           >
             Reset to the example
           </button>
@@ -518,7 +518,7 @@ export default function OfferComparer() {
                 { ...BLANK_OFFER, name: 'New offer', fixed: 1500000 },
               ])
             }
-            className="inline-flex h-11 items-center rounded-full px-4 text-small text-fg-2 hover:bg-muted hover:text-fg"
+            className="inline-flex min-h-11 items-center rounded-full px-4 text-small text-fg-2 hover:bg-muted hover:text-fg"
           >
             Start blank
           </button>
@@ -533,11 +533,11 @@ export default function OfferComparer() {
       <section
         id="offer-result"
         aria-label="Result"
-        className={`scroll-mt-32 space-y-6 rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 ${offers.length === 3 ? 'lg:col-span-12 lg:grid lg:grid-cols-3 lg:gap-8 lg:space-y-0' : 'lg:sticky lg:top-32 lg:col-span-5'}`}
+        className={`scroll-mt-32 space-y-6 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 ${offers.length === 3 ? 'lg:col-span-12 lg:grid lg:grid-cols-3 lg:gap-8 lg:space-y-0' : 'lg:sticky lg:top-32 lg:col-span-5'}`}
       >
-        <div>
-          <div className={`${kicker} text-signal-strong`}>Verdict</div>
-          <p className="mt-2 text-h4 font-semibold text-fg" aria-live="polite">
+        <div className="rounded-3xl bg-sun-soft p-5">
+          <div className={`${kicker} text-sun-ink`}>Verdict</div>
+          <p className="mt-2 text-h3 font-bold text-fg" aria-live="polite">
             {verdict}
           </p>
           {ctcTrap && <p className="mt-1 text-small text-fg-2">{ctcTrap}</p>}
@@ -555,8 +555,8 @@ export default function OfferComparer() {
             )}
           </ul>
           {toMatch.length > 0 && (
-            <div className="mt-4 rounded-lg bg-muted px-3 py-2.5">
-              <div className={`${kicker} text-fg-3`}>Your negotiation number</div>
+            <div className="mt-4 rounded-2xl bg-surface px-4 py-3">
+              <div className={`${kicker} text-signal`}>Your negotiation number</div>
               <ul className="mt-1.5 space-y-1 text-small text-fg-2">
                 {toMatch.map(({ i, need }) => (
                   <li key={i}>
@@ -580,7 +580,7 @@ export default function OfferComparer() {
           rows={results.map((r) => ({ name: r.name, value: r.threeYearTotal }))}
         />
         {results.some((r) => r.leaveEarlyRepay > 0) && (
-          <div className="rounded-lg bg-warn-soft px-3 py-2.5 text-caption text-fg-2 ring-1 ring-inset ring-warn/20">
+          <div className="space-y-2 rounded-2xl bg-warn-soft px-4 py-3 text-small text-fg-2 ring-1 ring-inset ring-warn/20">
             {results.map((r, i) =>
               r.leaveEarlyRepay > 0 ? (
                 <p key={i}>
@@ -595,7 +595,7 @@ export default function OfferComparer() {
         <button
           type="button"
           onClick={copySummary}
-          className="inline-flex h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+          className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
         >
           <span role="status">{copied ? 'Copied' : 'Copy summary'}</span>
         </button>
@@ -607,7 +607,7 @@ export default function OfferComparer() {
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
           aria-label="Offer comparison, line by line"
-          className="overflow-x-auto rounded-xl border border-border bg-surface"
+          className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
         >
           <table className="w-full min-w-[620px] text-left text-small tabular-nums">
             <thead className="bg-muted text-fg-2">

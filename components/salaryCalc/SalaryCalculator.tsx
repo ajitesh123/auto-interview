@@ -13,7 +13,7 @@ import {
 } from '@/data/indiaTax'
 
 const field =
-  'mt-1.5 h-11 w-full rounded-lg border border-border-input bg-surface px-3 text-small text-fg tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 tabular-nums w-full rounded-2xl bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 
 function Num({
   label,
@@ -65,7 +65,7 @@ function OfferInputs({
 }) {
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <Num
           label="CTC"
           suffix="₹ lakh"
@@ -113,7 +113,7 @@ function OfferInputs({
         Gratuity (4.81% of basic) is included in the CTC
       </label>
 
-      <details className="group rounded-xl border border-border bg-bg">
+      <details className="group rounded-2xl bg-bg ring-1 ring-border">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 text-small font-medium text-fg">
           Old-regime details: rent, city, investments
           <span
@@ -192,16 +192,20 @@ function Breakdown({ r, pt, title }: { r: SalaryResult; pt: number; title: strin
     ['= In-hand for the year', r.annualInHand, 'strong'],
   ]
   return (
-    <div>
-      <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">{title}</div>
-      <div className="mt-2 text-small text-fg-2">In-hand per month</div>
-      <div className="text-h1 font-semibold tabular-nums text-fg" aria-live="polite">
-        {inr(r.monthlyInHand)}
-      </div>
-      <div className="mt-1 text-small text-fg-2">
-        {r.best === 'new' ? 'New' : 'Old'} regime saves{' '}
-        <strong className="font-semibold text-fg">{inr(other.tax - b.tax)}</strong> a year over the{' '}
-        {r.best === 'new' ? 'old' : 'new'} one.
+    <div className="min-w-0">
+      <div className="rounded-3xl bg-sun-soft p-5" aria-live="polite">
+        <div className="text-caption font-semibold uppercase tracking-[0.08em] text-sun-ink">
+          {title}
+        </div>
+        <div className="mt-2 text-small text-fg-2">In-hand per month</div>
+        <div className="break-words text-[2rem] font-bold tabular-nums leading-tight text-fg">
+          {inr(r.monthlyInHand)}
+        </div>
+        <div className="mt-1 text-small text-fg-2">
+          {r.best === 'new' ? 'New' : 'Old'} regime saves{' '}
+          <strong className="font-semibold text-fg">{inr(other.tax - b.tax)}</strong> a year over
+          the {r.best === 'new' ? 'old' : 'new'} one.
+        </div>
       </div>
       <table className="mt-4 w-full text-small tabular-nums">
         <caption className="sr-only">How the CTC becomes in-hand pay</caption>
@@ -230,15 +234,15 @@ function Breakdown({ r, pt, title }: { r: SalaryResult; pt: number; title: strin
         </tbody>
       </table>
       <div className="mt-3 grid grid-cols-2 gap-2 text-caption text-fg-3">
-        <div className="rounded-lg bg-muted px-3 py-2">
+        <div className="rounded-2xl bg-muted px-3 py-2">
           New regime tax: <span className="tabular-nums text-fg-2">{inr(r.regimes.new.tax)}</span>
         </div>
-        <div className="rounded-lg bg-muted px-3 py-2">
+        <div className="rounded-2xl bg-muted px-3 py-2">
           Old regime tax: <span className="tabular-nums text-fg-2">{inr(r.regimes.old.tax)}</span>
         </div>
       </div>
       {r.wageRuleShort && (
-        <p className="mt-3 rounded-lg bg-warn-soft px-3 py-2 text-caption text-fg-2 ring-1 ring-inset ring-warn/20">
+        <p className="mt-3 rounded-2xl bg-warn-soft px-3 py-2 text-caption text-fg-2 ring-1 ring-inset ring-warn/20">
           <strong className="font-semibold text-fg">Basic is under 50%.</strong> Under the labour
           codes the shortfall counts as wages for PF and gratuity, so your PF may be higher and
           in-hand lower than shown.
@@ -259,7 +263,7 @@ export default function SalaryCalculator() {
   const diffPf = rb.employerPf + rb.employeePf - (ra.employerPf + ra.employeePf)
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6">
+    <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8">
       <div
         role="group"
         aria-label="Calculator mode"
@@ -274,8 +278,8 @@ export default function SalaryCalculator() {
             type="button"
             aria-pressed={compare === v}
             onClick={() => setCompare(v as boolean)}
-            className={`h-10 rounded-full px-4 text-small font-medium transition-colors duration-fast ${
-              compare === v ? 'bg-surface text-fg shadow-e1' : 'text-fg-2 hover:text-fg'
+            className={`min-h-11 rounded-full px-4 text-small font-medium transition-colors duration-fast ${
+              compare === v ? 'bg-fg text-white' : 'text-fg-2 hover:text-fg'
             }`}
           >
             {label as string}
@@ -297,7 +301,7 @@ export default function SalaryCalculator() {
             ].map(([id, title, o, set, r]) => (
               <div
                 key={id as string}
-                className="space-y-6 rounded-xl border border-border p-4 md:p-5"
+                className="min-w-0 space-y-6 rounded-3xl p-4 ring-1 ring-border md:p-5"
               >
                 <OfferInputs
                   id={id as string}
@@ -312,8 +316,8 @@ export default function SalaryCalculator() {
               </div>
             ))}
           </div>
-          <div className="rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15">
-            <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-ink">
+          <div className="rounded-3xl bg-leaf-soft p-5" aria-live="polite">
+            <div className="text-caption font-semibold uppercase tracking-[0.08em] text-leaf-ink">
               Offer B vs offer A
             </div>
             <dl className="mt-3 grid gap-4 sm:grid-cols-3">
@@ -324,7 +328,7 @@ export default function SalaryCalculator() {
               ].map(([k, v]) => (
                 <div key={k as string}>
                   <dt className="text-small text-fg-2">{k}</dt>
-                  <dd className="text-h3 font-semibold tabular-nums text-fg">
+                  <dd className="break-words text-h2 font-bold tabular-nums text-fg">
                     {(v as number) >= 0 ? '+' : '−'}
                     {inr(Math.abs(v as number))}
                   </dd>

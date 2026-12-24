@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
 import type { ReactNode } from 'react'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import NegotiationBuilder, { Checks } from '@/components/negotiation/NegotiationBuilder'
 import { BarList, Figure, Flow, Insight, StatRow } from '@/components/viz'
@@ -28,8 +27,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title: TITLE, description: DESC },
 }
 
-const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const container = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -217,20 +216,63 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-t`}
-      className="scroll-mt-32 border-t border-border py-14 md:py-20"
-    >
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-32">
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <p className={`${kicker} text-signal`}>{meta}</p>
+        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
+        {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
       </header>
-      <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-6 space-y-6">{children}</div>
     </section>
+  )
+}
+
+// The tool sits right under the hero: a short heading, the tool, then how it works.
+function ToolSection({
+  id,
+  meta,
+  title,
+  intro,
+  children,
+}: {
+  id: string
+  meta: string
+  title: string
+  intro: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-28">
+      <h2 id={`${id}-t`} className="text-h3 font-bold tracking-[-0.01em] text-fg">
+        {title}
+      </h2>
+      <div className="mt-4">{children}</div>
+      <p className="mt-4 max-w-3xl text-small text-fg-2">
+        <span className="font-semibold text-fg">{meta}.</span> {intro}
+      </p>
+    </section>
+  )
+}
+
+function Promises({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2" aria-label="What you get">
+      {items.map((p, i) => (
+        <li
+          key={p}
+          className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-small font-semibold text-fg ring-1 ring-border ${
+            i === 0 ? 'bg-sun-soft' : i === 1 ? 'bg-surface' : 'bg-leaf-soft'
+          }`}
+        >
+          <span aria-hidden="true" className="text-leaf-ink">
+            ✓
+          </span>
+          {p}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -302,43 +344,99 @@ export default function SalaryNegotiationPage() {
           />
         ))}
 
-        {/* ---------- Hero ---------- */}
-        <div className={`${container} pb-10 pt-8 md:pb-14 md:pt-12`}>
+        {/* ---------- Hero: one promise, three chips, then the tool ---------- */}
+        <div className={`${container} pb-6 pt-8 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-fg">
               Home
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">Salary negotiation scripts</span>
           </nav>
 
-          <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
-                Free · India + US · 7 scripts · No AI · Updated 19 Nov 2026
-              </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                Salary negotiation scripts, built from your offer
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Type the offer, your ask and your walk-away. Get the number to say and the email.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#builder"
-                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-                >
-                  Build my counter
-                </a>
-                <MockInterviewButton caption={false} label="Still interviewing? Practise free" />
+          <header className="mt-3 max-w-3xl">
+            <p className={`${kicker} text-signal`}>India + US · Updated 19 Nov 2026</p>
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              Salary negotiation scripts, built from your offer
+            </h1>
+            <p className="mt-3 text-body-lg text-fg-2">
+              Type the offer, your ask and your walk-away. Get the number to say and the email.
+            </p>
+            <Promises items={['Free', '7 scripts', 'No AI']} />
+          </header>
+        </div>
+
+        {/* ---------- The tool ---------- */}
+        <div className={container}>
+          <ToolSection
+            id="builder"
+            meta="The builder · about 3 minutes"
+            title="Your offer in, your words out"
+            intro="A fictional sample is loaded so you can see the result. Change the numbers to yours; the number to say, the scripts and the checks update as you type."
+          >
+            <NegotiationBuilder />
+          </ToolSection>
+        </div>
+
+        {/* ---------- In-page nav ---------- */}
+        <nav
+          aria-label="On this page"
+          className="sticky top-16 z-40 mt-10 border-y border-border bg-bg"
+        >
+          <div className={`${container} flex gap-1 overflow-x-auto py-1.5`}>
+            {SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-small font-medium text-fg-2 hover:bg-sun-soft hover:text-fg"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div className={`${container} space-y-16 py-12 md:space-y-20 md:py-16`}>
+          {/* ---------- In short ---------- */}
+          <section aria-label="In short" className="grid items-start gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
+              <div className="lc-rules-wrap">
+                <div className={`${kicker} text-signal-ink`}>In short</div>
+                <p className="mt-3 max-w-prose text-body text-fg-2">
+                  Type the offer, your ask and your walk-away. You get one precise number to say,
+                  the counter email and the call script, and what to say when they reply &ldquo;this
+                  is the max budget&rdquo;, &ldquo;send your payslips&rdquo; or &ldquo;we will
+                  revise in 6 months&rdquo;. Works in CTC and LPA for India and in base salary for
+                  the US.
+                </p>
+                <ul className="lc-rules mt-3">
+                  <li>
+                    <strong className="font-semibold">Asking usually pays:</strong> of US workers
+                    who asked for more pay the last time they were hired, 66% got more (Pew, 2023).
+                  </li>
+                  <li>
+                    <strong className="font-semibold">
+                      Thank, give one reason, say one number,
+                    </strong>{' '}
+                    then stop. No range, no apology, no rent or EMI.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">If base is stuck,</strong> ask for the gap as
+                    a joining or sign-on bonus, a notice buyout or a written review date.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">Price the role, not your old pay:</strong> the
+                    average salary increase in India was 9% in 2026 (Aon); a new job is priced on
+                    the new role.
+                  </li>
+                </ul>
               </div>
             </div>
-
             <aside
               aria-label="Three rules behind the scripts"
-              className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5"
+              className="min-w-0 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
             >
-              <div className={`${kicker} text-fg-3`}>Three rules behind every script</div>
+              <div className={`${kicker} text-signal`}>Three rules behind every script</div>
               <ol className="mt-4 space-y-3">
                 {(
                   [
@@ -360,7 +458,7 @@ export default function SalaryNegotiationPage() {
                   ] as const
                 ).map(([t, q, u], i) => (
                   <li key={t} className="flex items-start gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-tint font-mono text-small font-semibold text-signal-ink">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-tint text-small font-semibold text-signal-ink">
                       {i + 1}
                     </span>
                     <span className="min-w-0">
@@ -378,61 +476,7 @@ export default function SalaryNegotiationPage() {
                 ))}
               </ol>
             </aside>
-          </header>
-        </div>
-
-        {/* ---------- In-page nav ---------- */}
-        <nav aria-label="On this page" className="sticky top-16 z-40 border-y border-border bg-bg">
-          <div className={`${container} flex gap-1 overflow-x-auto py-2`}>
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="inline-flex h-9 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        <div className={container}>
-          <Section
-            id="builder"
-            meta="The builder · about 3 minutes"
-            title="Your offer in, your words out"
-            intro="A fictional sample is loaded so you can see the result. Change the numbers to yours; the number to say, the scripts and the checks update as you type."
-          >
-            <NegotiationBuilder />
-            <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
-              <p className="mt-3 max-w-prose text-body text-fg-2">
-                Type the offer, your ask and your walk-away. You get one precise number to say, the
-                counter email and the call script, and what to say when they reply &ldquo;this is
-                the max budget&rdquo;, &ldquo;send your payslips&rdquo; or &ldquo;we will revise in
-                6 months&rdquo;. Works in CTC and LPA for India and in base salary for the US.
-              </p>
-              <ul className="lc-rules mt-3">
-                <li>
-                  <strong className="font-semibold">Asking usually pays:</strong> of US workers who
-                  asked for more pay the last time they were hired, 66% got more (Pew, 2023).
-                </li>
-                <li>
-                  <strong className="font-semibold">Thank, give one reason, say one number,</strong>{' '}
-                  then stop. No range, no apology, no rent or EMI.
-                </li>
-                <li>
-                  <strong className="font-semibold">If base is stuck,</strong> ask for the gap as a
-                  joining or sign-on bonus, a notice buyout or a written review date.
-                </li>
-                <li>
-                  <strong className="font-semibold">Price the role, not your old pay:</strong> the
-                  average salary increase in India was 9% in 2026 (Aon); a new job is priced on the
-                  new role.
-                </li>
-              </ul>
-            </div>
-          </Section>
+          </section>
 
           <Section
             id="does-it-work"
@@ -668,7 +712,7 @@ export default function SalaryNegotiationPage() {
                   'Part of CTC but not in your monthly salary. Your in-hand pay is lower than CTC ÷ 12.',
                 ],
               ].map(([t, b]) => (
-                <li key={t} className="rounded-xl border border-border bg-surface p-4">
+                <li key={t} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
                   <span className="block text-small font-semibold text-fg">{t}</span>
                   <span className="mt-1 block text-small text-fg-2">{b}</span>
                 </li>
@@ -695,7 +739,7 @@ export default function SalaryNegotiationPage() {
             intro="Pay-transparency laws put a range in the job post; salary-history bans stop employers asking what you earn now. Both help you anchor on the role. Check your own state; this is not legal advice."
           >
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
               role="region"
               aria-label="US state rules on salary history and pay ranges"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -761,8 +805,8 @@ export default function SalaryNegotiationPage() {
                 { name: 'Strong', text: COUNTER },
               ].map((m) => (
                 <div key={m.name} className="min-w-0 space-y-4">
-                  <div className="rounded-2xl border border-border bg-surface p-4 md:p-5">
-                    <div className={`${kicker} text-fg-3`}>
+                  <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-5">
+                    <div className={`${kicker} text-signal`}>
                       {m.name} · {words(m.text)} words · fictional
                     </div>
                     <pre className="mt-2 whitespace-pre-wrap break-words font-sans text-small text-fg">
@@ -781,10 +825,10 @@ export default function SalaryNegotiationPage() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg">
-                    <h3 className="text-body font-medium">{f.q}</h3>
+                    <h3 className="text-body font-semibold">{f.q}</h3>
                     <span
                       aria-hidden="true"
                       className="text-fg-3 transition-transform duration-base group-open:rotate-180"
@@ -805,10 +849,10 @@ export default function SalaryNegotiationPage() {
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
-                  <span className={`block ${kicker} text-fg-3`}>Up next · {k}</span>
-                  <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                  <span className={`block ${kicker} text-signal`}>Up next · {k}</span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                 </Link>
               ))}
             </div>

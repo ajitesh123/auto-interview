@@ -19,15 +19,15 @@ import {
 } from '@/data/gratuity/engine'
 
 const KEY = 'aia.gratuity.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 h-11 w-full min-w-0 rounded-lg border border-border-input bg-surface px-3 text-small text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 min-w-0 w-full rounded-2xl bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const label = 'block text-small font-medium text-fg'
 const hint = 'mt-1 block text-caption text-fg-3'
 const linkCls =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal'
 
 /** Rupee field that keeps what you type while focused and clamps on blur. */
 function Money({
@@ -94,10 +94,10 @@ function Seg<T extends string>({
       {options.map(([v, l]) => (
         <label
           key={v}
-          className={`relative inline-flex min-h-10 cursor-pointer items-center rounded-full px-3.5 text-small ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+          className={`relative inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-small ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal has-[:focus-visible]:ring-offset-2 ${
             value === v
-              ? 'bg-signal-tint font-semibold text-signal-ink ring-signal/40'
-              : 'bg-surface text-fg-2 ring-border hover:bg-muted'
+              ? 'bg-fg font-semibold text-white ring-fg'
+              : 'bg-bg text-fg-2 ring-border hover:bg-sun-soft hover:text-fg'
           }`}
         >
           <input
@@ -227,12 +227,12 @@ export default function GratuityCalculator() {
     <div className="grid gap-6 lg:grid-cols-12">
       {/* ---------- inputs ---------- */}
       <form
-        className="min-w-0 space-y-5 rounded-2xl border border-border bg-surface p-5 md:p-6 lg:col-span-5"
+        className="min-w-0 space-y-5 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
         onSubmit={(e) => e.preventDefault()}
         aria-label="Your service and pay"
       >
         <div className="flex items-center justify-between gap-3">
-          <div className={`${kicker} text-fg-3`}>Your service</div>
+          <div className={`${kicker} text-signal`}>Your service</div>
           <button
             type="button"
             className={`min-h-11 px-1 text-small ${linkCls}`}
@@ -315,7 +315,7 @@ export default function GratuityCalculator() {
 
         <div className="border-t border-border" aria-hidden="true" />
         <fieldset className="min-w-0 space-y-4">
-          <legend className={`${kicker} mb-4 text-fg-3`}>Monthly pay (your payslip)</legend>
+          <legend className={`${kicker} mb-4 text-signal`}>Monthly pay (your payslip)</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="min-w-0">
               <label htmlFor="g-basic" className={label}>
@@ -348,7 +348,7 @@ export default function GratuityCalculator() {
               <Money id="g-pf" value={i.employerPf} onChange={(n) => set('employerPf', n)} />
             </div>
           </div>
-          <label className="flex cursor-pointer items-start gap-3 text-small text-fg-2">
+          <label className="flex min-h-11 cursor-pointer items-start gap-3 text-small text-fg-2">
             <input
               type="checkbox"
               className="mt-0.5 h-5 w-5 shrink-0 accent-signal"
@@ -367,8 +367,8 @@ export default function GratuityCalculator() {
           </span>
         </fieldset>
 
-        <details className="group rounded-xl border border-border">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-small font-medium text-fg">
+        <details className="group rounded-2xl bg-bg ring-1 ring-border">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 text-small font-medium text-fg">
             More: working week, unpaid days, earlier gratuity
             <span
               aria-hidden="true"
@@ -425,7 +425,7 @@ export default function GratuityCalculator() {
       {/* ---------- result ---------- */}
       <div className="min-w-0 lg:col-span-7">
         <div
-          className="rounded-2xl border border-border bg-surface p-5 md:p-6"
+          className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8"
           aria-label="Your gratuity"
           role="region"
         >
@@ -436,66 +436,69 @@ export default function GratuityCalculator() {
             <p className="text-body text-fg-2">{err}</p>
           ) : (
             <>
-              <div className={`${kicker} text-fg-3`}>
-                {STATUS[r.status]} · {fmtService(r.service)}
-              </div>
-
-              {pays ? (
-                <>
-                  <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-h1 font-semibold tabular-nums text-fg">
-                      {inr(r.amount)}
-                    </span>
-                    <span className="text-small text-fg-2">
-                      for {r.yearsCounted} year{r.yearsCounted === 1 ? '' : 's'}
-                      {r.roundsUp ? ' (the last part-year is over 6 months, so it counts)' : ''}
-                    </span>
-                  </div>
-                  {r.amount === 0 && (
-                    <p className="mt-3 text-small text-fg-2">
-                      Service under six months counts as zero years, so nothing is due yet.
-                    </p>
-                  )}
-                  {r.status === 'disputed' && r.deemed && (
-                    <p className="mt-3 rounded-lg bg-warn-soft p-3 text-small text-fg">
-                      You have 4 full years and {r.deemed.worked} working days in year 5 (the
-                      deemed-service line is {r.deemed.need}). The Madras and Delhi High Courts
-                      counted this as 5 years; the Karnataka High Court did not. Your employer may
-                      refuse; the figure is what you would claim.
-                    </p>
-                  )}
-                </>
-              ) : (
-                <div className="mt-3 space-y-2 text-body text-fg">
-                  {r.status === 'not-yet' && r.minDate && (
-                    <p>
-                      <strong className="font-semibold">
-                        You reach {r.minYears} year{r.minYears === 1 ? '' : 's'} on{' '}
-                        {fmtDate(r.minDate)}
-                      </strong>
-                      {r.daysToMin !== undefined && r.daysToMin > 0
-                        ? `, ${r.daysToMin} days after this last working day.`
-                        : '.'}{' '}
-                      {r.regime === 'code'
-                        ? `Work through that day (notice and leave count) and you would get ${inr(Math.min(r.perYear * Math.max(r.minYears, r.yearsCounted), CEILING))}.`
-                        : 'Before 21 Nov 2025 everyone, fixed-term staff included, needed 5 years.'}
-                    </p>
-                  )}
-                  {r.status === 'not-yet' && r.deemed && (
-                    <p className="text-small text-fg-2">
-                      4-years-plus test: {r.deemed.worked} working days in year 5 so far; the deemed
-                      line is {r.deemed.need}, and even then courts are split.
-                    </p>
-                  )}
-                  {r.status === 'not-covered' && (
-                    <p>
-                      Shops and offices that never had 10 employees are outside the gratuity
-                      chapter, so the law does not require it. Check your appointment letter: a
-                      promise there is enforceable, and the Code formula would give {inr(r.amount)}.
-                    </p>
-                  )}
+              <div className="rounded-3xl bg-sun-soft p-5">
+                <div className={`${kicker} text-sun-ink`}>
+                  {STATUS[r.status]} · {fmtService(r.service)}
                 </div>
-              )}
+
+                {pays ? (
+                  <>
+                    <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="break-words text-[2rem] font-bold tabular-nums leading-tight text-fg">
+                        {inr(r.amount)}
+                      </span>
+                      <span className="text-small text-fg-2">
+                        for {r.yearsCounted} year{r.yearsCounted === 1 ? '' : 's'}
+                        {r.roundsUp ? ' (the last part-year is over 6 months, so it counts)' : ''}
+                      </span>
+                    </div>
+                    {r.amount === 0 && (
+                      <p className="mt-3 text-small text-fg-2">
+                        Service under six months counts as zero years, so nothing is due yet.
+                      </p>
+                    )}
+                    {r.status === 'disputed' && r.deemed && (
+                      <p className="mt-3 rounded-2xl bg-surface p-4 text-small text-fg">
+                        You have 4 full years and {r.deemed.worked} working days in year 5 (the
+                        deemed-service line is {r.deemed.need}). The Madras and Delhi High Courts
+                        counted this as 5 years; the Karnataka High Court did not. Your employer may
+                        refuse; the figure is what you would claim.
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <div className="mt-3 space-y-2 text-body text-fg">
+                    {r.status === 'not-yet' && r.minDate && (
+                      <p>
+                        <strong className="font-semibold">
+                          You reach {r.minYears} year{r.minYears === 1 ? '' : 's'} on{' '}
+                          {fmtDate(r.minDate)}
+                        </strong>
+                        {r.daysToMin !== undefined && r.daysToMin > 0
+                          ? `, ${r.daysToMin} days after this last working day.`
+                          : '.'}{' '}
+                        {r.regime === 'code'
+                          ? `Work through that day (notice and leave count) and you would get ${inr(Math.min(r.perYear * Math.max(r.minYears, r.yearsCounted), CEILING))}.`
+                          : 'Before 21 Nov 2025 everyone, fixed-term staff included, needed 5 years.'}
+                      </p>
+                    )}
+                    {r.status === 'not-yet' && r.deemed && (
+                      <p className="text-small text-fg-2">
+                        4-years-plus test: {r.deemed.worked} working days in year 5 so far; the
+                        deemed line is {r.deemed.need}, and even then courts are split.
+                      </p>
+                    )}
+                    {r.status === 'not-covered' && (
+                      <p>
+                        Shops and offices that never had 10 employees are outside the gratuity
+                        chapter, so the law does not require it. Check your appointment letter: a
+                        promise there is enforceable, and the Code formula would give{' '}
+                        {inr(r.amount)}.
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
 
               {/* old vs new bars */}
               <div className="mt-6 space-y-3">
@@ -549,8 +552,8 @@ export default function GratuityCalculator() {
               </div>
 
               {/* working */}
-              <details className="group mt-6 rounded-xl border border-border" open>
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-small font-semibold text-fg">
+              <details className="group mt-6 rounded-2xl bg-bg ring-1 ring-border" open>
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 text-small font-semibold text-fg">
                   The working, step by step
                   <span
                     aria-hidden="true"
@@ -609,8 +612,8 @@ export default function GratuityCalculator() {
               {/* next step + CTC */}
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {r.nextStep && (
-                  <div className="rounded-xl bg-signal-tint p-4 ring-1 ring-inset ring-signal/15">
-                    <div className={`${kicker} text-signal-ink`}>Timing</div>
+                  <div className="rounded-2xl bg-leaf-soft p-4">
+                    <div className={`${kicker} text-leaf-ink`}>Timing</div>
                     <p className="mt-2 text-small text-fg">
                       Work through{' '}
                       <strong className="font-semibold">{fmtDate(r.nextStep.date)}</strong> and{' '}
@@ -618,8 +621,8 @@ export default function GratuityCalculator() {
                     </p>
                   </div>
                 )}
-                <div className="rounded-xl border border-border p-4">
-                  <div className={`${kicker} text-fg-3`}>Gratuity line in your CTC</div>
+                <div className="rounded-2xl p-4 ring-1 ring-border">
+                  <div className={`${kicker} text-signal`}>Gratuity line in your CTC</div>
                   <p className="mt-2 text-small text-fg">
                     About <strong className="font-semibold">{inr(r.accrualMonthly)}</strong> a month
                     ({inr(r.accrualMonthly * 12)} a year) on these wages, vs{' '}

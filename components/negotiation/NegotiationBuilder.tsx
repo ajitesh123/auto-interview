@@ -20,13 +20,13 @@ import {
 } from '@/data/negotiation/engine'
 
 const KEY = 'aia.negotiationBuilder.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 w-full min-w-0 rounded-lg border border-border-input bg-surface px-3 text-small text-fg placeholder:text-fg-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 min-w-0 w-full rounded-2xl bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal disabled:opacity-50'
 const btn1 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition-opacity duration-fast hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 disabled:opacity-50'
 
 /** Aon, 14 Oct 2026: actual average increase in India in 2026. */
 const AON_2026 = 9
@@ -58,12 +58,12 @@ export function Checks({ text }: { text: string }) {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <div className={`${kicker} text-fg-3`}>Checks</div>
+        <div className={`${kicker} text-signal`}>Checks</div>
         <div className="text-small font-semibold tabular-nums text-fg" aria-live="polite">
           {res.passed} of {res.checks.length} pass
         </div>
       </div>
-      <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-surface">
+      <ul className="mt-3 divide-y divide-border overflow-hidden rounded-3xl bg-surface ring-1 ring-border">
         {res.checks.map((c) => (
           <li key={c.id} className="flex items-start gap-3 px-4 py-3">
             <Badge s={c.status} />
@@ -136,7 +136,7 @@ function NumField({
         )}
         <input
           inputMode="decimal"
-          className={`${field} mt-0 h-11 tabular-nums ${prefix ? 'pl-7' : ''} ${suffix ? 'pr-12' : ''}`}
+          className={`${field} mt-0 tabular-nums ${prefix ? 'pl-7' : ''} ${suffix ? 'pr-12' : ''}`}
           value={text}
           step={step}
           onFocus={() => setFocus(true)}
@@ -314,7 +314,7 @@ export default function NegotiationBuilder() {
       <div className="grid gap-8 lg:grid-cols-12">
         {/* ---------- Inputs ---------- */}
         <form
-          className="min-w-0 space-y-6 lg:col-span-5"
+          className="min-w-0 space-y-6 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
           onSubmit={(e) => e.preventDefault()}
           aria-label="Your offer"
         >
@@ -329,8 +329,8 @@ export default function NegotiationBuilder() {
               ).map(([id, label]) => (
                 <label
                   key={id}
-                  className={`cursor-pointer rounded-full px-4 py-2 text-small font-medium transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
-                    m === id ? 'bg-surface text-fg shadow-e1' : 'text-fg-2 hover:text-fg'
+                  className={`inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-small font-medium transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal ${
+                    m === id ? 'bg-fg text-white' : 'text-fg-2 hover:text-fg'
                   }`}
                 >
                   <input
@@ -348,7 +348,7 @@ export default function NegotiationBuilder() {
           </fieldset>
 
           <div>
-            <div className={`${kicker} text-fg-3`}>Start from a sample (fictional)</div>
+            <div className={`${kicker} text-signal`}>Start from a sample (fictional)</div>
             <div className="mt-2 flex flex-wrap gap-2">
               {SAMPLES.map((s) => (
                 <button
@@ -358,7 +358,7 @@ export default function NegotiationBuilder() {
                     setInputs(s.inputs)
                     setNote(`Loaded: ${s.label}. Change the details to yours.`)
                   }}
-                  className="inline-flex min-h-9 items-center rounded-full bg-muted px-3 py-1.5 text-left text-caption font-medium text-fg-2 transition-colors duration-fast hover:bg-signal-tint hover:text-signal-ink"
+                  className="inline-flex min-h-11 items-center rounded-full bg-bg px-4 py-1.5 text-left text-small font-medium text-fg ring-1 ring-border transition-colors duration-fast hover:bg-sun-soft"
                 >
                   {s.label}
                 </button>
@@ -369,7 +369,7 @@ export default function NegotiationBuilder() {
                   setInputs({ ...BLANK, market: m, myName: inputs.myName })
                   setNote('Cleared. Fill in your own offer.')
                 }}
-                className="inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-caption font-medium text-fg-2 underline decoration-border-strong underline-offset-2 hover:text-fg"
+                className="inline-flex min-h-11 items-center rounded-full px-3 py-1.5 text-small font-medium text-fg-2 underline decoration-border-strong underline-offset-2 hover:text-fg"
               >
                 Clear
               </button>
@@ -423,10 +423,10 @@ export default function NegotiationBuilder() {
               {LEVERS.map((l) => (
                 <label
                   key={l.id}
-                  className={`cursor-pointer rounded-xl border px-3 py-2.5 transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+                  className={`cursor-pointer rounded-2xl px-4 py-3 transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal ${
                     inputs.lever === l.id
-                      ? 'border-signal bg-signal-tint'
-                      : 'border-border bg-surface hover:border-border-strong'
+                      ? 'bg-signal-tint ring-2 ring-signal'
+                      : 'bg-surface ring-1 ring-border hover:ring-border-strong'
                   }`}
                 >
                   <input
@@ -456,7 +456,7 @@ export default function NegotiationBuilder() {
               />
               <Field label="From" hint="Name it, or describe it">
                 <input
-                  className={`${field} h-11`}
+                  className={field}
                   value={inputs.competingCo}
                   onChange={(e) => set('competingCo', e.target.value)}
                   placeholder="a Series C fintech"
@@ -478,7 +478,7 @@ export default function NegotiationBuilder() {
               }
             >
               <input
-                className={`${field} h-11`}
+                className={field}
                 value={inputs.evidence}
                 onChange={(e) => set('evidence', e.target.value)}
                 placeholder={
@@ -493,7 +493,7 @@ export default function NegotiationBuilder() {
 
           <Field label="What you are excited about" hint="Finishes “I am excited about …”">
             <input
-              className={`${field} h-11`}
+              className={field}
               value={inputs.why}
               onChange={(e) => set('why', e.target.value)}
               placeholder="the payments risk team"
@@ -504,7 +504,7 @@ export default function NegotiationBuilder() {
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label="Your name">
               <input
-                className={`${field} h-11`}
+                className={field}
                 value={inputs.myName}
                 onChange={(e) => set('myName', e.target.value)}
                 autoComplete="name"
@@ -512,7 +512,7 @@ export default function NegotiationBuilder() {
             </Field>
             <Field label="Recruiter’s first name">
               <input
-                className={`${field} h-11`}
+                className={field}
                 value={inputs.recruiter}
                 onChange={(e) => set('recruiter', e.target.value)}
                 autoComplete="off"
@@ -520,7 +520,7 @@ export default function NegotiationBuilder() {
             </Field>
             <Field label="Company">
               <input
-                className={`${field} h-11`}
+                className={field}
                 value={inputs.company}
                 onChange={(e) => set('company', e.target.value)}
                 autoComplete="organization"
@@ -529,15 +529,15 @@ export default function NegotiationBuilder() {
           </div>
           <Field label="Role title">
             <input
-              className={`${field} h-11`}
+              className={field}
               value={inputs.role}
               onChange={(e) => set('role', e.target.value)}
               autoComplete="off"
             />
           </Field>
 
-          <details className="group rounded-xl border border-border bg-surface">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-small font-medium text-fg">
+          <details className="group rounded-2xl bg-bg ring-1 ring-border">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 text-small font-medium text-fg">
               More: deadline{m === 'in' ? ', notice period, buyout' : ''}, commitment
               <span
                 aria-hidden="true"
@@ -573,12 +573,12 @@ export default function NegotiationBuilder() {
                   />
                 </>
               )}
-              <label className="flex items-start gap-3 sm:col-span-2">
+              <label className="flex min-h-11 items-start gap-3 sm:col-span-2">
                 <input
                   type="checkbox"
                   checked={inputs.commit}
                   onChange={(e) => set('commit', e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-signal"
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-signal"
                 />
                 <span className="text-small text-fg">
                   I will sign if they meet my number
@@ -593,25 +593,22 @@ export default function NegotiationBuilder() {
 
         {/* ---------- Output ---------- */}
         <div className="min-w-0 space-y-6 lg:col-span-7">
-          <div className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6">
-            <div className="grid gap-5 sm:grid-cols-3">
-              <div>
-                <div className={`${kicker} text-fg-3`}>Say this number</div>
-                <div
-                  className="mt-1 text-h3 font-semibold tabular-nums text-signal-strong"
-                  aria-live="polite"
-                >
-                  {money(m, n.preciseAsk, false)}
-                </div>
-                <div className="text-caption text-fg-3">
-                  {n.roundNote
-                    ? `Precise version of your round ${money(m, inputs.ask, false)}`
-                    : 'Your ask, as typed'}
-                </div>
+          <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8">
+            <div className="rounded-3xl bg-sun-soft p-5" aria-live="polite">
+              <div className={`${kicker} text-sun-ink`}>Say this number</div>
+              <div className="mt-1 break-words text-[2rem] font-bold tabular-nums leading-tight text-fg">
+                {money(m, n.preciseAsk, false)}
               </div>
-              <div>
-                <div className={`${kicker} text-fg-3`}>Above the offer</div>
-                <div className="mt-1 text-h3 font-semibold tabular-nums text-fg">
+              <div className="text-small text-fg-2">
+                {n.roundNote
+                  ? `Precise version of your round ${money(m, inputs.ask, false)}`
+                  : 'Your ask, as typed'}
+              </div>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-5">
+              <div className="min-w-0">
+                <div className={`${kicker} text-signal`}>Above the offer</div>
+                <div className="mt-1 text-h3 font-bold tabular-nums text-fg">
                   {inputs.offer > 0 && n.gap > 0 ? `+${n.gapPct}%` : '—'}
                 </div>
                 <div className="text-caption text-fg-3">
@@ -620,11 +617,11 @@ export default function NegotiationBuilder() {
                     : 'Add the offer and your ask'}
                 </div>
               </div>
-              <div>
-                <div className={`${kicker} text-fg-3`}>
+              <div className="min-w-0">
+                <div className={`${kicker} text-signal`}>
                   {m === 'in' ? 'Over your current' : 'Walk-away gap'}
                 </div>
-                <div className="mt-1 text-h3 font-semibold tabular-nums text-fg">
+                <div className="mt-1 text-h3 font-bold tabular-nums text-fg">
                   {m === 'in'
                     ? inputs.current > 0
                       ? `+${n.hikeOverCurrent}%`
@@ -644,7 +641,7 @@ export default function NegotiationBuilder() {
             {n.warnings.length > 0 && (
               <ul className="mt-4 space-y-2" aria-live="polite">
                 {n.warnings.map((w) => (
-                  <li key={w} className="rounded-lg bg-warn-soft px-3 py-2 text-caption text-fg">
+                  <li key={w} className="rounded-2xl bg-warn-soft px-4 py-3 text-small text-fg">
                     {w}
                   </li>
                 ))}
@@ -669,10 +666,10 @@ export default function NegotiationBuilder() {
                   tabIndex={moment === t.id ? 0 : -1}
                   onClick={() => setMoment(t.id)}
                   onKeyDown={onTabKey}
-                  className={`min-w-0 rounded-xl border px-3 py-2 text-left transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong ${
+                  className={`min-h-11 min-w-0 rounded-2xl px-4 py-2.5 text-left transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal ${
                     moment === t.id
-                      ? 'border-signal bg-signal-tint'
-                      : 'border-border bg-surface hover:border-border-strong'
+                      ? 'bg-signal-tint ring-2 ring-signal'
+                      : 'bg-surface ring-1 ring-border hover:ring-border-strong'
                   }`}
                 >
                   <span className="block text-small font-semibold text-fg">{t.name}</span>
@@ -685,7 +682,7 @@ export default function NegotiationBuilder() {
               id="neg-panel"
               role="tabpanel"
               aria-labelledby={`neg-tab-${moment}`}
-              className="mt-4 rounded-2xl border border-border bg-surface p-4 md:p-5"
+              className="mt-4 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div
@@ -704,8 +701,8 @@ export default function NegotiationBuilder() {
                       type="button"
                       aria-pressed={ch === id}
                       onClick={() => setCh(id)}
-                      className={`rounded-full px-4 py-1.5 text-small font-medium transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong ${
-                        ch === id ? 'bg-surface text-fg shadow-e1' : 'text-fg-2 hover:text-fg'
+                      className={`min-h-11 rounded-full px-4 text-small font-medium transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal ${
+                        ch === id ? 'bg-fg text-white' : 'text-fg-2 hover:text-fg'
                       }`}
                     >
                       {label}
@@ -721,7 +718,7 @@ export default function NegotiationBuilder() {
                   {out.subject}
                 </div>
               )}
-              <pre className="mt-2 whitespace-pre-wrap break-words rounded-xl bg-muted p-4 font-sans text-small leading-relaxed text-fg">
+              <pre className="mt-2 whitespace-pre-wrap break-words rounded-2xl bg-muted p-4 font-sans text-small leading-relaxed text-fg">
                 {out.body}
               </pre>
               <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -748,20 +745,20 @@ export default function NegotiationBuilder() {
 
       {/* ---------- Replies ---------- */}
       <div>
-        <div className={`${kicker} text-signal-strong`}>
+        <div className={`${kicker} text-signal`}>
           When they say this · {rep.length} replies with your numbers
         </div>
-        <h3 className="mt-2 text-h3 font-semibold text-fg">What to say back</h3>
+        <h3 className="mt-2 text-h3 font-bold text-fg">What to say back</h3>
         <ul className="mt-5 grid gap-3 md:grid-cols-2">
           {rep.map((r) => {
             const isOpen = open === r.id
             return (
-              <li key={r.id} className="min-w-0 rounded-xl border border-border bg-surface">
+              <li key={r.id} className="min-w-0 rounded-3xl bg-surface ring-1 ring-border">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? null : r.id)}
-                  className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong"
+                  className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-signal"
                 >
                   <span className="text-small font-semibold text-fg">{r.they}</span>
                   <span
@@ -773,11 +770,11 @@ export default function NegotiationBuilder() {
                 </button>
                 {isOpen && (
                   <div className="space-y-3 px-4 pb-4">
-                    <p className="rounded-lg bg-signal-tint p-3 text-small text-fg">{r.say}</p>
+                    <p className="rounded-2xl bg-signal-tint p-3 text-small text-fg">{r.say}</p>
                     <p className="text-caption text-fg-2">{r.why}</p>
                     <button
                       type="button"
-                      className={`${btn2} h-9`}
+                      className={btn2}
                       onClick={() => copy(r.say.replace(/[“”]/g, ''), 'Reply')}
                     >
                       Copy reply
@@ -793,14 +790,14 @@ export default function NegotiationBuilder() {
       {/* ---------- Paste your own ---------- */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-6">
-          <div className={`${kicker} text-signal-strong`}>Check your own draft</div>
-          <h3 className="mt-2 text-h3 font-semibold text-fg">Paste the email you wrote</h3>
+          <div className={`${kicker} text-signal`}>Check your own draft</div>
+          <h3 className="mt-2 text-h3 font-bold text-fg">Paste the email you wrote</h3>
           <p className="mt-2 text-small text-fg-2">
             The same 8 rules run on your text, in this browser. Nothing is sent anywhere.
           </p>
           <textarea
             aria-label="Your negotiation email"
-            className={`${field} mt-4 min-h-[220px] py-3 leading-relaxed`}
+            className={`${field} mt-4 min-h-[220px] leading-relaxed`}
             value={own}
             onChange={(e) => setOwn(e.target.value)}
             placeholder="Hi Rohan, thank you for the offer…"

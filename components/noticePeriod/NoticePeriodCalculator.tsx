@@ -22,13 +22,13 @@ import {
 } from '@/data/noticePeriod/engine'
 
 const KEY = 'aia.noticePeriod.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 h-11 w-full min-w-0 rounded-lg border border-border-input bg-surface px-3 text-small text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 min-w-0 w-full rounded-2xl bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const label = 'block text-small font-medium text-fg'
 const hint = 'mt-1 block text-caption text-fg-3'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal'
 
 /** Number field that keeps what you type while focused and clamps on blur. */
 function NumField({
@@ -91,10 +91,10 @@ function Seg<T extends string>({
       {options.map(([v, l]) => (
         <label
           key={v}
-          className={`relative inline-flex min-h-10 cursor-pointer items-center rounded-full px-3.5 text-small ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+          className={`relative inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-small ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal has-[:focus-visible]:ring-offset-2 ${
             value === v
-              ? 'bg-signal-tint font-semibold text-signal-ink ring-signal/40'
-              : 'bg-surface text-fg-2 ring-border hover:bg-muted'
+              ? 'bg-fg font-semibold text-white ring-fg'
+              : 'bg-bg text-fg-2 ring-border hover:bg-sun-soft hover:text-fg'
           }`}
         >
           <input
@@ -229,15 +229,15 @@ export default function NoticePeriodCalculator() {
     <div className="grid gap-6 lg:grid-cols-12">
       {/* ---------- inputs ---------- */}
       <form
-        className="min-w-0 space-y-5 rounded-2xl border border-border bg-surface p-5 md:p-6 lg:col-span-5"
+        className="min-w-0 space-y-5 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
         onSubmit={(e) => e.preventDefault()}
         aria-label="Your notice period"
       >
         <div className="flex items-center justify-between gap-3">
-          <div className={`${kicker} text-fg-3`}>Your notice</div>
+          <div className={`${kicker} text-signal`}>Your notice</div>
           <button
             type="button"
-            className="text-small font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal"
+            className="min-h-11 px-1 text-small font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal"
             onClick={() => {
               setI(SAMPLE)
               setHolText('')
@@ -367,7 +367,7 @@ export default function NoticePeriodCalculator() {
             <textarea
               id="np-hol"
               rows={2}
-              className={`${field} h-auto py-2 font-mono`}
+              className={field}
               placeholder="2026-12-25, 2027-01-26"
               value={holText}
               onChange={(e) => setHolText(e.target.value)}
@@ -455,12 +455,12 @@ export default function NoticePeriodCalculator() {
             />
             <span className={hint}>For the gratuity line (India).</span>
           </div>
-          <label className="flex min-w-0 items-start gap-3 self-center pt-2 text-small text-fg-2">
+          <label className="flex min-h-11 min-w-0 items-center gap-3 self-center text-small text-fg-2">
             <input
               type="checkbox"
               checked={!!i.fixedTerm}
               onChange={(e) => set('fixedTerm', e.target.checked)}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-signal"
+              className="h-5 w-5 shrink-0 accent-signal"
             />
             Fixed-term contract
           </label>
@@ -476,29 +476,32 @@ export default function NoticePeriodCalculator() {
             : ''}
         </p>
         {err || !r || !tl ? (
-          <div className="rounded-2xl border border-border bg-surface p-6 text-body text-fg-2">
+          <div className="rounded-3xl bg-surface p-6 text-body text-fg-2 ring-1 ring-border">
             {err ?? 'Enter your dates.'}
           </div>
         ) : (
           <>
-            <div className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6">
-              <div className={`${kicker} text-signal-strong`}>Your last working day</div>
-              <div className="mt-2 font-serif text-h1 font-medium text-fg">
-                {fmtDate(r.lwdWithLeave)}
+            <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8">
+              <div className="rounded-3xl bg-sun-soft p-5">
+                <div className={`${kicker} text-sun-ink`}>Your last working day</div>
+                <div className="mt-2 break-words text-[2rem] font-bold leading-tight tracking-[-0.02em] text-fg">
+                  {fmtDate(r.lwdWithLeave)}
+                </div>
+                <p className="mt-2 text-small text-fg-2">
+                  {r.lwdWithLeave !== r.lwd ? (
+                    <>
+                      Full notice ends {fmtDate(r.lwd)}; {i.leave} leave day
+                      {i.leave === 1 ? '' : 's'} set off bring{i.leave === 1 ? 's' : ''} it to{' '}
+                      {fmtDate(r.lwdWithLeave)}.{' '}
+                    </>
+                  ) : null}
+                  Notice runs {fmtDate(r.startDay, false)} to {fmtDate(r.lwd)}: {r.calendarDays}{' '}
+                  calendar days, {r.weekdays} of them Mon–Fri working days, counted in{' '}
+                  {COUNT_LABEL[r.countUsed]}.
+                </p>
               </div>
-              <p className="mt-2 text-small text-fg-2">
-                {r.lwdWithLeave !== r.lwd ? (
-                  <>
-                    Full notice ends {fmtDate(r.lwd)}; {i.leave} leave day{i.leave === 1 ? '' : 's'}{' '}
-                    set off bring{i.leave === 1 ? 's' : ''} it to {fmtDate(r.lwdWithLeave)}.{' '}
-                  </>
-                ) : null}
-                Notice runs {fmtDate(r.startDay, false)} to {fmtDate(r.lwd)}: {r.calendarDays}{' '}
-                calendar days, {r.weekdays} of them Mon–Fri working days, counted in{' '}
-                {COUNT_LABEL[r.countUsed]}.
-              </p>
               {r.endsOnOff && r.prevWorkday && (
-                <p className="mt-2 rounded-lg bg-warn-soft px-3 py-2 text-small text-fg">
+                <p className="mt-3 rounded-2xl bg-warn-soft px-4 py-3 text-small text-fg">
                   That day is not a working day. Many employers relieve you on the working day
                   before, {fmtDate(r.prevWorkday)}; ask HR which date goes on your relieving letter.
                 </p>
@@ -565,11 +568,11 @@ export default function NoticePeriodCalculator() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="min-w-0 rounded-xl border border-border bg-surface p-5">
-                <div className={`${kicker} text-fg-3`}>Joining</div>
+              <div className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <div className={`${kicker} text-signal`}>Joining</div>
                 {i.join && r.shortCalendar > 0 ? (
                   <>
-                    <div className="mt-2 break-words text-h3 font-semibold text-fg">
+                    <div className="mt-2 break-words text-h3 font-bold text-fg">
                       {r.shortCalendar} days short
                     </div>
                     <p className="mt-1 text-small text-fg-2">
@@ -580,7 +583,7 @@ export default function NoticePeriodCalculator() {
                   </>
                 ) : (
                   <>
-                    <div className="mt-2 break-words text-h3 font-semibold text-fg">
+                    <div className="mt-2 break-words text-h3 font-bold text-fg">
                       {fmtDate(r.earliestJoin)}
                     </div>
                     <p className="mt-1 text-small text-fg-2">
@@ -592,11 +595,11 @@ export default function NoticePeriodCalculator() {
                 )}
               </div>
 
-              <div className="min-w-0 rounded-xl border border-border bg-surface p-5">
-                <div className={`${kicker} text-fg-3`}>Notice buyout</div>
+              <div className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <div className={`${kicker} text-signal`}>Notice buyout</div>
                 {r.shortCalendar > 0 && i.pay ? (
                   <>
-                    <div className="mt-2 break-words text-h3 font-semibold text-fg">
+                    <div className="mt-2 break-words text-h3 font-bold text-fg">
                       {fmtMoney(Math.min(r.buyout26 ?? Infinity, r.buyout30 ?? Infinity), cur)}–
                       {fmtMoney(Math.max(r.buyout26 ?? 0, r.buyout30 ?? 0), cur)}
                     </div>
@@ -608,7 +611,7 @@ export default function NoticePeriodCalculator() {
                   </>
                 ) : (
                   <>
-                    <div className="mt-2 break-words text-h3 font-semibold text-fg">
+                    <div className="mt-2 break-words text-h3 font-bold text-fg">
                       {r.shortCalendar > 0 ? 'Add your pay' : 'None'}
                     </div>
                     <p className="mt-1 text-small text-fg-2">
@@ -620,9 +623,9 @@ export default function NoticePeriodCalculator() {
                 )}
               </div>
 
-              <div className="min-w-0 rounded-xl border border-border bg-surface p-5">
-                <div className={`${kicker} text-fg-3`}>Final wages, read from your last day</div>
-                <div className="mt-2 break-words text-h3 font-semibold text-fg">
+              <div className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <div className={`${kicker} text-signal`}>Final wages, read from your last day</div>
+                <div className="mt-2 break-words text-h3 font-bold text-fg">
                   {fmtDate(r.wagesDueEarly ?? r.wagesDue)}
                 </div>
                 <p className="mt-1 text-small text-fg-2">
@@ -633,11 +636,11 @@ export default function NoticePeriodCalculator() {
                 </p>
               </div>
 
-              <div className="min-w-0 rounded-xl border border-border bg-surface p-5">
-                <div className={`${kicker} text-fg-3`}>Gratuity line (India)</div>
+              <div className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <div className={`${kicker} text-signal`}>Gratuity line (India)</div>
                 {r.service && r.gratuityLine ? (
                   <>
-                    <div className="mt-2 break-words text-h3 font-semibold text-fg">
+                    <div className="mt-2 break-words text-h3 font-bold text-fg">
                       {r.service.years} y {r.service.months} m {r.service.days} d
                     </div>
                     <p className="mt-1 text-small text-fg-2">
@@ -647,7 +650,7 @@ export default function NoticePeriodCalculator() {
                     </p>
                     <a
                       href="/gratuity-calculator"
-                      className="mt-2 inline-block text-small font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal"
+                      className="mt-2 inline-flex min-h-11 items-center text-small font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal"
                     >
                       Work out the amount on the new wage rule
                     </a>
@@ -660,7 +663,7 @@ export default function NoticePeriodCalculator() {
               </div>
             </div>
 
-            <details className="group rounded-xl border border-border bg-surface open:shadow-e1">
+            <details className="group rounded-3xl bg-surface ring-1 ring-border">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                 <span className="text-body font-semibold text-fg">
                   Emails: ask for early release, tell the new employer
@@ -682,7 +685,7 @@ export default function NoticePeriodCalculator() {
                       <h3 className="text-small font-semibold text-fg">{t}</h3>
                       <Copy text={body}>Copy</Copy>
                     </div>
-                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted p-4 font-sans text-small text-fg-2">
+                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words rounded-2xl bg-muted p-4 font-sans text-small text-fg-2">
                       {body}
                     </pre>
                   </div>

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import NoticePeriodCalculator from '@/components/noticePeriod/NoticePeriodCalculator'
 import { BarList, Figure, Flow, Insight, StatRow } from '@/components/viz'
@@ -36,8 +35,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title: TITLE, description: DESC },
 }
 
-const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const container = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -301,20 +300,63 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-t`}
-      className="scroll-mt-32 border-t border-border py-14 md:py-20"
-    >
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-32">
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <p className={`${kicker} text-signal`}>{meta}</p>
+        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
+        {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
       </header>
-      <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-6 space-y-6">{children}</div>
     </section>
+  )
+}
+
+// The tool sits right under the hero: a short heading, the tool, then how it works.
+function ToolSection({
+  id,
+  meta,
+  title,
+  intro,
+  children,
+}: {
+  id: string
+  meta: string
+  title: string
+  intro: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-28">
+      <h2 id={`${id}-t`} className="text-h3 font-bold tracking-[-0.01em] text-fg">
+        {title}
+      </h2>
+      <div className="mt-4">{children}</div>
+      <p className="mt-4 max-w-3xl text-small text-fg-2">
+        <span className="font-semibold text-fg">{meta}.</span> {intro}
+      </p>
+    </section>
+  )
+}
+
+function Promises({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2" aria-label="What you get">
+      {items.map((p, i) => (
+        <li
+          key={p}
+          className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-small font-semibold text-fg ring-1 ring-border ${
+            i === 0 ? 'bg-sun-soft' : i === 1 ? 'bg-surface' : 'bg-leaf-soft'
+          }`}
+        >
+          <span aria-hidden="true" className="text-leaf-ink">
+            ✓
+          </span>
+          {p}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -384,44 +426,102 @@ export default function NoticePeriodCalculatorPage() {
           />
         ))}
 
-        {/* ---------- Hero ---------- */}
-        <div className={`${container} pb-10 pt-8 md:pb-14 md:pt-12`}>
+        {/* ---------- Hero: one promise, three chips, then the tool ---------- */}
+        <div className={`${container} pb-6 pt-8 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-fg">
               Home
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">Notice period calculator</span>
           </nav>
 
-          <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
-                Free tool · India Labour Codes 2026 · Saved on your device · No AI · Updated 27 Nov
-                2026
-              </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                Notice period calculator
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Enter your resignation date and notice. Get your last working day.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#calculator"
-                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-                >
-                  Find my last day
-                </a>
-                <MockInterviewButton caption={false} label="Practise for the new job" />
+          <header className="mt-3 max-w-3xl">
+            <p className={`${kicker} text-signal`}>India Labour Codes 2026 · Updated 27 Nov 2026</p>
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              Notice period calculator
+            </h1>
+            <p className="mt-3 text-body-lg text-fg-2">
+              Enter your resignation date and notice. Get your last working day.
+            </p>
+            <Promises items={['Free tool', 'Saved on your device', 'No AI']} />
+          </header>
+        </div>
+
+        {/* ---------- The tool ---------- */}
+        <div className={container}>
+          <ToolSection
+            id="calculator"
+            meta="The calculator · about 1 minute"
+            title="Your last working day, buyout and final wages"
+            intro="An example loads first. Change the dates to yours; the result updates as you type and is saved on this device. It also writes your early-release email."
+          >
+            <NoticePeriodCalculator />
+          </ToolSection>
+        </div>
+
+        {/* ---------- In-page nav ---------- */}
+        <nav
+          aria-label="On this page"
+          className="sticky top-16 z-40 mt-10 border-y border-border bg-bg"
+        >
+          <div className={`${container} flex gap-1 overflow-x-auto py-1.5`}>
+            {SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-small font-medium text-fg-2 hover:bg-sun-soft hover:text-fg"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div className={`${container} space-y-16 py-12 md:space-y-20 md:py-16`}>
+          {/* ---------- In short ---------- */}
+          <section aria-label="In short" className="grid items-start gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
+              <div className="lc-rules-wrap">
+                <div className={`${kicker} text-signal-ink`}>In short</div>
+                <p className="mt-3 max-w-prose text-body text-fg-2">
+                  Your last working day is usually the resignation date plus your notice, counted
+                  from the next day in calendar days, unless your contract says otherwise. Enter
+                  your dates to see it, then what leave set-off, a buyout for your joining date and
+                  the final-wages rule change.
+                </p>
+                <ul className="lc-rules mt-3">
+                  <li>
+                    <strong className="font-semibold">
+                      Count from the next day, in calendar days,
+                    </strong>{' '}
+                    unless your letter says otherwise: 90 days from {fmtDate(BASE.resign, false)}{' '}
+                    ends {fmtDate(CAL90.lwd)}.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">“Working days” adds weeks:</strong> 90 Mon–Fri
+                    working days run {EXTRA_DAYS} days longer than 90 calendar days.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">
+                      Buyout ≈ monthly pay ÷ 30 × days not served;
+                    </strong>{' '}
+                    leave set-off and early release are the employer&apos;s call, so ask in writing.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">Final wages:</strong> India&apos;s Code on
+                    Wages (in force 21 Nov 2025) says &ldquo;within two working days of … his
+                    resignation&rdquo;; read from your last day, that is about{' '}
+                    {fmtDate(R_SAMPLE.wagesDue, false)} in our example.
+                  </li>
+                </ul>
               </div>
             </div>
-
             <aside
               aria-label="Example result"
-              className="hidden rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5 lg:block"
+              className="min-w-0 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
             >
-              <div className={`${kicker} text-fg-3`}>
+              <div className={`${kicker} text-signal`}>
                 Example · resign {fmtDate(SAMPLE.resign, false)}, 90 days
               </div>
               <ol className="mt-4 space-y-3">
@@ -435,7 +535,7 @@ export default function NoticePeriodCalculatorPage() {
                   ['Final wages due, read from your last day', fmtDate(R_SAMPLE.wagesDue)],
                 ].map(([t, b], i) => (
                   <li key={t} className="flex items-start gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-tint font-mono text-small font-semibold text-signal-ink">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-tint text-small font-semibold text-signal-ink">
                       {i + 1}
                     </span>
                     <span className="min-w-0">
@@ -446,67 +546,7 @@ export default function NoticePeriodCalculatorPage() {
                 ))}
               </ol>
             </aside>
-          </header>
-        </div>
-
-        {/* ---------- In-page nav ---------- */}
-        <nav aria-label="On this page" className="sticky top-16 z-40 border-y border-border bg-bg">
-          <div className={`${container} flex gap-1 overflow-x-auto py-2`}>
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="inline-flex h-9 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        <div className={container}>
-          <Section
-            id="calculator"
-            meta="The calculator · about 1 minute"
-            title="Your last working day, buyout and final wages"
-            intro="An example loads first. Change the dates to yours; the result updates as you type and is saved on this device. It also writes your early-release email."
-          >
-            <NoticePeriodCalculator />
-            <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
-              <p className="mt-3 max-w-prose text-body text-fg-2">
-                Your last working day is usually the resignation date plus your notice, counted from
-                the next day in calendar days, unless your contract says otherwise. Enter your dates
-                to see it, then what leave set-off, a buyout for your joining date and the
-                final-wages rule change.
-              </p>
-              <ul className="lc-rules mt-3">
-                <li>
-                  <strong className="font-semibold">
-                    Count from the next day, in calendar days,
-                  </strong>{' '}
-                  unless your letter says otherwise: 90 days from {fmtDate(BASE.resign, false)} ends{' '}
-                  {fmtDate(CAL90.lwd)}.
-                </li>
-                <li>
-                  <strong className="font-semibold">“Working days” adds weeks:</strong> 90 Mon–Fri
-                  working days run {EXTRA_DAYS} days longer than 90 calendar days.
-                </li>
-                <li>
-                  <strong className="font-semibold">
-                    Buyout ≈ monthly pay ÷ 30 × days not served;
-                  </strong>{' '}
-                  leave set-off and early release are the employer&apos;s call, so ask in writing.
-                </li>
-                <li>
-                  <strong className="font-semibold">Final wages:</strong> India&apos;s Code on Wages
-                  (in force 21 Nov 2025) says &ldquo;within two working days of … his
-                  resignation&rdquo;; read from your last day, that is about{' '}
-                  {fmtDate(R_SAMPLE.wagesDue, false)} in our example.
-                </li>
-              </ul>
-            </div>
-          </Section>
+          </section>
 
           <Section
             id="counting"
@@ -579,7 +619,7 @@ export default function NoticePeriodCalculatorPage() {
             intro="The Labour Codes that took effect on 21 Nov 2025 changed the wage and gratuity rules. Your notice length still comes from your contract, and from your state’s shop act where it applies."
           >
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
               role="region"
               aria-label="India rules on notice, final wages and gratuity, with sources"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -624,9 +664,9 @@ export default function NoticePeriodCalculatorPage() {
               {ABROAD.map((a) => (
                 <div
                   key={a.where}
-                  className="min-w-0 rounded-xl border border-border bg-surface p-5"
+                  className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border"
                 >
-                  <h3 className="text-h4 font-semibold text-fg">{a.where}</h3>
+                  <h3 className="text-h4 font-bold text-fg">{a.where}</h3>
                   <p className="mt-2 text-small text-fg-2">{a.rule}</p>
                   <p className="mt-3 text-caption text-fg-3">
                     &ldquo;{a.quote}&rdquo;{' '}
@@ -650,7 +690,7 @@ export default function NoticePeriodCalculatorPage() {
             intro="Three levers shorten a notice period: earned leave set off against it, a buyout of the days you don’t serve, and the employer waiving them. All three need your employer’s yes."
           >
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
               role="region"
               aria-label="Worked example"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -716,8 +756,8 @@ export default function NoticePeriodCalculatorPage() {
                   b: 'Before you accept, ask whether they reimburse notice buyout and get it in the offer letter. If not, ask for a joining date after your last day.',
                 },
               ].map((c) => (
-                <div key={c.t} className="min-w-0 rounded-xl border border-border bg-surface p-5">
-                  <h3 className="text-h4 font-semibold text-fg">{c.t}</h3>
+                <div key={c.t} className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border">
+                  <h3 className="text-h4 font-bold text-fg">{c.t}</h3>
                   <p className="mt-2 text-small text-fg-2">{c.b}</p>
                 </div>
               ))}
@@ -786,10 +826,10 @@ export default function NoticePeriodCalculatorPage() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-body font-medium">{f.q}</h3>
+                    <h3 className="text-body font-semibold">{f.q}</h3>
                     <span
                       aria-hidden="true"
                       className="text-fg-3 transition-transform duration-base group-open:rotate-180"
@@ -814,10 +854,10 @@ export default function NoticePeriodCalculatorPage() {
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
-                  <span className={`block ${kicker} text-fg-3`}>Up next · {k}</span>
-                  <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                  <span className={`block ${kicker} text-signal`}>Up next · {k}</span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                 </Link>
               ))}
             </div>

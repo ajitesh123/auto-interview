@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title: TITLE, description: DESC },
 }
 
-const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const container = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -79,20 +79,63 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-t`}
-      className="scroll-mt-32 border-t border-border py-14 md:py-20"
-    >
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-32">
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <p className={`${kicker} text-signal`}>{meta}</p>
+        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
+        {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
       </header>
-      <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-6 space-y-6">{children}</div>
     </section>
+  )
+}
+
+// The tool sits right under the hero: a short heading, the tool, then how it works.
+function ToolSection({
+  id,
+  meta,
+  title,
+  intro,
+  children,
+}: {
+  id: string
+  meta: string
+  title: string
+  intro: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-28">
+      <h2 id={`${id}-t`} className="text-h3 font-bold tracking-[-0.01em] text-fg">
+        {title}
+      </h2>
+      <div className="mt-4">{children}</div>
+      <p className="mt-4 max-w-3xl text-small text-fg-2">
+        <span className="font-semibold text-fg">{meta}.</span> {intro}
+      </p>
+    </section>
+  )
+}
+
+function Promises({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2" aria-label="What you get">
+      {items.map((p, i) => (
+        <li
+          key={p}
+          className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-small font-semibold text-fg ring-1 ring-border ${
+            i === 0 ? 'bg-sun-soft' : i === 1 ? 'bg-surface' : 'bg-leaf-soft'
+          }`}
+        >
+          <span aria-hidden="true" className="text-leaf-ink">
+            ✓
+          </span>
+          {p}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -120,7 +163,7 @@ function Table({
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         aria-label={label}
-        className="overflow-x-auto rounded-xl border border-border bg-surface"
+        className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
       >
         <table className={`w-full ${min} text-left text-small tabular-nums`}>
           <thead className="bg-muted text-fg-2">
@@ -273,48 +316,102 @@ export default function SalaryCalculatorPage() {
           />
         ))}
 
-        {/* ---------- Hero ---------- */}
-        <div className={`${container} pb-10 pt-8 md:pb-14 md:pt-12`}>
+        {/* ---------- Hero: one promise, three chips, then the tool ---------- */}
+        <div className={`${container} pb-6 pt-8 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-fg">
               Home
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">Salary calculator</span>
           </nav>
 
-          <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
-                Free tool · Tax year {TAX_YEAR} · No login · Updated {fmtDate(UPDATED)}
-              </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                CTC to in-hand salary calculator for India
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Enter your CTC. See what lands in your account each month.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#calculator"
-                  className="inline-flex h-11 items-center rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
-                >
-                  Calculate my in-hand
-                </a>
-                <a
-                  href="#table"
-                  className="inline-flex h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-                >
-                  See the CTC table
-                </a>
-              </div>
-            </div>
+          <header className="mt-3 max-w-3xl">
+            <p className={`${kicker} text-signal`}>
+              Tax year {TAX_YEAR} · Updated {fmtDate(UPDATED)}
+            </p>
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              CTC to in-hand salary calculator for India
+            </h1>
+            <p className="mt-3 text-body-lg text-fg-2">
+              Enter your CTC. See what lands in your account each month.
+            </p>
+            <Promises items={['Free tool', 'No login', 'Runs in your browser']} />
+          </header>
+        </div>
 
+        {/* ---------- The tool ---------- */}
+        <div className={container}>
+          <ToolSection
+            id="calculator"
+            meta="Step 1 · 1 min"
+            title="Your in-hand salary"
+            intro="Change the CTC and the PF line to match your offer letter. Both tax regimes run at once and the cheaper one is shown."
+          >
+            <SalaryCalculator />
+          </ToolSection>
+        </div>
+
+        {/* ---------- In-page nav ---------- */}
+        <nav
+          aria-label="On this page"
+          className="sticky top-16 z-40 mt-10 border-y border-border bg-bg"
+        >
+          <div className={`${container} flex gap-1 overflow-x-auto py-1.5`}>
+            {SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-small font-medium text-fg-2 hover:bg-sun-soft hover:text-fg"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div className={`${container} space-y-16 py-12 md:space-y-20 md:py-16`}>
+          {/* ---------- In short ---------- */}
+          <section aria-label="In short" className="grid items-start gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
+              <div className="lc-rules-wrap">
+                <div className={`${kicker} text-signal-ink`}>In short</div>
+                <p className="mt-3 max-w-prose text-body text-fg-2">
+                  A {lakh(12 * 100000)} CTC pays about {inr(W12.r.monthlyInHand)} a month in hand
+                  under the new regime, with no income tax. A {lakh(20 * 100000)} CTC pays about{' '}
+                  {inr(r20.monthlyInHand)}. Put in your offer to see your own number, or compare two
+                  offers side by side.
+                </p>
+                <ul className="lc-rules mt-3">
+                  <li>
+                    <strong className="font-semibold">CTC is not salary.</strong> Employer PF and
+                    gratuity sit inside most CTCs but never reach your bank account each month.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">The new regime wins for most offers.</strong>{' '}
+                    The old regime needs about {inr(BE30)} of extra deductions to beat it at{' '}
+                    {lakh(30 * 100000)}.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">Compare in-hand, not CTC.</strong> A bigger
+                    CTC with more variable pay can pay less every month.
+                  </li>
+                </ul>
+              </div>
+              <p className="max-w-prose text-small text-fg-2">
+                Comparing offers with a joining bonus, variable pay, ESOPs or a notice buyout? Use
+                the{' '}
+                <Link href="/job-offer-comparison" className={link}>
+                  job offer comparison calculator
+                </Link>{' '}
+                for year-1 and 3-year money side by side.
+              </p>
+            </div>
             <aside
               aria-label="2026-27 salary rules at a glance"
-              className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5"
+              className="min-w-0 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
             >
-              <div className={`${kicker} text-fg-3`}>
+              <div className={`${kicker} text-signal`}>
                 2026-27 rules · sources in the table below
               </div>
               <dl className="mt-4 divide-y divide-border">
@@ -346,67 +443,7 @@ export default function SalaryCalculatorPage() {
                 ))}
               </dl>
             </aside>
-          </header>
-        </div>
-
-        {/* ---------- In-page nav ---------- */}
-        <nav
-          aria-label="On this page"
-          className="sticky top-16 z-40 border-y border-border bg-bg/95"
-        >
-          <div className={`${container} flex gap-1 overflow-x-auto py-2`}>
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="inline-flex h-9 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        <div className={container}>
-          <Section
-            id="calculator"
-            meta="Step 1 · 1 min"
-            title="Your in-hand salary"
-            intro="Change the CTC and the PF line to match your offer letter. Both tax regimes run at once and the cheaper one is shown."
-          >
-            <SalaryCalculator />
-            <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
-              <p className="mt-3 max-w-prose text-body text-fg-2">
-                A {lakh(12 * 100000)} CTC pays about {inr(W12.r.monthlyInHand)} a month in hand
-                under the new regime, with no income tax. A {lakh(20 * 100000)} CTC pays about{' '}
-                {inr(r20.monthlyInHand)}. Put in your offer to see your own number, or compare two
-                offers side by side.
-              </p>
-              <ul className="lc-rules mt-3">
-                <li>
-                  <strong className="font-semibold">CTC is not salary.</strong> Employer PF and
-                  gratuity sit inside most CTCs but never reach your bank account each month.
-                </li>
-                <li>
-                  <strong className="font-semibold">The new regime wins for most offers.</strong>{' '}
-                  The old regime needs about {inr(BE30)} of extra deductions to beat it at{' '}
-                  {lakh(30 * 100000)}.
-                </li>
-                <li>
-                  <strong className="font-semibold">Compare in-hand, not CTC.</strong> A bigger CTC
-                  with more variable pay can pay less every month.
-                </li>
-              </ul>
-            </div>
-            <p className="max-w-prose text-small text-fg-2">
-              Comparing offers with a joining bonus, variable pay, ESOPs or a notice buyout? Use the{' '}
-              <Link href="/job-offer-comparison" className={link}>
-                job offer comparison calculator
-              </Link>{' '}
-              for year-1 and 3-year money side by side.
-            </p>
-          </Section>
+          </section>
 
           <Section
             id="table"
@@ -599,8 +636,8 @@ export default function SalaryCalculatorPage() {
                 employer will buy out your notice, get it in the offer letter.
               </li>
             </ol>
-            <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
-              <h3 className="text-h4 font-semibold text-fg">Check pay for your role</h3>
+            <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
+              <h3 className="text-h4 font-bold text-fg">Check pay for your role</h3>
               <p className="mt-1 text-small text-fg-2">
                 Each role guide has posted pay for India and the US, with sources. Put the range
                 into the calculator to see what it means each month.
@@ -610,7 +647,7 @@ export default function SalaryCalculatorPage() {
                   <li key={h.slug}>
                     <Link
                       href={ROLE_SALARIES[h.slug] ? `/${h.slug}/salary` : `/${h.slug}#pay`}
-                      className="flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 py-2 text-small text-fg transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                      className="flex min-h-11 items-center gap-2 rounded-2xl px-3 py-2 text-small text-fg ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                     >
                       <span aria-hidden="true" className="text-signal-strong">
                         →
@@ -705,10 +742,10 @@ export default function SalaryCalculatorPage() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg">
-                    <h3 className="text-body font-medium">{f.q}</h3>
+                    <h3 className="text-body font-semibold">{f.q}</h3>
                     <span
                       aria-hidden="true"
                       className="text-fg-3 transition-transform duration-base group-open:rotate-180"
@@ -729,10 +766,10 @@ export default function SalaryCalculatorPage() {
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
-                  <span className={`block ${kicker} text-fg-3`}>Up next · {k}</span>
-                  <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                  <span className={`block ${kicker} text-signal`}>Up next · {k}</span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                 </Link>
               ))}
             </div>

@@ -17,16 +17,16 @@ import { FRESHER, PAIRS, PARTS_SAMPLE } from '@/data/linkedinHeadline/samples'
 import HeadlineMeter from './HeadlineMeter'
 
 const KEY = 'aia.linkedinHeadline.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 w-full rounded-lg border border-border-input bg-surface px-3 text-small text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 w-full rounded-2xl bg-bg px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
 const pill = (on: boolean) =>
-  `inline-flex min-h-11 items-center rounded-full px-4 text-small font-medium ring-1 ring-inset transition-colors duration-fast ${
+  `inline-flex min-h-11 items-center rounded-full px-4 text-small font-medium ring-1 ring-inset transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 ${
     on
-      ? 'bg-signal-tint text-signal-ink ring-signal/40'
-      : 'bg-surface text-fg-2 ring-border-strong hover:bg-muted'
+      ? 'bg-fg font-semibold text-white ring-fg'
+      : 'bg-bg text-fg-2 ring-border hover:bg-sun-soft hover:text-fg'
   }`
 
 const STAGES: { id: Stage; label: string }[] = [
@@ -205,7 +205,7 @@ export default function HeadlineChecker() {
     <div className="space-y-10">
       {/* ---------- Checker ---------- */}
       <div ref={checkerRef} className="grid scroll-mt-32 gap-6 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+        <div className="min-w-0 space-y-5 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-7">
           <fieldset>
             <legend className="text-small font-medium text-fg">Where are you now?</legend>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -242,7 +242,7 @@ export default function HeadlineChecker() {
               value={input.headline}
               onChange={(e) => set('headline', e.target.value)}
               placeholder="Copy it from your profile, e.g. Student at ABC College"
-              className={`${field} py-2.5 leading-relaxed`}
+              className={`${field} leading-relaxed`}
             />
             <div className="mt-2">
               <HeadlineMeter chars={chars} rolePos={res.rolePos} />
@@ -259,7 +259,7 @@ export default function HeadlineChecker() {
                 value={input.target}
                 onChange={(e) => set('target', e.target.value)}
                 placeholder="e.g. Data Analyst"
-                className={`${field} h-11`}
+                className={field}
               />
               <p className="mt-1 text-caption text-fg-3">The words a recruiter would type.</p>
             </div>
@@ -272,7 +272,7 @@ export default function HeadlineChecker() {
                 value={input.keywords}
                 onChange={(e) => set('keywords', e.target.value)}
                 placeholder="e.g. SQL, Power BI, Python"
-                className={`${field} h-11`}
+                className={field}
               />
               <p className="mt-1 text-caption text-fg-3">Separate with commas.</p>
             </div>
@@ -289,7 +289,7 @@ export default function HeadlineChecker() {
                 loadPair(e.target.value)
                 e.target.value = ''
               }}
-              className={`${field} mt-0 h-11 w-auto max-w-full pr-8`}
+              className={`${field} mt-0 max-w-full pr-8 sm:w-auto`}
             >
               <option value="">Try an example…</option>
               {PAIRS.map((p) => (
@@ -327,8 +327,10 @@ export default function HeadlineChecker() {
 
           {/* Previews */}
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-border bg-surface p-4">
-              <div className={`${kicker} text-fg-3`}>Narrow view · about {PREVIEW} characters</div>
+            <div className="min-w-0 rounded-2xl bg-bg p-4 ring-1 ring-border">
+              <div className={`${kicker} text-signal`}>
+                Narrow view · about {PREVIEW} characters
+              </div>
               <div className="mt-3 flex items-start gap-3">
                 <span aria-hidden="true" className="h-9 w-9 shrink-0 rounded-full bg-muted" />
                 <span className="min-w-0">
@@ -344,8 +346,8 @@ export default function HeadlineChecker() {
                 {` ${PREVIEW}`} is our safe planning number.
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-surface p-4">
-              <div className={`${kicker} text-fg-3`}>Your profile · full headline</div>
+            <div className="min-w-0 rounded-2xl bg-bg p-4 ring-1 ring-border">
+              <div className={`${kicker} text-signal`}>Your profile · full headline</div>
               <div className="mt-3">
                 <span className="block text-small font-semibold text-fg">Your Name</span>
                 <span className="mt-0.5 block break-words text-small text-fg-2">
@@ -357,17 +359,20 @@ export default function HeadlineChecker() {
         </div>
 
         {/* Checks */}
-        <div className="lg:col-span-5">
-          <div className="rounded-xl border border-border bg-surface p-4 md:p-5 lg:sticky lg:top-32">
-            <div className="flex items-baseline justify-between gap-3">
-              <div className={`${kicker} text-fg-3`}>10 checks</div>
-              <div className="text-small font-semibold tabular-nums text-fg" aria-live="polite">
+        <div className="min-w-0 lg:col-span-5">
+          <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:sticky lg:top-32">
+            <div className="rounded-3xl bg-sun-soft p-5">
+              <div className={`${kicker} text-sun-ink`}>10 checks</div>
+              <div
+                className={`mt-1 font-bold tabular-nums text-fg ${empty ? 'text-h3' : 'text-[2rem] leading-tight'}`}
+                aria-live="polite"
+              >
                 {empty ? 'Paste a headline' : `${res.passed} of ${res.checks.length} pass`}
               </div>
             </div>
-            <ul className="mt-2 divide-y divide-border">
+            <ul className="mt-3 divide-y divide-border">
               {res.checks.map((c) => (
-                <li key={c.id} className="flex gap-3 py-2.5">
+                <li key={c.id} className="flex gap-3 py-3">
                   <Chip status={empty ? null : c.status} />
                   <span className="min-w-0">
                     <span className="block text-small font-medium text-fg">{c.title}</span>
@@ -379,7 +384,7 @@ export default function HeadlineChecker() {
                             {c.matched.map((m) => (
                               <mark
                                 key={m}
-                                className="rounded bg-warn-soft px-1.5 py-0.5 text-caption text-fg"
+                                className="rounded-full bg-warn-soft px-2 py-0.5 text-caption text-fg"
                               >
                                 {m}
                               </mark>
@@ -390,7 +395,7 @@ export default function HeadlineChecker() {
                           href={SOURCES[c.source].url}
                           target={SOURCES[c.source].url.startsWith('http') ? '_blank' : undefined}
                           rel="noopener"
-                          className="mt-1 inline-block text-caption text-fg-3 underline decoration-border-strong underline-offset-2 hover:text-fg"
+                          className="mt-1 inline-block py-1 text-caption text-fg-3 underline decoration-border-strong underline-offset-2 hover:text-fg"
                         >
                           Why: {SOURCES[c.source].label.split(',')[0]}
                         </a>
@@ -405,11 +410,11 @@ export default function HeadlineChecker() {
       </div>
 
       {/* ---------- Build from parts ---------- */}
-      <div className="rounded-2xl border border-border bg-surface p-5 md:p-6">
+      <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <div className={`${kicker} text-signal-strong`}>No headline yet? Build one</div>
-            <h3 className="mt-2 text-h3 font-semibold text-fg">
+            <div className={`${kicker} text-signal`}>No headline yet? Build one</div>
+            <h3 className="mt-2 text-h3 font-bold text-fg">
               Fill the parts, get up to three versions
             </h3>
           </div>
@@ -456,14 +461,14 @@ export default function HeadlineChecker() {
                 value={parts[k]}
                 onChange={(e) => setP(k, e.target.value)}
                 placeholder={ph}
-                className={`${field} h-11`}
+                className={field}
               />
             </div>
           ))}
         </div>
 
         {drafts.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-dashed border-border-strong p-6 text-center text-small text-fg-2">
+          <div className="mt-6 rounded-3xl border border-dashed border-border-strong p-6 text-center text-small text-fg-2">
             Add the role you want (or where you are now) to see drafts.
           </div>
         ) : (
@@ -471,7 +476,7 @@ export default function HeadlineChecker() {
             {drafts.map((d, i) => {
               const r = draftScores[i]
               return (
-                <li key={d.id} className="rounded-xl border border-border p-4">
+                <li key={d.id} className="min-w-0 rounded-2xl bg-bg p-4 ring-1 ring-border">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="text-small font-semibold text-fg">{d.name}</span>
                     <span className="text-caption tabular-nums text-fg-3">

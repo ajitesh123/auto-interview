@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import AtsFileChecker from '@/components/atsFileCheck/AtsFileChecker'
 import { BarList, Figure, StatRow } from '@/components/viz'
@@ -37,8 +36,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title: TITLE, description: DESC },
 }
 
-const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const container = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -99,20 +98,63 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-t`}
-      className="scroll-mt-32 border-t border-border py-14 md:py-20"
-    >
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-32">
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <p className={`${kicker} text-signal`}>{meta}</p>
+        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
+        {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
       </header>
-      <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-6 space-y-6">{children}</div>
     </section>
+  )
+}
+
+// The tool sits right under the hero: a short heading, the tool, then how it works.
+function ToolSection({
+  id,
+  meta,
+  title,
+  intro,
+  children,
+}: {
+  id: string
+  meta: string
+  title: string
+  intro: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-28">
+      <h2 id={`${id}-t`} className="text-h3 font-bold tracking-[-0.01em] text-fg">
+        {title}
+      </h2>
+      <div className="mt-4">{children}</div>
+      <p className="mt-4 max-w-3xl text-small text-fg-2">
+        <span className="font-semibold text-fg">{meta}.</span> {intro}
+      </p>
+    </section>
+  )
+}
+
+function Promises({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2" aria-label="What you get">
+      {items.map((p, i) => (
+        <li
+          key={p}
+          className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-small font-semibold text-fg ring-1 ring-border ${
+            i === 0 ? 'bg-sun-soft' : i === 1 ? 'bg-surface' : 'bg-leaf-soft'
+          }`}
+        >
+          <span aria-hidden="true" className="text-leaf-ink">
+            ✓
+          </span>
+          {p}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -218,52 +260,108 @@ export default function AtsResumeCheckerPage() {
           />
         ))}
 
-        {/* ---------- Hero ---------- */}
-        <div className={`${container} pb-10 pt-8 md:pb-14 md:pt-12`}>
+        {/* ---------- Hero: one promise, three chips, then the tool ---------- */}
+        <div className={`${container} pb-6 pt-8 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-fg">
               Home
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">ATS resume checker</span>
           </nav>
 
-          <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="min-w-0 lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
-                Free tool · PDF and Word · Up to {CHECK_COUNT} checks · Nothing uploaded · Updated
-                24 Nov 2026
-              </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                Free ATS resume checker and score
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Drop your resume. Get a score out of 100, see the text an ATS actually reads, and
-                what to fix.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#checker"
-                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-                >
-                  Check my resume
-                </a>
-                <MockInterviewButton caption={false} label="Got the call? Free mock interview" />
+          <header className="mt-3 max-w-3xl">
+            <p className={`${kicker} text-signal`}>Free tool · Updated 24 Nov 2026</p>
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              Free ATS resume checker and score
+            </h1>
+            <p className="mt-3 text-body-lg text-fg-2">
+              Drop your resume. Get a score out of 100, see the text an ATS actually reads, and what
+              to fix.
+            </p>
+            <Promises items={['PDF and Word', `Up to ${CHECK_COUNT} checks`, 'Nothing uploaded']} />
+          </header>
+        </div>
+
+        {/* ---------- The tool ---------- */}
+        <div className={container}>
+          <ToolSection
+            id="checker"
+            meta="The checker · under a minute"
+            title="Drop your resume and read it like a parser"
+            intro="Use the same file you would upload to a careers page. The checker reads it inside this tab, shows you the text, and flags what to fix with the help page that says so."
+          >
+            <AtsFileChecker />
+          </ToolSection>
+        </div>
+
+        {/* ---------- In-page nav ---------- */}
+        <nav
+          aria-label="On this page"
+          className="sticky top-16 z-40 mt-10 border-y border-border bg-bg"
+        >
+          <div className={`${container} flex gap-1 overflow-x-auto py-1.5`}>
+            {SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-small font-medium text-fg-2 hover:bg-sun-soft hover:text-fg"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div className={`${container} space-y-16 py-12 md:space-y-20 md:py-16`}>
+          {/* ---------- In short ---------- */}
+          <section aria-label="In short" className="grid items-start gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
+              <div className="lc-rules-wrap">
+                <div className={`${kicker} text-signal-ink`}>In short</div>
+                <p className="mt-3 max-w-prose text-body text-fg-2">
+                  An ATS does not see your design. It pulls out plain text and files it into fields.
+                  Drop your resume to see that text, line by line, and up to {CHECK_COUNT} checks
+                  for what breaks it. Greenhouse’s own help page names columns, tables, headers and
+                  footers, text boxes and images. This checker finds all of them in Word files, and
+                  columns, images and scans in PDFs.
+                </p>
+                <ul className="lc-rules mt-3">
+                  <li>
+                    <strong className="font-semibold">
+                      One column, plain headings, text you can select.
+                    </strong>{' '}
+                    That covers most of what {N_SOURCES} ATS and parser help pages warn about.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">Contact details in the body,</strong> not in
+                    Word’s header, a text box or an icon.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">Under {PARSE_LIMIT_MB} MB.</strong> Greenhouse
+                    does not parse larger files even though it accepts the upload.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">There is no official “ATS score”.</strong>{' '}
+                    After uploading to a real portal, review the fields it filled in.
+                  </li>
+                </ul>
               </div>
             </div>
-
             <aside
               aria-label="A two-column resume read across the page"
-              className="min-w-0 rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5"
+              className="min-w-0 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
             >
-              <div className={`${kicker} text-fg-3`}>Two-column sample · read across the page</div>
-              <ol className="mt-4 space-y-1 font-mono text-caption leading-relaxed">
+              <div className={`${kicker} text-signal`}>
+                Two-column sample · read across the page
+              </div>
+              <ol className="mt-4 space-y-1 text-caption leading-relaxed">
                 {TWO.preview.slice(0, 11).map((line, i) => {
                   const side = TWO.sides[i]
                   return (
                     <li
                       key={i}
-                      className={`ats-line flex gap-3 rounded px-1 ${side === 'B' ? 'bg-warn-soft' : ''}`}
+                      className={`ats-line flex gap-3 rounded-full px-2 ${side === 'B' ? 'bg-warn-soft' : ''}`}
                       style={{ animationDelay: `${300 + i * 90}ms` }}
                     >
                       <span
@@ -286,63 +384,7 @@ export default function AtsResumeCheckerPage() {
                 {TWO.jumps.jumps} jumps in {TWO.jumps.lines} lines.
               </p>
             </aside>
-          </header>
-        </div>
-
-        {/* ---------- In-page nav ---------- */}
-        <nav aria-label="On this page" className="sticky top-16 z-40 border-y border-border bg-bg">
-          <div className={`${container} flex gap-1 overflow-x-auto py-2`}>
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        <div className={container}>
-          <Section
-            id="checker"
-            meta="The checker · under a minute"
-            title="Drop your resume and read it like a parser"
-            intro="Use the same file you would upload to a careers page. The checker reads it inside this tab, shows you the text, and flags what to fix with the help page that says so."
-          >
-            <AtsFileChecker />
-            <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
-              <p className="mt-3 max-w-prose text-body text-fg-2">
-                An ATS does not see your design. It pulls out plain text and files it into fields.
-                Drop your resume to see that text, line by line, and up to {CHECK_COUNT} checks for
-                what breaks it. Greenhouse’s own help page names columns, tables, headers and
-                footers, text boxes and images. This checker finds all of them in Word files, and
-                columns, images and scans in PDFs.
-              </p>
-              <ul className="lc-rules mt-3">
-                <li>
-                  <strong className="font-semibold">
-                    One column, plain headings, text you can select.
-                  </strong>{' '}
-                  That covers most of what {N_SOURCES} ATS and parser help pages warn about.
-                </li>
-                <li>
-                  <strong className="font-semibold">Contact details in the body,</strong> not in
-                  Word’s header, a text box or an icon.
-                </li>
-                <li>
-                  <strong className="font-semibold">Under {PARSE_LIMIT_MB} MB.</strong> Greenhouse
-                  does not parse larger files even though it accepts the upload.
-                </li>
-                <li>
-                  <strong className="font-semibold">There is no official “ATS score”.</strong> After
-                  uploading to a real portal, review the fields it filled in.
-                </li>
-              </ul>
-            </div>
-          </Section>
+          </section>
 
           <Section
             id="what-breaks"
@@ -398,7 +440,7 @@ export default function AtsResumeCheckerPage() {
               {MATRIX.map((r) => {
                 const src = S[r.key]
                 return (
-                  <li key={r.key} className="rounded-xl border border-border bg-surface p-4">
+                  <li key={r.key} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
                     <a href={src.url} target="_blank" rel="noopener" className={link}>
                       {src.org}
                     </a>
@@ -421,7 +463,7 @@ export default function AtsResumeCheckerPage() {
                 )
               })}
             </ul>
-            <div className="hidden overflow-x-auto rounded-xl border border-border bg-surface md:block">
+            <div className="hidden overflow-x-auto rounded-2xl bg-surface ring-1 ring-border md:block">
               <table className="w-full min-w-[760px] text-left text-small">
                 <caption className="sr-only">
                   Layout problems named by each ATS, parser or career-office help page
@@ -505,7 +547,7 @@ export default function AtsResumeCheckerPage() {
                 return (
                   <figure
                     key={s.id}
-                    className="flex flex-col rounded-xl border border-border bg-surface p-4"
+                    className="flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -514,10 +556,10 @@ export default function AtsResumeCheckerPage() {
                       width={w}
                       height={h}
                       loading="lazy"
-                      className="aspect-[3/4] w-full rounded-md object-cover object-top ring-1 ring-border"
+                      className="aspect-[3/4] w-full rounded-2xl object-cover object-top ring-1 ring-border"
                     />
                     <figcaption className="mt-4 flex flex-1 flex-col">
-                      <span className="text-h4 font-semibold text-fg">{s.name}</span>
+                      <span className="text-h4 font-bold text-fg">{s.name}</span>
                       <span className="mt-2 flex flex-wrap gap-2 text-caption font-semibold tabular-nums">
                         <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-success-strong">
                           {s.summary.pass} pass
@@ -565,8 +607,8 @@ export default function AtsResumeCheckerPage() {
           >
             <div className="space-y-3 md:hidden">
               {FIXES.map((f) => (
-                <div key={f.problem} className="rounded-xl border border-border bg-surface p-4">
-                  <h3 className="text-h4 font-semibold text-fg">{f.problem}</h3>
+                <div key={f.problem} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                  <h3 className="text-h4 font-bold text-fg">{f.problem}</h3>
                   <dl className="mt-2 space-y-2 text-small">
                     {(
                       [
@@ -584,7 +626,7 @@ export default function AtsResumeCheckerPage() {
                 </div>
               ))}
             </div>
-            <div className="hidden overflow-hidden rounded-xl border border-border bg-surface md:block">
+            <div className="hidden overflow-hidden rounded-3xl bg-surface ring-1 ring-border md:block">
               <table className="w-full text-left text-small">
                 <thead className="border-b border-border bg-muted/50 text-caption text-fg-2">
                   <tr>
@@ -650,8 +692,8 @@ export default function AtsResumeCheckerPage() {
                   b: '“Review the information parsed from your resume” (iCIMS) on every portal, fix the fields by hand, and answer knock-out questions truthfully.',
                 },
               ].map((x) => (
-                <div key={x.t} className="rounded-xl border border-border bg-surface p-5">
-                  <h3 className="text-h4 font-semibold text-fg">{x.t}</h3>
+                <div key={x.t} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                  <h3 className="text-h4 font-bold text-fg">{x.t}</h3>
                   <p className="mt-2 text-small text-fg-2">{x.b}</p>
                 </div>
               ))}
@@ -672,10 +714,10 @@ export default function AtsResumeCheckerPage() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg">
-                    <h3 className="text-body font-medium">{f.q}</h3>
+                    <h3 className="text-body font-semibold">{f.q}</h3>
                     <span
                       aria-hidden="true"
                       className="text-fg-3 transition-transform duration-base group-open:rotate-180"
@@ -696,10 +738,10 @@ export default function AtsResumeCheckerPage() {
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
-                  <span className={`block ${kicker} text-fg-3`}>Up next · {k}</span>
-                  <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                  <span className={`block ${kicker} text-signal`}>Up next · {k}</span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                 </Link>
               ))}
             </div>

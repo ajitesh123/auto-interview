@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import HeadlineChecker from '@/components/linkedinHeadline/HeadlineChecker'
 import HeadlineMeter from '@/components/linkedinHeadline/HeadlineMeter'
@@ -37,8 +36,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title: TITLE, description: DESC },
 }
 
-const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const container = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
@@ -194,20 +193,63 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-t`}
-      className="scroll-mt-32 border-t border-border py-14 md:py-20"
-    >
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-32">
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <p className={`${kicker} text-signal`}>{meta}</p>
+        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
+        {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
       </header>
-      <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-6 space-y-6">{children}</div>
     </section>
+  )
+}
+
+// The tool sits right under the hero: a short heading, the tool, then how it works.
+function ToolSection({
+  id,
+  meta,
+  title,
+  intro,
+  children,
+}: {
+  id: string
+  meta: string
+  title: string
+  intro: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-28">
+      <h2 id={`${id}-t`} className="text-h3 font-bold tracking-[-0.01em] text-fg">
+        {title}
+      </h2>
+      <div className="mt-4">{children}</div>
+      <p className="mt-4 max-w-3xl text-small text-fg-2">
+        <span className="font-semibold text-fg">{meta}.</span> {intro}
+      </p>
+    </section>
+  )
+}
+
+function Promises({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2" aria-label="What you get">
+      {items.map((p, i) => (
+        <li
+          key={p}
+          className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-small font-semibold text-fg ring-1 ring-border ${
+            i === 0 ? 'bg-sun-soft' : i === 1 ? 'bg-surface' : 'bg-leaf-soft'
+          }`}
+        >
+          <span aria-hidden="true" className="text-leaf-ink">
+            ✓
+          </span>
+          {p}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -281,44 +323,98 @@ export default function LinkedInHeadlineCheckerPage() {
           />
         ))}
 
-        {/* ---------- Hero ---------- */}
-        <div className={`${container} pb-10 pt-8 md:pb-14 md:pt-12`}>
+        {/* ---------- Hero: one promise, three chips, then the tool ---------- */}
+        <div className={`${container} pb-6 pt-8 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-fg">
               Home
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">LinkedIn headline checker</span>
           </nav>
 
-          <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
-                Free tool · 10 checks · {GUIDANCE.length} career services quoted · No AI, no sign-up
-                · Updated 23 Nov 2026
-              </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                LinkedIn headline checker
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Paste your headline. See what a recruiter’s search sees.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#checker"
-                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
-                >
-                  Check my headline
-                </a>
-                <MockInterviewButton caption={false} label="Got the call? Free mock interview" />
+          <header className="mt-3 max-w-3xl">
+            <p className={`${kicker} text-signal`}>
+              {GUIDANCE.length} career services quoted · Updated 23 Nov 2026
+            </p>
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              LinkedIn headline checker
+            </h1>
+            <p className="mt-3 text-body-lg text-fg-2">
+              Paste your headline. See what a recruiter’s search sees.
+            </p>
+            <Promises items={['Free tool', '10 checks', 'No AI, no sign-up']} />
+          </header>
+        </div>
+
+        {/* ---------- The tool ---------- */}
+        <div className={container}>
+          <ToolSection
+            id="checker"
+            meta="The checker · about 3 minutes"
+            title="Paste your headline, add the role you want"
+            intro="Copy the line under your name from your profile. Add the role you want recruiters to find you for and, if you have one open, a few skills from a job post."
+          >
+            <HeadlineChecker />
+          </ToolSection>
+        </div>
+
+        {/* ---------- In-page nav ---------- */}
+        <nav
+          aria-label="On this page"
+          className="sticky top-16 z-40 mt-10 border-y border-border bg-bg"
+        >
+          <div className={`${container} flex gap-1 overflow-x-auto py-1.5`}>
+            {SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-small font-medium text-fg-2 hover:bg-sun-soft hover:text-fg"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div className={`${container} space-y-16 py-12 md:space-y-20 md:py-16`}>
+          {/* ---------- In short ---------- */}
+          <section aria-label="In short" className="grid items-start gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
+              <div className="lc-rules-wrap">
+                <div className={`${kicker} text-signal-ink`}>In short</div>
+                <p className="mt-3 max-w-prose text-body text-fg-2">
+                  A good headline is the role you want, 1 to 3 skills and one result, in under{' '}
+                  {LIMIT} characters, with the role in the first {PREVIEW} or so. Paste yours to see
+                  what a recruiter&apos;s search and a phone screen see, and which of
+                  LinkedIn&apos;s own overused words to cut.
+                </p>
+                <ul className="lc-rules mt-3">
+                  <li>
+                    <strong className="font-semibold">
+                      Role first, then skills, then one result.
+                    </strong>{' '}
+                    University of Washington: a role, 1 to 3 skills and a result or aspiration.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">
+                      {LIMIT} characters, but the start matters most.
+                    </strong>{' '}
+                    Keep the role you want inside the first {PREVIEW} or so.
+                  </li>
+                  <li>
+                    <strong className="font-semibold">Cut the filler.</strong> No
+                    &ldquo;passionate&rdquo;, &ldquo;motivated&rdquo;, &ldquo;seeking
+                    opportunities&rdquo;, emoji or Unicode bold letters.
+                  </li>
+                </ul>
               </div>
             </div>
-
             <aside
               aria-label="Before and after example"
-              className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5"
+              className="min-w-0 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
             >
-              <div className={`${kicker} text-fg-3`}>Same fresher · fictional</div>
+              <div className={`${kicker} text-signal`}>Same fresher · fictional</div>
               {[
                 { name: 'Default', h: CS.p.weak, r: CS.weak },
                 { name: 'Rewritten', h: CS.p.strong, r: CS.strong },
@@ -341,61 +437,7 @@ export default function LinkedInHeadlineCheckerPage() {
                 role starts (none in the default).
               </p>
             </aside>
-          </header>
-        </div>
-
-        {/* ---------- In-page nav ---------- */}
-        <nav aria-label="On this page" className="sticky top-16 z-40 border-y border-border bg-bg">
-          <div className={`${container} flex gap-1 overflow-x-auto py-2`}>
-            {SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        <div className={container}>
-          <Section
-            id="checker"
-            meta="The checker · about 3 minutes"
-            title="Paste your headline, add the role you want"
-            intro="Copy the line under your name from your profile. Add the role you want recruiters to find you for and, if you have one open, a few skills from a job post."
-          >
-            <HeadlineChecker />
-            <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
-              <p className="mt-3 max-w-prose text-body text-fg-2">
-                A good headline is the role you want, 1 to 3 skills and one result, in under {LIMIT}{' '}
-                characters, with the role in the first {PREVIEW} or so. Paste yours to see what a
-                recruiter&apos;s search and a phone screen see, and which of LinkedIn&apos;s own
-                overused words to cut.
-              </p>
-              <ul className="lc-rules mt-3">
-                <li>
-                  <strong className="font-semibold">
-                    Role first, then skills, then one result.
-                  </strong>{' '}
-                  University of Washington: a role, 1 to 3 skills and a result or aspiration.
-                </li>
-                <li>
-                  <strong className="font-semibold">
-                    {LIMIT} characters, but the start matters most.
-                  </strong>{' '}
-                  Keep the role you want inside the first {PREVIEW} or so.
-                </li>
-                <li>
-                  <strong className="font-semibold">Cut the filler.</strong> No
-                  &ldquo;passionate&rdquo;, &ldquo;motivated&rdquo;, &ldquo;seeking
-                  opportunities&rdquo;, emoji or Unicode bold letters.
-                </li>
-              </ul>
-            </div>
-          </Section>
+          </section>
 
           <Section
             id="length"
@@ -471,7 +513,7 @@ export default function LinkedInHeadlineCheckerPage() {
               ]}
             />
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
               role="region"
               aria-label="What career services say about LinkedIn headlines"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -560,8 +602,8 @@ export default function LinkedInHeadlineCheckerPage() {
 
             <div className="space-y-4">
               {RESULTS.map(({ p, weak, strong }) => (
-                <article key={p.id} className="rounded-xl border border-border bg-surface p-5">
-                  <div className={`${kicker} text-fg-3`}>
+                <article key={p.id} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                  <div className={`${kicker} text-signal`}>
                     {p.who} · target: {p.target}
                   </div>
                   <div className="mt-4 grid gap-5 md:grid-cols-2">
@@ -625,7 +667,7 @@ export default function LinkedInHeadlineCheckerPage() {
                   stage: 'student',
                 })
                 return (
-                  <li key={t.degree} className="rounded-xl border border-border bg-surface p-4">
+                  <li key={t.degree} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
                     <div className="flex items-baseline justify-between gap-3">
                       <h3 className="text-small font-semibold text-fg">
                         {t.degree} <span className="font-normal text-fg-3">→ {t.target}</span>
@@ -654,7 +696,7 @@ export default function LinkedInHeadlineCheckerPage() {
             intro="LinkedIn has published lists of the most overused words on profiles. They are not wrong, just empty: a recruiter does not search for “passionate”."
           >
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
               role="region"
               aria-label="LinkedIn's overused profile words"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -705,8 +747,8 @@ export default function LinkedInHeadlineCheckerPage() {
             intro="LinkedIn has a separate Open to Work setting, so the headline does not need to carry that message."
           >
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-border bg-surface p-5">
-                <h3 className="text-h4 font-semibold text-fg">Open to Work setting</h3>
+              <div className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <h3 className="text-h4 font-bold text-fg">Open to Work setting</h3>
                 <p className="mt-2 text-small text-fg-2">
                   You can show it to recruiters only, or to everyone with a green #OpenToWork photo
                   frame. Coursera notes LinkedIn &ldquo;can&apos;t guarantee&rdquo; recruiters at
@@ -716,8 +758,8 @@ export default function LinkedInHeadlineCheckerPage() {
                   </a>
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-surface p-5">
-                <h3 className="text-h4 font-semibold text-fg">The headline</h3>
+              <div className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <h3 className="text-h4 font-bold text-fg">The headline</h3>
                 <p className="mt-2 text-small text-fg-2">
                   Spend it on the role, skills and a result. &ldquo;Seeking Data Analyst
                   roles&rdquo; names something searchable; &ldquo;Actively seeking
@@ -745,10 +787,10 @@ export default function LinkedInHeadlineCheckerPage() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg">
-                    <h3 className="text-body font-medium">{f.q}</h3>
+                    <h3 className="text-body font-semibold">{f.q}</h3>
                     <span
                       aria-hidden="true"
                       className="text-fg-3 transition-transform duration-base group-open:rotate-180"
@@ -769,10 +811,10 @@ export default function LinkedInHeadlineCheckerPage() {
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-xl border border-border bg-surface px-5 py-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
-                  <span className={`block ${kicker} text-fg-3`}>Up next · {k}</span>
-                  <span className="mt-1 block text-h4 font-semibold text-fg">{t}</span>
+                  <span className={`block ${kicker} text-signal`}>Up next · {k}</span>
+                  <span className="mt-1 block text-h4 font-bold text-fg">{t}</span>
                 </Link>
               ))}
             </div>

@@ -20,7 +20,7 @@ export default function HeadlineMeter({
   return (
     <div>
       <div
-        className={`relative w-full overflow-hidden rounded-md bg-muted ${compact ? 'h-3' : 'h-5'}`}
+        className={`relative w-full overflow-hidden rounded-full bg-muted ${compact ? 'h-3' : 'h-5'}`}
         role="img"
         aria-label={`${chars} of ${LIMIT} characters${over ? ', over the limit' : ''}${
           rolePos >= 0 ? `; the role starts at character ${rolePos + 1}` : '; no role found'
