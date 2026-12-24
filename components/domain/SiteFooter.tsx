@@ -205,7 +205,7 @@ export default function SiteFooter() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-8 w-8 items-center justify-center rounded-[6px] text-fg-3 transition-colors hover:text-fg"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-fg-3 transition-colors hover:bg-surface hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
               aria-label={social.label}
             >
               {social.icon}
@@ -217,7 +217,7 @@ export default function SiteFooter() {
         <div className="mt-8 h-px bg-border" />
 
         {/* Copyright */}
-        <div className="mt-6 text-center font-mono text-kicker text-fg-3">
+        <div className="mt-6 text-center text-caption text-fg-3">
           © {new Date().getFullYear()} Auto Interview AI. All rights reserved.
         </div>
       </div>

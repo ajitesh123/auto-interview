@@ -110,25 +110,33 @@ export default function RelatedTools({ currentPage }: RelatedToolsProps) {
 
   return (
     <section className="bg-bg py-14">
-      <div className="mx-auto max-w-7xl border-t border-border px-4 pt-12 sm:px-6 lg:px-8">
-        <h2 className="mb-3 text-center text-h2 font-semibold text-fg">More free job-prep tools</h2>
-        <p className="mx-auto mb-8 max-w-2xl text-center text-body text-fg-2">
+      <div className="mx-auto max-w-[1200px] border-t border-border px-5 pt-12 md:px-8">
+        <h2 className="text-h3 font-bold tracking-[-0.01em] text-fg">More free job-prep tools</h2>
+        <p className="mb-6 mt-2 max-w-2xl text-body text-fg-2">
           Free, no signup, nothing uploaded.
         </p>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {relatedTools.map((tool) => (
             <Link
               key={tool.href}
               href={tool.href}
-              className="group block rounded-xl border border-border bg-surface p-6 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+              className="group block rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal motion-reduce:hover:translate-y-0"
               aria-label={`Go to ${tool.title}`}
             >
-              <div className="mb-4 text-signal">{tool.icon}</div>
-              <h3 className="mb-2 text-h4 font-semibold text-fg">{tool.title}</h3>
+              <div
+                aria-hidden="true"
+                className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sun-soft text-fg [&>svg]:h-6 [&>svg]:w-6"
+              >
+                {tool.icon}
+              </div>
+              <h3 className="mb-1.5 text-h4 font-bold text-fg group-hover:underline">
+                {tool.title}
+              </h3>
               <p className="text-small text-fg-2">{tool.description}</p>
-              <div className="mt-4 flex items-center text-small font-medium text-signal-strong">
+              <div className="mt-4 flex items-center text-small font-semibold text-signal">
                 Try it free
                 <svg
+                  aria-hidden="true"
                   className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none"
                   fill="none"
                   stroke="currentColor"

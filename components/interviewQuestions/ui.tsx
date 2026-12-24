@@ -1,14 +1,14 @@
 import Link from 'next/link'
 
 // Shared pieces for the /interview-questions family (hub, behavioural guides, role pages).
-// Server components only; Signal Paper tokens only.
+// Server components only; Lesson Cards theme tokens only.
 
 export const container = 'mx-auto w-full max-w-[1100px] px-5 md:px-8'
-export const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+export const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 export const link =
-  'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
+  'rounded font-semibold text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal'
 export const btnSecondary =
-  'inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted'
+  'inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal'
 
 export function Crumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
@@ -20,7 +20,10 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
         <span key={it.label} className="flex min-w-0 items-center gap-2">
           {i > 0 && <span aria-hidden="true">/</span>}
           {it.href ? (
-            <Link href={it.href} className="hover:text-fg">
+            <Link
+              href={it.href}
+              className="-my-2 inline-flex min-h-11 items-center rounded hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+            >
               {it.label}
             </Link>
           ) : (
@@ -45,8 +48,8 @@ export function SectionHead({
 }) {
   return (
     <header className="max-w-2xl">
-      <div className={`${kicker} text-signal-strong`}>{k}</div>
-      <h2 id={id} className="mt-3 text-h2 font-semibold text-fg">
+      <p className={`${kicker} text-signal`}>{k}</p>
+      <h2 id={id} className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
         {title}
       </h2>
       {sub && <p className="mt-2 text-body text-fg-2">{sub}</p>}
@@ -61,10 +64,10 @@ export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
         <details
           key={f.q}
           open={i === 0}
-          className="group rounded-xl border border-border bg-surface open:shadow-e1"
+          className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift"
         >
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg [&::-webkit-details-marker]:hidden">
-            <h3 className="text-body font-medium">{f.q}</h3>
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-5 py-4 text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
+            <h3 className="text-body font-semibold">{f.q}</h3>
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"

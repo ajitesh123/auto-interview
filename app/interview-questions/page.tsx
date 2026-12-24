@@ -285,13 +285,16 @@ export default function InterviewQuestionsHubPage() {
                 <li key={q.slug}>
                   <Link
                     href={`/interview-questions/behavioral/${q.slug}`}
-                    className="group relative flex h-full gap-4 rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                    className="group relative flex h-full gap-4 rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
-                    <span className="font-mono text-small tabular-nums text-fg-3">
-                      {String(idx + 1).padStart(2, '0')}
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sun-soft text-caption font-bold tabular-nums text-fg"
+                    >
+                      {idx + 1}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-h4 font-semibold text-fg group-hover:text-signal-strong">
+                      <span className="block text-h4 font-bold text-fg group-hover:underline">
                         &ldquo;{q.questionText}&rdquo;
                       </span>
                       <span className="mt-1.5 line-clamp-2 block text-small text-fg-2">
@@ -319,13 +322,11 @@ export default function InterviewQuestionsHubPage() {
                 <li key={t.href}>
                   <Link
                     href={t.href}
-                    className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                    className="group flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
-                    <span className="text-h4 font-semibold text-fg group-hover:text-signal-strong">
-                      {t.t}
-                    </span>
+                    <span className="text-h4 font-bold text-fg group-hover:underline">{t.t}</span>
                     <span className="mt-1.5 text-small text-fg-2">{t.d}</span>
-                    <span className="mt-auto pt-4 text-small font-semibold text-signal-strong">
+                    <span className="mt-auto pt-4 text-small font-semibold text-signal">
                       Open tool →
                     </span>
                   </Link>
@@ -353,25 +354,25 @@ export default function InterviewQuestionsHubPage() {
                 <li key={r.slug}>
                   <Link
                     href={`/interview-questions/${r.slug}`}
-                    className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                    className="group flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex h-6 items-center rounded-full bg-muted px-2.5 text-caption font-medium text-fg-2">
+                      <span className="inline-flex h-6 items-center rounded-full bg-bg px-2.5 text-caption font-medium text-fg-2 ring-1 ring-border">
                         {r.category}
                       </span>
                       {ROLE_HUBS[r.slug] && (
-                        <span className="inline-flex h-6 items-center rounded-full bg-signal-tint px-2.5 text-caption font-medium text-signal-ink">
+                        <span className="inline-flex h-6 items-center rounded-full bg-leaf-soft px-2.5 text-caption font-semibold text-leaf-ink">
                           Full hub
                         </span>
                       )}
                     </span>
-                    <span className="mt-3 text-h4 font-semibold text-fg group-hover:text-signal-strong">
+                    <span className="mt-3 text-h4 font-bold text-fg group-hover:underline">
                       {r.roleName}
                     </span>
                     <span className="mt-1.5 line-clamp-2 text-small text-fg-2">
                       {r.heroDescription}
                     </span>
-                    <span className="mt-auto pt-4 font-mono text-caption text-fg-3">
+                    <span className="mt-auto pt-4 text-caption font-semibold text-fg-3">
                       {r.topQuestions.length} questions with model answers
                     </span>
                   </Link>
@@ -399,7 +400,7 @@ export default function InterviewQuestionsHubPage() {
         <section aria-labelledby="faq-title" className="border-t border-border py-14 md:py-20">
           <div className={container}>
             <div className="max-w-3xl">
-              <h2 id="faq-title" className="text-h2 font-semibold text-fg">
+              <h2 id="faq-title" className="text-h2 font-bold tracking-[-0.02em] text-fg">
                 Questions people ask
               </h2>
               <div className="mt-6">

@@ -35,20 +35,26 @@ function Group({
   links: L[]
 }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-border py-8">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="scroll-mt-24 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-8"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-h3 font-semibold text-fg">{title}</h2>
-        <span className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+        <h2 id={`${id}-title`} className="text-h3 font-bold tracking-[-0.01em] text-fg">
+          {title}
+        </h2>
+        <span className="rounded-full bg-sun-soft px-3 py-1 text-caption font-semibold text-fg">
           {links.length} pages
         </span>
       </div>
       {note && <p className="mt-1 max-w-prose text-small text-fg-2">{note}</p>}
-      <ul className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-3 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
         {links.map((l) => (
           <li key={l.href}>
             <Link
               href={l.href}
-              className="inline-block py-1 text-small text-fg-2 transition-colors duration-fast hover:text-signal-strong"
+              className="flex min-h-11 items-center rounded-lg text-small text-fg-2 underline-offset-2 transition-colors duration-fast hover:text-fg hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
             >
               {l.label}
             </Link>
@@ -145,10 +151,10 @@ export default function SitemapPage() {
   return (
     <DomainLayout currentPath="/sitemap">
       <div className="mx-auto w-full max-w-page px-5 pb-16 pt-10 md:px-8 md:pt-14">
-        <p className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+        <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
           Site map · {total} pages + {posts} blog posts
         </p>
-        <h1 className="mt-3 font-serif text-h1 font-medium text-fg">
+        <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
           Every page on Auto Interview AI
         </h1>
         <p className="mt-3 max-w-[56ch] text-body-lg text-fg-2">
@@ -160,13 +166,13 @@ export default function SitemapPage() {
             <a
               key={g.id}
               href={`#${g.id}`}
-              className="inline-flex h-9 items-center rounded-full border border-border bg-surface px-3 text-small text-fg-2 transition-colors duration-fast hover:border-border-strong hover:text-fg"
+              className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-border transition-colors duration-fast hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
             >
               {g.title}
             </a>
           ))}
         </nav>
-        <div className="mt-8">
+        <div className="mt-8 space-y-4">
           {groups.map((g) => (
             <Group key={g.id} {...g} />
           ))}

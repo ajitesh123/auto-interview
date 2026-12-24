@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import {
   FOR_LABEL,
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 }
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em] text-signal'
 
 /* Every count on this page is computed from data/whatsNew.ts. */
 const DAYS = updatesByDay()
@@ -92,7 +91,7 @@ function Arrow() {
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
-      className="h-4 w-4 shrink-0 text-fg-3 transition-[transform,color] duration-base group-hover:translate-x-0.5 group-hover:text-signal-strong"
+      className="h-4 w-4 shrink-0 text-fg-3 transition-[transform,color] duration-base group-hover:translate-x-0.5 group-hover:text-signal"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.75"
@@ -111,29 +110,30 @@ export default function WhatsNewPage() {
       />
 
       {/* ===== HERO ===== */}
-      <section className="border-b border-border">
-        <div className={`${container} py-12 md:py-16`}>
+      <section className="bg-bg">
+        <div className={`${container} pb-2 pt-10 md:pt-16`}>
           <p className={kicker}>
             Changelog · {SITE_UPDATES.length} updates since {formatUpdateDate(FIRST)} · Updated{' '}
             {formatUpdateDate(LATEST_UPDATE)}
           </p>
-          <h1 className="mt-4 max-w-[22ch] font-serif text-display font-medium text-fg md:max-w-none">
+          <h1 className="mt-4 max-w-[22ch] text-h1 font-bold tracking-[-0.02em] text-fg md:max-w-none md:text-display">
             What&rsquo;s new on Auto Interview AI
           </h1>
           <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
             Every free tool, lesson and guide added since {formatUpdateDate(FIRST)}, newest first,
             with one line on what you can now do. Everything here is free to use without signing in.
           </p>
-          <div className="mt-7">
-            <MockInterviewButton caption={false} label="Try a free mock interview" />
-          </div>
-
-          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
-            {STATS.map((s) => (
-              <div key={s.label} className="bg-surface p-4 md:p-5">
+          <dl className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {STATS.map((s, i) => (
+              <div
+                key={s.label}
+                className={`rounded-3xl p-5 ${i === 0 ? 'bg-sun-soft' : 'bg-surface ring-1 ring-border'}`}
+              >
                 <dt className="text-small text-fg-2">{s.label}</dt>
-                <dd className="mt-1 text-h2 font-semibold tabular-nums text-fg">{s.n}</dd>
-                <dd className="text-caption text-fg-3">{s.note}</dd>
+                <dd className="mt-1 text-h2 font-bold tabular-nums tracking-[-0.02em] text-fg">
+                  {s.n}
+                </dd>
+                <dd className="text-caption text-fg-2">{s.note}</dd>
               </div>
             ))}
           </dl>
@@ -144,10 +144,10 @@ export default function WhatsNewPage() {
       </section>
 
       {/* ===== LOG ===== */}
-      <section aria-labelledby="log-title" className="py-12 md:py-16">
+      <section aria-labelledby="log-title" className="py-10 md:py-14">
         <div className={`${container} wn`}>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 id="log-title" className="text-h2 font-semibold text-fg">
+            <h2 id="log-title" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               By date
             </h2>
             <fieldset className="min-w-0">
@@ -164,7 +164,7 @@ export default function WhatsNewPage() {
                     />
                     <label
                       htmlFor={f.id}
-                      className="inline-flex h-9 cursor-pointer items-center rounded-full px-3.5 text-small font-medium text-fg-2 ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted peer-checked:bg-fg peer-checked:text-bg peer-checked:ring-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal-strong"
+                      className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-surface px-4 text-small font-semibold text-fg-2 ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-sun-soft peer-checked:bg-fg peer-checked:text-white peer-checked:ring-fg peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal"
                     >
                       {f.label}
                       {f.for && (
@@ -182,30 +182,30 @@ export default function WhatsNewPage() {
           <ol className="mt-8 space-y-8">
             {DAYS.map(([date, items]) => (
               <li key={date} className="wn-day grid gap-3 md:grid-cols-[9rem_1fr] md:gap-8">
-                <h3 className="pt-1 font-mono text-kicker uppercase tracking-[0.08em] text-fg-3 md:sticky md:top-24 md:self-start">
+                <h3 className="pt-1 text-caption font-semibold uppercase tracking-[0.08em] text-fg-2 md:sticky md:top-24 md:self-start">
                   <time dateTime={date}>{formatUpdateDate(date)}</time>
                 </h3>
-                <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+                <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-surface ring-1 ring-border">
                   {items.map((u) => (
                     <li key={u.href + u.title} data-for={u.for} className="wn-item">
                       <Link
                         href={u.href}
-                        className="group flex items-start gap-4 px-4 py-4 transition-colors duration-fast hover:bg-muted/60 md:px-5"
+                        className="group flex items-start gap-4 px-5 py-4 transition-colors duration-fast hover:bg-sun-soft focus-visible:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal sm:px-6"
                       >
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-center gap-2">
                             <span
                               className={`inline-flex h-6 items-center rounded-full px-2.5 text-caption font-medium ${
                                 u.kind === 'tool' || u.kind === 'lesson' || u.kind === 'role'
-                                  ? 'bg-signal-tint text-signal-ink'
-                                  : 'bg-muted text-fg-2'
+                                  ? 'bg-leaf-soft text-leaf-ink'
+                                  : 'bg-bg text-fg-2 ring-1 ring-border'
                               }`}
                             >
                               {KIND_LABEL[u.kind]}
                             </span>
-                            <span className="text-caption text-fg-3">{FOR_LABEL[u.for]}</span>
+                            <span className="text-caption text-fg-2">{FOR_LABEL[u.for]}</span>
                           </span>
-                          <span className="mt-1.5 block text-h4 font-semibold text-fg group-hover:text-signal-strong">
+                          <span className="mt-1.5 block text-h4 font-bold text-fg group-hover:underline">
                             {u.title}
                           </span>
                           <span className="mt-1 block max-w-[68ch] text-small text-fg-2">

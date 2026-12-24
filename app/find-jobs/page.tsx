@@ -127,10 +127,10 @@ export default function FindJobs() {
           aria-labelledby="carry-h"
           className="mx-auto w-full max-w-[1200px] px-5 py-10 md:px-8"
         >
-          <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+          <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
             What each link carries · checked Nov 2026
-          </div>
-          <h2 id="carry-h" className="mt-3 text-h2 font-semibold text-fg">
+          </p>
+          <h2 id="carry-h" className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
             Two of four boards take the date filter from a link
           </h2>
           <p className="mt-2 max-w-[68ch] text-body text-fg-2">
@@ -143,21 +143,21 @@ export default function FindJobs() {
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
               aria-label="Filters each job board accepts in a search link"
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
             >
               <table className="w-full min-w-[560px] text-left text-small tabular-nums">
-                <thead className="bg-muted text-fg-2">
+                <thead className="bg-sun-soft text-fg">
                   <tr>
-                    <th scope="col" className="sticky left-0 bg-muted px-4 py-3 font-medium">
+                    <th scope="col" className="sticky left-0 bg-sun-soft px-4 py-3 font-semibold">
                       Board
                     </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    <th scope="col" className="px-4 py-3 font-semibold">
                       Last 24 h / 7 days
                     </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    <th scope="col" className="px-4 py-3 font-semibold">
                       Fresher / entry level
                     </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    <th scope="col" className="px-4 py-3 font-semibold">
                       Internship
                     </th>
                   </tr>
@@ -176,7 +176,7 @@ export default function FindJobs() {
                 </tbody>
               </table>
             </div>
-            <figcaption className="mt-2 text-caption text-fg-3">
+            <figcaption className="mt-3 text-caption text-fg-2">
               Sources, opened Nov 25, 2026: LinkedIn date and level parameters,{' '}
               <a
                 className="underline underline-offset-2"
@@ -219,23 +219,26 @@ export default function FindJobs() {
           aria-labelledby="next-h"
           className="mx-auto w-full max-w-[1200px] px-5 pb-12 md:px-8"
         >
-          <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
+          <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
             After you find the job · 4 free tools
-          </div>
-          <h2 id="next-h" className="mt-3 text-h2 font-semibold text-fg">
+          </p>
+          <h2 id="next-h" className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
             Found a post you like? Do these four things before you apply
           </h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {NEXT_STEPS.map((s) => (
               <li
                 key={s.href}
-                className="relative rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                className="relative rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast focus-within:ring-2 focus-within:ring-signal hover:-translate-y-0.5 hover:shadow-lift"
               >
-                <span className="font-mono text-kicker tabular-nums text-signal-strong">
+                <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-fg px-2 text-caption font-bold tabular-nums text-white">
                   {s.step}
                 </span>
-                <h3 className="mt-2 text-h4 font-semibold text-fg">
-                  <Link href={s.href} className="after:absolute after:inset-0">
+                <h3 className="mt-3 text-h4 font-bold text-fg">
+                  <Link
+                    href={s.href}
+                    className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none"
+                  >
                     {s.title}
                   </Link>
                 </h3>
@@ -243,13 +246,13 @@ export default function FindJobs() {
               </li>
             ))}
           </ol>
-          <h3 className="mt-10 text-h4 font-semibold text-fg">Interview guides by role</h3>
+          <h3 className="mt-10 text-h4 font-bold text-fg">Interview guides by role</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {ROLE_GUIDES.map(([href, label]) => (
               <li key={href}>
                 <Link
                   href={href}
-                  className="inline-flex h-9 items-center rounded-full bg-surface px-3.5 text-small text-fg-2 ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted hover:text-fg"
+                  className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-border transition-colors duration-fast hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   {label}
                 </Link>
@@ -259,13 +262,15 @@ export default function FindJobs() {
         </section>
 
         <section className="mx-auto w-full max-w-[1200px] px-5 pb-12 md:px-8">
-          <h2 className="mb-4 text-h3 font-semibold text-fg">Questions</h2>
-          <div className="space-y-4">
+          <h2 className="mb-4 text-h3 font-bold tracking-[-0.01em] text-fg">Questions</h2>
+          <div className="space-y-3">
             {FAQS.map((f) => (
-              <div key={f.q}>
-                <h3 className="text-body font-semibold text-fg">{f.q}</h3>
-                <p className="mt-1 max-w-[68ch] text-body text-fg-2">{f.a}</p>
-              </div>
+              <details key={f.q} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <summary className="cursor-pointer rounded-lg text-body font-semibold text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal">
+                  <h3 className="inline">{f.q}</h3>
+                </summary>
+                <p className="mt-2 max-w-[68ch] text-body text-fg-2">{f.a}</p>
+              </details>
             ))}
           </div>
         </section>

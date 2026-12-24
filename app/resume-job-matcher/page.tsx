@@ -20,12 +20,14 @@ export default function ResumeJobMatcher() {
     <DomainLayout currentPath="/resume-job-matcher">
       <div className="mx-auto w-full max-w-[1200px] px-5 pt-10 md:px-8">
         <div className="text-center">
-          <h1 className="mb-3 text-4xl font-bold text-fg md:text-5xl">Resume Job Matcher</h1>
-          <p className="mx-auto max-w-2xl text-lg text-fg-2">
+          <h1 className="mb-3 text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
+            Resume Job Matcher
+          </h1>
+          <p className="mx-auto max-w-2xl text-body-lg text-fg-2">
             Match your resume to any job description with AI-powered keyword analysis.
           </p>
         </div>
-        <p className="mx-auto mt-6 max-w-4xl rounded-2xl bg-signal-tint p-4 text-small text-signal-ink ring-1 ring-inset ring-signal/15">
+        <p className="mx-auto mt-6 max-w-4xl rounded-3xl bg-sun-soft p-5 text-small text-fg">
           Want an instant check with nothing uploaded? Paste the job post and your resume into the{' '}
           <Link
             href="/resume-keyword-checker"

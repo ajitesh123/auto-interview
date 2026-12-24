@@ -1,7 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import { ROLE_SALARIES } from '@/data/roleSalary'
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
 }
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em] text-signal'
 
 const STATS = [
   { v: HUBS, l: 'role guides', href: '/#roles' },
@@ -107,37 +106,92 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="border-b border-border">
-        <div className={`${container} py-12 md:py-20`}>
-          <p className={`animate-fade-rise ${kicker}`}>About · Updated Nov 2026</p>
-          <h1 className="animate-fade-rise mt-4 max-w-[20ch] font-serif text-display font-medium text-fg">
-            Free interview prep you can check.
-          </h1>
-          <p className="animate-fade-rise-delay mt-5 max-w-[60ch] text-body-lg text-fg-2">
-            Auto Interview AI helps people get ready for a job interview: learn the role, fix the
-            resume (CV), prepare answers, practise out loud and judge the offer. It is free to read
-            with no sign-up, and it is made by the team behind{' '}
-            <a
-              href="https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=about&utm_campaign=about"
-              className="font-medium text-signal-strong underline-offset-2 hover:underline"
-            >
-              Tough Tongue AI
-            </a>
-            , which runs the voice mock interviews.
-          </p>
-          <div className="animate-fade-rise-delay-2 mt-8">
-            <MockInterviewButton />
+      <section className="bg-bg">
+        <div className={`${container} grid gap-10 py-10 md:py-16 lg:grid-cols-12`}>
+          <div className="lg:col-span-6">
+            <p className={kicker}>About · Updated Nov 2026</p>
+            <h1 className="mt-4 max-w-[20ch] text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
+              Free interview prep you can check.
+            </h1>
+            <p className="mt-5 max-w-[60ch] text-body-lg text-fg-2">
+              Auto Interview AI helps people get ready for a job interview: learn the role, fix the
+              resume (CV), prepare answers, practise out loud and judge the offer. It is free to
+              read with no sign-up, and it is made by the team behind{' '}
+              <a
+                href="https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=about&utm_campaign=about"
+                className="font-semibold text-signal-strong underline underline-offset-2"
+              >
+                Tough Tongue AI
+              </a>
+              , which runs the voice mock interviews.
+            </p>
           </div>
 
-          <dl className="animate-fade-rise-delay-2 mt-12 grid grid-cols-2 gap-4 border-t border-border pt-8 md:grid-cols-4">
+          <section aria-labelledby="where-title" className="lg:col-span-6">
+            <div className="rounded-3xl bg-sun-soft p-5 sm:p-8">
+              <p className={kicker}>Start here</p>
+              <h2 id="where-title" className="mt-2 text-h3 font-bold tracking-[-0.01em] text-fg">
+                New to the site?
+              </h2>
+              <p className="mt-2 text-small text-fg-2">
+                The resources page puts every guide and tool in the order you need them, from job
+                post to offer.
+              </p>
+              <div className="mt-5 flex flex-col gap-3">
+                {[
+                  {
+                    href: '/resources',
+                    t: 'All resources, step by step',
+                    b: 'Five stages, each with the free tool for it',
+                  },
+                  {
+                    href: '/#roles',
+                    t: `Pick your role (${HUBS} guides)`,
+                    b: 'Questions, model answers, pay and the full kit',
+                  },
+                  {
+                    href: '/resume-keyword-checker',
+                    t: 'Check your resume against a job post',
+                    b: 'See the skills the post asks for that you never mention',
+                  },
+                ].map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="group flex min-h-11 items-center justify-between gap-4 rounded-2xl bg-surface p-4 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                  >
+                    <span>
+                      <span className="block text-h4 font-bold text-fg group-hover:underline">
+                        {l.t}
+                      </span>
+                      <span className="mt-1 block text-small text-fg-2">{l.b}</span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="text-signal transition-transform duration-base group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div className={`${container} pb-4`}>
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {STATS.map((s) => (
-              <div key={s.l}>
-                <dd className="text-h2 font-semibold tabular-nums text-fg">
-                  <Link href={s.href} className="hover:text-signal-strong">
+              <div key={s.l} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <dd className="text-h2 font-bold tabular-nums tracking-[-0.02em] text-fg">
+                  <Link
+                    href={s.href}
+                    className="inline-flex min-h-11 items-center rounded-lg hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                  >
                     {s.v}
                   </Link>
                 </dd>
-                <dt className="mt-1 text-caption text-fg-3">{s.l}</dt>
+                <dt className="text-caption text-fg-2">{s.l}</dt>
               </div>
             ))}
           </dl>
@@ -148,7 +202,7 @@ export default function AboutPage() {
         <div className={container}>
           <div className="max-w-2xl">
             <p className={kicker}>How we make pages · {RULES.length} rules</p>
-            <h2 id="rules-title" className="mt-3 text-h2 font-semibold text-fg">
+            <h2 id="rules-title" className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
               What you can rely on here
             </h2>
             <p className="mt-3 text-body text-fg-2">
@@ -156,13 +210,16 @@ export default function AboutPage() {
               on this site is held to, and what we fix when a page breaks them.
             </p>
           </div>
-          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {RULES.map((r, i) => (
-              <li key={r.title} className="rounded-xl border border-border bg-surface p-5 md:p-6">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-signal-tint font-mono text-caption font-semibold text-signal-ink">
+              <li
+                key={r.title}
+                className={`rounded-3xl p-5 sm:p-6 ${i === 0 ? 'bg-leaf-soft' : 'bg-surface ring-1 ring-border'}`}
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-fg text-caption font-bold text-white">
                   {i + 1}
                 </span>
-                <h3 className="mt-4 text-h4 font-semibold text-fg">{r.title}</h3>
+                <h3 className="mt-4 text-h4 font-bold text-fg">{r.title}</h3>
                 <p className="mt-2 text-small text-fg-2">{r.body}</p>
               </li>
             ))}
@@ -171,7 +228,7 @@ export default function AboutPage() {
             Found a wrong number, a dead link or a claim you cannot check?{' '}
             <Link
               href="/contact-policy"
-              className="font-medium text-signal-strong underline-offset-2 hover:underline"
+              className="font-semibold text-signal-strong underline underline-offset-2"
             >
               Tell us
             </Link>{' '}
@@ -180,65 +237,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="where-title"
-        className="border-t border-border bg-surface py-14 md:py-20"
-      >
-        <div className={`${container} grid gap-8 lg:grid-cols-12`}>
-          <div className="lg:col-span-5">
-            <p className={kicker}>Start here</p>
-            <h2 id="where-title" className="mt-3 text-h2 font-semibold text-fg">
-              New to the site?
-            </h2>
-            <p className="mt-3 text-body text-fg-2">
-              The resources page puts every guide and tool in the order you need them, from job post
-              to offer.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 lg:col-span-7">
-            {[
-              {
-                href: '/resources',
-                t: 'All resources, step by step',
-                b: 'Five stages, each with the free tool for it',
-              },
-              {
-                href: '/#roles',
-                t: `Pick your role (${HUBS} guides)`,
-                b: 'Questions, model answers, pay and the full kit',
-              },
-              {
-                href: '/resume-keyword-checker',
-                t: 'Check your resume against a job post',
-                b: 'See the skills the post asks for that you never mention',
-              },
-            ].map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-bg p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
-              >
-                <span>
-                  <span className="block text-h4 font-semibold text-fg group-hover:text-signal-strong">
-                    {l.t}
-                  </span>
-                  <span className="mt-1 block text-small text-fg-2">{l.b}</span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="text-signal-strong transition-transform duration-base group-hover:translate-x-0.5"
-                >
-                  →
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section aria-labelledby="policies-title" className="border-t border-border py-14 md:py-16">
         <div className={container}>
-          <h2 id="policies-title" className="text-h3 font-semibold text-fg">
+          <h2 id="policies-title" className="text-h3 font-bold tracking-[-0.01em] text-fg">
             Policies and contact
           </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -246,9 +247,9 @@ export default function AboutPage() {
               <li key={p.href}>
                 <Link
                   href={p.href}
-                  className="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-colors duration-fast hover:border-border-strong"
+                  className="group flex h-full min-h-11 flex-col rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
-                  <span className="text-small font-semibold text-fg group-hover:text-signal-strong">
+                  <span className="text-small font-semibold text-fg group-hover:underline">
                     {p.title} →
                   </span>
                   <span className="mt-1 text-caption text-fg-2">{p.body}</span>

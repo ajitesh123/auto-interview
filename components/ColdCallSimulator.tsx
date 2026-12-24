@@ -288,22 +288,30 @@ export default function ColdCallSimulator() {
     })
   }
 
+  const focusRing =
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal'
+  const chipBtn = `inline-flex min-h-11 items-center justify-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-sun-soft ${focusRing}`
+
   return (
-    <div className="space-y-8">
-      {/* Step 1: Scenario Selector */}
+    <div className="space-y-4">
+      {/* Step 1: pick the objection */}
       <div>
-        <div className="mb-3 flex items-center justify-between">
-          <p className="font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
-            STEP 1 • SELECT PROSPECT OBJECTION
-          </p>
-          <span className="text-xs text-fg-2">4 realistic enterprise scenarios</span>
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="text-small font-bold text-fg">
+          1. Pick the objection{' '}
+          <span className="font-normal text-fg-2">({SCENARIOS.length} to choose from)</span>
+        </p>
+        <div
+          role="group"
+          aria-label="Prospect objection"
+          className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {SCENARIOS.map((s) => {
             const isSelected = selectedScenario.id === s.id
             return (
               <button
                 key={s.id}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => {
                   setSelectedScenario(s)
                   setScore(null)
@@ -314,109 +322,76 @@ export default function ColdCallSimulator() {
                     setIsPlayingAudio(false)
                   }
                 }}
-                className={`flex flex-col items-start rounded-xl bg-surface p-4 text-left transition-all duration-200 ${
-                  isSelected ? 'ring-2 ring-signal' : 'hover:bg-muted'
+                className={`flex min-h-11 flex-col items-start rounded-3xl p-4 text-left transition-colors duration-fast ${focusRing} ${
+                  isSelected
+                    ? 'bg-sun-soft ring-2 ring-fg'
+                    : 'bg-surface ring-1 ring-border hover:bg-sun-soft'
                 }`}
-                style={{
-                  boxShadow: isSelected
-                    ? '0 0 0 1px rgb(var(--accent)), 0 1px 2px rgb(14 20 36 / .06)'
-                    : '0 0 0 1px rgb(var(--border))',
-                }}
               >
-                <div className="flex w-full items-center justify-between">
-                  <span className="text-xs font-medium text-fg">{s.title}</span>
-                  <span
-                    className={`rounded px-1.5 py-0.5 font-mono text-[10px] uppercase ${
-                      s.difficulty === 'Extreme'
-                        ? 'border border-signal/25 bg-signal-tint text-signal-strong'
-                        : s.difficulty === 'Hard'
-                          ? 'border border-signal/25 bg-signal-tint text-signal-strong'
-                          : 'bg-muted text-fg-2'
-                    }`}
-                  >
+                <span className="flex w-full items-start justify-between gap-2">
+                  <span className="text-small font-bold text-fg">{s.title}</span>
+                  <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 text-caption font-semibold text-fg-2 ring-1 ring-border">
                     {s.difficulty}
                   </span>
-                </div>
-                <span className="mt-1 text-[11px] text-fg-2">{s.buyerPersona}</span>
+                </span>
+                <span className="mt-1 text-caption text-fg-2">{s.buyerPersona}</span>
               </button>
             )
           })}
         </div>
       </div>
 
-      {/* Step 2: The Prospect Objection Simulation Box (Clean Homepage Style) */}
-      <div
-        className="rounded-xl bg-surface p-7 transition-all duration-200"
-        style={{
-          boxShadow: '0 0 0 1px rgb(var(--border))',
-        }}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-          <div className="flex items-center space-x-2">
-            <span className="inline-block h-2 w-2 rounded-full bg-signal" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
-              LIVE SIMULATION • {selectedScenario.buyerPersona}
-            </span>
-          </div>
-
+      {/* Step 2: what the prospect says */}
+      <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
+            The prospect says · {selectedScenario.buyerPersona}
+          </p>
           <button
+            type="button"
             onClick={playProspectAudio}
             disabled={isPlayingAudio}
-            className="inline-flex items-center justify-center rounded-[6px] bg-signal px-3.5 py-1.5 text-xs font-medium text-white transition-colors duration-fast hover:bg-signal-strong"
+            className={chipBtn}
           >
-            {isPlayingAudio ? (
-              <span className="flex items-center gap-1.5">
-                <span className="inline-block h-1.5 w-1.5 animate-ping rounded-full bg-signal" />
-                <span>Playing Audio...</span>
-              </span>
-            ) : (
-              <span>Listen to prospect</span>
-            )}
+            {isPlayingAudio ? 'Playing…' : 'Listen to prospect'}
           </button>
         </div>
-
-        {/* Large legible prompt */}
-        <div className="py-6">
-          <p className="text-xl font-normal leading-relaxed tracking-tight text-fg sm:text-2xl">
-            {selectedScenario.prompt}
-          </p>
-          <p className="mt-3 text-xs leading-relaxed text-fg-2">
-            <strong>Buyer Context:</strong> {selectedScenario.context}
-          </p>
-        </div>
-
-        {/* Telemetry bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 font-mono text-[11px] text-fg-2">
-          <span>FRAMEWORK: {selectedScenario.frameworkTip.split(':')[0]}</span>
-          <span className="text-fg">TURN-TAKING: REAL-TIME</span>
-        </div>
+        <p className="mt-4 text-h3 font-bold leading-snug tracking-[-0.01em] text-fg sm:text-h2">
+          {selectedScenario.prompt}
+        </p>
+        <p className="mt-3 text-small leading-relaxed text-fg-2">
+          <strong className="font-semibold text-fg">Buyer context:</strong>{' '}
+          {selectedScenario.context}
+        </p>
+        <p className="mt-3 text-caption text-fg-2">
+          Method to try: {selectedScenario.frameworkTip.split(':')[0]}
+        </p>
       </div>
 
-      {/* Step 3: Response Sandbox */}
-      <div
-        className="rounded-xl bg-surface p-7 transition-all duration-200"
-        style={{
-          boxShadow: '0 0 0 1px rgb(var(--border))',
-        }}
-      >
-        {/* Mode Tabs */}
-        <div className="mb-5 flex border-b border-border">
+      {/* Step 3: your reply */}
+      <div className="rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-8">
+        <p className="text-small font-bold text-fg">2. Say or type your reply</p>
+        <div role="group" aria-label="Reply or sample answer" className="mt-3 flex flex-wrap gap-2">
           <button
+            type="button"
+            aria-pressed={activeTab === 'practice'}
             onClick={() => setActiveTab('practice')}
-            className={`pb-2.5 text-xs font-medium transition ${
+            className={`inline-flex min-h-11 items-center rounded-full px-5 text-small font-semibold transition-colors duration-fast ${focusRing} ${
               activeTab === 'practice'
-                ? 'border-b-2 border-signal text-fg'
-                : 'text-fg-2 hover:text-fg'
+                ? 'bg-fg text-white'
+                : 'bg-bg text-fg-2 ring-1 ring-inset ring-border hover:bg-sun-soft hover:text-fg'
             }`}
           >
-            Your Live Counter-Response
+            Your reply
           </button>
           <button
+            type="button"
+            aria-pressed={activeTab === 'benchmark'}
             onClick={() => setActiveTab('benchmark')}
-            className={`ml-6 pb-2.5 text-xs font-medium transition ${
+            className={`inline-flex min-h-11 items-center rounded-full px-5 text-small font-semibold transition-colors duration-fast ${focusRing} ${
               activeTab === 'benchmark'
-                ? 'border-b-2 border-signal text-fg'
-                : 'text-fg-2 hover:text-fg'
+                ? 'bg-fg text-white'
+                : 'bg-bg text-fg-2 ring-1 ring-inset ring-border hover:bg-sun-soft hover:text-fg'
             }`}
           >
             Sample answer
@@ -424,179 +399,129 @@ export default function ColdCallSimulator() {
         </div>
 
         {activeTab === 'practice' ? (
-          <div>
-            {/* User Input Textarea */}
-            <div className="relative mb-4">
-              <textarea
-                rows={4}
-                value={userResponse}
-                onChange={(e) => setUserResponse(e.target.value)}
-                placeholder="Type your spoken cold-call objection response here, or tap the microphone to speak out loud..."
-                className="w-full rounded-[6px] border border-border bg-bg p-4 text-sm leading-relaxed text-fg placeholder-fg-3 transition focus:border-signal focus:bg-white focus:outline-none"
-              />
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={fillSampleAnswer}
-                  className="rounded-xl bg-surface px-3 py-1.5 text-xs font-medium text-fg transition hover:bg-muted"
-                  style={{ boxShadow: '0 0 0 1px rgb(var(--border))' }}
-                >
-                  Load sample answer
-                </button>
-
-                <button
-                  type="button"
-                  onClick={toggleListening}
-                  className={`flex items-center space-x-1.5 rounded-[6px] px-3.5 py-1.5 text-xs font-medium transition ${
-                    isListening
-                      ? 'animate-pulse bg-signal text-white'
-                      : 'bg-white text-fg hover:bg-muted'
-                  }`}
-                  style={{ boxShadow: '0 0 0 1px rgb(var(--border))' }}
-                >
-                  <span>{isListening ? 'Recording… tap to stop' : 'Speak your response'}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Action Row */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-              <p className="text-xs text-fg-2">
-                Tip: Acknowledge the objection first, avoid being defensive, and end with a
-                low-friction question.
-              </p>
-              <div className="flex space-x-2">
-                {userResponse && (
-                  <button
-                    onClick={() => setUserResponse('')}
-                    className="rounded-xl bg-surface px-3.5 py-2 text-xs font-medium text-fg-2 hover:bg-muted hover:text-fg"
-                    style={{ boxShadow: '0 0 0 1px rgb(var(--border))' }}
-                  >
-                    Clear
-                  </button>
-                )}
-                <button
-                  onClick={handleEvaluate}
-                  disabled={!userResponse.trim()}
-                  className="inline-flex items-center justify-center rounded-[6px] bg-signal px-6 py-2.5 text-xs font-medium text-white transition-colors duration-fast hover:bg-signal-strong disabled:opacity-40"
-                >
-                  Evaluate Response →
-                </button>
-              </div>
-            </div>
-
-            {/* Scoring Feedback Scorecard */}
-            {score !== null && scoreDetails && (
-              <div
-                className="mt-8 rounded-xl bg-surface p-7 transition-all"
-                style={{
-                  boxShadow: '0 0 0 1px rgb(var(--border))',
-                }}
-              >
-                <div className="flex flex-col gap-4 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
-                      AI OBJECTION HANDLING RUBRIC
-                    </p>
-                    <h3 className="mt-1 text-xl font-normal tracking-tight text-fg">
-                      Performance Scorecard
-                    </h3>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="text-right">
-                      <span className="text-3xl font-normal leading-none text-fg">{score}</span>
-                      <span className="font-mono text-xs text-fg-2">/100</span>
-                    </div>
-                    <span
-                      className={`rounded px-2.5 py-1 font-mono text-[10px] font-semibold uppercase ${
-                        score >= 85
-                          ? 'border border-signal/25 bg-signal-tint text-signal-strong'
-                          : score >= 70
-                            ? 'bg-muted text-fg'
-                            : 'bg-muted text-fg-2'
-                      }`}
-                    >
-                      {score >= 85
-                        ? 'Top 5% Performer'
-                        : score >= 70
-                          ? 'Proficient'
-                          : 'Needs Practice'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Feedback Summary */}
-                <p className="mt-4 text-sm leading-relaxed text-fg-2">
-                  {scoreDetails.feedbackSummary}
-                </p>
-
-                {/* Breakdown Grid */}
-                <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div
-                    className="rounded-xl bg-surface p-4"
-                    style={{ boxShadow: '0 0 0 1px rgb(var(--border))' }}
-                  >
-                    <span className="font-mono text-[10px] uppercase text-fg-2">
-                      Disarming &amp; Tone
-                    </span>
-                    <p className="mt-1 text-sm font-medium text-fg">
-                      {scoreDetails.disarmScore >= 30
-                        ? '✓ Calm & Unfazed'
-                        : '⚠ Too rushed / defensive'}
-                    </p>
-                  </div>
-                  <div
-                    className="rounded-xl bg-surface p-4"
-                    style={{ boxShadow: '0 0 0 1px rgb(var(--border))' }}
-                  >
-                    <span className="font-mono text-[10px] uppercase text-fg-2">
-                      Strategic Pivot
-                    </span>
-                    <p className="mt-1 text-sm font-medium text-fg">
-                      {scoreDetails.pivotScore >= 20
-                        ? '✓ Open discovery probe'
-                        : '⚠ Statement instead of probe'}
-                    </p>
-                  </div>
-                  <div
-                    className="rounded-xl bg-surface p-4"
-                    style={{ boxShadow: '0 0 0 1px rgb(var(--border))' }}
-                  >
-                    <span className="font-mono text-[10px] uppercase text-fg-2">
-                      Keyword Execution
-                    </span>
-                    <p className="mt-1 text-sm font-medium text-fg">
-                      {scoreDetails.detectedKeywords.length >= 2
-                        ? `✓ ${scoreDetails.detectedKeywords.length} keywords used`
-                        : '⚠ Add the key phrases'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          /* Benchmark Script Tab */
-          <div className="space-y-4 rounded-[6px] bg-bg p-6">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-[0.071em] text-fg">
-                TOP 1% SDR BENCHMARK SCRIPT
-              </span>
+          <div className="mt-4">
+            <label htmlFor="cold-call-reply" className="sr-only">
+              Your reply to the objection
+            </label>
+            <textarea
+              id="cold-call-reply"
+              rows={4}
+              value={userResponse}
+              onChange={(e) => setUserResponse(e.target.value)}
+              placeholder="Type what you would say on the call, or tap Speak your reply."
+              className="w-full rounded-2xl bg-bg px-4 py-3 text-body leading-relaxed text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal"
+            />
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <button
-                onClick={fillSampleAnswer}
-                className="rounded-xl bg-surface px-3 py-1.5 text-xs font-medium text-fg transition hover:bg-muted"
-                style={{ boxShadow: '0 0 0 1px rgb(var(--border))' }}
+                type="button"
+                onClick={toggleListening}
+                aria-pressed={isListening}
+                className={
+                  isListening
+                    ? `inline-flex min-h-11 items-center justify-center rounded-full bg-signal px-5 text-small font-semibold text-white ${focusRing}`
+                    : chipBtn
+                }
               >
-                Copy into Sandbox →
+                {isListening ? 'Recording… tap to stop' : 'Speak your reply'}
+              </button>
+              <button type="button" onClick={fillSampleAnswer} className={chipBtn}>
+                Load sample answer
+              </button>
+              {userResponse && (
+                <button type="button" onClick={() => setUserResponse('')} className={chipBtn}>
+                  Clear
+                </button>
+              )}
+            </div>
+
+            <div className="mt-5 flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-[52ch] text-small text-fg-2">
+                Tip: acknowledge the objection first, stay calm, and end with an easy question.
+              </p>
+              <button
+                type="button"
+                onClick={handleEvaluate}
+                disabled={!userResponse.trim()}
+                className={`inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-fg/85 disabled:opacity-40 ${focusRing}`}
+              >
+                Check my reply →
               </button>
             </div>
-            <p className="text-base font-light italic leading-relaxed text-fg">
+
+            {/* Result */}
+            <div aria-live="polite">
+              {score !== null && scoreDetails && (
+                <div className="mt-6 rounded-3xl bg-leaf-soft p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-caption font-semibold uppercase tracking-[0.08em] text-leaf-ink">
+                        Quick check
+                      </p>
+                      <h3 className="mt-1 text-h3 font-bold tracking-[-0.01em] text-fg">
+                        Your reply
+                      </h3>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <p className="text-fg">
+                        <span className="text-h1 font-bold tabular-nums leading-none">{score}</span>
+                        <span className="text-small text-fg-2">/100</span>
+                      </p>
+                      <span className="rounded-full bg-surface px-3 py-1 text-caption font-semibold text-fg">
+                        {score >= 85 ? 'Strong' : score >= 70 ? 'Good' : 'Needs practice'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 text-body leading-relaxed text-fg">
+                    {scoreDetails.feedbackSummary}
+                  </p>
+
+                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="rounded-2xl bg-surface p-4">
+                      <span className="text-caption font-semibold text-fg-2">Calm opening</span>
+                      <p className="mt-1 text-small font-semibold text-fg">
+                        {scoreDetails.disarmScore >= 30
+                          ? '✓ Calm and unfazed'
+                          : '⚠ Too rushed or defensive'}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl bg-surface p-4">
+                      <span className="text-caption font-semibold text-fg-2">The question</span>
+                      <p className="mt-1 text-small font-semibold text-fg">
+                        {scoreDetails.pivotScore >= 20
+                          ? '✓ Open question asked'
+                          : '⚠ A statement, not a question'}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl bg-surface p-4">
+                      <span className="text-caption font-semibold text-fg-2">Key phrases</span>
+                      <p className="mt-1 text-small font-semibold text-fg">
+                        {scoreDetails.detectedKeywords.length >= 2
+                          ? `✓ ${scoreDetails.detectedKeywords.length} key phrases used`
+                          : '⚠ Add the key phrases'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          /* Sample answer */
+          <div className="mt-4 rounded-3xl bg-sun-soft p-5 sm:p-6">
+            <p className="text-caption font-semibold uppercase tracking-[0.08em] text-sun-ink">
+              Sample answer
+            </p>
+            <p className="mt-3 text-body-lg leading-relaxed text-fg">
               {selectedScenario.benchmarkResponse}
             </p>
-            <div className="border-t border-border pt-3 text-xs text-fg-2">
-              <span className="font-medium text-fg">Strategic Rationale: </span>
+            <p className="mt-4 border-t border-fg/10 pt-3 text-small text-fg-2">
+              <span className="font-semibold text-fg">Why it works: </span>
               {selectedScenario.frameworkTip}
-            </div>
+            </p>
+            <button type="button" onClick={fillSampleAnswer} className={`mt-4 ${chipBtn}`}>
+              Copy into my reply →
+            </button>
           </div>
         )}
       </div>

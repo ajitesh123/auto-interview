@@ -89,31 +89,39 @@ export default function QuestionPractice({ sets }: { sets: PracticeSet[] }) {
     <div className="relative">
       <div
         aria-hidden="true"
-        className="absolute inset-0 translate-x-2 translate-y-3 rotate-[2deg] rounded-3xl bg-sun"
+        className="absolute inset-0 translate-y-2 rounded-3xl bg-sun md:translate-x-2 md:translate-y-3 md:rotate-[2deg]"
       />
       <section
         aria-label="Practise a question"
-        className="relative rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-7"
+        className="relative rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8"
       >
-        <div role="group" aria-label="Choose questions" className="flex flex-wrap gap-2">
-          {sets.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => pick(s.id)}
-              aria-pressed={s.id === set.id}
-              className={`rounded-full px-3 py-1.5 text-caption font-semibold transition-colors duration-fast ${
-                s.id === set.id
-                  ? 'bg-fg text-white'
-                  : 'bg-muted text-fg-2 hover:bg-border hover:text-fg'
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
+        {sets.length > 1 && (
+          <div
+            role="group"
+            aria-label="Choose questions"
+            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0"
+          >
+            {sets.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => pick(s.id)}
+                aria-pressed={s.id === set.id}
+                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-caption font-semibold transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:min-h-9 sm:px-3 ${
+                  s.id === set.id
+                    ? 'bg-fg text-white'
+                    : 'bg-bg text-fg-2 ring-1 ring-inset ring-border hover:bg-sun-soft hover:text-fg'
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        )}
 
-        <div className="mt-6 flex items-center justify-between gap-3 text-caption text-fg-3">
+        <div
+          className={`flex items-center justify-between gap-3 text-caption text-fg-2 ${sets.length > 1 ? 'mt-5' : ''}`}
+        >
           <span>{card.meta}</span>
           <span className="tabular-nums">
             {(i % set.questions.length) + 1} / {set.questions.length}
@@ -126,20 +134,24 @@ export default function QuestionPractice({ sets }: { sets: PracticeSet[] }) {
         {/* 1. answer */}
         <div className="mt-5 rounded-2xl bg-bg p-4">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-caption font-semibold text-fg">1. Answer it</span>
+            <span className="text-small font-bold text-fg">1. Answer it</span>
             <button
               type="button"
               onClick={() => setRunning(!running)}
-              className={`rounded-full px-4 py-1.5 text-caption font-semibold text-white transition-colors duration-fast ${
+              className={`inline-flex min-h-11 items-center rounded-full px-5 text-small font-semibold text-white transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
                 running ? 'bg-fg' : 'bg-signal hover:bg-signal-strong'
               }`}
             >
               {running ? 'Stop timer' : secs ? 'Resume timer' : 'Start timer and speak'}
             </button>
-            <span className="font-mono text-small tabular-nums text-fg" aria-live="off">
+            <span className="text-body font-bold tabular-nums text-fg" aria-live="off">
               {mmss}
             </span>
-            {pace && <span className="text-caption text-fg-2">{pace}</span>}
+            {pace && (
+              <span className="text-caption text-fg-2" aria-live="polite">
+                {pace}
+              </span>
+            )}
           </div>
           <label className="mt-3 block">
             <span className="sr-only">Or type your answer</span>
@@ -148,7 +160,7 @@ export default function QuestionPractice({ sets }: { sets: PracticeSet[] }) {
               onChange={(e) => setText(e.target.value)}
               rows={3}
               placeholder="No mic? Type your answer here. It stays in this tab and is never sent."
-              className="w-full resize-y rounded-xl border border-border bg-surface p-3 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none"
+              className="w-full resize-y rounded-2xl bg-surface px-4 py-3 text-body text-fg ring-1 ring-border placeholder:text-fg-3 focus:outline-none focus:ring-2 focus:ring-signal"
             />
           </label>
           {words > 0 && !secs && (
@@ -160,11 +172,11 @@ export default function QuestionPractice({ sets }: { sets: PracticeSet[] }) {
 
         {/* 2. check */}
         <div className="mt-4">
-          <span className="text-caption font-semibold text-fg">2. Tick what you covered</span>
-          <ul className="mt-2 space-y-2">
+          <span className="text-small font-bold text-fg">2. Tick what you covered</span>
+          <ul className="mt-2 space-y-1">
             {card.checks.map((c, k) => (
               <li key={c}>
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl p-2 hover:bg-bg">
+                <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl px-2 py-2.5 hover:bg-bg">
                   <input
                     type="checkbox"
                     checked={!!ticks[k]}
@@ -173,7 +185,7 @@ export default function QuestionPractice({ sets }: { sets: PracticeSet[] }) {
                       n[k] = !n[k]
                       setTicks(n)
                     }}
-                    className="mt-1 h-4 w-4 accent-[#2FA45B]"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-leaf"
                   />
                   <span className="text-small leading-relaxed text-fg-2">{c}</span>
                 </label>
@@ -181,7 +193,10 @@ export default function QuestionPractice({ sets }: { sets: PracticeSet[] }) {
             ))}
           </ul>
           {hit > 0 && (
-            <p className="mt-2 text-small font-semibold text-leaf" aria-live="polite">
+            <p
+              className="mt-2 rounded-2xl bg-leaf-soft px-4 py-3 text-small font-semibold text-leaf-ink"
+              aria-live="polite"
+            >
               {hit}/{card.checks.length}. {verdict}
             </p>
           )}
@@ -193,14 +208,14 @@ export default function QuestionPractice({ sets }: { sets: PracticeSet[] }) {
             type="button"
             onClick={() => setShown(!shown)}
             aria-expanded={shown}
-            className="text-caption font-semibold text-signal-strong hover:underline"
+            className="inline-flex min-h-11 items-center rounded-full bg-sun-soft px-5 text-small font-bold text-fg transition-colors duration-fast hover:bg-sun focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             3. {shown ? 'Hide' : 'Compare with'} our example answer
           </button>
           {/* in the HTML either way, so the example is readable without script */}
-          <div hidden={!shown} className="mt-2 rounded-2xl bg-sun-soft p-4">
-            <p className="text-small leading-relaxed text-fg">{card.model}</p>
-            <p className="mt-2 text-caption text-fg-3">
+          <div hidden={!shown} className="mt-3 rounded-2xl bg-sun-soft p-4">
+            <p className="text-body leading-relaxed text-fg">{card.model}</p>
+            <p className="mt-2 text-caption text-fg-2">
               Our own example, not a script to memorise: swap in your real work and numbers.{' '}
               <Link href={card.href} className="font-semibold text-signal-strong hover:underline">
                 Full guide →
@@ -213,13 +228,13 @@ export default function QuestionPractice({ sets }: { sets: PracticeSet[] }) {
           <button
             type="button"
             onClick={next}
-            className="rounded-full bg-fg px-5 py-2.5 text-small font-semibold text-white hover:bg-fg/85"
+            className="inline-flex min-h-11 items-center rounded-full bg-fg px-6 text-small font-semibold text-white hover:bg-fg/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Next question →
           </button>
           <Link
             href="/free-mock-interview"
-            className="rounded-full px-5 py-2.5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-muted"
+            className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Practise with a voice interviewer
           </Link>

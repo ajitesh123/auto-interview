@@ -137,16 +137,16 @@ export default function ColdCallPracticePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <div className="bg-bg text-fg">
-        <div className={`${container} pb-10 pt-8 md:pt-12`}>
+        <div className={`${container} pb-8 pt-8 md:pt-12`}>
           <Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Cold call practice' }]} />
-          <header className="mt-8 max-w-3xl">
-            <div className={`${kicker} text-signal-strong`}>
+          <header className="mt-6 max-w-3xl">
+            <div className={`${kicker} text-signal`}>
               Free drill · 4 objections · type or speak · no AI, no sign-up
             </div>
-            <h1 className="mt-4 font-serif text-h1 font-medium text-fg md:text-display">
+            <h1 className="mt-4 text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
               Cold call practice: answer the objection out loud
             </h1>
-            <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
+            <p className="mt-4 max-w-[56ch] text-body-lg text-fg-2">
               Pick the pushback you dread, say or type your reply, and see a quick check of what you
               did. Then compare it with a sample answer.
             </p>
@@ -169,13 +169,13 @@ export default function ColdCallPracticePage() {
             />
             <ol className="mt-8 grid gap-3 md:grid-cols-3">
               {STEPS.map((st) => (
-                <li key={st.n} className="rounded-xl border border-border bg-surface p-5 md:p-6">
-                  <span className="font-mono text-caption font-semibold text-signal-strong">
+                <li key={st.n} className="rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-6">
+                  <span className="inline-flex h-7 items-center rounded-full bg-fg px-3 text-caption font-bold text-white">
                     Step {st.n}
                   </span>
-                  <h3 className="mt-2 text-h4 font-semibold text-fg">{st.t}</h3>
+                  <h3 className="mt-3 text-h4 font-bold text-fg">{st.t}</h3>
                   <p className="mt-2 text-small text-fg-2">{st.d}</p>
-                  <p className="mt-3 border-t border-border pt-3 font-serif text-body italic text-fg">
+                  <p className="mt-4 rounded-2xl bg-sun-soft p-4 text-body font-medium text-fg">
                     {st.say}
                   </p>
                 </li>
@@ -187,7 +187,7 @@ export default function ColdCallPracticePage() {
         <section aria-labelledby="faq-title" className="border-t border-border py-14 md:py-20">
           <div className={container}>
             <div className="max-w-3xl">
-              <h2 id="faq-title" className="text-h2 font-semibold text-fg">
+              <h2 id="faq-title" className="text-h2 font-bold tracking-[-0.02em] text-fg">
                 Questions people ask
               </h2>
               <div className="mt-6">
@@ -199,7 +199,7 @@ export default function ColdCallPracticePage() {
 
         <section aria-labelledby="rel-title" className="border-t border-border py-14 md:py-20">
           <div className={container}>
-            <h2 id="rel-title" className="text-h2 font-semibold text-fg">
+            <h2 id="rel-title" className="text-h2 font-bold tracking-[-0.02em] text-fg">
               Keep going
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -207,7 +207,7 @@ export default function ColdCallPracticePage() {
                 <li key={r.href}>
                   <Link
                     href={r.href}
-                    className="group block h-full rounded-xl border border-border bg-surface p-5 font-medium text-fg transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:text-signal-strong hover:shadow-e2"
+                    className="group flex h-full min-h-11 items-center rounded-3xl bg-surface p-5 font-semibold text-fg ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     {r.t} →
                   </Link>
@@ -219,10 +219,10 @@ export default function ColdCallPracticePage() {
 
         <section aria-labelledby="ttai-title" className="border-t border-border py-14 md:py-20">
           <div className={container}>
-            <div className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-6 shadow-e1 md:flex-row md:items-center md:justify-between md:p-10">
+            <div className="flex flex-col gap-5 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 md:flex-row md:items-center md:justify-between md:p-10">
               <div className="max-w-2xl">
-                <div className={`${kicker} text-signal-strong`}>Our product · Tough Tongue AI</div>
-                <h2 id="ttai-title" className="mt-3 font-serif text-h2 font-medium text-fg">
+                <div className={`${kicker} text-signal`}>Our product · Tough Tongue AI</div>
+                <h2 id="ttai-title" className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
                   Practise the whole call with a buyer who pushes back.
                 </h2>
                 <p className="mt-3 text-body text-fg-2">
@@ -237,7 +237,7 @@ export default function ColdCallPracticePage() {
               </div>
               <a
                 href={TTAI}
-                className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-signal px-6 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-fg/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
                 Try a sales roleplay
               </a>

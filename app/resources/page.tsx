@@ -1,7 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import MockLoopSteps from '@/components/ai/MockLoopSteps'
 import { ROLE_HUB_LIST, ROLE_HUBS } from '@/data/roleHubs'
@@ -272,7 +271,7 @@ const FAQS = [
 ]
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em] text-signal'
 
 function Arrow() {
   return (
@@ -324,36 +323,35 @@ export default function ResourcesHubPage() {
       />
 
       {/* ===== HERO: answer + the stage picker ===== */}
-      <section className="border-b border-border">
-        <div className={`${container} grid gap-10 py-12 md:py-20 lg:grid-cols-12 lg:gap-12`}>
+      <section className="bg-bg">
+        <div className={`${container} grid gap-8 py-10 md:py-16 lg:grid-cols-12 lg:gap-12`}>
           <div className="lg:col-span-7 lg:pt-4">
-            <p className={`animate-fade-rise ${kicker}`}>
+            <p className={kicker}>
               Resources · {STAGES.reduce((n, s) => n + s.items.length, 0)} free tools and guides ·
               Updated Nov 2026
             </p>
-            <h1 className="animate-fade-rise mt-4 max-w-[18ch] font-serif text-display font-medium text-fg">
+            <h1 className="mt-4 max-w-[18ch] text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
               Interview prep resources, in the order you need them.
             </h1>
-            <p className="animate-fade-rise-delay mt-5 max-w-[56ch] text-body-lg text-fg-2">
+            <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
               Five stages from job post to offer. Each stage says what &ldquo;done&rdquo; looks like
               and gives you the free tool for it. Reading and the tools need no sign-up.
             </p>
-            <div className="animate-fade-rise-delay-2 mt-8 flex flex-wrap items-start gap-3">
-              <MockInterviewButton />
+            <div className="mt-7">
               <a
                 href="#learn-the-role"
-                className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                className="inline-flex min-h-11 items-center rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-fg/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
                 Start at stage 1
               </a>
             </div>
           </div>
 
-          <nav aria-label="Prep stages" className="animate-fade-rise-delay lg:col-span-5">
-            <div className="rounded-2xl border border-border bg-surface p-2 shadow-e2">
+          <nav aria-label="Prep stages" className="lg:col-span-5">
+            <div className="rounded-3xl bg-surface p-3 shadow-lift ring-1 ring-border">
               <div className="flex items-center justify-between px-4 pb-2 pt-3">
-                <h2 className="text-small font-semibold text-fg">Where are you?</h2>
-                <span className="text-caption text-fg-3">{STAGES.length} stages</span>
+                <h2 className="text-h4 font-bold text-fg">Where are you?</h2>
+                <span className="text-caption text-fg-2">{STAGES.length} stages</span>
               </div>
               <ol className="relative">
                 {STAGES.map((s, i) => (
@@ -366,26 +364,24 @@ export default function ResourcesHubPage() {
                     )}
                     <a
                       href={`#${s.id}`}
-                      className="group flex min-h-[56px] items-center gap-3 rounded-lg px-4 py-2.5 transition-colors duration-fast hover:bg-signal-tint"
+                      className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-4 py-2.5 transition-colors duration-fast hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
                     >
                       <span
-                        className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-caption font-semibold transition-colors duration-fast ${
-                          s.id === 'practise-out-loud'
-                            ? 'bg-signal text-white'
-                            : 'bg-signal-tint text-signal-ink group-hover:bg-signal group-hover:text-white'
+                        className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-caption font-bold transition-colors duration-fast ${
+                          s.id === 'practise-out-loud' ? 'bg-signal text-white' : 'bg-fg text-white'
                         }`}
                       >
                         {i + 1}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-small font-medium text-fg group-hover:text-signal-strong">
+                        <span className="block text-small font-semibold text-fg group-hover:underline">
                           {s.title}
                         </span>
-                        <span className="block text-caption text-fg-3">
+                        <span className="block text-caption text-fg-2">
                           {s.items.length} {s.items.length === 1 ? 'tool' : 'tools and guides'}
                         </span>
                       </span>
-                      <span className="text-signal-strong">
+                      <span className="text-signal">
                         <Arrow />
                       </span>
                     </a>
@@ -408,23 +404,24 @@ export default function ResourcesHubPage() {
             key={s.id}
             id={s.id}
             aria-labelledby={`${s.id}-title`}
-            className={`scroll-mt-24 border-b border-border py-14 md:py-20 ${
-              i % 2 === 1 ? 'bg-surface' : ''
-            }`}
+            className="scroll-mt-24 border-t border-border py-12 md:py-16"
           >
             <div className={`${container} grid gap-8 lg:grid-cols-12 lg:gap-12`}>
               <div className="lg:col-span-4">
                 <p className={kicker}>
                   Stage {i + 1} of {STAGES.length}
                 </p>
-                <h2 id={`${s.id}-title`} className="mt-3 text-h2 font-semibold text-fg">
+                <h2
+                  id={`${s.id}-title`}
+                  className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg"
+                >
                   {s.title}
                 </h2>
-                <p className="mt-4 flex gap-2 text-small text-fg-2">
+                <p className="mt-4 flex gap-2 rounded-2xl bg-leaf-soft p-4 text-small text-fg-2">
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 20 20"
-                    className="mt-0.5 h-4 w-4 shrink-0 text-signal-strong"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-leaf"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.75"
@@ -436,29 +433,24 @@ export default function ResourcesHubPage() {
                     {s.done}
                   </span>
                 </p>
-                {s.id === 'practise-out-loud' && (
-                  <div className="mt-6">
-                    <MockInterviewButton caption />
-                  </div>
-                )}
               </div>
 
               <div className="lg:col-span-8">
-                <ul className="grid gap-4 sm:grid-cols-2">
+                <ul className="grid gap-3 sm:grid-cols-2">
                   {s.items.map((it) =>
                     it.links ? (
                       <li
                         key={it.href}
-                        className="flex h-full flex-col rounded-xl border border-border bg-surface p-5"
+                        className="flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-border"
                       >
-                        <span className="text-h4 font-semibold text-fg">{it.title}</span>
+                        <span className="text-h4 font-bold text-fg">{it.title}</span>
                         <span className="mt-2 text-small text-fg-2">{it.body}</span>
                         <span className="mt-3 flex flex-wrap gap-2">
                           {it.links.map((l) => (
                             <Link
                               key={l.href}
                               href={l.href}
-                              className="inline-flex min-h-[32px] items-center rounded-full bg-muted px-3 text-caption font-medium text-fg-2 transition-colors duration-fast hover:bg-signal-tint hover:text-signal-ink"
+                              className="inline-flex min-h-11 items-center rounded-full bg-bg px-4 text-caption font-semibold text-fg ring-1 ring-border transition-colors duration-fast hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                             >
                               {l.label}
                             </Link>
@@ -469,18 +461,18 @@ export default function ResourcesHubPage() {
                       <li key={it.href}>
                         <Link
                           href={it.href}
-                          className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                          className="group flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                         >
                           <span className="flex items-start justify-between gap-3">
-                            <span className="text-h4 font-semibold text-fg group-hover:text-signal-strong">
+                            <span className="text-h4 font-bold text-fg group-hover:underline">
                               {it.title}
                             </span>
-                            <span className="mt-1 text-signal-strong">
+                            <span className="mt-1 text-signal">
                               <Arrow />
                             </span>
                           </span>
                           {it.tag && (
-                            <span className="mt-2 inline-flex h-6 w-fit items-center rounded-full bg-signal-tint px-2.5 text-caption font-medium text-signal-ink">
+                            <span className="mt-2 inline-flex h-6 w-fit items-center rounded-full bg-sun-soft px-2.5 text-caption font-semibold text-sun-ink">
                               {it.tag}
                             </span>
                           )}
@@ -494,29 +486,29 @@ export default function ResourcesHubPage() {
                 {s.id === 'practise-out-loud' && <MockLoopSteps className="mt-6" />}
 
                 {outside.length > 0 && (
-                  <div className="mt-6 rounded-xl border border-dashed border-border-strong p-5">
-                    <p className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+                  <div className="mt-6 rounded-3xl bg-sun-soft p-5 sm:p-6">
+                    <p className="text-caption font-semibold uppercase tracking-[0.08em] text-sun-ink">
                       Outside reading we checked · {CHECKED_LABEL}
                     </p>
-                    <ul className="mt-3 divide-y divide-border">
+                    <ul className="mt-3 divide-y divide-fg/10">
                       {outside.map((o) => (
                         <li key={o.url} className="py-2.5">
                           <a
                             href={o.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-small font-medium text-signal-strong underline-offset-2 hover:underline"
+                            className="text-small font-semibold text-signal-strong underline underline-offset-2"
                           >
                             {o.title}
                           </a>
-                          <span className="text-caption text-fg-3"> · {o.publisher}</span>
+                          <span className="text-caption text-fg-2"> · {o.publisher}</span>
                           <p className="mt-0.5 text-caption text-fg-2">{o.why}</p>
                         </li>
                       ))}
                     </ul>
                     <Link
                       href="/free-resources"
-                      className="group mt-3 inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong"
+                      className="group mt-2 inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-signal-strong"
                     >
                       All {FREE_RESOURCE_COUNT} checked links <Arrow />
                     </Link>
@@ -529,19 +521,19 @@ export default function ResourcesHubPage() {
       })}
 
       {/* ===== MBA / CONSULTING ===== */}
-      <section aria-labelledby="mba-title" className="border-b border-border py-14 md:py-16">
+      <section aria-labelledby="mba-title" className="border-t border-border py-12 md:py-16">
         <div className={container}>
           <Link
             href="/resources/mba/consulting"
-            className="group flex flex-col gap-4 rounded-xl border border-border bg-surface p-6 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2 md:flex-row md:items-center md:justify-between md:p-8"
+            className="group flex flex-col gap-4 rounded-3xl bg-leaf-soft p-5 transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:p-8 md:flex-row md:items-center md:justify-between"
           >
             <span>
-              <span className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+              <span className="text-caption font-semibold uppercase tracking-[0.08em] text-leaf-ink">
                 MBA and consulting
               </span>
               <span
                 id="mba-title"
-                className="mt-2 block text-h3 font-semibold text-fg group-hover:text-signal-strong"
+                className="mt-2 block text-h3 font-bold tracking-[-0.01em] text-fg group-hover:underline"
               >
                 Case interview casebooks and practice cases
               </span>
@@ -550,7 +542,7 @@ export default function ResourcesHubPage() {
                 how to practise a case with a partner.
               </span>
             </span>
-            <span className="inline-flex items-center gap-1.5 text-small font-semibold text-signal-strong">
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-small font-semibold text-fg">
               Open casebook list <Arrow />
             </span>
           </Link>
@@ -558,10 +550,10 @@ export default function ResourcesHubPage() {
       </section>
 
       {/* ===== FAQ ===== */}
-      <section aria-labelledby="faq-title" className="py-14 md:py-20">
+      <section aria-labelledby="faq-title" className="border-t border-border py-12 md:py-16">
         <div className={`${container} max-w-3xl`}>
           <p className={kicker}>FAQ · {FAQS.length} questions</p>
-          <h2 id="faq-title" className="mt-3 text-h2 font-semibold text-fg">
+          <h2 id="faq-title" className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
             Questions about these resources
           </h2>
           <div className="mt-8 space-y-3">
@@ -569,9 +561,9 @@ export default function ResourcesHubPage() {
               <details
                 key={f.q}
                 open={i === 0}
-                className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift"
               >
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-medium text-fg">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-3xl px-5 py-4 font-semibold text-fg focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <svg
                     aria-hidden="true"
