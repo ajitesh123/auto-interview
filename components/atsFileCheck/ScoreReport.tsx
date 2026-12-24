@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { ROLES } from '@/data/atsFileCheck/roles'
 import type { Check } from '@/data/atsFileCheck/checks'
 import type { LineNote, Match, Score } from '@/data/atsFileCheck/score'
 
@@ -96,6 +97,8 @@ export default function ScoreReport({
   match,
   jobPost,
   onJobPost,
+  roleId,
+  onRole,
 }: {
   score: Score
   fileChecks: Check[]
@@ -104,6 +107,8 @@ export default function ScoreReport({
   match: Match | null
   jobPost: string
   onJobPost: (s: string) => void
+  roleId: string
+  onRole: (id: string) => void
 }) {
   const [draft, setDraft] = useState(jobPost)
   const good = [...fileChecks, ...content].filter((c) => c.status === 'pass')
@@ -138,7 +143,7 @@ export default function ScoreReport({
                   href="#job-post"
                   className="mt-3 inline-flex min-h-11 items-center rounded-full bg-sun-soft px-4 text-small font-semibold text-fg ring-1 ring-border transition-colors hover:bg-sun"
                 >
-                  Add a job post ↓
+                  Pick your role ↓
                 </a>
               ) : (
                 <div className="mt-3 text-small text-fg-3">Could not read the text.</div>
@@ -248,10 +253,29 @@ export default function ScoreReport({
 
       {/* 5. job post */}
       <div id="job-post" className={`${card} scroll-mt-32`}>
-        <div className={kicker}>Applying to a specific job?</div>
+        <div className={kicker}>Which job are you going for?</div>
         <p className="mt-1 text-small text-fg-2">
-          Recruiters search applicants by the words in the job post. Paste it to see which of those
-          words your resume has.
+          Recruiters search applicants by words. Pick your role to check the common ones.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Target role">
+          {ROLES.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              aria-pressed={roleId === r.id}
+              onClick={() => onRole(roleId === r.id ? '' : r.id)}
+              className={`inline-flex min-h-11 items-center rounded-full px-4 text-small font-semibold ring-1 transition-colors ${
+                roleId === r.id
+                  ? 'bg-fg text-white ring-fg'
+                  : 'bg-bg text-fg ring-border hover:bg-sun-soft'
+              }`}
+            >
+              {r.label}
+            </button>
+          ))}
+        </div>
+        <p className="mt-4 text-small font-semibold text-fg">
+          Have the job post? Paste it. It beats any list.
         </p>
         <label htmlFor="ats-jd" className="sr-only">
           Job post text
@@ -327,6 +351,9 @@ export default function ScoreReport({
               )}
             </div>
             <p className="text-caption text-fg-3 md:col-span-2">
+              {match.source === 'role'
+                ? `These are common words for ${match.title}: our own list, not a real job post. `
+                : ''}
               Add a missing word only if it is true for you.
             </p>
           </div>

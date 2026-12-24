@@ -84,3 +84,13 @@ Bugs found with Rahul's real CV (fixed the same day)
   rewrite". They are no longer judged.
 - Result: his CV 89 -> 92 (Parsing 89: small icons and no Skills heading; Impact 94). The Tough Tongue AI
   brochure: was 31 "Weak", now "This does not look like a resume".
+
+## Is it the best in the market? (24 Dec, 11:00) No. What was added next
+
+- Target role (data/atsFileCheck/roles.ts): 13 roles, 12–14 common terms each with accepted spellings; our own
+  list from the role guides, labelled as such on the page. 70% of the list = full coverage. With a role the
+  weights are Parsing 35, Job match 20, Impact 45 (a real job post: 35/35/30). A job post always wins.
+- Effect: Rahul's CV scores 93 for Strategy & Ops, 89 for Financial Analyst, 73 for AI Engineer. The fictional PM
+  resume: 100 for Product Manager, 80 for AI Engineer. The score now depends on the job, as real screening does.
+- Still missing versus the best: spelling check, section-order check, a single "X% read" number, calibration
+  against real hiring outcomes, more roles, non-English resumes.

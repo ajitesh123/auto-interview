@@ -1,6 +1,7 @@
 /** Job match for the ATS checker: wraps the keyword checker's rule-based analysis. No AI. */
 import { analyse } from '@/data/keywordChecker/analyze'
 import type { Match } from './score'
+import { roleMatch } from './roles'
 
 export function matchOf(jobPost: string, resumeText: string): Match | null {
   if (jobPost.trim().split(/\s+/).length < 30) return null
@@ -20,5 +21,23 @@ export function matchOf(jobPost: string, resumeText: string): Match | null {
     title: a.title.found,
     titleFound: a.title.inResume,
     keywords: a.keywords.length,
+  }
+}
+
+/**
+ * No job post: match against our list of common terms for the chosen role. Nobody lists every term,
+ * so 70% of the list already counts as full coverage.
+ */
+export function matchRole(roleId: string, resumeText: string): Match | null {
+  const m = roleMatch(roleId, resumeText)
+  if (!m) return null
+  return {
+    coverage: Math.min(100, Math.round((m.share / 0.7) * 100)),
+    matched: m.matched,
+    missing: m.missing,
+    title: m.role.label,
+    titleFound: m.titleFound,
+    keywords: m.role.terms.length,
+    source: 'role',
   }
 }

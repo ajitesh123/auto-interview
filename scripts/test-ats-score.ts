@@ -4,7 +4,9 @@
  * stronger lines never score lower, a file problem never raises the score, scores do not cluster.
  */
 import { contentChecks, lineFeedback, scoreOf } from '../data/atsFileCheck/score'
-import { matchOf } from '../data/atsFileCheck/match'
+import { matchOf, matchRole } from '../data/atsFileCheck/match'
+import { ROLES } from '../data/atsFileCheck/roles'
+import { stripLabel, looksLikeResume } from '../data/atsFileCheck/score'
 import { SAMPLES } from '../data/keywordChecker/samples'
 
 const mk = (t: string) =>
@@ -163,6 +165,53 @@ ok(
   'a resume matches its own job post better than another role’s',
   (own.pillars[1].score ?? 0) > (other.pillars[1].score ?? 0),
   `${own.pillars[1].score} vs ${other.pillars[1].score}`
+)
+
+// target role (no job post)
+const pmText =
+  'Product Manager. Built the product roadmap, ran 12 A/B tests, wrote SQL, led user research, set KPIs, prioritized the backlog, wrote PRDs, launched with go-to-market, managed stakeholders in Agile sprints with Jira.'
+const pmRole = matchRole('product-manager', pmText)!
+const pmAsEng = matchRole('software-engineer', pmText)!
+ok('a PM resume covers the PM role list', pmRole.coverage >= 90, String(pmRole.coverage))
+ok(
+  'the same resume matches PM far better than Software Engineer',
+  pmRole.coverage - pmAsEng.coverage >= 40,
+  `${pmRole.coverage} vs ${pmAsEng.coverage}`
+)
+ok(
+  'a role list weighs less than a real job post',
+  scoreOf(file(), contentChecks(mk(pmText)), pmAsEng).weights.match === 20
+)
+ok(
+  'every role has 12 to 14 terms and a unique id',
+  ROLES.every((r) => r.terms.length >= 12 && r.terms.length <= 14) &&
+    new Set(ROLES.map((r) => r.id)).size === ROLES.length
+)
+ok(
+  'short words do not match inside longer ones (Go vs Google and go-to-market)',
+  matchRole(
+    'software-engineer',
+    'Used Google Docs in California for categories and a go-to-market plan'
+  )!.matched.length === 0
+)
+ok(
+  'a side label before a bullet is removed',
+  stripLabel('GenAI Adoption - Secured 2 RFP wins exceeding $500K by leveraging AI') ===
+    'Secured 2 RFP wins exceeding $500K by leveraging AI'
+)
+ok(
+  'a dash inside a normal sentence is kept',
+  stripLabel('Gold Medal in ResoVista – A Vidarbha level scholarship examination').startsWith(
+    'Gold'
+  )
+)
+ok(
+  'no contact and no headings is not a resume',
+  !looksLikeResume([
+    { id: 'text', status: 'pass' },
+    { id: 'contact', status: 'fail' },
+    { id: 'headings', status: 'fail' },
+  ] as never)
 )
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed')

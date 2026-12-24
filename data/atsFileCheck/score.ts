@@ -261,6 +261,8 @@ export type Match = {
   title: string | null
   titleFound: boolean
   keywords: number
+  /** 'role' = matched against our list of common terms for a role, not a real job post */
+  source?: 'post' | 'role'
 }
 export type Score = {
   total: number
@@ -317,9 +319,12 @@ export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | n
   const matchScore = hasMatch
     ? Math.min(100, Math.round(match!.coverage * 0.9 + (match!.titleFound ? 10 : 0)))
     : null
-  const weights = hasMatch
-    ? { parse: 35, match: 35, impact: 30 }
-    : { parse: 40, match: 0, impact: 60 }
+  // A role list is our guess at what a post would ask for, so it weighs less than a real post.
+  const weights = !hasMatch
+    ? { parse: 40, match: 0, impact: 60 }
+    : match!.source === 'role'
+      ? { parse: 35, match: 20, impact: 45 }
+      : { parse: 35, match: 35, impact: 30 }
   // A file a parser trips on also hurts what it extracts from your lines and for search, so part of
   // the same factor (its square root) applies to the whole score, not only to Parsing.
   const total = Math.round(

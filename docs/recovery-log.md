@@ -128,3 +128,5 @@ Summary for Rahul:
 1. The interview questions page now lets people practise right there: pick a role, answer one question with a timer, tick what they covered, and compare with an example answer.
 2. Same address and title, nothing deleted; the only mention of our product is labelled "our product". The deploy is live.
 3. One proposal waits for you: fold the keyword checker page into the ATS checker. Next run: the cover letter page.
+- 24 Dec, 11:30 (ATS score, round 3): added a target-role picker (13 roles, rule-based term lists) so Job match
+  works without a job post; 21 regression checks.

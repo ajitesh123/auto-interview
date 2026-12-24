@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { contentChecks, lineFeedback, looksLikeResume, scoreOf } from '@/data/atsFileCheck/score'
-import { matchOf } from '@/data/atsFileCheck/match'
+import { matchOf, matchRole } from '@/data/atsFileCheck/match'
 import ScoreReport from './ScoreReport'
 import {
   blank,
@@ -158,6 +158,7 @@ export default function AtsFileChecker() {
   const [copied, setCopied] = useState(false)
   const [scanStep, setScanStep] = useState(0)
   const [jobPost, setJobPost] = useState('')
+  const [roleId, setRoleId] = useState('')
 
   useEffect(() => {
     if (phase !== 'reading') return
@@ -280,7 +281,12 @@ export default function AtsFileChecker() {
   const checks = res?.checks ?? []
   const s = summary(checks)
   const content = ex && !ex.error && !ex.password ? contentChecks(ex) : []
-  const match = ex && jobPost && content.length ? matchOf(jobPost, ex.streamText) : null
+  // a real job post wins over the role list
+  const match =
+    ex && content.length
+      ? ((jobPost ? matchOf(jobPost, ex.streamText) : null) ??
+        (roleId ? matchRole(roleId, ex.streamText) : null))
+      : null
   const score = scoreOf(checks, content, match)
   const lines = ex && content.length ? lineFeedback(ex) : { strong: [], rewrite: [] }
   const jumps = ex ? columnJumps(ex, 1) : { jumps: 0, lines: 0 }
@@ -503,6 +509,8 @@ export default function AtsFileChecker() {
               lines={lines}
               match={match}
               jobPost={jobPost}
+              roleId={roleId}
+              onRole={setRoleId}
               onJobPost={setJobPost}
             />
           )}

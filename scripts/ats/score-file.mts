@@ -5,6 +5,8 @@ import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { extractPdf } from '../../data/atsFileCheck/extract'
 import { runChecks } from '../../data/atsFileCheck/checks'
 import { contentChecks, lineFeedback, scoreOf } from '../../data/atsFileCheck/score'
+import { matchRole } from '../../data/atsFileCheck/match'
+import { ROLES } from '../../data/atsFileCheck/roles'
 
 for (const f of process.argv.slice(2)) {
   const data = new Uint8Array(fs.readFileSync(f))
@@ -16,7 +18,30 @@ for (const f of process.argv.slice(2)) {
   console.log('\n==', path.basename(f), '==')
   console.log('total', s.total, s.band, '| pillars', JSON.stringify(s.pillars))
   console.log('file:', checks.map((c) => `${c.id}:${c.status}`).join(' '))
-  console.log('content:', content.map((c) => `${c.id}:${c.status}(${(c.credit ?? 0).toFixed(2)})`).join(' '))
-  console.log('fixes:', s.fixes.slice(0, 5).map((x: any) => `${x.id ?? x.title}+${x.gain ?? x.points}`).join(', '))
-  console.log('lines:', ex.lines.length, 'strong', fb.strong.length, 'rewrite', fb.rewrite.map((r) => r.tags.join('/') + ': ' + r.text.slice(0, 60)))
+  console.log(
+    'content:',
+    content.map((c) => `${c.id}:${c.status}(${(c.credit ?? 0).toFixed(2)})`).join(' ')
+  )
+  console.log(
+    'fixes:',
+    s.fixes
+      .slice(0, 5)
+      .map((x: any) => `${x.id ?? x.title}+${x.gain ?? x.points}`)
+      .join(', ')
+  )
+  console.log(
+    'roles:',
+    ROLES.map((r) => {
+      const m = matchRole(r.id, ex.streamText)!
+      return `${r.id}=${scoreOf(checks, content, m).total}(${m.matched.length}/${m.keywords}${m.titleFound ? ',title' : ''})`
+    }).join(' ')
+  )
+  console.log(
+    'lines:',
+    ex.lines.length,
+    'strong',
+    fb.strong.length,
+    'rewrite',
+    fb.rewrite.map((r) => r.tags.join('/') + ': ' + r.text.slice(0, 60))
+  )
 }
