@@ -213,25 +213,34 @@ function tally(checks: Check[]) {
   return { got, max }
 }
 
+export type Band = 'Strong' | 'Good, with fixes' | 'Needs work' | 'Weak' | 'Hard to read'
+export type Pillar = {
+  id: 'parse' | 'impact' | 'match'
+  label: string
+  question: string
+  score: number | null
+}
+export type Fix = { id: string; label: string; fix: string; gain: number; pillar: Pillar['id'] }
+export type Match = {
+  coverage: number
+  matched: string[]
+  missing: string[]
+  title: string | null
+  titleFound: boolean
+  keywords: number
+}
 export type Score = {
   total: number
   file: number | null
   content: number | null
-  band: 'Strong' | 'Good, with fixes' | 'Needs work' | 'Weak' | 'Hard to read'
+  band: Band
+  pillars: Pillar[]
+  fixes: Fix[]
+  weights: { parse: number; impact: number; match: number }
 }
 
-export function scoreOf(fileChecks: Check[], content: Check[]): Score {
-  const f = tally(fileChecks)
-  const k = tally(content)
-  const file = f.max ? Math.round((f.got / f.max) * 100) : null
-  const cont = k.max ? Math.round((k.got / k.max) * 100) : null
-  const damp = fileChecks
-    .filter((c) => c.status === 'fail')
-    .reduce((m, c) => m * (DAMP[c.id] ?? 1), 1)
-  // No readable text: the lines cannot be judged, so they earn nothing.
-  const max = f.max + (k.max || 95)
-  const total = max ? Math.round(((f.got + k.got) / max) * 100 * damp) : 0
-  const band = !k.max
+const bandOf = (total: number, readable: boolean): Band =>
+  !readable
     ? 'Hard to read'
     : total >= 85
       ? 'Strong'
@@ -240,5 +249,127 @@ export function scoreOf(fileChecks: Check[], content: Check[]): Score {
         : total >= 50
           ? 'Needs work'
           : 'Weak'
-  return { total, file, content: cont, band }
+
+/**
+ * The score, in three parts that mirror what happens to a resume after "Apply" (research:
+ * docs/research/2026-12-24-ats-score-method.md). Hiring systems do not grade resumes 0–100; they
+ * (1) parse the file into fields, (2) let recruiters search and filter by the job's terms, and
+ * then (3) a person skims it. So:
+ *   parse  = can software read the file and find your details       (file checks)
+ *   match  = does it contain the terms in the job post you pasted   (only when a job post is given)
+ *   impact = are the lines concrete enough for a 10-second skim     (content checks)
+ * Without a job post: parse 50, impact 50. With one: parse 35, match 35, impact 30.
+ */
+export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | null): Score {
+  const f = tally(fileChecks)
+  const k = tally(content)
+  const damp = fileChecks
+    .filter((c) => c.status === 'fail')
+    .reduce((m, c) => m * (DAMP[c.id] ?? 1), 1)
+  const readable = k.max > 0
+  const parse = f.max ? Math.round((f.got / f.max) * 100 * damp) : 0
+  const impact = readable ? Math.round((k.got / k.max) * 100) : null
+  const hasMatch = !!match && match.keywords >= 3
+  const matchScore = hasMatch
+    ? Math.min(100, Math.round(match!.coverage * 0.9 + (match!.titleFound ? 10 : 0)))
+    : null
+  const weights = hasMatch
+    ? { parse: 35, match: 35, impact: 30 }
+    : { parse: 50, match: 0, impact: 50 }
+  // A file a parser trips on also hurts what it extracts from your lines and for search, so part of
+  // the same factor (its square root) applies to the whole score, not only to Parsing.
+  const total = Math.round(
+    ((parse * weights.parse + (impact ?? 0) * weights.impact + (matchScore ?? 0) * weights.match) /
+      100) *
+      Math.sqrt(damp)
+  )
+
+  // What to fix first: points the resume would gain on the total if each check were perfect.
+  const fixes: Fix[] = []
+  for (const c of fileChecks) {
+    const v = c.credit ?? VALUE[c.status]
+    if (v === null || v >= 1 || !f.max) continue
+    const share = ((POINTS[c.id] ?? 2) * (1 - v)) / f.max
+    const dampGain = c.status === 'fail' ? 1 - (DAMP[c.id] ?? 1) : 0
+    fixes.push({
+      id: c.id,
+      label: c.label,
+      fix: c.fix ?? c.detail,
+      pillar: 'parse',
+      gain: (share + dampGain) * weights.parse,
+    })
+  }
+  for (const c of content) {
+    const v = c.credit ?? VALUE[c.status]
+    if (v === null || v >= 0.85 || !k.max) continue
+    fixes.push({
+      id: c.id,
+      label: c.label,
+      fix: c.fix ?? c.detail,
+      pillar: 'impact',
+      gain: (((POINTS[c.id] ?? 2) * (1 - v)) / k.max) * weights.impact,
+    })
+  }
+  if (hasMatch && match!.missing.length) {
+    fixes.push({
+      id: 'match',
+      label: 'Terms from the job post that are missing',
+      fix: `If you truly have them, add: ${match!.missing.slice(0, 6).join(', ')}${match!.missing.length > 6 ? '…' : ''}. Use the job post's exact words.`,
+      pillar: 'match',
+      gain: ((100 - (matchScore ?? 0)) / 100) * weights.match,
+    })
+  }
+  fixes.sort((a, b) => b.gain - a.gain)
+
+  return {
+    total,
+    file: f.max ? Math.round((f.got / f.max) * 100) : null,
+    content: impact,
+    band: bandOf(total, readable),
+    weights,
+    pillars: [
+      { id: 'parse', label: 'Parsing', question: 'Can a hiring system read it?', score: parse },
+      {
+        id: 'match',
+        label: 'Job match',
+        question: 'Will a recruiter’s search find you?',
+        score: matchScore,
+      },
+      { id: 'impact', label: 'Impact', question: 'Will a person keep reading?', score: impact },
+    ],
+    fixes: fixes.map((x) => ({ ...x, gain: Math.max(1, Math.round(x.gain)) })),
+  }
+}
+
+export type LineNote = { text: string; tags: string[] }
+
+/** The reader's own lines: the strongest, and the ones to rewrite, each with the reason. */
+export function lineFeedback(ex: Extracted): { strong: LineNote[]; rewrite: LineNote[] } {
+  const strong: LineNote[] = []
+  const rewrite: LineNote[] = []
+  for (const l of bodyLines(ex)) {
+    const w = words(l)
+    const first = w[0]?.toLowerCase().replace(/[^a-z]/g, '') ?? ''
+    const hasNum = /\d/.test(l.replace(YEAR, ''))
+    const weak = WEAK.test(l)
+    const action = !weak && startsWithAction(first)
+    const filler = FILLER.test(l)
+    FILLER.lastIndex = 0
+    const firstPerson = /\b(I|my)\b/.test(l)
+    // skill lists and headers are not sentences: skip lines that are mostly commas
+    if ((l.match(/,/g) ?? []).length >= 4 && !hasNum) continue
+    const tags: string[] = []
+    if (weak) tags.push('weak opener')
+    else if (!action) tags.push('no action word first')
+    if (!hasNum) tags.push('no number')
+    if (w.length > 38) tags.push('too long')
+    if (filler) tags.push('filler words')
+    if (firstPerson) tags.push('uses “I” or “my”')
+    const text = l.length > 190 ? l.slice(0, 187) + '…' : l
+    if (action && hasNum && w.length <= 38 && !filler)
+      strong.push({ text, tags: ['action first', 'has a number'] })
+    else if (tags.length >= 2 || weak || filler) rewrite.push({ text, tags })
+  }
+  rewrite.sort((a, b) => b.tags.length - a.tags.length)
+  return { strong: strong.slice(0, 3), rewrite: rewrite.slice(0, 5) }
 }

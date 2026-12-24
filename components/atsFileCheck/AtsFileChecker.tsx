@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { contentChecks, scoreOf, type Score } from '@/data/atsFileCheck/score'
+import { contentChecks, lineFeedback, scoreOf } from '@/data/atsFileCheck/score'
+import { matchOf } from '@/data/atsFileCheck/match'
+import ScoreReport from './ScoreReport'
 import {
   blank,
   extractDocx,
@@ -82,6 +84,7 @@ export const SAMPLE_FILES = [
 ]
 
 type Result = { ex: Extracted; checks: Check[]; data: Uint8Array | null }
+type View = 'rows' | 'stream' | 'hf' | 'boxes'
 
 const SCAN_STEPS = [
   'Reading the file',
@@ -90,57 +93,6 @@ const SCAN_STEPS = [
   'Scoring your lines',
 ]
 const SCAN_MS = 1800
-
-/** Score ring: counts up to the score once, unless the visitor prefers reduced motion. */
-function ScoreRing({ score }: { score: Score }) {
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setN(score.total)
-      return
-    }
-    let raf = 0
-    const t0 = performance.now()
-    const tick = (t: number) => {
-      const k = Math.min(1, (t - t0) / 900)
-      setN(Math.round(score.total * (1 - Math.pow(1 - k, 3))))
-      if (k < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [score.total])
-  const R = 52
-  const C = 2 * Math.PI * R
-  const tone = score.total >= 85 ? 'text-leaf' : score.total >= 65 ? 'text-signal' : 'text-sun-ink'
-  return (
-    <div
-      className="relative h-36 w-36 shrink-0"
-      role="img"
-      aria-label={`Score ${score.total} out of 100`}
-    >
-      <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-        <circle cx="60" cy="60" r={R} fill="none" strokeWidth="10" className="stroke-muted" />
-        <circle
-          cx="60"
-          cy="60"
-          r={R}
-          fill="none"
-          strokeWidth="10"
-          strokeLinecap="round"
-          stroke="currentColor"
-          className={tone}
-          strokeDasharray={C}
-          strokeDashoffset={C * (1 - n / 100)}
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[2.25rem] font-bold tabular-nums leading-none text-fg">{n}</span>
-        <span className="text-caption text-fg-3">out of 100</span>
-      </div>
-    </div>
-  )
-}
-type View = 'rows' | 'stream' | 'hf' | 'boxes'
 
 function Chip({ s }: { s: Status }) {
   const st = STATUS[s]
@@ -205,6 +157,7 @@ export default function AtsFileChecker() {
   const [view, setView] = useState<View>('rows')
   const [copied, setCopied] = useState(false)
   const [scanStep, setScanStep] = useState(0)
+  const [jobPost, setJobPost] = useState('')
 
   useEffect(() => {
     if (phase !== 'reading') return
@@ -327,7 +280,9 @@ export default function AtsFileChecker() {
   const checks = res?.checks ?? []
   const s = summary(checks)
   const content = ex && !ex.error && !ex.password ? contentChecks(ex) : []
-  const score = scoreOf(checks, content)
+  const match = ex && jobPost && content.length ? matchOf(jobPost, ex.streamText) : null
+  const score = scoreOf(checks, content, match)
+  const lines = ex && content.length ? lineFeedback(ex) : { strong: [], rewrite: [] }
   const jumps = ex ? columnJumps(ex, 1) : { jumps: 0, lines: 0 }
   const split = ex?.columnPages.find((c) => c.page === 1)
   const isPdf = ex?.kind === 'pdf'
@@ -532,319 +487,249 @@ export default function AtsFileChecker() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-7">
-            <div className="flex flex-col items-center gap-6 sm:flex-row">
-              <ScoreRing key={ex.fileName + score.total} score={score} />
-              <div className="min-w-0 text-center sm:text-left">
-                <div className={`${kicker} text-fg-3`}>Your resume score</div>
-                <div className="mt-1 text-h3 font-bold tracking-[-0.01em] text-fg">
-                  {score.band}
-                </div>
-                <dl className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-small sm:justify-start">
-                  <div>
-                    <dt className="inline text-fg-3">Can software read it: </dt>
-                    <dd className="inline font-semibold tabular-nums text-fg">
-                      {score.file ?? '–'}/100
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="inline text-fg-3">Are the lines concrete: </dt>
-                    <dd className="inline font-semibold tabular-nums text-fg">
-                      {score.content ?? '–'}/100
-                    </dd>
-                  </div>
-                </dl>
-                <p className="mt-3 max-w-[60ch] text-caption leading-relaxed text-fg-3">
-                  Counted by fixed rules in your browser, with no AI model. Every check earns points
-                  (about 40% for whether software can read the file, 60% for your lines), and
-                  serious file problems pull the whole score down. It is our score, not an ATS's:
-                  real hiring systems do not show candidates a score.
-                </p>
-              </div>
-            </div>
-          </div>
+          <ScoreReport
+            score={score}
+            fileChecks={checks.filter((c) => c.status !== 'na')}
+            content={content}
+            lines={lines}
+            match={match}
+            jobPost={jobPost}
+            onJobPost={setJobPost}
+          />
 
-          {(() => {
-            const all = [...checks, ...content].filter((c) => c.status !== 'na')
-            const good = all.filter((c) => c.status === 'pass')
-            const bad = all.filter((c) => c.status !== 'pass')
-            return (
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-3xl bg-leaf-soft p-5 ring-1 ring-border">
-                  <div className={`${kicker} text-fg-3`}>What is good ({good.length})</div>
-                  <ul className="mt-3 space-y-1.5 text-small text-fg">
-                    {good.map((c) => (
-                      <li key={c.id + c.label} className="flex gap-2">
-                        <span aria-hidden="true" className="font-bold text-leaf">
-                          ✓
-                        </span>
-                        {c.label}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="rounded-3xl bg-sun-soft p-5 ring-1 ring-border">
-                  <div className={`${kicker} text-fg-3`}>What to fix ({bad.length})</div>
-                  {bad.length === 0 ? (
-                    <p className="mt-3 text-small text-fg">Nothing flagged. Send it.</p>
+          <details className="group rounded-3xl bg-surface ring-1 ring-border">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-body font-semibold text-fg md:px-6 [&::-webkit-details-marker]:hidden">
+              See exactly what a parser read, check by check
+              <span
+                aria-hidden="true"
+                className="text-fg-3 transition-transform group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <div className="space-y-6 px-5 pb-5 md:px-6 md:pb-6">
+              {readable && <Fields ex={ex} />}
+
+              <div className="grid gap-6 lg:grid-cols-12">
+                {/* preview / structure */}
+                <div className="min-w-0 lg:col-span-5">
+                  {isPdf && readable ? (
+                    <figure className="rounded-xl border border-border bg-surface p-3">
+                      <div className="relative overflow-hidden rounded-md bg-bg ring-1 ring-border">
+                        <canvas
+                          ref={canvasRef}
+                          className="block w-full"
+                          aria-label="Page 1 of your resume"
+                          role="img"
+                        />
+                        {split && (
+                          <span
+                            aria-hidden="true"
+                            className="ats-split pointer-events-none absolute inset-y-0 w-0 border-l-2 border-dashed border-danger"
+                            style={{ left: `${(split.at * 100).toFixed(1)}%` }}
+                          />
+                        )}
+                        <span
+                          aria-hidden="true"
+                          className="ats-scan pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-signal"
+                        />
+                      </div>
+                      <figcaption className="mt-3 text-caption text-fg-2">
+                        {split
+                          ? `Page 1. The dashed line is the column split we found. Reading across the page, the parser jumps between the two columns ${jumps.jumps} times in ${jumps.lines} lines.`
+                          : 'Page 1, as drawn from your file. No column split found.'}
+                      </figcaption>
+                    </figure>
+                  ) : isDocx && readable ? (
+                    <div className="rounded-xl border border-border bg-surface p-4">
+                      <div className={`${kicker} text-fg-3`}>Inside your Word file</div>
+                      <ul className="mt-3 space-y-2 text-small">
+                        {[
+                          {
+                            k: 'Header & footer',
+                            v: ex.headerFooter.text.trim() ? 'has text' : 'empty',
+                            bad: !!ex.headerFooter.text.trim(),
+                          },
+                          { k: 'Tables', v: String(ex.tables), bad: ex.tables > 0 },
+                          {
+                            k: 'Text boxes',
+                            v: String(ex.textBoxes.count),
+                            bad: ex.textBoxes.count > 0,
+                          },
+                          { k: 'Word columns', v: String(ex.docxColumns), bad: ex.docxColumns > 1 },
+                          { k: 'Images', v: String(ex.images), bad: ex.images > 0 },
+                          { k: 'Symbol icons', v: String(ex.symbols), bad: ex.symbols > 0 },
+                        ].map((r) => (
+                          <li
+                            key={r.k}
+                            className="flex items-center justify-between gap-3 rounded-lg bg-bg px-3 py-2 ring-1 ring-inset ring-border"
+                          >
+                            <span className="text-fg-2">{r.k}</span>
+                            <span
+                              className={`font-semibold tabular-nums ${r.bad ? 'text-danger' : 'text-fg'}`}
+                            >
+                              {r.v}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ) : (
-                    <ul className="mt-3 space-y-2 text-small text-fg">
-                      {bad.map((c) => (
-                        <li key={c.id + c.label}>
-                          <span className="font-semibold">{c.label}.</span>{' '}
-                          <span className="text-fg-2">{c.fix ?? c.detail}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="rounded-xl border border-border bg-surface p-5 text-small text-fg-2">
+                      {ex.password
+                        ? 'This PDF is password-protected, so nothing inside can be read.'
+                        : (ex.error ?? 'There is no text here a parser can read.')}
+                    </div>
                   )}
                 </div>
-              </div>
-            )
-          })()}
 
-          {content.length > 0 && (
-            <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
-              <div className={`${kicker} text-fg-3`}>Your lines: what a recruiter skims for</div>
-              <ul className="mt-3 divide-y divide-border">
-                {content.map((c) => (
-                  <li key={c.id} className="flex gap-3 py-3">
-                    <Chip s={c.status} />
-                    <div className="min-w-0">
-                      <div className="text-small font-semibold text-fg">{c.label}</div>
-                      <p className="mt-0.5 text-small leading-relaxed text-fg-2">{c.detail}</p>
-                      {c.fix && (
-                        <p className="mt-1 text-small leading-relaxed text-fg">
-                          <span className="font-semibold">Fix: </span>
-                          {c.fix}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {readable && <Fields ex={ex} />}
-
-          <div className="grid gap-6 lg:grid-cols-12">
-            {/* preview / structure */}
-            <div className="min-w-0 lg:col-span-5">
-              {isPdf && readable ? (
-                <figure className="rounded-xl border border-border bg-surface p-3">
-                  <div className="relative overflow-hidden rounded-md bg-bg ring-1 ring-border">
-                    <canvas
-                      ref={canvasRef}
-                      className="block w-full"
-                      aria-label="Page 1 of your resume"
-                      role="img"
-                    />
-                    {split && (
-                      <span
-                        aria-hidden="true"
-                        className="ats-split pointer-events-none absolute inset-y-0 w-0 border-l-2 border-dashed border-danger"
-                        style={{ left: `${(split.at * 100).toFixed(1)}%` }}
-                      />
-                    )}
-                    <span
-                      aria-hidden="true"
-                      className="ats-scan pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-signal"
-                    />
-                  </div>
-                  <figcaption className="mt-3 text-caption text-fg-2">
-                    {split
-                      ? `Page 1. The dashed line is the column split we found. Reading across the page, the parser jumps between the two columns ${jumps.jumps} times in ${jumps.lines} lines.`
-                      : 'Page 1, as drawn from your file. No column split found.'}
-                  </figcaption>
-                </figure>
-              ) : isDocx && readable ? (
-                <div className="rounded-xl border border-border bg-surface p-4">
-                  <div className={`${kicker} text-fg-3`}>Inside your Word file</div>
-                  <ul className="mt-3 space-y-2 text-small">
-                    {[
-                      {
-                        k: 'Header & footer',
-                        v: ex.headerFooter.text.trim() ? 'has text' : 'empty',
-                        bad: !!ex.headerFooter.text.trim(),
-                      },
-                      { k: 'Tables', v: String(ex.tables), bad: ex.tables > 0 },
-                      {
-                        k: 'Text boxes',
-                        v: String(ex.textBoxes.count),
-                        bad: ex.textBoxes.count > 0,
-                      },
-                      { k: 'Word columns', v: String(ex.docxColumns), bad: ex.docxColumns > 1 },
-                      { k: 'Images', v: String(ex.images), bad: ex.images > 0 },
-                      { k: 'Symbol icons', v: String(ex.symbols), bad: ex.symbols > 0 },
-                    ].map((r) => (
-                      <li
-                        key={r.k}
-                        className="flex items-center justify-between gap-3 rounded-lg bg-bg px-3 py-2 ring-1 ring-inset ring-border"
-                      >
-                        <span className="text-fg-2">{r.k}</span>
-                        <span
-                          className={`font-semibold tabular-nums ${r.bad ? 'text-danger' : 'text-fg'}`}
-                        >
-                          {r.v}
-                        </span>
+                {/* checks */}
+                <div className="min-w-0 lg:col-span-7">
+                  <ul className="divide-y divide-border rounded-xl border border-border bg-surface px-4">
+                    {checks.map((c) => (
+                      <li key={c.id} className="flex gap-3 py-3">
+                        <Chip s={c.status} />
+                        <div className="min-w-0">
+                          <div className="text-small font-semibold text-fg">{c.label}</div>
+                          <p className="mt-0.5 break-words text-small text-fg-2">{c.detail}</p>
+                          {c.fix && (
+                            <p className="mt-1 text-small text-fg">
+                              <span className="font-semibold">Fix: </span>
+                              {c.fix}
+                            </p>
+                          )}
+                          {c.sources.length > 0 && (
+                            <p className="mt-1 text-caption text-fg-3">
+                              Source:{' '}
+                              {c.sources.map((k, i) => (
+                                <span key={k}>
+                                  {i > 0 && ', '}
+                                  <a
+                                    href={SOURCES[k].url}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="underline decoration-border-strong underline-offset-2 hover:text-fg"
+                                  >
+                                    {SOURCES[k].org}
+                                  </a>
+                                </span>
+                              ))}
+                            </p>
+                          )}
+                        </div>
                       </li>
                     ))}
                   </ul>
                 </div>
-              ) : (
-                <div className="rounded-xl border border-border bg-surface p-5 text-small text-fg-2">
-                  {ex.password
-                    ? 'This PDF is password-protected, so nothing inside can be read.'
-                    : (ex.error ?? 'There is no text here a parser can read.')}
+              </div>
+
+              {readable && (
+                <div className="rounded-xl border border-border bg-surface">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+                    <div
+                      role="tablist"
+                      aria-label="What the parser reads"
+                      className="flex flex-wrap gap-1"
+                    >
+                      {views
+                        .filter((v) => v.show)
+                        .map((v) => (
+                          <button
+                            key={v.id}
+                            id={`ats-tab-${v.id}`}
+                            role="tab"
+                            type="button"
+                            aria-selected={view === v.id}
+                            aria-controls="ats-panel"
+                            tabIndex={view === v.id ? 0 : -1}
+                            onClick={() => setView(v.id)}
+                            onKeyDown={(e) => {
+                              const ids = views.filter((x) => x.show).map((x) => x.id)
+                              const i = ids.indexOf(v.id)
+                              const next =
+                                e.key === 'ArrowRight'
+                                  ? ids[(i + 1) % ids.length]
+                                  : e.key === 'ArrowLeft'
+                                    ? ids[(i - 1 + ids.length) % ids.length]
+                                    : null
+                              if (next) {
+                                e.preventDefault()
+                                setView(next)
+                                document.getElementById(`ats-tab-${next}`)?.focus()
+                              }
+                            }}
+                            className={`min-h-11 rounded-full px-3 text-small font-medium transition-colors duration-fast ${
+                              view === v.id
+                                ? 'bg-signal-tint text-signal-ink'
+                                : 'text-fg-2 hover:bg-muted'
+                            }`}
+                          >
+                            {v.label}
+                          </button>
+                        ))}
+                    </div>
+                    <button type="button" className={btn2} onClick={copy}>
+                      <span aria-live="polite">{copied ? 'Copied' : 'Copy text'}</span>
+                    </button>
+                  </div>
+                  <div
+                    id="ats-panel"
+                    role="tabpanel"
+                    aria-labelledby={`ats-tab-${view}`}
+                    tabIndex={0}
+                    className="max-h-[28rem] overflow-auto px-4 py-3"
+                  >
+                    {view === 'rows' && split ? (
+                      <ol className="space-y-0.5 font-mono text-caption leading-relaxed">
+                        {ex.lines
+                          .filter((l) => l.page === 1)
+                          .map((l, i) => (
+                            <li
+                              key={i}
+                              className={`ats-line flex gap-3 rounded px-1 ${l.side === 'B' ? 'bg-warn-soft' : ''}`}
+                              style={{ animationDelay: `${Math.min(i, 30) * 35}ms` }}
+                            >
+                              <span
+                                className={`w-8 shrink-0 text-right ${l.side === 'R' ? 'text-signal' : 'text-fg-3'}`}
+                              >
+                                <span aria-hidden="true">
+                                  {l.side === 'R' ? 'R' : l.side === 'L' ? 'L' : 'L+R'}
+                                </span>
+                                <span className="sr-only">
+                                  {l.side === 'R'
+                                    ? 'right column:'
+                                    : l.side === 'L'
+                                      ? 'left column:'
+                                      : 'both columns:'}
+                                </span>
+                              </span>
+                              <span
+                                className={`whitespace-pre-wrap break-words ${l.side === 'R' ? 'text-signal-ink' : 'text-fg'}`}
+                              >
+                                {l.text}
+                              </span>
+                            </li>
+                          ))}
+                      </ol>
+                    ) : (
+                      <pre className="whitespace-pre-wrap break-words font-mono text-caption leading-relaxed text-fg">
+                        {shown.trim() || 'Nothing here.'}
+                      </pre>
+                    )}
+                  </div>
+                  <p className="border-t border-border px-4 py-3 text-caption text-fg-3">
+                    {view === 'rows'
+                      ? 'Some parsers read straight across the page. L = left column, R = right column, highlighted = both on one line.'
+                      : view === 'stream'
+                        ? 'The text in the order your file stores it. If this reads like your resume, top to bottom, a parser can follow it.'
+                        : view === 'hf'
+                          ? 'Text in the Word header and footer. Greenhouse lists contact details here as a reason parses fail.'
+                          : 'Text inside text boxes. Many parsers skip it.'}
+                  </p>
                 </div>
               )}
             </div>
-
-            {/* checks */}
-            <div className="min-w-0 lg:col-span-7">
-              <ul className="divide-y divide-border rounded-xl border border-border bg-surface px-4">
-                {checks.map((c) => (
-                  <li key={c.id} className="flex gap-3 py-3">
-                    <Chip s={c.status} />
-                    <div className="min-w-0">
-                      <div className="text-small font-semibold text-fg">{c.label}</div>
-                      <p className="mt-0.5 break-words text-small text-fg-2">{c.detail}</p>
-                      {c.fix && (
-                        <p className="mt-1 text-small text-fg">
-                          <span className="font-semibold">Fix: </span>
-                          {c.fix}
-                        </p>
-                      )}
-                      {c.sources.length > 0 && (
-                        <p className="mt-1 text-caption text-fg-3">
-                          Source:{' '}
-                          {c.sources.map((k, i) => (
-                            <span key={k}>
-                              {i > 0 && ', '}
-                              <a
-                                href={SOURCES[k].url}
-                                target="_blank"
-                                rel="noopener"
-                                className="underline decoration-border-strong underline-offset-2 hover:text-fg"
-                              >
-                                {SOURCES[k].org}
-                              </a>
-                            </span>
-                          ))}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {readable && (
-            <div className="rounded-xl border border-border bg-surface">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-                <div
-                  role="tablist"
-                  aria-label="What the parser reads"
-                  className="flex flex-wrap gap-1"
-                >
-                  {views
-                    .filter((v) => v.show)
-                    .map((v) => (
-                      <button
-                        key={v.id}
-                        id={`ats-tab-${v.id}`}
-                        role="tab"
-                        type="button"
-                        aria-selected={view === v.id}
-                        aria-controls="ats-panel"
-                        tabIndex={view === v.id ? 0 : -1}
-                        onClick={() => setView(v.id)}
-                        onKeyDown={(e) => {
-                          const ids = views.filter((x) => x.show).map((x) => x.id)
-                          const i = ids.indexOf(v.id)
-                          const next =
-                            e.key === 'ArrowRight'
-                              ? ids[(i + 1) % ids.length]
-                              : e.key === 'ArrowLeft'
-                                ? ids[(i - 1 + ids.length) % ids.length]
-                                : null
-                          if (next) {
-                            e.preventDefault()
-                            setView(next)
-                            document.getElementById(`ats-tab-${next}`)?.focus()
-                          }
-                        }}
-                        className={`min-h-11 rounded-full px-3 text-small font-medium transition-colors duration-fast ${
-                          view === v.id
-                            ? 'bg-signal-tint text-signal-ink'
-                            : 'text-fg-2 hover:bg-muted'
-                        }`}
-                      >
-                        {v.label}
-                      </button>
-                    ))}
-                </div>
-                <button type="button" className={btn2} onClick={copy}>
-                  <span aria-live="polite">{copied ? 'Copied' : 'Copy text'}</span>
-                </button>
-              </div>
-              <div
-                id="ats-panel"
-                role="tabpanel"
-                aria-labelledby={`ats-tab-${view}`}
-                tabIndex={0}
-                className="max-h-[28rem] overflow-auto px-4 py-3"
-              >
-                {view === 'rows' && split ? (
-                  <ol className="space-y-0.5 font-mono text-caption leading-relaxed">
-                    {ex.lines
-                      .filter((l) => l.page === 1)
-                      .map((l, i) => (
-                        <li
-                          key={i}
-                          className={`ats-line flex gap-3 rounded px-1 ${l.side === 'B' ? 'bg-warn-soft' : ''}`}
-                          style={{ animationDelay: `${Math.min(i, 30) * 35}ms` }}
-                        >
-                          <span
-                            className={`w-8 shrink-0 text-right ${l.side === 'R' ? 'text-signal' : 'text-fg-3'}`}
-                          >
-                            <span aria-hidden="true">
-                              {l.side === 'R' ? 'R' : l.side === 'L' ? 'L' : 'L+R'}
-                            </span>
-                            <span className="sr-only">
-                              {l.side === 'R'
-                                ? 'right column:'
-                                : l.side === 'L'
-                                  ? 'left column:'
-                                  : 'both columns:'}
-                            </span>
-                          </span>
-                          <span
-                            className={`whitespace-pre-wrap break-words ${l.side === 'R' ? 'text-signal-ink' : 'text-fg'}`}
-                          >
-                            {l.text}
-                          </span>
-                        </li>
-                      ))}
-                  </ol>
-                ) : (
-                  <pre className="whitespace-pre-wrap break-words font-mono text-caption leading-relaxed text-fg">
-                    {shown.trim() || 'Nothing here.'}
-                  </pre>
-                )}
-              </div>
-              <p className="border-t border-border px-4 py-3 text-caption text-fg-3">
-                {view === 'rows'
-                  ? 'Some parsers read straight across the page. L = left column, R = right column, highlighted = both on one line.'
-                  : view === 'stream'
-                    ? 'The text in the order your file stores it. If this reads like your resume, top to bottom, a parser can follow it.'
-                    : view === 'hf'
-                      ? 'Text in the Word header and footer. Greenhouse lists contact details here as a reason parses fail.'
-                      : 'Text inside text boxes. Many parsers skip it.'}
-              </p>
-            </div>
-          )}
+          </details>
 
           {readable && (
             <div className="grid gap-3 sm:grid-cols-2">

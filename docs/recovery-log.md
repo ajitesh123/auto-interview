@@ -80,3 +80,7 @@ Summary for Rahul:
   the total, lines about 60%), and a failed file check scales the whole score (two columns x0.86, text box
   x0.9, no readable text x0.4) instead of capping it. Tested on 11 made-up variations: scores from 37 to 100
   with no two clusters. Chips (Pass/Check/Fix) are derived from the same credit as the points.
+- 24 Dec, morning (Rahul: today's only job is the ATS score): researched how hiring systems work, then rebuilt
+  the score as three parts (Parsing, Job match, Impact) with partial credit, a job-post box, "Fix these
+  first" ranked by points, the reader's own strongest and weakest lines, breathable cards, advanced detail
+  folded away. 13 regression checks in scripts/test-ats-score.ts. Method: docs/research/2026-12-24-ats-score-method.md.

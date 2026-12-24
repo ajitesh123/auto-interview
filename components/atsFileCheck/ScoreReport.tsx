@@ -1,0 +1,370 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import type { Check } from '@/data/atsFileCheck/checks'
+import type { LineNote, Match, Score } from '@/data/atsFileCheck/score'
+
+const kicker = 'text-caption font-bold uppercase tracking-[0.06em] text-fg-3'
+const card = 'rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6'
+
+const toneOf = (n: number) => (n >= 85 ? 'leaf' : n >= 68 ? 'signal' : 'sun')
+const TEXT = { leaf: 'text-leaf', signal: 'text-signal', sun: 'text-sun-ink' }
+const BG = { leaf: 'bg-leaf', signal: 'bg-signal', sun: 'bg-sun' }
+
+function useCountUp(target: number) {
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setN(target)
+      return
+    }
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 900)
+      setN(Math.round(target * (1 - Math.pow(1 - k, 3))))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target])
+  return n
+}
+
+function Ring({ total }: { total: number }) {
+  const n = useCountUp(total)
+  const R = 52
+  const C = 2 * Math.PI * R
+  return (
+    <div
+      className="relative h-40 w-40 shrink-0"
+      role="img"
+      aria-label={`Score ${total} out of 100`}
+    >
+      <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
+        <circle cx="60" cy="60" r={R} fill="none" strokeWidth="10" className="stroke-muted" />
+        <circle
+          cx="60"
+          cy="60"
+          r={R}
+          fill="none"
+          strokeWidth="10"
+          strokeLinecap="round"
+          stroke="currentColor"
+          className={TEXT[toneOf(total)]}
+          strokeDasharray={C}
+          strokeDashoffset={C * (1 - n / 100)}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-[2.5rem] font-bold tabular-nums leading-none text-fg">{n}</span>
+        <span className="mt-0.5 text-caption text-fg-3">out of 100</span>
+      </div>
+    </div>
+  )
+}
+
+function Bar({ value }: { value: number }) {
+  const [w, setW] = useState(0)
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => setW(value))
+    return () => window.cancelAnimationFrame(id)
+  }, [value])
+  return (
+    <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+      <div
+        className={`h-full rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none ${BG[toneOf(value)]}`}
+        style={{ width: `${w}%` }}
+      />
+    </div>
+  )
+}
+
+const HEADLINE: Record<Score['band'], string> = {
+  Strong: 'Ready to send. Polish the small things below.',
+  'Good, with fixes': 'Close. Two or three fixes will lift it.',
+  'Needs work': 'Fix the items below before you apply.',
+  Weak: 'Rewrite the lines below first; they cost the most.',
+  'Hard to read': 'Software cannot read this file. Fix the file first.',
+}
+
+export default function ScoreReport({
+  score,
+  fileChecks,
+  content,
+  lines,
+  match,
+  jobPost,
+  onJobPost,
+}: {
+  score: Score
+  fileChecks: Check[]
+  content: Check[]
+  lines: { strong: LineNote[]; rewrite: LineNote[] }
+  match: Match | null
+  jobPost: string
+  onJobPost: (s: string) => void
+}) {
+  const [draft, setDraft] = useState(jobPost)
+  const good = [...fileChecks, ...content].filter((c) => c.status === 'pass')
+  const top = score.fixes.slice(0, 3)
+  const tooShort = draft.trim().length > 0 && draft.trim().split(/\s+/).length < 30
+
+  return (
+    <div className="space-y-4">
+      {/* 1. the score */}
+      <div className="rounded-3xl bg-surface p-6 shadow-lift ring-1 ring-border md:p-8">
+        <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-8">
+          <Ring key={score.total} total={score.total} />
+          <div className="min-w-0 text-center sm:text-left">
+            <div className={kicker}>Your resume score</div>
+            <div className="mt-1 text-[clamp(1.5rem,1.2rem+1.2vw,2rem)] font-bold leading-tight tracking-[-0.02em] text-fg">
+              {score.band}
+            </div>
+            <p className="mt-2 text-body text-fg-2">{HEADLINE[score.band]}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. the three parts */}
+      <div className="grid gap-3 md:grid-cols-3">
+        {score.pillars.map((p) => (
+          <div key={p.id} className={card}>
+            <div className={kicker}>{p.label}</div>
+            <div className="mt-1 text-small text-fg-2">{p.question}</div>
+            {p.score === null ? (
+              p.id === 'match' ? (
+                <a
+                  href="#job-post"
+                  className="mt-3 inline-flex min-h-11 items-center rounded-full bg-sun-soft px-4 text-small font-semibold text-fg ring-1 ring-border transition-colors hover:bg-sun"
+                >
+                  Add a job post ↓
+                </a>
+              ) : (
+                <div className="mt-3 text-small text-fg-3">Could not read the text.</div>
+              )
+            ) : (
+              <>
+                <div className="mt-2 flex items-baseline gap-1">
+                  <span className="text-[2rem] font-bold tabular-nums leading-none text-fg">
+                    {p.score}
+                  </span>
+                  <span className="text-caption text-fg-3">/100</span>
+                </div>
+                <Bar value={p.score} />
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* 3. fix these first */}
+      {top.length > 0 && (
+        <div className={card}>
+          <div className={kicker}>Fix these first</div>
+          <ol className="mt-3 space-y-3">
+            {top.map((f, i) => (
+              <li key={f.id + f.pillar} className="flex gap-3">
+                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-fg text-caption font-bold text-white">
+                  {i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span className="text-body font-semibold text-fg">{f.label}</span>
+                    <span className="rounded-full bg-leaf-soft px-2 py-0.5 text-caption font-semibold tabular-nums text-fg">
+                      up to +{f.gain}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-small leading-relaxed text-fg-2">{f.fix}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          {score.fixes.length > 3 && (
+            <details className="group mt-4 border-t border-border pt-3">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-small font-semibold text-fg [&::-webkit-details-marker]:hidden">
+                {score.fixes.length - 3} smaller fix{score.fixes.length - 3 === 1 ? '' : 'es'}
+                <span
+                  aria-hidden="true"
+                  className="text-fg-3 transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <ul className="mt-1 space-y-2 text-small text-fg-2">
+                {score.fixes.slice(3).map((f) => (
+                  <li key={f.id + f.pillar}>
+                    <span className="font-semibold text-fg">{f.label}.</span> {f.fix}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      )}
+
+      {/* 4. their own lines */}
+      {(lines.strong.length > 0 || lines.rewrite.length > 0) && (
+        <div className="grid gap-3 md:grid-cols-2">
+          {lines.strong.length > 0 && (
+            <div className="rounded-3xl bg-leaf-soft p-5 ring-1 ring-border md:p-6">
+              <div className={kicker}>Your strongest lines</div>
+              <ul className="mt-3 space-y-3">
+                {lines.strong.map((l) => (
+                  <li key={l.text} className="text-small leading-relaxed text-fg">
+                    “{l.text}”
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-caption text-fg-2">
+                Each starts with what you did and carries a number. Write the rest like these.
+              </p>
+            </div>
+          )}
+          {lines.rewrite.length > 0 && (
+            <div className="rounded-3xl bg-sun-soft p-5 ring-1 ring-border md:p-6">
+              <div className={kicker}>Lines to rewrite</div>
+              <ul className="mt-3 space-y-3">
+                {lines.rewrite.map((l) => (
+                  <li key={l.text}>
+                    <span className="block text-small leading-relaxed text-fg">“{l.text}”</span>
+                    <span className="mt-1 flex flex-wrap gap-1.5">
+                      {l.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full bg-surface px-2 py-0.5 text-caption font-semibold text-fg-2 ring-1 ring-border"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 5. job post */}
+      <div id="job-post" className={`${card} scroll-mt-32`}>
+        <div className={kicker}>Applying to a specific job?</div>
+        <p className="mt-1 text-small text-fg-2">
+          Recruiters search applicants by the words in the job post. Paste it to see which of those
+          words your resume has.
+        </p>
+        <label htmlFor="ats-jd" className="sr-only">
+          Job post text
+        </label>
+        <textarea
+          id="ats-jd"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          rows={4}
+          placeholder="Paste the job description here"
+          className="mt-3 w-full rounded-2xl border border-border-strong bg-bg p-3 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none"
+        />
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => onJobPost(draft)}
+            disabled={!draft.trim() || tooShort}
+            className="inline-flex min-h-11 items-center rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors hover:bg-signal-strong disabled:opacity-50"
+          >
+            {match ? 'Update match' : 'Check my match'}
+          </button>
+          {jobPost && (
+            <button
+              type="button"
+              onClick={() => {
+                setDraft('')
+                onJobPost('')
+              }}
+              className="min-h-11 text-small font-semibold text-fg-2 underline underline-offset-2"
+            >
+              Remove job post
+            </button>
+          )}
+          {tooShort && <span className="text-caption text-fg-3">Paste the full post.</span>}
+          {jobPost && !match && !tooShort && (
+            <span className="text-caption text-fg-3">
+              We found too few known skills in that post to score a match.
+            </span>
+          )}
+        </div>
+        {match && (
+          <div className="mt-4 grid gap-3 border-t border-border pt-4 md:grid-cols-2">
+            <div>
+              <div className={kicker}>In your resume ({match.matched.length})</div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {match.matched.slice(0, 24).map((k) => (
+                  <span
+                    key={k}
+                    className="rounded-full bg-leaf-soft px-2.5 py-1 text-caption font-semibold text-fg"
+                  >
+                    {k}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className={kicker}>Missing ({match.missing.length})</div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {match.missing.slice(0, 24).map((k) => (
+                  <span
+                    key={k}
+                    className="rounded-full bg-sun-soft px-2.5 py-1 text-caption font-semibold text-fg"
+                  >
+                    {k}
+                  </span>
+                ))}
+              </div>
+              {match.title && !match.titleFound && (
+                <p className="mt-2 text-caption text-fg-2">
+                  The job title “{match.title}” is not in your resume. If it fits a role you held,
+                  use it.
+                </p>
+              )}
+            </div>
+            <p className="text-caption text-fg-3 md:col-span-2">
+              Add a missing word only if it is true for you.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* 6. what is good */}
+      {good.length > 0 && (
+        <details className={`group ${card}`}>
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-body font-semibold text-fg [&::-webkit-details-marker]:hidden">
+            What is already good ({good.length})
+            <span
+              aria-hidden="true"
+              className="text-fg-3 transition-transform group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <ul className="mt-2 grid gap-x-6 gap-y-1.5 text-small text-fg sm:grid-cols-2">
+            {good.map((c) => (
+              <li key={c.id + c.label} className="flex gap-2">
+                <span aria-hidden="true" className="font-bold text-leaf">
+                  ✓
+                </span>
+                {c.label}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <p className="px-1 text-caption leading-relaxed text-fg-3">
+        How this is scored: fixed rules in your browser, no AI model, nothing uploaded. Parsing is{' '}
+        {score.weights.parse}% of the score, Impact {score.weights.impact}%
+        {score.weights.match ? `, Job match ${score.weights.match}%` : ''}. Hiring systems do not
+        give candidates a score; this one measures the things that decide whether a recruiter finds
+        and reads your resume.
+      </p>
+    </div>
+  )
+}
