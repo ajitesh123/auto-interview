@@ -5,6 +5,8 @@ import { KIT_PATHS } from '@/data/roleKits'
 import { ArrowRightIcon, CheckIcon } from '@/components/roleHub/icons'
 import { CopyButton, KeywordChecker } from './KitClient'
 import CampusResumePreview from './CampusResumePreview'
+import StartInBuilderButton from './StartInBuilderButton'
+import { sampleToResumeData } from '@/lib/cvPrefill'
 import { Card, KitShell, Section, SITE, kitSchemas } from './KitLayout'
 import { PromptKit } from '@/components/ai/AiPrompt'
 import { resumePrompt, coverLetterPrompt, lorPrompt } from '@/data/aiPrompts'
@@ -282,6 +284,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
           gender and date of birth on purpose: recruiters do not need them.
         </p>
         <CampusResumePreview slug={hub.slug} sample={kit.sample} />
+        <StartInBuilderButton data={sampleToResumeData(kit.sample)} roleName={hub.shortName} note />
         <Link
           href="/free-resume-builder"
           className="inline-flex h-10 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline"
