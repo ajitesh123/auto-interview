@@ -437,3 +437,45 @@ export function lineFeedback(ex: Extracted): { strong: LineNote[]; rewrite: Line
   rewrite.sort((a, b) => b.tags.length - a.tags.length)
   return { strong: strong.slice(0, 3), rewrite: rewrite.slice(0, 5) }
 }
+
+/**
+ * Coaching for ONE line while it is being typed (the resume builder). Same rules as the checker,
+ * so a resume built here scores well there. Returns nothing until there is enough to judge.
+ */
+export type BulletCoach = {
+  /** 0 to 3: an action word first, a number, a length a person can skim */
+  strength: 0 | 1 | 2 | 3
+  good: string[]
+  fix: string[]
+}
+export function coachBullet(raw: string): BulletCoach | null {
+  const line = raw.replace(/\*\*/g, '').trim()
+  const w = words(line)
+  if (w.length < 4) return null
+  const first = w[0].toLowerCase().replace(/[^a-z]/g, '')
+  const weak = WEAK.test(line)
+  const action = !weak && startsWithAction(first)
+  const hasNum = /\d/.test(line.replace(YEAR, ''))
+  YEAR.lastIndex = 0
+  const okLength = w.length >= 8 && w.length <= 38
+  const good: string[] = []
+  const fix: string[] = []
+  if (action) good.push('Starts with an action')
+  else
+    fix.push(
+      weak
+        ? 'Swap the opener for what you did: "Built", "Led", "Cut"'
+        : 'Start with what you did: "Built", "Led", "Cut"'
+    )
+  if (hasNum) good.push('Has a number')
+  else fix.push('Add a number: how many, how much, how fast')
+  if (w.length > 38) fix.push('Too long: split it or cut the setup')
+  else if (w.length < 8) fix.push('Add the result: what changed because of it')
+  if (FILLER.test(line)) fix.push('Drop the filler words')
+  FILLER.lastIndex = 0
+  if (/\b(I|my)\b/.test(line)) fix.push('Drop "I" and "my"')
+  const typos = findMisspellings(line)
+  if (typos.length) fix.push(`Spelling: ${typos.map((t) => `${t.wrong} → ${t.right}`).join(', ')}`)
+  const strength = ((action ? 1 : 0) + (hasNum ? 1 : 0) + (okLength ? 1 : 0)) as 0 | 1 | 2 | 3
+  return { strength, good, fix }
+}

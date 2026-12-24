@@ -144,3 +144,5 @@ Summary for Rahul:
   role guides (/product-manager, /management-consultant, /business-analyst, /data-analyst): 8 cases, 4 decisions
   each, score, the 30-second close. Our own worked examples; all numbers are labelled practice assumptions and
   every sum was checked by script. data/caseGames, components/caseGame.
+- 25 Dec, 01:15: resume builder (/build-resume/content, reached from /free-resume-builder): live line coach under
+  every bullet (action word first, a number, length, filler, "I/my", spelling), using the ATS checker's own rules.
