@@ -16,6 +16,19 @@ const VERDICT = {
   0: { label: 'Common mistake', box: 'bg-[#FDECEC] ring-[#E5A3A3]', tag: 'text-[#B42318]' },
 } as const
 
+/**
+ * The data lists the strong move first. On screen the order is fixed per round (same on the server
+ * and in the browser, so no hydration mismatch) but varies, so the first option is not always right.
+ */
+function order(id: string, round: number, n: number): number[] {
+  let h = round * 7 + 3
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 9973
+  const idx = Array.from({ length: n }, (_, k) => k)
+  const shift = h % n
+  const rotated = idx.map((_, k) => idx[(k + shift) % n])
+  return h % 2 ? rotated.reverse() : rotated
+}
+
 function grade(score: number, max: number) {
   const r = score / max
   if (r >= 0.88)
@@ -142,7 +155,8 @@ function OneCase({ game, roleName }: { game: CaseGame; roleName: string }) {
             )}
             <p className="mt-4 text-h4 font-bold leading-snug text-fg">{r.q}</p>
             <div className="mt-3 grid gap-2.5">
-              {r.options.map((o, j) => {
+              {order(game.id, i, r.options.length).map((j) => {
+                const o = r.options[j]
                 const shown = pick !== null
                 const v = VERDICT[o.pts]
                 return (
