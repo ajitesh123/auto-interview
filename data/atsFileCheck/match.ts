@@ -8,7 +8,15 @@ export function matchOf(jobPost: string, resumeText: string): Match | null {
   return {
     coverage: a.coverage,
     matched: a.matched.map((k) => k.name),
-    missing: a.missing.filter((k) => k.priority !== 'nice').map((k) => k.name),
+    // must-haves first (analyse() already sorts by priority), then repeated terms from the post that
+    // are not in our skills dictionary and not in the resume
+    missing: [
+      ...a.missing.map((k) => k.name),
+      ...a.otherTerms
+        .filter((t) => !t.inResume && t.count >= 2)
+        .slice(0, 6)
+        .map((t) => t.term),
+    ],
     title: a.title.found,
     titleFound: a.title.inResume,
     keywords: a.keywords.length,
