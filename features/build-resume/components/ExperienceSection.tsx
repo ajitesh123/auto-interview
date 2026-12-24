@@ -180,7 +180,7 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                   value={entry.company}
                   onChange={(e) => handleEntryChange(entry.id, 'company', e.target.value)}
                   className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                  placeholder="e.g., Stripe, Google, Scale AI"
+                  placeholder="e.g., Infosys, Flipkart, a startup"
                 />
               </div>
 
@@ -198,7 +198,7 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                   value={entry.location}
                   onChange={(e) => handleEntryChange(entry.id, 'location', e.target.value)}
                   className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                  placeholder="e.g., San Francisco, CA (or Remote)"
+                  placeholder="e.g., Bengaluru (or Remote)"
                 />
               </div>
 

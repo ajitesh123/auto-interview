@@ -325,7 +325,7 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
                 <BulletPointsInput
                   bullets={entry.bullets}
                   onChange={(bullets) => handleEntryChange(entry.id, 'bullets', bullets)}
-                  placeholder="e.g., Organized annual hackathon for 400+ participants and raised $25k in sponsorships..."
+                  placeholder="e.g., Organized annual hackathon for 400+ participants and raised ₹5 lakh in sponsorships..."
                   maxBullets={15}
                 />
               </div>

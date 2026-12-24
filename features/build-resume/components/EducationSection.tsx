@@ -176,7 +176,7 @@ const EducationSection = ({ data, onChange }: EducationSectionProps) => {
                   value={entry.university}
                   onChange={(e) => handleEntryChange(entry.id, 'university', e.target.value)}
                   className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                  placeholder="e.g., Stanford University"
+                  placeholder="e.g., Delhi University"
                 />
               </div>
 
@@ -194,7 +194,7 @@ const EducationSection = ({ data, onChange }: EducationSectionProps) => {
                   value={entry.location}
                   onChange={(e) => handleEntryChange(entry.id, 'location', e.target.value)}
                   className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-                  placeholder="e.g., Stanford, CA"
+                  placeholder="e.g., New Delhi"
                 />
               </div>
 

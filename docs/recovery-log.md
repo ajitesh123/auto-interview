@@ -151,3 +151,8 @@ Summary for Rahul:
   FAQ kept. Not re-checked on Google first (site-wide demotion; nothing ranks to protect).
 - 25 Dec, 02:05: resume builder download step shows a writing score out of 100 (ATS checker rules) with the top
   three fixes before the Word file; "Go back and fix" now restores what was typed (it used to open an empty form).
+- 25 Dec, 02:40 (tested the builder end to end as a user; three blockers found and fixed): "Finish & Download" was
+  disabled until "Save Draft" was clicked, with only a hover hint (dead button on phones): now always active and
+  saves by itself; LinkedIn was required: now optional; errors appeared off-screen: now scrolled into view, and
+  the last step sends the person to the first incomplete section. The owl covered the Next button: moved up.
+  Placeholders changed from US examples to Indian ones. (Correction to the earlier line: the library has 35 links.)

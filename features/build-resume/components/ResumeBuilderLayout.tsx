@@ -235,16 +235,11 @@ const ResumeBuilderLayout = ({
             ) : (
               <button
                 onClick={onNext}
-                disabled={!isResumeSaved}
+                disabled={isSaving}
                 type="button"
-                className={`flex items-center rounded-[6px] px-5 py-2 text-sm font-medium text-white transition-colors ${
-                  isResumeSaved
-                    ? 'bg-[#171717] hover:bg-[#333333]'
-                    : 'cursor-not-allowed bg-[#999999]'
-                }`}
-                title={!isResumeSaved ? 'Please click "Save Draft" to proceed' : ''}
+                className="flex items-center rounded-[6px] bg-[#171717] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#333333] disabled:cursor-wait disabled:opacity-60"
               >
-                Finish &amp; Download &rarr;
+                {isSaving ? 'Saving…' : <>Finish &amp; Download &rarr;</>}
               </button>
             )}
           </div>

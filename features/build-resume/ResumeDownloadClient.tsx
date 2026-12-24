@@ -93,7 +93,8 @@ const ResumeDownloadClient = () => {
                 </p>
                 <p className="mt-1 text-sm text-[#666666]">
                   Writing score out of 100, by the same rules as our ATS checker. {built.good} of{' '}
-                  {built.total} checks pass. Rules only, nothing is uploaded.
+                  {built.total} checks pass. The score is worked out in your browser by fixed rules,
+                  with no AI.
                 </p>
               </div>
             </div>

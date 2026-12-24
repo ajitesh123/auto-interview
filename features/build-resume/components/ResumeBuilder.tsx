@@ -136,13 +136,12 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
   // Validation functions
   const validateContactSection = (): string[] => {
     const errors: string[] = []
-    const { name, email, phone, location, linkedin } = resumeData.contact
+    const { name, email, phone, location } = resumeData.contact
 
     if (!name.trim()) errors.push('Full Name is required')
     if (!email.trim()) errors.push('Email Address is required')
     if (!phone.trim()) errors.push('Phone Number is required')
     if (!location.trim()) errors.push('Location is required')
-    if (!linkedin.trim()) errors.push('LinkedIn Profile is required')
 
     return errors
   }
@@ -235,6 +234,8 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
 
     if (errors.length > 0) {
       setValidationErrors(errors)
+      // the message sits at the top of the form; bring it into view
+      if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
       return // Don't proceed if there are validation errors
     }
 
@@ -244,6 +245,16 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
     if (currentSection < 6) {
       setCurrentSection(currentSection + 1)
     } else {
+      // Last step: check the two required sections again (people jump between steps with the tabs)
+      // and take them to the first one that is incomplete, instead of a button that does nothing.
+      const contactErrors = validateContactSection()
+      const educationErrors = contactErrors.length ? [] : validateEducationSection()
+      if (contactErrors.length || educationErrors.length) {
+        setCurrentSection(contactErrors.length ? 0 : 1)
+        setValidationErrors(contactErrors.length ? contactErrors : educationErrors)
+        if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
       // Handle completion - automatically save and navigate to template selection
       const resumeId = await saveResume()
       if (resumeId) {

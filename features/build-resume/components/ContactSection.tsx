@@ -54,7 +54,7 @@ const ContactSection = ({ data, onChange }: ContactSectionProps) => {
             value={contactData.name}
             onChange={(e) => handleInputChange('name', e.target.value)}
             className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-            placeholder="e.g., Alex Morgan"
+            placeholder="e.g., Asha Verma"
           />
         </div>
 
@@ -69,7 +69,7 @@ const ContactSection = ({ data, onChange }: ContactSectionProps) => {
             value={contactData.email}
             onChange={(e) => handleInputChange('email', e.target.value)}
             className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-            placeholder="alex.morgan@example.com"
+            placeholder="asha.verma@example.com"
           />
         </div>
 
@@ -84,7 +84,7 @@ const ContactSection = ({ data, onChange }: ContactSectionProps) => {
             value={contactData.phone}
             onChange={(e) => handleInputChange('phone', e.target.value)}
             className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-            placeholder="+1 (555) 123-4567"
+            placeholder="+91 98765 43210"
           />
         </div>
 
@@ -99,14 +99,14 @@ const ContactSection = ({ data, onChange }: ContactSectionProps) => {
             value={contactData.location}
             onChange={(e) => handleInputChange('location', e.target.value)}
             className="w-full rounded-[6px] border border-[#ebebeb] bg-white px-3.5 py-2 text-sm text-[#171717] placeholder:text-[#999999] focus:border-[#171717] focus:outline-none focus:ring-1 focus:ring-[#171717]"
-            placeholder="San Francisco, CA"
+            placeholder="Bengaluru, India"
           />
         </div>
 
         {/* LinkedIn */}
         <div className="space-y-1.5">
           <label htmlFor="linkedin" className="block text-xs font-medium text-[#171717]">
-            LinkedIn URL *
+            LinkedIn URL (optional)
           </label>
           <input
             type="url"

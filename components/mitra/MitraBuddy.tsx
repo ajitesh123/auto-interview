@@ -114,11 +114,13 @@ export default function MitraBuddy() {
   if (path === '/' || HIDE_ON.some((p) => path.startsWith(p))) return null
   const isBlog = path.startsWith('/blog/')
   // Blog posts have the floating nav pill in the corner: sit above it
-  const bottom = isBlog
-    ? 'bottom-24'
-    : STICKY_BAR.some((p) => path.startsWith(p))
-      ? 'bottom-20 lg:bottom-5'
-      : 'bottom-3 sm:bottom-5'
+  // The resume builder keeps Previous / Next in a bar across the bottom at every width
+  const bottom =
+    isBlog || path.startsWith('/build-resume')
+      ? 'bottom-24'
+      : STICKY_BAR.some((p) => path.startsWith(p))
+        ? 'bottom-20 lg:bottom-5'
+        : 'bottom-3 sm:bottom-5'
 
   return (
     <div
