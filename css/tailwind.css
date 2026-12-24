@@ -1546,3 +1546,10 @@ html.lcm h2[data-lcm]:not(.lcm-in) {
     animation: none;
   }
 }
+
+/* The hidden attribute must always win. A display utility (block, flex, grid) on the same element
+   otherwise shows content that is meant to stay hidden until asked for (25 Dec 2026: the case game
+   showed every answer's reason before the reader picked). */
+[hidden]:not([hidden='until-found']) {
+  display: none !important;
+}

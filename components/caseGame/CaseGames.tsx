@@ -173,7 +173,10 @@ function OneCase({ game, roleName }: { game: CaseGame; roleName: string }) {
                     }`}
                   >
                     <span className="font-semibold text-fg">{o.text}</span>
-                    <span hidden={!shown} className="mt-1.5 block text-small text-fg-2">
+                    <span
+                      hidden={!shown}
+                      className={`mt-1.5 text-small text-fg-2 ${shown ? 'block' : ''}`}
+                    >
                       <span className={`font-semibold ${v.tag}`}>
                         {pick === j ? 'Your pick. ' : ''}
                         {v.label}.
