@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { contentChecks, lineFeedback, scoreOf } from '@/data/atsFileCheck/score'
+import { contentChecks, lineFeedback, looksLikeResume, scoreOf } from '@/data/atsFileCheck/score'
 import { matchOf } from '@/data/atsFileCheck/match'
 import ScoreReport from './ScoreReport'
 import {
@@ -487,15 +487,25 @@ export default function AtsFileChecker() {
             </div>
           </div>
 
-          <ScoreReport
-            score={score}
-            fileChecks={checks.filter((c) => c.status !== 'na')}
-            content={content}
-            lines={lines}
-            match={match}
-            jobPost={jobPost}
-            onJobPost={setJobPost}
-          />
+          {!looksLikeResume(checks) ? (
+            <div className="rounded-3xl bg-sun-soft p-6 text-center shadow-lift ring-1 ring-border sm:p-8">
+              <p className="text-h3 font-semibold text-fg">This does not look like a resume</p>
+              <p className="mx-auto mt-2 max-w-md text-body text-fg-2">
+                We found no email or phone number and no Experience, Education or Skills headings,
+                so a score would mean nothing. Upload your resume or CV instead.
+              </p>
+            </div>
+          ) : (
+            <ScoreReport
+              score={score}
+              fileChecks={checks.filter((c) => c.status !== 'na')}
+              content={content}
+              lines={lines}
+              match={match}
+              jobPost={jobPost}
+              onJobPost={setJobPost}
+            />
+          )}
 
           <details className="group rounded-3xl bg-surface ring-1 ring-border">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-body font-semibold text-fg md:px-6 [&::-webkit-details-marker]:hidden">

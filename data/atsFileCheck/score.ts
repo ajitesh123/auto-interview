@@ -21,10 +21,13 @@ const PRESENT = new Set(
   )
 )
 const NOT_VERB = new Set(
-  `based related skilled experienced interested needed dedicated motivated`.split(' ')
+  `based related skilled experienced interested needed dedicated motivated looking seeking willing hardworking outstanding`.split(
+    ' '
+  )
 )
 export const startsWithAction = (w: string) =>
-  !NOT_VERB.has(w) && (/[a-z]{2,}ed$/.test(w) || IRREGULAR.has(w) || PRESENT.has(w))
+  !NOT_VERB.has(w) &&
+  (/[a-z]{2,}ed$/.test(w) || /[a-z]{4,}ing$/.test(w) || IRREGULAR.has(w) || PRESENT.has(w))
 const WEAK =
   /^(responsible for|worked on|helped|assisted|involved in|duties included|tasked with|participated in)\b/i
 const FILLER =
@@ -35,12 +38,42 @@ const LINK = /(linkedin\.com\/in\/|github\.com\/|behance\.net\/|portfolio|https?
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean)
 const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0)
 
-/** Lines long enough to be an experience or project line, with any bullet mark removed. */
+/**
+ * Remove the bullet mark, and the short label some layouts print to the left of a bullet
+ * ("GenAI Adoption  - Secured 2 RFP wins"): a parser reads label and bullet as one line, but the
+ * sentence a person reads starts after the dash.
+ */
+export function stripLabel(line: string): string {
+  const l = line.replace(/^[\s•·▪◦\-–*●○■]+/, '').trim()
+  const m = l.match(/^(.{1,40}?)\s+[-–•·▪●]\s+(\S.*)$/)
+  if (m && words(m[1]).length <= 4 && !/\d/.test(m[1]) && words(m[2]).length >= 5) {
+    const first = words(m[2])[0]
+      .toLowerCase()
+      .replace(/[^a-z]/g, '')
+    if (startsWithAction(first) || WEAK.test(m[2])) return m[2].trim()
+  }
+  return l
+}
+
+const MONTH = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?[\s’'-]*\d{2,4}\b/i
+const firstWord = (l: string) => (words(l)[0] ?? '').toLowerCase().replace(/[^a-z]/g, '')
+
+/**
+ * The lines we judge: sentences a person wrote about their work. Left out, because judging them
+ * marks good resumes down: contact lines, "A | B | C" headlines, the second half of a wrapped
+ * sentence (starts in lower case), and job-title or degree lines (a date, no action word first).
+ */
 export function bodyLines(ex: Extracted): string[] {
   const src = ex.lines.length ? ex.lines.map((l) => l.text) : ex.streamText.split('\n')
-  return src
-    .map((l) => l.replace(/^[\s•·▪◦\-–*●○■]+/, '').trim())
-    .filter((l) => words(l).length >= 7 && !/@/.test(l))
+  return src.map(stripLabel).filter((l) => {
+    if (words(l).length < 7 || /@/.test(l)) return false
+    if ((l.match(/\|/g) ?? []).length >= 2) return false
+    if (/^[a-z]/.test(l)) return false
+    const titleLine =
+      (MONTH.test(l) || YEAR.test(l)) && !startsWithAction(firstWord(l)) && !WEAK.test(l)
+    YEAR.lastIndex = 0
+    return !titleLine
+  })
 }
 
 export function contentChecks(ex: Extracted): Check[] {
@@ -258,8 +291,19 @@ const bandOf = (total: number, readable: boolean): Band =>
  *   parse  = can software read the file and find your details       (file checks)
  *   match  = does it contain the terms in the job post you pasted   (only when a job post is given)
  *   impact = are the lines concrete enough for a 10-second skim     (content checks)
- * Without a job post: parse 50, impact 50. With one: parse 35, match 35, impact 30.
+ * Without a job post: parse 40, impact 60 (24 Dec: at 50/50 a resume of pure duties still scored 65,
+ * because a clean file alone earned half the marks; five other checkers were compared that day). With one: parse 35, match 35, impact 30.
  */
+/**
+ * A brochure or a report is not a resume, and scoring it as one misleads. No email or phone and
+ * fewer than two of Experience / Education / Skills means this is very likely another document.
+ */
+export function looksLikeResume(fileChecks: Check[]): boolean {
+  const st = (id: string) => fileChecks.find((c) => c.id === id)?.status
+  if (st('text') === 'fail') return true // unreadable: we cannot tell, the Parsing message covers it
+  return !(st('contact') === 'fail' && st('headings') === 'fail')
+}
+
 export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | null): Score {
   const f = tally(fileChecks)
   const k = tally(content)
@@ -275,13 +319,13 @@ export function scoreOf(fileChecks: Check[], content: Check[], match?: Match | n
     : null
   const weights = hasMatch
     ? { parse: 35, match: 35, impact: 30 }
-    : { parse: 50, match: 0, impact: 50 }
+    : { parse: 40, match: 0, impact: 60 }
   // A file a parser trips on also hurts what it extracts from your lines and for search, so part of
   // the same factor (its square root) applies to the whole score, not only to Parsing.
   const total = Math.round(
     ((parse * weights.parse + (impact ?? 0) * weights.impact + (matchScore ?? 0) * weights.match) /
       100) *
-      Math.sqrt(damp)
+      Math.pow(damp, 0.6)
   )
 
   // What to fix first: points the resume would gain on the total if each check were perfect.

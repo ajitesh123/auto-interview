@@ -84,3 +84,6 @@ Summary for Rahul:
   the score as three parts (Parsing, Job match, Impact) with partial credit, a job-post box, "Fix these
   first" ranked by points, the reader's own strongest and weakest lines, breathable cards, advanced detail
   folded away. 13 regression checks in scripts/test-ats-score.ts. Method: docs/research/2026-12-24-ats-score-method.md.
+- 24 Dec, 11:15 (ATS score, round 2): tested with Rahul's three real CVs and a brochure, and compared with five
+  other checkers on two fictional test resumes (table in docs/research/2026-12-24-ats-score-method.md).
+  Fixed: side-label layouts, title/degree/wrapped lines no longer judged, non-resume gate, weights 40/60.
