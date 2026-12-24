@@ -3,6 +3,7 @@
  * These are properties the score must always keep, so a rule change cannot quietly hurt candidates:
  * stronger lines never score lower, a file problem never raises the score, scores do not cluster.
  */
+import { scoreBuiltResume } from '../data/atsFileCheck/builderScore'
 import { contentChecks, lineFeedback, scoreOf } from '../data/atsFileCheck/score'
 import { fileCheckLine, fixesChecklist, matchOf, matchRole } from '../data/atsFileCheck/match'
 import { COMMON_ROLE_IDS, ROLES, rolePickerGroups } from '../data/atsFileCheck/roles'
@@ -474,7 +475,6 @@ ok(
 
 // resume builder score: must never throw (a crash here broke the download page on 25 Dec)
 {
-  const { scoreBuiltResume } = await import('../data/atsFileCheck/builderScore')
   const noLink = {
     contact: {
       name: 'A B',
