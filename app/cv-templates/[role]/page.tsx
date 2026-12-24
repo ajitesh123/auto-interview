@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import { CV_ROLES } from '@/data/cvRolesData'
 import { ROLE_KITS } from '@/data/roleKits'
@@ -11,6 +10,10 @@ import { ROLE_HUBS } from '@/data/roleHubs'
 import { CV_DEEP } from '@/data/cvDeep'
 import LevelPicker from '@/components/cvDeep/LevelPicker'
 import CampusResumePreview from '@/components/roleKits/CampusResumePreview'
+import StartInBuilderButton from '@/components/roleKits/StartInBuilderButton'
+import CAMPUS from '@/data/roleKits/campusResumes.json'
+import { cvRoleToResumeData, sampleToResumeData } from '@/lib/cvPrefill'
+import type { CampusExtras } from '@/lib/cvPrefill'
 import LessonCards from '@/components/blog/LessonCards'
 import QuickCheck from '@/components/blog/QuickCheck'
 import { Figure, BarList } from '@/components/viz'
@@ -75,11 +78,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const pl = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
-const kicker = 'text-small font-semibold'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 const btnSecondary =
-  'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted'
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-sun-soft'
 
 function Section({
   id,
@@ -97,8 +100,8 @@ function Section({
   return (
     <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-24 py-10 md:py-14">
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold text-fg">
+        <div className={`${kicker} text-signal`}>{meta}</div>
+        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
           {title}
         </h2>
         {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
@@ -202,6 +205,13 @@ export default async function RoleCVPage({ params }: PageProps) {
   const short = r.replace(/\s*\(.*\)$/, '')
   const updated = deep?.updated ?? UPDATED
   const faqs = deep ? deep.faqs : roleData.faqs
+  // The sample on this page in the resume builder's shape (lib/cvPrefill.ts)
+  const prefill = deep
+    ? sampleToResumeData(
+        deep.sample,
+        (CAMPUS as unknown as Record<string, CampusExtras>)[roleData.slug]
+      )
+    : cvRoleToResumeData(roleData)
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -278,11 +288,13 @@ export default async function RoleCVPage({ params }: PageProps) {
               }
             >
               <header className="max-w-3xl">
-                <div className={`${kicker} text-signal-strong`}>
+                <div className={`${kicker} text-signal`}>
                   {roleData.category} · Free Word template · No sign-up · Updated {updated}
                 </div>
-                <h1 className="mt-3 text-display font-bold text-fg">{roleData.heroTitle}</h1>
-                <p className="mt-5 max-w-[60ch] text-body-lg text-fg-2">
+                <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
+                  {roleData.heroTitle}
+                </h1>
+                <p className="mt-4 max-w-[60ch] text-body-lg text-fg-2">
                   {deep ? (
                     <>
                       {deep.answer.slice(0, deep.answer.indexOf('. ') + 1)}
@@ -294,13 +306,10 @@ export default async function RoleCVPage({ params }: PageProps) {
                     roleData.heroDescription
                   )}
                 </p>
-                <div className="mt-8 flex flex-wrap items-start gap-3">
+                <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+                  <StartInBuilderButton data={prefill} roleName={short} note />
                   {deep ? (
-                    <a
-                      href={deep.docx}
-                      download
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-transform duration-fast hover:-translate-y-0.5"
-                    >
+                    <a href={deep.docx} download className={btnSecondary}>
                       <DownloadIcon />
                       Download the Word CV
                     </a>
@@ -310,7 +319,6 @@ export default async function RoleCVPage({ params }: PageProps) {
                       Get the template
                     </a>
                   )}
-                  <MockInterviewButton caption={false} label="Free mock interview" />
                 </div>
                 <p className="mt-4 text-small text-fg-3">
                   {deep
@@ -322,7 +330,7 @@ export default async function RoleCVPage({ params }: PageProps) {
             </div>
 
             {kit && (
-              <div className="mt-10 flex flex-col gap-4 rounded-3xl bg-signal-tint p-5 text-small ring-1 ring-inset ring-signal/15 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-8 flex flex-col gap-4 rounded-3xl bg-sun-soft p-5 text-small sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <span>
                   <span className="block font-semibold text-fg">
                     Applying in India? Use the one-page table CV.
@@ -335,7 +343,7 @@ export default async function RoleCVPage({ params }: PageProps) {
                 </span>
                 <Link
                   href={`/${roleData.slug}/resume`}
-                  className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-surface px-5 font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-surface px-5 py-2 font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-surface/70"
                 >
                   Open the {kit.roleName} CV guide →
                 </Link>
@@ -347,7 +355,7 @@ export default async function RoleCVPage({ params }: PageProps) {
             <>
               {/* ---------- First skim ---------- */}
               <section aria-labelledby="skim-t" className="scroll-mt-24 py-6 md:py-10">
-                <h2 id="skim-t" className="text-h2 font-bold text-fg">
+                <h2 id="skim-t" className="text-h2 font-bold tracking-[-0.02em] text-fg">
                   What the recruiter checks first on your {short} resume
                 </h2>
                 <LessonCards numbered cards={deep.firstSkim} />
@@ -485,12 +493,9 @@ export default async function RoleCVPage({ params }: PageProps) {
               intro="The one-page table CV used by Indian campuses and many recruiters: education with marks, experience with a label on each line, activities and positions of responsibility. Every name, company and number in it is made up; replace each line with your own."
             >
               <CampusResumePreview slug={roleData.slug} sample={deep.sample} />
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a
-                  href={deep.docx}
-                  download
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-transform duration-fast hover:-translate-y-0.5"
-                >
+              <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+                <StartInBuilderButton data={prefill} roleName={short} />
+                <a href={deep.docx} download className={btnSecondary}>
                   <DownloadIcon />
                   Download this Word CV
                 </a>
@@ -545,10 +550,10 @@ export default async function RoleCVPage({ params }: PageProps) {
                   className="flex flex-col justify-between rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6"
                 >
                   <div>
-                    <span className="inline-flex h-6 items-center rounded-full bg-muted px-2.5 text-caption font-medium text-fg-2">
+                    <span className="inline-flex h-6 items-center rounded-full bg-sun-soft px-2.5 text-caption font-medium text-fg-2">
                       {c.tag}
                     </span>
-                    <h3 className="mt-3 text-h4 font-semibold text-fg">{c.title}</h3>
+                    <h3 className="mt-3 text-h4 font-bold text-fg">{c.title}</h3>
                     <p className="mt-2 text-small text-fg-2">{c.body}</p>
                   </div>
                   <a
@@ -588,7 +593,7 @@ export default async function RoleCVPage({ params }: PageProps) {
                   {roleData.atsKeywords.map((kw) => (
                     <li
                       key={kw}
-                      className="max-w-full break-words rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-caption text-fg"
+                      className="max-w-full break-words rounded-full bg-surface px-3 py-1.5 text-caption font-medium text-fg ring-1 ring-border"
                     >
                       {kw}
                     </li>
@@ -619,13 +624,24 @@ export default async function RoleCVPage({ params }: PageProps) {
                         {String(idx + 1).padStart(2, '0')} · {item.heading}
                       </div>
                       <p className="mt-3 text-body text-fg">{item.bullet}</p>
-                      <p className="mt-3 rounded-lg bg-signal-tint px-3 py-2 text-small text-fg-2">
+                      <p className="mt-3 rounded-2xl bg-sun-soft px-4 py-3 text-small text-fg-2">
                         <span className="font-semibold text-fg">Result line: </span>
                         {item.metric}
                       </p>
                     </li>
                   ))}
                 </ol>
+                <div className="mt-6 rounded-3xl bg-leaf-soft p-5 sm:p-8">
+                  <p className="text-h4 font-bold text-fg">
+                    Put these bullets and skills into a CV you can edit
+                  </p>
+                  <p className="mb-4 mt-1 max-w-prose text-small text-fg-2">
+                    The builder opens with the {roleData.sampleBullets.length} sample bullets and
+                    the skills list below already in place. The numbers are made up, so change each
+                    line to your own before you download.
+                  </p>
+                  <StartInBuilderButton data={prefill} roleName={short} />
+                </div>
               </Section>
             </>
           )}
@@ -643,7 +659,7 @@ export default async function RoleCVPage({ params }: PageProps) {
                     key={matrix.category}
                     className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
                   >
-                    <h3 className="text-small font-semibold text-fg">{matrix.category}</h3>
+                    <h3 className="text-h4 font-bold text-fg">{matrix.category}</h3>
                     <ul className="mt-3 flex flex-wrap gap-1.5">
                       {matrix.skills.map((skill) => (
                         <li
@@ -734,7 +750,7 @@ export default async function RoleCVPage({ params }: PageProps) {
                     className="group relative rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border transition-transform duration-base hover:-translate-y-1 md:p-6"
                   >
                     <div className={`${kicker} text-fg-3`}>{c.k}</div>
-                    <h3 className="mt-2 text-h4 font-semibold text-fg">
+                    <h3 className="mt-2 text-h4 font-bold text-fg">
                       {c.t}{' '}
                       <span
                         aria-hidden="true"
@@ -757,10 +773,10 @@ export default async function RoleCVPage({ params }: PageProps) {
                 <details
                   key={faq.q}
                   open={i === 0}
-                  className="group rounded-2xl bg-surface ring-1 ring-border open:shadow-lift"
+                  className="group rounded-3xl bg-surface p-5 ring-1 ring-border"
                 >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-fg">
-                    <h3 className="text-body font-medium">{faq.q}</h3>
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-fg [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-body font-semibold">{faq.q}</h3>
                     <span
                       aria-hidden="true"
                       className="shrink-0 text-fg-3 transition-transform duration-base group-open:rotate-180"
@@ -768,7 +784,7 @@ export default async function RoleCVPage({ params }: PageProps) {
                       ▾
                     </span>
                   </summary>
-                  <p className="max-w-prose px-5 pb-5 text-body text-fg-2">{faq.a}</p>
+                  <p className="mt-2 max-w-prose text-body text-fg-2">{faq.a}</p>
                 </details>
               ))}
             </div>
@@ -786,9 +802,9 @@ export default async function RoleCVPage({ params }: PageProps) {
                   <li key={x.slug}>
                     <Link
                       href={`/cv-templates/${x.slug}`}
-                      className="flex h-full flex-col rounded-2xl bg-surface p-4 ring-1 ring-border transition-transform duration-fast hover:-translate-y-0.5"
+                      className="flex h-full min-h-11 flex-col rounded-3xl bg-surface p-4 ring-1 ring-border transition-transform duration-fast hover:-translate-y-0.5"
                     >
-                      <span className="text-small font-medium text-fg">{x.roleName}</span>
+                      <span className="text-small font-semibold text-fg">{x.roleName}</span>
                       <span className="mt-1 text-caption text-fg-3">{x.category}</span>
                     </Link>
                   </li>

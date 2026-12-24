@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
-import CVTemplatesPage, { CV_FAQ } from '@/components/CVTemplatesPage'
+import { CV_FAQ } from '@/components/CVTemplatesPage'
+import CvTemplatesIndex from '@/components/roleKits/CvTemplatesIndex'
 import DomainLayout from '@/components/domain/DomainLayout'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import { ROLE_KITS } from '@/data/roleKits'
@@ -93,7 +94,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <CVTemplatesPage />
+      <CvTemplatesIndex />
     </DomainLayout>
   )
 }

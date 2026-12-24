@@ -16,9 +16,9 @@ interface CampusData {
 }
 
 const clean = (s: string) => s.replace(/\s*\((sample|fictional)\)/gi, '').trim()
-const bar = 'bg-[#BFBFBF]'
-const light = 'bg-[#E7E6E6]'
-const td = 'border border-black px-2 py-1 align-middle'
+const bar = 'bg-fg/20'
+const light = 'bg-fg/[0.07]'
+const td = 'border border-fg/70 px-2 py-1 align-middle'
 
 export default function CampusResumePreview({
   slug,
@@ -73,14 +73,14 @@ export default function CampusResumePreview({
         // Scrollable region must be keyboard-focusable (WCAG 2.1.1)
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl border border-border bg-white p-4 shadow-e2 md:p-8"
+        className="overflow-x-auto rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal md:p-8"
       >
-        <div className="min-w-[640px] font-serif text-[13px] leading-snug text-black">
-          <p className="text-[11px] italic text-[#7F7F7F]">
+        <div className="min-w-[640px] text-caption leading-snug text-fg">
+          <p className="text-kicker italic text-fg-3">
             SAMPLE: every name, company, college and number is made up. Replace each line with your
             own.
           </p>
-          <p className="mt-1 text-[16px] font-bold">{header}</p>
+          <p className="mt-1 text-body font-bold">{header}</p>
           <p className="mb-3 italic">{sample.headline}</p>
           <table className="w-full border-collapse">
             <tbody>
