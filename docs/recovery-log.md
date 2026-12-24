@@ -140,30 +140,30 @@ Summary for Rahul:
 - 24 Dec, 23:20 (ATS checker): spelling check added without AI: a fixed list of 233 common resume misspellings
   (data/atsFileCheck/misspellings.ts), so names, tools and British spellings are never flagged. 6 of the Impact
   points. 23 regression checks pass. Goal unchanged: 1,000 clicks a day (Rahul, 24 Dec).
-- 25 Dec, 00:50 (Rahul: five hours, go all in; no new addresses): playable interview cases added to four existing
+- 25 Dec, 00:19 (Rahul: five hours, go all in; no new addresses): playable interview cases added to four existing
   role guides (/product-manager, /management-consultant, /business-analyst, /data-analyst): 8 cases, 4 decisions
   each, score, the 30-second close. Our own worked examples; all numbers are labelled practice assumptions and
   every sum was checked by script. data/caseGames, components/caseGame.
-- 25 Dec, 01:15: resume builder (/build-resume/content, reached from /free-resume-builder): live line coach under
+- 25 Dec, 00:26: resume builder (/build-resume/content, reached from /free-resume-builder): live line coach under
   every bullet (action word first, a number, length, filler, "I/my", spelling), using the ATS checker's own rules.
-- 25 Dec, 01:40: /free-resources rebuilt in Lesson Cards: 12 free tools first ("do it here"), then the same 38
+- 25 Dec, 00:28: /free-resources rebuilt in Lesson Cards: 12 free tools first ("do it here"), then the same 35
   hand-checked links with search, topic chips and a "from the original source" filter. Same address, same links,
   FAQ kept. Not re-checked on Google first (site-wide demotion; nothing ranks to protect).
-- 25 Dec, 02:05: resume builder download step shows a writing score out of 100 (ATS checker rules) with the top
+- 25 Dec, 00:35: resume builder download step shows a writing score out of 100 (ATS checker rules) with the top
   three fixes before the Word file; "Go back and fix" now restores what was typed (it used to open an empty form).
-- 25 Dec, 02:40 (tested the builder end to end as a user; three blockers found and fixed): "Finish & Download" was
+- 25 Dec, 00:44 (tested the builder end to end as a user; three blockers found and fixed): "Finish & Download" was
   disabled until "Save Draft" was clicked, with only a hover hint (dead button on phones): now always active and
   saves by itself; LinkedIn was required: now optional; errors appeared off-screen: now scrolled into view, and
   the last step sends the person to the first incomplete section. The owl covered the Next button: moved up.
   Placeholders changed from US examples to Indian ones. (Correction to the earlier line: the library has 35 links.)
-- 25 Dec, 03:10 (parallel work, all on existing pages): 20 more playable cases on ten more role guides (aipm,
+- 25 Dec, 00:54 (parallel work, all on existing pages): 20 more playable cases on ten more role guides (aipm,
   product-analyst, financial-analyst, sales, marketing-manager, data-scientist, software-engineer,
   customer-success-manager, strategy-and-operations, founders-office): 28 cases in all, 286 arithmetic checks pass.
   ATS checker: 34 target roles (10 as chips, the rest in a list), "N of 13 file checks passed", "Copy my fixes".
   /cover-letter rebuilt in Lesson Cards: builder first, new "Spot the weak line" game, all samples, sources and FAQ kept.
-- 25 Dec, 04:10 (testing as a user, plus parallel restyles; all existing addresses):
-  - FIXED a crash I had shipped at 02:05: the download step threw for any resume without a link (score card).
-    Live about 2 hours. The score now fails safe and has a regression test. A build failure from the test script
+- 25 Dec, 01:19 (testing as a user, plus parallel restyles; all existing addresses):
+  - FIXED a crash I had shipped at 00:35: the download step threw for any resume without a link (score card).
+    Live about 35 minutes (00:35 to about 01:09). The score now fails safe and has a regression test. A build failure from the test script
     (top-level await) delayed the fix by one deploy.
   - FIXED an old bug: the Skills step never saved what was typed (nothing called its save). Now saved when focus
     leaves a field or the step.
