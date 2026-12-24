@@ -30,7 +30,7 @@ import { BATCH_DISCLAIMER } from './BatchHub'
 // weekly update → (pitch builder, weeks 11–12) → checkpoint → FAQ → sources → prev/next.
 
 const SITE = 'https://www.autointerviewai.com'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 
 function Section({
   id,
@@ -153,7 +153,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
             <nav aria-label="All weeks" className="sticky top-24 space-y-1">
               <Link
                 href={BATCH_BASE}
-                className="mb-3 inline-flex min-h-9 items-center text-small font-medium text-fg-2 hover:text-fg"
+                className="mb-3 inline-flex min-h-11 items-center text-small font-medium text-fg-2 hover:text-fg"
               >
                 ← The 12-week challenge
               </Link>
@@ -164,13 +164,13 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                     key={w.slug}
                     href={`${BATCH_BASE}/${w.slug}`}
                     aria-current={on ? 'page' : undefined}
-                    className={`flex items-center gap-3 rounded-lg px-2.5 py-2 text-small transition-colors duration-fast ${
+                    className={`flex items-center gap-3 rounded-xl px-2.5 py-2 text-small transition-colors duration-fast ${
                       on
                         ? 'bg-muted font-semibold text-fg'
                         : 'text-fg-2 hover:bg-muted hover:text-fg'
                     }`}
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface font-mono text-caption tabular-nums">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-caption tabular-nums">
                       {w.week}
                     </span>
                     <span className="min-w-0 flex-1 leading-snug">{w.title}</span>
@@ -187,11 +187,17 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-caption text-fg-3"
             >
-              <Link href="/paul-graham" className="hover:text-fg">
+              <Link
+                href="/paul-graham"
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+              >
                 Paul Graham course
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href={BATCH_BASE} className="hover:text-fg">
+              <Link
+                href={BATCH_BASE}
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+              >
                 The 12-week YC challenge
               </Link>
               <span aria-hidden="true">/</span>
@@ -200,7 +206,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
             <div className={`${kicker} mt-5 text-signal-strong`}>
               Week {week.week} of {BATCH_TOTAL_WEEKS} · Phase {phase.n}: {phase.title}
             </div>
-            <h1 className="mt-3 max-w-[24ch] font-serif text-h1 font-medium text-fg md:text-display">
+            <h1 className="mt-3 max-w-[24ch] text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
               {week.h1}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -211,7 +217,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
               <WeekDates week={week.week} hubHref={BATCH_BASE} />
             </div>
 
-            <div className="mt-6 max-w-[72ch] rounded-xl border border-border bg-surface p-5 md:p-6">
+            <div className="mt-6 max-w-[72ch] rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
               <div className={`${kicker} text-fg-3`}>This week in short</div>
               <p className="mt-2 text-body-lg text-fg">{week.tldr}</p>
             </div>
@@ -220,7 +226,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
               <section
                 id="challenge"
                 aria-labelledby="challenge-title"
-                className="mt-6 max-w-[72ch] scroll-mt-24 rounded-2xl border border-border-strong bg-surface p-5 shadow-e1 md:p-7"
+                className="mt-6 max-w-[72ch] scroll-mt-24 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-7"
               >
                 <div className={`${kicker} text-signal-strong`}>
                   Week {week.week} challenge · {phase.title}
@@ -266,7 +272,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                   <li key={n.id} className="shrink-0">
                     <a
                       href={`#${n.id}`}
-                      className="inline-flex h-9 items-center rounded-full px-3 text-caption font-medium text-fg-2 transition-colors duration-fast hover:bg-muted hover:text-fg"
+                      className="inline-flex h-11 items-center rounded-full px-3 text-caption font-medium text-fg-2 transition-colors duration-fast hover:bg-muted hover:text-fg"
                     >
                       {n.t}
                     </a>
@@ -329,7 +335,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                     <div
                       key={f.name}
                       data-reveal
-                      className="rounded-2xl border border-border bg-surface p-5 md:p-7"
+                      className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-7"
                     >
                       <h3 className="text-h3 font-semibold text-fg">{f.name}</h3>
                       <a
@@ -351,7 +357,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                         <ol className="mt-5 space-y-2.5">
                           {f.steps.map((s, i) => (
                             <li key={s.slice(0, 40)} className="flex gap-3">
-                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal-tint font-mono text-caption font-semibold tabular-nums text-signal-strong">
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal-tint text-caption font-semibold tabular-nums text-signal-strong">
                                 {i + 1}
                               </span>
                               <span className="pt-0.5 text-body text-fg">{s}</span>
@@ -365,7 +371,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                             <span className={`${kicker} text-fg-3`}>{f.example.label}</span>
                             <CopyButton text={f.example.text} />
                           </div>
-                          <pre className="mt-2 whitespace-pre-wrap break-words rounded-xl bg-ink p-4 font-mono text-[13px] leading-relaxed text-ink-fg md:p-5">
+                          <pre className="mt-2 whitespace-pre-wrap break-words rounded-2xl bg-muted p-4 text-caption leading-relaxed text-fg ring-1 ring-border md:p-5">
                             {f.example.text}
                           </pre>
                         </div>
@@ -463,10 +469,10 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
 
               {/* ---------- Checkpoint ---------- */}
               <section id="checkpoint" aria-labelledby="checkpoint-title" className="scroll-mt-24">
-                <div className="flex gap-3 rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15 md:p-6">
+                <div className="flex gap-3 rounded-3xl bg-sun-soft p-5 ring-1 ring-border md:p-6">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 font-mono text-small font-semibold text-signal-strong"
+                    className="mt-0.5 text-small font-semibold tabular-nums text-signal-strong"
                   >
                     ✓
                   </span>
@@ -478,7 +484,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                     {week.week === BATCH_TOTAL_WEEKS && (
                       <Link
                         href={`${BATCH_BASE}#growth`}
-                        className="mt-3 inline-flex min-h-9 items-center text-small font-semibold text-signal-strong underline-offset-4 hover:underline"
+                        className="mt-3 inline-flex min-h-11 items-center text-small font-semibold text-signal-strong underline-offset-4 hover:underline"
                       >
                         See your 12 weeks in the growth tracker →
                       </Link>
@@ -498,13 +504,13 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                       <details
                         key={f.q}
                         open={i === 0}
-                        className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                        className="group rounded-3xl bg-surface ring-1 ring-border"
                       >
                         <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
                           <span>{f.q}</span>
                           <span
                             aria-hidden="true"
-                            className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                            className="mt-0.5 text-fg-3 transition-transform duration-base group-open:rotate-45"
                           >
                             +
                           </span>
@@ -547,7 +553,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                 {prev ? (
                   <Link
                     href={`${BATCH_BASE}/${prev.slug}`}
-                    className="group rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                    className="group rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     <div className={`${kicker} text-fg-3`}>← Week {prev.week}</div>
                     <div className="mt-1.5 text-h4 font-semibold text-fg group-hover:text-signal-strong">
@@ -557,7 +563,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                 ) : (
                   <Link
                     href={BATCH_BASE}
-                    className="group rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                    className="group rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     <div className={`${kicker} text-fg-3`}>← The challenge</div>
                     <div className="mt-1.5 text-h4 font-semibold text-fg group-hover:text-signal-strong">
@@ -568,7 +574,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                 {next ? (
                   <Link
                     href={`${BATCH_BASE}/${next.slug}`}
-                    className="group rounded-xl border border-border bg-surface p-5 text-right transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                    className="group rounded-3xl bg-surface p-5 text-right ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     <div className={`${kicker} text-fg-3`}>Up next · Week {next.week} →</div>
                     <div className="mt-1.5 text-h4 font-semibold text-fg group-hover:text-signal-strong">
@@ -578,7 +584,7 @@ export default function WeekPage({ week }: { week: BatchWeek }) {
                 ) : (
                   <Link
                     href={`${BATCH_BASE}#growth`}
-                    className="group flex items-center justify-end gap-2 rounded-xl border border-border bg-surface p-5 text-right text-h4 font-semibold text-fg transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                    className="group flex items-center justify-end gap-2 rounded-3xl bg-surface p-5 text-right text-h4 font-semibold text-fg ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     Your 12 weeks in one chart <ArrowRightIcon />
                   </Link>

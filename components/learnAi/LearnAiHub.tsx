@@ -20,7 +20,7 @@ import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 
 const SITE = 'https://www.autointerviewai.com'
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 
 export const HUB_FAQS = [
   {
@@ -118,7 +118,10 @@ export default function LearnAiHub() {
         {/* ---------- Hero ---------- */}
         <div className={`${container} pb-12 pt-8 md:pb-20 md:pt-14`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
@@ -129,7 +132,7 @@ export default function LearnAiHub() {
               <div className={`${kicker} text-signal-strong`}>
                 Free · No login · {LESSONS.length} lessons · Updated Dec 2026
               </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
+              <h1 className="mt-4 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
                 Learn AI, from your first prompt to building agents
               </h1>
               <p className="mt-5 max-w-[48ch] text-body-lg text-fg-2">
@@ -140,7 +143,7 @@ export default function LearnAiHub() {
                 {first && (
                   <Link
                     href={`/learn-ai/${first.slug}`}
-                    className="inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   >
                     Start lesson 1: {first.title} <ArrowRightIcon />
                   </Link>
@@ -172,7 +175,7 @@ export default function LearnAiHub() {
                 { k: 'Time', v: `~${hours} h`, s: 'Reading and doing, videos extra' },
                 { k: 'Cost', v: 'Free', s: 'No login, progress saved here' },
               ].map((x) => (
-                <div key={x.k} className="rounded-xl border border-border bg-surface p-4 md:p-5">
+                <div key={x.k} className="rounded-2xl bg-surface p-4 ring-1 ring-border md:p-5">
                   <dt className="text-small text-fg-2">{x.k}</dt>
                   <dd className="mt-1 text-h2 font-semibold tabular-nums text-fg">{x.v}</dd>
                   <dd className="mt-1 text-caption text-fg-3">{x.s}</dd>
@@ -218,7 +221,7 @@ export default function LearnAiHub() {
                         )}
                         <Link
                           href={`/learn-ai/${l.slug}`}
-                          className="group relative flex items-start gap-4 rounded-xl px-4 py-3.5 transition-colors duration-fast hover:bg-surface hover:shadow-e1"
+                          className="group relative flex items-start gap-4 rounded-2xl px-4 py-3.5 transition-colors duration-fast hover:bg-surface hover:ring-1 hover:ring-border"
                         >
                           <DoneMark slug={l.slug} n={l.order} />
                           <span className="min-w-0 flex-1">
@@ -303,7 +306,7 @@ export default function LearnAiHub() {
                   <div
                     key={s.who + s.work}
                     data-reveal
-                    className="flex flex-col rounded-xl border border-border bg-surface p-5"
+                    className="flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border"
                   >
                     <div className="text-h4 font-semibold text-fg">{s.who}</div>
                     <div className="mt-0.5 text-caption text-fg-3">{s.role}</div>
@@ -337,13 +340,13 @@ export default function LearnAiHub() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
                     <span>{f.q}</span>
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                      className="mt-0.5 text-fg-3 transition-transform duration-base group-open:rotate-45"
                     >
                       +
                     </span>
@@ -375,7 +378,7 @@ export default function LearnAiHub() {
                 <Link
                   key={x.href}
                   href={x.href}
-                  className="group rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="group rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   <div className="flex items-center justify-between gap-2 text-h4 font-semibold text-fg">
                     {x.t}

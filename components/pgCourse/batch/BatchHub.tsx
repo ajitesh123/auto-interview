@@ -21,7 +21,7 @@ import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 
 const SITE = 'https://www.autointerviewai.com'
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 
 export const BATCH_DISCLAIMER =
   'YC does not publish a day-by-day calendar. We rebuilt the structure from YC’s pages, partner talks and founders’ accounts; every claim is labelled documented or reported. Unofficial, not affiliated with Y Combinator.'
@@ -184,11 +184,17 @@ export default function BatchHub() {
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-caption text-fg-3"
           >
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/paul-graham" className="hover:text-fg">
+            <Link
+              href="/paul-graham"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+            >
               Paul Graham course
             </Link>
             <span aria-hidden="true">/</span>
@@ -200,7 +206,7 @@ export default function BatchHub() {
                 Free · No login · {BATCH_TOTAL_WEEKS} weekly challenges · {frameworks.length}{' '}
                 frameworks · Updated Nov 2026
               </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
+              <h1 className="mt-4 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
                 The 12-week YC challenge: run a Y Combinator batch on your own
               </h1>
               <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
@@ -212,7 +218,7 @@ export default function BatchHub() {
                 {/* Phones: the start panel sits below the fold, so give it a jump link here. */}
                 <a
                   href="#start"
-                  className="inline-flex h-12 items-center rounded-full bg-signal px-6 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong lg:hidden"
+                  className="inline-flex h-12 items-center rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal lg:hidden"
                 >
                   Start the challenge
                 </a>
@@ -236,10 +242,7 @@ export default function BatchHub() {
                   { k: 'Assignments', v: String(assignments) },
                   { k: 'Office-hours questions', v: String(ohCount) },
                 ].map((x) => (
-                  <div
-                    key={x.k}
-                    className="rounded-xl border border-border bg-surface p-3.5 md:p-4"
-                  >
+                  <div key={x.k} className="rounded-2xl bg-surface p-3.5 ring-1 ring-border md:p-4">
                     <dt className="text-caption text-fg-2">{x.k}</dt>
                     <dd className="mt-0.5 text-h3 font-semibold tabular-nums text-fg">{x.v}</dd>
                   </div>
@@ -279,7 +282,7 @@ export default function BatchHub() {
                 <li
                   key={r.what}
                   data-reveal
-                  className="flex flex-col rounded-xl border border-border bg-surface p-4"
+                  className="flex flex-col rounded-2xl bg-surface p-4 ring-1 ring-border"
                 >
                   <div className={`${kicker} text-fg-3`}>{r.when}</div>
                   <div className="mt-2 text-h4 font-semibold text-fg">{r.what}</div>
@@ -347,9 +350,9 @@ export default function BatchHub() {
                         )}
                         <Link
                           href={`${BATCH_BASE}/${w.slug}`}
-                          className="group relative flex items-start gap-4 rounded-xl px-4 py-4 transition-colors duration-fast hover:bg-surface hover:shadow-e1"
+                          className="group relative flex items-start gap-4 rounded-2xl px-4 py-4 transition-colors duration-fast hover:bg-surface hover:ring-1 hover:ring-border"
                         >
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface font-mono text-small font-semibold tabular-nums text-fg">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-small font-semibold tabular-nums text-fg">
                             {w.week}
                           </span>
                           <span className="min-w-0 flex-1">
@@ -450,7 +453,7 @@ export default function BatchHub() {
                   <li key={`${week.slug}-${f.name}`} data-reveal>
                     <Link
                       href={`${BATCH_BASE}/${week.slug}#frameworks`}
-                      className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                      className="group flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                     >
                       <span className={`${kicker} text-fg-3`}>Week {week.week}</span>
                       <span className="mt-2 text-h4 font-semibold text-fg group-hover:text-signal-strong">
@@ -474,13 +477,13 @@ export default function BatchHub() {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
                     <span>{f.q}</span>
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                      className="mt-0.5 text-fg-3 transition-transform duration-base group-open:rotate-45"
                     >
                       +
                     </span>
@@ -503,7 +506,7 @@ export default function BatchHub() {
               <div className={`${kicker} text-signal-strong`}>
                 12 challenges · 12 weekly updates · 1 Demo Day
               </div>
-              <h2 className="mt-3 font-serif text-h1 font-medium text-fg">
+              <h2 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg">
                 Do you want to start the challenge?
               </h2>
               <p className="mt-3 text-body text-fg-2">
@@ -513,7 +516,7 @@ export default function BatchHub() {
             {first && (
               <a
                 href="#start"
-                className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-signal px-6 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong md:self-auto"
+                className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:self-auto"
               >
                 Start the challenge <ArrowRightIcon />
               </a>

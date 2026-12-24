@@ -46,9 +46,9 @@ const TOOLS: { id: Tool; label: string; hint: string }[] = [
 ]
 
 const btn =
-  'inline-flex min-h-11 items-center rounded-full px-4 sm:min-h-9 text-small font-medium ring-1 ring-inset ring-border-strong text-fg transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'inline-flex min-h-11 items-center rounded-full px-4 text-small font-medium ring-1 ring-inset ring-border-strong text-fg transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
 const field =
-  'h-11 w-full min-w-0 rounded-lg bg-bg px-3 text-body text-fg sm:text-small ring-1 ring-inset ring-border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'h-11 w-full min-w-0 rounded-xl bg-bg px-3 text-body text-fg sm:text-small ring-1 ring-inset ring-border-input focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
 
 export default function PermissionRuleTester() {
   const id = useId()
@@ -71,7 +71,7 @@ export default function PermissionRuleTester() {
   const hint = TOOLS.find((t) => t.id === call.tool)?.hint ?? ''
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
+    <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* ---------- settings file ---------- */}
         <div className="min-w-0">
@@ -101,7 +101,7 @@ export default function PermissionRuleTester() {
               ).map(([v, l]) => (
                 <label
                   key={v}
-                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-caption font-medium ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong sm:min-h-9 ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-caption font-medium ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
                     scope === v
                       ? 'bg-signal-tint text-signal-strong ring-signal'
                       : 'text-fg-2 ring-border-strong hover:bg-muted'
@@ -115,7 +115,7 @@ export default function PermissionRuleTester() {
                     onChange={() => setScope(v)}
                     className="sr-only"
                   />
-                  <span className="font-mono">{l}</span>
+                  <span className="tabular-nums">{l}</span>
                 </label>
               ))}
             </div>
@@ -129,7 +129,7 @@ export default function PermissionRuleTester() {
             onChange={(e) => setText(e.target.value)}
             spellCheck={false}
             rows={18}
-            className="mt-1.5 w-full resize-y rounded-lg bg-bg p-3 font-mono text-body leading-relaxed text-fg ring-1 ring-inset ring-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong sm:text-caption"
+            className="mt-1.5 w-full resize-y rounded-2xl bg-bg p-3 text-body leading-relaxed text-fg ring-1 ring-inset ring-border-strong [font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong sm:text-caption"
           />
           <p className="mt-1.5 text-caption text-fg-3">
             Checked in your browser; nothing is sent anywhere.
@@ -144,7 +144,7 @@ export default function PermissionRuleTester() {
               : (report.error ?? 'No file to check.')}
           </p>
           {!report.ok ? (
-            <p className="rounded-lg bg-danger-soft px-4 py-3 text-small text-danger">
+            <p className="rounded-xl bg-danger-soft px-4 py-3 text-small text-danger">
               {report.error}
             </p>
           ) : (
@@ -160,7 +160,7 @@ export default function PermissionRuleTester() {
                   ['Checks', `${report.passed} of ${report.total}`, 'pass'],
                 ].map(([k, v, s]) => (
                   <div key={k} className="min-w-0">
-                    <dt className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+                    <dt className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
                       {k}
                     </dt>
                     <dd className="mt-1 text-h4 font-semibold tabular-nums text-fg">{v}</dd>
@@ -170,7 +170,7 @@ export default function PermissionRuleTester() {
               </dl>
               <ul className="mt-4 space-y-3">
                 {report.findings.map((f) => (
-                  <li key={f.id} className="rounded-lg border border-border p-3">
+                  <li key={f.id} className="rounded-xl border border-border p-3">
                     <div className="flex items-start gap-2.5">
                       <span
                         className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-caption font-medium ${MARK[f.level].cls}`}
@@ -220,7 +220,7 @@ export default function PermissionRuleTester() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setCall(t.call)}
-                className={`inline-flex min-h-11 items-center rounded-full px-3 text-caption font-medium ring-1 ring-inset transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong sm:min-h-9 ${
+                className={`inline-flex min-h-11 items-center rounded-full px-3 text-caption font-medium ring-1 ring-inset transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong ${
                   on
                     ? 'bg-signal-tint text-signal-strong ring-signal'
                     : 'text-fg-2 ring-border-strong hover:bg-muted'
@@ -258,7 +258,7 @@ export default function PermissionRuleTester() {
               value={call.value}
               onChange={(e) => setCall({ tool: call.tool, value: e.target.value })}
               spellCheck={false}
-              className={`mt-1 font-mono ${field}`}
+              className={`mt-1 [font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] ${field}`}
             />
           </div>
           <div className="min-w-0">
@@ -286,7 +286,7 @@ export default function PermissionRuleTester() {
 
         <div className="mt-4">
           {result && (
-            <div className="rounded-lg border border-border bg-bg p-4">
+            <div className="rounded-xl border border-border bg-bg p-4">
               <p className="sr-only" aria-live="polite">
                 {result.verdict}
               </p>
@@ -297,7 +297,7 @@ export default function PermissionRuleTester() {
                   {result.verdict}
                 </span>
                 {result.rule && (
-                  <code className="break-all rounded bg-muted px-1.5 py-0.5 font-mono text-caption text-fg">
+                  <code className="break-all rounded-md bg-muted px-1.5 py-0.5 text-caption text-fg">
                     {result.rule}
                   </code>
                 )}
@@ -314,7 +314,7 @@ export default function PermissionRuleTester() {
                 {result.trail.map((t, i) => (
                   <li key={t.step} className="flex gap-2.5 text-caption">
                     <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono ${
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full tabular-nums ${
                         t.hit ? 'bg-fg text-bg' : 'bg-muted text-fg-3'
                       }`}
                     >
@@ -337,7 +337,7 @@ export default function PermissionRuleTester() {
           </p>
           <p className="mt-1 text-caption text-fg-3 md:hidden">Swipe the table sideways →</p>
           <div
-            className="mt-2 overflow-x-auto rounded-lg border border-border"
+            className="mt-2 overflow-x-auto rounded-xl border border-border"
             // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
             tabIndex={0}
             role="region"
@@ -362,7 +362,7 @@ export default function PermissionRuleTester() {
                   <tr key={t.label} className="border-t border-border align-top">
                     <th scope="row" className="px-3 py-2 font-normal text-fg">
                       {t.label}
-                      <span className="block break-all font-mono text-fg-3">
+                      <span className="block break-all tabular-nums text-fg-3">
                         {t.call.tool === 'mcp' ? t.call.value : `${t.call.tool}(${t.call.value})`}
                       </span>
                     </th>
@@ -384,8 +384,8 @@ export default function PermissionRuleTester() {
           A teaching model of the rules in Anthropic&rsquo;s permissions and hooks docs, checked{' '}
           {CHECKED}. It assumes Claude Code started in the project folder, splits commands on
           &amp;&amp;, ||, ;, | and &amp;, and doesn&rsquo;t read shell quoting, subshells or
-          symlinks. Run <code className="font-mono">/permissions</code> in Claude Code to see the
-          rules it actually loaded.
+          symlinks. Run <code>/permissions</code> in Claude Code to see the rules it actually
+          loaded.
         </p>
       </div>
     </div>

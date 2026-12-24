@@ -30,15 +30,16 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
       <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex flex-wrap items-center gap-1.5 text-sm text-[hsl(240,4%,66%)]">
+        <ol className="flex flex-wrap items-center gap-x-1.5 text-small text-fg-3">
           {items.map((item, index) => (
             <li key={item.href} className="flex items-center gap-1.5">
               {index > 0 && (
                 <svg
-                  className="h-3.5 w-3.5 flex-shrink-0 opacity-40"
+                  className="h-3.5 w-3.5 flex-shrink-0 opacity-60"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
@@ -49,9 +50,14 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items }) => {
                 </svg>
               )}
               {index === items.length - 1 ? (
-                <span className="text-white">{item.label}</span>
+                <span aria-current="page" className="inline-flex min-h-11 items-center text-fg">
+                  {item.label}
+                </span>
               ) : (
-                <Link href={item.href} className="transition-colors hover:text-white">
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center rounded-md underline-offset-4 hover:text-fg hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                >
                   {item.label}
                 </Link>
               )}

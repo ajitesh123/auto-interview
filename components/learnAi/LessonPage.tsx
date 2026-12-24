@@ -36,7 +36,7 @@ import LessonRailToc, { type RailItem } from './LessonRailToc'
 
 const SITE = 'https://www.autointerviewai.com'
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 function SectionHead({
@@ -69,7 +69,7 @@ function Flow({ items }: { items: string[] }) {
     >
       {items.map((it, i) => (
         <li key={it + i} className="flex flex-col items-center gap-1.5 sm:flex-row">
-          <span className="w-full rounded-lg border border-border bg-surface px-3.5 py-2 text-center text-small font-medium text-fg shadow-e1 sm:w-auto">
+          <span className="w-full rounded-xl border border-border bg-surface px-3.5 py-2 text-center text-small font-medium text-fg sm:w-auto">
             {it}
           </span>
           {i < items.length - 1 && (
@@ -91,7 +91,7 @@ function Step({ step, n, last }: { step: LessonStep; n: number; last: boolean })
       className="relative grid scroll-mt-24 grid-cols-[32px_minmax(0,1fr)] gap-4 md:gap-6"
     >
       <div className="relative flex justify-center">
-        <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-ink font-mono text-caption tabular-nums text-ink-fg">
+        <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-fg text-caption tabular-nums text-white">
           {n}
         </span>
         {!last && <span aria-hidden="true" className="absolute bottom-0 top-9 w-px bg-border" />}
@@ -132,12 +132,12 @@ function Step({ step, n, last }: { step: LessonStep; n: number; last: boolean })
                 // Scrollable code must be keyboard-focusable (WCAG 2.1.1)
                 // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
                 tabIndex={0}
-                className="mt-2 overflow-x-auto rounded-xl bg-ink p-4 font-mono text-caption leading-relaxed text-ink-fg md:text-small"
+                className="mt-2 overflow-x-auto rounded-2xl bg-muted p-4 text-caption leading-relaxed text-fg ring-1 ring-border md:text-small"
               >
                 <code>{step.example.text}</code>
               </pre>
             ) : (
-              <div className="mt-2 whitespace-pre-line rounded-xl border border-border bg-muted/60 p-4 text-small leading-relaxed text-fg md:text-body">
+              <div className="mt-2 whitespace-pre-line rounded-2xl border border-border bg-muted/60 p-4 text-small leading-relaxed text-fg md:text-body">
                 {step.example.text}
               </div>
             )}
@@ -150,7 +150,7 @@ function Step({ step, n, last }: { step: LessonStep; n: number; last: boolean })
           </div>
         )}
         {step.keyIdea && (
-          <div className="mt-5 flex max-w-[68ch] flex-col gap-1.5 rounded-xl bg-signal-tint p-4 ring-1 ring-inset ring-signal/15 sm:flex-row sm:gap-3">
+          <div className="mt-5 flex max-w-[68ch] flex-col gap-1.5 rounded-2xl bg-sun-soft p-4 ring-1 ring-border sm:flex-row sm:gap-3">
             <span className={`${kicker} shrink-0 pt-0.5 text-signal-ink`}>Key idea</span>
             <p className="text-body font-medium text-fg">{step.keyIdea}</p>
           </div>
@@ -293,14 +293,14 @@ export default function LessonPage({
                 ← All {total} lessons
               </Link>
               <LessonRailToc items={railItems} />
-              <div className="rounded-xl border border-border bg-surface p-4">
+              <div className="rounded-2xl bg-surface p-4 ring-1 ring-border">
                 <div className={`${kicker} text-fg-3`}>Say it out loud</div>
                 <p className="mt-1.5 text-small leading-snug text-fg-2">
                   Explain this lesson to a voice interviewer and hear where it gets fuzzy.
                 </p>
                 <Link
                   href="/free-mock-interview"
-                  className="group mt-3 inline-flex min-h-9 items-center gap-2 text-small font-semibold text-signal-strong underline-offset-4 hover:underline"
+                  className="group mt-3 inline-flex min-h-11 items-center gap-2 text-small font-semibold text-signal-strong underline-offset-4 hover:underline"
                 >
                   <span aria-hidden="true" className="flex h-4 items-center gap-[2px]">
                     {[0, 1, 2, 3].map((i) => (
@@ -328,7 +328,7 @@ export default function LessonPage({
                         <Link
                           href={`${base}/${l.slug}`}
                           aria-current={current ? 'page' : undefined}
-                          className={`flex items-center gap-3 rounded-lg px-2 py-1.5 text-small transition-colors duration-fast ${
+                          className={`flex items-center gap-3 rounded-xl px-2 py-1.5 text-small transition-colors duration-fast ${
                             current ? 'bg-muted font-semibold text-fg' : 'text-fg-2 hover:bg-muted'
                           }`}
                         >
@@ -349,11 +349,17 @@ export default function LessonPage({
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-caption text-fg-3"
             >
-              <Link href={base} className="hover:text-fg">
+              <Link
+                href={base}
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+              >
                 {course.name}
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href={`${base}#${track.id}`} className="hover:text-fg">
+              <Link
+                href={`${base}#${track.id}`}
+                className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+              >
                 {track.title}
               </Link>
               <span aria-hidden="true">/</span>
@@ -399,7 +405,7 @@ export default function LessonPage({
                   <Link
                     key={r.hub}
                     href={`/${r.hub}#ai-skills`}
-                    className="inline-flex min-h-9 items-center rounded-full bg-signal-tint px-3 py-1 text-small font-medium text-signal-ink ring-1 ring-inset ring-signal/15 transition-colors duration-fast hover:bg-signal/10"
+                    className="inline-flex min-h-11 items-center rounded-full bg-signal-tint px-3 py-1 text-small font-medium text-signal-ink ring-1 ring-inset ring-signal/15 transition-colors duration-fast hover:bg-signal/10"
                   >
                     {r.name}
                   </Link>
@@ -439,7 +445,7 @@ export default function LessonPage({
                       <div
                         key={s.who + s.work}
                         data-reveal
-                        className="rounded-xl border border-border bg-surface p-5 md:p-6"
+                        className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6"
                       >
                         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                           <div>
@@ -499,7 +505,7 @@ export default function LessonPage({
                     <div
                       key={t.term}
                       data-reveal
-                      className="rounded-xl border border-border bg-surface p-4 md:p-5"
+                      className="rounded-2xl bg-surface p-4 ring-1 ring-border md:p-5"
                     >
                       <dt className="text-body font-semibold text-fg">{t.term}</dt>
                       <dd className="mt-1 text-small leading-relaxed text-fg-2">{t.meaning}</dd>
@@ -557,7 +563,7 @@ export default function LessonPage({
                       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
                       tabIndex={0}
                       aria-label="Mixture-of-experts models: total and active parameters"
-                      className="overflow-x-auto rounded-xl border border-border bg-surface"
+                      className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
                     >
                       <table className="w-full min-w-[640px] text-left text-small tabular-nums">
                         <thead className="bg-muted text-fg-2">
@@ -696,13 +702,13 @@ export default function LessonPage({
                 <SectionHead id="try-title" k={course.tryKicker} title={course.tryTitle} />
                 <div
                   data-reveal
-                  className="max-w-[72ch] rounded-xl border border-border bg-surface p-5 md:p-6"
+                  className="max-w-[72ch] rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6"
                 >
                   <h3 className="text-h4 font-semibold text-fg">{lesson.tryIt.title}</h3>
                   <ol className="mt-4 space-y-3">
                     {lesson.tryIt.steps.map((s, i) => (
                       <li key={s} className="flex gap-3 text-body text-fg">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted font-mono text-caption text-fg-2">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-caption tabular-nums text-fg-2">
                           {i + 1}
                         </span>
                         <span>{s}</span>
@@ -784,7 +790,7 @@ export default function LessonPage({
                         <li key={r.hub}>
                           <Link
                             href={`/${r.hub}#ai-skills`}
-                            className="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                            className="group flex h-full flex-col rounded-2xl bg-surface p-4 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                           >
                             <span className="text-body font-semibold text-fg">
                               {r.name} interview guide
@@ -817,13 +823,13 @@ export default function LessonPage({
                     <details
                       key={f.q}
                       open={i === 0}
-                      className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                      className="group rounded-3xl bg-surface ring-1 ring-border"
                     >
                       <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
                         <span>{f.q}</span>
                         <span
                           aria-hidden="true"
-                          className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                          className="mt-0.5 text-fg-3 transition-transform duration-base group-open:rotate-45"
                         >
                           +
                         </span>
@@ -866,7 +872,7 @@ export default function LessonPage({
                         <Link
                           key={r.href}
                           href={r.href}
-                          className="inline-flex min-h-9 items-center rounded-full bg-surface px-3.5 py-1.5 text-small text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                          className="inline-flex min-h-11 items-center rounded-full bg-surface px-3.5 py-1.5 text-small text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
                         >
                           {r.label}
                         </Link>

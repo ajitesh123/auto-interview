@@ -23,20 +23,33 @@ const ContentHubTabs: React.FC<ContentHubTabsProps> = ({ subDomain, domainSlug }
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap gap-2 border-b border-white/10 pb-4">
+      <div
+        role="tablist"
+        aria-label={`${subDomain.name} sections`}
+        className="mb-6 flex flex-wrap gap-2"
+      >
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            type="button"
+            role="tab"
+            id={`hub-tab-${tab.id}`}
+            aria-selected={activeTab === tab.id}
+            aria-controls="hub-tabpanel"
             onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-small font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
               activeTab === tab.id
-                ? 'border border-white/20 bg-white/10 text-white shadow-[0_0_15px_rgba(255,255,255,0.15)]'
-                : 'border border-transparent text-[hsl(240,4%,66%)] hover:bg-white/[0.04] hover:text-white'
+                ? 'bg-fg text-white'
+                : 'bg-surface text-fg ring-1 ring-border-strong hover:bg-sun-soft'
             }`}
           >
             {tab.label}
             {tab.isComingSoon && (
-              <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[hsl(240,4%,66%)]">
+              <span
+                className={`rounded-full px-2 py-0.5 text-kicker font-semibold uppercase tracking-[0.08em] ${
+                  activeTab === tab.id ? 'bg-white/20 text-white' : 'bg-sun-soft text-sun-ink'
+                }`}
+              >
                 Soon
               </span>
             )}
@@ -44,7 +57,13 @@ const ContentHubTabs: React.FC<ContentHubTabsProps> = ({ subDomain, domainSlug }
         ))}
       </div>
 
-      <div className="animate-fade-rise" key={activeTab}>
+      <div
+        className="animate-fade-rise"
+        key={activeTab}
+        role="tabpanel"
+        id="hub-tabpanel"
+        aria-labelledby={`hub-tab-${activeTab}`}
+      >
         {activeTab === 'resources' && (
           <div>
             {subDomain.resources.length > 0 ? (
@@ -59,8 +78,8 @@ const ContentHubTabs: React.FC<ContentHubTabsProps> = ({ subDomain, domainSlug }
                 ))}
               </div>
             ) : (
-              <div className="py-16 text-center">
-                <p className="text-lg text-[hsl(240,4%,66%)]">
+              <div className="rounded-3xl bg-surface px-5 py-12 text-center ring-1 ring-border">
+                <p className="text-body-lg text-fg-2">
                   Resources for {subDomain.name} are being prepared. Check back soon!
                 </p>
               </div>

@@ -22,7 +22,7 @@ export default function SpotTheMistake() {
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
           aria-label="Kettle Lane Cafés: orders and revenue by month and city (fictional)"
-          className="overflow-x-auto rounded-xl border border-border bg-surface"
+          className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
         >
           <table className="w-full min-w-[320px] text-left text-small tabular-nums">
             <thead className="bg-muted text-fg-2">
@@ -81,8 +81,8 @@ export default function SpotTheMistake() {
           const done = p !== undefined
           const ok = p === r.answer
           return (
-            <li key={r.id} className="rounded-xl border border-border bg-surface p-5 md:p-6">
-              <div className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <li key={r.id} className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
+              <div className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
                 Claim {i + 1} of {ROUNDS.length} · the AI said
               </div>
               <p className="mt-2 text-body-lg font-medium leading-snug text-fg">“{r.claim}”</p>
@@ -102,7 +102,7 @@ export default function SpotTheMistake() {
                       disabled={done}
                       aria-pressed={chosen}
                       onClick={() => setPicked((s) => ({ ...s, [r.id]: j }))}
-                      className={`min-h-11 rounded-lg px-3 py-2 text-left text-small ring-1 ring-inset transition-colors duration-fast ${cls}`}
+                      className={`min-h-11 rounded-xl px-3 py-2 text-left text-small ring-1 ring-inset transition-colors duration-fast ${cls}`}
                     >
                       {done && isAnswer ? '✓ ' : done && chosen ? '✗ ' : ''}
                       {o}
@@ -119,7 +119,7 @@ export default function SpotTheMistake() {
                     <li key={e}>{e}</li>
                   ))}
                 </ul>
-                <p className="rounded-lg bg-signal-tint px-3 py-2 text-small text-fg ring-1 ring-inset ring-signal/15">
+                <p className="rounded-xl bg-signal-tint px-3 py-2 text-small text-fg ring-1 ring-inset ring-signal/15">
                   <span className="font-semibold">The habit: </span>
                   {r.check}
                 </p>
@@ -131,7 +131,7 @@ export default function SpotTheMistake() {
 
       {answered === ROUNDS.length && (
         <div
-          className="rounded-xl border border-border bg-muted p-5 text-small text-fg"
+          className="rounded-2xl border border-border bg-muted p-5 text-small text-fg"
           aria-live="polite"
         >
           <p className="font-semibold">

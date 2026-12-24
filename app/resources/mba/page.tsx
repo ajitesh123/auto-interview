@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 }
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em] text-signal'
 
 export default function MBAResourcesPage() {
   const jsonLd = {
@@ -39,31 +39,34 @@ export default function MBAResourcesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="border-b border-border">
-        <div className={`${container} py-12 md:py-16`}>
+      <section>
+        <div className={`${container} pb-2 pt-6 md:pt-10`}>
           <nav aria-label="Breadcrumb" className="text-caption text-fg-3">
-            <Link href="/resources" className="hover:text-fg">
+            <Link
+              href="/resources"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+            >
               Resources
             </Link>{' '}
             / <span className="text-fg-2">MBA</span>
           </nav>
-          <p className={`animate-fade-rise mt-6 ${kicker}`}>
+          <p className={`mt-3 ${kicker}`}>
             MBA · {mbaSpecializations.length} tracks · Updated Nov 2026
           </p>
-          <h1 className="animate-fade-rise mt-4 max-w-[20ch] font-serif text-display font-medium text-fg">
+          <h1 className="mt-3 max-w-[20ch] text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
             MBA interview prep, by the job you want.
           </h1>
-          <p className="animate-fade-rise-delay mt-5 max-w-[56ch] text-body-lg text-fg-2">
+          <p className="mt-4 max-w-[56ch] text-body-lg text-fg-2">
             Each track says what its interview tests and links the guide to read and the outside
             material worth your time. Casebooks link to the sites that publish them.
           </p>
-          <div className="animate-fade-rise-delay-2 mt-8">
+          <div className="mt-6">
             <MockInterviewButton />
           </div>
         </div>
       </section>
 
-      <section aria-label="Tracks" className="py-14 md:py-20">
+      <section aria-label="Tracks" className="py-10 md:py-14">
         <ul className={`${container} grid gap-4 sm:grid-cols-2 lg:grid-cols-3`}>
           {mbaSpecializations.map((s) => {
             const n = s.ours.length + outsideFor(s).length
@@ -71,16 +74,16 @@ export default function MBAResourcesPage() {
               <li key={s.slug}>
                 <Link
                   href={`/resources/mba/${s.slug}`}
-                  className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2 md:p-6"
+                  className="group flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:p-6"
                 >
-                  <span className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+                  <span className="self-start rounded-full bg-leaf-soft px-3 py-1 text-caption font-semibold text-leaf-ink">
                     {n} resources
                   </span>
-                  <span className="mt-2 text-h4 font-semibold text-fg group-hover:text-signal-strong">
+                  <span className="mt-3 text-h3 font-bold tracking-[-0.01em] text-fg group-hover:underline">
                     {s.name}
                   </span>
                   <span className="mt-2 flex-1 text-small text-fg-2">{s.tests}</span>
-                  <span className="mt-4 text-small font-semibold text-signal-strong">
+                  <span className="mt-4 text-small font-semibold text-signal">
                     What it tests and what to read →
                   </span>
                 </Link>

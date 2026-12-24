@@ -10,7 +10,7 @@ import { MOE_MODELS, PRECISIONS, activePct, weightsGB } from '@/data/learnAi/moe
 const fmt = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 1 })
 
 const fieldCls =
-  'mt-1.5 h-11 w-full rounded-lg bg-surface px-3 text-body tabular-nums text-fg ring-1 ring-inset ring-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 h-11 w-full rounded-xl bg-surface px-3 text-body tabular-nums text-fg ring-1 ring-inset ring-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
 
 export default function MoeCalculator() {
   const id = useId()
@@ -40,7 +40,7 @@ export default function MoeCalculator() {
   }
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
+    <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-small font-medium text-fg sm:col-span-2" htmlFor={`${id}-m`}>
           Start from a model
@@ -101,7 +101,7 @@ export default function MoeCalculator() {
                 onClick={() => setPrec(p.id)}
                 className={`h-11 flex-1 rounded-full px-3 text-small font-semibold ring-1 ring-inset transition-colors duration-fast ${
                   prec === p.id
-                    ? 'bg-ink text-ink-fg ring-ink'
+                    ? 'bg-fg text-white ring-fg'
                     : 'bg-surface text-fg ring-border-strong hover:bg-muted'
                 }`}
               >
@@ -154,7 +154,7 @@ export default function MoeCalculator() {
           </p>
         )}
         {valid && m > 0 && (
-          <p className="mt-5 rounded-lg bg-muted px-4 py-3 text-small text-fg">
+          <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-small text-fg">
             {left >= 0 ? (
               <>
                 <strong>The weights fit</strong> in {fmt(m)} GB with {fmt(left)} GB left. You still

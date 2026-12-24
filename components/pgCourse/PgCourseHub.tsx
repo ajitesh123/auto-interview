@@ -24,7 +24,7 @@ const SITE = 'https://www.autointerviewai.com'
 const BASE = PG_COURSE.basePath
 const KEY = PG_COURSE.storageKey
 const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 
 export const PG_HUB_FAQS = [
   {
@@ -123,7 +123,10 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
         {/* ---------- Hero ---------- */}
         <div className={`${container} pb-12 pt-8 md:pb-20 md:pt-14`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:text-fg hover:underline"
+            >
               Home
             </Link>
             <span aria-hidden="true">/</span>
@@ -134,7 +137,7 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
               <div className={`${kicker} text-signal-strong`}>
                 Free · No login · {PG_LESSONS.length} lessons · 6-month plan · Updated Nov 2026
               </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
+              <h1 className="mt-4 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
                 Learn startups from Paul Graham
               </h1>
               <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
@@ -145,7 +148,7 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="#plan"
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   See the 6-month plan <ArrowRightIcon />
                 </a>
@@ -189,7 +192,7 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
                 },
                 { k: 'Cost', v: 'Free', s: 'No login, progress saved here' },
               ].map((x) => (
-                <div key={x.k} className="rounded-xl border border-border bg-surface p-4 md:p-5">
+                <div key={x.k} className="rounded-2xl bg-surface p-4 ring-1 ring-border md:p-5">
                   <dt className="text-small text-fg-2">{x.k}</dt>
                   <dd className="mt-1 text-h2 font-semibold tabular-nums text-fg">{x.v}</dd>
                   <dd className="mt-1 text-caption text-fg-3">{x.s}</dd>
@@ -203,7 +206,7 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
         <div className={`${container} pb-12 md:pb-16`}>
           <Link
             href="/paul-graham/yc-batch"
-            className="group flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-e1 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2 md:flex-row md:items-center md:justify-between md:p-7"
+            className="group flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:flex-row md:items-center md:justify-between md:p-7"
           >
             <div className="max-w-2xl">
               <div className={`${kicker} text-signal-strong`}>
@@ -288,7 +291,7 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
                         )}
                         <Link
                           href={`${BASE}/${l.slug}`}
-                          className="group relative flex items-start gap-4 rounded-xl px-4 py-3.5 transition-colors duration-fast hover:bg-surface hover:shadow-e1"
+                          className="group relative flex items-start gap-4 rounded-2xl px-4 py-3.5 transition-colors duration-fast hover:bg-surface hover:ring-1 hover:ring-border"
                         >
                           <DoneMark slug={l.slug} n={l.order} storageKey={KEY} />
                           <span className="min-w-0 flex-1">
@@ -334,10 +337,10 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
                   <li
                     key={e.url}
                     data-reveal
-                    className="flex flex-col rounded-xl border border-border bg-surface p-5"
+                    className="flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border"
                   >
                     <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-caption tabular-nums text-fg-3">
+                      <span className="text-caption tabular-nums text-fg-3">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <a
@@ -398,7 +401,7 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
                       </div>
                       <Link
                         href={`${BASE}/${v.lesson.slug}`}
-                        className="mt-1 inline-flex min-h-9 items-center text-caption font-medium text-signal-strong underline-offset-4 hover:underline"
+                        className="mt-1 inline-flex min-h-11 items-center text-caption font-medium text-signal-strong underline-offset-4 hover:underline"
                       >
                         In lesson {v.lesson.order}: {v.lesson.title} →
                       </Link>
@@ -419,13 +422,13 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
                 <details
                   key={f.q}
                   open={i === 0}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
+                  className="group rounded-3xl bg-surface ring-1 ring-border"
                 >
                   <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-body font-medium text-fg [&::-webkit-details-marker]:hidden">
                     <span>{f.q}</span>
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 font-mono text-fg-3 transition-transform duration-base group-open:rotate-45"
+                      className="mt-0.5 text-fg-3 transition-transform duration-base group-open:rotate-45"
                     >
                       +
                     </span>
@@ -453,7 +456,7 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
                 <Link
                   key={x.href}
                   href={x.href}
-                  className="group rounded-xl border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-fast hover:border-border-strong hover:shadow-e2"
+                  className="group rounded-3xl bg-surface p-5 ring-1 ring-border transition duration-fast hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   <div className="flex items-center justify-between gap-2 text-h4 font-semibold text-fg">
                     {x.t}
@@ -472,14 +475,14 @@ export default function PgCourseHub({ months }: { months: PlanMonth[] }) {
           >
             <div className="max-w-xl">
               <div className={`${kicker} text-signal-strong`}>{PG_COURSE.endCta.kicker}</div>
-              <h2 className="mt-3 font-serif text-h1 font-medium text-fg">
+              <h2 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg">
                 {PG_COURSE.endCta.title}
               </h2>
               <p className="mt-3 text-body text-fg-2">{PG_COURSE.endCta.body}</p>
             </div>
             <Link
               href={PG_COURSE.endCta.href}
-              className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-signal px-6 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong md:self-auto"
+              className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:self-auto"
             >
               {PG_COURSE.endCta.label} <ArrowRightIcon />
             </Link>

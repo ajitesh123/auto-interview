@@ -1,6 +1,4 @@
-'use client'
-
-import React, { useState } from 'react'
+import React from 'react'
 import type { FAQ } from '@/data/domains'
 
 interface FAQSectionProps {
@@ -9,9 +7,8 @@ interface FAQSectionProps {
   withSchema?: boolean
 }
 
+// Answers sit in <details>, so every word is in the server HTML and it works without JavaScript.
 const FAQSection: React.FC<FAQSectionProps> = ({ faqs, withSchema = true }) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
-
   if (faqs.length === 0) return null
 
   const schemaData = {
@@ -28,7 +25,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs, withSchema = true }) => {
   }
 
   return (
-    <section className="py-16">
+    <section className="py-12 sm:py-16">
       {withSchema && (
         <script
           type="application/ld+json"
@@ -36,29 +33,21 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs, withSchema = true }) => {
         />
       )}
 
-      <h2
-        className="mb-8 text-3xl text-white sm:text-4xl"
-        style={{ fontFamily: "'Instrument Serif', serif" }}
-      >
+      <h2 className="mb-6 text-h2 font-bold tracking-[-0.02em] text-fg">
         Frequently Asked Questions
       </h2>
 
-      <div className="glass-card">
+      <div className="max-w-3xl space-y-3">
         {faqs.map((faq, index) => (
-          <div key={index} className="faq-item">
-            <button
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-white/[0.02]"
-              aria-expanded={openIndex === index}
-            >
-              <span className="pr-4 text-base font-medium text-white">{faq.question}</span>
+          <details key={index} className="group rounded-3xl bg-surface p-5 ring-1 ring-border">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-xl text-body font-semibold text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
+              <span>{faq.question}</span>
               <svg
-                className={`h-5 w-5 flex-shrink-0 text-[hsl(240,4%,66%)] transition-transform duration-200 ${
-                  openIndex === index ? 'rotate-180' : ''
-                }`}
+                className="h-5 w-5 flex-shrink-0 text-fg-3 transition-transform duration-200 group-open:rotate-180"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -67,13 +56,9 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs, withSchema = true }) => {
                   d="M19 9l-7 7-7-7"
                 />
               </svg>
-            </button>
-            {openIndex === index && (
-              <div className="px-6 pb-5">
-                <p className="leading-relaxed text-[hsl(240,4%,66%)]">{faq.answer}</p>
-              </div>
-            )}
-          </div>
+            </summary>
+            <p className="mt-2 text-body text-fg-2">{faq.answer}</p>
+          </details>
         ))}
       </div>
     </section>

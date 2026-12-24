@@ -53,83 +53,88 @@ export default async function DomainPage({ params }: Props) {
 
   return (
     <DomainLayout currentPath={`/${domainSlug}`}>
-      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8">
-        <Breadcrumbs items={breadcrumbs} />
+      <div className="min-h-screen bg-bg px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+        <div className="mx-auto max-w-5xl">
+          <Breadcrumbs items={breadcrumbs} />
 
-        {/* AEO direct-answer summary */}
-        <p className="mb-6 text-base leading-relaxed text-[hsl(240,4%,66%)]">{domain.aeoSummary}</p>
-
-        {/* Hero */}
-        <div className="mb-16">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="text-5xl">{domain.icon}</span>
-            {domain.isPlaceholder && (
-              <span className="coming-soon-pulse rounded-full border border-white/20 bg-white/[0.05] px-3 py-1 text-xs text-[hsl(240,4%,66%)]">
-                Coming Soon
+          {/* Hero */}
+          <header className="mb-12">
+            <div className="mb-4 flex items-center gap-3">
+              <span
+                className="flex h-16 w-16 items-center justify-center rounded-3xl bg-sun-soft text-4xl"
+                aria-hidden="true"
+              >
+                {domain.icon}
               </span>
-            )}
-          </div>
-
-          <h1
-            className="animate-fade-rise mb-4 text-5xl text-white sm:text-6xl"
-            style={{ fontFamily: "'Instrument Serif', serif" }}
-          >
-            {domain.name} Prep Kit
-          </h1>
-          <p className="animate-fade-rise-delay max-w-3xl text-lg leading-relaxed text-[hsl(240,4%,66%)]">
-            {domain.description}
-          </p>
-
-          {!domain.isPlaceholder && (
-            <div className="animate-fade-rise-delay-2 mt-6 flex gap-4">
-              <span className="rounded-full border border-white/10 px-4 py-1.5 text-sm text-[hsl(240,4%,66%)]">
-                {domain.subDomains.length} specializations
-              </span>
-              <span className="rounded-full border border-white/10 px-4 py-1.5 text-sm text-[hsl(240,4%,66%)]">
-                {resourceCount} resources
-              </span>
+              {domain.isPlaceholder && (
+                <span className="rounded-full bg-sun-soft px-3 py-1 text-caption font-semibold text-sun-ink">
+                  Coming Soon
+                </span>
+              )}
             </div>
-          )}
-        </div>
 
-        {/* Sub-domain Grid */}
-        <section>
-          <h2
-            className="mb-8 text-3xl text-white sm:text-4xl"
-            style={{ fontFamily: "'Instrument Serif', serif" }}
-          >
-            Specializations
-          </h2>
+            <h1 className="mb-4 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              {domain.name} Prep Kit
+            </h1>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {domain.subDomains.map((sd) => (
-              <Link key={sd.slug} href={`/${domain.slug}/${sd.slug}`} className="group block">
-                <div className="glass-card flex h-full flex-col p-8">
-                  <div className="mb-6 flex items-start justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 text-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                      {sd.icon}
+            {/* AEO direct-answer summary */}
+            <p className="mb-3 max-w-3xl text-body-lg text-fg">{domain.aeoSummary}</p>
+            <p className="max-w-3xl text-body text-fg-2">{domain.description}</p>
+
+            {!domain.isPlaceholder && (
+              <div className="mt-6 flex flex-wrap gap-2">
+                <span className="rounded-full bg-surface px-4 py-1.5 text-small font-semibold text-fg-2 ring-1 ring-border">
+                  {domain.subDomains.length} specializations
+                </span>
+                <span className="rounded-full bg-surface px-4 py-1.5 text-small font-semibold text-fg-2 ring-1 ring-border">
+                  {resourceCount} resources
+                </span>
+              </div>
+            )}
+          </header>
+
+          {/* Sub-domain Grid */}
+          <section aria-labelledby="specializations-t">
+            <h2
+              id="specializations-t"
+              className="mb-6 text-h2 font-bold tracking-[-0.02em] text-fg"
+            >
+              Specializations
+            </h2>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {domain.subDomains.map((sd) => (
+                <Link
+                  key={sd.slug}
+                  href={`/${domain.slug}/${sd.slug}`}
+                  className="group block rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                >
+                  <div className="flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-border transition group-hover:-translate-y-0.5 group-hover:shadow-lift sm:p-6">
+                    <div className="mb-5 flex items-start justify-between gap-3">
+                      <div
+                        className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sun-soft text-2xl"
+                        aria-hidden="true"
+                      >
+                        {sd.icon}
+                      </div>
+                      <span className="rounded-full bg-leaf-soft px-3 py-1 text-caption font-semibold text-leaf-ink">
+                        {sd.resources.length} resources
+                      </span>
                     </div>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium tracking-wide text-[hsl(240,4%,66%)]">
-                      {sd.resources.length} resources
-                    </span>
-                  </div>
-                  <h3
-                    className="mb-3 text-2xl tracking-tight text-white transition-colors group-hover:text-white"
-                    style={{ fontFamily: "'Instrument Serif', serif" }}
-                  >
-                    {sd.name}
-                  </h3>
-                  <p className="mb-6 line-clamp-2 flex-1 text-sm leading-relaxed text-[hsl(240,4%,66%)]">
-                    {sd.description}
-                  </p>
-                  <div className="mt-auto flex items-center text-sm font-medium tracking-wide text-[hsl(240,4%,66%)] transition-colors group-hover:text-white">
-                    Explore Specialization
-                    <div className="ml-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 transition-all group-hover:bg-white/10 group-hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                    <h3 className="mb-2 text-h3 font-bold tracking-[-0.01em] text-fg group-hover:underline">
+                      {sd.name}
+                    </h3>
+                    <p className="mb-5 line-clamp-3 flex-1 text-small text-fg-2">
+                      {sd.description}
+                    </p>
+                    <div className="mt-auto flex items-center text-small font-semibold text-signal">
+                      Explore Specialization
                       <svg
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                        className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
+                        aria-hidden="true"
                       >
                         <path
                           strokeLinecap="round"
@@ -140,14 +145,14 @@ export default async function DomainPage({ params }: Props) {
                       </svg>
                     </div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
+                </Link>
+              ))}
+            </div>
+          </section>
 
-        {/* FAQ */}
-        <FAQSection faqs={domain.faqs} />
+          {/* FAQ */}
+          <FAQSection faqs={domain.faqs} />
+        </div>
       </div>
     </DomainLayout>
   )

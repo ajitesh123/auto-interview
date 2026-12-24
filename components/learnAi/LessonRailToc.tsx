@@ -45,7 +45,7 @@ export default function LessonRailToc({ items }: { items: RailItem[] }) {
   return (
     <nav aria-label="In this lesson">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+        <span className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
           In this lesson
         </span>
         <span className="text-caption tabular-nums text-fg-3">
@@ -71,7 +71,7 @@ export default function LessonRailToc({ items }: { items: RailItem[] }) {
               <a
                 href={`#${it.id}`}
                 aria-current={on ? 'location' : undefined}
-                className={`group flex items-start gap-2.5 rounded-lg px-2 py-1.5 text-small leading-snug transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal-strong ${
+                className={`group flex items-start gap-2.5 rounded-xl px-2 py-1.5 text-small leading-snug transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal-strong ${
                   on ? 'bg-signal-tint text-fg' : 'text-fg-2 hover:bg-muted hover:text-fg'
                 }`}
               >
@@ -87,9 +87,7 @@ export default function LessonRailToc({ items }: { items: RailItem[] }) {
                 />
                 <span className="min-w-0">
                   {it.n !== undefined && (
-                    <span className="mr-1 font-mono text-caption tabular-nums text-fg-3">
-                      {it.n}.
-                    </span>
+                    <span className="mr-1 text-caption tabular-nums text-fg-3">{it.n}.</span>
                   )}
                   {it.label}
                 </span>

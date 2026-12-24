@@ -25,11 +25,11 @@ import {
 const fmt = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 })
 
 const fieldCls =
-  'mt-1.5 h-11 w-full rounded-lg bg-surface px-3 text-body tabular-nums text-fg ring-1 ring-inset ring-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 h-11 w-full rounded-xl bg-surface px-3 text-body tabular-nums text-fg ring-1 ring-inset ring-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
 
 const pill = (on: boolean) =>
-  `h-10 whitespace-nowrap rounded-full px-3 text-small font-semibold ring-1 ring-inset transition-colors duration-fast ${
-    on ? 'bg-ink text-ink-fg ring-ink' : 'bg-surface text-fg ring-border-strong hover:bg-muted'
+  `h-11 whitespace-nowrap rounded-full px-3.5 text-small font-semibold ring-1 ring-inset transition-colors duration-fast ${
+    on ? 'bg-fg text-white ring-fg' : 'bg-surface text-fg ring-border-strong hover:bg-muted'
   }`
 
 const PRESETS = GGUF_MODELS.filter((m) => m.arch)
@@ -85,7 +85,7 @@ export default function QuantFitCalculator() {
     res.verdict === 'fits' ? 'Fits' : res.verdict === 'tight' ? 'Tight' : 'Does not fit'
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
+    <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block text-small font-medium text-fg" htmlFor={`${id}-m`}>
           Model
@@ -118,7 +118,7 @@ export default function QuantFitCalculator() {
         </label>
 
         {custom && (
-          <div className="grid grid-cols-1 gap-4 rounded-lg bg-muted p-4 min-[420px]:grid-cols-2 sm:col-span-2 md:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 rounded-xl bg-muted p-4 min-[420px]:grid-cols-2 sm:col-span-2 md:grid-cols-4">
             {(
               [
                 ['Parameters (billions)', params, setParams, 'p'],
@@ -132,7 +132,7 @@ export default function QuantFitCalculator() {
                 className="block min-w-0 text-caption font-medium text-fg"
                 htmlFor={`${id}-${key}`}
               >
-                <span className={key === 'p' ? '' : 'break-all font-mono'}>{label}</span>
+                <span className={key === 'p' ? '' : 'break-all tabular-nums'}>{label}</span>
                 <input
                   id={`${id}-${key}`}
                   type="number"
@@ -146,11 +146,11 @@ export default function QuantFitCalculator() {
               </label>
             ))}
             <p className="text-caption text-fg-2 min-[420px]:col-span-2 md:col-span-4">
-              Open the model&rsquo;s <span className="font-mono">config.json</span> on Hugging Face.
-              No <span className="font-mono">head_dim</span>? Use hidden_size ÷ num_attention_heads.
-              Weights here are estimated from parameters × bits per weight; sliding-window or
-              latent-attention models (Gemma, DeepSeek) need less KV cache than this; real files can
-              differ by a few percent.
+              Open the model&rsquo;s <code>config.json</code> on Hugging Face. No{' '}
+              <code>head_dim</code>? Use hidden_size ÷ num_attention_heads. Weights here are
+              estimated from parameters × bits per weight; sliding-window or latent-attention models
+              (Gemma, DeepSeek) need less KV cache than this; real files can differ by a few
+              percent.
             </p>
           </div>
         )}
@@ -166,7 +166,7 @@ export default function QuantFitCalculator() {
                 type="button"
                 aria-pressed={quant === x.id}
                 onClick={() => setQuant(x.id)}
-                className={`${pill(quant === x.id)} font-mono`}
+                className={`${pill(quant === x.id)} tabular-nums`}
               >
                 {x.id}
               </button>
@@ -253,7 +253,7 @@ export default function QuantFitCalculator() {
                 />
               </div>
               <div
-                className="absolute -top-1 h-6 w-0.5 bg-ink transition-[left] duration-slow ease-out motion-reduce:transition-none"
+                className="absolute -top-1 h-6 w-0.5 bg-fg transition-[left] duration-slow ease-out motion-reduce:transition-none"
                 style={{ left: `calc(${Math.min(memPct, 100)}% - 1px)` }}
               />
             </div>
@@ -284,7 +284,7 @@ export default function QuantFitCalculator() {
               </div>
               <div>
                 <dt className="flex items-center gap-1.5 text-caption text-fg-2">
-                  <span className="inline-block h-2.5 w-0.5 bg-ink" />
+                  <span className="inline-block h-2.5 w-0.5 bg-fg" />
                   Your memory
                 </dt>
                 <dd className="mt-0.5 text-body-lg font-semibold tabular-nums text-fg">
@@ -303,7 +303,7 @@ export default function QuantFitCalculator() {
               </div>
             </dl>
 
-            <p className="mt-5 rounded-lg bg-muted px-4 py-3 text-small leading-relaxed text-fg">
+            <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-small leading-relaxed text-fg">
               {res.verdict === 'fits' && (
                 <>
                   <strong>This fits.</strong> {fmt(res.left)} GB stays free for your apps and the
@@ -333,7 +333,7 @@ export default function QuantFitCalculator() {
                       <button
                         type="button"
                         onClick={() => setQuant(best)}
-                        className="inline-flex min-h-10 items-center px-1 font-mono font-semibold text-signal-strong underline underline-offset-4"
+                        className="inline-flex min-h-11 items-center px-1 font-semibold tabular-nums text-signal-strong underline underline-offset-4"
                       >
                         {best}
                       </button>

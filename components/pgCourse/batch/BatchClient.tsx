@@ -16,9 +16,9 @@ import { CopyButton } from '@/components/roleKits/KitClient'
 const P = 'aiv:ycbatch:'
 const EVT = 'aiv:ycbatch'
 const DAY = 86400000
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'w-full rounded-xl border border-border-input bg-bg px-3 py-2.5 text-small text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none'
+  'min-h-11 w-full rounded-2xl border border-border-input bg-bg px-3 py-2.5 text-body text-fg placeholder:text-fg-3 focus:border-signal focus:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 sm:text-small'
 const label = 'text-caption font-semibold text-fg'
 
 function readRaw(key: string): string | null {
@@ -122,7 +122,7 @@ const readPassed = (total = 12): Record<number, boolean> => {
 type WeekLite = { week: number; slug: string; title: string; challenge: string }
 
 const btnPrimary =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong disabled:opacity-50'
+  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-fg px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-50'
 const btnSecondary =
   'inline-flex h-11 items-center justify-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted'
 const btnQuiet =
@@ -185,7 +185,7 @@ export function ChallengePanel({
 
   return (
     <div
-      className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6"
+      className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6"
       data-challenge-panel
     >
       {!start ? (
@@ -366,7 +366,7 @@ export function ChallengePanel({
                 Restart
               </button>
             ) : (
-              <span className="flex flex-wrap items-center gap-2 rounded-xl bg-muted px-3 py-2 text-caption text-fg-2">
+              <span className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted px-3 py-2 text-caption text-fg-2">
                 Restart clears your dates and passed weeks. Your notes and numbers stay.
                 <button
                   type="button"
@@ -439,7 +439,7 @@ export function PassedToggle({ week }: { week: number }) {
     >
       <span
         aria-hidden="true"
-        className={`flex h-5 w-5 items-center justify-center rounded-full border text-[12px] ${
+        className={`flex h-5 w-5 items-center justify-center rounded-full border text-kicker ${
           passed ? 'border-success bg-success text-white' : 'border-border-input'
         }`}
       >
@@ -539,7 +539,7 @@ export function GrowthTracker({ total = 12 }: { total?: number }) {
             className={`${field} h-11`}
           />
         </label>
-        <div className="rounded-xl bg-muted px-4 py-2.5" aria-live="polite">
+        <div className="rounded-2xl bg-muted px-4 py-2.5" aria-live="polite">
           <div className="text-caption text-fg-3">Average weekly growth</div>
           <div className="text-h3 font-semibold tabular-nums text-fg">
             {avg === null ? '—' : fmtPct(avg)}
@@ -555,7 +555,7 @@ export function GrowthTracker({ total = 12 }: { total?: number }) {
         // Scrollable region must be keyboard-focusable (WCAG 2.1.1)
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
-        className="overflow-x-auto rounded-xl border border-border bg-surface"
+        className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
       >
         <table className="w-full text-small tabular-nums">
           <thead className="bg-muted text-left text-fg-2">
@@ -591,7 +591,7 @@ export function GrowthTracker({ total = 12 }: { total?: number }) {
                       onChange={(e) =>
                         setMetric(w, e.target.value === '' ? null : Number(e.target.value))
                       }
-                      className={`${field} h-10 w-full max-w-[9rem] py-1.5`}
+                      className={`${field} h-11 w-full max-w-[9rem] py-1.5`}
                     />
                   </td>
                   <td
@@ -645,7 +645,7 @@ function GrowthChart({ vals }: { vals: (number | null)[] }) {
   const count = pts.length
 
   return (
-    <figure className="rounded-xl border border-border bg-surface p-3 md:p-4">
+    <figure className="rounded-3xl bg-surface p-3 ring-1 ring-border md:p-4">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full"
@@ -671,14 +671,14 @@ function GrowthChart({ vals }: { vals: (number | null)[] }) {
               x={pad.l - 6}
               y={y(maxV * f) + 4}
               textAnchor="end"
-              className="fill-fg-3 text-[11px]"
+              className="fill-fg-3 text-kicker"
             >
               {Math.round(maxV * f).toLocaleString('en-IN')}
             </text>
           </g>
         ))}
         {vals.map((_, i) => (
-          <text key={i} x={x(i)} y={H - 8} textAnchor="middle" className="fill-fg-3 text-[11px]">
+          <text key={i} x={x(i)} y={H - 8} textAnchor="middle" className="fill-fg-3 text-kicker">
             {i + 1}
           </text>
         ))}
@@ -762,7 +762,7 @@ export function Assignments({
           {n} of {items.length} done
         </span>
       </div>
-      <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+      <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-surface ring-1 ring-border">
         {items.map((a) => {
           const on = !!done[a.id]
           return (
@@ -823,11 +823,9 @@ function OfficeHoursItem({ id, n, q, why }: { id: string; n: number; q: string; 
     return () => clearTimeout(t)
   }, [saved])
   return (
-    <li className="rounded-xl border border-border bg-surface p-4 md:p-5">
+    <li className="rounded-2xl bg-surface p-4 ring-1 ring-border md:p-5">
       <div className="flex gap-3">
-        <span className="font-mono text-caption tabular-nums text-fg-3">
-          {String(n).padStart(2, '0')}
-        </span>
+        <span className="text-caption tabular-nums text-fg-3">{String(n).padStart(2, '0')}</span>
         <div className="min-w-0 flex-1">
           <label htmlFor={`oh-${id}`} className="text-body font-semibold text-fg">
             {q}
@@ -848,7 +846,7 @@ function OfficeHoursItem({ id, n, q, why }: { id: string; n: number; q: string; 
             {saved ? 'Saved on this device' : ''}
           </div>
           <details className="group mt-1">
-            <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 text-caption font-semibold text-signal-strong [&::-webkit-details-marker]:hidden">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-caption font-semibold text-signal-strong [&::-webkit-details-marker]:hidden">
               Why a partner asks this
               <span
                 aria-hidden="true"
@@ -986,7 +984,7 @@ export function WeeklyUpdate({
         </div>
         <pre
           data-update-text
-          className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-ink p-4 font-mono text-[13px] leading-relaxed text-ink-fg md:p-5"
+          className="mt-3 whitespace-pre-wrap break-words rounded-2xl bg-muted p-4 text-caption leading-relaxed text-fg ring-1 ring-border md:p-5"
         >
           {text}
         </pre>
@@ -1045,7 +1043,7 @@ export function PitchBuilder({ seconds = 60, note }: { seconds?: number; note?: 
         ))}
       </div>
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-xl border border-border bg-surface p-4 md:p-5" aria-live="polite">
+        <div className="rounded-2xl bg-surface p-4 ring-1 ring-border md:p-5" aria-live="polite">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-small font-semibold text-fg">
               {words} words · about {secs}s spoken
@@ -1068,7 +1066,7 @@ export function PitchBuilder({ seconds = 60, note }: { seconds?: number; note?: 
           <span className={`${kicker} text-fg-3`}>Your script</span>
           <CopyButton text={script} label="Copy script" />
         </div>
-        <p className="mt-3 min-h-[6rem] whitespace-pre-wrap rounded-xl bg-muted p-4 text-small text-fg">
+        <p className="mt-3 min-h-[6rem] whitespace-pre-wrap rounded-2xl bg-muted p-4 text-small text-fg">
           {script || 'Fill in the parts on the left; your script appears here in order.'}
         </p>
       </div>

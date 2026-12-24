@@ -30,7 +30,7 @@ export default function QuantSizeTable() {
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         aria-label="GGUF file sizes by quant type for three models"
-        className="overflow-x-auto rounded-xl border border-border bg-surface"
+        className="overflow-x-auto rounded-2xl bg-surface ring-1 ring-border"
       >
         <table className="w-full min-w-[640px] text-left text-small tabular-nums">
           <thead className="bg-muted text-fg-2">
@@ -60,7 +60,7 @@ export default function QuantSizeTable() {
           </thead>
           <tbody>
             <tr className="border-t border-border">
-              <th scope="row" className={`sticky left-0 bg-surface font-mono ${th} text-fg-2`}>
+              <th scope="row" className={`sticky left-0 bg-surface tabular-nums ${th} text-fg-2`}>
                 16/32-bit
               </th>
               <td className={`${td} text-fg-2`}>16 / 32</td>
@@ -78,7 +78,7 @@ export default function QuantSizeTable() {
               >
                 <th
                   scope="row"
-                  className={`sticky left-0 font-mono ${th} text-fg ${q.id === 'Q4_K_M' ? 'bg-signal-tint' : 'bg-surface'}`}
+                  className={`sticky left-0 tabular-nums ${th} text-fg ${q.id === 'Q4_K_M' ? 'bg-signal-tint' : 'bg-surface'}`}
                 >
                   {q.id}
                 </th>

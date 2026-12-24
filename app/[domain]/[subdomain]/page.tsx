@@ -56,73 +56,72 @@ export default async function SubDomainPage({ params }: Props) {
 
   return (
     <DomainLayout currentPath={`/${domainSlug}/${subDomainSlug}`}>
-      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8">
-        <Breadcrumbs items={breadcrumbs} />
+      <div className="min-h-screen bg-bg px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+        <div className="mx-auto max-w-5xl">
+          <Breadcrumbs items={breadcrumbs} />
 
-        {/* AEO summary */}
-        <p className="mb-6 text-base leading-relaxed text-[hsl(240,4%,66%)]">
-          {subDomain.aeoSummary}
-        </p>
+          {/* Header */}
+          <header className="mb-10">
+            <div className="mb-4 flex items-center gap-3">
+              <span
+                className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sun-soft text-3xl"
+                aria-hidden="true"
+              >
+                {subDomain.icon}
+              </span>
+              <span className="rounded-full bg-surface px-3 py-1 text-caption font-semibold text-fg-2 ring-1 ring-border">
+                {domain.name}
+              </span>
+            </div>
 
-        {/* Header */}
-        <div className="mb-12">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="text-4xl">{subDomain.icon}</span>
-            <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-[hsl(240,4%,66%)]">
-              {domain.name}
-            </span>
-          </div>
+            <h1 className="mb-4 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              {subDomain.name} Interview Prep
+            </h1>
 
-          <h1
-            className="animate-fade-rise mb-4 text-4xl text-white sm:text-5xl"
-            style={{ fontFamily: "'Instrument Serif', serif" }}
-          >
-            {subDomain.name} Interview Prep
-          </h1>
-          <p className="animate-fade-rise-delay max-w-3xl text-base leading-relaxed text-[hsl(240,4%,66%)]">
-            {subDomain.description}
-          </p>
-        </div>
+            {/* AEO summary */}
+            <p className="mb-3 max-w-3xl text-body-lg text-fg">{subDomain.aeoSummary}</p>
+            <p className="max-w-3xl text-body text-fg-2">{subDomain.description}</p>
+          </header>
 
-        {/* 3-Tab Content Hub */}
-        <ContentHubTabs subDomain={subDomain} domainSlug={domainSlug} />
+          {/* 3-Tab Content Hub */}
+          <ContentHubTabs subDomain={subDomain} domainSlug={domainSlug} />
 
-        {/* FAQ */}
-        <FAQSection faqs={subDomain.faqs} />
+          {/* FAQ */}
+          <FAQSection faqs={subDomain.faqs} />
 
-        {/* Sibling Sub-domains (internal linking) */}
-        {siblings.length > 0 && (
-          <section className="border-t border-white/[0.08] py-12">
-            <h2
-              className="mb-6 text-2xl text-white"
-              style={{ fontFamily: "'Instrument Serif', serif" }}
-            >
-              Other {domain.name} Specializations
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {siblings.map((sd) => (
-                <Link
-                  key={sd.slug}
-                  href={`/${domain.slug}/${sd.slug}`}
-                  className="glass-card group flex items-center gap-4 p-4"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 text-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                    {sd.icon}
-                  </div>
-                  <div>
-                    <span className="block text-sm font-medium text-white transition-colors group-hover:text-white/90">
-                      {sd.name}
-                    </span>
-                    <span className="block text-xs font-medium tracking-wide text-[hsl(240,4%,66%)]">
-                      {sd.resources.length} resources
-                    </span>
-                  </div>
-                  <div className="ml-auto flex h-8 w-8 items-center justify-center rounded-full bg-white/5 transition-all group-hover:bg-white/10 group-hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+          {/* Sibling Sub-domains (internal linking) */}
+          {siblings.length > 0 && (
+            <section className="border-t border-border py-10" aria-labelledby="siblings-t">
+              <h2 id="siblings-t" className="mb-5 text-h3 font-bold tracking-[-0.01em] text-fg">
+                Other {domain.name} Specializations
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {siblings.map((sd) => (
+                  <Link
+                    key={sd.slug}
+                    href={`/${domain.slug}/${sd.slug}`}
+                    className="group flex min-h-11 items-center gap-4 rounded-3xl bg-surface p-4 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                  >
+                    <div
+                      className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-sun-soft text-2xl"
+                      aria-hidden="true"
+                    >
+                      {sd.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-small font-bold text-fg group-hover:underline">
+                        {sd.name}
+                      </span>
+                      <span className="block text-caption text-fg-3">
+                        {sd.resources.length} resources
+                      </span>
+                    </div>
                     <svg
-                      className="h-4 w-4 text-[hsl(240,4%,66%)] transition-transform group-hover:translate-x-0.5 group-hover:text-white"
+                      className="ml-auto h-4 w-4 flex-shrink-0 text-fg-3 transition-transform group-hover:translate-x-0.5"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
+                      aria-hidden="true"
                     >
                       <path
                         strokeLinecap="round"
@@ -131,12 +130,12 @@ export default async function SubDomainPage({ params }: Props) {
                         d="M9 5l7 7-7 7"
                       />
                     </svg>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       </div>
     </DomainLayout>
   )

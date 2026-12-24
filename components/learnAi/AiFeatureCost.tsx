@@ -14,7 +14,7 @@ import {
 // computed in the browser. Prices live in data/learnAi/aiFeatureCost.ts with their sources.
 
 const fieldCls =
-  'mt-1.5 h-11 w-full rounded-lg bg-surface px-3 text-body tabular-nums text-fg ring-1 ring-inset ring-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 h-11 w-full rounded-xl bg-surface px-3 text-body tabular-nums text-fg ring-1 ring-inset ring-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
 
 const PRESETS: { id: string; label: string; u: Usage }[] = [
   { id: 'triage', label: 'Ticket triage (the worked example)', u: WORKED },
@@ -108,7 +108,7 @@ export default function AiFeatureCost() {
   }
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
+    <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
       <div className="grid gap-4 sm:grid-cols-3">
         <label className="block text-small font-medium text-fg sm:col-span-3" htmlFor={`${id}-p`}>
           Start from a feature
@@ -171,13 +171,13 @@ export default function AiFeatureCost() {
               ))}
             </ul>
             {haikuLong && (
-              <p className="mt-4 rounded-lg bg-muted px-4 py-3 text-small text-fg">
+              <p className="mt-4 rounded-xl bg-muted px-4 py-3 text-small text-fg">
                 Over 100,000 input tokens a request, Claude Haiku 5.5 switches to its long-prompt
                 price ($0.50 in, $2.50 out per million), and that is what you see above.
               </p>
             )}
             {unpriced.length > 0 && (
-              <p className="mt-3 rounded-lg bg-muted px-4 py-3 text-small text-fg">
+              <p className="mt-3 rounded-xl bg-muted px-4 py-3 text-small text-fg">
                 Not shown: {unpriced.map((m) => m.name).join(', ')}. Over 272,000 input tokens a
                 request OpenAI charges a higher long-context price, which this calculator does not
                 model.

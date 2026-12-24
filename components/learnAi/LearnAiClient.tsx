@@ -91,7 +91,7 @@ export function MarkComplete({
         className={
           done
             ? 'inline-flex h-11 items-center gap-2 rounded-full bg-success-soft px-5 text-small font-semibold text-success-strong ring-1 ring-inset ring-success/30 transition-colors duration-fast'
-            : 'inline-flex h-11 items-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white shadow-e1 transition-colors duration-fast hover:bg-signal-strong'
+            : 'inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal'
         }
       >
         {done && <Check />}
@@ -124,7 +124,7 @@ export function DoneMark({
   const done = Boolean(p.done[slug])
   return (
     <span
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-caption tabular-nums ring-1 ring-inset transition-colors duration-fast ${
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-caption tabular-nums ring-1 ring-inset transition-colors duration-fast ${
         done ? 'bg-signal text-white ring-signal' : 'bg-surface text-fg-2 ring-border-strong'
       }`}
     >
@@ -160,9 +160,9 @@ export function HubResume({
     lessons.find((l) => !p.done[l.slug])
   const pct = Math.round((doneCount / lessons.length) * 100)
   return (
-    <div className="mt-8 max-w-xl rounded-xl border border-border bg-surface p-5">
+    <div className="mt-8 max-w-xl rounded-3xl bg-surface p-5 ring-1 ring-border">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+        <span className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
           Your progress · saved on this device
         </span>
         <span className="text-small font-semibold tabular-nums text-fg">
@@ -202,7 +202,7 @@ export function YouTubeFacade({ id, title, start }: { id: string; title: string;
   const [play, setPlay] = useState(false)
   const src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`
   return (
-    <div className="relative aspect-video overflow-hidden rounded-xl bg-ink ring-1 ring-black/5">
+    <div className="relative aspect-video overflow-hidden rounded-3xl bg-muted ring-1 ring-border">
       {play ? (
         <iframe
           src={src}
@@ -231,7 +231,7 @@ export function YouTubeFacade({ id, title, start }: { id: string; title: string;
             height={360}
             className="absolute inset-0 h-full w-full object-cover opacity-90 transition-opacity duration-fast group-hover:opacity-100"
           />
-          <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-e3 transition-transform duration-fast group-hover:scale-105">
+          <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-fg shadow-lift transition-transform duration-fast group-hover:scale-105">
             <svg viewBox="0 0 24 24" aria-hidden="true" className="ml-0.5 h-6 w-6 fill-current">
               <path d="M8 5.5v13l11-6.5z" />
             </svg>
@@ -258,9 +258,9 @@ export function Quiz({
         const pick = picked[qi]
         const locked = pick !== null
         return (
-          <fieldset key={it.q} className="rounded-xl border border-border bg-surface p-5 md:p-6">
+          <fieldset key={it.q} className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
             <legend className="sr-only">Question {qi + 1}</legend>
-            <p className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+            <p className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
               Question {qi + 1} of {items.length}
             </p>
             <p className="mt-2 text-body font-semibold text-fg">{it.q}</p>
@@ -278,9 +278,9 @@ export function Quiz({
                     type="button"
                     disabled={locked}
                     onClick={() => setPicked((p) => p.map((x, i) => (i === qi ? oi : x)))}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-lg px-4 py-2.5 text-left text-small ring-1 ring-inset transition-colors duration-fast disabled:cursor-default ${cls}`}
+                    className={`flex min-h-11 w-full items-start gap-3 rounded-xl px-4 py-2.5 text-left text-small ring-1 ring-inset transition-colors duration-fast disabled:cursor-default ${cls}`}
                   >
-                    <span className="mt-0.5 w-4 shrink-0 font-mono text-caption text-fg-3">
+                    <span className="mt-0.5 w-4 shrink-0 text-caption tabular-nums text-fg-3">
                       {String.fromCharCode(65 + oi)}
                     </span>
                     <span className="flex-1">{o}</span>
@@ -311,7 +311,7 @@ export function Quiz({
       })}
       {answered === items.length && (
         <div
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-signal-tint p-5 ring-1 ring-inset ring-signal/15"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-sun-soft p-5 ring-1 ring-border"
           aria-live="polite"
         >
           <p className="text-body font-semibold text-fg">

@@ -23,7 +23,7 @@ const MARK: Record<Level, { label: string; cls: string }> = {
 }
 
 const btn =
-  'inline-flex h-9 items-center rounded-full px-4 text-small font-medium ring-1 ring-inset ring-border-strong text-fg transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'inline-flex min-h-11 items-center rounded-full px-4 text-small font-medium ring-1 ring-inset ring-border-strong text-fg transition-colors duration-fast hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
 
 export default function InstructionFileChecker() {
   const id = useId()
@@ -49,7 +49,7 @@ export default function InstructionFileChecker() {
           document.getElementById(`${id}-tab-${next}`)?.focus()
         }
       }}
-      className={`-mb-px border-b-2 px-1 pb-3 text-small font-medium transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong ${
+      className={`-mb-px min-h-11 border-b-2 px-1 pb-2 text-small font-semibold transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong ${
         tab === t ? 'border-signal text-fg' : 'border-transparent text-fg-3 hover:text-fg'
       }`}
     >
@@ -58,7 +58,7 @@ export default function InstructionFileChecker() {
   )
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-5 md:p-6">
+    <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-6">
       <div
         role="tablist"
         aria-label="Instruction file tools"
@@ -96,7 +96,7 @@ export default function InstructionFileChecker() {
               onChange={(e) => setText(e.target.value)}
               spellCheck={false}
               rows={18}
-              className="mt-1.5 w-full resize-y rounded-lg bg-bg p-3 font-mono text-caption leading-relaxed text-fg ring-1 ring-inset ring-border-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong"
+              className="mt-1.5 w-full resize-y rounded-2xl bg-bg p-3 text-body leading-relaxed text-fg ring-1 ring-inset ring-border-strong [font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong sm:text-caption"
             />
             <p className="mt-1.5 text-caption text-fg-3">
               Checked in your browser; nothing is sent anywhere. Still, never paste a real key.
@@ -110,7 +110,7 @@ export default function InstructionFileChecker() {
                 : `${report.passed} of ${report.total} checks pass, ${report.findings.filter((x) => x.level === 'fail').length} to fix, ${report.findings.filter((x) => x.level === 'warn').length} to improve.`}
             </p>
             {report.lines === 0 ? (
-              <p className="rounded-lg bg-muted px-4 py-3 text-small text-fg-2">
+              <p className="rounded-xl bg-muted px-4 py-3 text-small text-fg-2">
                 Paste a file, or load one of the two examples.
               </p>
             ) : (
@@ -122,7 +122,7 @@ export default function InstructionFileChecker() {
                     ['Checks', `${report.passed} of ${report.total}`, 'pass'],
                   ].map(([k, v, s]) => (
                     <div key={k} className="min-w-0">
-                      <dt className="font-mono text-kicker uppercase tracking-[0.08em] text-fg-3">
+                      <dt className="text-caption font-semibold uppercase tracking-[0.08em] text-fg-3">
                         {k}
                       </dt>
                       <dd className="mt-1 text-h4 font-semibold tabular-nums text-fg">{v}</dd>
@@ -132,7 +132,7 @@ export default function InstructionFileChecker() {
                 </dl>
                 <ul className="mt-4 space-y-3">
                   {report.findings.map((f) => (
-                    <li key={f.id} className="rounded-lg border border-border p-3">
+                    <li key={f.id} className="rounded-xl border border-border p-3">
                       <div className="flex items-start gap-2.5">
                         <span
                           className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-caption font-medium ${MARK[f.level].cls}`}
@@ -184,7 +184,7 @@ export default function InstructionFileChecker() {
                 return (
                   <label
                     key={t.id}
-                    className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
+                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
                       on ? 'border-signal bg-signal-tint' : 'border-border hover:bg-muted'
                     }`}
                   >
@@ -210,8 +210,8 @@ export default function InstructionFileChecker() {
             <p className="text-body text-fg">{plan.note}</p>
             {plan.files.map((file) => (
               <div key={file.path} className="mt-4">
-                <div className="font-mono text-small font-medium text-fg-2">{file.path}</div>
-                <pre className="mt-1.5 whitespace-pre-wrap break-words rounded-lg bg-bg p-3 font-mono text-caption leading-relaxed text-fg ring-1 ring-inset ring-border">
+                <div className="text-small font-medium tabular-nums text-fg-2">{file.path}</div>
+                <pre className="mt-1.5 whitespace-pre-wrap break-words rounded-2xl bg-bg p-3 text-caption leading-relaxed text-fg ring-1 ring-inset ring-border">
                   {file.body}
                 </pre>
               </div>

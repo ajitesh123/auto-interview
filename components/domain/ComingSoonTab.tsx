@@ -11,14 +11,15 @@ const ComingSoonTab: React.FC<ComingSoonTabProps> = ({ featureName, description 
   const [showNotify, setShowNotify] = useState(false)
 
   return (
-    <div className="flex flex-col items-center justify-center py-20 text-center">
+    <div className="flex flex-col items-center justify-center rounded-3xl bg-surface px-5 py-12 text-center shadow-lift ring-1 ring-border sm:px-8 sm:py-16">
       {/* Lock Icon */}
-      <div className="coming-soon-pulse mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03]">
+      <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-sun-soft">
         <svg
-          className="h-10 w-10 text-[hsl(240,4%,66%)]"
+          className="h-10 w-10 text-fg-2"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -30,30 +31,30 @@ const ComingSoonTab: React.FC<ComingSoonTabProps> = ({ featureName, description 
       </div>
 
       {/* Badge */}
-      <span className="mb-4 inline-block rounded-full border border-white/20 bg-white/[0.05] px-4 py-1.5 text-sm font-medium text-white">
+      <span className="mb-4 inline-block rounded-full bg-sun-soft px-4 py-1.5 text-small font-semibold text-sun-ink">
         Coming Soon
       </span>
 
       {/* Feature Name */}
-      <h3
-        className="mb-3 text-2xl text-white sm:text-3xl"
-        style={{ fontFamily: "'Instrument Serif', serif" }}
-      >
-        {featureName}
-      </h3>
+      <h3 className="mb-3 text-h2 font-bold tracking-[-0.02em] text-fg">{featureName}</h3>
 
       {/* Description */}
-      <p className="mb-8 max-w-md text-base leading-relaxed text-[hsl(240,4%,66%)]">
-        {description}
-      </p>
+      <p className="mb-8 max-w-md text-body text-fg-2">{description}</p>
 
       {/* Notify Button */}
       {!showNotify ? (
         <button
+          type="button"
           onClick={() => setShowNotify(true)}
-          className="liquid-glass flex cursor-pointer items-center gap-2 rounded-full px-8 py-3 text-sm text-white transition-transform hover:scale-[1.03]"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
         >
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -64,13 +65,14 @@ const ComingSoonTab: React.FC<ComingSoonTabProps> = ({ featureName, description 
           Notify Me When Available
         </button>
       ) : (
-        <div className="animate-fade-rise flex flex-col items-center gap-3">
-          <div className="flex items-center gap-2 text-sm text-white">
+        <div className="animate-fade-rise flex flex-col items-center gap-3" role="status">
+          <div className="flex items-center gap-2 text-small font-semibold text-fg">
             <svg
-              className="h-5 w-5 text-green-400"
+              className="h-5 w-5 flex-shrink-0 text-leaf"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -81,7 +83,7 @@ const ComingSoonTab: React.FC<ComingSoonTabProps> = ({ featureName, description 
             </svg>
             We&apos;ll notify you when {featureName} launches!
           </div>
-          <p className="text-xs text-[hsl(240,4%,66%)]">Stay tuned for updates</p>
+          <p className="text-caption text-fg-3">Stay tuned for updates</p>
         </div>
       )}
     </div>

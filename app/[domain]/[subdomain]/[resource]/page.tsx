@@ -73,106 +73,108 @@ export default async function ResourcePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
 
-      <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8">
-        <Breadcrumbs items={breadcrumbs} />
+      <div className="min-h-screen bg-bg px-4 pb-8 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <Breadcrumbs items={breadcrumbs} />
 
-        {/* Resource Detail */}
-        <div className="mb-12">
-          <div className="mb-6 flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-wide text-[hsl(240,4%,66%)]">
-              {resource.fileType}
-            </span>
-            {hasFile && (
-              <>
-                <span className="text-xs text-[hsl(240,4%,66%)]">{resource.fileSize}</span>
-                <span className="text-xs text-[hsl(240,4%,66%)]">•</span>
-              </>
-            )}
-            <span className="text-xs text-[hsl(240,4%,66%)]">
-              {domain.name} → {subDomain.name}
-            </span>
-          </div>
-
-          <h1
-            className="animate-fade-rise mb-6 text-4xl text-white sm:text-5xl"
-            style={{ fontFamily: "'Instrument Serif', serif" }}
-          >
-            {resource.title}
-          </h1>
-
-          <p className="animate-fade-rise-delay mb-10 text-lg leading-relaxed text-[hsl(240,4%,66%)]">
-            {resource.description}
-          </p>
-
-          {/* Download CTA */}
-          <div className="animate-fade-rise-delay-2 flex flex-wrap gap-4">
-            {hasFile ? (
-              <a
-                href={resource.fileUrl}
-                download
-                className="liquid-glass inline-flex items-center gap-2 rounded-full px-8 py-4 text-base text-white transition-transform hover:scale-[1.03]"
-              >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                  />
-                </svg>
-                Download {resource.fileType.toUpperCase()}
-              </a>
-            ) : (
-              <p className="w-full text-sm text-[hsl(240,4%,66%)]">
-                The downloadable version of this guide is not available yet. Practise the questions
-                out loud with a{' '}
-                <Link
-                  href="/free-mock-interview"
-                  className="text-white underline underline-offset-4"
-                >
-                  free AI mock interview
-                </Link>{' '}
-                in the meantime.
-              </p>
-            )}
-
-            <Link
-              href={`/${dSlug}/${sdSlug}`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-8 py-4 text-base text-[hsl(240,4%,66%)] transition-colors hover:border-white/30 hover:text-white"
-            >
-              ← Back to {subDomain.name}
-            </Link>
-          </div>
-        </div>
-
-        {/* Related Resources */}
-        {relatedResources.length > 0 && (
-          <section className="border-t border-white/[0.08] pt-12">
-            <h2
-              className="mb-6 text-2xl text-white"
-              style={{ fontFamily: "'Instrument Serif', serif" }}
-            >
-              More {subDomain.name} Resources
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedResources.map((r) => (
-                <Link
-                  key={r.slug}
-                  href={`/${dSlug}/${sdSlug}/${r.slug}`}
-                  className="group rounded-xl border border-white/[0.08] bg-white/[0.02] p-5 transition-colors hover:border-white/20"
-                >
-                  <div className="mb-2 flex items-center gap-2">
-                    <span className="rounded bg-white/10 px-2 py-0.5 text-[10px] uppercase text-[hsl(240,4%,66%)]">
-                      {r.fileType}
-                    </span>
-                  </div>
-                  <h3 className="mb-1 text-sm font-medium text-white">{r.title}</h3>
-                  <p className="line-clamp-2 text-xs text-[hsl(240,4%,66%)]">{r.description}</p>
-                </Link>
-              ))}
+          {/* Resource Detail */}
+          <article className="mb-12 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8">
+            <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="rounded-full bg-sun-soft px-3 py-1 text-caption font-semibold uppercase tracking-[0.08em] text-sun-ink">
+                {resource.fileType}
+              </span>
+              {hasFile && (
+                <>
+                  <span className="text-caption text-fg-3">{resource.fileSize}</span>
+                  <span className="text-caption text-fg-3" aria-hidden="true">
+                    •
+                  </span>
+                </>
+              )}
+              <span className="text-caption text-fg-3">
+                {domain.name} → {subDomain.name}
+              </span>
             </div>
-          </section>
-        )}
+
+            <h1 className="mb-4 text-h1 font-bold tracking-[-0.02em] text-fg">{resource.title}</h1>
+
+            <p className="mb-8 max-w-prose text-body-lg text-fg-2">{resource.description}</p>
+
+            {/* Download CTA */}
+            <div className="flex flex-wrap items-center gap-3">
+              {hasFile ? (
+                <a
+                  href={resource.fileUrl}
+                  download
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-6 text-small font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                >
+                  <svg
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                  Download {resource.fileType.toUpperCase()}
+                </a>
+              ) : (
+                <p className="w-full rounded-2xl bg-sun-soft p-4 text-small text-fg">
+                  The downloadable version of this guide is not available yet. Practise the
+                  questions out loud with a{' '}
+                  <Link
+                    href="/free-mock-interview"
+                    className="font-semibold text-fg underline underline-offset-4"
+                  >
+                    free AI mock interview
+                  </Link>{' '}
+                  in the meantime.
+                </p>
+              )}
+
+              <Link
+                href={`/${dSlug}/${sdSlug}`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-6 text-small font-semibold text-fg ring-1 ring-border-strong transition hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+              >
+                ← Back to {subDomain.name}
+              </Link>
+            </div>
+          </article>
+
+          {/* Related Resources */}
+          {relatedResources.length > 0 && (
+            <section className="border-t border-border pt-10" aria-labelledby="related-t">
+              <h2 id="related-t" className="mb-5 text-h3 font-bold tracking-[-0.01em] text-fg">
+                More {subDomain.name} Resources
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {relatedResources.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/${dSlug}/${sdSlug}/${r.slug}`}
+                    className="group rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                  >
+                    <div className="mb-2 flex items-center gap-2">
+                      <span className="rounded-full bg-bg px-2.5 py-0.5 text-kicker font-semibold uppercase tracking-[0.08em] text-fg-2 ring-1 ring-border">
+                        {r.fileType}
+                      </span>
+                    </div>
+                    <h3 className="mb-1 text-h4 font-bold text-fg group-hover:underline">
+                      {r.title}
+                    </h3>
+                    <p className="line-clamp-2 text-small text-fg-2">{r.description}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       </div>
     </DomainLayout>
   )

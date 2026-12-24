@@ -42,7 +42,7 @@ function useTicks(): [Ticks, (id: string) => void] {
   return [t, toggle]
 }
 
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 
 const Tick = () => (
   <svg
@@ -94,7 +94,7 @@ export default function PlanClient({
   return (
     <div>
       {/* Overall progress */}
-      <div className="max-w-xl rounded-xl border border-border bg-surface p-5">
+      <div className="max-w-xl rounded-3xl bg-surface p-5 ring-1 ring-border">
         <div className="flex items-baseline justify-between gap-3">
           <span className={`${kicker} text-fg-3`}>Your 6 months · saved on this device</span>
           <span className="text-small font-semibold tabular-nums text-fg">
@@ -116,20 +116,20 @@ export default function PlanClient({
             <li
               key={m.month}
               id={`month-${m.month}`}
-              className="relative scroll-mt-24 sm:grid sm:grid-cols-[40px_minmax(0,1fr)] sm:gap-4 md:grid-cols-[56px_minmax(0,1fr)] md:gap-6"
+              className="relative scroll-mt-24 sm:grid sm:grid-cols-[40px_minmax(0,1fr)] sm:gap-4 md:grid-cols-[64px_minmax(0,1fr)] md:gap-6"
             >
               {/* Rail */}
               <div aria-hidden="true" className="relative hidden justify-center sm:flex">
                 <span
-                  className={`relative z-10 flex h-10 w-10 flex-col items-center justify-center rounded-full font-mono tabular-nums ring-1 ring-inset transition-colors duration-fast md:h-14 md:w-14 ${
-                    complete ? 'bg-signal text-white ring-signal' : 'bg-ink text-ink-fg ring-ink'
+                  className={`relative z-10 flex h-10 w-10 flex-col items-center justify-center rounded-full tabular-nums ring-1 ring-inset transition-colors duration-fast md:h-16 md:w-16 ${
+                    complete ? 'bg-signal text-white ring-signal' : 'bg-fg text-white ring-fg'
                   }`}
                 >
                   {complete ? (
                     <Tick />
                   ) : (
                     <>
-                      <span className="hidden text-[10px] leading-none text-ink-fg-2 md:block">
+                      <span className="hidden text-kicker font-semibold leading-none tracking-tight text-white/80 md:block">
                         MONTH
                       </span>
                       <span className="text-small font-semibold leading-none md:mt-0.5 md:text-body">
@@ -141,7 +141,7 @@ export default function PlanClient({
                 {!last && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 top-11 w-px bg-border md:top-16"
+                    className="absolute bottom-0 top-11 w-px bg-border md:top-[4.5rem]"
                   />
                 )}
               </div>
@@ -150,7 +150,7 @@ export default function PlanClient({
               <details
                 data-reveal
                 open={mi === 0}
-                className={`group min-w-0 overflow-hidden rounded-2xl border border-border bg-surface open:shadow-e1 ${last ? '' : 'mb-6 md:mb-8'}`}
+                className={`group min-w-0 overflow-hidden rounded-3xl bg-surface ring-1 ring-border ${last ? '' : 'mb-6 md:mb-8'}`}
               >
                 <summary className="block cursor-pointer list-none p-5 md:p-7 [&::-webkit-details-marker]:hidden">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -172,7 +172,7 @@ export default function PlanClient({
                       label={`Month ${m.month} progress`}
                     />
                   </div>
-                  <span className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-small font-semibold text-signal-strong">
+                  <span className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-signal-strong">
                     <span className="group-open:hidden">Show the {ids.length} actions</span>
                     <span className="hidden group-open:inline">Hide the actions</span>
                     <svg
@@ -200,7 +200,7 @@ export default function PlanClient({
                           <Link
                             key={s}
                             href={`${basePath}/${s}`}
-                            className="inline-flex min-h-9 items-center rounded-full bg-signal-tint px-3.5 py-1.5 text-small font-medium text-signal-strong transition-colors duration-fast hover:bg-signal/15"
+                            className="inline-flex min-h-11 items-center rounded-full bg-signal-tint px-3.5 py-1.5 text-small font-medium text-signal-strong transition-colors duration-fast hover:bg-signal/15"
                           >
                             {lessonTitles[s]} →
                           </Link>
@@ -220,7 +220,7 @@ export default function PlanClient({
                           aria-checked={on}
                           aria-labelledby={`${a.id}-t`}
                           onClick={() => toggle(a.id)}
-                          className="-m-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg"
+                          className="-m-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
                         >
                           <span
                             className={`flex h-6 w-6 items-center justify-center rounded-md ring-1 ring-inset transition-colors duration-fast ${
@@ -246,7 +246,7 @@ export default function PlanClient({
                             href={a.source.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-1.5 inline-flex min-h-8 items-center gap-1 text-caption font-medium text-fg-2 underline decoration-border-strong underline-offset-4 hover:text-fg hover:decoration-fg"
+                            className="mt-1.5 inline-flex min-h-11 items-center gap-1 text-caption font-medium text-fg-2 underline decoration-border-strong underline-offset-4 hover:text-fg hover:decoration-fg"
                           >
                             Source: {a.source.label} ↗
                           </a>
