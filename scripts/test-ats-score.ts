@@ -472,5 +472,53 @@ ok(
   !/<[a-z/]/i.test(list) && fixesChecklist([]) === ''
 )
 
+// resume builder score: must never throw (a crash here broke the download page on 25 Dec)
+{
+  const { scoreBuiltResume } = await import('../data/atsFileCheck/builderScore')
+  const noLink = {
+    contact: {
+      name: 'A B',
+      email: 'a@example.com',
+      phone: '1',
+      linkedin: '',
+      portfolio: '',
+      location: 'Pune',
+    },
+    education: [],
+    experience: [
+      {
+        id: '1',
+        jobTitle: 'Product Manager',
+        company: 'X',
+        location: 'Pune',
+        startMonth: 'Feb',
+        startYear: '2023',
+        endMonth: 'Apr',
+        endYear: '2026',
+        isCurrent: false,
+        bullets: [
+          'Launched an invoicing product for small businesses that reached 900 paid accounts in 14 months',
+          'Raised trial-to-paid conversion from 9% to 16% by rebuilding onboarding after 40 user interviews',
+          'Responsible for handling support tickets and various payment errors every single working day',
+        ],
+      },
+    ],
+    leadership: [],
+    projects: [],
+    certifications: { bullets: [] },
+    skills: { technical: [], languages: [], interests: [] },
+  }
+  const r = scoreBuiltResume(noLink as never)
+  ok(
+    'builder score works for a resume with no link',
+    !!r && r.score > 0 && r.score <= 100,
+    String(r?.score)
+  )
+  ok(
+    'builder score returns null, not a crash, for broken data',
+    scoreBuiltResume({} as never) === null
+  )
+}
+
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed')
 process.exit(failed ? 1 : 0)

@@ -145,7 +145,7 @@ export function contentChecks(ex: Extracted): Check[] {
     'Give start and end dates (month and year) for each job, internship and degree.'
   )
 
-  const hasLink = LINK.test(text) || LINK.test(ex.headerFooter.text)
+  const hasLink = LINK.test(text) || LINK.test(ex.headerFooter?.text ?? '')
   add(
     'link',
     'A link to more of your work',

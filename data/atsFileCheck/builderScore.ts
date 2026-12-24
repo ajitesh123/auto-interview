@@ -46,6 +46,15 @@ export function builtResumeText(d: ResumeData): string {
 }
 
 export function scoreBuiltResume(d: ResumeData) {
+  // A score is a nice-to-have on the download step: it must never stop someone getting their file.
+  try {
+    return scoreBuilt(d)
+  } catch {
+    return null
+  }
+}
+
+function scoreBuilt(d: ResumeData) {
   const text = builtResumeText(d)
   const ex = {
     kind: 'docx',
@@ -56,6 +65,7 @@ export function scoreBuiltResume(d: ResumeData) {
     lines: [],
     pages: 1,
     password: false,
+    headerFooter: { text: '' },
   } as unknown as Extracted
   const content = contentChecks(ex)
   if (!content.length) return null
