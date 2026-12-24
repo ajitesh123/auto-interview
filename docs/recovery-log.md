@@ -87,3 +87,44 @@ Summary for Rahul:
 - 24 Dec, 11:15 (ATS score, round 2): tested with Rahul's three real CVs and a brochure, and compared with five
   other checkers on two fictional test resumes (table in docs/research/2026-12-24-ats-score-method.md).
   Fixed: side-label layouts, title/degree/wrapped lines no longer judged, non-resume gate, weights 40/60.
+
+## 2026-12-24 (scheduled run, 10:41): plan step 4, /interview-questions
+
+- Google check first: "interview questions and answers" page 1 is Indeed, Monster, The Muse, Jotform, Zety,
+  Resume Genius, Glassdoor. We are not on it, so the page was safe to change. Every page-1 result is an
+  article; none lets you practise on the page.
+- Page: /interview-questions (address, title, H1, section headings and FAQ wording kept). Commit c130821,
+  Vercel success, checked live.
+- What changed:
+  - New practise-in-place card in the first screen (components/interviewQuestions/QuestionPractice.tsx):
+    pick "Common questions" or any of the 22 roles, answer with a timer (or type; the text stays in the tab
+    and is never sent), tick a checklist, then compare with our example answer and open the full guide.
+    Checklists come from each guide's own data (the answer steps for behavioral questions; key point and
+    order for role questions). No AI, no sign-in. First card is in the server HTML.
+  - Short "Ten minutes a question" routine (answer cold, check, compare, answer again) as four cards.
+  - Header moved to Lesson Cards style (no serif, less text); the sign-in voice button left the header (the
+    mock interview stays as the second button in the card and the CTA at the end).
+  - FAQ "Can I practise out loud for free?" now explains the on-page practice first; Tough Tongue AI is named
+    once, labelled "our product". Meta description now describes the tool.
+- Why: plan step 4 says "pick role, real questions, practise each in place". The page was a list of links;
+  now a reader can practise a question there and then, which no page-1 result offers.
+- Limits: the role banks are thin (41 role questions over 22 roles, about 2 each). The example answers sit
+  in a hidden block until the reader opens them; the same text is on each guide page in full. No IndexNow
+  kick (rule: only for new pages), no new pages, nothing removed.
+- Next run: plan step 5, /cover-letter (keep the builder, cut and space the reading). Worth doing later:
+  more sourced questions for the thinnest role banks, inside the existing role pages.
+
+### Proposals for Rahul
+
+- Plan step 3, ATS checkers (not done in this run, needs your OK): /ats-resume-checker now has the full
+  0–100 score (Parsing, Job match, Impact) and a job-post box, which covers what /resume-keyword-checker
+  does. Proposal: fold /resume-keyword-checker into /ats-resume-checker with a permanent redirect, after a
+  Google check that it is not on page 1 and a look at its Search Console clicks (not pulled this run: no
+  Search Console access from the cloud). The plan also lists /ats-score; that address has no page in the
+  repo now, so check whether it already redirects.
+
+Summary for Rahul:
+
+1. The interview questions page now lets people practise right there: pick a role, answer one question with a timer, tick what they covered, and compare with an example answer.
+2. Same address and title, nothing deleted; the only mention of our product is labelled "our product". The deploy is live.
+3. One proposal waits for you: fold the keyword checker page into the ATS checker. Next run: the cover letter page.
