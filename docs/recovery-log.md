@@ -214,3 +214,29 @@ Summary for Rahul:
     template previews return 200; the list endpoints return 404/400.
     OPEN for Rahul: cap the no-role score near 90 so not every good resume reads 100? Real Microsoft Word exports are
     still untested. Rahul's own CV now reads 88 (was 92), still "Strong".
+- 25 Dec, about 03:45 (theme on the remaining sections, a third review, fixes):
+  - Role guides and their kit pages (resume, cover letter, salary, concepts, tips, cases, letter of recommendation),
+    MBA resources, Paul Graham, Learn AI and the course pages (/mba, /engineering, /bcom, /ca) are now in the Lesson
+    Cards theme. Class names only: the words, ids, links and JSON-LD were compared before and after on 129 rendered
+    pages and are the same. One real fix inside it: the course pages had white text on the paper background, and
+    their FAQ answers were not in the HTML; both are fixed. No page was added, merged, removed or re-dated.
+  - ATS score, third review: it now counts numbers it used to miss ("for 2000 users", "100000 transactions"), no
+    longer counts product names as numbers (GPT-4, COVID-19), reads numbered and Word "o" bullets, and has two new
+    honest states: "Too short to score" and "Lines not judged" (with a note that it reads English resumes). The
+    points shown beside each fix are now worked out by re-scoring with that one fix made. Dates and headings are
+    stricter. All scoring fails safe. Calibration held: strong sample 100, weak sample 45, Rahul's CV 90 (was 88).
+  - Builder: every made-up achievement line of a sample CV now starts with "(sample)" and the download step warns
+    until those lines are rewritten (before, a sample could be downloaded as "Ready to send" with invented work in
+    it). A short resume is capped at 60 and told to add a project or internship. Unticking a Skills group keeps its
+    lines. The upload step now says plainly that the file goes to our server and an AI model reads it.
+  - Safety: text typed into the builder is always shown as text in the preview; saved copies are held for a day at
+    most and never written to disk; resume text is no longer written to server logs.
+  - Cold call practice: a reply cannot reach "Good" on length and a question mark alone; feedback says only what was
+    measured; one unsourced percentage removed.
+  - Tap targets on prompts, figures, quizzes and case notes are 44px.
+  - Checked live: 16 themed pages load with no crash or sideways scroll; case game and accordions work on /sales;
+    ATS checker gives 45 "Weak" on the weak sample; a sample CV opens in the builder with "(sample)" lines and the
+    download step shows the warning; preview returns 200 for all three templates.
+    OPEN for Rahul: the "Mock Interview" and "Resume Building" tabs on course pages say "Coming Soon" and the notify
+    button collects nothing: point them at /free-mock-interview and /free-resume-builder? Known gaps in the score:
+    noun-first lines ("Working knowledge of...") still read as actions; non-English resumes are not judged.

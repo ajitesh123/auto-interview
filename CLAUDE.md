@@ -65,6 +65,11 @@ cover letter, learn the role, practise, handle the offer. Everything below is on
   saves the resume through /api/resume/save. Never write "nothing is uploaded" about the builder.
 - Template names shown to people are Classic / Business school / Compact (ids stay harvard / lbs / stanford).
   Never show a university's name or picture as if we were connected to it.
+- Sample CVs: every made-up achievement line starts with "(sample)" (lib/cvPrefill.ts) and the download step warns
+  until it is rewritten. Never ship a sample line without the mark.
+- Anything a visitor types is escaped before it goes into HTML (app/api/resume/generate-pdf). Never log resume text.
+  Saved resumes live in memory for a day at most. The builder's upload step uses an AI model on our server: say so
+  on the page; the ATS checker stays rules only, in the browser.
 - TEST LIKE A USER BEFORE SAYING DONE. Type-checks are not enough: on 25 Dec a score card crashed the download
   step for 35 minutes because it was only tested with one kind of resume, and three old blockers (dead Finish
   button, required LinkedIn, Skills never saved) were found only by walking the builder in the browser pane.
