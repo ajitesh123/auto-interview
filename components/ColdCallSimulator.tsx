@@ -53,8 +53,7 @@ const SCENARIOS: ObjectionScenario[] = [
     difficulty: 'Moderate',
     prompt:
       '"I\'m jumping between back-to-back meetings right now. Just email me your deck and one-pager, and I\'ll take a look when I get a chance."',
-    context:
-      'A polite brush-off designed to get off the phone. 92% of unsolicited sales decks sent after this objection are never opened.',
+    context: 'A polite brush-off designed to get off the phone..',
     benchmarkResponse:
       '"I\'d be happy to shoot over our 1-pager, John. But to make sure I don\'t clutter your inbox with irrelevant slides—we have separate playbooks for outbound SDR ramp and inbound qualification. Which of those two is a higher priority for your revenue team this quarter?"',
     frameworkTip:
@@ -242,9 +241,12 @@ export default function ColdCallSimulator() {
     else if (wordCount > 85) disarmScore += 5
 
     // 2. Keyword detection
-    const detectedKeywords = selectedScenario.keywordsToInclude.filter((kw) =>
-      lowerResponse.includes(kw.toLowerCase())
-    )
+    // A word counts in any form: "consolidate" also matches "consolidating".
+    const detectedKeywords = selectedScenario.keywordsToInclude.filter((kw) => {
+      const k = kw.toLowerCase()
+      const stem = /^[a-z]{6,}$/.test(k) ? k.replace(/(e|ing|ed|s)$/, '') : k
+      return lowerResponse.includes(stem)
+    })
     const keywordScore = Math.min(35, detectedKeywords.length * 10)
 
     // 3. Filler word detection
@@ -263,21 +265,24 @@ export default function ColdCallSimulator() {
     // 5. CTA baseline
     const ctaScore = 15
 
-    const rawScore = Math.max(
+    // Without at least two of the phrases this reply works on, length and a question mark alone
+    // cannot reach "Good".
+    const uncapped = Math.max(
       25,
       Math.min(98, disarmScore + keywordScore + pivotScore + ctaScore - fillerPenalty)
     )
+    const rawScore = detectedKeywords.length < 2 ? Math.min(uncapped, 65) : uncapped
 
     let feedback = ''
     if (rawScore >= 85) {
       feedback =
-        'Outstanding execution. You disarmed the tension without being argumentative, pivoted with a sharp open-ended probe, and protected conversational control.'
+        'Strong. Your reply is a good length, uses the phrases that work on this objection, ends on a question and avoids the weak words. Now say it out loud until it sounds like you.'
     } else if (rawScore >= 70) {
       feedback =
-        'Strong attempt. You maintained composure, but could strengthen the pivot by asking a more specific workflow question instead of explaining your product features.'
+        'Good start. To lift it, use more of the suggested phrases and end on one specific question about how they work today, not on your product.'
     } else {
       feedback =
-        'Needs polish. Avoid defensive arguing or overly long monologues. Follow the A.D.D. framework: 1) Acknowledge warmly, 2) Deflect away from switching costs, 3) Differentiate on concrete metric friction.'
+        'Needs practice. Keep it to 25 to 85 words, use the suggested phrases, and end on a question. Follow A.D.D.: 1) Acknowledge warmly, 2) Deflect away from switching costs, 3) Differentiate on one concrete number.'
     }
 
     setScore(rawScore)

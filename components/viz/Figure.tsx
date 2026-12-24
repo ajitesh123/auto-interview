@@ -106,7 +106,7 @@ export default function Figure({
 
       {table && (
         <details className="group mt-3">
-          <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 text-caption font-medium text-fg-2 ring-1 ring-inset ring-border hover:bg-muted hover:text-fg [&::-webkit-details-marker]:hidden">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 text-caption font-medium text-fg-2 ring-1 ring-inset ring-border hover:bg-muted hover:text-fg [&::-webkit-details-marker]:hidden">
             <svg
               aria-hidden="true"
               viewBox="0 0 16 16"

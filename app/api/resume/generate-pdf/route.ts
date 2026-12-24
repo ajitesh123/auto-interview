@@ -3,10 +3,51 @@ import type { ResumeData } from '../../../../lib/resumeStore'
 import fs from 'fs'
 import path from 'path'
 
+// Everything a visitor typed is escaped before it goes into the page, so text can never run as markup.
+function escapeText(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/\$/g, '&#36;')
+}
+
+function escapeDeep(value: unknown, key = '', depth = 0): unknown {
+  if (depth > 8) return ''
+  if (typeof value === 'string') {
+    if (key === 'link' || key === 'linkedin' || key === 'website' || key === 'github') {
+      const trimmed = value.trim()
+      // Links may only be ordinary web addresses.
+      if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed) && !/^https?:\/\//i.test(trimmed)) return ''
+    }
+    return escapeText(value)
+  }
+  if (Array.isArray(value)) return value.map((item) => escapeDeep(item, key, depth + 1))
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue
+      out[k] = escapeDeep(v, k, depth + 1)
+    }
+    return out
+  }
+  return value
+}
+
 export async function POST(request: NextRequest) {
   try {
+    // Only our own pages call this, and they send JSON. A plain web form cannot.
+    if (!(request.headers.get('content-type') || '').toLowerCase().includes('application/json')) {
+      return NextResponse.json(
+        { success: false, message: 'Unsupported content type' },
+        { status: 415 }
+      )
+    }
     const body = (await request.json().catch(() => null)) ?? {}
-    const { resumeId, template, data } = body
+    const { resumeId, template } = body
+    const data = escapeDeep(body.data) as typeof body.data
 
     // Nothing a visitor typed is written to the server log or to disk here.
     if (!resumeId || !template || !data || typeof data !== 'object') {
@@ -135,7 +176,7 @@ function getReplacements(data: ResumeData): Record<string, string> {
   const createProjectTitle = (project: { link?: string; projectName?: string }) => {
     if (!project) return ''
     if (project.link) {
-      return `<a href="${project.link}" target="_blank">${project.projectName || ''}</a>`
+      return `<a href="${project.link}" target="_blank" rel="noopener noreferrer">${project.projectName || ''}</a>`
     }
     return project.projectName || ''
   }

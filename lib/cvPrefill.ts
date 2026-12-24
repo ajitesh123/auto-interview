@@ -48,6 +48,24 @@ export const PLACEHOLDER_COMPANY = 'Company name'
 export const PLACEHOLDER_DEGREE = 'Your degree'
 /** The mark our samples carry on made-up companies and colleges */
 export const SAMPLE_MARK = '(fictional)'
+/** Put in front of every made-up achievement line, so nobody sends one by mistake. */
+export const SAMPLE_LINE_MARK = '(sample)'
+const sampleLine = (v: unknown) =>
+  typeof v === 'string' && v.trim().toLowerCase().startsWith(SAMPLE_LINE_MARK)
+
+/** Mark every achievement line of a sample resume. The reader rewrites the line and drops the mark. */
+function markSampleLines(d: ResumeData): ResumeData {
+  const mark = (lines: string[] | undefined) =>
+    (Array.isArray(lines) ? lines : []).map((l) =>
+      typeof l === 'string' && l.trim() && !sampleLine(l) ? `${SAMPLE_LINE_MARK} ${l}` : l
+    )
+  return {
+    ...d,
+    experience: d.experience.map((e) => ({ ...e, bullets: mark(e.bullets) })),
+    leadership: d.leadership.map((e) => ({ ...e, bullets: mark(e.bullets) })),
+    projects: d.projects.map((e) => ({ ...e, bullets: mark(e.bullets) })),
+  }
+}
 
 const same = (a: unknown, b: string) =>
   typeof a === 'string' && a.trim().toLowerCase() === b.toLowerCase()
@@ -103,6 +121,13 @@ export function findSampleText(d: Partial<ResumeData> | null | undefined): strin
     })
     if (marked(...arr(d?.certifications?.bullets)))
       out.push('Certifications: still has text marked (fictional)')
+    const count = (rows: { bullets?: string[] }[]) =>
+      rows.reduce((n, r) => n + arr(r?.bullets).filter(sampleLine).length, 0)
+    const left = count(arr(d?.experience)) + count(arr(d?.leadership)) + count(arr(d?.projects))
+    if (left > 0)
+      out.push(
+        `${left} ${left === 1 ? 'line still starts' : 'lines still start'} with (sample): write your own work there, or remove the line`
+      )
   } catch {
     // odd data: say nothing rather than break the page
   }
@@ -433,7 +458,7 @@ export function sampleToResumeData(sample: CvSample, campus?: CampusExtras): Res
     ...(campus?.por?.length ? [] : parsed.leadership),
   ]
 
-  return {
+  return markSampleLines({
     contact: { ...PLACEHOLDER_CONTACT },
     education,
     experience,
@@ -445,7 +470,7 @@ export function sampleToResumeData(sample: CvSample, campus?: CampusExtras): Res
       languages: [],
       interests: skillLines((campus?.extracurricular ?? []).map(([, text = '']) => text)),
     },
-  }
+  })
 }
 
 function placeholderEducation(): EducationEntry {
@@ -483,7 +508,7 @@ export function cvRoleToResumeData(
     .filter((g) => g.length > 0)
   const technical =
     groups.length <= MAX_SKILL_LINES ? groups.map((g) => g.join(', ')) : skillLines(groups.flat())
-  return {
+  return markSampleLines({
     contact: { ...PLACEHOLDER_CONTACT },
     education: [placeholderEducation()],
     experience: [
@@ -504,5 +529,5 @@ export function cvRoleToResumeData(
     projects: [],
     certifications: { bullets: [] },
     skills: { technical, languages: [], interests: [] },
-  }
+  })
 }

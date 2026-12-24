@@ -57,7 +57,7 @@ export default function QuickCheck({
         })}
       </div>
       <details open={pick !== null} className="group mt-4" aria-live="polite">
-        <summary className="cursor-pointer list-none text-small font-semibold text-fg">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center text-small font-semibold text-fg">
           {pick === null
             ? 'Show the answer'
             : pick === answer

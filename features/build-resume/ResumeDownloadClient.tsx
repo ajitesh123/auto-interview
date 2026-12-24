@@ -27,11 +27,18 @@ const ResumeDownloadClient = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return
 
-    const storedData = window.sessionStorage.getItem(STORAGE_KEYS.data)
-    const storedId = window.sessionStorage.getItem(STORAGE_KEYS.id)
-    const storedTemplate = window.sessionStorage.getItem(
-      STORAGE_KEYS.template
-    ) as TemplateOption | null
+    // Some browsers block storage; then there is nothing to download, so go back to the start.
+    let storedData: string | null = null
+    let storedId: string | null = null
+    let storedTemplate: TemplateOption | null = null
+    try {
+      storedData = window.sessionStorage.getItem(STORAGE_KEYS.data)
+      storedId = window.sessionStorage.getItem(STORAGE_KEYS.id)
+      storedTemplate = window.sessionStorage.getItem(STORAGE_KEYS.template) as TemplateOption | null
+    } catch {
+      router.replace('/free-resume-builder')
+      return
+    }
 
     if (!storedData || !storedId) {
       router.replace('/free-resume-builder')
@@ -40,7 +47,8 @@ const ResumeDownloadClient = () => {
 
     try {
       const parsed = JSON.parse(storedData)
-      if (!parsed || typeof parsed !== 'object') throw new Error('empty resume data')
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+        throw new Error('empty resume data')
       setResumeData(parsed)
       setResumeId(storedId)
       if (storedTemplate && ['harvard', 'lbs', 'stanford'].includes(storedTemplate)) {

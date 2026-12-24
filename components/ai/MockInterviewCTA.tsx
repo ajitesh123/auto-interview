@@ -75,7 +75,7 @@ export default function MockInterviewCTA({
               {pathname !== '/interview-prep-plan' && (
                 <Link
                   href="/interview-prep-plan"
-                  className="text-small font-medium text-fg-2 underline decoration-border-strong underline-offset-4 transition-colors duration-fast hover:text-fg hover:decoration-fg"
+                  className="inline-flex min-h-11 items-center text-small font-medium text-fg-2 underline decoration-border-strong underline-offset-4 transition-colors duration-fast hover:text-fg hover:decoration-fg"
                 >
                   Or build a day-by-day prep plan →
                 </Link>

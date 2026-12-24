@@ -2,16 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
   try {
-    console.log('Upload simple API called')
     const formData = await request.formData()
     const file = formData.get('resume') as File
-
-    console.log('File received:', {
-      name: file?.name,
-      size: file?.size,
-      type: file?.type,
-      exists: !!file,
-    })
 
     if (!file) {
       return NextResponse.json(
@@ -38,7 +30,6 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         message: 'Internal server error',
-        error: error instanceof Error ? error.message : 'Unknown error',
       },
       { status: 500 }
     )

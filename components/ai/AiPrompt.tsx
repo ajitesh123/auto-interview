@@ -17,7 +17,7 @@ export const claudeUrl = (prompt: string) => `https://claude.ai/new?q=${encodeUR
 export const chatgptUrl = (prompt: string) => `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`
 
 const btn =
-  'inline-flex h-10 items-center gap-2 rounded-full px-4 text-small font-semibold transition-colors duration-fast'
+  'inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-small font-semibold transition-colors duration-fast'
 
 export function AiPrompt({ p, open = false }: { p: AiPromptDef; open?: boolean }) {
   return (
@@ -44,7 +44,7 @@ export function AiPrompt({ p, open = false }: { p: AiPromptDef; open?: boolean }
         <CopyButton text={p.prompt} label="Copy prompt" />
       </div>
       <details className="group mt-4" open={open}>
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-caption font-medium text-fg-2 hover:text-fg [&::-webkit-details-marker]:hidden">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-caption font-medium text-fg-2 hover:text-fg [&::-webkit-details-marker]:hidden">
           <svg
             aria-hidden="true"
             viewBox="0 0 16 16"

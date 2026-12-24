@@ -97,7 +97,7 @@ function OneCase({ game, roleName }: { game: CaseGame; roleName: string }) {
       <h3 className="mt-3 text-h3 font-bold tracking-[-0.01em] text-fg">{game.title}</h3>
       <p className="mt-3 rounded-2xl bg-bg p-4 text-body text-fg-2">{game.prompt}</p>
       <details className="mt-3 text-small text-fg-2">
-        <summary className="cursor-pointer font-semibold text-fg">
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-fg underline decoration-border-strong underline-offset-4">
           Practice numbers used in this case
         </summary>
         <ul className="mt-2 list-disc space-y-1 pl-5">

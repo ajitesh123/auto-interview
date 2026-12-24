@@ -1,9 +1,6 @@
 // Store for resume data: in memory, with a best-effort copy in a temp file.
 // In a real application, this would be replaced with a database connection
 
-import fs from 'fs'
-import os from 'os'
-import path from 'path'
 import { randomUUID } from 'crypto'
 
 export interface ContactData {
@@ -85,42 +82,31 @@ export interface StoredResumeData extends ResumeData {
   updatedAt: string
 }
 
-// Where saved resumes live. A temp directory, never the repository: a file inside the repo ends up
-// in git, and resumes hold names, emails and phone numbers (moved 25 Dec 2026). The old
-// data/resumes/resumes.json is not read any more.
-const STORAGE_DIR = path.join(os.tmpdir(), 'resumes')
-const STORAGE_FILE = path.join(STORAGE_DIR, 'resumes.json')
-
 /** Largest request body the save and update routes accept. */
 export const MAX_RESUME_BYTES = 200 * 1024
 
-let resumeStore = new Map<string, StoredResumeData>()
-let loaded = false
+const resumeStore = new Map<string, StoredResumeData>()
 
-// Read the file the first time the store is used, not when the module is imported. Any disk
-// problem (read-only or missing directory, broken file) leaves the store working in memory.
+// Resumes are kept in memory only, for a short time, and never written to disk: the download step
+// works from the copy in the visitor's own browser tab. At most MAX_ENTRIES are held, oldest out
+// first, and nothing older than a day.
+const MAX_ENTRIES = 500
+const MAX_AGE_MS = 24 * 60 * 60 * 1000
+
 const ensureLoaded = () => {
-  if (loaded) return
-  loaded = true
-  try {
-    if (fs.existsSync(STORAGE_FILE)) {
-      const parsed = JSON.parse(fs.readFileSync(STORAGE_FILE, 'utf8'))
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-        resumeStore = new Map(Object.entries(parsed as Record<string, StoredResumeData>))
-      }
-    }
-  } catch {
-    resumeStore = new Map<string, StoredResumeData>()
+  const cutoff = Date.now() - MAX_AGE_MS
+  for (const [id, entry] of resumeStore) {
+    const at = Date.parse(entry.updatedAt || entry.createdAt || '')
+    if (!Number.isFinite(at) || at < cutoff) resumeStore.delete(id)
   }
 }
 
-// Helper function to save data to file. Never throws: on failure the resume stays in memory.
 const saveToFile = () => {
-  try {
-    fs.mkdirSync(STORAGE_DIR, { recursive: true })
-    fs.writeFileSync(STORAGE_FILE, JSON.stringify(Object.fromEntries(resumeStore)))
-  } catch {
-    // disk not writable: memory only
+  // Map keeps insertion order, so the first keys are the oldest.
+  while (resumeStore.size > MAX_ENTRIES) {
+    const oldest = resumeStore.keys().next().value
+    if (oldest === undefined) break
+    resumeStore.delete(oldest)
   }
 }
 

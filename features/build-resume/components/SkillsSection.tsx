@@ -58,6 +58,8 @@ const SkillsSection = ({ data, onChange }: SkillsSectionProps) => {
   // What we last sent up, so the sync below does not reset the boxes with our own data.
   const lastSentRef = useRef<string>(JSON.stringify(filled(skills)))
 
+  const parkedRef = useRef<Partial<Record<keyof SkillsData, string[]>>>({})
+
   const apply = useCallback((next: SkillsData) => {
     skillsRef.current = next
     setSkills(next)
@@ -86,9 +88,15 @@ const SkillsSection = ({ data, onChange }: SkillsSectionProps) => {
 
   const handleFieldToggle = (field: keyof SkillsData, enabled: boolean) => {
     setEnabledFields((prev) => ({ ...prev, [field]: enabled }))
-    // Ticking a group opens one empty line; unticking takes the group off the resume.
-    if (!enabled) setField(field, [])
-    else if (skillsRef.current[field].length === 0) setField(field, [''])
+    // Unticking takes the group off the resume but remembers its lines, so ticking it again
+    // brings them back. Ticking an empty group opens one empty line.
+    if (!enabled) {
+      parkedRef.current[field] = skillsRef.current[field]
+      setField(field, [])
+    } else if (skillsRef.current[field].length === 0) {
+      const parked = parkedRef.current[field]
+      setField(field, parked && parked.length ? parked : [''])
+    }
   }
 
   const addSkill = (field: keyof SkillsData) => {

@@ -55,7 +55,6 @@ const ResumeUploadPage = ({ onUploadComplete, onBack }: ResumeUploadPageProps) =
       const formData = new FormData()
       formData.append('resume', file)
 
-      console.log('Sending request to upload-and-parse API...')
       const response = await fetch('/api/resume/upload-and-parse', {
         method: 'POST',
         body: formData,
@@ -192,7 +191,11 @@ const ResumeUploadPage = ({ onUploadComplete, onBack }: ResumeUploadPageProps) =
             <button type="button" disabled={isUploading} className={`mt-4 ${primaryBtn}`}>
               Choose a file
             </button>
-            <p className="mt-3 text-caption text-fg-3">PDF, DOCX or DOC. Up to 10 MB.</p>
+            <p className="mt-3 text-caption text-fg-3">PDF, DOCX or DOC. Up to 2.5 MB.</p>
+            <p className="mx-auto mt-2 max-w-md text-caption text-fg-3">
+              This step sends your file to our server, where an AI model reads it to fill the form.
+              Prefer not to? Type your details in instead.
+            </p>
 
             <input
               ref={fileInputRef}
