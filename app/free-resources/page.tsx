@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
 import ResourceFinder from '@/components/freeResources/ResourceFinder'
+import JobReadyPath from '@/components/freeResources/JobReadyPath'
+import { ROLE_HUB_LIST } from '@/data/roleHubs'
+import { CASE_GAMES } from '@/data/caseGames'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import { CHECKED_ON, FREE_RESOURCE_COUNT, FREE_RESOURCE_SECTIONS } from '@/data/freeResources'
 
@@ -188,6 +191,8 @@ export default function FreeResources() {
             </p>
           </header>
 
+          <JobReadyPath />
+
           <section aria-labelledby="tools-t">
             <h2 id="tools-t" className="text-h3 font-bold tracking-[-0.01em] text-fg">
               Do it here: free tools
@@ -206,6 +211,28 @@ export default function FreeResources() {
                     {t.title}
                   </p>
                   <p className="mt-1 text-small text-fg-2">{t.line}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section id="roles" aria-labelledby="roles-t" className="scroll-mt-28">
+            <h2 id="roles-t" className="text-h3 font-bold tracking-[-0.01em] text-fg">
+              Role guides: what the job is, pay, questions and cases
+            </h2>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {ROLE_HUB_LIST.map((h) => (
+                <Link
+                  key={h.slug}
+                  href={`/${h.slug}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-border hover:bg-sun-soft"
+                >
+                  {h.shortName}
+                  {CASE_GAMES[h.slug] && (
+                    <span className="rounded-full bg-leaf-soft px-2 py-0.5 text-caption text-leaf">
+                      {CASE_GAMES[h.slug].length} cases
+                    </span>
+                  )}
                 </Link>
               ))}
             </div>
