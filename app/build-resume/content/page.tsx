@@ -51,15 +51,16 @@ export default function ContentPage() {
       {saved && (
         <div className="mx-auto mt-4 flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
           <p className="rounded-2xl bg-sun-soft px-4 py-2.5 text-small text-fg">
-            We brought back the resume you were working on in this tab
-            {savedName ? ` (${savedName})` : ''}. Not yours?
+            {savedName === 'Your Name'
+              ? 'This is a sample CV to edit. Change every line to your own, starting with your name.'
+              : `We brought back the resume you were working on in this tab${savedName ? ` (${savedName})` : ''}. Not yours?`}
           </p>
           <button
             type="button"
             onClick={startNew}
             className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-border-strong hover:bg-sun-soft"
           >
-            Start a new resume
+            Start with a blank one
           </button>
         </div>
       )}
