@@ -120,8 +120,8 @@ Summary for Rahul:
   0–100 score (Parsing, Job match, Impact) and a job-post box, which covers what /resume-keyword-checker
   does. Proposal: fold /resume-keyword-checker into /ats-resume-checker with a permanent redirect, after a
   Google check that it is not on page 1 and a look at its Search Console clicks (not pulled this run: no
-  Search Console access from the cloud). The plan also lists /ats-score; that address has no page in the
-  repo now, so check whether it already redirects.
+  Search Console access from the cloud). The plan also lists /ats-score: it already redirects (temporary, 307) to
+  /resume-keyword-checker in next.config.js, so after the fold it should point to /ats-resume-checker.
 
 Summary for Rahul:
 
