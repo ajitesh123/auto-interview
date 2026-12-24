@@ -4,6 +4,7 @@ import { useState } from 'react'
 import {
   AddButton,
   CheckRow,
+  DateOrderHint,
   EmptyState,
   EntryCard,
   Field,
@@ -12,6 +13,8 @@ import {
   Tip,
   inputCls,
   selectCls,
+  startsAfterEnd,
+  yearOptions,
 } from './ui'
 import BulletPointsInput from './BulletPointsInput'
 
@@ -87,24 +90,18 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
 
   const months = MONTHS
 
-  const currentYear = new Date().getFullYear()
-  const years = Array.from(
-    { length: currentYear - 1950 + (2030 - currentYear) + 1 },
-    (_, i) => 2030 - i
-  )
-
   return (
     <div className="space-y-6">
       <SectionHeader
         title="Positions of responsibility"
-        hint="Club roles, college fest committees, class representative, NSS or NCC, volunteering. Nothing to add? Press Next."
+        hint="Club roles, college fest committees, class representative, NSS or NCC, volunteering."
       />
 
       <div className="space-y-4">
         {leadershipEntries.length === 0 ? (
           <EmptyState
             title="No positions added yet"
-            body="Recruiters like to see that you took charge of something, even a small college event."
+            body="For students and freshers who ran a club, an event or a team, even a small one. Nothing like that? You can skip this step."
             action="Add a position"
             onAdd={addLeadershipEntry}
           />
@@ -170,6 +167,10 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
                         id={`startMonth-${entry.id}`}
                         value={entry.startMonth}
                         onChange={(e) => handleEntryChange(entry.id, 'startMonth', e.target.value)}
+                        aria-invalid={startsAfterEnd(entry) || undefined}
+                        aria-describedby={
+                          startsAfterEnd(entry) ? `date-order-${entry.id}` : undefined
+                        }
                         className={selectCls}
                       >
                         <option value="">Month</option>
@@ -188,10 +189,14 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
                         id={`startYear-${entry.id}`}
                         value={entry.startYear}
                         onChange={(e) => handleEntryChange(entry.id, 'startYear', e.target.value)}
+                        aria-invalid={startsAfterEnd(entry) || undefined}
+                        aria-describedby={
+                          startsAfterEnd(entry) ? `date-order-${entry.id}` : undefined
+                        }
                         className={selectCls}
                       >
                         <option value="">Year</option>
-                        {years.map((year) => (
+                        {yearOptions(0, entry.startYear).map((year) => (
                           <option key={year} value={year.toString()}>
                             {year}
                           </option>
@@ -213,6 +218,10 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
                           id={`endMonth-${entry.id}`}
                           value={entry.endMonth}
                           onChange={(e) => handleEntryChange(entry.id, 'endMonth', e.target.value)}
+                          aria-invalid={startsAfterEnd(entry) || undefined}
+                          aria-describedby={
+                            startsAfterEnd(entry) ? `date-order-${entry.id}` : undefined
+                          }
                           className={selectCls}
                         >
                           <option value="">Month</option>
@@ -231,10 +240,14 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
                           id={`endYear-${entry.id}`}
                           value={entry.endYear}
                           onChange={(e) => handleEntryChange(entry.id, 'endYear', e.target.value)}
+                          aria-invalid={startsAfterEnd(entry) || undefined}
+                          aria-describedby={
+                            startsAfterEnd(entry) ? `date-order-${entry.id}` : undefined
+                          }
                           className={selectCls}
                         >
                           <option value="">Year</option>
-                          {years.map((year) => (
+                          {yearOptions(3, entry.endYear).map((year) => (
                             <option key={year} value={year.toString()}>
                               {year}
                             </option>
@@ -244,6 +257,7 @@ const LeadershipActivitiesSection = ({ data, onChange }: LeadershipActivitiesSec
                     </div>
                   </fieldset>
                 )}
+                <DateOrderHint id={`date-order-${entry.id}`} show={startsAfterEnd(entry)} />
               </div>
 
               <div className="border-t border-border pt-5">

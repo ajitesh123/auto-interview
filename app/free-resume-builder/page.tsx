@@ -11,6 +11,25 @@ const PROMISES = [
   'You write every line',
 ]
 
+// What the builder does today (checked against features/build-resume, 25 Dec 2026).
+const BUILDER_FACTS = [
+  {
+    title: 'A coach on every line',
+    body: 'As you type, each line is checked for an action word, a number, its length and spelling.',
+    tone: 'bg-sun-soft',
+  },
+  {
+    title: 'A score before you download',
+    body: 'You get a score out of 100 and the top fixes, worked out by fixed rules.',
+    tone: 'bg-leaf-soft',
+  },
+  {
+    title: 'A Word file you can edit',
+    body: 'Download a .docx and keep changing it in Word or Google Docs.',
+    tone: 'bg-signal-tint',
+  },
+]
+
 const STEPS = [
   {
     n: 1,
@@ -230,6 +249,15 @@ export default function BuildResume() {
         >
           <BuildResumePage />
         </div>
+
+        <ul aria-label="What the builder does" className="mt-4 grid gap-3 sm:grid-cols-3">
+          {BUILDER_FACTS.map((f) => (
+            <li key={f.title} className={`rounded-3xl p-5 ${f.tone}`}>
+              <h2 className="text-body font-bold leading-snug text-fg">{f.title}</h2>
+              <p className="mt-1 text-small leading-relaxed text-fg-2">{f.body}</p>
+            </li>
+          ))}
+        </ul>
 
         <section aria-labelledby="how-title" className="mt-16">
           <h2 id="how-title" className="text-h3 font-bold tracking-[-0.01em] text-fg">

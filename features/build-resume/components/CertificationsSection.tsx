@@ -25,13 +25,13 @@ const CertificationsSection = ({ data, onChange }: CertificationsSectionProps) =
     <div className="space-y-6">
       <SectionHeader
         title="Certifications"
-        hint="Courses and certificates that match the job: NPTEL, Coursera, AWS, Google, Tally, NISM. None yet? Press Next."
+        hint="Courses and certificates that match the job: NPTEL, Coursera, AWS, Google, Tally, NISM."
       />
 
       {bullets.length === 0 ? (
         <EmptyState
           title="No certifications added yet"
-          body="One line per certificate: its name, who gave it and the year."
+          body="For anyone who finished a course or exam that fits the job. One line each: its name, who gave it and the year. None yet? You can skip this step."
           action="Add a certification"
           onAdd={() => handleBulletsChange([''])}
         />

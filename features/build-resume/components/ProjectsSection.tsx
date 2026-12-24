@@ -58,7 +58,7 @@ const ProjectsSection = ({ data, onChange }: ProjectsSectionProps) => {
         {projectEntries.length === 0 ? (
           <EmptyState
             title="No projects added yet"
-            body="Add one or two projects you can talk about for five minutes in an interview."
+            body="For students, freshers and anyone in tech or design: add one or two projects you can talk about for five minutes. Nothing to show yet? You can skip this step."
             action="Add a project"
             onAdd={addProjectEntry}
           />

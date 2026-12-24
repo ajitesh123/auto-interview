@@ -72,7 +72,14 @@ const PreviewPanel = ({ resumeData, template, resumeId }: PreviewPanelProps) => 
         </div>
 
         {/* Simple scrollable preview */}
-        <div className="flex-1 overflow-auto bg-white p-4">
+        <div
+          // A scrolling area must take keyboard focus, or arrow keys cannot scroll it.
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+          tabIndex={0}
+          role="region"
+          aria-label="Resume preview"
+          className="flex-1 overflow-auto bg-white p-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
+        >
           {error ? (
             <div className="flex h-full items-center justify-center">
               <p role="alert" className={`text-center ${errorBox}`}>

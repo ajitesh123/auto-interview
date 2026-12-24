@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState, useRef } from 'react'
+import { useEffect, useId, useState, useRef } from 'react'
 import BoldButton from './BoldButton'
 import { coachBullet } from '@/data/atsFileCheck/score'
 import { AddButton, Icon, focusRing, inputCls } from './ui'
@@ -53,6 +53,21 @@ function BulletCoachLine({ text }: { text: string }) {
   )
 }
 
+/**
+ * Auto-grow for browsers without CSS `field-sizing: content` (older Android Chrome and WebView,
+ * Firefox). Where the CSS works we do nothing, so the two never fight.
+ */
+const cssGrows = () =>
+  typeof CSS !== 'undefined' &&
+  typeof CSS.supports === 'function' &&
+  CSS.supports('field-sizing', 'content')
+
+function growToFit(el: HTMLTextAreaElement | null) {
+  if (!el || cssGrows()) return
+  el.style.height = 'auto'
+  el.style.height = `${el.scrollHeight}px`
+}
+
 const BulletPointsInput = ({
   bullets,
   onChange,
@@ -65,6 +80,12 @@ const BulletPointsInput = ({
 
   // Create refs for all possible bullet inputs (up to maxBullets)
   const inputRefs = useRef<(HTMLTextAreaElement | null)[]>([])
+
+  // Size every line after each change: covers typing, bold, a removed line and a draft that
+  // opens with long lines already in it.
+  useEffect(() => {
+    inputRefs.current.forEach(growToFit)
+  }, [localBullets])
 
   const handleBulletChange = (index: number, value: string) => {
     const newBullets = [...localBullets]
@@ -131,7 +152,9 @@ const BulletPointsInput = ({
             rows={2}
             value={bullet}
             onChange={(e) => handleBulletChange(index, e.target.value.replace(/[\r\n]+/g, ' '))}
+            onInput={(e) => growToFit(e.currentTarget)}
             onKeyDown={(e) => {
+              // One line of text: Enter must not add a line break (and never moves a step).
               if (e.key === 'Enter') e.preventDefault()
             }}
             className={`${inputCls} block min-h-[4.5rem] resize-none [field-sizing:content]`}
@@ -174,7 +197,8 @@ const BulletPointsInput = ({
       <div className="rounded-2xl bg-sun-soft p-4 text-small text-fg-2">
         <strong className="text-fg">Live coach:</strong> each line is checked as you type against
         the same rules as our ATS checker: an action word first, a number, a length a person can
-        skim. Three green bars is a strong line. Click <strong>B</strong> to bold keywords.
+        skim. Three green bars is a strong line. To bold a keyword, select it and press{' '}
+        <strong>B</strong>.
       </div>
     </div>
   )

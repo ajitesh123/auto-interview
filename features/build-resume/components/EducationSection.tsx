@@ -1,7 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { AddButton, EntryCard, Field, MONTHS, SectionHeader, Tip, inputCls, selectCls } from './ui'
+import {
+  AddButton,
+  EntryCard,
+  Field,
+  MONTHS,
+  SectionHeader,
+  Tip,
+  inputCls,
+  selectCls,
+  yearOptions,
+} from './ui'
 
 interface EducationEntry {
   id: string
@@ -70,12 +80,6 @@ const EducationSection = ({ data, onChange }: EducationSectionProps) => {
   }
 
   const months = MONTHS
-
-  const currentYear = new Date().getFullYear()
-  const years = Array.from(
-    { length: currentYear - 1950 + (2030 - currentYear) + 1 },
-    (_, i) => 2030 - i
-  )
 
   return (
     <div className="space-y-6">
@@ -184,7 +188,7 @@ const EducationSection = ({ data, onChange }: EducationSectionProps) => {
                   className={selectCls}
                 >
                   <option value="">Select year</option>
-                  {years.map((year) => (
+                  {yearOptions(6, entry.graduationYear).map((year) => (
                     <option key={year} value={year.toString()}>
                       {year}
                     </option>

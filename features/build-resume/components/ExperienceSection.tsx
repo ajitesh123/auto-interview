@@ -4,13 +4,17 @@ import { useState } from 'react'
 import {
   AddButton,
   CheckRow,
+  DateOrderHint,
   EntryCard,
   Field,
   MONTHS,
   SectionHeader,
+  SkipNote,
   Tip,
   inputCls,
   selectCls,
+  startsAfterEnd,
+  yearOptions,
 } from './ui'
 import BulletPointsInput from './BulletPointsInput'
 
@@ -103,18 +107,31 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
 
   const months = MONTHS
 
-  const currentYear = new Date().getFullYear()
-  const years = Array.from(
-    { length: currentYear - 1950 + (2030 - currentYear) + 1 },
-    (_, i) => 2030 - i
+  // Nothing typed in any job yet: say who this step is for and offer the skip.
+  const nothingYet = experienceEntries.every(
+    (e) =>
+      !e.jobTitle.trim() &&
+      !e.company.trim() &&
+      !e.location.trim() &&
+      !e.startYear &&
+      !e.endYear &&
+      !e.bullets.some((b) => b.trim())
   )
 
   return (
     <div className="space-y-6">
       <SectionHeader
         title="Work experience"
-        hint="Internships, part-time work and freelance jobs all count. No experience yet? Leave this blank and press Next."
+        hint="Any paid or unpaid work you have done, latest first."
       />
+
+      {nothingYet && (
+        <SkipNote>
+          <strong className="text-fg">Fresher?</strong> Internships and part-time work count, and so
+          does freelance or family-business work. No work experience at all yet? Skip this step:
+          your projects will do the talking.
+        </SkipNote>
+      )}
 
       <div className="space-y-4">
         {experienceEntries.map((entry, index) => (
@@ -180,6 +197,10 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                       id={`start-month-${entry.id}`}
                       value={entry.startMonth}
                       onChange={(e) => handleEntryChange(entry.id, 'startMonth', e.target.value)}
+                      aria-invalid={startsAfterEnd(entry) || undefined}
+                      aria-describedby={
+                        startsAfterEnd(entry) ? `date-order-${entry.id}` : undefined
+                      }
                       className={selectCls}
                     >
                       <option value="">Month</option>
@@ -198,10 +219,14 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                       id={`start-year-${entry.id}`}
                       value={entry.startYear}
                       onChange={(e) => handleEntryChange(entry.id, 'startYear', e.target.value)}
+                      aria-invalid={startsAfterEnd(entry) || undefined}
+                      aria-describedby={
+                        startsAfterEnd(entry) ? `date-order-${entry.id}` : undefined
+                      }
                       className={selectCls}
                     >
                       <option value="">Year</option>
-                      {years.map((year) => (
+                      {yearOptions(0, entry.startYear).map((year) => (
                         <option key={year} value={year.toString()}>
                           {year}
                         </option>
@@ -223,6 +248,10 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                         id={`end-month-${entry.id}`}
                         value={entry.endMonth}
                         onChange={(e) => handleEntryChange(entry.id, 'endMonth', e.target.value)}
+                        aria-invalid={startsAfterEnd(entry) || undefined}
+                        aria-describedby={
+                          startsAfterEnd(entry) ? `date-order-${entry.id}` : undefined
+                        }
                         className={selectCls}
                       >
                         <option value="">Month</option>
@@ -241,10 +270,14 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                         id={`end-year-${entry.id}`}
                         value={entry.endYear}
                         onChange={(e) => handleEntryChange(entry.id, 'endYear', e.target.value)}
+                        aria-invalid={startsAfterEnd(entry) || undefined}
+                        aria-describedby={
+                          startsAfterEnd(entry) ? `date-order-${entry.id}` : undefined
+                        }
                         className={selectCls}
                       >
                         <option value="">Year</option>
-                        {years.map((year) => (
+                        {yearOptions(3, entry.endYear).map((year) => (
                           <option key={year} value={year.toString()}>
                             {year}
                           </option>
@@ -254,6 +287,7 @@ const ExperienceSection = ({ data, onChange }: ExperienceSectionProps) => {
                   </div>
                 </fieldset>
               )}
+              <DateOrderHint id={`date-order-${entry.id}`} show={startsAfterEnd(entry)} />
             </div>
 
             <div className="border-t border-border pt-5">

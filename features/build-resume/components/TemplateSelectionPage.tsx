@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import TemplateCards, { templateName } from './TemplateCards'
 import {
   Icon,
@@ -40,6 +40,22 @@ const TemplateSelectionPage = ({
   console.log('TemplateSelectionPage rendered with resumeId:', resumeId)
 
   // Preview is now only loaded when user clicks "Preview Resume" button
+
+  // Preview dialog: focus moves into it, Escape closes it, focus goes back to where it was.
+  const closePreviewRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!showPreview) return
+    const opener = document.activeElement as HTMLElement | null
+    closePreviewRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowPreview(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      opener?.focus?.()
+    }
+  }, [showPreview])
 
   const loadPreview = async (template: 'harvard' | 'lbs' | 'stanford' = selectedTemplate) => {
     try {
@@ -108,7 +124,9 @@ const TemplateSelectionPage = ({
       setShowPreview(true)
     } catch (error) {
       console.error('Error generating preview:', error)
-      setDownloadMessage('Error generating preview. Please try again.')
+      setDownloadMessage(
+        'Error: the preview did not load. Check your connection and tap Preview again.'
+      )
       setTimeout(() => setDownloadMessage(null), 5000)
     }
   }
@@ -125,7 +143,7 @@ const TemplateSelectionPage = ({
       setTimeout(() => setDownloadMessage(null), 3000)
     } catch (error) {
       console.error('Error generating DOCX:', error)
-      setDownloadMessage('Error generating DOCX. Please try again.')
+      setDownloadMessage('Error: the Word file was not made. Tap Download again.')
       setTimeout(() => setDownloadMessage(null), 5000)
     } finally {
       setIsGenerating(false)
@@ -218,6 +236,7 @@ const TemplateSelectionPage = ({
                 Preview: {templateName(selectedTemplate)} layout
               </h2>
               <button
+                ref={closePreviewRef}
                 type="button"
                 onClick={() => setShowPreview(false)}
                 aria-label="Close preview"

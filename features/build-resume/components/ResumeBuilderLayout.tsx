@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, ReactNode } from 'react'
 import {
   Icon,
   Spinner,
+  StepNavContext,
   errorBox,
   focusRing,
   kickerCls,
@@ -80,7 +81,10 @@ const ResumeBuilderLayout = ({
 
   const isLast = currentSection >= totalSections - 1
   const saveIsError =
-    !!saveMessage && (saveMessage.includes('Error') || saveMessage.includes('Failed'))
+    !!saveMessage &&
+    (saveMessage.startsWith('Could not') ||
+      saveMessage.includes('Error') ||
+      saveMessage.includes('Failed'))
 
   return (
     <div className="w-full bg-bg">
@@ -186,7 +190,7 @@ const ResumeBuilderLayout = ({
                 <div className="flex items-start gap-2.5">
                   <Icon name="alert" className="mt-0.5 h-5 w-5" />
                   <div>
-                    <h3 className="font-bold">Fill these in to move on:</h3>
+                    <h3 className="font-bold">Fix these to move on:</h3>
                     <ul className="mt-1 list-disc space-y-0.5 pl-5">
                       {validationErrors.map((error, index) => (
                         <li key={index}>{error}</li>
@@ -197,20 +201,12 @@ const ResumeBuilderLayout = ({
               </div>
             )}
 
-            {/* Save Message */}
-            {saveMessage && (
-              <div
-                role={saveIsError ? 'alert' : 'status'}
-                className={`mb-4 flex items-center gap-2.5 ${saveIsError ? errorBox : okBox}`}
-              >
-                <Icon name={saveIsError ? 'alert' : 'check'} className="h-5 w-5" />
-                {saveMessage}
+            {/* "Skip this step" inside a step does what Next does */}
+            <StepNavContext.Provider value={{ onNext, isLast }}>
+              <div className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border sm:p-8">
+                {children}
               </div>
-            )}
-
-            <div className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border sm:p-8">
-              {children}
-            </div>
+            </StepNavContext.Provider>
           </div>
 
           {/* Right Column - Preview Panel: beside the form on desktop, behind the toggle on a phone */}
@@ -225,8 +221,26 @@ const ResumeBuilderLayout = ({
         </div>
       </div>
 
-      {/* Navigation Buttons. The owl sits above this bar (bottom-24), so keep the bar one row tall. */}
+      {/* Navigation Buttons. The owl sits above this bar (bottom-24), so the bar stays one row tall;
+          the save message is a short strip on top of it that leaves the owl's corner free. */}
       <div className="sticky bottom-0 z-30 border-t border-border bg-bg/95 px-3 py-2.5 backdrop-blur-md sm:px-6">
+        {/* Always in the page so screen readers announce the text when it arrives. It sits next to
+            the Save button because on a phone the top of the form is far out of view. */}
+        <div aria-live="polite" aria-atomic="true" className="mx-auto max-w-7xl">
+          {saveMessage && (
+            <p
+              className={`mb-2 mr-16 flex items-start gap-2 !px-3 !py-2 sm:mr-20 ${
+                saveIsError ? errorBox : okBox
+              }`}
+            >
+              <Icon name={saveIsError ? 'alert' : 'check'} className="mt-0.5 h-4 w-4" />
+              <span>
+                {saveIsError && <span className="sr-only">Error: </span>}
+                {saveMessage}
+              </span>
+            </p>
+          )}
+        </div>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2">
           <button
             onClick={onPrevious}
@@ -244,6 +258,7 @@ const ResumeBuilderLayout = ({
               onClick={onSave}
               disabled={isSaving}
               type="button"
+              aria-busy={isSaving}
               className={`${secondaryPill} px-4 sm:px-5`}
             >
               {isSaving ? (

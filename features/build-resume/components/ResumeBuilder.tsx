@@ -14,6 +14,7 @@ import PreviewPanel from './PreviewPanel'
 import { resumeApi } from '../../../lib/resumeApi'
 import { ResumeData as ResumeDataType, SkillsData } from '../../../lib/resumeStore'
 import { useDebounce } from '../hooks/useDebounce'
+import { DATE_ORDER_MESSAGE, startsAfterEnd } from './ui'
 
 // Define data types for all sections
 interface ContactData {
@@ -167,16 +168,50 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
     return errors
   }
 
+  // Experience and Positions stay optional: the only thing that stops you is a start date that
+  // falls after the end date (the Word file would print an impossible range).
+  const validateDateOrder = (
+    entries: Parameters<typeof startsAfterEnd>[0][] | undefined,
+    label: string
+  ): string[] =>
+    (entries ?? []).flatMap((entry, index) =>
+      startsAfterEnd(entry) ? [`${label} ${index + 1}: ${DATE_ORDER_MESSAGE}`] : []
+    )
+
+  const validateExperienceSection = () => validateDateOrder(resumeData.experience, 'Experience')
+  const validateLeadershipSection = () => validateDateOrder(resumeData.leadership, 'Position')
+
   const validateCurrentSection = (): string[] => {
     switch (currentSection) {
       case 0:
         return validateContactSection()
       case 1:
         return validateEducationSection()
+      case 2:
+        return validateExperienceSection()
+      case 3:
+        return validateLeadershipSection()
       default:
         return []
     }
   }
+
+  // Keep a copy in this tab (same keys the download step reads), so a reload of the builder
+  // opens with what was typed.
+  const cacheInTab = (resumeId: string) => {
+    try {
+      if (typeof window !== 'undefined') {
+        window.sessionStorage.setItem('resumeBuilder:lastResumeData', JSON.stringify(resumeData))
+        window.sessionStorage.setItem('resumeBuilder:lastResumeId', resumeId)
+        window.sessionStorage.setItem('resumeBuilder:lastTemplate', selectedTemplate)
+      }
+    } catch (error) {
+      console.error('Failed to cache resume in this tab', error)
+    }
+  }
+
+  const SAVED_MESSAGE = 'Saved. Finish also saves by itself.'
+  const SAVE_FAILED_MESSAGE = 'Could not save. Check your connection and tap Save again.'
 
   // Save resume data to API
   const saveResume = async (): Promise<string | null> => {
@@ -192,10 +227,11 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
         // Update existing resume
         result = await resumeApi.updateResume(savedResumeId, resumeData)
         if (result.success) {
-          setSaveMessage('Resume saved successfully!')
-          setTimeout(() => setSaveMessage(null), 3000)
+          setSaveMessage(SAVED_MESSAGE)
+          setTimeout(() => setSaveMessage(null), 4000)
           setIsResumeSaved(true)
           setHasUnsavedChanges(false)
+          cacheInTab(savedResumeId)
           return savedResumeId
         }
       } else {
@@ -203,24 +239,24 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
         result = await resumeApi.saveResume(resumeData)
         if (result.success && result.data) {
           setSavedResumeId(result.data.id)
-          setSaveMessage('Resume saved successfully!')
-          setTimeout(() => setSaveMessage(null), 3000)
+          setSaveMessage(SAVED_MESSAGE)
+          setTimeout(() => setSaveMessage(null), 4000)
           setIsResumeSaved(true)
           setHasUnsavedChanges(false)
+          cacheInTab(result.data.id)
           return result.data.id
         }
       }
 
-      if (!result.success) {
-        setSaveMessage(`Error: ${result.message}`)
-        setTimeout(() => setSaveMessage(null), 5000)
-        console.error('Save resume failed:', result.message)
-      }
+      // Reached when the server said no (or sent no id). The technical reason goes to the
+      // console; the person gets one thing to do.
+      setSaveMessage(SAVE_FAILED_MESSAGE)
+      setTimeout(() => setSaveMessage(null), 8000)
+      console.error('Save resume failed:', result.message)
       return null
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred'
-      setSaveMessage(`Error saving resume: ${errorMessage}`)
-      setTimeout(() => setSaveMessage(null), 5000)
+      setSaveMessage(SAVE_FAILED_MESSAGE)
+      setTimeout(() => setSaveMessage(null), 8000)
       console.error('Save resume error:', error)
       return null
     } finally {
@@ -247,13 +283,21 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
     } else {
       // Last step: check the two required sections again (people jump between steps with the tabs)
       // and take them to the first one that is incomplete, instead of a button that does nothing.
-      const contactErrors = validateContactSection()
-      const educationErrors = contactErrors.length ? [] : validateEducationSection()
-      if (contactErrors.length || educationErrors.length) {
-        setCurrentSection(contactErrors.length ? 0 : 1)
-        setValidationErrors(contactErrors.length ? contactErrors : educationErrors)
-        if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
-        return
+      // Date order in Experience and Positions is checked here too, for the same reason.
+      const checks = [
+        validateContactSection,
+        validateEducationSection,
+        validateExperienceSection,
+        validateLeadershipSection,
+      ]
+      for (let step = 0; step < checks.length; step++) {
+        const stepErrors = checks[step]()
+        if (stepErrors.length) {
+          setCurrentSection(step)
+          setValidationErrors(stepErrors)
+          if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
+          return
+        }
       }
       // Handle completion - automatically save and navigate to template selection
       const resumeId = await saveResume()
@@ -261,22 +305,16 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
         persistAndNavigateToDownload(resumeId)
       } else {
         // If save failed, show error message and don't proceed to template selection
-        setSaveMessage('Failed to save resume. Please try again.')
-        setTimeout(() => setSaveMessage(null), 5000)
+        setSaveMessage(
+          'Could not save, so the download did not open. Check your connection and tap Finish again.'
+        )
+        setTimeout(() => setSaveMessage(null), 8000)
       }
     }
   }
 
   const persistAndNavigateToDownload = (resumeId: string) => {
-    try {
-      if (typeof window !== 'undefined') {
-        window.sessionStorage.setItem('resumeBuilder:lastResumeData', JSON.stringify(resumeData))
-        window.sessionStorage.setItem('resumeBuilder:lastResumeId', resumeId)
-        window.sessionStorage.setItem('resumeBuilder:lastTemplate', selectedTemplate)
-      }
-    } catch (error) {
-      console.error('Failed to cache resume for download page', error)
-    }
+    cacheInTab(resumeId)
     router.push('/build-resume/download')
   }
 

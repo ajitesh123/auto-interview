@@ -3,7 +3,16 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { SkillsData } from '../../../lib/resumeStore'
 import BoldButton from './BoldButton'
-import { AddButton, Icon, SectionHeader, Tip, checkboxCls, focusRing, inputCls } from './ui'
+import {
+  AddButton,
+  Icon,
+  SectionHeader,
+  SkipNote,
+  Tip,
+  checkboxCls,
+  focusRing,
+  inputCls,
+} from './ui'
 
 interface SkillsSectionProps {
   data?: SkillsData
@@ -263,6 +272,14 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
         title="Skills and interests"
         hint="Tick a group to add it. Put related skills on one line with commas between them."
       />
+
+      {!enabledFields.technical && !enabledFields.languages && !enabledFields.interests && (
+        <SkipNote>
+          Almost everyone should tick at least <strong className="text-fg">Technical skills</strong>
+          : job posts are searched by the tools you name. Nothing to add right now? You can skip
+          this step and finish.
+        </SkipNote>
+      )}
 
       <div className="space-y-4">
         <SkillInput

@@ -1,3 +1,6 @@
+'use client'
+
+import { createContext, useContext } from 'react'
 import type { ReactNode } from 'react'
 
 /**
@@ -41,6 +44,83 @@ export const MONTHS = [
   'November',
   'December',
 ]
+
+/**
+ * Year lists for the date pickers. A start year never goes past this year; an end or graduation
+ * year may pass `ahead` years beyond it (students). `keep` is the value already stored (for
+ * example from an older draft): it stays in the list so the picker never shows it as blank.
+ */
+export function yearOptions(ahead: number, keep?: string): number[] {
+  const max = new Date().getFullYear() + ahead
+  const list = Array.from({ length: max - 1950 + 1 }, (_, i) => max - i)
+  const kept = Number(keep)
+  if (keep && Number.isInteger(kept) && !list.includes(kept)) {
+    list.push(kept)
+    list.sort((a, b) => b - a)
+  }
+  return list
+}
+
+export const DATE_ORDER_MESSAGE = 'Start date is after the end date'
+
+/** True when both dates are set and the start falls after the end. Months count only if both are picked. */
+export function startsAfterEnd(entry: {
+  startMonth?: string
+  startYear?: string
+  endMonth?: string
+  endYear?: string
+  isCurrent?: boolean
+}): boolean {
+  if (entry.isCurrent) return false
+  const startYear = Number(entry.startYear)
+  const endYear = Number(entry.endYear)
+  if (!entry.startYear || !entry.endYear || !startYear || !endYear) return false
+  if (startYear !== endYear) return startYear > endYear
+  const startMonth = MONTHS.indexOf(entry.startMonth ?? '')
+  const endMonth = MONTHS.indexOf(entry.endMonth ?? '')
+  return startMonth >= 0 && endMonth >= 0 && startMonth > endMonth
+}
+
+/** Small red line under a pair of date pickers. Give the same id to aria-describedby on the selects. */
+export function DateOrderHint({ id, show }: { id: string; show: boolean }) {
+  if (!show) return null
+  return (
+    <p
+      id={id}
+      className="flex items-center gap-1.5 text-small font-semibold text-[#B42318] sm:col-span-2"
+    >
+      <Icon name="alert" />
+      {DATE_ORDER_MESSAGE}. Change one of them to move on.
+    </p>
+  )
+}
+
+/**
+ * Lets a step offer "Skip this step" without new props: the layout provides its own Next handler,
+ * so skipping does exactly what Next does.
+ */
+export const StepNavContext = createContext<{ onNext: () => void; isLast: boolean } | null>(null)
+
+export function SkipStepButton({ className = '' }: { className?: string }) {
+  const nav = useContext(StepNavContext)
+  if (!nav) return null
+  return (
+    <button type="button" onClick={nav.onNext} className={`${secondaryBtn} ${className}`}>
+      {nav.isLast ? 'Skip and finish' : 'Skip this step'}
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+  )
+}
+
+/** One friendly line for an optional step that is still empty, with the skip button beside it. */
+export function SkipNote({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3 rounded-3xl bg-signal-tint p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <p className="text-small text-fg-2">{children}</p>
+      <SkipStepButton className="shrink-0" />
+    </div>
+  )
+}
 
 const PATHS = {
   plus: 'M12 6v6m0 0v6m0-6h6m-6 0H6',
@@ -198,10 +278,13 @@ export function EmptyState({
     <div className="rounded-3xl bg-bg p-6 text-center ring-1 ring-border sm:p-8">
       <h3 className="text-h4 font-bold text-fg">{title}</h3>
       <p className="mx-auto mt-1.5 max-w-md text-small text-fg-2">{body}</p>
-      <button type="button" onClick={onAdd} className={`mt-5 ${primaryBtn}`}>
-        <Icon name="plus" />
-        {action}
-      </button>
+      <div className="mt-5 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+        <button type="button" onClick={onAdd} className={primaryBtn}>
+          <Icon name="plus" />
+          {action}
+        </button>
+        <SkipStepButton />
+      </div>
     </div>
   )
 }
