@@ -140,3 +140,7 @@ Summary for Rahul:
 - 24 Dec, 23:20 (ATS checker): spelling check added without AI: a fixed list of 233 common resume misspellings
   (data/atsFileCheck/misspellings.ts), so names, tools and British spellings are never flagged. 6 of the Impact
   points. 23 regression checks pass. Goal unchanged: 1,000 clicks a day (Rahul, 24 Dec).
+- 25 Dec, 00:50 (Rahul: five hours, go all in; no new addresses): playable interview cases added to four existing
+  role guides (/product-manager, /management-consultant, /business-analyst, /data-analyst): 8 cases, 4 decisions
+  each, score, the 30-second close. Our own worked examples; all numbers are labelled practice assumptions and
+  every sum was checked by script. data/caseGames, components/caseGame.

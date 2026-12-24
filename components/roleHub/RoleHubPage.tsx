@@ -32,6 +32,8 @@ import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import PracticeDeck from '@/components/lessonCards/PracticeDeck'
 import CrackPath from './CrackPath'
 import { crackPath } from './crackPath'
+import { CASE_GAMES } from '@/data/caseGames'
+import CaseGames from '@/components/caseGame/CaseGames'
 import { ROLE_CASES, casesPath } from '@/data/roleCases'
 import { deckFor } from '@/components/lessonCards/deck'
 import GuessPay from '@/components/lessonCards/GuessPay'
@@ -490,6 +492,25 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
             </div>
           </header>
           <CrackPath slug={hub.slug} shortName={hub.shortName} steps={crackPath(hub)} />
+          {CASE_GAMES[hub.slug] && (
+            <section id="play-a-case" className="mt-10 scroll-mt-32">
+              <div className="max-w-2xl">
+                <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
+                  Play · {CASE_GAMES[hub.slug].length} cases · about 6 minutes each
+                </p>
+                <h2 className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
+                  Play a {hub.shortName} interview case
+                </h2>
+                <p className="mt-2 text-body text-fg-2">
+                  One decision at a time, the way the interviewer reveals it. Pick your move, see
+                  why it is strong or weak, and finish with the answer in 30 seconds.
+                </p>
+              </div>
+              <div className="mt-5">
+                <CaseGames games={CASE_GAMES[hub.slug]} roleName={hub.shortName} />
+              </div>
+            </section>
+          )}
           {payGuess && (
             <section
               aria-label={`${hub.shortName} warm-up questions`}
