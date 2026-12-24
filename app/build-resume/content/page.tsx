@@ -9,6 +9,9 @@ export default function ContentPage() {
     'harvard'
   )
   const [isLoading, setIsLoading] = useState(true)
+  // What the person already typed (saved when they reached the download step), so that coming
+  // back to fix a line does not start from an empty form.
+  const [saved, setSaved] = useState<Record<string, unknown> | undefined>(undefined)
 
   // Load selected template from session storage on mount
   useEffect(() => {
@@ -18,6 +21,8 @@ export default function ContentPage() {
         if (savedTemplate) {
           setSelectedTemplate(savedTemplate as 'harvard' | 'lbs' | 'stanford')
         }
+        const last = window.sessionStorage.getItem('resumeBuilder:lastResumeData')
+        if (last) setSaved(JSON.parse(last))
       } catch (error) {
         console.error('Failed to load template from session storage:', error)
       }
@@ -31,7 +36,7 @@ export default function ContentPage() {
 
   return (
     <DomainLayout currentPath="/free-resume-builder">
-      <ResumeBuilder initialTemplate={selectedTemplate} />
+      <ResumeBuilder initialTemplate={selectedTemplate} initialData={saved as never} />
     </DomainLayout>
   )
 }

@@ -149,3 +149,5 @@ Summary for Rahul:
 - 25 Dec, 01:40: /free-resources rebuilt in Lesson Cards: 12 free tools first ("do it here"), then the same 38
   hand-checked links with search, topic chips and a "from the original source" filter. Same address, same links,
   FAQ kept. Not re-checked on Google first (site-wide demotion; nothing ranks to protect).
+- 25 Dec, 02:05: resume builder download step shows a writing score out of 100 (ATS checker rules) with the top
+  three fixes before the Word file; "Go back and fix" now restores what was typed (it used to open an empty form).
