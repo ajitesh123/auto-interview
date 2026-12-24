@@ -1,14 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
+import ResourceFinder from '@/components/freeResources/ResourceFinder'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
-import {
-  CHECKED_ON,
-  FREE_RESOURCE_COUNT,
-  FREE_RESOURCE_SECTIONS,
-  type FreeResource,
-} from '@/data/freeResources'
+import { CHECKED_ON, FREE_RESOURCE_COUNT, FREE_RESOURCE_SECTIONS } from '@/data/freeResources'
 
 // Nov 2026 rebuild: a hand-checked library of free resources that links to the original publishers.
 const SITE = 'https://www.autointerviewai.com'
@@ -50,40 +45,93 @@ const FAQS = [
   },
 ]
 
-function ResourceCard({ r }: { r: FreeResource }) {
-  const internal = r.url.startsWith('/')
-  const body = (
-    <>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded bg-muted px-2 py-0.5 font-mono text-[10px] uppercase text-fg">
-          {r.format}
-        </span>
-        {r.official && (
-          <span className="rounded bg-signal-tint px-2 py-0.5 text-[10px] font-medium text-signal-ink">
-            From the source
-          </span>
-        )}
-      </div>
-      <div className="mt-2 text-sm font-medium text-fg group-hover:underline">
-        {r.title}
-        {!internal && <span aria-hidden="true"> ↗</span>}
-      </div>
-      <p className="mt-1 text-xs leading-relaxed text-fg-2">{r.why}</p>
-      <p className="mt-2 text-[11px] text-fg-3">{r.publisher}</p>
-    </>
-  )
-  const cls =
-    'group block rounded-xl border border-border bg-surface p-4 transition hover:border-border-strong'
-  return internal ? (
-    <Link href={r.url} className={cls}>
-      {body}
-    </Link>
-  ) : (
-    <a href={r.url} target="_blank" rel="noopener noreferrer" className={cls}>
-      {body}
-    </a>
-  )
-}
+// Things to do on this site, no download needed (all existing pages).
+const TOOLS: { href: string; kicker: string; title: string; line: string; tone: string }[] = [
+  {
+    href: '/ats-resume-checker',
+    kicker: 'Check',
+    title: 'ATS resume checker',
+    line: 'A score out of 100, what to fix first, your strongest and weakest lines. The file stays in your browser.',
+    tone: 'bg-sun-soft',
+  },
+  {
+    href: '/free-resume-builder',
+    kicker: 'Build',
+    title: 'Resume and CV builder',
+    line: 'Type once, get a Word file. Each line is coached as you write it.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/cover-letter',
+    kicker: 'Write',
+    title: 'Cover letter builder',
+    line: 'Part by part, with 10 checks, 6 samples and a Word file.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/free-mock-interview',
+    kicker: 'Practise',
+    title: 'Free mock interview',
+    line: 'Answer out loud to an AI interviewer and get feedback.',
+    tone: 'bg-leaf-soft',
+  },
+  {
+    href: '/management-consultant#play-a-case',
+    kicker: 'Play',
+    title: 'Consulting cases',
+    line: 'A profitability case and a market sizing case, one decision at a time.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/product-manager#play-a-case',
+    kicker: 'Play',
+    title: 'Product cases',
+    line: 'Find why orders dropped; pick one feature out of three.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/data-analyst#play-a-case',
+    kicker: 'Play',
+    title: 'Data cases',
+    line: 'Read a misleading average; judge an A/B test.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/business-analyst#play-a-case',
+    kicker: 'Play',
+    title: 'Business analyst cases',
+    line: 'Turn a vague request into a requirement; cut a 9-day process.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/interview-questions',
+    kicker: 'Practise',
+    title: 'Interview questions',
+    line: 'Pick a role, answer with a timer, compare with an example answer.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/cv-templates',
+    kicker: 'Copy',
+    title: 'CV templates by role',
+    line: 'Worked examples with a Word file for each role.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/salary-calculator',
+    kicker: 'Calculate',
+    title: 'Salary calculator',
+    line: 'CTC to in-hand, and tools for offers and notice period.',
+    tone: 'bg-surface',
+  },
+  {
+    href: '/interview-prep-plan',
+    kicker: 'Plan',
+    title: 'Interview prep plan',
+    line: 'A day-by-day plan for the time you have.',
+    tone: 'bg-surface',
+  },
+]
 
 export default function FreeResources() {
   const schemas = [
@@ -127,80 +175,58 @@ export default function FreeResources() {
 
       <div className="min-h-screen bg-bg px-4 pb-8 pt-28 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl space-y-14">
-          <nav className="flex items-center space-x-2 text-xs font-medium text-fg-2">
-            <Link href="/" className="transition-colors hover:text-fg">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="font-semibold text-fg">Free resources</span>
-          </nav>
-
-          <header className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.071em] text-fg shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-              <span>{FREE_RESOURCE_COUNT} resources</span>
-              <span className="text-fg-3">•</span>
-              <span className="font-semibold text-signal-strong">Checked {CHECKED_ON}</span>
-            </div>
-            <h1 className="font-serif text-h1 font-medium text-fg sm:text-display">
-              Free interview prep resources, checked by hand
-            </h1>
-            <p className="max-w-3xl text-lg leading-relaxed text-fg-2">
-              Practice cases from McKinsey and Bain, MBA casebooks, Harvard resume templates, coding
-              lists, statistics textbooks and campus placement guides. We link to the original
-              source wherever possible, never re-host files, and check every link is free to use.
+          <header>
+            <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
+              Free · no sign-up · {TOOLS.length} tools and {FREE_RESOURCE_COUNT} hand-checked links
             </p>
-            <MockInterviewButton caption />
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              Free interview prep resources
+            </h1>
+            <p className="mt-3 max-w-2xl text-body-lg text-fg-2">
+              Do it here with a free tool, or find the best free material from the people who wrote
+              it.
+            </p>
           </header>
 
-          <nav aria-label="Sections" className="flex flex-wrap gap-2">
-            {FREE_RESOURCE_SECTIONS.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-fg hover:border-border-strong"
-              >
-                {s.title.split(':')[0]}
-              </a>
-            ))}
-          </nav>
+          <section aria-labelledby="tools-t">
+            <h2 id="tools-t" className="text-h3 font-bold tracking-[-0.01em] text-fg">
+              Do it here: free tools
+            </h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {TOOLS.map((t) => (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className={`group block rounded-3xl p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift ${t.tone}`}
+                >
+                  <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
+                    {t.kicker}
+                  </p>
+                  <p className="mt-1.5 text-h4 font-bold text-fg group-hover:underline">
+                    {t.title}
+                  </p>
+                  <p className="mt-1 text-small text-fg-2">{t.line}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
 
-          {FREE_RESOURCE_SECTIONS.map((s, i) => (
-            <section key={s.id} id={s.id} className="scroll-mt-28 space-y-5">
-              <div className="space-y-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-signal-strong">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h2 className="text-2xl font-normal tracking-tight text-fg sm:text-3xl">
-                  {s.title}
-                </h2>
-                <p className="max-w-3xl text-sm leading-relaxed text-fg-2">{s.intro}</p>
-              </div>
-              <div className="grid gap-3 md:grid-cols-2">
-                {s.items.map((r) => (
-                  <ResourceCard key={r.url} r={r} />
-                ))}
-              </div>
-              {s.ours && (
-                <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                  {s.ours.map((o) => (
-                    <Link
-                      key={o.href}
-                      href={o.href}
-                      className="font-medium text-signal-strong hover:underline"
-                    >
-                      {o.label} →
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </section>
-          ))}
+          <section aria-labelledby="lib-t">
+            <h2 id="lib-t" className="text-h3 font-bold tracking-[-0.01em] text-fg">
+              The library: {FREE_RESOURCE_COUNT} free resources from the original publishers
+            </h2>
+            <p className="mb-5 mt-2 max-w-3xl text-body text-fg-2">
+              Practice cases from McKinsey and Bain, MBA casebooks, resume templates, coding lists,
+              statistics textbooks and campus placement guides. We link to the source, never re-host
+              files, and open every link to check it is free. Last checked {CHECKED_ON}.
+            </p>
+            <ResourceFinder sections={FREE_RESOURCE_SECTIONS} />
+          </section>
 
           <section className="space-y-4">
-            <h2 className="text-2xl font-normal tracking-tight text-fg">Questions</h2>
+            <h2 className="text-h3 font-bold tracking-[-0.01em] text-fg">Questions</h2>
             {FAQS.map((f) => (
-              <details key={f.q} className="rounded-xl border border-border bg-surface p-4">
+              <details key={f.q} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
                 <summary className="cursor-pointer text-sm font-medium text-fg">{f.q}</summary>
                 <p className="mt-2 text-sm leading-relaxed text-fg-2">{f.a}</p>
               </details>

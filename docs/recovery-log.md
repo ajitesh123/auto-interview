@@ -146,3 +146,6 @@ Summary for Rahul:
   every sum was checked by script. data/caseGames, components/caseGame.
 - 25 Dec, 01:15: resume builder (/build-resume/content, reached from /free-resume-builder): live line coach under
   every bullet (action word first, a number, length, filler, "I/my", spelling), using the ATS checker's own rules.
+- 25 Dec, 01:40: /free-resources rebuilt in Lesson Cards: 12 free tools first ("do it here"), then the same 38
+  hand-checked links with search, topic chips and a "from the original source" filter. Same address, same links,
+  FAQ kept. Not re-checked on Google first (site-wide demotion; nothing ranks to protect).
