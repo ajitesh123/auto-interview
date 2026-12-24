@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
-import MockInterviewButton from '@/components/ai/MockInterviewButton'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import RelatedTools from '@/components/RelatedTools'
 import { AiPrompt, type AiPromptDef } from '@/components/ai/AiPrompt'
 import CoverLetterBuilder from '@/components/coverLetterBuilder/CoverLetterBuilder'
+import SpotTheWeakLine from '@/components/coverLetterBuilder/SpotTheWeakLine'
 import { Figure, Flow, RangeList, StatRow } from '@/components/viz'
 import {
   assemble,
@@ -18,12 +18,14 @@ import {
   TARGET,
 } from '@/data/coverLetterBuilder/engine'
 import { SAMPLE_POST, SAMPLES, WEAK } from '@/data/coverLetterBuilder/samples'
+import { WEAK_LINE_ROUNDS } from '@/data/coverLetterBuilder/weakLineRounds'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
 import { ROLE_KITS } from '@/data/roleKits'
 import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 
 const PAGE_URL = 'https://www.autointerviewai.com/cover-letter'
-const UPDATED = '2026-11-28'
+// 25 Dec 2026: Lesson Cards rebuild. Builder first, new "Spot the weak line" game, reading in cards.
+const UPDATED = '2026-12-25'
 const TITLE = 'Cover Letter Builder, Format + 6 Samples (Free, No AI)'
 const DESC =
   'Free cover letter builder: write it part by part, see the right format for email, PDF or a Naukri box, get 10 checks and a Word file. 6 samples. No AI, no sign-up.'
@@ -44,12 +46,15 @@ export const metadata: Metadata = {
   twitter: { card: 'summary', title: TITLE, description: DESC },
 }
 
-const container = 'mx-auto w-full max-w-[1200px] px-5 md:px-8'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const container = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em] text-signal'
+const flat = 'min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border'
+const pillBtn = 'inline-flex min-h-11 items-center rounded-full px-5 text-small font-semibold'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
-// Every quote below was opened and re-checked word for word on 28 Nov 2026.
+// Every quote below was opened and re-checked word for word on 28 Nov 2026 (not re-opened for the
+// 25 Dec 2026 layout rebuild, so the check date on the page stays 28 Nov).
 const SRC = {
   mit: {
     label: 'MIT Career Advising & Professional Development',
@@ -331,29 +336,41 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-t`}
-      className="scroll-mt-32 border-t border-border py-14 md:py-20"
-    >
+    <section id={id} aria-labelledby={`${id}-t`} className="scroll-mt-32">
       <header className="max-w-2xl">
-        <div className={`${kicker} text-signal-strong`}>{meta}</div>
-        <h2 id={`${id}-t`} className="mt-3 text-h2 font-semibold text-fg">
+        <p className={kicker}>{meta}</p>
+        <h2 id={`${id}-t`} className="mt-2 text-h2 font-bold tracking-[-0.01em] text-fg">
           {title}
         </h2>
-        {intro && <p className="mt-3 text-body-lg text-fg-2">{intro}</p>}
+        {intro && <p className="mt-3 text-body text-fg-2">{intro}</p>}
       </header>
-      <div className="mt-8 space-y-8">{children}</div>
+      <div className="mt-6 space-y-6">{children}</div>
     </section>
   )
 }
 
-function P({ children }: { children: ReactNode }) {
-  return <p className="max-w-prose text-body text-fg-2 md:text-prose">{children}</p>
+function Chevron() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className="mt-1 h-4 w-4 shrink-0 text-fg-2 transition-transform duration-base group-open:rotate-180"
+    >
+      <path
+        d="M4 6l4 4 4-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
 }
 
 const SECTIONS = [
   { id: 'builder', label: 'Builder' },
+  { id: 'game', label: 'Spot the weak line' },
   { id: 'format', label: 'Format' },
   { id: 'length', label: 'Length' },
   { id: 'need', label: 'Do you need one?' },
@@ -364,47 +381,76 @@ const SECTIONS = [
   { id: 'faq', label: 'FAQ' },
 ]
 
+const PROMISES = ['Free', 'No sign-up', 'Word file']
+
 const lab = (st: string) => (st === 'pass' ? 'Pass' : st === 'warn' ? 'Fix' : 'Fix first')
 const chip = (st: string) =>
   st === 'pass'
-    ? 'bg-success-soft text-success-strong'
+    ? 'bg-leaf-soft text-leaf-ink'
     : st === 'warn'
-      ? 'bg-warn-soft text-warn'
-      : 'bg-danger-soft text-danger'
+      ? 'bg-sun-soft text-sun-ink'
+      : 'bg-[#FDECEC] text-[#B42318]'
+
+type SampleDraft = (typeof SAMPLES)[number]['draft']
+
+/** One letter, laid out as it would be sent. Sample date fixed so the build is stable. */
+function LetterText({ draft }: { draft: SampleDraft }) {
+  const L = assemble(draft, new Date(2026, 10, 28))
+  return (
+    <div className="space-y-3 break-words text-small leading-relaxed text-fg">
+      {L.subject && (
+        <p className="rounded-2xl bg-bg px-3 py-2 text-caption text-fg-2">
+          <span className="font-semibold text-fg">Subject:</span> {L.subject}
+        </p>
+      )}
+      {L.greeting && <p>{L.greeting}</p>}
+      {L.paras.map((t, i) => (
+        <p key={i}>{t}</p>
+      ))}
+      {L.signOff && (
+        <p>
+          {L.signOff}
+          <br />
+          {L.signature[0]}
+        </p>
+      )}
+    </div>
+  )
+}
 
 function LetterCard({
+  tone,
   title,
   sub,
   draft,
+  open,
 }: {
+  tone: 'weak' | 'strong'
   title: string
   sub: string
-  draft: (typeof SAMPLES)[number]['draft']
+  draft: SampleDraft
+  open?: boolean
 }) {
-  const L = assemble(draft, new Date(2026, 10, 28))
   return (
-    <div className="min-w-0 rounded-xl border border-border bg-surface p-4 text-small leading-relaxed text-fg md:p-5">
-      <div className="text-h4 font-semibold text-fg">{title}</div>
-      <div className="mt-1 text-caption text-fg-3">{sub}</div>
-      <div className="mt-4 space-y-3 break-words">
-        {L.subject && (
-          <p className="rounded-md bg-muted px-2 py-1 text-caption text-fg-2">
-            <span className="font-semibold text-fg">Subject:</span> {L.subject}
-          </p>
-        )}
-        {L.greeting && <p>{L.greeting}</p>}
-        {L.paras.map((t, i) => (
-          <p key={i}>{t}</p>
-        ))}
-        {L.signOff && (
-          <p>
-            {L.signOff}
-            <br />
-            {L.signature[0]}
-          </p>
-        )}
+    <details className={`group ${flat}`} open={open}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3">
+        <span className="min-w-0">
+          <span
+            className={`inline-flex rounded-full px-3 py-1 text-caption font-semibold ${
+              tone === 'weak' ? 'bg-[#FDECEC] text-[#B42318]' : 'bg-leaf-soft text-leaf-ink'
+            }`}
+          >
+            {tone === 'weak' ? 'Before' : 'After'}
+          </span>
+          <span className="mt-2 block text-h4 font-bold text-fg">{title}</span>
+          <span className="mt-1 block text-caption text-fg-3">{sub}</span>
+        </span>
+        <Chevron />
+      </summary>
+      <div className="mt-4">
+        <LetterText draft={draft} />
       </div>
-    </div>
+    </details>
   )
 }
 
@@ -457,6 +503,7 @@ export default function CoverLetterPage() {
     return w.length > n ? `${w.slice(0, n).join(' ')}…` : s
   }
   const anatomyParts = PARTS.filter((p) => (STRONG.draft[p.key] as string).trim())
+  const nChecks = R_STRONG.checks.length
 
   return (
     <DomainLayout currentPath="/cover-letter">
@@ -469,91 +516,71 @@ export default function CoverLetterPage() {
           />
         ))}
 
-        {/* ---------- Hero ---------- */}
-        <div className={`${container} pb-10 pt-8 md:pb-14 md:pt-12`}>
+        {/* ---------- Hero: one promise, three chips, then the tool ---------- */}
+        <div className={`${container} pb-6 pt-8 md:pt-12`}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-caption text-fg-3">
-            <Link href="/" className="hover:text-fg">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-fg">
               Home
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-fg-2">Cover letter builder</span>
           </nav>
 
-          <header className="mt-8 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <div className={`${kicker} text-signal-strong`}>
-                Free · No AI, no sign-up · Updated 28 Nov 2026
-              </div>
-              <h1 className="mt-4 font-serif text-display font-medium text-fg">
-                Cover letter builder, format and samples
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-fg-2">
-                Build a one-page cover letter part by part, with checks before you send it.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#builder"
-                  className="inline-flex h-12 items-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+          <header className="mt-3 max-w-3xl">
+            <p className={kicker}>Cover letter builder · Updated 25 Dec 2026</p>
+            <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
+              Cover letter builder, format and samples
+            </h1>
+            <p className="mt-3 text-body-lg text-fg-2">
+              Write a one-page cover letter part by part, and see what to fix before you send it.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="What you get">
+              {PROMISES.map((p, i) => (
+                <li
+                  key={p}
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-small font-semibold text-fg ring-1 ring-border ${
+                    i === 0 ? 'bg-sun-soft' : i === 1 ? 'bg-surface' : 'bg-leaf-soft'
+                  }`}
                 >
-                  Build my cover letter
-                </a>
-                <a
-                  href="#samples"
-                  className="inline-flex h-12 items-center rounded-full px-4 text-small font-semibold text-signal-strong transition-colors duration-fast hover:bg-signal-tint"
-                >
-                  Read {SAMPLES.length} samples
-                </a>
-                <MockInterviewButton caption={false} label="Got the call? Free mock interview" />
-              </div>
-            </div>
-
-            <aside
-              aria-label="The parts of a cover letter, labelled"
-              className="rounded-2xl border border-border bg-surface p-5 shadow-e1 md:p-6 lg:col-span-5"
-            >
-              <div className={`${kicker} text-fg-3`}>Anatomy · fresher sample, email</div>
-              <div className="mt-4 space-y-3 text-caption leading-relaxed text-fg-2">
-                <div className="rounded-md bg-muted px-2 py-1">
-                  <span className="font-semibold text-fg">Subject:</span> {anatomy.subject}
-                </div>
-                <div>{anatomy.greeting}</div>
-                <ol className="space-y-2.5">
-                  {anatomyParts.map((p, i) => (
-                    <li key={p.key} className="flex items-start gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-signal-tint font-mono text-caption font-semibold text-signal-ink">
-                        {i + 1}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-small font-semibold text-fg">
-                          {p.label.replace(/^\d · /, '').replace(' (optional)', '')}
-                        </span>
-                        <span className="block">
-                          &ldquo;{firstWords(STRONG.draft[p.key] as string)}&rdquo;
-                        </span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-                <div>
-                  {anatomy.signOff} {anatomy.signature[0]}
-                </div>
-              </div>
-              <p className="mt-4 border-t border-border pt-3 text-caption text-fg-3">
-                Fictional sample. {R_STRONG.bodyWords} words, {R_STRONG.passed} of{' '}
-                {R_STRONG.checks.length} checks pass.
-              </p>
-            </aside>
+                  <span aria-hidden="true" className="text-leaf-ink">
+                    ✓
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
           </header>
         </div>
 
+        {/* ---------- The builder ---------- */}
+        <div className={container}>
+          <section id="builder" aria-labelledby="builder-t" className="scroll-mt-28">
+            <h2 id="builder-t" className="sr-only">
+              Write your cover letter, part by part
+            </h2>
+            <CoverLetterBuilder />
+            <p className="mt-4 text-caption text-fg-3">
+              Nothing you type leaves your browser. Your draft is saved on this device only. The
+              checks are plain rules (word counts, phrase lists and the skill list from our{' '}
+              <Link href="/resume-keyword-checker" className={link}>
+                resume keyword checker
+              </Link>
+              ), not AI.
+            </p>
+          </section>
+        </div>
+
         {/* ---------- In-page nav ---------- */}
-        <nav aria-label="On this page" className="sticky top-16 z-40 border-y border-border bg-bg">
-          <div className={`${container} flex gap-1 overflow-x-auto py-2`}>
+        <nav
+          aria-label="On this page"
+          className="sticky top-16 z-40 mt-10 border-y border-border bg-bg"
+        >
+          <div className={`${container} flex gap-1 overflow-x-auto py-1.5`}>
             {SECTIONS.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="inline-flex h-9 shrink-0 items-center rounded-full px-3 text-small text-fg-2 hover:bg-muted hover:text-fg"
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full px-3 text-small font-medium text-fg-2 hover:bg-sun-soft hover:text-fg"
               >
                 {s.label}
               </a>
@@ -561,55 +588,59 @@ export default function CoverLetterPage() {
           </div>
         </nav>
 
-        <div className={container}>
-          <Section
-            id="builder"
-            meta="The builder · about 15 minutes for most letters · saved on this device"
-            title="Write your cover letter, part by part"
-            intro="Pick who you are and where the letter goes, then fill each part. The letter on the right updates as you type, with the right greeting, sign-off and layout. Stuck? Start from a sample and replace every line."
-          >
-            <CoverLetterBuilder />
-            <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
-              <p className="mt-3 max-w-prose text-body text-fg-2">
-                A cover letter (covering letter) is a one-page note, usually {TARGET.attach.min} to{' '}
-                {TARGET.attach.max} words in 3 to 5 short paragraphs: the role and why you want it,
-                one story with a number, why this company, and a close that asks for a call. Build
-                yours below part by part; the format changes for an email, a PDF or a Naukri box,
-                and {R_STRONG.checks.length} checks tell you what to fix before you send it.
-              </p>
-              <ul className="lc-rules mt-3">
-                <li>
-                  <strong className="font-semibold">One page, 3 to 5 paragraphs.</strong> Role and
-                  reason; a story with a number; fit and first steps; a close that asks for a call.
-                </li>
-                <li>
-                  <strong className="font-semibold">Match the format to where it goes.</strong>{' '}
+        <div className={`${container} space-y-16 py-12 md:space-y-20 md:py-16`}>
+          {/* ---------- In short ---------- */}
+          <section aria-labelledby="short-t">
+            <p className={kicker}>In short</p>
+            <h2 id="short-t" className="mt-2 text-h2 font-bold tracking-[-0.01em] text-fg">
+              A cover letter in three rules
+            </h2>
+            <p className="mt-3 max-w-2xl text-body text-fg-2">
+              A cover letter (covering letter) is a one-page note, usually {TARGET.attach.min} to{' '}
+              {TARGET.attach.max} words in 3 to 5 short paragraphs. The builder above changes the
+              format for an email, a PDF or a Naukri box, and {nChecks} checks tell you what to fix.
+            </p>
+            <ul className="mt-5 grid gap-3 md:grid-cols-3">
+              <li className="rounded-3xl bg-sun-soft p-5">
+                <p className="text-h4 font-bold text-fg">One page, 3 to 5 paragraphs</p>
+                <p className="mt-1.5 text-small text-fg-2">
+                  Role and reason. A story with a number. Fit and first steps. A close that asks for
+                  a call.
+                </p>
+              </li>
+              <li className={flat}>
+                <p className="text-h4 font-bold text-fg">Match the format to where it goes</p>
+                <p className="mt-1.5 text-small text-fg-2">
                   Email: letter in the body with a subject line. Portal box: no greeting or
                   signature. File: PDF with your details and the date at the top.
-                </li>
-                <li>
-                  <strong className="font-semibold">Specific beats polished.</strong> Name the
-                  company, use the job post&apos;s skills inside your proof, and cut stock phrases
-                  like &ldquo;esteemed organisation&rdquo;.
-                </li>
-              </ul>
-            </div>
-            <p className="text-caption text-fg-3">
-              Nothing you type leaves your browser. The checks are plain rules (word counts, phrase
-              lists and the skill list from our{' '}
-              <Link href="/resume-keyword-checker" className={link}>
-                resume keyword checker
-              </Link>
-              ), not AI.
-            </p>
+                </p>
+              </li>
+              <li className="rounded-3xl bg-leaf-soft p-5">
+                <p className="text-h4 font-bold text-fg">Specific beats polished</p>
+                <p className="mt-1.5 text-small text-fg-2">
+                  Name the company, use the job post&apos;s skills inside your proof, and cut stock
+                  phrases like &ldquo;esteemed organisation&rdquo;.
+                </p>
+              </li>
+            </ul>
+          </section>
+
+          {/* ---------- Game ---------- */}
+          <Section
+            id="game"
+            meta={`Play · ${WEAK_LINE_ROUNDS.length} rounds`}
+            title="Spot the weak line"
+            intro="Two versions of the same sentence. Tap the one a recruiter would keep reading, then see why. It is the fastest way to learn what the checks look for."
+          >
+            <SpotTheWeakLine />
           </Section>
 
+          {/* ---------- Format ---------- */}
           <Section
             id="format"
             meta="Cover letter format · 4 versions"
             title="The same letter, four formats"
-            intro="What you write stays the same; what goes around it changes with where you send it. The builder switches between these for you."
+            intro="What you write stays the same. What goes around it changes with where you send it. The builder switches between these for you."
           >
             <Flow
               label="The five parts, in order"
@@ -619,14 +650,58 @@ export default function CoverLetterPage() {
               }))}
             />
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {CHANNEL_ROWS.map((r) => (
+            <details className={`group ${flat}`}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block text-h4 font-bold text-fg">
+                    See the five parts in a real letter
+                  </span>
+                  <span className="mt-1 block text-caption text-fg-3">
+                    Fictional fresher sample, email. {R_STRONG.bodyWords} words, {R_STRONG.passed}{' '}
+                    of {nChecks} checks pass.
+                  </span>
+                </span>
+                <Chevron />
+              </summary>
+              <div
+                aria-label="The parts of a cover letter, labelled"
+                className="mt-4 space-y-3 text-small leading-relaxed text-fg-2"
+              >
+                <p className="rounded-2xl bg-bg px-3 py-2 text-caption">
+                  <span className="font-semibold text-fg">Subject:</span> {anatomy.subject}
+                </p>
+                <p>{anatomy.greeting}</p>
+                <ol className="space-y-3">
+                  {anatomyParts.map((p, i) => (
+                    <li key={p.key} className="flex items-start gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal/10 text-caption font-semibold text-signal">
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-semibold text-fg">
+                          {p.label.replace(/^\d · /, '').replace(' (optional)', '')}
+                        </span>
+                        <span className="block break-words">
+                          &ldquo;{firstWords(STRONG.draft[p.key] as string)}&rdquo;
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <p>
+                  {anatomy.signOff} {anatomy.signature[0]}
+                </p>
+              </div>
+            </details>
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {CHANNEL_ROWS.map((r, i) => (
                 <div
                   key={r.channel}
-                  className="min-w-0 rounded-xl border border-border bg-surface p-5"
+                  className={i === 0 ? 'min-w-0 rounded-3xl bg-sun-soft p-5' : flat}
                 >
-                  <h3 className="text-h4 font-semibold text-fg">{r.channel}</h3>
-                  <dl className="mt-3 space-y-2 text-small">
+                  <h3 className="text-h4 font-bold text-fg">{r.channel}</h3>
+                  <dl className="mt-3 space-y-2.5 text-small">
                     {(
                       [
                         ['Top', r.top],
@@ -636,9 +711,9 @@ export default function CoverLetterPage() {
                         ['File', r.file],
                       ] as const
                     ).map(([k, v]) => (
-                      <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-2">
-                        <dt className="text-fg-3">{k}</dt>
-                        <dd className="min-w-0 text-fg-2">{v}</dd>
+                      <div key={k} className="grid grid-cols-[4.75rem_1fr] gap-2">
+                        <dt className="font-semibold text-fg-3">{k}</dt>
+                        <dd className="min-w-0 break-words text-fg-2">{v}</dd>
                       </div>
                     ))}
                   </dl>
@@ -647,31 +722,32 @@ export default function CoverLetterPage() {
             </div>
 
             <div>
-              <h3 className="text-h3 font-semibold text-fg">What careers services say</h3>
-              <ul className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
+              <h3 className="text-h3 font-bold tracking-[-0.01em] text-fg">
+                What careers services say
+              </h3>
+              <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
                 {GUIDANCE.map((g, i) => (
-                  <li key={i} className="grid gap-1 p-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-                    <div className={`${kicker} text-fg-3`}>{g.topic}</div>
-                    <div className="min-w-0">
-                      <p className="text-small text-fg">{g.say}</p>
-                      <a
-                        href={g.src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`${link} text-caption`}
-                      >
-                        {g.org}
-                      </a>
-                    </div>
+                  <li key={i} className={flat}>
+                    <p className={kicker}>{g.topic}</p>
+                    <p className="mt-1.5 text-body text-fg">{g.say}</p>
+                    <a
+                      href={g.src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${link} mt-1 inline-flex min-h-11 items-center text-small`}
+                    >
+                      {g.org}
+                    </a>
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-caption text-fg-3">
+              <p className="mt-3 text-caption text-fg-3">
                 Each quote checked on its page on 28 Nov 2026.
               </p>
             </div>
           </Section>
 
+          {/* ---------- Length ---------- */}
           <Section
             id="length"
             meta="How long · 2 sources + our samples"
@@ -746,15 +822,26 @@ export default function CoverLetterPage() {
                 rule={{ value: TARGET.attach.min, label: `${TARGET.attach.min} words` }}
               />
             </Figure>
-            <P>
-              Page limits say the same thing in a different unit: MIT and Prospects both stop at one
-              page. The builder&apos;s Word file uses 11 pt Calibri with 2 cm margins; open it and
-              check it fits one page before you save the PDF. The length check marks anything under{' '}
-              {Math.round(TARGET.attach.min * 0.6)} or over {Math.round(TARGET.attach.max * 1.15)}{' '}
-              words as &ldquo;Fix first&rdquo;.
-            </P>
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className={flat}>
+                <p className="text-h4 font-bold text-fg">One page is the same rule</p>
+                <p className="mt-1.5 text-small text-fg-2">
+                  Page limits say the same thing in a different unit: MIT and Prospects both stop at
+                  one page. The builder&apos;s Word file uses 11 pt Calibri with 2 cm margins. Open
+                  it and check it fits one page before you save the PDF.
+                </p>
+              </div>
+              <div className="rounded-3xl bg-sun-soft p-5">
+                <p className="text-h4 font-bold text-fg">When the length check fails</p>
+                <p className="mt-1.5 text-small text-fg-2">
+                  The check marks anything under {Math.round(TARGET.attach.min * 0.6)} or over{' '}
+                  {Math.round(TARGET.attach.max * 1.15)} words as &ldquo;Fix first&rdquo;.
+                </p>
+              </div>
+            </div>
           </Section>
 
+          {/* ---------- Do you need one ---------- */}
           <Section
             id="need"
             meta="Do you need one? · 4 studies, all with caveats"
@@ -791,39 +878,46 @@ export default function CoverLetterPage() {
               ]}
             />
             <div>
-              <h3 className="text-h3 font-semibold text-fg">What to do if you are…</h3>
+              <h3 className="text-h3 font-bold tracking-[-0.01em] text-fg">What to do if…</h3>
               <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-                {DECISION.map((d) => (
-                  <li key={d.situation} className="rounded-xl border border-border bg-surface p-4">
-                    <div className="text-small font-semibold text-fg">{d.situation}</div>
-                    <p className="mt-1 text-small text-fg-2">{d.doThis}</p>
+                {DECISION.map((d, i) => (
+                  <li
+                    key={d.situation}
+                    className={i === DECISION.length - 1 ? 'rounded-3xl bg-sun-soft p-5' : flat}
+                  >
+                    <p className="text-body font-semibold text-fg">{d.situation}</p>
+                    <p className="mt-1.5 text-small text-fg-2">{d.doThis}</p>
                   </li>
                 ))}
               </ul>
             </div>
           </Section>
 
+          {/* ---------- Weak vs strong ---------- */}
           <Section
             id="example"
-            meta={`Weak vs strong · ${R_WEAK.passed} of ${R_WEAK.checks.length} vs ${R_STRONG.passed} of ${R_STRONG.checks.length} checks`}
+            meta={`Weak vs strong · ${R_WEAK.passed} of ${R_WEAK.checks.length} vs ${R_STRONG.passed} of ${nChecks} checks`}
             title="The letter most freshers send, and the fix"
-            intro="Same person, same job post (both fictional). The builder’s checks, run on each letter with the post pasted in:"
+            intro={`Same person, same job post (both fictional). The builder’s ${nChecks} checks, run on each letter with the post pasted in.`}
           >
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
               <LetterCard
+                tone="weak"
                 title={`Generic: ${R_WEAK.passed} of ${R_WEAK.checks.length} checks`}
                 sub={`${R_WEAK.bodyWords} words · could be sent to any company`}
                 draft={WEAK}
+                open
               />
               <LetterCard
-                title={`Specific: ${R_STRONG.passed} of ${R_STRONG.checks.length} checks`}
+                tone="strong"
+                title={`Specific: ${R_STRONG.passed} of ${nChecks} checks`}
                 sub={`${R_STRONG.bodyWords} words · ${R_STRONG.keywords?.matched.length ?? 0} skills from the post used inside the story`}
                 draft={STRONG.draft}
               />
             </div>
 
             <div
-              className="overflow-x-auto rounded-xl border border-border bg-surface"
+              className="overflow-x-auto rounded-3xl bg-surface shadow-lift ring-1 ring-border"
               role="region"
               aria-label="Checks on both letters"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
@@ -833,15 +927,15 @@ export default function CoverLetterPage() {
                 <caption className="sr-only">
                   Builder checks on the generic and the specific letter
                 </caption>
-                <thead className="bg-muted text-left text-fg-2">
+                <thead className="bg-bg text-left text-fg-2">
                   <tr>
-                    <th scope="col" className="px-4 py-2 font-medium">
+                    <th scope="col" className="px-4 py-3 font-semibold">
                       Check
                     </th>
-                    <th scope="col" className="px-4 py-2 font-medium">
+                    <th scope="col" className="px-3 py-3 font-semibold">
                       Generic
                     </th>
-                    <th scope="col" className="px-4 py-2 font-medium">
+                    <th scope="col" className="px-3 py-3 font-semibold">
                       Specific
                     </th>
                   </tr>
@@ -851,21 +945,21 @@ export default function CoverLetterPage() {
                     const w = R_WEAK.checks.find((x) => x.id === c.id)
                     return (
                       <tr key={c.id}>
-                        <th scope="row" className="px-4 py-2 text-left font-medium text-fg">
+                        <th scope="row" className="px-4 py-3 text-left font-medium text-fg">
                           {c.label}
                         </th>
-                        <td className="px-4 py-2">
+                        <td className="px-3 py-3">
                           {w && (
                             <span
-                              className={`inline-flex h-6 items-center rounded-full px-2 text-caption font-semibold ${chip(w.status)}`}
+                              className={`inline-flex h-7 items-center whitespace-nowrap rounded-full px-2.5 text-caption font-semibold ${chip(w.status)}`}
                             >
                               {lab(w.status)}
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-2">
+                        <td className="px-3 py-3">
                           <span
-                            className={`inline-flex h-6 items-center rounded-full px-2 text-caption font-semibold ${chip(c.status)}`}
+                            className={`inline-flex h-7 items-center whitespace-nowrap rounded-full px-2.5 text-caption font-semibold ${chip(c.status)}`}
                           >
                             {lab(c.status)}
                           </span>
@@ -878,22 +972,22 @@ export default function CoverLetterPage() {
             </div>
 
             <div>
-              <h3 className="text-h3 font-semibold text-fg">
+              <h3 className="text-h3 font-bold tracking-[-0.01em] text-fg">
                 Five changes that made the difference
               </h3>
               <ol className="mt-4 space-y-3">
                 {MOVES.map((m, i) => (
-                  <li key={m.label} className="rounded-xl border border-border bg-surface p-4">
-                    <div className="text-small font-semibold text-fg">
+                  <li key={m.label} className={flat}>
+                    <p className="text-h4 font-bold text-fg">
                       {i + 1}. {m.label}
-                    </div>
-                    <div className="mt-2 grid gap-2 text-small sm:grid-cols-2">
-                      <p className="text-fg-2">
-                        <span className="font-medium text-danger">Before: </span>
+                    </p>
+                    <div className="mt-3 grid gap-2 text-small sm:grid-cols-2">
+                      <p className="rounded-2xl bg-[#FDECEC] p-3 text-fg">
+                        <span className="block font-semibold text-[#B42318]">Before</span>
                         {m.weak}
                       </p>
-                      <p className="text-fg-2">
-                        <span className="font-medium text-success-strong">After: </span>
+                      <p className="rounded-2xl bg-leaf-soft p-3 text-fg">
+                        <span className="block font-semibold text-leaf-ink">After</span>
                         {m.strong}
                       </p>
                     </div>
@@ -903,76 +997,37 @@ export default function CoverLetterPage() {
             </div>
           </Section>
 
+          {/* ---------- Samples ---------- */}
           <Section
             id="samples"
             meta={`Samples · ${SAMPLES.length} cover letters, all fictional`}
             title="Cover letter samples for freshers, interns, switchers and experienced hires"
-            intro="Every person, company and number below is made up. Open one in the builder and replace each line with your own facts; the checks will tell you what you missed."
+            intro="Every person, company and number below is made up. Open one in the builder and replace each line with your own facts. The checks will tell you what you missed."
           >
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
               {SAMPLES.map((s, i) => {
                 const r = check(s.draft)
                 return (
-                  <details
-                    key={s.id}
-                    className="group min-w-0 rounded-xl border border-border bg-surface open:shadow-e1"
-                    open={i < 2}
-                  >
-                    <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-3 p-4 md:p-5">
+                  <details key={s.id} className={`group ${flat}`} open={i === 0}>
+                    <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3">
                       <span className="min-w-0">
-                        <span className="block text-h4 font-semibold text-fg">{s.title}</span>
+                        <span className="block text-h4 font-bold text-fg">{s.title}</span>
                         <span className="mt-1 block text-caption text-fg-3">
                           {s.who} · {r.bodyWords} words · {r.passed} of {r.checks.length} checks
                         </span>
                       </span>
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 16 16"
-                        className="mt-1 h-4 w-4 shrink-0 text-fg-2 transition-transform duration-base group-open:rotate-180"
-                      >
-                        <path
-                          d="M4 6l4 4 4-4"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.75"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <Chevron />
                     </summary>
-                    <div className="px-4 pb-4 md:px-5 md:pb-5">
-                      <p className="rounded-md bg-signal-tint px-3 py-2 text-caption text-signal-ink">
-                        {s.note}
+                    <div className="mt-4">
+                      <p className="rounded-2xl bg-sun-soft px-4 py-3 text-small text-fg">
+                        <span className="font-semibold">Why it works:</span> {s.note}
                       </p>
-                      <div className="mt-3 space-y-3 break-words text-small leading-relaxed text-fg">
-                        {(() => {
-                          const L = assemble(s.draft, new Date(2026, 10, 28))
-                          return (
-                            <>
-                              {L.subject && (
-                                <p className="text-caption text-fg-2">
-                                  <span className="font-semibold text-fg">Subject:</span>{' '}
-                                  {L.subject}
-                                </p>
-                              )}
-                              {L.greeting && <p>{L.greeting}</p>}
-                              {L.paras.map((t, j) => (
-                                <p key={j}>{t}</p>
-                              ))}
-                              {L.signOff && (
-                                <p>
-                                  {L.signOff}
-                                  <br />
-                                  {L.signature[0]}
-                                </p>
-                              )}
-                            </>
-                          )
-                        })()}
+                      <div className="mt-4">
+                        <LetterText draft={s.draft} />
                       </div>
                       <a
                         href={`/cover-letter?sample=${s.id}#builder`}
-                        className="mt-4 inline-flex h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted"
+                        className={`${pillBtn} mt-5 bg-signal text-white hover:opacity-90`}
                       >
                         Edit this sample in the builder
                       </a>
@@ -983,42 +1038,58 @@ export default function CoverLetterPage() {
             </div>
           </Section>
 
+          {/* ---------- Using AI ---------- */}
           <Section
             id="ai"
             meta="Using AI · 2 studies"
             title="Use AI to edit your facts, not to invent them"
           >
-            <P>
-              Cover letters used to signal effort. A Yale team studied about 5 million letters on
-              Freelancer.com and found that after an AI writing tool launched, &ldquo;the
-              correlation between cover-letter tailoring and receiving a callback fell by 51%&rdquo;
-              (
-              <a href={SRC.yale.url} target="_blank" rel="noopener noreferrer" className={link}>
-                Cui, Dias and Ye
-              </a>
-              ). Employers shifted to work history instead. In a{' '}
-              <a
-                href={SRC.topresume.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={link}
-              >
-                TopResume survey of 600 US hiring managers
-              </a>{' '}
-              (May 2025), 19.6% of recruiters said they would reject a candidate with an
-              AI-generated resume or cover letter.
-            </P>
-            <P>
-              So the part that still works is the part AI can&apos;t make up: your project, your
-              number, your reason for this company. Build the letter here from your facts, then, if
-              you want, let an assistant tighten the wording with the prompt below. It is told never
-              to add a fact you didn&apos;t give it.
-            </P>
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className={flat}>
+                <p className={kicker}>Study 1 · Yale</p>
+                <p className="mt-1.5 text-body text-fg-2">
+                  Cover letters used to signal effort. A Yale team studied about 5 million letters
+                  on Freelancer.com and found that after an AI writing tool launched, &ldquo;the
+                  correlation between cover-letter tailoring and receiving a callback fell by
+                  51%&rdquo; (
+                  <a href={SRC.yale.url} target="_blank" rel="noopener noreferrer" className={link}>
+                    Cui, Dias and Ye
+                  </a>
+                  ). Employers shifted to work history instead.
+                </p>
+              </div>
+              <div className={flat}>
+                <p className={kicker}>Study 2 · TopResume</p>
+                <p className="mt-1.5 text-body text-fg-2">
+                  In a{' '}
+                  <a
+                    href={SRC.topresume.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={link}
+                  >
+                    TopResume survey of 600 US hiring managers
+                  </a>{' '}
+                  (May 2025), 19.6% of recruiters said they would reject a candidate with an
+                  AI-generated resume or cover letter.
+                </p>
+              </div>
+            </div>
+            <div className="rounded-3xl bg-leaf-soft p-5 sm:p-6">
+              <p className="text-h4 font-bold text-fg">So what still works?</p>
+              <p className="mt-1.5 max-w-prose text-body text-fg-2">
+                The part AI can&apos;t make up: your project, your number, your reason for this
+                company. Build the letter here from your facts. Then, if you want, let an assistant
+                tighten the wording with the prompt below. It is told never to add a fact you
+                didn&apos;t give it.
+              </p>
+            </div>
             <div className="max-w-xl">
               <AiPrompt p={AI_PROMPT} />
             </div>
           </Section>
 
+          {/* ---------- By role ---------- */}
           <Section
             id="roles"
             meta={`By role · ${kits.length} role kits`}
@@ -1034,7 +1105,7 @@ export default function CoverLetterPage() {
                         ? coverLetterPath(h.slug)
                         : `/${h.slug}/resume#cover-letter`
                     }
-                    className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small text-fg ring-1 ring-inset ring-border hover:ring-border-strong"
+                    className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small font-medium text-fg ring-1 ring-border hover:bg-sun-soft"
                   >
                     {h.roleName}
                     {ROLE_COVER_LETTERS[h.slug] ? ' · full guide + Word template' : ''}
@@ -1042,63 +1113,70 @@ export default function CoverLetterPage() {
                 </li>
               ))}
             </ul>
-            <P>
-              Next steps that pair with a letter:{' '}
-              <Link href="/resume-keyword-checker" className={link}>
-                check your resume against the job post
-              </Link>
-              ,{' '}
-              <Link href="/referral-message" className={link}>
-                ask for a referral
-              </Link>
-              , and{' '}
-              <Link href="/why-should-we-hire-you" className={link}>
-                prepare &ldquo;Why should we hire you?&rdquo;
-              </Link>{' '}
-              for when they call.
-            </P>
+            <div>
+              <h3 className="text-h4 font-bold text-fg">Next steps that pair with a letter</h3>
+              <ul className="mt-3 grid gap-3 md:grid-cols-3">
+                {(
+                  [
+                    ['/resume-keyword-checker', 'Check', 'Check your resume against the job post'],
+                    ['/referral-message', 'Ask', 'Ask for a referral'],
+                    [
+                      '/why-should-we-hire-you',
+                      'Prepare',
+                      'Prepare “Why should we hire you?” for when they call',
+                    ],
+                  ] as const
+                ).map(([href, k, t]) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="group block h-full rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
+                    >
+                      <span className={`${kicker} block`}>{k}</span>
+                      <span className="mt-1.5 block text-body font-semibold text-fg group-hover:underline">
+                        {t}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Section>
 
+          {/* ---------- FAQ ---------- */}
           <Section id="faq" meta={`FAQ · ${FAQ.length} questions`} title="Quick answers">
             <div className="space-y-3">
               {FAQ.map((f, i) => (
-                <details
-                  key={f.q}
-                  className="group rounded-xl border border-border bg-surface open:shadow-e1"
-                  open={i < 2}
-                >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-medium text-fg">
-                    <h3 className="text-body font-medium">{f.q}</h3>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      className="h-4 w-4 shrink-0 text-fg-2 transition-transform duration-base group-open:rotate-180"
-                    >
-                      <path
-                        d="M4 6l4 4 4-4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                <details key={f.q} className={`group ${flat}`} open={i < 2}>
+                  <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3 text-fg">
+                    <h3 className="text-body font-semibold">{f.q}</h3>
+                    <Chevron />
                   </summary>
-                  <p className="max-w-prose px-5 pb-5 text-body text-fg-2">{f.a}</p>
+                  <p className="mt-2 max-w-prose text-body text-fg-2">{f.a}</p>
                 </details>
               ))}
             </div>
-            <div>
-              <h3 className="text-h4 font-semibold text-fg">Sources</h3>
-              <ul className="mt-2 space-y-1 text-caption text-fg-2">
+            <details className={`group ${flat}`}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3">
+                <h3 className="text-h4 font-bold text-fg">
+                  Sources ({Object.keys(SRC).length} links)
+                </h3>
+                <Chevron />
+              </summary>
+              <ul className="mt-2 text-small text-fg-2">
                 {Object.values(SRC).map((s) => (
                   <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className={link}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${link} inline-flex min-h-11 items-center`}
+                    >
                       {s.label}
                     </a>
                   </li>
                 ))}
-                <li>
+                <li className="py-2">
                   Stock-phrase list ({CLICHES.length} phrases) and portal word range: our own rules
                   of thumb, shown as such in the tool.
                 </li>
@@ -1106,7 +1184,7 @@ export default function CoverLetterPage() {
               <p className="mt-2 text-caption text-fg-3">
                 Opened 28 Nov 2026. Resume Genius, ResumeGo and TopResume sell resume services.
               </p>
-            </div>
+            </details>
           </Section>
         </div>
 

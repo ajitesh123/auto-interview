@@ -20,24 +20,22 @@ import {
 import { SAMPLES } from '@/data/coverLetterBuilder/samples'
 
 const KEY = 'aia.coverLetterBuilder.v1'
-const kicker = 'font-mono text-kicker uppercase tracking-[0.08em]'
+const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const field =
-  'mt-1.5 w-full rounded-lg border border-border-input bg-surface px-3 text-body text-fg md:text-small placeholder:text-fg-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-strong'
+  'mt-1.5 w-full rounded-2xl border border-border-input bg-surface px-3 text-body text-fg md:text-small placeholder:text-fg-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal'
 const btn2 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-muted disabled:opacity-50'
 const btn1 =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-colors duration-fast hover:bg-signal-strong'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-signal px-5 text-small font-semibold text-white transition-opacity duration-fast hover:opacity-90'
 const pill = (on: boolean) =>
-  `inline-flex min-h-11 items-center rounded-full px-4 text-small font-medium ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal-strong ${
-    on
-      ? 'bg-signal-tint text-signal-ink ring-signal/40'
-      : 'bg-surface text-fg-2 ring-border-strong hover:bg-muted'
+  `inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 text-small font-semibold ring-1 ring-inset transition-colors duration-fast has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal ${
+    on ? 'bg-fg text-white ring-fg' : 'bg-surface text-fg ring-border hover:bg-sun-soft'
   }`
 
 const STATUS: Record<Status, { label: string; cls: string }> = {
-  pass: { label: 'Pass', cls: 'bg-success-soft text-success-strong' },
-  warn: { label: 'Fix', cls: 'bg-warn-soft text-warn' },
-  fail: { label: 'Fix first', cls: 'bg-danger-soft text-danger' },
+  pass: { label: 'Pass', cls: 'bg-leaf-soft text-leaf-ink' },
+  warn: { label: 'Fix', cls: 'bg-sun-soft text-sun-ink' },
+  fail: { label: 'Fix first', cls: 'bg-[#FDECEC] text-[#B42318]' },
 }
 
 const TEXT_KEYS: (keyof Draft)[] = [
@@ -250,7 +248,7 @@ export default function CoverLetterBuilder() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
       {/* ---------- Left: inputs ---------- */}
-      <div className="min-w-0 space-y-5 lg:col-span-7">
+      <div className="min-w-0 space-y-6 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-7">
         <fieldset className="min-w-0">
           <legend className="text-small font-semibold text-fg">You are</legend>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -358,7 +356,7 @@ export default function CoverLetterBuilder() {
           )}
         </div>
 
-        <details className="group rounded-xl border border-border bg-surface open:shadow-e1">
+        <details className="group rounded-2xl bg-bg ring-1 ring-border">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-small font-medium text-fg">
             <span>
               Paste the job post (optional){' '}
@@ -405,7 +403,11 @@ export default function CoverLetterBuilder() {
                 <label htmlFor={`cl-${p.key}`} className="text-small font-semibold text-fg">
                   {p.label}
                 </label>
-                <span className="text-caption tabular-nums text-fg-3" aria-hidden="true">
+                <span
+                  className={`text-caption tabular-nums ${n > 0 ? 'font-semibold text-leaf-ink' : 'text-fg-3'}`}
+                  aria-hidden="true"
+                >
+                  {n > 0 ? '✓ ' : ''}
                   {n} words
                 </span>
               </div>
@@ -428,21 +430,27 @@ export default function CoverLetterBuilder() {
             </div>
           )
         })}
+        <a href="#cl-letter" className={`${btn1} w-full lg:hidden`}>
+          See my letter and the checks
+        </a>
       </div>
 
       {/* ---------- Right: letter + checks ---------- */}
       <div className="min-w-0 space-y-5 lg:col-span-5">
         <div className="space-y-5 lg:sticky lg:top-24">
-          <div className="rounded-xl border border-border bg-surface p-4 md:p-5">
+          <div className="rounded-3xl bg-surface p-5 ring-1 ring-border">
             <div className="flex items-baseline justify-between gap-3">
-              <div className={`${kicker} text-fg-2`}>Length · body only</div>
+              <div className={`${kicker} text-fg-3`}>Length · body only</div>
               <div className="text-small font-semibold tabular-nums text-fg">
                 {report.bodyWords} words
               </div>
             </div>
-            <div className="relative mt-3 h-3 rounded-full bg-muted" aria-hidden="true">
+            <div
+              className="relative mt-3 h-3 rounded-full bg-bg ring-1 ring-border"
+              aria-hidden="true"
+            >
               <div
-                className="absolute inset-y-0 rounded-full bg-signal-tint ring-1 ring-inset ring-signal/30"
+                className="absolute inset-y-0 rounded-full bg-sun-soft ring-1 ring-inset ring-sun"
                 style={{ left: pct(t.min), width: `calc(${pct(t.max)} - ${pct(t.min)})` }}
               />
               <div
@@ -455,9 +463,12 @@ export default function CoverLetterBuilder() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-surface">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-              <div className={`${kicker} text-fg-2`}>Your letter</div>
+          <div
+            id="cl-letter"
+            className="scroll-mt-28 overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-2">
+              <div className={`${kicker} text-signal`}>Your letter</div>
               <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-caption text-fg-2">
                 <input
                   type="checkbox"
@@ -469,14 +480,14 @@ export default function CoverLetterBuilder() {
               </label>
             </div>
             <div
-              className="max-h-[560px] overflow-y-auto px-4 py-4 text-small leading-relaxed text-fg md:px-6"
+              className="max-h-[560px] overflow-y-auto px-5 py-4 text-small leading-relaxed text-fg md:px-6"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
               role="region"
               aria-label="Letter preview"
             >
               {letter.subject && (
-                <p className="mb-3 rounded-md bg-muted px-2 py-1 text-caption text-fg-2">
+                <p className="mb-3 rounded-2xl bg-bg px-3 py-2 text-caption text-fg-2">
                   <span className="font-semibold text-fg">Subject:</span> {letter.subject}
                 </p>
               )}
@@ -497,7 +508,7 @@ export default function CoverLetterBuilder() {
               {letter.paras.map((t, i) => (
                 <div key={i} className="mb-3">
                   {labels && (
-                    <div className={`${kicker} mb-0.5 text-signal-ink`} aria-hidden="true">
+                    <div className={`${kicker} mb-0.5 text-signal`} aria-hidden="true">
                       {partLabel(i)}
                     </div>
                   )}
@@ -515,7 +526,7 @@ export default function CoverLetterBuilder() {
                 </div>
               )}
             </div>
-            <div className="flex flex-wrap gap-2 border-t border-border px-4 py-3">
+            <div className="flex flex-wrap gap-2 border-t border-border px-5 py-4">
               <button type="button" onClick={copy} className={btn1}>
                 Copy letter
               </button>
@@ -531,7 +542,7 @@ export default function CoverLetterBuilder() {
             </p>
             {note && (
               <p
-                className="border-t border-border px-4 py-2 text-caption text-fg-2"
+                className="border-t border-border bg-sun-soft px-5 py-2.5 text-caption text-fg"
                 aria-hidden="true"
               >
                 {note}
@@ -540,9 +551,9 @@ export default function CoverLetterBuilder() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4 md:p-5">
+        <div className="rounded-3xl bg-surface p-5 ring-1 ring-border">
           <div className="flex items-baseline justify-between gap-3">
-            <div className={`${kicker} text-fg-2`}>Checks</div>
+            <div className={`${kicker} text-fg-3`}>Checks</div>
             <div className="text-small font-semibold tabular-nums text-fg">
               {report.empty
                 ? 'Waiting for your text'
@@ -559,7 +570,7 @@ export default function CoverLetterBuilder() {
               {report.checks.map((c) => (
                 <li key={c.id} className="flex gap-3">
                   <span
-                    className={`mt-0.5 inline-flex h-6 shrink-0 items-center rounded-full px-2 text-caption font-semibold ${STATUS[c.status].cls}`}
+                    className={`mt-0.5 inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-caption font-semibold ${STATUS[c.status].cls}`}
                   >
                     {STATUS[c.status].label}
                   </span>
@@ -574,7 +585,7 @@ export default function CoverLetterBuilder() {
                             href={c.src.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-signal-strong underline decoration-signal/30 underline-offset-2"
+                            className="font-medium text-signal-strong underline decoration-signal/30 underline-offset-2"
                           >
                             {c.src.label}
                           </a>
@@ -594,7 +605,7 @@ export default function CoverLetterBuilder() {
                   {report.keywords.matched.map((k) => (
                     <li
                       key={k.name}
-                      className="inline-flex h-7 items-center rounded-full bg-success-soft px-2.5 text-caption font-medium text-success-strong"
+                      className="inline-flex h-7 items-center rounded-full bg-leaf-soft px-2.5 text-caption font-semibold text-leaf-ink"
                     >
                       ✓ {k.name}
                     </li>
@@ -602,7 +613,7 @@ export default function CoverLetterBuilder() {
                   {report.keywords.missing.slice(0, 10).map((k) => (
                     <li
                       key={k.name}
-                      className="inline-flex h-7 items-center rounded-full bg-muted px-2.5 text-caption font-medium text-fg-2"
+                      className="inline-flex h-7 items-center rounded-full bg-bg px-2.5 text-caption font-medium text-fg-2 ring-1 ring-border"
                     >
                       {k.name}
                       {k.priority === 'must' ? ' · must-have' : ''}
