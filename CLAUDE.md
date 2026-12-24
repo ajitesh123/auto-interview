@@ -46,6 +46,35 @@ Until Rahul lifts this:
 - Never bump lastmod without a real content change. No IndexNow kicks for cosmetic edits.
 - Log every run in docs/recovery-log.md: page, what changed, why.
 
+## What was built on 25 Dec 2026 (Rahul: "go all in", one night) and how to keep it
+
+Rahul's goal: this site is the only place a person needs to get the job: build the resume, check it, write the
+cover letter, learn the role, practise, handle the offer. Everything below is on EXISTING addresses.
+
+- The journey, in order: /free-resume-builder (steps under /build-resume/\*) → /ats-resume-checker → /cover-letter →
+  role guides (with playable cases) → /free-mock-interview → /salary-negotiation and the calculators.
+  components/freeResources/JobReadyPath.tsx shows it as six steps on /free-resources. New tools join that path.
+- One scoring engine, rules only, no AI: data/atsFileCheck/ (score.ts, roles.ts for 34 target roles, match.ts,
+  misspellings.ts, builderScore.ts). The ATS checker, the builder's live line coach (coachBullet) and the builder's
+  score before download (scoreBuiltResume) all use it, so a resume built here scores well here. Change a weight
+  only with `npx tsx scripts/test-ats-score.ts` passing; add a test for every new rule.
+- Playable cases: data/caseGames/<role>.ts (28 cases, 14 roles), shown on the role guide by
+  components/caseGame/CaseGames.tsx. Our own worked examples; first assumption line says the numbers are made up;
+  every number is re-computed by a script before it ships.
+- Privacy wording must match the code: the ATS checker and the calculators run in the browser; the resume BUILDER
+  saves the resume through /api/resume/save. Never write "nothing is uploaded" about the builder.
+- Template names shown to people are Classic / Business school / Compact (ids stay harvard / lbs / stanford).
+  Never show a university's name or picture as if we were connected to it.
+- TEST LIKE A USER BEFORE SAYING DONE. Type-checks are not enough: on 25 Dec a score card crashed the download
+  step for 35 minutes because it was only tested with one kind of resume, and three old blockers (dead Finish
+  button, required LinkedIn, Skills never saved) were found only by walking the builder in the browser pane.
+  After a deploy: open the page, do the task end to end (odd inputs too: empty, very short, no link), read the
+  result. Anything that scores or parses must fail safe (try/catch, return nothing) and never block the main action.
+- Parallel helpers: give each a list of files it owns, tell it to run no git commands, and commit its files
+  yourself after reading its report. `git pull --rebase` fails while others have unsaved edits: push without it.
+- Theme: every tool page is now Lesson Cards with the tool first. New or edited pages use the tokens below; no
+  font-serif, no font-mono, no hard-coded greys.
+
 ## Look and feel: Lesson Cards + Mitra
 
 - Lesson Cards theme everywhere: bg #F7F5F0, white cards, ink #141414, blue #4A6CF7, sun #FFD338,
