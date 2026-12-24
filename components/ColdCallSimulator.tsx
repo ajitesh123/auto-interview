@@ -248,8 +248,11 @@ export default function ColdCallSimulator() {
     const keywordScore = Math.min(35, detectedKeywords.length * 10)
 
     // 3. Filler word detection
+    // Whole words only: "um" must not be found inside "number", or "wait" inside "await".
     const detectedFillers = selectedScenario.fillerWordsToAvoid.filter((fw) =>
-      lowerResponse.includes(fw.toLowerCase())
+      new RegExp(
+        `(^|[^a-z0-9])${fw.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`
+      ).test(lowerResponse)
     )
     const fillerPenalty = detectedFillers.length * 8
 
@@ -434,6 +437,11 @@ export default function ColdCallSimulator() {
               )}
             </div>
 
+            <p className="mt-2 text-caption text-fg-2">
+              Typing stays on this page. Speaking uses your browser&apos;s speech recognition, which
+              may send the audio to the browser maker to turn it into text.
+            </p>
+
             <div className="mt-5 flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-[52ch] text-small text-fg-2">
                 Tip: acknowledge the objection first, stay calm, and end with an easy question.
@@ -502,6 +510,13 @@ export default function ColdCallSimulator() {
                       </p>
                     </div>
                   </div>
+                  {scoreDetails.detectedFillers.length > 0 && (
+                    <p className="mt-4 rounded-2xl bg-surface p-4 text-small text-fg-2">
+                      <span className="font-semibold text-fg">Words to drop: </span>
+                      {scoreDetails.detectedFillers.map((w) => `“${w}”`).join(', ')}. Each one takes
+                      8 points off: it sounds unsure or pushy on a cold call.
+                    </p>
+                  )}
                 </div>
               )}
             </div>

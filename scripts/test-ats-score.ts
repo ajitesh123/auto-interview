@@ -11,6 +11,7 @@ import { fileCheckLine, fixesChecklist, matchOf, matchRole } from '../data/atsFi
 import { COMMON_ROLE_IDS, ROLES, rolePickerGroups } from '../data/atsFileCheck/roles'
 import { stripLabel, looksLikeResume } from '../data/atsFileCheck/score'
 import { SAMPLES } from '../data/keywordChecker/samples'
+import { cvRoleToResumeData, findSampleText, isPlaceholder } from '../lib/cvPrefill'
 
 const mk = (t: string) =>
   ({
@@ -597,6 +598,194 @@ ok(
     coachBullet('Built dynamic pricing engine that raised revenue by 12% in 3 months')?.fix ?? []
   ).some((f) => /filler/.test(f))
 )
+
+// role match: short-term case rule and its exceptions (25 Dec, second review)
+{
+  const hit = (role: string, text: string, re: RegExp) =>
+    matchRole(role, text)!.matched.some((m) => re.test(m))
+  ok(
+    '"tax" in lower case counts for an accountant',
+    hit('accountant', 'Handled direct tax compliance and tax audit for 12 clients', /^Tax/)
+  )
+  ok(
+    'lower-case k8s counts as Kubernetes',
+    hit('devops-engineer', 'skills: k8s, docker', /Kubernetes/)
+  )
+  ok(
+    'lower-case vue, npm and js count',
+    hit('frontend-developer', 'vue, npm, js', /React/) &&
+      hit('frontend-developer', 'vue, npm, js', /Build tools/) &&
+      hit('frontend-developer', 'vue, npm, js', /JavaScript/)
+  )
+  ok(
+    '"6th sem" (semester) is not SEM',
+    !hit('digital-marketing-seo', 'B.Tech 6th sem, CGPA 8.1. Sem 5 project', /Google Ads/)
+  )
+  ok(
+    'SEM in capitals still counts',
+    hit('digital-marketing-seo', 'Ran SEM campaigns', /Google Ads/)
+  )
+  for (const t of [
+    'Led Go-live of the billing module',
+    'Owned the Go-to-market plan',
+    'Go to market strategy for 3 launches',
+    'Ran the Go/No-Go review before each release',
+    'Supported go live weekend',
+  ])
+    ok(`not the Go language: "${t}"`, !hit('software-engineer', t, /\(Go\)/))
+  ok(
+    'Go the language still counts',
+    hit('backend-developer', 'Built services in Go, with gRPC', /\(Go\)/) &&
+      hit('backend-developer', 'Languages: Go (3 years)', /\(Go\)/) &&
+      hit('backend-developer', 'Led Go-live. Wrote the service in Go.', /\(Go\)/)
+  )
+  ok(
+    '"Barclays plc" is a company, not a PLC',
+    !hit('electrical-electronics-engineer', 'Analyst at Barclays plc, London', /PLC/) &&
+      !hit('electrical-electronics-engineer', 'Intern, Tesco plc', /PLC/)
+  )
+  ok(
+    'PLC the controller still counts',
+    hit('electrical-electronics-engineer', 'Programmed Siemens PLC and HMI panels', /PLC/) &&
+      hit('electrical-electronics-engineer', 'plc programming and ladder logic', /PLC/)
+  )
+  ok('"mis-selling" is not MIS', !hit('accountant', 'Flagged mis-selling cases', /MIS/))
+  ok(
+    'MIS reports still count',
+    hit('accountant', 'Prepared monthly MIS for the CFO', /MIS/) &&
+      hit('accountant', 'prepared mis reports', /MIS/)
+  )
+  ok(
+    'ordinary short words stay case-sensitive (arm, can, ml)',
+    !hit('electrical-electronics-engineer', 'I can arm the system', /ARM|CAN/) &&
+      !hit('data-scientist', 'Dispensed 50 ml doses', /Machine learning/)
+  )
+}
+
+// first person: a capital I that is not the pronoun
+{
+  const flagged = (line: string) => (coachBullet(line)?.fix ?? []).some((f) => /"I"/.test(f))
+  for (const line of [
+    'Optimised disk I/O throughput by 30% across 12 database servers',
+    'Cleared CA Inter Group I in first attempt with 62% marks',
+    'Opened 4 stores in Tier-I cities and grew revenue by 20%',
+    'Completed Semester I project on A.I. for 40 students',
+    'Verified I-9 forms for 300 new hires in 2 weeks',
+    'Scored 82% in Paper I and Module I of the 2 exams',
+    'Managed R&I budget of 4 crore across 3 labs',
+  ])
+    ok(`not first person: "${line}"`, !flagged(line))
+  for (const line of [
+    'I led a team of 5 engineers to ship the payments revamp',
+    'Reduced load by 20% for my team of 6 analysts',
+    'Led Phase I trial; I then ran it again with 20 people',
+    'In 2023 I/we shipped 4 releases, and I owned 2 of them',
+  ])
+    ok(`still first person: "${line}"`, flagged(line))
+}
+
+// spelling list: words another language uses are not flagged
+ok(
+  '"Projet" and "Adress" are not flagged',
+  findMisspellings('Projet de fin d’études, Adress: Berlin, Greenwich').length === 0
+)
+ok('clear typos are still flagged', findMisspellings('recieved managment award').length === 2)
+
+// builder score: a thin resume is never "ready"
+{
+  const thin = scoreBuiltResume({
+    contact: {
+      name: 'A B',
+      email: 'a@b.co',
+      phone: '1',
+      linkedin: '',
+      portfolio: '',
+      location: 'X',
+    },
+    education: [
+      {
+        id: '1',
+        degree: 'B.Tech',
+        major: 'CSE',
+        university: 'X College of Engineering and Technology',
+        location: 'Pune',
+        graduationMonth: 'May',
+        graduationYear: '2024',
+        gpa: '8.1/10',
+      },
+    ],
+    experience: [
+      {
+        id: '1',
+        jobTitle: 'Dev',
+        company: 'X',
+        location: '',
+        startMonth: 'June',
+        startYear: '2024',
+        endMonth: '',
+        endYear: '',
+        isCurrent: true,
+        bullets: ['Built a service that handled 5 thousand requests a day for 20 users'],
+      },
+    ],
+    leadership: [],
+    projects: [],
+    certifications: { bullets: [] },
+    skills: { technical: [], languages: [], interests: [] },
+  } as never)
+  ok('one-bullet resume: length is not ok', !!thin && thin.lengthOk === false, String(thin?.score))
+}
+
+// sample CVs: placeholders are found, a real resume is clean, skills fit the builder
+{
+  const sample = cvRoleToResumeData({
+    roleName: 'Data Analyst (Entry)',
+    sampleBullets: [{ heading: 'h', bullet: 'Built 4 dashboards', metric: 'used by 30 people' }],
+    skillsMatrix: Array.from({ length: 8 }, (_, g) => ({
+      category: `c${g}`,
+      skills: [`s${g}a`, `s${g}b`, `s${g}c`],
+    })),
+  } as never)
+  const found = findSampleText(sample)
+  ok(
+    'untouched sample: name, email, phone, city, degree, college and company are all found',
+    found.length === 7,
+    found.join(' | ')
+  )
+  ok(
+    'sample skills fit the builder (6 lines or fewer, every skill kept)',
+    sample.skills.technical.length <= 6 &&
+      sample.skills.technical.join(', ').split(', ').length === 24
+  )
+  const own = {
+    ...sample,
+    contact: {
+      ...sample.contact,
+      name: 'Asha Rao',
+      email: 'asha@mail.com',
+      phone: '98200 11111',
+      location: 'Pune',
+    },
+    education: [{ ...sample.education[0], degree: 'B.Com', university: 'Pune College' }],
+    experience: [{ ...sample.experience[0], company: 'Acme Retail' }],
+  }
+  ok('edited resume: nothing found', findSampleText(own).length === 0)
+  ok(
+    '"(fictional)" company is found',
+    findSampleText({
+      ...own,
+      experience: [{ ...own.experience[0], company: 'Lumen Ledger (fictional)' }],
+    }).length === 1
+  )
+  ok(
+    'odd data does not throw',
+    findSampleText(null).length === 0 && findSampleText({} as never).length === 0
+  )
+  ok(
+    'phone placeholder is found whatever the spacing',
+    isPlaceholder.phone('+919000000000') && !isPlaceholder.phone('+91 98200 11111')
+  )
+}
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed')
 process.exit(failed ? 1 : 0)

@@ -45,6 +45,69 @@ export const PLACEHOLDER_CONTACT: ContactData = {
 
 export const PLACEHOLDER_COLLEGE = 'Your college or university'
 export const PLACEHOLDER_COMPANY = 'Company name'
+export const PLACEHOLDER_DEGREE = 'Your degree'
+/** The mark our samples carry on made-up companies and colleges */
+export const SAMPLE_MARK = '(fictional)'
+
+const same = (a: unknown, b: string) =>
+  typeof a === 'string' && a.trim().toLowerCase() === b.toLowerCase()
+const marked = (...parts: unknown[]) =>
+  parts.some((x) => typeof x === 'string' && x.toLowerCase().includes(SAMPLE_MARK))
+
+/** True when a field still holds the placeholder a sample CV put there. */
+export const isPlaceholder = {
+  name: (v: unknown) => same(v, PLACEHOLDER_CONTACT.name),
+  email: (v: unknown) => same(v, PLACEHOLDER_CONTACT.email),
+  phone: (v: unknown) =>
+    typeof v === 'string' && v.replace(/\D/g, '') === PLACEHOLDER_CONTACT.phone.replace(/\D/g, ''),
+  location: (v: unknown) => same(v, PLACEHOLDER_CONTACT.location),
+  degree: (v: unknown) => same(v, PLACEHOLDER_DEGREE),
+  college: (v: unknown) => same(v, PLACEHOLDER_COLLEGE),
+  company: (v: unknown) => same(v, PLACEHOLDER_COMPANY),
+}
+
+/**
+ * Where a resume still carries sample text: our placeholders, or the "(fictional)" mark. One short
+ * line per place, for the download step. Never throws on odd data.
+ */
+export function findSampleText(d: Partial<ResumeData> | null | undefined): string[] {
+  const out: string[] = []
+  try {
+    const c = d?.contact
+    if (isPlaceholder.name(c?.name)) out.push('Contact: the name is still "Your Name"')
+    if (isPlaceholder.email(c?.email)) out.push('Contact: the email is still the sample one')
+    if (isPlaceholder.phone(c?.phone)) out.push('Contact: the phone number is still the sample one')
+    if (isPlaceholder.location(c?.location)) out.push('Contact: the city is still "Your city"')
+    const arr = <T>(v: T[] | undefined): T[] => (Array.isArray(v) ? v : [])
+    arr(d?.education).forEach((e, i) => {
+      if (isPlaceholder.degree(e?.degree))
+        out.push(`Education ${i + 1}: the degree is still "Your degree"`)
+      if (isPlaceholder.college(e?.university))
+        out.push(`Education ${i + 1}: the college is still the sample text`)
+      else if (marked(e?.university, e?.degree, e?.major))
+        out.push(`Education ${i + 1}: the college is a made-up one, marked (fictional)`)
+    })
+    arr(d?.experience).forEach((e, i) => {
+      if (isPlaceholder.company(e?.company))
+        out.push(`Experience ${i + 1}: the company is still "Company name"`)
+      else if (marked(e?.company, e?.jobTitle, ...arr(e?.bullets)))
+        out.push(`Experience ${i + 1}: the company is a made-up one, marked (fictional)`)
+    })
+    arr(d?.leadership).forEach((e, i) => {
+      if (marked(e?.title, e?.organization, ...arr(e?.bullets)))
+        out.push(`Position ${i + 1}: still has text marked (fictional)`)
+    })
+    arr(d?.projects).forEach((p, i) => {
+      if (marked(p?.projectName, ...arr(p?.bullets)))
+        out.push(`Project ${i + 1}: still has text marked (fictional)`)
+    })
+    if (marked(...arr(d?.certifications?.bullets)))
+      out.push('Certifications: still has text marked (fictional)')
+  } catch {
+    // odd data: say nothing rather than break the page
+  }
+  return out
+}
 
 const MONTHS: Record<string, string> = {
   jan: 'January',
@@ -236,6 +299,17 @@ function splitOrg(org: string): { company: string; location: string } {
   return isCity ? { company: tidy(company), location: tail } : { company: tidy(org), location: '' }
 }
 
+/** The builder shows at most 10 skills lines per group: pack a longer list into a few comma lines. */
+const MAX_SKILL_LINES = 6
+function skillLines(items: string[]): string[] {
+  const kept = items.map(tidy).filter(Boolean)
+  if (kept.length <= MAX_SKILL_LINES) return kept
+  const per = Math.max(4, Math.ceil(kept.length / MAX_SKILL_LINES))
+  const out: string[] = []
+  for (let i = 0; i < kept.length; i += per) out.push(kept.slice(i, i + per).join(', '))
+  return out
+}
+
 const bullets = (lines: string[]) => {
   const kept = lines.map(tidy).filter(Boolean)
   return kept.length ? kept : ['']
@@ -367,9 +441,9 @@ export function sampleToResumeData(sample: CvSample, campus?: CampusExtras): Res
     projects,
     certifications: { bullets: certifications },
     skills: {
-      technical: sample.skills.map(tidy).filter(Boolean),
+      technical: skillLines(sample.skills),
       languages: [],
-      interests: (campus?.extracurricular ?? []).map(([, text = '']) => tidy(text)).filter(Boolean),
+      interests: skillLines((campus?.extracurricular ?? []).map(([, text = '']) => text)),
     },
   }
 }
@@ -377,7 +451,7 @@ export function sampleToResumeData(sample: CvSample, campus?: CampusExtras): Res
 function placeholderEducation(): EducationEntry {
   return {
     id: 'edu-1',
-    degree: 'Your degree',
+    degree: PLACEHOLDER_DEGREE,
     major: '',
     university: PLACEHOLDER_COLLEGE,
     location: '',
@@ -394,16 +468,21 @@ function placeholderEducation(): EducationEntry {
 export function cvRoleToResumeData(
   role: Pick<CVRoleData, 'roleName' | 'sampleBullets' | 'skillsMatrix'>
 ): ResumeData {
+  // One line per skills group ("Python, SQL, Excel"), each skill once. More than six groups: the
+  // whole list is packed into six lines instead.
   const seen = new Set<string>()
-  const technical = role.skillsMatrix
-    .flatMap((g) => g.skills)
-    .map(tidy)
-    .filter((s) => {
-      const k = s.toLowerCase()
-      if (!s || seen.has(k)) return false
-      seen.add(k)
-      return true
-    })
+  const groups = role.skillsMatrix
+    .map((g) =>
+      g.skills.map(tidy).filter((s) => {
+        const k = s.toLowerCase()
+        if (!s || seen.has(k)) return false
+        seen.add(k)
+        return true
+      })
+    )
+    .filter((g) => g.length > 0)
+  const technical =
+    groups.length <= MAX_SKILL_LINES ? groups.map((g) => g.join(', ')) : skillLines(groups.flat())
   return {
     contact: { ...PLACEHOLDER_CONTACT },
     education: [placeholderEducation()],

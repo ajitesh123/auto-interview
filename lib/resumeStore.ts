@@ -1,8 +1,10 @@
-// File-based persistent store for resume data
+// Store for resume data: in memory, with a best-effort copy in a temp file.
 // In a real application, this would be replaced with a database connection
 
 import fs from 'fs'
+import os from 'os'
 import path from 'path'
+import { randomUUID } from 'crypto'
 
 export interface ContactData {
   name: string
@@ -83,36 +85,42 @@ export interface StoredResumeData extends ResumeData {
   updatedAt: string
 }
 
-// File-based persistent storage
-const STORAGE_DIR = path.join(process.cwd(), 'data', 'resumes')
+// Where saved resumes live. A temp directory, never the repository: a file inside the repo ends up
+// in git, and resumes hold names, emails and phone numbers (moved 25 Dec 2026). The old
+// data/resumes/resumes.json is not read any more.
+const STORAGE_DIR = path.join(os.tmpdir(), 'resumes')
 const STORAGE_FILE = path.join(STORAGE_DIR, 'resumes.json')
 
-// Ensure storage directory exists
-if (!fs.existsSync(STORAGE_DIR)) {
-  fs.mkdirSync(STORAGE_DIR, { recursive: true })
-}
+/** Largest request body the save and update routes accept. */
+export const MAX_RESUME_BYTES = 200 * 1024
 
-// Load data from file on startup
 let resumeStore = new Map<string, StoredResumeData>()
+let loaded = false
 
-try {
-  if (fs.existsSync(STORAGE_FILE)) {
-    const data = fs.readFileSync(STORAGE_FILE, 'utf8')
-    const parsedData = JSON.parse(data)
-    resumeStore = new Map(Object.entries(parsedData))
+// Read the file the first time the store is used, not when the module is imported. Any disk
+// problem (read-only or missing directory, broken file) leaves the store working in memory.
+const ensureLoaded = () => {
+  if (loaded) return
+  loaded = true
+  try {
+    if (fs.existsSync(STORAGE_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(STORAGE_FILE, 'utf8'))
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        resumeStore = new Map(Object.entries(parsed as Record<string, StoredResumeData>))
+      }
+    }
+  } catch {
+    resumeStore = new Map<string, StoredResumeData>()
   }
-} catch (error) {
-  console.error('Error loading resume data:', error)
-  resumeStore = new Map<string, StoredResumeData>()
 }
 
-// Helper function to save data to file
+// Helper function to save data to file. Never throws: on failure the resume stays in memory.
 const saveToFile = () => {
   try {
-    const data = Object.fromEntries(resumeStore)
-    fs.writeFileSync(STORAGE_FILE, JSON.stringify(data, null, 2))
-  } catch (error) {
-    console.error('Error saving resume data:', error)
+    fs.mkdirSync(STORAGE_DIR, { recursive: true })
+    fs.writeFileSync(STORAGE_FILE, JSON.stringify(Object.fromEntries(resumeStore)))
+  } catch {
+    // disk not writable: memory only
   }
 }
 
@@ -120,7 +128,9 @@ const saveToFile = () => {
 export const resumeStoreOperations = {
   // Save a new resume
   save: (data: ResumeData): { id: string; createdAt: string } => {
-    const resumeId = `resume_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    ensureLoaded()
+    // An id nobody can guess: it is the only key to the resume.
+    const resumeId = `resume_${randomUUID()}`
     const now = new Date().toISOString()
 
     const storedData: StoredResumeData = {
@@ -137,16 +147,13 @@ export const resumeStoreOperations = {
 
   // Get a resume by ID
   get: (id: string): StoredResumeData | undefined => {
+    ensureLoaded()
     return resumeStore.get(id)
-  },
-
-  // Get all resumes
-  getAll: (): StoredResumeData[] => {
-    return Array.from(resumeStore.values())
   },
 
   // Update an existing resume
   update: (id: string, data: Partial<ResumeData>): boolean => {
+    ensureLoaded()
     const existing = resumeStore.get(id)
     if (!existing) return false
 
@@ -162,20 +169,12 @@ export const resumeStoreOperations = {
     saveToFile()
     return true
   },
+}
 
-  // Delete a resume
-  delete: (id: string): boolean => {
-    const result = resumeStore.delete(id)
-    if (result) {
-      saveToFile()
-    }
-    return result
-  },
-
-  // Get resume count
-  count: (): number => {
-    return resumeStore.size
-  },
+/** The resume sections only: anything else a request carries is dropped before it is stored. */
+export function pickResumeData(body: ResumeData): ResumeData {
+  const { contact, education, experience, leadership, projects, certifications, skills } = body
+  return { contact, education, experience, leadership, projects, certifications, skills }
 }
 
 // Validation function

@@ -65,7 +65,7 @@ const STEPS = [
 const FAQS = [
   {
     q: 'Can I practise cold calling online for free?',
-    a: 'Yes. Pick one of the four objections on this page, type your reply or speak it (your browser turns speech into text), and the page checks it. Nothing is sent to an AI and nothing is saved.',
+    a: 'Yes. Pick one of the four objections on this page, type your reply or speak it, and the page checks it with fixed rules. A typed reply stays on this page: it is not sent anywhere and it is not saved. “Speak your reply” uses your browser’s own speech recognition, which may send the audio to the browser maker (for example Google in Chrome) to turn it into text.',
   },
   {
     q: 'How does the score work?',
@@ -141,7 +141,7 @@ export default function ColdCallPracticePage() {
           <Crumbs items={[{ label: 'Home', href: '/' }, { label: 'Cold call practice' }]} />
           <header className="mt-6 max-w-3xl">
             <div className={`${kicker} text-signal`}>
-              Free drill · 4 objections · type or speak · no AI, no sign-up
+              Free drill · 4 objections · type or speak · checked by fixed rules, no sign-up
             </div>
             <h1 className="mt-4 text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
               Cold call practice: answer the objection out loud

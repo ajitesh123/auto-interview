@@ -190,7 +190,7 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
                     >
                       Title / Role / Honor
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2" data-bold-scope>
                       <input
                         id={`title-${entry.id}`}
                         type="text"
@@ -220,7 +220,7 @@ const CustomSection = ({ sectionTitle, sectionNumber, data, onChange }: CustomSe
                     >
                       Organization / Subtitle (optional)
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2" data-bold-scope>
                       <input
                         id={`subtitle-${entry.id}`}
                         type="text"

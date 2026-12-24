@@ -1,16 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { resumeStoreOperations, ResumeData } from '../../../../lib/resumeStore'
+import type { ResumeData } from '../../../../lib/resumeStore'
 import fs from 'fs'
 import path from 'path'
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { resumeId, template, data, preview } = body
+    const body = (await request.json().catch(() => null)) ?? {}
+    const { resumeId, template, data } = body
 
-    console.log('Skills data received:', JSON.stringify(data.skills, null, 2))
-
-    if (!resumeId || !template || !data) {
+    // Nothing a visitor typed is written to the server log or to disk here.
+    if (!resumeId || !template || !data || typeof data !== 'object') {
       return NextResponse.json(
         {
           success: false,
@@ -42,7 +41,6 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         message: 'Internal server error',
-        error: error instanceof Error ? error.message : 'Unknown error',
       },
       { status: 500 }
     )
@@ -423,7 +421,6 @@ function removeEmptySections(html: string): string {
 // Function to fill LBS template
 async function fillLBSTemplate(data: ResumeData): Promise<string> {
   try {
-    console.log('[fillLBSTemplate] Contact data received:', JSON.stringify(data.contact, null, 2))
     const templatePath = path.join(
       process.cwd(),
       'public',
@@ -435,15 +432,6 @@ async function fillLBSTemplate(data: ResumeData): Promise<string> {
     const template = fs.readFileSync(templatePath, 'utf-8')
 
     const replacements = getLBSReplacements(data)
-    console.log(
-      '[fillLBSTemplate] Replacements generated - Name:',
-      replacements.Name,
-      ', Email:',
-      replacements.Email,
-      ', Phone:',
-      replacements.Phone
-    )
-
     let filledTemplate = template
     Object.entries(replacements).forEach(([placeholder, value]) => {
       filledTemplate = filledTemplate.replace(new RegExp(`{{${placeholder}}}`, 'g'), value)
@@ -451,12 +439,6 @@ async function fillLBSTemplate(data: ResumeData): Promise<string> {
 
     // Remove empty sections and entries
     filledTemplate = removeEmptyLBSSections(filledTemplate, data)
-    console.log('[fillLBSTemplate] Template filled and cleaned')
-
-    // Debug: Save filled HTML to temporary file for inspection
-    const debugPath = path.join(process.cwd(), '.next', 'lbs-debug-output.html')
-    fs.writeFileSync(debugPath, filledTemplate, 'utf-8')
-    console.log('[DEBUG] Saved filled HTML to:', debugPath)
 
     return filledTemplate
   } catch (error) {
@@ -607,24 +589,20 @@ function getLBSReplacements(data: ResumeData): Record<string, string> {
     // Skills
     TechnicalSkills: (() => {
       const techSkills = skills.technical?.filter((skill) => skill.trim()) || []
-      console.log('Technical skills processed:', techSkills)
       return techSkills.join(', ')
     })(),
     Languages: (() => {
       const languages = skills.languages?.filter((lang) => lang.trim()) || []
-      console.log('Languages processed:', languages)
       return languages.join(', ')
     })(),
     Interests: (() => {
       const interests = skills.interests?.filter((interest) => interest.trim()) || []
-      console.log('Interests processed:', interests)
       return interests.join(', ')
     })(),
 
     // Certifications
     Certifications: (() => {
       const certifications = data.certifications?.bullets?.filter((cert) => cert.trim()) || []
-      console.log('Certifications processed:', certifications)
       return certifications.join(', ')
     })(),
 
@@ -638,8 +616,6 @@ function getLBSReplacements(data: ResumeData): Record<string, string> {
 
 // Function to remove empty sections from LBS template
 function removeEmptyLBSSections(html: string, data: ResumeData): string {
-  console.log('Starting removeEmptyLBSSections with HTML length:', html.length)
-
   let processedHtml = html
 
   // ============ CRITICAL FIX: Remove ENTIRE empty education-entry divs ============
@@ -839,14 +815,10 @@ function removeEmptyLBSSections(html: string, data: ResumeData): string {
     /<div class="section-heading">[^<]+<\/div>\s*<ul[^>]*>\s*<\/ul>/g,
     ''
   )
-
-  console.log('Finished removeEmptyLBSSections with HTML length:', processedHtml.length)
   return processedHtml
 }
 
 async function fillStanfordTemplate(data: ResumeData): Promise<string> {
-  console.log('Filling Stanford template with data:', JSON.stringify(data, null, 2))
-
   // Load the Stanford template
   const templatePath = path.join(
     process.cwd(),
@@ -866,8 +838,6 @@ async function fillStanfordTemplate(data: ResumeData): Promise<string> {
 
   // Remove empty sections
   filledHTML = removeEmptyStanfordSections(filledHTML, data)
-
-  console.log('Stanford template filled successfully')
   return filledHTML
 }
 

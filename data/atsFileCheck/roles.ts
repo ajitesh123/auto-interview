@@ -4,8 +4,10 @@
  * guides on this site (data/roleHubs) and the skills dictionary (data/keywordChecker/skills.ts).
  * It is a starting point, not a job post: the page says so and gives the role match less weight than
  * a real post (score.ts). Rules only, no AI.
- * alt = other spellings that count as the same term. Matching ignores case, except for terms of
- * three letters or fewer (see has() below): write those in the case people type them (SEO, QA, UX).
+ * alt = other spellings that count as the same term. Matching ignores case. The exception is a term
+ * of three letters or fewer that is NOT on the SAFE_SHORT list (see has() below): those are ordinary
+ * words or mean something else in lower case (Go, ML, CA, AR, Led), so they must appear in the case
+ * written here. A new short term that is not an ordinary word belongs on SAFE_SHORT.
  * Rules for a new role: 12 to 14 terms; tools, hard skills and methods a recruiter would type into a
  * search box; both British and American spellings; plurals listed by hand (matching is whole-word);
  * no alt so generic that any resume has it. The 21 roles added on 25 Dec 2026 are our own lists of
@@ -1560,21 +1562,39 @@ export function rolePickerGroups(): { common: Role[]; more: Role[] } {
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /**
  * Whole-word match. "C++", "P&L", "A/B" and "CI/CD" need non-letter edges, not \b.
- * Case: recruiter search ignores case, so "sql" counts as SQL. The exception is short terms that
- * are also ordinary words or mean something else in lower case (Go, R, IT, HR in "24 hr", PM in
- * "5 pm", ML in "50 ml", CA after a US city): those must match in the same case. Short terms are
- * case-sensitive unless they are on the safe list below.
+ * Case: recruiter search ignores case, so "sql" counts as SQL and "tax" as Tax. The exception is
+ * short terms that are also ordinary words or mean something else in lower case (Go, R, IT, HR in
+ * "24 hr", PM in "5 pm", ML in "50 ml", CA after a US city, "sem" for semester, arm, can, led):
+ * those must match in the same case. Terms of three letters or fewer are case-sensitive unless they
+ * are on the safe list below (longer terms always ignore case, so they are not listed).
  */
 const SAFE_SHORT = new Set(
-  `sql aws api gcp css php sap crm erp seo sem kpi okr etl nlp llm rag jwt git uat prd cad plc gst tds sop b2b b2c p&l dcf nps mrr arr cac roi ctr cpc ppc ga4 dax vba dsa oop ios ci/cd a/b sde sdr bdr csm apm brd frd mis kyc aml cfa cpa mba ux ui qa c++ c# .net ssc hsc bom mrp wms tms cnc hv lv ehs iso gmp bim`.split(
+  `sql aws api gcp css php sap crm erp seo kpi okr etl nlp llm rag jwt git uat prd cad plc gst tds sop b2b b2c p&l dcf nps mrr arr cac roi ctr cpc ppc ga4 dax vba dsa oop ios a/b sde sdr bdr csm apm brd frd mis kyc aml cfa cpa mba ux ui qa c++ c# ssc hsc bom mrp wms tms cnc hv lv ehs iso gmp bim tax vat k8s vue npm js es6 gpt tdd bdd sla slo dns vpc iam eks aks gke sqs iac mcp ats gtm rca fea cfd pcb m&a l&d ipo lbo pmp pmo sre bpo wbs scm 3pl gpa bba bca mca ngo rfp mql nrr grr qbr boq rcc gis hmi vfd i2c lms kra cxo`.split(
     ' '
   )
 )
-const has = (text: string, term: string) =>
-  new RegExp(
+/**
+ * Text that looks like a term but is not the skill. It is blanked out before that one term is
+ * looked for:
+ * - Go: "Go-live", "go-to-market", "Go to market", "Go/No-Go" are not the Go language.
+ * - PLC: "Barclays plc" is a company, not a controller. Only the lower-case suffix right after a
+ *   capitalised name and before punctuation, a capital or the end ("Siemens PLC" and
+ *   "plc programming" still count).
+ * - MIS: "mis-selling", "mis-match" are not MIS reports.
+ */
+const NOT_THE_TERM: Record<string, RegExp> = {
+  go: /\b[Gg]o(?:-(?:live|to|getter|ahead|between|forward)\b|\s+live\b|\s+to[\s-]+market\b|\s*\/\s*[Nn]o[\s-]?[Gg]o\b)/g,
+  plc: /\b[A-Z][\w&.'-]*,?\s+plc(?=\s*(?:[,.;:)|/–-]|$)|\s+[A-Z(])/g,
+  mis: /\bmis-(?=[a-z])/g,
+}
+const has = (text: string, term: string) => {
+  const key = term.toLowerCase()
+  const notIt = NOT_THE_TERM[key]
+  return new RegExp(
     `(^|[^A-Za-z0-9])${esc(term)}(?![A-Za-z0-9])`,
-    term.length <= 3 && !SAFE_SHORT.has(term.toLowerCase()) ? '' : 'i'
-  ).test(text)
+    term.length <= 3 && !SAFE_SHORT.has(key) ? '' : 'i'
+  ).test(notIt ? text.replace(notIt, ' ') : text)
+}
 
 export function roleMatch(roleId: string, resumeText: string) {
   const role = ROLES.find((r) => r.id === roleId)

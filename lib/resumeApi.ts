@@ -13,21 +13,6 @@ export interface SaveResumeResponse {
   createdAt: string
 }
 
-export interface ResumeListItem {
-  id: string
-  contact: {
-    name: string
-    email: string
-  }
-  createdAt: string
-  updatedAt: string
-}
-
-export interface GetAllResumesResponse {
-  resumes: ResumeListItem[]
-  total: number
-}
-
 class ResumeApiClient {
   private baseUrl: string
 
@@ -84,26 +69,6 @@ class ResumeApiClient {
     }
   }
 
-  // Get all resumes
-  async getAllResumes(): Promise<ApiResponse<GetAllResumesResponse>> {
-    try {
-      const response = await fetch(`${this.baseUrl}/get`)
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Failed to get resumes')
-      }
-
-      return result
-    } catch (error) {
-      console.error('Error getting resumes:', error)
-      return {
-        success: false,
-        message: error instanceof Error ? error.message : 'Unknown error occurred',
-      }
-    }
-  }
-
   // Update an existing resume
   async updateResume(
     id: string,
@@ -127,29 +92,6 @@ class ResumeApiClient {
       return result
     } catch (error) {
       console.error('Error updating resume:', error)
-      return {
-        success: false,
-        message: error instanceof Error ? error.message : 'Unknown error occurred',
-      }
-    }
-  }
-
-  // Delete a resume
-  async deleteResume(id: string): Promise<ApiResponse> {
-    try {
-      const response = await fetch(`${this.baseUrl}/get?id=${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-      })
-
-      const result = await response.json()
-
-      if (!response.ok) {
-        throw new Error(result.message || 'Failed to delete resume')
-      }
-
-      return result
-    } catch (error) {
-      console.error('Error deleting resume:', error)
       return {
         success: false,
         message: error instanceof Error ? error.message : 'Unknown error occurred',

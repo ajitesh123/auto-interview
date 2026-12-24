@@ -100,5 +100,7 @@ function scoreBuilt(d: ResumeData) {
       .map((c) => ({ label: c.label, detail: c.detail, fix: c.fix })),
     good: content.filter((c) => c.status === 'pass').length,
     total: content.length,
+    /** false when the resume is too thin or too long: the page must not call it ready to send */
+    lengthOk: content.find((c) => c.id === 'length')?.status === 'pass',
   }
 }

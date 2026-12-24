@@ -23,7 +23,7 @@ function BulletCoachLine({ text }: { text: string }) {
   if (!c) return null
   const tone = c.strength === 3 ? 'bg-leaf' : c.strength === 2 ? 'bg-sun' : 'bg-[#E5A3A3]'
   return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-caption" aria-live="polite">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-caption">
       <span
         className="flex items-center gap-0.5"
         role="img"
@@ -77,6 +77,9 @@ const BulletPointsInput = ({
 }: BulletPointsInputProps) => {
   const uid = useId()
   const [localBullets, setLocalBullets] = useState<string[]>(bullets.length > 0 ? bullets : [''])
+  // The line being typed: its coaching is read out from ONE polite region for the whole group
+  // (a live region on every line made screen readers talk over each other).
+  const [activeLine, setActiveLine] = useState<number | null>(null)
 
   // Create refs for all possible bullet inputs (up to maxBullets)
   const inputRefs = useRef<(HTMLTextAreaElement | null)[]>([])
@@ -91,6 +94,7 @@ const BulletPointsInput = ({
     const newBullets = [...localBullets]
     newBullets[index] = value
     setLocalBullets(newBullets)
+    setActiveLine(index)
     // Don't filter out empty bullets if they're the only bullets (for new entries)
     const filteredBullets = newBullets.filter((bullet) => bullet.trim() !== '')
     onChange(filteredBullets.length > 0 ? filteredBullets : newBullets)
@@ -122,11 +126,13 @@ const BulletPointsInput = ({
     if (localBullets.length > 1) {
       const newBullets = localBullets.filter((_, i) => i !== index)
       setLocalBullets(newBullets)
+      setActiveLine(null)
       onChange(newBullets.filter((bullet) => bullet.trim() !== ''))
     }
   }
 
   const filled = localBullets.filter((bullet) => bullet.trim() !== '').length
+  const spoken = activeLine === null ? null : coachBullet(localBullets[activeLine] ?? '')
 
   return (
     <div className="space-y-4" role="group" aria-labelledby={`${uid}-label`}>
@@ -135,6 +141,12 @@ const BulletPointsInput = ({
         <span className="font-normal text-fg-3">
           ({filled} of {maxBullets})
         </span>
+      </p>
+
+      <p className="sr-only" aria-live="polite">
+        {spoken && activeLine !== null
+          ? `Line ${activeLine + 1}: strength ${spoken.strength} of 3. ${spoken.fix.join('. ')}`
+          : ''}
       </p>
 
       {localBullets.map((bullet, index) => (
@@ -168,7 +180,6 @@ const BulletPointsInput = ({
 
             <div className="flex shrink-0 items-center gap-2">
               <BoldButton
-                inputRef={{ current: inputRefs.current[index] }}
                 onBold={(selectedText, startPos, endPos) =>
                   handleBoldText(index, selectedText, startPos, endPos)
                 }

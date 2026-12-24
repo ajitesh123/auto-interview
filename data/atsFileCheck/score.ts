@@ -34,9 +34,18 @@ const WEAK =
 const FILLER =
   /\b(hard[- ]?working|team player|quick learner|go[- ]getter|detail[- ]oriented|self[- ]motivated|results[- ]driven|passionate|synergy)\b/gi
 const YEAR = /\b(19|20)\d{2}\b/g
-/** "Phase I", "Class I", "Tier I" are numerals, not the pronoun */
+/**
+ * A capital I that is not the pronoun: a Roman numeral after a counting word ("Phase I", "Tier-I",
+ * "Group I", "Semester I"), or part of a term ("I/O", "I-9", "A.I.", "R&I"). No lookbehind: older
+ * Safari cannot parse it.
+ */
 const ROMAN_ONE =
-  /\b(phase|class|tier|level|part|type|grade|stage|category|schedule|series|world war)\s+I\b/gi
+  /\b(phase|class|tier|level|part|type|grade|stage|category|schedule|series|world war|group|semester|paper|division|module|unit|section|volume|round|term|scale)[\s-]+I\b/gi
+const I_BEFORE_MARK = /(^|[^A-Za-z])I(?=\/|-\d|\.)/g
+const I_AFTER_MARK = /([./&])I\b/g
+/** The text with every non-pronoun "I" blanked, ready for the first-person test. */
+const withoutNumeralI = (s: string) =>
+  s.replace(ROMAN_ONE, ' ').replace(I_BEFORE_MARK, '$1 ').replace(I_AFTER_MARK, '$1 ')
 const LINK = /(linkedin\.com\/in\/|github\.com\/|behance\.net\/|portfolio|https?:\/\/)/i
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean)
@@ -162,7 +171,7 @@ export function contentChecks(ex: Extracted): Check[] {
   )
 
   const filler = (text.match(FILLER) ?? []).length
-  const firstPerson = (text.replace(ROMAN_ONE, ' ').match(/\b(I|my|me)\b/g) ?? []).length
+  const firstPerson = (withoutNumeralI(text).match(/\b(I|my|me)\b/g) ?? []).length
   add(
     'filler',
     'No filler words',
@@ -424,7 +433,7 @@ export function lineFeedback(ex: Extracted): { strong: LineNote[]; rewrite: Line
     const action = !weak && startsWithAction(first)
     const filler = FILLER.test(l)
     FILLER.lastIndex = 0
-    const firstPerson = /\b(I|my)\b/.test(l.replace(ROMAN_ONE, ' '))
+    const firstPerson = /\b(I|my)\b/.test(withoutNumeralI(l))
     // skill lists and headers are not sentences: skip lines that are mostly commas
     if ((l.match(/,/g) ?? []).length >= 4 && !hasNum) continue
     const tags: string[] = []
@@ -478,7 +487,7 @@ export function coachBullet(raw: string): BulletCoach | null {
   else if (w.length < 8) fix.push('Add the result: what changed because of it')
   if (FILLER.test(line)) fix.push('Drop the filler words')
   FILLER.lastIndex = 0
-  if (/\b(I|my)\b/.test(line.replace(ROMAN_ONE, ' '))) fix.push('Drop "I" and "my"')
+  if (/\b(I|my)\b/.test(withoutNumeralI(line))) fix.push('Drop "I" and "my"')
   const typos = findMisspellings(line)
   if (typos.length) fix.push(`Spelling: ${typos.map((t) => `${t.wrong} → ${t.right}`).join(', ')}`)
   const strength = ((action ? 1 : 0) + (hasNum ? 1 : 0) + (okLength ? 1 : 0)) as 0 | 1 | 2 | 3

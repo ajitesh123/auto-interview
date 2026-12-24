@@ -145,6 +145,9 @@ export default function ScoreReport({
   const good = [...fileChecks, ...content].filter((c) => c.status === 'pass')
   const top = score.fixes.slice(0, 3)
   const tooShort = draft.trim().length > 0 && draft.trim().split(/\s+/).length < 30
+  // A pasted post in which we recognise fewer than 3 skills cannot be scored. AtsFileChecker then
+  // falls back to the picked role (match.source === 'role') or keeps the thin result.
+  const postThin = !!jobPost.trim() && (!match || match.source === 'role' || match.keywords < 3)
   const checkLine = fileCheckLine(fileChecks)
   const role = ROLES.find((r) => r.id === roleId)
   const inMore = PICKER.more.some((r) => r.id === roleId)
@@ -443,8 +446,10 @@ export default function ScoreReport({
           >
             {tooShort
               ? 'Too short to check. Paste the full post (30 words or more).'
-              : jobPost && !match
-                ? 'We found too few known skills in that post to score a match.'
+              : postThin
+                ? match?.source === 'role'
+                  ? 'Your post had too few known skills, so the role list is used.'
+                  : 'We found too few known skills in this post to score a match.'
                 : ''}
           </span>
         </div>

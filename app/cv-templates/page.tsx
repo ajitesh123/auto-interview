@@ -7,8 +7,9 @@ import { ROLE_KITS } from '@/data/roleKits'
 
 const URL = 'https://www.autointerviewai.com/cv-templates'
 const TITLE = 'Free Resume (CV) Templates in Word: By Role + Harvard (2026)'
-const DESC =
-  "Free one-page Word resume (CV) templates for 10 roles in the Indian table format, plus Harvard's bullet template. One column, plain text, ATS-readable. No sign-up."
+// The count comes from the data, so the description never disagrees with the page.
+const KIT_COUNT = ROLE_HUB_LIST.filter((h) => ROLE_KITS[h.slug]).length
+const DESC = `Free one-page Word resume (CV) templates for ${KIT_COUNT} roles in the Indian table format, plus Harvard's bullet template. One column, plain text, ATS-readable. No sign-up.`
 const IMG = 'https://www.autointerviewai.com/static/images/og-interview-ready.png'
 
 export const metadata: Metadata = {

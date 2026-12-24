@@ -17,169 +17,114 @@ import {
 interface SkillsSectionProps {
   data?: SkillsData
   onChange: (data: SkillsData) => void
-  onSave?: () => void
 }
 
-const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
-  // Use ref to store the actual data to avoid re-renders
-  const skillsDataRef = useRef<SkillsData>(
-    data || {
-      technical: [],
-      languages: [],
-      interests: [],
-    }
+// Saved drafts and old tabs may hold anything: keep only lists of text.
+const list = (v: unknown): string[] =>
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []
+const normalise = (d?: Partial<SkillsData> | null): SkillsData => ({
+  technical: list(d?.technical),
+  languages: list(d?.languages),
+  interests: list(d?.interests),
+})
+// What goes on the resume: lines with text only (an empty box is not a skill).
+const filled = (d: SkillsData): SkillsData => ({
+  technical: d.technical.filter((x) => x.trim() !== ''),
+  languages: d.languages.filter((x) => x.trim() !== ''),
+  interests: d.interests.filter((x) => x.trim() !== ''),
+})
+const enabledFrom = (d: SkillsData): Record<keyof SkillsData, boolean> => ({
+  technical: d.technical.some((x) => x.trim() !== ''),
+  languages: d.languages.some((x) => x.trim() !== ''),
+  interests: d.interests.some((x) => x.trim() !== ''),
+})
+
+/**
+ * Skills step. The boxes are controlled: what you see is what is saved, and every change goes to
+ * the resume at once, so Finish and Save always have the latest text (25 Dec 2026; before this the
+ * boxes kept their own text, so removing a line showed the wrong lines, and text typed just before
+ * Finish could be missed when the box never lost focus).
+ */
+const SkillsSection = ({ data, onChange }: SkillsSectionProps) => {
+  const [skills, setSkills] = useState<SkillsData>(() => normalise(data))
+  const [enabledFields, setEnabledFields] = useState<Record<keyof SkillsData, boolean>>(() =>
+    enabledFrom(normalise(data))
   )
 
-  // State only for triggering re-renders when needed (like adding/removing skills)
-  const [renderTrigger, setRenderTrigger] = useState(0)
-
-  // Create refs for all possible skill inputs (up to 10 per category)
-  const inputRefs = useRef<Record<string, (HTMLInputElement | null)[]>>({
-    technical: [],
-    languages: [],
-    interests: [],
-  })
-
-  // Use ref to store the latest onChange function to avoid dependency issues
+  // Latest values for the handlers, so two changes in one event never work from an old copy.
+  const skillsRef = useRef(skills)
   const onChangeRef = useRef(onChange)
   onChangeRef.current = onChange
+  // What we last sent up, so the sync below does not reset the boxes with our own data.
+  const lastSentRef = useRef<string>(JSON.stringify(filled(skills)))
 
-  // Track if data has been saved to parent
-  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
-
-  const [enabledFields, setEnabledFields] = useState<Record<keyof SkillsData, boolean>>({
-    technical: data?.technical?.some((skill) => skill.trim() !== '') || false,
-    languages: data?.languages?.some((skill) => skill.trim() !== '') || false,
-    interests: data?.interests?.some((skill) => skill.trim() !== '') || false,
-  })
-
-  // What we last sent up, so the sync below does not reset the inputs with our own data.
-  const lastSentRef = useRef<string>('')
-
-  /**
-   * Send what was typed to the resume (25 Dec 2026). Before this, nothing called saveData(), so
-   * skills never reached the preview, the saved resume or the Word file. Runs when focus leaves a
-   * field and when the step is left, not on every key, so typing never loses focus.
-   */
-  const commit = useCallback(() => {
-    const copy: SkillsData = {
-      technical: [...(skillsDataRef.current.technical ?? [])],
-      languages: [...(skillsDataRef.current.languages ?? [])],
-      interests: [...(skillsDataRef.current.interests ?? [])],
-    }
-    const json = JSON.stringify(copy)
+  const apply = useCallback((next: SkillsData) => {
+    skillsRef.current = next
+    setSkills(next)
+    const out = filled(next)
+    const json = JSON.stringify(out)
     if (json === lastSentRef.current) return
     lastSentRef.current = json
-    onChangeRef.current(copy)
+    onChangeRef.current(out)
   }, [])
 
-  useEffect(() => () => commit(), [commit])
-
-  // Sync with external data changes
+  // Data changed from outside (not by this step): show it.
   useEffect(() => {
-    if (data && JSON.stringify(data) === lastSentRef.current) return
-    if (data) {
-      skillsDataRef.current = data
-      setEnabledFields({
-        technical: data.technical?.some((skill) => skill.trim() !== '') || false,
-        languages: data.languages?.some((skill) => skill.trim() !== '') || false,
-        interests: data.interests?.some((skill) => skill.trim() !== '') || false,
-      })
-      setHasUnsavedChanges(false)
-      setRenderTrigger((prev) => prev + 1) // Trigger re-render to update display
-    }
+    if (!data) return
+    const incoming = normalise(data)
+    if (JSON.stringify(filled(incoming)) === lastSentRef.current) return
+    lastSentRef.current = JSON.stringify(filled(incoming))
+    skillsRef.current = incoming
+    setSkills(incoming)
+    setEnabledFields(enabledFrom(incoming))
   }, [data])
 
-  // Function to save data to parent
-  const saveData = useCallback(() => {
-    onChangeRef.current(skillsDataRef.current)
-    setHasUnsavedChanges(false)
-    onSave?.()
-  }, [onSave])
-
-  // Note: saveData function is available but not exposed via ref
-
-  // Stable function that doesn't depend on changing values
-  const handleSkillsChange = useCallback((field: keyof SkillsData, value: string[]) => {
-    skillsDataRef.current = { ...skillsDataRef.current, [field]: value }
-    setHasUnsavedChanges(true)
-    setRenderTrigger((prev) => prev + 1) // Trigger re-render to update display
-    commit()
-  }, [])
-
-  const handleFieldToggle = useCallback(
-    (field: keyof SkillsData, enabled: boolean) => {
-      setEnabledFields((prev) => ({ ...prev, [field]: enabled }))
-
-      if (enabled) {
-        // When enabling, add an empty skill if none exist
-        if (skillsDataRef.current[field].length === 0) {
-          skillsDataRef.current = { ...skillsDataRef.current, [field]: [''] }
-          setHasUnsavedChanges(true)
-          setRenderTrigger((prev) => prev + 1)
-          commit()
-        }
-      } else {
-        // When disabling, clear all skills
-        handleSkillsChange(field, [])
-      }
-    },
-    [handleSkillsChange]
+  const setField = useCallback(
+    (field: keyof SkillsData, value: string[]) => apply({ ...skillsRef.current, [field]: value }),
+    [apply]
   )
 
-  const addSkill = useCallback((field: keyof SkillsData) => {
-    const currentSkills = skillsDataRef.current[field]
-    if (currentSkills.length < 10) {
-      // Limit to 10 skills per category
-      const newSkills = [...currentSkills, '']
-      skillsDataRef.current = { ...skillsDataRef.current, [field]: newSkills }
-      setHasUnsavedChanges(true)
-      setRenderTrigger((prev) => prev + 1)
-      commit()
-    }
-  }, [])
+  const handleFieldToggle = (field: keyof SkillsData, enabled: boolean) => {
+    setEnabledFields((prev) => ({ ...prev, [field]: enabled }))
+    // Ticking a group opens one empty line; unticking takes the group off the resume.
+    if (!enabled) setField(field, [])
+    else if (skillsRef.current[field].length === 0) setField(field, [''])
+  }
 
-  const removeSkill = useCallback((field: keyof SkillsData, index: number) => {
-    const currentSkills = skillsDataRef.current[field]
-    if (currentSkills.length > 1) {
-      const newSkills = currentSkills.filter((_, i) => i !== index)
-      skillsDataRef.current = { ...skillsDataRef.current, [field]: newSkills }
-      setHasUnsavedChanges(true)
-      setRenderTrigger((prev) => prev + 1)
-      commit()
-    }
-  }, [])
+  const addSkill = (field: keyof SkillsData) => {
+    const current = skillsRef.current[field]
+    if (current.length < 10) setField(field, [...current, ''])
+  }
 
-  const updateSkill = useCallback((field: keyof SkillsData, index: number, value: string) => {
-    // Update the ref directly without causing re-renders
-    skillsDataRef.current[field][index] = value
-    setHasUnsavedChanges(true)
-    // NO setRenderTrigger here - this prevents re-renders during typing!
-  }, [])
+  const removeSkill = (field: keyof SkillsData, index: number) => {
+    const current = skillsRef.current[field]
+    if (current.length > 1)
+      setField(
+        field,
+        current.filter((_, i) => i !== index)
+      )
+  }
 
-  const handleBoldText = useCallback(
-    (
-      field: keyof SkillsData,
-      index: number,
-      selectedText: string,
-      startPos: number,
-      endPos: number
-    ) => {
-      const currentSkills = [...skillsDataRef.current[field]]
-      const currentSkill = currentSkills[index]
-      const beforeSelection = currentSkill.substring(0, startPos)
-      const afterSelection = currentSkill.substring(endPos)
-      const boldedText = `**${selectedText}**`
+  const updateSkill = (field: keyof SkillsData, index: number, value: string) =>
+    setField(
+      field,
+      skillsRef.current[field].map((x, i) => (i === index ? value : x))
+    )
 
-      const newSkill = beforeSelection + boldedText + afterSelection
-      currentSkills[index] = newSkill
-      skillsDataRef.current = { ...skillsDataRef.current, [field]: currentSkills }
-      setHasUnsavedChanges(true)
-      setRenderTrigger((prev) => prev + 1) // Trigger re-render for bold text display
-      commit()
-    },
-    []
-  )
+  const handleBoldText = (
+    field: keyof SkillsData,
+    index: number,
+    selectedText: string,
+    startPos: number,
+    endPos: number
+  ) => {
+    const current = skillsRef.current[field][index] ?? ''
+    updateSkill(
+      field,
+      index,
+      `${current.substring(0, startPos)}**${selectedText}**${current.substring(endPos)}`
+    )
+  }
 
   // A render function, not a component: a component declared in here is a new type on every
   // render, so React remounted every input and the keyboard closed after one letter.
@@ -192,7 +137,7 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
     title: string
     placeholder: string
   }) => {
-    const skills = skillsDataRef.current[field]
+    const lines = skills[field]
     const isEnabled = enabledFields[field]
 
     return (
@@ -225,16 +170,11 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
 
         {isEnabled && (
           <div className="mt-3 space-y-3">
-            {skills.map((skill, index) => (
-              <div key={`${field}-${index}`} className="flex items-center gap-2">
+            {lines.map((skill, index) => (
+              <div key={`${field}-${index}`} className="flex items-center gap-2" data-bold-scope>
                 <input
-                  ref={(el) => {
-                    if (inputRefs.current[field]) {
-                      inputRefs.current[field][index] = el
-                    }
-                  }}
                   type="text"
-                  defaultValue={skill}
+                  value={skill}
                   onChange={(e) => updateSkill(field, index, e.target.value)}
                   className={`${inputCls} min-w-0 flex-1`}
                   placeholder={placeholder}
@@ -243,13 +183,12 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
 
                 <div className="flex flex-shrink-0 items-center gap-2">
                   <BoldButton
-                    inputRef={{ current: inputRefs.current[field][index] }}
                     onBold={(selectedText, startPos, endPos) =>
                       handleBoldText(field, index, selectedText, startPos, endPos)
                     }
                   />
 
-                  {skills.length > 1 && (
+                  {lines.length > 1 && (
                     <button
                       type="button"
                       onClick={() => removeSkill(field, index)}
@@ -264,7 +203,7 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
               </div>
             ))}
 
-            {skills.length < 10 && (
+            {lines.length < 10 && (
               <AddButton onClick={() => addSkill(field)}>Add another line</AddButton>
             )}
           </div>
@@ -274,7 +213,7 @@ const SkillsSection = ({ data, onChange, onSave }: SkillsSectionProps) => {
   }
 
   return (
-    <div className="space-y-6" onBlur={commit}>
+    <div className="space-y-6">
       <SectionHeader
         title="Skills and interests"
         hint="Tick a group to add it. Put related skills on one line with commas between them."

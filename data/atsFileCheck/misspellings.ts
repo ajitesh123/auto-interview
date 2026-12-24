@@ -1,7 +1,8 @@
 /**
  * Words people most often misspell on resumes, with the right spelling. A fixed list on purpose:
  * a full dictionary would flag names, company names and tools (Kubernetes, Razorpay, Umare) and mark
- * good resumes down. Every entry here is wrong in both British and American English.
+ * good resumes down. Every entry here is wrong in both British and American English, and is not a
+ * word in French, German or Spanish that a resume could carry (so no "projet", "adress", "wich").
  */
 export const MISSPELLINGS: Record<string, string> = {
   acheive: 'achieve',
@@ -19,7 +20,6 @@ export const MISSPELLINGS: Record<string, string> = {
   aquisition: 'acquisition',
   aquire: 'acquire',
   aquired: 'acquired',
-  adress: 'address',
   adminstration: 'administration',
   adminstrative: 'administrative',
   agressive: 'aggressive',
@@ -174,7 +174,6 @@ export const MISSPELLINGS: Record<string, string> = {
   proficent: 'proficient',
   proficency: 'proficiency',
   progam: 'program',
-  projet: 'project',
   recieve: 'receive',
   recieved: 'received',
   recomend: 'recommend',
@@ -230,7 +229,6 @@ export const MISSPELLINGS: Record<string, string> = {
   utlize: 'utilize',
   volunter: 'volunteer',
   voluntered: 'volunteered',
-  wich: 'which',
   writting: 'writing',
   wroking: 'working',
 }

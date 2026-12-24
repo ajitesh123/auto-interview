@@ -4,6 +4,7 @@ import { createContext, useContext, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import type { ResumeData } from '@/lib/resumeStore'
+import { isPlaceholder } from '@/lib/cvPrefill'
 
 /**
  * "Start from this CV in the builder": saves a sample CV (already converted by lib/cvPrefill.ts)
@@ -13,7 +14,6 @@ import type { ResumeData } from '@/lib/resumeStore'
 const BUILDER_PATH = '/build-resume/content'
 const DATA_KEY = 'resumeBuilder:lastResumeData'
 const TEMPLATE_KEY = 'resumeBuilder:template'
-const PLACEHOLDER_NAME = 'Your Name'
 
 type Prefills = Record<string, ResumeData>
 const PrefillContext = createContext<Prefills>({})
@@ -34,8 +34,8 @@ function hasOwnCv(): boolean {
     const raw = window.sessionStorage.getItem(DATA_KEY)
     if (!raw) return false
     const saved = JSON.parse(raw) as Partial<ResumeData>
-    const name = saved?.contact?.name?.trim() ?? ''
-    return name !== '' && name !== PLACEHOLDER_NAME
+    const name = String(saved?.contact?.name ?? '').trim()
+    return name !== '' && !isPlaceholder.name(name)
   } catch {
     return false
   }
@@ -44,11 +44,16 @@ function hasOwnCv(): boolean {
 function save(data: ResumeData) {
   try {
     window.sessionStorage.setItem(DATA_KEY, JSON.stringify(data))
+    // The id and layout of an earlier resume do not belong to this sample: without this the
+    // download step would show the sample under the old resume's id.
+    window.sessionStorage.removeItem('resumeBuilder:lastResumeId')
+    window.sessionStorage.removeItem('resumeBuilder:lastTemplate')
     if (!window.sessionStorage.getItem(TEMPLATE_KEY)) {
       window.sessionStorage.setItem(TEMPLATE_KEY, 'harvard')
     }
   } catch {
     // Storage blocked or full (private mode on some phones): the builder still opens, just empty.
+    // start() navigates either way.
   }
 }
 

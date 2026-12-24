@@ -15,6 +15,7 @@ import { resumeApi } from '../../../lib/resumeApi'
 import { ResumeData as ResumeDataType, SkillsData } from '../../../lib/resumeStore'
 import { useDebounce } from '../hooks/useDebounce'
 import { DATE_ORDER_MESSAGE, startsAfterEnd } from './ui'
+import { isPlaceholder } from '../../../lib/cvPrefill'
 
 // Define data types for all sections
 interface ContactData {
@@ -101,10 +102,10 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
       portfolio: initialData?.contact?.portfolio || '',
       location: initialData?.contact?.location || '',
     },
-    education: initialData?.education || [],
-    experience: initialData?.experience || [],
-    leadership: initialData?.leadership || [],
-    projects: initialData?.projects || [],
+    education: Array.isArray(initialData?.education) ? initialData.education : [],
+    experience: Array.isArray(initialData?.experience) ? initialData.experience : [],
+    leadership: Array.isArray(initialData?.leadership) ? initialData.leadership : [],
+    projects: Array.isArray(initialData?.projects) ? initialData.projects : [],
     certifications: initialData?.certifications || { bullets: [] },
     skills: initialData?.skills || { technical: [], languages: [], interests: [] },
   })
@@ -122,8 +123,6 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
   // Debounce resume data for preview (800ms delay to avoid too many API calls)
   const debouncedResumeData = useDebounce(resumeData, 800)
 
-  // Note: SkillsSection now handles its own state management
-
   // Clear validation errors when user fixes the issues
   useEffect(() => {
     if (validationErrors.length > 0) {
@@ -139,10 +138,16 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
     const errors: string[] = []
     const { name, email, phone, location } = resumeData.contact
 
+    // A sample CV opens with placeholders ("Your Name"): they count as not filled in, so nobody
+    // downloads a resume that carries a made-up name or phone number.
     if (!name.trim()) errors.push('Full name is required')
+    else if (isPlaceholder.name(name)) errors.push('Replace the sample name with yours')
     if (!email.trim()) errors.push('Email address is required')
+    else if (isPlaceholder.email(email)) errors.push('Replace the sample email with yours')
     if (!phone.trim()) errors.push('Phone number is required')
+    else if (isPlaceholder.phone(phone)) errors.push('Replace the sample phone number with yours')
     if (!location.trim()) errors.push('City is required')
+    else if (isPlaceholder.location(location)) errors.push('Replace "Your city" with your city')
 
     return errors
   }
@@ -157,8 +162,12 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
 
     resumeData.education.forEach((edu, index) => {
       if (!edu.degree.trim()) errors.push(`Education ${index + 1}: Degree or course is required`)
+      else if (isPlaceholder.degree(edu.degree))
+        errors.push(`Education ${index + 1}: Replace "Your degree" with your degree or course`)
       if (!edu.university.trim())
         errors.push(`Education ${index + 1}: College or university is required`)
+      else if (isPlaceholder.college(edu.university))
+        errors.push(`Education ${index + 1}: Replace the sample college with yours`)
       if (!edu.graduationMonth.trim())
         errors.push(`Education ${index + 1}: Graduation month is required`)
       if (!edu.graduationYear.trim())
@@ -168,8 +177,9 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
     return errors
   }
 
-  // Experience and Positions stay optional: the only thing that stops you is a start date that
-  // falls after the end date (the Word file would print an impossible range).
+  // Experience and Positions stay optional: the only things that stop you are a start date that
+  // falls after the end date (the Word file would print an impossible range) and, in Experience,
+  // the sample's "Company name" left as it is.
   const validateDateOrder = (
     entries: Parameters<typeof startsAfterEnd>[0][] | undefined,
     label: string
@@ -178,7 +188,16 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
       startsAfterEnd(entry) ? [`${label} ${index + 1}: ${DATE_ORDER_MESSAGE}`] : []
     )
 
-  const validateExperienceSection = () => validateDateOrder(resumeData.experience, 'Experience')
+  const validateExperienceSection = () => [
+    ...(resumeData.experience ?? []).flatMap((exp, index) =>
+      isPlaceholder.company(exp.company)
+        ? [
+            `Experience ${index + 1}: Replace "Company name" with where you worked, or clear this job if it is not yours`,
+          ]
+        : []
+    ),
+    ...validateDateOrder(resumeData.experience, 'Experience'),
+  ]
   const validateLeadershipSection = () => validateDateOrder(resumeData.leadership, 'Position')
 
   const validateCurrentSection = (): string[] => {
@@ -210,6 +229,7 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
     }
   }
 
+  const LOCAL_DRAFT_ID = 'local_draft'
   const SAVED_MESSAGE = 'Saved. Finish also saves by itself.'
   const SAVE_FAILED_MESSAGE = 'Could not save. Check your connection and tap Save again.'
 
@@ -217,11 +237,11 @@ const ResumeBuilder = ({ initialData, initialTemplate }: ResumeBuilderProps) => 
   const saveResume = async (): Promise<string | null> => {
     setIsSaving(true)
     setSaveMessage(null)
+    // Keep a copy in this tab before the network call, so a failed save or a reload of the page
+    // does not lose what was typed.
+    cacheInTab(savedResumeId ?? LOCAL_DRAFT_ID)
 
     try {
-      // Save data from all sections that have unsaved changes
-      // Note: SkillsSection now saves data automatically on change
-
       let result
       if (savedResumeId) {
         // Update existing resume

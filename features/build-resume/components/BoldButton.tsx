@@ -13,49 +13,28 @@ const BoldButton = ({ onBold, disabled = false, inputRef }: BoldButtonProps) => 
   const buttonRef = useRef<HTMLButtonElement>(null)
 
   const handleBoldClick = () => {
-    // Try to find the input element
-    let inputElement: HTMLInputElement | HTMLTextAreaElement | null = null
-
-    if (inputRef && inputRef.current) {
-      inputElement = inputRef.current
-    } else {
-      // Fallback: find the nearest input element
-      const button = buttonRef.current
-      if (button) {
-        const container = button.closest('[data-bold-scope], .flex')
-        if (container) {
-          inputElement = container.querySelector('input, textarea') as
-            | HTMLInputElement
-            | HTMLTextAreaElement
-        }
-      }
-    }
-
-    if (!inputElement) {
-      console.log('No input element found')
-      return
-    }
+    // The field this button belongs to is the one inside the same [data-bold-scope] wrapper.
+    // Looked up at click time: a ref captured during render is still empty on the first render.
+    const scope = buttonRef.current?.closest('[data-bold-scope]')
+    const inputElement =
+      scope?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        'input[type="text"], textarea'
+      ) ??
+      inputRef?.current ??
+      null
+    if (!inputElement) return
 
     const startPos = inputElement.selectionStart || 0
     const endPos = inputElement.selectionEnd || 0
+    if (startPos === endPos) return
 
-    if (startPos === endPos) {
-      // No text selected
-      console.log('No text selected')
-      return
-    }
+    // Bold only the words: spaces at either end of the selection stay outside the marks.
+    const raw = inputElement.value.substring(startPos, endPos)
+    const selectedText = raw.trim()
+    if (selectedText.length === 0) return
+    const from = startPos + (raw.length - raw.trimStart().length)
 
-    const selectedText = inputElement.value.substring(startPos, endPos).trim()
-
-    if (selectedText.length === 0) {
-      console.log('No text selected')
-      return
-    }
-
-    console.log('Selected text:', selectedText, 'from', startPos, 'to', endPos)
-
-    // Call the parent's bold handler
-    onBold(selectedText, startPos, endPos)
+    onBold(selectedText, from, from + selectedText.length)
   }
 
   return (

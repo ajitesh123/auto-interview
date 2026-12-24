@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import TemplateSelectionPage from './components/TemplateSelectionPage'
 import { ResumeData } from '@/lib/resumeStore'
 import { scoreBuiltResume } from '@/data/atsFileCheck/builderScore'
+import { findSampleText } from '@/lib/cvPrefill'
 import Link from 'next/link'
 import { Spinner, cardCls, kickerCls, primaryBtn, secondaryBtn } from './components/ui'
 
@@ -64,43 +65,63 @@ const ResumeDownloadClient = () => {
   }
 
   const built = scoreBuiltResume(resumeData)
+  // Text left over from one of our sample CVs: placeholders or the "(fictional)" mark.
+  const sampleLeft = findSampleText(resumeData)
+  const hasSample = sampleLeft.length > 0
+  // "Ready to send" needs strong lines AND a resume of a sensible length.
+  const tier = !built ? 0 : built.score >= 85 && built.lengthOk ? 3 : built.score >= 60 ? 2 : 1
 
   return (
     <>
-      {built && (
+      {(built || hasSample) && (
         <div className="mx-auto max-w-3xl px-4 pt-8 sm:pt-12">
           <div className={cardCls}>
-            <div className="flex flex-wrap items-center gap-5">
-              <div
-                className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-h2 font-bold text-fg ${
-                  built.score >= 85
-                    ? 'bg-leaf-soft'
-                    : built.score >= 60
-                      ? 'bg-sun-soft'
-                      : 'bg-[#FDECEC]'
-                }`}
-                role="img"
-                aria-label={`Writing score ${built.score} out of 100`}
-              >
-                {built.score}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className={kickerCls}>Before you download</p>
-                <p className="mt-1 text-h3 font-bold text-fg">
-                  {built.score >= 85
-                    ? 'Your lines are strong. Ready to send.'
-                    : built.score >= 60
-                      ? 'Good. One or two fixes will lift it.'
-                      : 'Worth ten more minutes before you send it.'}
+            {hasSample && (
+              <div role="alert" className="mb-5 rounded-2xl bg-[#FDECEC] p-4">
+                <p className="text-h4 font-bold text-[#B42318]">
+                  This still has sample text. Replace it before you send it.
                 </p>
-                <p className="mt-1 text-small text-fg-2">
-                  Writing score out of 100, by the same rules as our ATS checker. {built.good} of{' '}
-                  {built.total} checks pass. The score is worked out in your browser by fixed rules,
-                  with no AI.
-                </p>
+                <ul className="mt-2 list-disc space-y-0.5 pl-5 text-small text-fg">
+                  {sampleLeft.slice(0, 8).map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                  {sampleLeft.length > 8 && <li>and {sampleLeft.length - 8} more places</li>}
+                </ul>
               </div>
-            </div>
-            {built.fixes.length > 0 && (
+            )}
+            {built && (
+              <div className="flex flex-wrap items-center gap-5">
+                <div
+                  className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-h2 font-bold text-fg ${
+                    tier === 3 ? 'bg-leaf-soft' : tier === 2 ? 'bg-sun-soft' : 'bg-[#FDECEC]'
+                  }`}
+                  role="img"
+                  aria-label={`Writing score ${built.score} out of 100`}
+                >
+                  {built.score}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className={kickerCls}>Before you download</p>
+                  <p className="mt-1 text-h3 font-bold text-fg">
+                    {hasSample
+                      ? 'The score below is for the sample lines, not yours yet.'
+                      : tier === 3
+                        ? 'Your lines are strong. Ready to send.'
+                        : tier === 2
+                          ? built.score >= 85
+                            ? 'Your lines are strong. Fix the length before you send it.'
+                            : 'Good. One or two fixes will lift it.'
+                          : 'Worth ten more minutes before you send it.'}
+                  </p>
+                  <p className="mt-1 text-small text-fg-2">
+                    Writing score out of 100, by the same rules as our ATS checker. {built.good} of{' '}
+                    {built.total} checks pass. The score is worked out in your browser by fixed
+                    rules, with no AI.
+                  </p>
+                </div>
+              </div>
+            )}
+            {built && built.fixes.length > 0 && (
               <ol className="mt-5 space-y-3">
                 {built.fixes.map((f, i) => (
                   <li key={f.label} className="flex gap-3 rounded-2xl bg-sun-soft p-4">

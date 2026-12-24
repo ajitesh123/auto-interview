@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { resumeStoreOperations } from '../../../../lib/resumeStore'
+import {
+  MAX_RESUME_BYTES,
+  pickResumeData,
+  resumeStoreOperations,
+  validateResumeData,
+  ResumeData,
+} from '../../../../lib/resumeStore'
 
 export async function GET(request: NextRequest) {
   try {
@@ -34,19 +40,12 @@ export async function GET(request: NextRequest) {
       data: resume,
     })
   } catch (error) {
-    console.error('Error retrieving resume:', error)
-    return NextResponse.json(
-      {
-        success: false,
-        message: 'Internal server error',
-        error: error instanceof Error ? error.message : 'Unknown error',
-      },
-      { status: 500 }
-    )
+    console.error('Error retrieving resume:', error instanceof Error ? error.name : 'unknown')
+    return NextResponse.json({ success: false, message: 'Internal server error' }, { status: 500 })
   }
 }
 
-// PUT endpoint to update an existing resume
+// PUT endpoint to update an existing resume. The whole resume is sent, checked like a new one.
 export async function PUT(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
@@ -62,10 +61,29 @@ export async function PUT(request: NextRequest) {
       )
     }
 
-    const body = await request.json()
+    const raw = await request.text()
+    if (Buffer.byteLength(raw, 'utf8') > MAX_RESUME_BYTES) {
+      return NextResponse.json(
+        { success: false, message: 'Resume is too large to save' },
+        { status: 413 }
+      )
+    }
+    let body: unknown
+    try {
+      body = JSON.parse(raw)
+    } catch {
+      return NextResponse.json({ success: false, message: 'Invalid resume data' }, { status: 400 })
+    }
+    const validation = validateResumeData(body)
+    if (!validation.isValid) {
+      return NextResponse.json(
+        { success: false, message: 'Invalid resume data', errors: validation.errors },
+        { status: 400 }
+      )
+    }
 
     // Update the resume data
-    const success = resumeStoreOperations.update(resumeId, body)
+    const success = resumeStoreOperations.update(resumeId, pickResumeData(body as ResumeData))
 
     if (!success) {
       return NextResponse.json(
@@ -89,60 +107,10 @@ export async function PUT(request: NextRequest) {
       },
     })
   } catch (error) {
-    console.error('Error updating resume:', error)
-    return NextResponse.json(
-      {
-        success: false,
-        message: 'Internal server error',
-        error: error instanceof Error ? error.message : 'Unknown error',
-      },
-      { status: 500 }
-    )
+    console.error('Error updating resume:', error instanceof Error ? error.name : 'unknown')
+    return NextResponse.json({ success: false, message: 'Internal server error' }, { status: 500 })
   }
 }
 
-// DELETE endpoint to remove a resume
-export async function DELETE(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url)
-    const resumeId = searchParams.get('id')
-
-    if (!resumeId) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: 'Resume ID is required',
-        },
-        { status: 400 }
-      )
-    }
-
-    // Delete the resume
-    const success = resumeStoreOperations.delete(resumeId)
-
-    if (!success) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: 'Resume not found',
-        },
-        { status: 404 }
-      )
-    }
-
-    return NextResponse.json({
-      success: true,
-      message: 'Resume deleted successfully',
-    })
-  } catch (error) {
-    console.error('Error deleting resume:', error)
-    return NextResponse.json(
-      {
-        success: false,
-        message: 'Internal server error',
-        error: error instanceof Error ? error.message : 'Unknown error',
-      },
-      { status: 500 }
-    )
-  }
-}
+// There is no DELETE: nothing on the site used it, and it let anyone holding an id remove a resume
+// (removed 25 Dec 2026).
