@@ -1,4 +1,14 @@
 import type { CaseGame } from './types'
+import { aipm } from './aipm'
+import { customerSuccessManager } from './customer-success-manager'
+import { dataScientist } from './data-scientist'
+import { financialAnalyst } from './financial-analyst'
+import { foundersOffice } from './founders-office'
+import { marketingManager } from './marketing-manager'
+import { productAnalyst } from './product-analyst'
+import { sales } from './sales'
+import { softwareEngineer } from './software-engineer'
+import { strategyAndOperations } from './strategy-and-operations'
 
 const pm: CaseGame[] = [
   {
@@ -880,6 +890,16 @@ export const CASE_GAMES: Record<string, CaseGame[]> = {
   'management-consultant': consulting,
   'business-analyst': ba,
   'data-analyst': da,
+  aipm,
+  'product-analyst': productAnalyst,
+  'financial-analyst': financialAnalyst,
+  sales,
+  'marketing-manager': marketingManager,
+  'data-scientist': dataScientist,
+  'software-engineer': softwareEngineer,
+  'customer-success-manager': customerSuccessManager,
+  'strategy-and-operations': strategyAndOperations,
+  'founders-office': foundersOffice,
 }
 
 export type { CaseGame } from './types'

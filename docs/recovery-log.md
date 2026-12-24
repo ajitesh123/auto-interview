@@ -156,3 +156,8 @@ Summary for Rahul:
   saves by itself; LinkedIn was required: now optional; errors appeared off-screen: now scrolled into view, and
   the last step sends the person to the first incomplete section. The owl covered the Next button: moved up.
   Placeholders changed from US examples to Indian ones. (Correction to the earlier line: the library has 35 links.)
+- 25 Dec, 03:10 (parallel work, all on existing pages): 20 more playable cases on ten more role guides (aipm,
+  product-analyst, financial-analyst, sales, marketing-manager, data-scientist, software-engineer,
+  customer-success-manager, strategy-and-operations, founders-office): 28 cases in all, 286 arithmetic checks pass.
+  ATS checker: 34 target roles (10 as chips, the rest in a list), "N of 13 file checks passed", "Copy my fixes".
+  /cover-letter rebuilt in Lesson Cards: builder first, new "Spot the weak line" game, all samples, sources and FAQ kept.
