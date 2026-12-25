@@ -10,6 +10,10 @@ import { ROLE_INTERVIEW_TIPS } from '@/data/roleInterviewTips'
 import { LESSONS } from '@/data/learnAi'
 import { PG_LESSONS } from '@/data/pgCourse'
 import { FREE_RESOURCE_SECTIONS, FREE_RESOURCE_COUNT, CHECKED_ON } from '@/data/freeResources'
+import { ROLE_KITS, KIT_PATHS } from '@/data/roleKits'
+import { CASE_GAMES } from '@/data/caseGames'
+import NextStepPicker, { type PickerRole } from '@/components/resources/NextStepPicker'
+import PrepChecklist from '@/components/resources/PrepChecklist'
 
 /* Every count on this page is computed from the site's own data files at build time. */
 const HUB_COUNT = ROLE_HUB_LIST.length
@@ -20,6 +24,24 @@ const QUESTION_COUNT = ROLE_HUB_LIST.reduce(
 const SALARY_COUNT = Object.keys(ROLE_SALARIES).length
 const CONCEPT_COUNT = Object.keys(ROLE_CONCEPTS).length
 const TIPS_COUNT = Object.keys(ROLE_INTERVIEW_TIPS).length
+const CASE_COUNT = Object.values(CASE_GAMES).reduce((n, g) => n + g.length, 0)
+const CASE_ROLE_COUNT = Object.keys(CASE_GAMES).length
+
+/* Role-specific links for the picker, built from the pages that exist for each role. */
+const PICKER_ROLES: PickerRole[] = ROLE_HUB_LIST.map((h) => ({
+  slug: h.slug,
+  name: h.roleName,
+  guide: `/${h.slug}`,
+  questions: {
+    href: `/${h.slug}#questions`,
+    count: h.questionGroups.reduce((n, g) => n + g.questions.length, 0),
+  },
+  resume: ROLE_KITS[h.slug] ? KIT_PATHS.resume(h.slug) : undefined,
+  salary: ROLE_SALARIES[h.slug] ? `/${h.slug}/salary` : undefined,
+  cases: CASE_GAMES[h.slug]
+    ? { href: `/${h.slug}#play-a-case`, count: CASE_GAMES[h.slug].length }
+    : undefined,
+})).sort((a, b) => a.name.localeCompare(b.name))
 const CHECKED_LABEL = new Date(CHECKED_ON + 'T00:00:00Z').toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -28,7 +50,7 @@ const CHECKED_LABEL = new Date(CHECKED_ON + 'T00:00:00Z').toLocaleDateString('en
 })
 
 const TITLE = 'Free Interview Prep Resources, Step by Step (2026)'
-const DESCRIPTION = `Free interview prep in five stages: ${HUB_COUNT} role guides with ${QUESTION_COUNT} questions, resume checkers, answer builders, a voice mock interview and salary tools.`
+const DESCRIPTION = `Tell us your role and where you are; get the free tools to use next, in order. Resume builder and checker, ${HUB_COUNT} role guides with ${QUESTION_COUNT} questions, ${CASE_COUNT} playable cases, a mock interview, salary tools and a printable checklist.`
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -61,6 +83,55 @@ type Stage = {
 
 const STAGES: Stage[] = [
   {
+    id: 'resume-and-applying',
+    title: 'Build your resume (CV) and apply',
+    done: 'Your resume matches the job post, and you have a way in that is not the apply button.',
+    items: [
+      {
+        href: '/free-resume-builder',
+        title: 'Free resume builder',
+        body: 'Type it once; each line is coached as you write and scored before you download a Word file.',
+        tag: 'Start here',
+      },
+      {
+        href: '/ats-resume-checker',
+        title: 'ATS resume checker',
+        body: 'A score out of 100 for your target role or a pasted job post, and the three fixes worth the most. Runs in your browser.',
+      },
+      {
+        href: '/cv-templates',
+        title: 'One-page CV templates',
+        body: 'Word templates and sample CVs by role, each one opens in the builder.',
+      },
+      {
+        href: '/resume-keyword-checker',
+        title: 'Resume keyword checker',
+        body: 'Paste a job post and your resume. See the skills it asks for that you never mention.',
+      },
+      {
+        href: '/linkedin-headline-checker',
+        title: 'LinkedIn headline checker',
+        body: 'Ten checks for the 220-character limit, your role up front, skills and buzzwords.',
+      },
+      {
+        href: '/referral-message',
+        title: 'Referral message builder',
+        body: 'A LinkedIn note, message, email and follow-up asking for a referral.',
+      },
+      {
+        href: '/cover-letter',
+        title: 'Cover letter builder',
+        body: 'Write it part by part in the right format for email, PDF or a Naukri box; 10 checks, Word download, 6 samples.',
+      },
+      {
+        href: '/find-jobs',
+        title: 'Find jobs',
+        body: 'Search several job boards from one box.',
+      },
+    ],
+    outside: ['resume'],
+  },
+  {
     id: 'learn-the-role',
     title: 'Learn the role',
     done: 'You can say what the job does day to day and what the interview will test.',
@@ -68,8 +139,8 @@ const STAGES: Stage[] = [
       {
         href: '/#roles',
         title: `${HUB_COUNT} role guides`,
-        body: `What the job involves, ${QUESTION_COUNT} interview questions with model answers, and pay with sources.`,
-        tag: 'Start here',
+        body: `What the job involves, ${QUESTION_COUNT} interview questions with model answers, pay with sources, and ${CASE_COUNT} cases you can play on ${CASE_ROLE_COUNT} of the guides.`,
+        tag: 'Know the job',
       },
       {
         href: '/data-analyst/concepts',
@@ -94,50 +165,6 @@ const STAGES: Stage[] = [
       },
     ],
     outside: ['ai-skills'],
-  },
-  {
-    id: 'resume-and-applying',
-    title: 'Fix your resume (CV) and apply',
-    done: 'Your resume matches the job post, and you have a way in that is not the apply button.',
-    items: [
-      {
-        href: '/resume-keyword-checker',
-        title: 'Resume keyword checker',
-        body: 'Paste a job post and your resume. See the skills it asks for that you never mention.',
-        tag: 'Most used',
-      },
-      {
-        href: '/cv-templates',
-        title: 'One-page CV templates',
-        body: 'Word templates in the plain one-page format recruiters and ATS read.',
-      },
-      {
-        href: '/ats-resume-checker',
-        title: 'ATS resume checker',
-        body: 'Drop a PDF or Word resume to see what a parser reads, with checks for columns, tables and headers.',
-      },
-      {
-        href: '/linkedin-headline-checker',
-        title: 'LinkedIn headline checker',
-        body: 'Ten checks for the 220-character limit, your role up front, skills and buzzwords.',
-      },
-      {
-        href: '/referral-message',
-        title: 'Referral message builder',
-        body: 'A LinkedIn note, message, email and follow-up asking for a referral.',
-      },
-      {
-        href: '/cover-letter',
-        title: 'Cover letter builder',
-        body: 'Write it part by part in the right format for email, PDF or a Naukri box; 10 checks, Word download, 6 samples.',
-      },
-      {
-        href: '/find-jobs',
-        title: 'Find jobs',
-        body: 'Search several job boards from one box.',
-      },
-    ],
-    outside: ['resume'],
   },
   {
     id: 'prepare-answers',
@@ -211,7 +238,7 @@ const STAGES: Stage[] = [
       {
         href: '/free-mock-interview',
         title: 'Free AI mock interview',
-        body: 'A voice interviewer asks role questions, follows up on what you say, and tells you what was thin. Runs on Tough Tongue AI.',
+        body: 'A voice interviewer asks role questions, follows up on what you say, and tells you what was thin. Runs on Tough Tongue AI (our product).',
         tag: 'Do this twice',
       },
     ],
@@ -254,15 +281,19 @@ const SECTION_BY_ID = Object.fromEntries(FREE_RESOURCE_SECTIONS.map((s) => [s.id
 const FAQS = [
   {
     q: 'Where should I start preparing for an interview?',
-    a: `Start with the role, not the questions: read the guide for your role (we have ${HUB_COUNT}), then check your resume against the job post, prepare a "tell me about yourself" answer and five STAR stories, and practise them out loud before the day.`,
+    a: `Start from where you are. With no resume yet, build one and score it first. Once you are applying, read the guide for your role (we have ${HUB_COUNT}), check your resume against the job post, prepare a "tell me about yourself" answer and five STAR stories, and practise them out loud before the day. The "What should I do next?" card at the top of this page lists the steps for your role and stage.`,
   },
   {
     q: 'Are these interview resources free?',
-    a: 'Yes. Every guide, template, checker and calculator on this page is free to use without signing up. The calculators and checkers run in your browser. The voice mock interview runs on Tough Tongue AI and is free to start.',
+    a: 'Yes. Every guide, template, checker and calculator on this page is free to use without signing up. The calculators and checkers run in your browser. The resume builder saves your resume on our server so you can come back to it; saved copies are kept for a day at most. The voice mock interview runs on Tough Tongue AI (our product) and is free to start.',
   },
   {
     q: 'Where are the MBA consulting casebooks?',
     a: 'We link to casebooks on the sites that publish them instead of re-hosting PDFs. The MBA and consulting page lists them with McKinsey and Bain’s own practice cases.',
+  },
+  {
+    q: 'Is there a printable interview prep checklist?',
+    a: 'Yes. The one-page checklist on this page covers the resume, applying, your answers, practice, the day before and the offer. Use "Print or save as PDF" to print it alone or save it as a PDF from your browser.',
   },
   {
     q: 'How do you check the outside links?',
@@ -328,68 +359,50 @@ export default function ResourcesHubPage() {
           <div className="lg:col-span-7 lg:pt-4">
             <p className={kicker}>
               Resources · {STAGES.reduce((n, s) => n + s.items.length, 0)} free tools and guides ·
-              Updated Nov 2026
+              Updated Dec 2026
             </p>
             <h1 className="mt-4 max-w-[18ch] text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
               Interview prep resources, in the order you need them.
             </h1>
             <p className="mt-5 max-w-[56ch] text-body-lg text-fg-2">
-              Five stages from job post to offer. Each stage says what &ldquo;done&rdquo; looks like
-              and gives you the free tool for it. Reading and the tools need no sign-up.
+              Tell the card your role and where you are. It lists the free tools to use next, in
+              order, with the time each takes. Everything below works without signing up.
             </p>
-            <div className="mt-7">
-              <a
-                href="#learn-the-role"
-                className="inline-flex min-h-11 items-center rounded-full bg-fg px-6 text-small font-semibold text-white transition-colors duration-fast hover:bg-fg/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-              >
-                Start at stage 1
-              </a>
-            </div>
-          </div>
-
-          <nav aria-label="Prep stages" className="lg:col-span-5">
-            <div className="rounded-3xl bg-surface p-3 shadow-lift ring-1 ring-border">
-              <div className="flex items-center justify-between px-4 pb-2 pt-3">
-                <h2 className="text-h4 font-bold text-fg">Where are you?</h2>
-                <span className="text-caption text-fg-2">{STAGES.length} stages</span>
-              </div>
-              <ol className="relative">
+            <nav aria-label="Prep stages" className="mt-7 hidden sm:block">
+              <p className="text-caption font-semibold text-fg-2">Or jump to a stage</p>
+              <ol className="mt-2 flex flex-wrap gap-2">
                 {STAGES.map((s, i) => (
-                  <li key={s.id} className="relative">
-                    {i < STAGES.length - 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-0 left-[31px] top-[38px] w-px bg-border-strong"
-                      />
-                    )}
+                  <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-4 py-2.5 transition-colors duration-fast hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-caption font-semibold text-fg ring-1 ring-border transition-colors duration-fast hover:bg-sun-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                     >
                       <span
-                        className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-caption font-bold transition-colors duration-fast ${
-                          s.id === 'practise-out-loud' ? 'bg-signal text-white' : 'bg-fg text-white'
+                        className={`flex h-6 w-6 items-center justify-center rounded-full text-white ${
+                          s.id === 'practise-out-loud' ? 'bg-signal' : 'bg-fg'
                         }`}
                       >
                         {i + 1}
                       </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-small font-semibold text-fg group-hover:underline">
-                          {s.title}
-                        </span>
-                        <span className="block text-caption text-fg-2">
-                          {s.items.length} {s.items.length === 1 ? 'tool' : 'tools and guides'}
-                        </span>
-                      </span>
-                      <span className="text-signal">
-                        <Arrow />
-                      </span>
+                      {s.title}
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="#checklist"
+                    className="inline-flex min-h-11 items-center rounded-full bg-sun-soft px-4 text-caption font-semibold text-sun-ink ring-1 ring-sun/50 transition-colors duration-fast hover:bg-sun focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                  >
+                    Printable checklist
+                  </a>
+                </li>
               </ol>
-            </div>
-          </nav>
+            </nav>
+          </div>
+
+          <div className="lg:col-span-5">
+            <NextStepPicker roles={PICKER_ROLES} />
+          </div>
         </div>
       </section>
 
@@ -519,6 +532,17 @@ export default function ResourcesHubPage() {
           </section>
         )
       })}
+
+      {/* ===== PRINTABLE CHECKLIST (our own material) ===== */}
+      <section
+        id="checklist"
+        aria-labelledby="checklist-title"
+        className="scroll-mt-24 border-t border-border py-12 md:py-16"
+      >
+        <div className={container}>
+          <PrepChecklist />
+        </div>
+      </section>
 
       {/* ===== MBA / CONSULTING ===== */}
       <section aria-labelledby="mba-title" className="border-t border-border py-12 md:py-16">
