@@ -240,3 +240,54 @@ Summary for Rahul:
     OPEN for Rahul: the "Mock Interview" and "Resume Building" tabs on course pages say "Coming Soon" and the notify
     button collects nothing: point them at /free-mock-interview and /free-resume-builder? Known gaps in the score:
     noun-first lines ("Working knowledge of...") still read as actions; non-English resumes are not judged.
+
+## 2026-12-25 (scheduled run, 10:41): plan step 6, /resources
+
+- Google check first: "free interview prep resources step by step" page 1 is freeCodeCamp, MyPerfectResume, Coursera,
+  Builtin, Money, The Interview Guys and college career pages. We are not on it, so the page was safe to change.
+- Order of work: steps 1, 2, 4 and 5 are done (log above); step 3 is a proposal waiting for Rahul. So this run took step 6.
+- Page: /resources (address, title, H1, FAQ questions and stage ids kept). Commit a45d316, Vercel success, read live.
+- What changed:
+  - New "What should I do next?" card in the first screen (components/resources/NextStepPicker.tsx): pick your role (19
+    role guides, or "any role") and where you are (no resume yet / applying / interview tomorrow, this week, in 2+ weeks /
+    offer). It lists the 3 to 5 free tools to use, in order, with minutes for each and a total. Choosing a role swaps in
+    that role's own pages where they exist (sample resume, questions, playable cases, salary). Built from the data files,
+    so new pages join by themselves. All eight plans are in the server HTML (the ones not chosen are hidden); no AI, no
+    sign-in, the role is remembered on the device only.
+  - Stages now follow the site's journey: "Build your resume (CV) and apply" comes first and starts with the free resume
+    builder, which was missing from this page entirely. The ATS checker card now describes the 0-100 score. The keyword
+    checker lost its unsupported "Most used" tag. The role guides card counts the playable cases (28 on 14 guides).
+  - New printable one-page "Interview prep checklist" (components/resources/PrepChecklist.tsx): 20 items of our own across
+    resume, applying, answers, practice, the day before and the offer. Tick on the page, or "Print or save as PDF", which
+    prints the card alone on one page (tested inside a tall page: 1 page, ticks carried over). This is plan step 6's
+    "free PDFs of our own material", made from the browser instead of a stored file.
+  - Tough Tongue AI is named as "our product" in the mock interview card and the FAQ. The FAQ now says plainly that the
+    resume builder saves the resume on our server for a day at most (it said only that tools run in the browser). New FAQ
+    on the printable checklist. Stage chip row replaces the old stage list (hidden on phones so the card comes sooner).
+    Kicker "Updated Nov 2026" now Dec 2026 (real content change).
+- Why: plan step 6 says one page routing to all of the above, with free material of our own. The page was a list of links
+  that left out the resume builder and asked the reader to work out where to start; now it tells each person their next
+  step for their own role, and gives a checklist they can keep.
+- Testing: the dev server still crashes on contentlayer in the cloud, so both components were bundled into a test page and
+  clicked through in Chromium: 8 role/stage combinations, links checked (e.g. /aipm/resume, /product-manager#play-a-case,
+  /fde/salary; roles without cases fall back to guesstimates), ticks and role survive a reload, no errors, no sideways
+  scroll at 375px. Fixed one wording bug found there ("a AI Product Manager"). Live page read after deploy: card, new
+  first stage, checklist, labels and FAQ are there. No styled screenshot of the live page: the shell cannot reach the site.
+- Not done: no IndexNow kick, no new pages, nothing removed, redirected, noindexed or merged.
+- Next run: plan step 7 (role guides, salary, Paul Graham, MBA, one page at a time).
+
+### Proposals for Rahul
+
+- /resources and /free-resources now do nearly the same job (both route to all free tools; /free-resources also has the
+  six-step "job-ready path" and the 35 checked outside links, /resources has the role-and-stage picker, the five stages and
+  the printable checklist). The menu points "Resources · Checked links" at /resources, but the checked links live on
+  /free-resources. Proposal: keep one (probably /resources, the address in the menu and footer), move the checked-link
+  library and the job-ready path into it, and permanently redirect the other, after a Google check and a look at both
+  pages' Search Console clicks (not pulled this run: no Search Console access from the cloud). Nothing changed yet.
+- Still open from 24 Dec: fold /resume-keyword-checker (and the /ats-score redirect) into /ats-resume-checker.
+
+Summary for Rahul:
+
+1. The resources page now starts with a "What should I do next?" card: pick your role and where you are, and it lists the free tools to use, in order, with the time each takes.
+2. The resume builder (which was missing) now leads the page, and there is a one-page interview prep checklist people can tick or save as a PDF.
+3. Same address and title, nothing deleted, deploy is live. One proposal for you: merge /resources and /free-resources, which now overlap.
