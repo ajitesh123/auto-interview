@@ -119,10 +119,6 @@ export default function ColdCallPracticePage() {
       t: 'B2B cold call script templates',
     },
     {
-      href: '/blog/hinglish-sales-roleplay-scripts-india-2026',
-      t: 'Hinglish sales roleplay: 15 Indian objections',
-    },
-    {
       href: '/blog/top-5-ai-tools-real-time-objection-handling-2026',
       t: 'AI tools for objection handling practice',
     },

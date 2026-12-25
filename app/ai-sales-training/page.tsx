@@ -331,11 +331,6 @@ const GUIDES = [
     note: 'Practise the objections that stall deals, with an answer checker',
   },
   {
-    href: '/blog/hinglish-sales-roleplay-scripts-india-2026',
-    title: 'Hinglish sales roleplay scripts (India)',
-    note: 'Code-switched scripts and the rules for regulated sectors',
-  },
-  {
     href: '/blog/best-sales-training-companies-india',
     title: 'Sales training companies in India',
     note: 'Who trains Indian sales teams, how and at what price',
@@ -647,13 +642,6 @@ export default function AISalesTrainingDirectoryPage() {
                 real estate call check
               </Link>{' '}
               gives a verdict per call type in five countries. Selling in India? See the{' '}
-              <Link
-                href="/blog/hinglish-sales-roleplay-scripts-india-2026"
-                className="text-signal-strong underline underline-offset-4"
-              >
-                Hinglish roleplay scripts
-              </Link>{' '}
-              and{' '}
               <Link
                 href="/blog/best-sales-training-companies-india"
                 className="text-signal-strong underline underline-offset-4"

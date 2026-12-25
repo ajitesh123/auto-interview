@@ -253,7 +253,6 @@ export const NOINDEX_ZERO_CLICK: string[] = [
   'guardrails-voice-ai-keeping-agent-on-script-2026',
   'handle-inbound-and-outbound-calls-same-number-voice-ai-2026',
   'healthcare-ai-voice-agents-patient-communication-case-study-2026',
-  'hinglish-sales-roleplay-scripts-india-2026',
   'hipaa-compliant-voice-ai-healthcare-medical-clinics-2026',
   'how-ai-calling-works-technical-guide-2026',
   'how-ai-voice-agents-book-appointments-calendar-sms-2026',

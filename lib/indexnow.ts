@@ -83,7 +83,6 @@ export async function submitAllPages(): Promise<boolean> {
     'https://auto-interview-ai.com/blog/best-ai-roleplay-platforms-2026',
     'https://auto-interview-ai.com/blog/best-mock-interview-platforms-2026',
     'https://auto-interview-ai.com/blog/best-ats-resume-checker-2025',
-    'https://auto-interview-ai.com/blog/how-to-find-jobs-complete-guide',
   ]
 
   return await submitToIndexNow(importantPages)

@@ -35,9 +35,12 @@ Until Rahul lifts this:
 - Pace (Rahul approved, Dec 24): ONE run a day, ONE page a run. Daily machine edits across many pages are
   themselves a scale signal.
 - Do not change anything on toughtongueai.com (Rahul, Dec 24).
-- Removal rule (Rahul): only posts that are off-topic, published 6+ months ago AND with zero
-  impressions in the last 6 months of Search Console. Never remove anything in a scheduled run:
-  the list goes to Rahul first.
+- Removal (Rahul, Dec 25): 106 posts with zero impressions in Search Console from 24 Jun to 23 Dec 2026 were
+  deleted (list in docs/recovery-log.md). 11 zero-impression posts published in December were kept: too new to
+  judge. Never remove anything in a scheduled run: any further removal list goes to Rahul first.
+- Images (Rahul, Dec 25: "very bad images"): AI-made cover pictures were removed from every post, along with
+  their files. Do not add generated covers, stock-style people or fake brand marks. A post may show a chart made
+  from its own sourced numbers (the <Figure> components), nothing else.
 - Do not touch pages that still get impressions or clicks except to improve them, one at a time.
 - Before proposing a merge or changing a page, search Google for its main query (Rahul, Dec 23). If the
   page is still on page 1, leave it alone and note that in the log.
