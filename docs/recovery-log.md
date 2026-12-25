@@ -294,7 +294,9 @@ Summary for Rahul:
 
 - 25 Dec, about 23:00 (Rahul, in chat: "delete the blogs with zero impressions", "these are very bad images"):
   - Search Console, Pages, 6 months (24 Jun to 23 Dec 2026), filter /blog/: 446 post URLs had at least one
-    impression. 117 posts had none. 106 of them were deleted; the 11 published in December were kept (too new).
+    impression. 117 posts had none. 106 of them were deleted; the 11 published in December were kept (too new). 102 of the 106
+    were already redirected to other pages since earlier merges (only their files were left); those redirects stay.
+    4 were live and now return 404.
     Links to them from other posts were turned into plain text; the Hinglish scripts link was removed from
     /cold-call-practice, /ai-sales-training and llms.txt. Deleted URLs now return 404.
   - Cover images removed from all 376 posts that had one (AI-made pictures, some with made-up brand marks and

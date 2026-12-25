@@ -32,6 +32,7 @@ Until Rahul lifts this:
   A post leaves the list only after it is rewritten to the standard here; never add or remove slugs in a
   scheduled run without saying so in the log. 73 posts stay indexed: improve those first, starting with
   the self-ranking lists that still earn clicks.
+- Rewrites (Rahul, Dec 25): the daily run rewrites the next post in docs/research/2026-12-25-blog-rewrite-queue.md.
 - Pace (Rahul approved, Dec 24): ONE run a day, ONE page a run. Daily machine edits across many pages are
   themselves a scale signal.
 - Do not change anything on toughtongueai.com (Rahul, Dec 24).
