@@ -361,3 +361,7 @@ Summary for Rahul:
 - Not changed: 7 older posts place their own CTABanner inside the text (4 sales-roleplay industry posts, 3 hackathon
   posts); they keep it until their own rewrite. No post text, date or lastmod changed; no IndexNow kick.
 - CLAUDE.md: new recovery rule so later runs keep one demo card per post.
+- Follow-up after reading two live posts: the site footer's "For teams and colleges · See Tough Tongue AI in a free
+  30-minute demo" card was a second demo button on every post. SiteFooter now takes hideDemo; blog posts pass it, every
+  other page keeps the card. Left as they are: Mitra's demo card (CLAUDE.md asks for it on posts), the "Tough Tongue AI"
+  link in the footer directory (removing nav items needs Rahul's OK) and the sticky "Free demo" button that is Mitra's.

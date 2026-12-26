@@ -367,7 +367,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
         </div>
       </div>
 
-      <SiteFooter />
+      <SiteFooter hideDemo />
 
       {/* Floating Navigation Buttons */}
       <FloatingNav />

@@ -107,13 +107,16 @@ export const COLUMNS: { title: string; links: FooterLink[] }[] = [
   },
 ]
 
-/** The one site footer (Signal Paper). Used by DomainLayout, blog posts and blog lists. */
-export default function SiteFooter() {
+/**
+ * The one site footer (Signal Paper). Used by DomainLayout, blog posts and blog lists.
+ * Blog posts pass hideDemo: a post has one demo card already, after the article (Rahul, 26 Dec 2026).
+ */
+export default function SiteFooter({ hideDemo = false }: { hideDemo?: boolean }) {
   return (
     <footer className="border-t border-border bg-bg py-16">
       <div className="mx-auto max-w-[1280px] px-6">
         {/* Lesson Cards footer band (Dec 2026): two coloured cards instead of a plain line */}
-        <div className="mb-12 grid gap-4 md:grid-cols-2">
+        <div className={`mb-12 grid gap-4 ${hideDemo ? '' : 'md:grid-cols-2'}`}>
           <a
             href="/free-mock-interview"
             className="group flex flex-col justify-between gap-6 rounded-3xl bg-sun p-6 shadow-lift transition-transform duration-base hover:-translate-y-1 md:p-8"
@@ -124,18 +127,22 @@ export default function SiteFooter() {
             </span>
             <span className="text-small font-semibold text-fg">Start a mock interview →</span>
           </a>
-          <a
-            href="https://cal.com/ajitesh/30min"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col justify-between gap-6 rounded-3xl bg-signal p-6 text-white shadow-lift transition-transform duration-base hover:-translate-y-1 md:p-8"
-          >
-            <span className="text-caption font-semibold text-white/80">For teams and colleges</span>
-            <span className="text-h2 font-bold leading-tight tracking-[-0.03em]">
-              See Tough Tongue AI in a free 30-minute demo.
-            </span>
-            <span className="text-small font-semibold">Book a demo →</span>
-          </a>
+          {!hideDemo && (
+            <a
+              href="https://cal.com/ajitesh/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col justify-between gap-6 rounded-3xl bg-signal p-6 text-white shadow-lift transition-transform duration-base hover:-translate-y-1 md:p-8"
+            >
+              <span className="text-caption font-semibold text-white/80">
+                For teams and colleges
+              </span>
+              <span className="text-h2 font-bold leading-tight tracking-[-0.03em]">
+                See Tough Tongue AI in a free 30-minute demo.
+              </span>
+              <span className="text-small font-semibold">Book a demo →</span>
+            </a>
+          )}
         </div>
         <div className="mb-10 max-w-md">
           <span className="mb-2 block text-body font-bold text-fg">Auto Interview AI</span>
