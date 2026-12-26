@@ -330,3 +330,20 @@ Summary for Rahul:
 - Checks: prettier, contentlayer build (compiles), tsc, eslint passed. Queue item ticked. No IndexNow kick (rule: no new
   page; a rewrite of an existing indexed page is left to the normal crawl).
 - Not done: nothing created, deleted, redirected, noindexed or merged. data/noindex.ts unchanged (the post was indexed).
+- Deploy: commit 3e09d02, Vercel success. Live page read after deploy: new title, the six-app table, all five worked
+  objections and the quiz render; "Best Overall", "1.2s" and "27% higher win rates" are gone.
+
+### Proposals for Rahul
+
+- The post body now names Tough Tongue AI once, but the shared post layout (layouts/PostLayout.tsx and the blocks around
+  it) adds about ten more mentions on every post: a hero "See Tough Tongue AI in action", a voice-agents promo, "Tough
+  Tongue AI for teams", two footer demo buttons, the free-tools list and the author line. Across 98 indexed posts this is
+  the "92% of posts mention our product" signal the plan names as a cause. Proposal: keep one demo button (as CLAUDE.md
+  says) and drop the other product blocks from posts. Site-wide change, so not done in a run.
+- Still open: merge /resources and /free-resources; fold /resume-keyword-checker into /ats-resume-checker.
+
+Summary for Rahul:
+
+1. Rewrote the top post in the queue (objection-handling apps, 23,721 impressions): no ranking, no us-first, no made-up speed numbers, two untraceable statistics removed.
+2. It now compares six real tools from their own pages, explains what Gong's 67,149-call study found top reps do after an objection, and gives five worked replies and a quiz to practise with.
+3. Same address, deploy is live, nothing deleted. One proposal for you: cut the ~10 Tough Tongue AI blocks the post template adds to every post down to one demo button.
