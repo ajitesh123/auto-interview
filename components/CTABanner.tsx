@@ -12,18 +12,20 @@ interface CTABannerProps {
 }
 
 /**
- * Product call to action inside voice-AI and sales blog posts (Signal Paper: light card,
- * hairline border, one Signal-blue button, a small voice meter that stops under reduced motion).
- * Describe Tough Tongue AI only by what it does: no performance, latency or ranking claims.
+ * The one product call to action on a blog post (PostLayout, after the article). Light card,
+ * hairline border, one Signal-blue button, a small voice meter that stops under reduced motion.
+ * Recovery mode (Rahul, 26 Dec 2026): one demo button per post, our product named once and
+ * labelled. Describe Tough Tongue AI only by what it does: no performance, latency or ranking claims.
+ * The second button shows only when a page passes secondaryLabel and secondaryHref.
  */
 export default function CTABanner({
-  heading = 'Hear a voice agent on a real call',
-  subtext = 'Tough Tongue AI runs AI voice agents for calls and meetings, and AI sales roleplays for training. Book a demo, or build your own agent without code.',
-  primaryLabel = 'Book a demo',
+  heading = 'Schedule a free demo of Tough Tongue AI',
+  subtext = 'A 30-minute walkthrough of AI roleplay practice and AI voice agents for calls and meetings, with time for your questions.',
+  primaryLabel = 'Schedule a free demo',
   primaryHref = 'https://cal.com/ajitesh/30min',
-  secondaryLabel = 'Build a voice agent',
-  secondaryHref = 'https://app.toughtongueai.com/',
-  badge = 'Tough Tongue AI',
+  secondaryLabel,
+  secondaryHref,
+  badge = 'Our product',
   className = '',
 }: CTABannerProps) {
   return (
@@ -66,12 +68,14 @@ export default function CTABanner({
               />
             </svg>
           </Link>
-          <Link
-            href={secondaryHref}
-            className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border transition-colors duration-fast hover:text-signal-strong hover:ring-border-strong"
-          >
-            {secondaryLabel}
-          </Link>
+          {secondaryLabel && secondaryHref && (
+            <Link
+              href={secondaryHref}
+              className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border transition-colors duration-fast hover:text-signal-strong hover:ring-border-strong"
+            >
+              {secondaryLabel}
+            </Link>
+          )}
         </div>
       </div>
     </div>

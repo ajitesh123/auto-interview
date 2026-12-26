@@ -45,6 +45,9 @@ Until Rahul lifts this:
 - Do not touch pages that still get impressions or clicks except to improve them, one at a time.
 - Before proposing a merge or changing a page, search Google for its main query (Rahul, Dec 23). If the
   page is still on page 1, leave it alone and note that in the log.
+- Post template (Rahul, 26 Dec): ONE demo card per post, after the article (components/CTABanner.tsx, badge "Our
+  product"). No top strip, no sidebar demo card, no "for teams" promo; the author line says who owns the site. Do not
+  add product blocks back to layouts/PostLayout.tsx or components/InteractiveToolsBanner.tsx.
 - No "our pick"/ranked-first self-promotion in lists. Tough Tongue AI may appear once, labelled
   "our product", outside the ranking.
 - Never bump lastmod without a real content change. No IndexNow kicks for cosmetic edits.

@@ -347,3 +347,17 @@ Summary for Rahul:
 1. Rewrote the top post in the queue (objection-handling apps, 23,721 impressions): no ranking, no us-first, no made-up speed numbers, two untraceable statistics removed.
 2. It now compares six real tools from their own pages, explains what Gong's 67,149-call study found top reps do after an objection, and gives five worked replies and a quiz to practise with.
 3. Same address, deploy is live, nothing deleted. One proposal for you: cut the ~10 Tough Tongue AI blocks the post template adds to every post down to one demo button.
+
+## 2026-12-26 (same session, Rahul in chat: "you can change it"): post template, one demo button
+
+- Approved proposal above. Changed layouts/PostLayout.tsx, components/CTABanner.tsx, components/InteractiveToolsBanner.tsx.
+- Removed from every post: the yellow "See Tough Tongue AI in action" strip above the article, the sidebar "Free demo"
+  card, the "Tough Tongue AI for teams" promo inside the free-tools block, and the two product lines in that block's
+  kicker and intro. The tag-based switch between two demo cards is gone.
+- Kept: one demo card after the article on every post (badge "Our product", "Schedule a free demo of Tough Tongue AI",
+  one button to cal.com/ajitesh/30min, no second "Build a voice agent" button); the free-tools list (6 free job tools);
+  the author line, which says the site belongs to Tough Tongue AI (ownership disclosure, kept for trust).
+- Product mentions from the template on a post: about 10 down to 2 (demo card, author line). Mitra's card is unchanged.
+- Not changed: 7 older posts place their own CTABanner inside the text (4 sales-roleplay industry posts, 3 hackathon
+  posts); they keep it until their own rewrite. No post text, date or lastmod changed; no IndexNow kick.
+- CLAUDE.md: new recovery rule so later runs keep one demo card per post.

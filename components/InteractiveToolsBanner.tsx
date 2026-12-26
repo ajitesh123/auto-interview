@@ -1,12 +1,14 @@
 import React from 'react'
 import Link from 'next/link'
 
-// Shown inside every blog post (PostLayout). Signal Paper: tokens only, light cards, one accent.
+// Shown inside every blog post (PostLayout). 26 Dec 2026 (Rahul): the "Tough Tongue AI for
+// teams" promo card was removed; the post's one demo card lives in PostLayout.
+// Signal Paper: tokens only, light cards, one accent.
 // Nov 19 2026: rebuilt from a raw-hex version with a dark card and unsourced labels ('Proven
 // Scripts', '100% free... calculation engines'); now lists the job tools people use most.
 const TOOLS = [
   {
-    kicker: 'Free to start · Tough Tongue AI',
+    kicker: 'Free to start · Voice',
     title: 'Free AI mock interview',
     desc: 'Answer role questions out loud to a voice interviewer that asks follow-ups.',
     href: '/free-mock-interview',
@@ -62,8 +64,7 @@ export default function InteractiveToolsBanner() {
         Free tools for your next interview
       </h2>
       <p className="mt-1 max-w-[56ch] text-small text-fg-2">
-        Each one does one job and works on this site, except the mock interview, which runs on Tough
-        Tongue AI.
+        Each one does one job, free, with no paywall.
       </p>
 
       <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -86,29 +87,6 @@ export default function InteractiveToolsBanner() {
             </Link>
           </li>
         ))}
-
-        <li className="sm:col-span-2">
-          <div className="flex h-full flex-col justify-between gap-4 rounded-xl border border-border bg-signal-tint p-5 sm:flex-row sm:items-end">
-            <div>
-              <span className="block font-mono text-kicker uppercase leading-snug tracking-[0.06em] text-signal-ink">
-                For sales and hiring teams · Our product
-              </span>
-              <h3 className="mt-2 text-h4 font-semibold text-fg">Tough Tongue AI for teams</h3>
-              <p className="mt-1 max-w-[52ch] text-small text-fg-2">
-                AI voice agents for calls and meetings, and sales roleplay your team can practise
-                on, with your own scenarios.
-              </p>
-            </div>
-            <a
-              href="https://cal.com/ajitesh/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-surface px-5 text-small font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors hover:bg-muted"
-            >
-              Book a 30-min demo &rarr;
-            </a>
-          </div>
-        </li>
       </ul>
     </section>
   )
