@@ -416,3 +416,13 @@ Summary for Rahul:
 1. Rewrote the second post in the queue (SIP providers for AI calling, 12,713 impressions): no ranking, no made-up speed or answer-rate numbers, and the fake code sample that called an API we don't have is gone.
 2. It now shows real prices from Twilio, Telnyx and Plivo's own pages, a worked cost example, and why a 30-second billing pulse can add 38% to an Indian bill, plus the India and US calling rules.
 3. Same address, deploy is live, nothing deleted. One suggestion for you: do the interview/PM posts in the queue before the remaining voice AI ones.
+
+- 27 Dec, about 23:55 (Rahul: "okay" to the plan "make the best pages things people do, PM guide first"):
+  - /product-manager: new "Take the PM exam" section after the playable cases. 10 questions from the PM concepts
+    quiz (already sourced), the reason shown after each answer, score with a pass mark of 7, the weak areas linked
+    to the right concept card, and a next step (cases, then the free mock interview). A "your prep" board above it
+    shows path steps, cases played, concepts ticked and the exam best, all saved in the browser, no login.
+    All questions and reasons are in the page HTML. Other role guides do not have it yet (EXAM_ROLES in
+    RoleHubPage.tsx); they follow once Rahul has seen this one.
+  - Fixed a site-wide bug found while testing: the scroll-in animation could hide a card again after a click,
+    because React rewrote its class. The animation marker is now removed once a card is in place.
