@@ -365,3 +365,54 @@ Summary for Rahul:
   30-minute demo" card was a second demo button on every post. SiteFooter now takes hideDemo; blog posts pass it, every
   other page keeps the card. Left as they are: Mitra's demo card (CLAUDE.md asks for it on posts), the "Tough Tongue AI"
   link in the footer directory (removing nav items needs Rahul's OK) and the sticky "Free demo" button that is Mitra's.
+
+## 2026-12-27 (scheduled run, 10:41): rewrite queue #2, sip-providers-for-ai-calling-complete-guide-2026
+
+- Which step: the daily rewrite (CLAUDE.md, Rahul 25 Dec). #1 was ticked on 26 Dec, so #2 (22 clicks, 12,713 impressions
+  in 6 months, indexed).
+- Google check first (US results, the search tool offers no India setting): "best SIP provider for AI calling" and "compare
+  providers for ai phone agents with sip and call recording". Page 1 is Telnyx, Dasha, Infobip, Retell, Murf, callin.io and
+  similar. We are on neither, so a full rewrite was safe.
+- Page: /blog/sip-providers-for-ai-calling-complete-guide-2026 (address and canonical kept; H2s "Which Voice API Providers
+  Support SIP Integration for AI Calling?" and "What Is SIP Trunking and Why Does Every Voice AI Agent Need It?" kept; all
+  six old FAQ questions kept, the three in the schema now seven).
+- Removed: the "Ranked & Tested" title and the 1-to-6 ranking with Vobiz "#1"; every latency figure (sub-35 ms, under
+  200 ms, the made-up latency equation values; sub-35/40 ms is a paused claim); "38% increase in call answer rates",
+  "18% FX savings", "98.5% call completion", "99.999% uptime", "5,000+ channels"; the ₹0.35–0.65 and other price ranges
+  with no source; a Python sample calling api.autointerviewai.com (no such API) with a fake key; the made-up $29,305
+  build-vs-buy sum; the closing "Deploy with Tough Tongue AI" block and its link; tags trimmed from 12 (incl. Tough Tongue
+  AI) to 3. Vonage and SignalWire dropped (nothing we could source on price).
+- Added, every price from the provider's own page opened 26–27 Dec and linked: a table of Plivo, Telnyx, Twilio, Vobiz
+  (alphabetical, not ranked) with US outbound/inbound rates, number rent, India status and "best for". Key facts found:
+  Twilio has no voice-enabled Indian numbers; Plivo India is ₹0.38/min with a 30-second pulse and ₹200/month a number;
+  Vobiz has no price page we could open, so the page says "ask for a quote" and cites Inc42 (6 Jun 2026) for what it is
+  and who uses it, with its "P95 under 80 ms" marked as the founders' claim. A five-step call Flow, a worked cost example
+  for 10,000 US calls ($261.50 / $150.00 / $97.00 + recording, computed by script), a worked India billing-pulse example
+  (65-second calls: ₹411.67 exact vs ₹570.00 billed, +38%; 15-second calls double), a QuickCheck on billing pulses, the
+  India 140/1600 rules (Tribune 10 Jul 2026, Bar & Bench 9 Mar 2026) and the FCC Feb 2024 AI-voice ruling (FCC, Cooley),
+  a five-step test plan, related links to three existing posts, a dated source list. Tough Tongue AI appears once, in the
+  kept FAQ, labelled "our product". Title now "SIP Providers for AI Calling (2026): US and India Prices Checked";
+  lastmod 27 Dec (real rewrite). About 2,100 words, down from 3,400.
+- Checks: prettier, contentlayer build (449 documents), tsc, eslint passed. The compiled post was rendered with the real
+  MDX components (server render): tables, Flow, quiz and worked numbers present; "Ranked", "35ms", "38% increase" and the
+  fake API gone. Queue item ticked. No IndexNow kick.
+- Deploy: commit be69295, Vercel success. Live page not read: autointerviewai.com is blocked from this cloud session's
+  network and the fetch tool needed an approval nobody was there to give.
+- Not done: nothing created, deleted, redirected, noindexed or merged. data/noindex.ts unchanged (the post was indexed).
+
+### Proposals for Rahul
+
+- The rewrite queue keeps landing on voice AI / telephony posts (#2 SIP, #9 avatars, #10 LiveKit vs Pipecat, #14 Plivo vs
+  Vobiz, #16 Deepgram, #19 Cartesia). The plan names mixed topics as a cause of the demotion and its open decision ("move
+  voice AI / AI calling posts to toughtongueai.com?") is still open. Until that is decided, a suggestion: let the daily run
+  take the interview and career items in the queue first (#8 AI PM guide, #13 Google PM questions, #18 PM prep
+  resources, #20 PM companies), which match the site's main job, and do the voice AI ones after. Nothing changed yet.
+- #14 plivo-vs-vobiz (23 clicks, 2,108 impressions) overlaps this post's India section; once both are rewritten, consider
+  merging it in (needs your OK and a Google check).
+- Still open: merge /resources and /free-resources; fold /resume-keyword-checker into /ats-resume-checker.
+
+Summary for Rahul:
+
+1. Rewrote the second post in the queue (SIP providers for AI calling, 12,713 impressions): no ranking, no made-up speed or answer-rate numbers, and the fake code sample that called an API we don't have is gone.
+2. It now shows real prices from Twilio, Telnyx and Plivo's own pages, a worked cost example, and why a 30-second billing pulse can add 38% to an Indian bill, plus the India and US calling rules.
+3. Same address, deploy is live, nothing deleted. One suggestion for you: do the interview/PM posts in the queue before the remaining voice AI ones.
