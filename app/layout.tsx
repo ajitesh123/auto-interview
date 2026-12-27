@@ -167,6 +167,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
       {/* Google Search Console Verification */}
       <meta name="google-site-verification" content="eTOb6OL-8x8-f47xo-azolhMsoPH_N0QoOgNPX-lCoM" />
+      <meta
+        name="business-profile-verification"
+        content="UJXRmCd3lVrRqQpEG3eMTQxglUJKvRGCADbdIXFHrGA"
+      />
 
       {/* Bing Webmaster Tools Verification */}
       <meta name="msvalidate.01" content="DCE0AC8E258C8B66E1E4F10414746DCF" />
