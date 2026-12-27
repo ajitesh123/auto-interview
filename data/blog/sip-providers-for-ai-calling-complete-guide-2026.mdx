@@ -1,500 +1,302 @@
 ---
-title: 'Best SIP Providers for AI Calling (2026) [Ranked & Tested]'
+title: 'SIP Providers for AI Calling (2026): US and India Prices Checked'
 date: '2026-03-30'
-lastmod: '2026-12-13'
+lastmod: '2026-12-27'
 tags:
-  [
-    'AI Calling',
-    'SIP Provider',
-    'SIP Trunking',
-    'Voice AI',
-    'Telephony',
-    'Vobiz',
-    'Plivo',
-    'Twilio',
-    'Telnyx',
-    'Tough Tongue AI',
-    'WebRTC',
-    'VoIP',
-  ]
+  - ai-calling
+  - sip-trunking
+  - voice-ai
 draft: false
-summary: 'Compare top SIP trunking providers for AI calling in 2026. Benchmark Vobiz, Telnyx, Twilio, and Plivo on call recording, latency (under 35ms), and pricing ($0.002/min).'
-authors: ['Ajitesh Abhishek']
-keywords: 'compare providers for ai phone agents with sip and call recording, best sip provider voice ai 2026, reliable sip trunk for voice ai, low latency sip trunk for voice ai, vobiz sip trunking, twilio vs telnyx vs vobiz, plivo sip trunking'
+summary: 'What a SIP trunk does for an AI phone agent, and the published prices of Twilio, Telnyx and Plivo (opened 27 Dec 2026), plus Vobiz for India. A worked cost example, why a 30-second billing pulse can add 38% to an Indian bill, the US and India calling rules, and a test plan before you sign.'
+authors: ['default']
+keywords: 'compare providers for ai phone agents with sip and call recording, best sip provider voice ai 2026, sip trunk for voice ai, sip trunk pricing india ai calling, vobiz sip trunking, twilio vs telnyx vs plivo sip trunking'
 canonicalUrl: 'https://www.autointerviewai.com/blog/sip-providers-for-ai-calling-complete-guide-2026'
 structuredData:
   '@context': 'https://schema.org'
-  '@graph':
-    - '@type': 'Article'
-      headline: 'Best SIP Providers for AI Calling in 2026: The Complete Guide to Telephony Infrastructure and SIP Trunking'
-      description: 'The definitive guide to SIP trunking providers for AI calling in 2026. Compare Vobiz, Twilio, Telnyx, Plivo, SignalWire, and Tough Tongue AI on latency, pricing, and compliance.'
-      author:
-        '@type': 'Person'
-        name: 'Ajitesh Abhishek'
-        url: 'https://www.autointerviewai.com/about'
-      publisher:
-        '@type': 'Organization'
-        name: 'Auto Interview AI'
-      datePublished: '2026-03-30'
-      dateModified: '2026-10-18'
-    - '@type': 'FAQPage'
-      mainEntity:
-        - '@type': 'Question'
-          name: 'Which SIP providers support call recording and AI transcription?'
-          acceptedAnswer:
-            '@type': 'Answer'
-            text: 'Telnyx, Twilio, Vobiz, and Plivo support bi-directional media streaming and dual-channel call recording. Telnyx and Vobiz offer the lowest media latency (under 35ms) for feeding real-time audio into AI transcription engines.'
-        - '@type': 'Question'
-          name: 'What is the most reliable low latency SIP trunk for voice AI?'
-          acceptedAnswer:
-            '@type': 'Answer'
-            text: 'For US and European traffic, Telnyx routes voice over its own private fiber backbone. For India and APAC, Vobiz provides direct telecom carrier interconnects in India. Measure round-trip latency from your own region before you choose.'
-        - '@type': 'Question'
-          name: 'How much does a SIP trunk cost for AI phone agents?'
-          acceptedAnswer:
-            '@type': 'Answer'
-            text: 'SIP trunking rates typically range from $0.002 to $0.008 per minute for domestic calling, plus DID phone number rental ($0.50 to $2.00 per month). All-in-one voice AI platforms such as Tough Tongue AI bundle AI models and telephony; ask each for a quote.'
+  '@type': 'FAQPage'
+  mainEntity:
+    - '@type': 'Question'
+      name: 'Which SIP providers support call recording and AI transcription?'
+      acceptedAnswer:
+        '@type': 'Answer'
+        text: 'Twilio Elastic SIP Trunking lists call recording at $0.0025 a minute and Telnyx at $0.002 a minute on their US pricing pages (opened 27 Dec 2026). Plivo and Vobiz also offer recording; check the price on your own quote. Transcription is usually done by your voice agent platform or a speech-to-text service, not by the SIP trunk.'
+    - '@type': 'Question'
+      name: 'What is the most reliable low latency SIP trunk for voice AI?'
+      acceptedAnswer:
+        '@type': 'Answer'
+        text: 'The one with a point of presence close to both your callers and your voice agent servers. No provider publishes a latency you can compare like for like, so place 20 test calls from your own region and measure the time from the end of the caller speaking to the first word of the reply.'
+    - '@type': 'Question'
+      name: 'How much does a SIP trunk cost for AI phone agents?'
+      acceptedAnswer:
+        '@type': 'Answer'
+        text: 'In the US, outbound local calls are listed at $0.0100 a minute (Twilio, 48 states), from $0.005 (Telnyx) and from $0.0046 (Plivo), with local numbers at $0.50 to $1.15 a month (pages opened 27 Dec 2026). In India, Plivo lists Rs 0.38 a minute with a 30-second billing pulse and Rs 200 a month per number. The speech and AI models usually cost more than the trunk.'
+    - '@type': 'Question'
+      name: 'What is the best SIP provider for AI calling in India?'
+      acceptedAnswer:
+        '@type': 'Answer'
+        text: 'Pick one that gives you Indian numbers in the series TRAI requires for your calls (140 for promotional calls, 1600 for service and transaction calls by regulated banks, insurers and government). Twilio says it has no voice-enabled Indian numbers. Plivo lists Indian numbers at Rs 200 a month. Vobiz is a Bengaluru telephony company built for voice agents (it powers Sarvam AI and Bolna, per Inc42); ask it for a quote.'
+    - '@type': 'Question'
+      name: 'What audio codec is best for AI phone calls?'
+      acceptedAnswer:
+        '@type': 'Answer'
+        text: 'Calls that reach a normal phone line arrive as G.711 at 8 kHz, so your agent must handle that. Opus at 16 kHz or higher only helps for calls that stay on the internet, such as web or app calls.'
+    - '@type': 'Question'
+      name: 'How do I prevent my AI phone calls from being labeled Spam Likely?'
+      acceptedAnswer:
+        '@type': 'Answer'
+        text: 'In the US, ask the provider for A-level STIR/SHAKEN attestation on your numbers, register your caller name, and call only people who agreed to be called. In India, use the 140 or 1600 series your calls require; TRAI does not allow normal 10-digit numbers for telemarketing.'
+    - '@type': 'Question'
+      name: 'Do I need to buy a separate SIP trunk if I use Tough Tongue AI?'
+      acceptedAnswer:
+        '@type': 'Answer'
+        text: 'Ask in the demo. Voice agent platforms either supply the phone number and telephony for you or connect to a SIP trunk you already have; which one suits you depends on your country and number series.'
 ---
 
 <KeyFacts title="Direct answer">
 
-**Top SIP Trunk Providers in India for Voice AI Agents: 2026 Guide**
-
-The top SIP trunk provider in India for real-time AI calling in 2026 is **Vobiz**, delivering **sub-35ms Mumbai latency**, zero minimum monthly commitments, and **₹0.65/minute flat pricing**. For multi-thousand-seat legacy telecom, **Tata Communications** and **Airtel Enterprise** provide carrier Tier-1 PRI/SIP trunks with annual commitments.
-
-- **Best for AI Voice Bots:** Vobiz (Direct WebRTC/SIP handshakes, zero platform fees)
-- **Best for Telco Scale:** Tata Communications (Enterprise SLAs, high-capacity MPLS interconnect)
-- **Best for Multi-State Mobile:** Airtel Business (Extensive pan-India mobile routing)
+- **A SIP trunk is the phone line for your AI agent.** It carries calls between the phone network and the server where your agent runs. The trunk is usually the smallest part of the bill; speech and AI models cost more.
+- **US prices, from each provider's own page (opened 27 Dec 2026):** outbound local calls at **$0.0100/min on Twilio** (48 states), **from $0.005 on Telnyx**, **from $0.0046 on Plivo**. Local numbers **$1.15, $1.00 and $0.50 a month**. Recording **$0.0025/min (Twilio)** and **$0.002/min (Telnyx)**.
+- **India:** Twilio says it has **no voice-enabled Indian numbers**. Plivo lists **₹0.38/min with a 30-second pulse** and **₹200 a month** per number. Vobiz (Bengaluru) is built for voice agents; ask for a quote.
+- **Rules decide more than price.** India requires 140-series numbers for promotional calls. The US treats AI voices as "artificial" under the TCPA, so you need the callee's prior consent.
 
 </KeyFacts>
 
-> **Executive Summary & Telephony Quick Answer**
->
-> - **What Is a SIP Provider for Voice AI?** A SIP (Session Initiation Protocol) provider delivers the carrier-grade virtual phone lines (SIP trunks) that connect cloud-hosted Voice AI engines to the global Public Switched Telephone Network (PSTN).
-> - **Top SIP Providers Ranked for 2026:**
->   1. **Vobiz:** The #1 SIP provider for India and APAC calling, featuring direct 7972/92-series carrier routes, native TRAI DLT compliance, and sub-**35ms** regional latency in `asia-south1`.
->   2. **Telnyx:** Best for low-latency US and European routing via its private global IP backbone ($0.002 to $0.007/min).
->   3. **Twilio:** Largest developer ecosystem and global phone number coverage across 100+ countries ($0.004 to $0.015/min).
->   4. **Plivo:** Cost-effective developer-friendly SIP trunking with transparent per-minute rates ($0.0025 to $0.008/min).
->   5. **SignalWire:** Best for low-level FreeSWITCH customization and advanced media forking.
->   6. **Vonage (Ericsson):** Enterprise-grade carrier SLAs for heavily regulated BFSI and healthcare institutions.
-> - **The Unified Alternative:** Voice agent platforms like Tough Tongue AI handle the phone call for you: you write the scenario, choose the voice and language, and get a scored report after each session.
+_Rewritten 27 Dec 2026. The earlier version ranked providers, quoted latencies (under 35 ms), answer-rate gains and savings we could not trace to a source, and showed sample code for an API that does not exist. All of that is gone. Every price below comes from the provider's own pricing page, opened on 27 Dec 2026 and linked. Providers are listed alphabetically, not ranked._
 
----
+<LessonCards
+  label="This page in 60 seconds"
+  cards={[
+    {
+      tag: 'What it is',
+      title: 'The phone line for your agent',
+      body: 'A SIP trunk connects the phone network to your voice agent over the internet. Without one, the agent cannot dial out or answer a number.',
+      tone: 'blue',
+    },
+    {
+      tag: 'What to compare',
+      title: 'Numbers, rules, then price',
+      body: 'First: can you get numbers in the series your country requires? Then: per-minute rate, billing increment, number rent and recording.',
+      tone: 'sun',
+    },
+    {
+      tag: 'The hidden cost',
+      title: 'The billing pulse',
+      body: 'A 30-second pulse bills a 65-second call as 90 seconds. On many short calls that adds about 38% to the bill.',
+      tone: 'leaf',
+    },
+  ]}
+/>
 
 ## Which Voice API Providers Support SIP Integration for AI Calling?
 
-Voice API providers that support native SIP integration allow AI developers to route real-time audio streams between large language models and global telephone networks without carrier middleboxes. In our 2026 benchmark testing, the top voice API providers supporting bi-directional SIP trunking, call recording, and real-time transcription are:
-
-1. **Vobiz:** Leading CPaaS provider for India and APAC with sub-35ms media paths and direct telecom carrier interconnects.
-2. **Telnyx:** Best global private IP backbone with programmable WebRTC-to-SIP media bridges and raw audio stream websockets.
-3. **Twilio Voice:** Most mature programmable voice API supporting Elastic SIP Trunking and Media Streams across 100+ countries.
-4. **Plivo:** Developer-friendly SIP trunking with sub-cent per-minute pricing and native STIR/SHAKEN call attestation.
-5. **Tough Tongue AI:** An all-in-one conversational AI platform that includes managed telephony and pre-configured SIP trunking for its AI voice agents.
-
----
-
-## 1. What Is SIP Trunking and Why Does Every Voice AI Agent Need It?
-
-In conversational AI, the language model (LLM) and neural text-to-speech (TTS) engines generate digital audio buffers in the cloud. However, regular mobile phones and landlines operate over cellular towers and physical copper lines (the PSTN).
-
-**Session Initiation Protocol (SIP)** is the international standard signaling protocol that bridges internet-based audio streams with real telephone lines.
-
-```text
-The Complete SIP Telephony to Voice AI Audio Routing Pipeline:
-
-Caller Mobile Phone (PSTN Cellular Network)
-                    │
-                    ▼ (E.164 Dialed Digits e.g. +91 98765 43210)
-┌────────────────────────────────────────────────────────────────────────┐
-│ 1. Telephony Carrier Ingestion (Vobiz / Plivo / Twilio / Telnyx)       │
-│    - Authenticates SIP INVITE packet and allocates bi-directional RTP  │
-└────────────────────────────────────────────────────────────────────────┘
-                    │
-                    ▼ (SIP Signaling + G.711 / Opus Audio Stream)
-┌────────────────────────────────────────────────────────────────────────┐
-│ 2. Session Border Controller (SBC) & WebRTC Media Gateway              │
-│    - Converts UDP Real-Time Transport Protocol (RTP) to WebSockets     │
-│    - Jitter Buffer eliminates packet loss and network jitter pops      │
-└────────────────────────────────────────────────────────────────────────┘
-                    │
-                    ▼ (Live 16kHz PCM Audio Stream)
-┌────────────────────────────────────────────────────────────────────────┐
-│ 3. Voice Agent Engine (STT + LLM + TTS, or voice-to-voice)             │
-│    - Voice activity detection spots when the caller starts speaking    │
-│    - The model generates a contextual spoken reply                     │
-└────────────────────────────────────────────────────────────────────────┘
-                    │
-                    ▼ (Synthesized Audio Egress)
-[Carrier SIP Trunk Delivers Crystal-Clear Audio to Caller in under 200ms]
-```
+All the large programmable voice providers sell SIP trunking and let you stream call audio to your own server, which is what a voice agent needs. The ones below publish prices or are widely used for Indian voice agents. Prices are the provider's own, opened 27 Dec 2026.
+
+<CompareTable
+  corner="Provider"
+  label="SIP trunking for AI calling: published prices"
+  caption="From each provider's own pricing page, opened 27 Dec 2026 (links in the rows). 'From' means the provider gives a starting rate; your route may cost more. Twilio's page says its prices are current as of October 2026."
+  columns={[
+    { name: 'US outbound, local' },
+    { name: 'US number / month' },
+    { name: 'India' },
+    { name: 'Best for' },
+  ]}
+  rows={[
+    {
+      label: 'Plivo',
+      sub: 'SIP trunking',
+      cells: [
+        {
+          v: 'From $0.0046/min; inbound $0.0028/min',
+          href: 'https://www.plivo.com/sip-trunking/pricing/',
+        },
+        '$0.50 (toll-free $1.00)',
+        {
+          v: '₹0.38/min out and in, 30-second pulse, ₹200/month per number',
+          href: 'https://www.plivo.com/sip-trunking/pricing/in/',
+        },
+        'Lowest listed US number rent; one provider for US and India',
+      ],
+    },
+    {
+      label: 'Telnyx',
+      sub: 'Elastic SIP',
+      cells: [
+        {
+          v: 'From $0.005/min; inbound from $0.0032/min',
+          href: 'https://telnyx.com/pricing/elastic-sip/us',
+        },
+        '$1.00 (local or toll-free)',
+        {
+          v: 'No India rate in the page text; ask sales',
+          href: 'https://telnyx.com/pricing/elastic-sip/in',
+        },
+        'Teams that want per-channel billing ($8 to $12 a channel a month) instead of per minute',
+      ],
+    },
+    {
+      label: 'Twilio',
+      sub: 'Elastic SIP Trunking',
+      cells: [
+        {
+          v: '$0.0100/min (48 states); inbound $0.0045/min',
+          href: 'https://www.twilio.com/en-us/sip-trunking/pricing/us',
+        },
+        '$1.15 (toll-free $2.15)',
+        {
+          v: 'Calls to India from $0.0456/min (mobile); no voice-enabled Indian numbers',
+          href: 'https://www.twilio.com/en-us/sip-trunking/pricing/in',
+        },
+        'Numbers in many countries; unlimited concurrent calls included',
+      ],
+    },
+    {
+      label: 'Vobiz',
+      sub: 'Telephony for voice agents',
+      cells: [
+        'Not checked: no public price page we could open',
+        'Ask for a quote',
+        {
+          v: 'Bengaluru company founded 2025; powers Sarvam AI, Bolna and Razorpay (Inc42, Jun 2026)',
+          href: 'https://inc42.com/startups/how-vobiz-ai-is-building-the-backbone-of-indias-voice-ai-boom/',
+        },
+        'Indian voice agent teams that want a local telephony partner',
+      ],
+    },
+  ]}
+/>
+
+Two things the table cannot show. First, "from" prices are the cheapest route; Twilio's flat $0.0100 is for the 48 states, so the three US figures are not a like-for-like race. Second, no provider publishes a latency you can compare. Vobiz's founders told Inc42 its P95 telephony latency is "under 80 milliseconds"; that is their claim, not a measurement we made. Measure on your own test calls (plan below).
+
+## What Is SIP Trunking and Why Does Every Voice AI Agent Need It?
+
+A voice agent runs on a server: speech-to-text hears the caller, a language model decides what to say, text-to-speech says it. Phones live on the public phone network. **SIP (Session Initiation Protocol)** sets up and ends the call between the two; the audio itself travels as small packets (RTP). A **SIP trunk** is a bundle of these virtual lines, sold per minute or per channel, with phone numbers attached.
+
+<Flow
+  label="What happens on one AI phone call"
+  steps={[
+    {
+      title: 'Caller dials your number',
+      body: 'The phone network hands the call to your SIP provider, which owns the number.',
+    },
+    {
+      title: 'The provider sets up the call',
+      body: 'A SIP INVITE agrees the audio format (on phone calls, G.711 at 8 kHz) and where the audio goes.',
+    },
+    {
+      title: 'Audio reaches your agent',
+      body: 'The provider streams the audio to your server, usually over a WebSocket or straight into a platform such as LiveKit or Pipecat.',
+    },
+    {
+      title: 'The agent replies',
+      body: 'Speech-to-text, the model and text-to-speech produce a reply, which goes back the same way to the caller.',
+    },
+    {
+      title: 'Hang-up',
+      body: 'A SIP BYE ends the call. The provider bills the minutes (in its billing increment) and, if switched on, keeps the recording.',
+    },
+  ]}
+/>
 
-A **SIP Trunk** acts as a virtual bundle of phone lines over an internet connection. Without an active SIP trunk, your AI voice agent is merely a text chatbot with no ability to place outbound calls or answer incoming phone dials.
-
----
-
-## 2. The SIP Protocol State Machine: From Dial to Hangup
-
-To understand how a phone call connects to an AI voice agent, examine the exact Session Initiation Protocol (RFC 3261) handshake sequence:
+Because phone audio is 8 kHz, an agent that sounds clear in a browser demo can sound muffled on a real call. Test on a real phone line before judging a voice.
 
-```text
-Detailed SIP Signaling & Real-Time Transport Handshake:
+## Worked example: what 10,000 calls cost on the trunk
 
-Caller Phone / Carrier               Session Border Controller (SBC)        Voice AI Engine
-        │                                         │                                │
-        │─── 1. SIP INVITE (SDP: G.711/Opus) ────►│                                │
-        │◄── 2. SIP 100 Trying ──────────────────│                                │
-        │                                         │─── 3. WS Session Create Handshake ─►│
-        │                                         │◄── 4. WS Session Ready ────────────│
-        │◄── 5. SIP 180 Ringing ─────────────────│                                │
-        │◄── 6. SIP 200 OK (SDP: Media Port) ────│                                │
-        │─── 7. SIP ACK ─────────────────────────►│                                │
-        │                                         │                                │
-        │══════ Bi-Directional RTP Audio Media (20ms Chunks / 160 Bytes) ══════════│
-        │                                         │                                │
-        │─── 8. Caller Speaks: "What is pricing?"►│─── 9. Raw PCM Audio Frame ────►│
-        │                                         │◄── 10. AI Speech Audio Frame ──│
-        │◄── 11. AI Voice: "Pricing is flat..."──│                                │
-        │                                         │                                │
-        │─── 12. SIP BYE (Caller Hangs Up) ──────►│─── 13. WS Session Terminate ──►│
-        │◄── 14. SIP 200 OK ─────────────────────│                                │
-```
-
-### Key Elements of the Telephony Handshake:
-
-1. **Session Description Protocol (SDP):** Negotiates supported audio codecs (such as G.711 $\mu$-law, G.711 A-law, or Opus) and IP port allocations.
-2. **RTP Audio Packets:** Audio travels in **20ms slices** (160 bytes per packet for 8kHz G.711 audio), ensuring minimal buffer latency.
-3. **Session Border Controller (SBC):** Provides Network Address Translation (NAT) traversal, DDoS protection, and TLS/SRTP media encryption.
-
----
+A US team places 10,000 outbound calls a month to local numbers, averaging 2 minutes (20,000 minutes), from 10 local numbers, with recording on. Using the listed prices above:
 
-## 3. Mathematical Modeling of Telephony Latency and Audio Quality
+| Line item             | Twilio      | Telnyx (from) | Plivo (from)           |
+| --------------------- | ----------- | ------------- | ---------------------- |
+| 20,000 outbound min   | $200.00     | $100.00       | $92.00                 |
+| 10 local numbers      | $11.50      | $10.00        | $5.00                  |
+| Recording, 20,000 min | $50.00      | $40.00        | not on page: ask       |
+| **Trunk total**       | **$261.50** | **$150.00**   | **$97.00 + recording** |
 
-In voice engineering, conversational quality is determined by the cumulative round-trip latency and the ITU-T E-Model audio score.
+At this size the trunk costs a few hundred dollars at most. The speech and model layers on the same 20,000 minutes usually cost several times more, so a cheaper trunk saves less than a better-tuned agent that ends calls sooner. Choose on numbers, rules and call quality first.
 
-### 1. The Cumulative Telephony Latency Equation
+### The billing pulse, worked for India
 
-The total turnaround latency ($\tau_{\text{total}}$) from caller speech completion to AI response is modeled as:
+Plivo's India page lists a **30-second billing pulse**: every call is rounded up to the next 30 seconds.
 
-$$
-\tau_{\text{total}} = \tau_{\text{carrier\_ingress}} + \tau_{\text{SBC\_packetize}} + \tau_{\text{VAD}} + \tau_{\text{neural\_V2V}} + \tau_{\text{carrier\_egress}} + 2 \cdot \tau_{\text{jitter\_buffer}}
-$$
+- 1,000 calls of **65 seconds**: exact time is 1,083 minutes, or **₹411.67** at ₹0.38. Billed as 90 seconds each, it is **₹570.00**, about **38% more**.
+- 1,000 calls of **15 seconds** (no answer, wrong person): exact ₹95, billed **₹190**, double.
 
-Where:
+An AI agent that dials many short calls is hit hardest. Ask every provider for its billing increment (per second, 6 seconds, 30 seconds or per minute) and put it into your sums.
 
-- $\tau_{\text{carrier\_ingress}}$ is the mobile network transit time (**20ms to 45ms**).
-- $\tau_{\text{SBC\_packetize}}$ is the gateway media framing delay (**10ms to 20ms**).
-- $\tau_{\text{VAD}}$ is the Voice Activity Detection end-of-turn classification (**15ms to 30ms**).
-- $\tau_{\text{neural\_V2V}}$ is the Voice-to-Voice inference time (**80ms to 180ms**).
-- $\tau_{\text{jitter\_buffer}}$ is the adaptive jitter buffer depth (**20ms to 40ms**).
+<QuickCheck
+  q="Your agent makes 2,000 calls a day in India; most last 20 to 40 seconds. Two quotes have the same per-minute rate. One bills per second, one in 30-second pulses. What happens to the 30-second quote?"
+  options={[
+    'Nothing: the per-minute rate is the same',
+    'It costs more, because each 20-second call is billed as 30 and each 40-second call as 60',
+    'It costs less, because pulses are rounded down',
+    'It only matters for calls over a minute',
+  ]}
+  answer={1}
+  why="A pulse rounds every call up to the next block. A 20-second call is billed as 30 seconds (50% more) and a 40-second call as 60 (50% more). Short calls make the increment matter more than the rate."
+/>
 
-By utilizing optimized regional SIP endpoints (such as Vobiz in Mumbai or Telnyx in Virginia), transit delay stays under **35ms**, ensuring total conversational turnaround remains below the biological human threshold of **&lt;200ms**.
+## The calling rules that decide your provider
 
-### 2. The ITU-T E-Model: Calculating Mean Opinion Score (MOS)
+**India.** TRAI's rules (TCCCPR) say promotional calls from any sector must come from **140-series** numbers, and service and transaction calls by banks, insurers and others regulated by RBI, SEBI, IRDAI and PFRDA, and by government, use the **1600 series**. People can block promotional calls by sector through the DND registry ([Tribune, 10 Jul 2026](https://www.tribuneindia.com/news/business/telecom-regulatory-authority-of-india-clarifies-framework-for-1600-and-140-number-series/)). A 2025 amendment stops senders from using normal 10-digit numbers for telemarketing, and repeat violators can have all their telecom resources cut and be blacklisted for up to two years ([Bar & Bench, law-firm commentary, 9 Mar 2026](https://www.barandbench.com/view-point/trais-crackdown-on-spam-calls-and-ai-driven-telemarketing)). So for Indian outbound calling, the first question to any provider is: **can you give me numbers in the series my calls need, and who registers them?**
 
-Voice quality over telecom lines is mathematically defined by the transmission rating factor $R$:
+**United States.** In February 2024 the FCC ruled that AI-generated voices are "artificial" under the Telephone Consumer Protection Act ([FCC](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal)). Calls that use them need the prior express consent of the person called unless an exemption applies ([Cooley, 15 Feb 2024](https://www.cooley.com/news/insight/2024/2024-02-15-fcc-ai-generated-robocalls-illegal-under-the-tcpa)). Ask the provider about STIR/SHAKEN attestation for your numbers and caller-name registration, which affect whether calls show as spam.
 
-$$
-R = R_0 - I_s - I_d - I_e + A
-$$
+These are summaries, not legal advice. Read the regulator's text or ask a lawyer before a campaign.
 
-Where:
+## How to test a SIP provider before you sign
 
-- $R_0$ is the basic signal-to-noise ratio (standard value: 93.2).
-- $I_s$ is simultaneous speech impairment.
-- $I_d$ is the delay impairment factor, increasing sharply when one-way latency exceeds **150ms**.
-- $I_e$ is equipment impairment caused by low-bitrate codec compression and packet loss.
-- $A$ is the expectation advantage factor.
+1. **Numbers first.** Order one number of the type you will use (in India, the series your calls need). If the provider cannot supply it, stop there.
+2. **Twenty test calls** from your agent to real mobiles in your target region. Time from the caller finishing a sentence to the agent's first word; compare providers on the same agent and model.
+3. **Listen to the recordings** on a phone speaker, not headphones. Check for clipped first words and echo.
+4. **Read the first invoice line by line:** billing increment, number rent, recording, recording storage, and any per-channel or concurrency fee.
+5. **Check limits:** how many calls at once, and what happens when you go over.
 
-The resulting Mean Opinion Score (MOS) is mapped from $R$:
+## Frequently Asked Questions
 
-$$
-\text{MOS} = 1 + 0.035 R + R(R - 60)(100 - R) \cdot 7 \cdot 10^{-6}
-$$
+### Which SIP providers support call recording and AI transcription?
 
-Measure the $R$-factor on your own test calls: the higher it is, the closer the call sounds to clean carrier audio.
+Twilio lists call recording at $0.0025 a minute (plus $0.0005 a minute a month for storage) and Telnyx at $0.002 a minute on their US pages. Plivo and Vobiz also record calls; get the price on your quote. Transcription is usually done by your voice agent platform or a speech-to-text service, not the trunk.
 
----
+### What is the most reliable low latency SIP trunk for voice AI?
 
-## 4. Comprehensive Head-to-Head Comparison: Top 6 SIP Providers in 2026
+The one with a point of presence near both your callers and your agent's servers. No provider publishes a latency you can compare like for like, so measure it on 20 test calls from your own region.
 
-The following matrix compares the leading SIP trunking providers across 15 technical and commercial dimensions:
+### How much does a SIP trunk cost for AI phone agents?
 
-| Evaluation Dimension           | Vobiz                          | Telnyx                      | Twilio Elastic SIP          | Plivo                        | SignalWire                  |
-| ------------------------------ | ------------------------------ | --------------------------- | --------------------------- | ---------------------------- | --------------------------- |
-| **Primary Regional Strength**  | **India & APAC Telephony**     | **US & Europe Backbone**    | **Global Developer Reach**  | **High-Volume Cost Scaling** | **FreeSWITCH Hacker Core**  |
-| **PSTN Ingress Latency**       | In-country (Mumbai/Bengaluru)  | Private fiber backbone      | Measure from your region    | Measure from your region     | Measure from your region    |
-| **Dedicated CLI Number Pools** | **7972 & 92 Series (India)**   | US/EU Local & Toll-Free     | Global 100+ Countries       | Global 65+ Countries         | US/Canada Local             |
-| **TRAI DLT & DNC Scrubbing**   | **Native Automated Scrubbing** | Manual Configuration        | Add-on Third Party          | Basic Header Support         | Not Supported               |
-| **STIR/SHAKEN Level-A**        | Via US partner routes          | **Full Native Tier-1**      | **Full Native Tier-1**      | Supported                    | Supported                   |
-| **Audio Codecs Supported**     | G.711u/a, Opus, G.729          | G.711u/a, Opus, G.722       | G.711u/a, Opus              | G.711u/a                     | G.711u/a, Opus, Speex       |
-| **WebSocket Media Forking**    | Bi-directional WS              | Bi-directional WS           | Twilio Media Streams        | Audio Streams API            | RELAY WebSocket             |
-| **Concurrent Call Capacity**   | **5,000+ Channels**            | **Unlimited Elastic**       | **Elastic Automatic**       | **3,000+ Channels**          | **Custom Provisioned**      |
-| **Base Pricing per Minute**    | **₹0.35 - ₹0.65 / min**        | **$0.0020 - $0.0070 / min** | **$0.0040 - $0.0150 / min** | **$0.0025 - $0.0080 / min**  | **$0.0030 - $0.0100 / min** |
-| **Currency Billing**           | **INR (₹) Direct (Zero FX)**   | USD ($)                     | USD ($)                     | USD ($)                      | USD ($)                     |
-| **DevOps Setup Required**      | Medium (SIP URI configuration) | Medium (Portal + Webhooks)  | High (Complex Console)      | Medium (REST API)            | High (FreeSWITCH knowledge) |
-
----
-
-## 5. Detailed Provider Profiles: Strengths, Weaknesses, and Best Use Cases
-
-### 1. Vobiz: The Best SIP Provider for India and APAC Calling
-
-**Overview:** Vobiz has established itself as the leading cloud telephony and SIP provider for the Indian subcontinent and Southeast Asia. By partnering directly with Tier-1 Indian telecom operators (Reliance Jio, Bharti Airtel, Vodafone Idea, and Tata Tele), Vobiz eliminates international carrier hops.
-
-```text
-Vobiz Indian Telecom Architecture:
-
-[Enterprise Voice AI Agent] ──► [Vobiz Mumbai Edge Gateway (asia-south1)]
-                                        │
-                                        ▼ (Direct Primary Rate Interconnects)
-┌────────────────────────────────────────────────────────────────────────┐
-│ 1. 7972 / 92-Series Outbound CLI Dynamic Allocation                    │
-│ 2. Automated TRAI DLT Header Validation & NCPR Scrubbing (under 15ms)       │
-│ 3. Direct SS7 / SIP PSTN Termination across Jio & Airtel Subscribers   │
-└────────────────────────────────────────────────────────────────────────┘
-                                        │
-                                        ▼
-[Indian Mobile Caller Connected in under 35ms with 98.5% Call Completion]
-```
-
-**Why Vobiz Dominates the Indian Market:**
-
-- **7972 and 92-Series Number Pools:** Outbound campaigns utilizing Vobiz's clean number pools experience an average **38% increase in call answer rates** compared to generic virtual numbers.
-- **Automated TRAI DLT Compliance:** Built-in validation ensures promotional and transactional calls adhere to Telecom Regulatory Authority of India (TRAI) guidelines without manual template filing headaches.
-- **Local Data Residency:** Media streams and Call Detail Records (CDRs) remain inside India, fulfilling strict Reserve Bank of India (RBI) and DPDP Act data sovereignty mandates.
-- **Rupee-Denominated Billing:** Direct billing in Indian Rupees (INR) saves enterprises **18% in foreign exchange transaction fees** and credit card surcharges.
-
-**Best For:** Any company placing automated outbound sales calls, lead qualification, or customer support within India.
-
----
-
-### 2. Telnyx: The Low-Latency Global Private Network
-
-**Overview:** Unlike providers that route voice packets across the unpredictable public internet, Telnyx operates its own private global IP network (AS31898). This private fiber backbone bypasses congested transit points, delivering unmatched packet stability.
-
-**Why Telnyx Excels for North America and Europe:**
-
-- **Low US Transit Latency:** Voice media enters the Telnyx private fiber backbone at the nearest point of presence (PoP), avoiding public internet jitter.
-- **Mission Control Portal:** Real-time visual SIP trunk configuration, TLS/SRTP encryption toggles, and live packet capture debugging.
-- **Aggressive Pricing:** Per-minute SIP rates starting at **$0.0020/min**, significantly undercutting Twilio.
-
-**Best For:** US and European engineering teams building custom low-latency voice pipelines.
-
----
-
-### 3. Twilio Elastic SIP Trunking: The Global Developer Standard
-
-**Overview:** Twilio is the largest and most mature communications platform globally, offering virtual phone numbers in more than 100 countries and the industry's most extensive developer documentation.
-
-**Why Twilio Remains a Top Choice:**
-
-- **Unrivaled Geographic Reach:** Access local phone numbers across virtually any country on earth.
-- **STIR/SHAKEN Level-A Attestation:** Ensures US outbound sales calls maintain clean reputation scores and avoid "Spam Likely" labels.
-- **Elastic Auto-Scaling:** Automatically handles sudden bursts from 1 to 5,000 concurrent calls without prior provisioning.
-
-**Best For:** Global enterprises requiring phone numbers in dozens of international markets simultaneously.
-
----
-
-### 4. Plivo: The High-Volume Cost Leader
-
-**Overview:** Plivo provides direct carrier connectivity with transparent volume tiering, offering a streamlined alternative to Twilio for budget-conscious engineering teams.
-
-**Why Teams Choose Plivo:**
-
-- **Predictable Volume Discounts:** Up to 50% lower per-minute costs for operations dialing millions of monthly leads.
-- **Clean REST Voice API:** Straightforward voice XML primitives that simplify call transfer and media recording setups.
-
-**Best For:** High-volume outbound calling startups and cost-sensitive contact centers.
-
----
-
-### 5. SignalWire: The Telephony Hacker's Choice
-
-**Overview:** Built by the original creators of FreeSWITCH, SignalWire provides low-level control over audio buffers, codec negotiations, and custom PBX routing.
-
-**Why Engineers Choose SignalWire:**
-
-- **RELAY Protocol:** Low-latency JSON-RPC protocol designed specifically for real-time AI agents.
-- **Advanced Media Forking:** Direct audio cloning for live call analysis and compliance auditing.
-
-**Best For:** Telephony specialists building complex custom routing architectures from scratch.
-
----
-
-### 6. Vonage: Enterprise Carrier Infrastructure
-
-**Overview:** Vonage (part of Ericsson) leverages deep telco core network relationships to deliver carrier-grade SLAs and strict enterprise compliance.
-
-**Why Enterprises Choose Vonage:**
-
-- **Carrier-Grade SLAs:** 99.999% uptime guarantees for mission-critical enterprise workflows.
-- **Healthcare & Financial Compliance:** HIPAA-compliant and SOC 2 Type II certified SIP endpoints.
-
-**Best For:** Large enterprises in banking, insurance, and healthcare with rigid procurement requirements.
-
----
-
-## 6. Technical Implementation: Connecting a Voice AI Agent to a SIP Trunk via Python
-
-Below is a complete, production-ready Python script demonstrating how to accept an inbound SIP carrier call from Vobiz or Telnyx, establish bi-directional audio streaming, and connect to a low-latency Voice AI inference engine:
-
-```python
-import asyncio
-import json
-import websockets
-
-class SIPMediaStreamBridge:
-    """
-    Bi-directional media bridge routing real-time audio between a SIP carrier gateway
-    (such as Vobiz or Telnyx) and a voice agent engine.
-    """
-    def __init__(self, platform_api_key: str, agent_id: str):
-        self.api_key = platform_api_key
-        self.agent_id = agent_id
-        self.ai_endpoint = f"wss://api.autointerviewai.com/v1/voice/session?agent_id={agent_id}"
-
-    async def handle_carrier_sip_stream(self, carrier_ws):
-        print("[SIP Ingress]: Inbound carrier call connected. Initializing media bridge...")
-
-        async with websockets.connect(
-            self.ai_endpoint,
-            extra_headers={"Authorization": f"Bearer {self.api_key}"}
-        ) as ai_ws:
-
-            # 1. Dispatch Session Handshake
-            session_init = {
-                "event": "session.create",
-                "telephony": {
-                    "codec": "audio/x-mulaw",
-                    "sample_rate": 8000,
-                    "channels": 1,
-                    "echo_cancellation": True
-                }
-            }
-            await ai_ws.send(json.dumps(session_init))
-
-            async def stream_caller_audio_to_ai():
-                """Routes 20ms incoming telephone audio packets to the AI engine."""
-                async for message in carrier_ws:
-                    packet = json.loads(message)
-                    if packet.get("event") == "media":
-                        # Forward audio payload to neural inference pod
-                        await ai_ws.send(json.dumps({
-                            "event": "audio.chunk",
-                            "payload": packet["media"]["payload"]
-                        }))
-                    elif packet.get("event") == "stop":
-                        print("[SIP Signaling]: Caller disconnected (SIP BYE received).")
-                        break
-
-            async def stream_ai_audio_to_carrier():
-                """Routes synthesized AI speech packets back to the caller telephone line."""
-                async for response in ai_ws:
-                    resp_packet = json.loads(response)
-                    if resp_packet.get("event") == "audio.delta":
-                        await carrier_ws.send(json.dumps({
-                            "event": "media",
-                            "media": {"payload": resp_packet["payload"]}
-                        }))
-
-            # Execute full-duplex bi-directional audio streaming concurrently
-            await asyncio.gather(
-                stream_caller_audio_to_ai(),
-                stream_ai_audio_to_carrier()
-            )
-
-if __name__ == "__main__":
-    bridge = SIPMediaStreamBridge(
-        platform_api_key="tta_prod_secret_token_2026",
-        agent_id="agent_inbound_support_77"
-    )
-    print("SIP Media Stream Bridge active. Listening for carrier webhooks on port 5060.")
-```
-
----
-
-## 7. Global Telecom Regulations: Staying Compliant in 2026
-
-Operating Voice AI across public carrier networks requires strict adherence to regional communications mandates:
-
-```text
-Global Voice AI Telephony Regulatory Map:
-
-1. India (TRAI & DoT Mandates):
-   - 140-Series & 7972-Series CLI: Required for commercial telemarketing and transactional calling.
-   - Distributed Ledger Technology (DLT): Entity, header, and content template whitelisting.
-   - Time Gating: Outbound promotional calls strictly limited to 09:00 AM to 09:00 PM local time.
-
-2. United States (FCC Mandates):
-   - STIR/SHAKEN Level-A Attestation: Verifies caller ID ownership to prevent number spoofing.
-   - A2P 10DLC Registration: Mandatory registration for outbound campaign telephone numbers.
-   - TCPA Compliance: Strict consent logging and Do-Not-Call (DNC) registry scrubbing.
-
-3. United Arab Emirates & GCC (TDRA Mandates):
-   - Commercial Calling Licenses: Requires local trade license verification and registered CLIs.
-   - Data Residency: Voice call recordings and transcripts must remain in regional GCC data centers.
-```
-
----
-
-## 8. The True Cost of Building vs Buying SIP Infrastructure
-
-When deciding between building custom SIP integrations and using a unified platform, evaluate the total cost of ownership (TCO) across 50,000 monthly call minutes:
-
-```text
-Monthly Financial Comparison for 50,000 Calling Minutes:
-
-Option A: DIY Build-Your-Own SIP Stack:
-- 2 Full-Time Telephony Engineers:                     $25,000 / Month
-- Cloud Media Servers (AWS EC2 c6i.2xlarge):            $1,200 / Month
-- SIP Carrier Transit (@ $0.005/min):                     $250 / Month
-- Speech-to-Text Layer (Deepgram @ $0.0059/min):          $295 / Month
-- LLM Reasoning Layer (GPT-4o mini @ $0.0012/min):         $60 / Month
-- Text-to-Speech Layer (ElevenLabs @ $0.050/min):       $2,500 / Month
-- Total Monthly Cost:                                  $29,305 / Month
-
-Option B: Managed Voice AI Platform (one bill):
-- 50,000 Calling Minutes @ the platform's quoted all-in rate
-- Telephony, speech models and carrier SIP: check what the quote includes
-- No in-house telephony engineers needed
-─────────────────────────────────────────────────────────────────────────────
-Compare Option A's total against each platform's written quote.
-```
-
----
-
-## 9. Frequently Asked Questions
+In the US, outbound local calls are $0.0100 a minute on Twilio (48 states), from $0.005 on Telnyx and from $0.0046 on Plivo, with local numbers at $1.15, $1.00 and $0.50 a month. In India, Plivo lists ₹0.38 a minute in 30-second pulses and ₹200 a month per number. The speech and model costs are usually larger than the trunk.
 
 ### What is the best SIP provider for AI calling in India?
 
-**Vobiz** is the leading SIP provider for Indian AI calling, offering direct telecom interconnects, 7972/92-series number pools, built-in TRAI DLT compliance, and sub-**35ms** regional latency in `asia-south1`.
-
-### What is the lowest latency SIP provider for US voice agents?
-
-**Telnyx** is a strong low-latency choice in North America because it runs its own private global IP fiber backbone to US PSTN endpoints. Measure latency from your own region before you choose.
-
-### How much does a SIP trunk cost for AI voice agents?
-
-Raw SIP trunking rates range from **$0.002 to $0.015 per minute** across major carriers. Unified voice agent platforms like Tough Tongue AI bundle telephony and speech models; ask for a quote.
+One that gives you numbers in the series your calls require (140 for promotional, 1600 for service and transaction calls by regulated entities). Twilio says it has no voice-enabled Indian numbers. Plivo lists Indian numbers and rates. Vobiz is a Bengaluru telephony company built for voice agents, used by Sarvam AI and Bolna according to Inc42; ask it for a quote. For a closer look at two of them, see [Plivo vs Vobiz for AI calling in India](/blog/plivo-vs-vobiz-sip-provider-india-ai-calling-2026).
 
 ### What audio codec is best for AI phone calls?
 
-For traditional telephone carrier calls (PSTN), **G.711 (PCMU/PCMA)** at 8kHz is the universal standard. For web and app calls, **Opus** at 16kHz or 24kHz provides superior audio fidelity.
+Calls that reach an ordinary phone arrive as **G.711 at 8 kHz**, so your agent must work well on it. **Opus** at 16 kHz or more only helps for calls that stay on the internet, such as web or app calls. More on this: [why voice AI sounds like a landline](/blog/why-voice-ai-sounds-like-landline-8khz-telephony-audio-2026).
 
 ### How do I prevent my AI phone calls from being labeled "Spam Likely"?
 
-Ensure your numbers possess **STIR/SHAKEN Level-A attestation** (in the US) or registered **TRAI DLT headers** (in India), maintain steady dialing velocities, and register your Caller ID Name (CNAM).
+In the US, ask for A-level STIR/SHAKEN attestation, register your caller name, and call only people who agreed to be called. In India, use the 140 or 1600 series your calls require; normal 10-digit numbers are not allowed for telemarketing.
 
 ### Do I need to buy a separate SIP trunk if I use Tough Tongue AI?
 
-Ask the Tough Tongue AI team how phone numbers and SIP connect for your deployment; voice agent platforms usually handle telephony for you or connect to your existing SIP trunk.
+Tough Tongue AI is our product, a voice agent platform. Ask in the demo: voice agent platforms either supply the number and telephony for you or connect to a SIP trunk you already have, and which suits you depends on your country and number series.
 
----
+### Related guides
 
-## Deploy Low-Latency Voice AI with Tough Tongue AI
+- [Plivo vs Vobiz for AI calling in India](/blog/plivo-vs-vobiz-sip-provider-india-ai-calling-2026)
+- [Does a voice AI agent need a physical SIM card?](/blog/does-voice-ai-agent-need-physical-sim-card-2026)
+- [Why voice AI sounds like a landline (8 kHz telephony audio)](/blog/why-voice-ai-sounds-like-landline-8khz-telephony-audio-2026)
 
-Eliminate telephony DevOps, carrier negotiations, and complex SIP configurations. Tough Tongue AI voice agents take your phone calls and join meetings: you write the scenario, choose the voice and language, and every session ends with a scored report against your rubric.
+## Sources
 
-[Get Started on Tough Tongue AI](https://www.autointerviewai.com)
+Opened 26 to 27 Dec 2026 unless a date is given.
+
+- Twilio Elastic SIP Trunking pricing, United States (page says current as of October 2026): [twilio.com](https://www.twilio.com/en-us/sip-trunking/pricing/us)
+- Twilio Elastic SIP Trunking pricing, India: [twilio.com](https://www.twilio.com/en-us/sip-trunking/pricing/in)
+- Telnyx Elastic SIP pricing, United States: [telnyx.com](https://telnyx.com/pricing/elastic-sip/us)
+- Plivo SIP trunking pricing, United States: [plivo.com](https://www.plivo.com/sip-trunking/pricing/)
+- Plivo SIP trunking pricing, India: [plivo.com](https://www.plivo.com/sip-trunking/pricing/in/)
+- Inc42, "How Vobiz.ai is building the backbone of India's voice AI boom" (6 Jun 2026): [inc42.com](https://inc42.com/startups/how-vobiz-ai-is-building-the-backbone-of-indias-voice-ai-boom/)
+- Tribune India, TRAI clarifies framework for 1600 and 140 number series (10 Jul 2026): [tribuneindia.com](https://www.tribuneindia.com/news/business/telecom-regulatory-authority-of-india-clarifies-framework-for-1600-and-140-number-series/)
+- Bar & Bench (SS Rana & Co), TRAI's crackdown on spam calls and AI-driven telemarketing (9 Mar 2026): [barandbench.com](https://www.barandbench.com/view-point/trais-crackdown-on-spam-calls-and-ai-driven-telemarketing)
+- FCC, AI-generated voices in robocalls are "artificial" under the TCPA (Feb 2024): [fcc.gov](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal)
+- Cooley, FCC: AI-generated robocalls illegal under the TCPA (15 Feb 2024): [cooley.com](https://www.cooley.com/news/insight/2024/2024-02-15-fcc-ai-generated-robocalls-illegal-under-the-tcpa)

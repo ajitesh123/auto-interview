@@ -10,7 +10,7 @@ generated images, keep the URL. A noindexed post leaves data/noindex.ts only aft
 | #   | Post                                                           | Clicks | Impressions | Index   |
 | --- | -------------------------------------------------------------- | ------ | ----------- | ------- |
 | 1   | top-5-ai-tools-real-time-objection-handling-2026 (done 26 Dec) | 27     | 23721       | indexed |
-| 2   | sip-providers-for-ai-calling-complete-guide-2026               | 22     | 12713       | indexed |
+| 2   | sip-providers-for-ai-calling-complete-guide-2026 (done 27 Dec) | 22     | 12713       | indexed |
 | 3   | ai-note-takers-privacy-security-enterprise-guide-2026          | 3      | 6336        | indexed |
 | 4   | top-employee-training-companies-india                          | 15     | 5046        | indexed |
 | 5   | top-employee-training-companies-us                             | 3      | 4651        | noindex |
