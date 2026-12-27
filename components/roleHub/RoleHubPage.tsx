@@ -35,6 +35,7 @@ import { linkCard, tint } from './tones'
 import { crackPath } from './crackPath'
 import { CASE_GAMES } from '@/data/caseGames'
 import CaseGames from '@/components/caseGame/CaseGames'
+import RoleExam, { type ExamItem } from './RoleExam'
 import { ROLE_CASES, casesPath } from '@/data/roleCases'
 import { deckFor } from '@/components/lessonCards/deck'
 import GuessPay from '@/components/lessonCards/GuessPay'
@@ -272,6 +273,8 @@ function typicalPay(hub: RoleHub) {
     .join(' · ')
 }
 
+const EXAM_ROLES = new Set(['product-manager'])
+
 /* ---------- Page ---------- */
 
 export default function RoleHubPage({ hub }: { hub: RoleHub }) {
@@ -281,6 +284,18 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
     ROLE_SALARIES[hub.slug] ??
       (hub.slug === 'chief-of-staff' ? ROLE_SALARIES['founders-office'] : undefined)
   )
+  // Role exam: rolled out one guide at a time (product-manager first, Rahul 27 Dec 2026).
+  const examData = EXAM_ROLES.has(hub.slug) ? ROLE_CONCEPTS[hub.slug] : undefined
+  const exam = examData
+    ? {
+        passMark: 7,
+        items: examData.quiz.slice(0, 10).map((q): ExamItem => {
+          const c = examData.concepts.find((x) => x.id === q.concept)
+          const g = examData.groups.find((x) => x.id === c?.group)
+          return { ...q, group: g?.id ?? 'other', groupLabel: g?.label ?? 'Other' }
+        }),
+      }
+    : undefined
   const url = `${SITE}/${hub.slug}`
   const exp = {
     title: 'What companies expect: B2B vs B2C',
@@ -512,6 +527,34 @@ export default function RoleHubPage({ hub }: { hub: RoleHub }) {
               </div>
               <div className="mt-5">
                 <CaseGames games={CASE_GAMES[hub.slug]} roleName={hub.shortName} />
+              </div>
+            </section>
+          )}
+          {exam && (
+            <section id="role-exam" className="mt-12 scroll-mt-32">
+              <div className="max-w-2xl">
+                <p className="text-caption font-semibold uppercase tracking-[0.08em] text-signal">
+                  Exam · {exam.items.length} questions · pass mark {exam.passMark}
+                </p>
+                <h2 className="mt-2 text-h2 font-bold tracking-[-0.02em] text-fg">
+                  Take the {hub.shortName} exam
+                </h2>
+                <p className="mt-2 text-body text-fg-2">
+                  The ideas {hub.shortName} interviewers test, one question each. See why after
+                  every answer, get your score and the areas to work on, then go and say it out
+                  loud.
+                </p>
+              </div>
+              <div className="mt-5">
+                <RoleExam
+                  slug={hub.slug}
+                  roleName={hub.shortName}
+                  items={exam.items}
+                  passMark={exam.passMark}
+                  caseIds={(CASE_GAMES[hub.slug] || []).map((g) => g.id)}
+                  pathTotal={crackPath(hub).length}
+                  conceptsHref={`/${hub.slug}/concepts`}
+                />
               </div>
             </section>
           )}
