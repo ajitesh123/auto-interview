@@ -36,6 +36,19 @@ export default function SiteMotion() {
     if (reduce || typeof IntersectionObserver === 'undefined') return
     const root = document.documentElement
     let io: IntersectionObserver | null = null
+    // Once an element has risen into place, drop the marker. React rewrites className on
+    // interactive cards (buttons that change colour when picked), which would wipe 'lcm-in'
+    // and hide the element again; without the marker nothing can hide it.
+    const timers: number[] = []
+    const settle = (el: Element) => {
+      timers.push(
+        window.setTimeout(() => {
+          el.removeAttribute('data-lcm')
+          el.classList.remove('lcm-in')
+          ;(el as HTMLElement).style.transitionDelay = ''
+        }, 1100)
+      )
+    }
     const t = window.setTimeout(() => {
       const vh = window.innerHeight
       const els = Array.from(document.querySelectorAll<HTMLElement>(TARGETS))
@@ -51,6 +64,7 @@ export default function SiteMotion() {
             if (e.isIntersecting) {
               e.target.classList.add('lcm-in')
               io?.unobserve(e.target)
+              settle(e.target)
             }
           }
         },
@@ -61,6 +75,7 @@ export default function SiteMotion() {
         el.setAttribute('data-lcm', '')
         if (r.top < vh && r.bottom > 0) {
           el.classList.add('lcm-in')
+          settle(el)
           continue
         }
         // cards in a grid come in one after another
@@ -75,6 +90,7 @@ export default function SiteMotion() {
     }, 60)
     return () => {
       window.clearTimeout(t)
+      timers.forEach((x) => window.clearTimeout(x))
       io?.disconnect()
     }
   }, [path])
