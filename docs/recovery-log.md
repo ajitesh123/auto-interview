@@ -505,3 +505,6 @@ Summary for Rahul:
   top-5-sales-enablement-platforms-remote-teams-2026, best-sales-training-platforms-2026 (now about B2B trainers and
   kickoff providers). Vendor facts read from vendors' own pages on 28 Dec; unsourced numbers and our #1 placements
   removed; Air AI dropped (FTC settlement, Mar 2026). Contact email is rahul@kiterulab.com everywhere (Rahul).
+- 28 Dec, late: 4 more citation rewrites for Copilot opportunity questions, live and checked:
+  ai-calling-contact-centers-beyond-ivr-2026, how-ai-voice-agents-book-appointments-calendar-sms-2026,
+  real-time-ai-lead-qualification-over-phone-2026, how-to-integrate-ai-calling-crm-hubspot-salesforce-zoho-2026.
