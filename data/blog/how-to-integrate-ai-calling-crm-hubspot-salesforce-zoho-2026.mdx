@@ -1,28 +1,26 @@
 ---
-title: 'How to Integrate AI Calling with Your CRM: HubSpot, Salesforce and Zoho Setup Guide 2026'
+title: 'AI Calling CRM Integration: HubSpot, Salesforce, Zoho (2026)'
 date: '2026-03-20'
-lastmod: '2026-03-20'
+lastmod: '2026-12-28'
 tags:
   - AI Calling
   - CRM Integration
-  - HubSpot AI Calling
-  - Salesforce AI Calling
-  - Zoho AI Calling
-  - Voice AI
-  - Tough Tongue AI
-  - Sales CRM
-  - AI Calling Setup
+  - HubSpot
+  - Salesforce
+  - Zoho CRM
+  - Call Transcription
+  - AI Dialer
 draft: false
-summary: 'Step-by-step guide to integrating AI calling with HubSpot, Salesforce and Zoho CRM. What data to push, how to set up lead routing, and how to make AI call data power your entire sales workflow.'
+summary: 'How to get AI call transcripts, summaries and outcomes into HubSpot, Salesforce and Zoho, from their own docs, plus four AI cold calling and call tracking tools (Nooks, Orum, Kixie, CallRail) compared on CRM integration. Read on 28 Dec 2026.'
 authors: ['default']
-keywords: 'AI calling CRM integration, AI calling HubSpot, AI calling Salesforce, AI calling Zoho, voice AI CRM integration, AI calling CRM setup, how to integrate AI calling CRM, AI calling data push CRM, AI calling lead routing CRM, Tough Tongue AI CRM integration 2026'
+keywords: 'ai cold calling platforms crm integration, ai marketing operations tools call transcription crm automation, AI calling CRM integration, AI calling HubSpot, AI calling Salesforce, AI calling Zoho, HubSpot call transcription, Salesforce Open CTI retirement, Zoho telephony, Nooks, Orum, Kixie, CallRail'
 canonicalUrl: 'https://www.autointerviewai.com/blog/how-to-integrate-ai-calling-crm-hubspot-salesforce-zoho-2026'
 structuredData:
   '@context': 'https://schema.org'
   '@graph':
     - '@type': 'Article'
-      headline: 'How to Integrate AI Calling with Your CRM: HubSpot, Salesforce and Zoho Setup Guide 2026'
-      description: 'Step-by-step CRM integration guide for AI calling platforms. How to connect Tough Tongue AI with HubSpot, Salesforce, and Zoho for automatic data push, lead routing, and workflow automation.'
+      headline: 'AI Calling CRM Integration: HubSpot, Salesforce, Zoho (2026)'
+      description: 'How AI call data reaches HubSpot, Salesforce and Zoho, and which AI cold calling and call tracking tools integrate with them, from vendor pages and docs read on 28 Dec 2026.'
       author:
         '@type': 'Person'
         name: 'Ajitesh Abhishek'
@@ -34,368 +32,142 @@ structuredData:
           '@type': 'ImageObject'
           url: 'https://www.autointerviewai.com/static/images/logo.png'
       datePublished: '2026-03-20'
-      dateModified: '2026-03-20'
+      dateModified: '2026-12-28'
       mainEntityOfPage:
         '@type': 'WebPage'
         '@id': 'https://www.autointerviewai.com/blog/how-to-integrate-ai-calling-crm-hubspot-salesforce-zoho-2026'
     - '@type': 'FAQPage'
       mainEntity:
         - '@type': 'Question'
-          name: 'Can AI calling integrate with my CRM?'
+          name: 'Which AI cold calling platforms integrate with a CRM?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Yes. Modern AI calling platforms like Tough Tongue AI integrate with major CRMs including HubSpot, Salesforce, Zoho, and others through native connectors or webhooks. The integration pushes structured call data (contact details, qualification answers, intent scores, call recordings, next steps) to your CRM automatically after every AI conversation. No manual data entry required.'
+            text: 'On their own pages on 28 Dec 2026: Nooks integrates with HubSpot and Salesforce (other CRMs by CSV upload); Orum names Salesforce and HubSpot; Kixie names HubSpot, Salesforce, Zoho and Pipedrive with two-way sync on every plan. CallRail, a call tracking tool for marketing teams, names HubSpot and Salesforce.'
         - '@type': 'Question'
-          name: 'What data does AI calling push to my CRM?'
+          name: 'Which tools transcribe calls and update the CRM automatically?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'AI calling pushes structured data from every conversation including: contact name and phone number, company and job title, qualification answers (budget, timeline, authority, needs), objections raised, intent score, call outcome (qualified, not interested, follow up), next step agreed, call recording link, call transcript, and campaign source. This gives your sales reps full context before they pick up a callback.'
+            text: 'HubSpot transcribes recorded calls for users with a Sales Hub or Service Hub Professional or Enterprise seat, including some third-party calling apps. Zoho CRM transcribes call recordings with Zia. CallRail includes call transcription on every plan from $50 a month and sends calls and leads to HubSpot. Nooks records, transcribes and summarises calls; Orum records and summarises them; both sync to HubSpot and Salesforce.'
         - '@type': 'Question'
-          name: 'Do I need a developer to set up AI calling CRM integration?'
+          name: 'How do I connect an AI calling tool to Salesforce in 2026?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Not with Tough Tongue AI. The platform offers no-code CRM integration through native connectors and webhook configuration that non-technical teams can set up. For HubSpot, Salesforce, and Zoho, the integration involves connecting your CRM credentials, mapping data fields, and testing the data push. The entire process takes 30 minutes to 2 hours without any coding.'
+            text: 'Use the vendor app from the Salesforce AppExchange, or for a custom build use Salesforce Voice with Partner Telephony. Salesforce says Open CTI is deprecated, unavailable for newly created orgs, and scheduled for retirement in February 2028, so do not start a new Open CTI build.'
+        - '@type': 'Question'
+          name: 'What data should an AI call write to the CRM?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'At least the call direction, outcome, duration, the from and to numbers, a summary, the recording link and the record it belongs to. HubSpot calls API has a field for each of these, for example hs_call_disposition for the outcome and hs_call_recording_url for an HTTPS recording link.'
+layout: 'PostLayout'
 ---
 
-**Last Updated: March 20, 2026 | 13-minute read**
+To get AI calls into your CRM, use one of three routes: the CRM's own calling and transcription (HubSpot, Zoho), the calling tool's ready-made CRM app, or the CRM's calls API from your own code. For AI cold calling with CRM sync, **Nooks** and **Orum** suit SDR teams on HubSpot or Salesforce, **Kixie** adds Zoho and Pipedrive, and **CallRail** suits marketing teams that need call transcripts tied to ad sources.
 
----
+_Updated 28 Dec 2026: rewritten. Every product fact below was read on the vendor's own page or developer docs on 28 Dec 2026 (links in the tables and in Sources). The earlier version gave set-up steps for our own product that we could not show on a public page; we removed them. How we checked: we read the vendors' pricing pages and the HubSpot, Salesforce and Zoho docs. We did not build test integrations._
 
----
+<KeyFacts title="At a glance (vendor pages and docs, 28 Dec 2026)">
 
-AI calling generates valuable data from every conversation: qualification answers, intent signals, objection patterns, and next steps. But that data is only useful if it flows into your CRM automatically, in real time, in the right format.
+- **HubSpot:** transcription for users with Sales Hub or Service Hub Professional or Enterprise seats.
+- **Salesforce:** Open CTI is deprecated, closed to new orgs, and retires in February 2028.
+- **Zoho CRM:** connects to a PBX through Telephony; Zia transcribes call recordings.
+- **Widest CRM list among the dialers:** Kixie (HubSpot, Salesforce, Zoho, Pipedrive).
+- **Marketing call tracking with transcripts:** CallRail, from \$50 a month with 5 numbers and 250 minutes.
 
-Without CRM integration, your reps are flying blind. They call back a prospect the AI qualified 2 hours ago but have no idea what was discussed, what the prospect's budget is, or why the AI flagged them as high-intent.
+</KeyFacts>
 
-**With CRM integration, every callback starts with full context.** Your rep sees the qualification answers, the objections raised, the intent score, and the call recording, all before they pick up the phone.
+## Which AI cold calling platforms integrate with a CRM?
 
-This guide covers exactly how to set up AI calling CRM integration for HubSpot, Salesforce, and Zoho, including what data to push, how to configure field mapping, and how to build automated workflows that turn AI call data into revenue.
+Ordered by fit for one buyer: **an outbound sales or marketing team that wants every call, transcript and outcome logged to its CRM without manual entry.** Tools that name more CRMs and publish a price come first.
 
-**Related reading:**
+| #   | Tool                                         | Best for                                                      | One hard fact (vendor's page, read 28 Dec 2026)                                                 | CRMs named on the page               |
+| --- | -------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------ |
+| 1   | [Kixie](https://www.kixie.com/pricing/)      | SMB sales teams on Zoho, Pipedrive or HubSpot                 | Two-way CRM sync and call recording on every plan; power dialer up to 4 lines; 7-day free trial | HubSpot, Salesforce, Zoho, Pipedrive |
+| 2   | [CallRail](https://www.callrail.com/pricing) | Marketing ops tying calls and transcripts to ad sources       | From \$50 a month with 5 numbers and 250 minutes; call transcription on every plan              | HubSpot, Salesforce                  |
+| 3   | [Nooks](https://www.nooks.ai/pricing)        | SDR teams on HubSpot or Salesforce that want parallel dialing | Quote only; other CRMs only by CSV upload                                                       | HubSpot, Salesforce                  |
+| 4   | [Orum](https://www.orum.com/pricing)         | SDR teams of 9 or more                                        | Quote only; minimum 9 seats; free trial limited to 500 dials                                    | Salesforce, HubSpot                  |
 
-- [Best AI Calling Platform: Tough Tongue AI](/blog/best-ai-calling-platform-tough-tongue-ai-2026)
-- How to Set Up AI Calling for Your Sales Team in 30 Minutes
-- [How to Choose an AI Calling Platform: Buyer's Checklist](/blog/sip-providers-for-ai-calling-complete-guide-2026)
-- [Does AI Calling Actually Work? 7 Real Results](/blog/ai-cold-calling-success-rates-statistics-2026)
-- [AI Calling Pricing Breakdown 2026](/blog/ai-calling-pricing-breakdown-what-it-really-costs-2026)
+_Our product, Tough Tongue AI, also sells AI calling agents that write to CRMs. We do not rank it here because we cannot review our own product fairly._
 
----
+These four help **people** make calls faster and log them. If you want an AI to make or answer the calls itself, see [AI voice agents for lead qualification](/blog/real-time-ai-lead-qualification-over-phone-2026) and [AI calling software compared by price](/blog/top-ai-calling-software-platforms-2026).
 
-## Why CRM Integration Is Non-Negotiable for AI Calling
+## Which tools transcribe calls and update the CRM automatically?
 
-### Without CRM Integration
+- **HubSpot:** records calls made in HubSpot or through supported third-party calling apps. Recordings by users with a Sales Hub or Service Hub Professional or Enterprise seat are transcribed and analysed automatically. With those seats, HubSpot AI can also link a call to the right contact, company, deal or ticket.
+- **Zoho CRM:** its Telephony feature connects a PBX so teams can place, record and log calls; Zia turns call recordings into text and adds sentiment, summaries and scoring.
+- **CallRail:** call recording, transcription and analysis on every plan; summaries and sentiment from the \$150 Lead Conversion plan; creates leads in HubSpot from calls, texts and forms.
+- **Nooks:** lists automatic recording and transcription, AI call summaries and two-way CRM sync.
+- **Orum:** lists call recordings, AI call summaries and webhooks to push call data to any system.
 
-- Reps manually search for call notes in a separate system
-- Qualification data sits in the AI platform, disconnected from your pipeline
-- Lead routing is manual and slow
-- No automated follow-up triggered by AI call outcomes
-- Reporting requires pulling data from two systems
-- Call recordings are not linked to contact records
+<QuickCheck
+  q="A HubSpot team on Sales Hub Starter records calls through a supported calling app, but no transcripts appear. Why?"
+  options={[
+    'The calling app is too slow',
+    'Automatic transcription needs a Sales Hub or Service Hub Professional or Enterprise seat',
+    'HubSpot only transcribes inbound calls',
+    'Recordings must be in .wav format',
+  ]}
+  answer={1}
+  why="HubSpot's help page says only recordings made by users with Professional or Enterprise Sales Hub or Service Hub seats are transcribed automatically."
+/>
 
-### With CRM Integration
+## How do I connect AI calling to HubSpot, Salesforce and Zoho?
 
-- Every AI call outcome appears on the contact record automatically
-- Lead scoring updates in real time based on AI qualification
-- Automated workflows trigger based on call results (qualified leads get assigned, unqualified enter nurture)
-- Reps have full context before every callback
-- Reporting and analytics are unified in one dashboard
-- Call recordings and transcripts are linked to specific contacts
+| CRM        | Ready-made route                                               | Custom route (from the CRM's docs, read 28 Dec 2026)                                                                                        |
+| ---------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| HubSpot    | A supported calling app from the HubSpot App Marketplace       | Calls API: POST to /crm/v3/objects/calls; set hs_call_source to INTEGRATIONS_PLATFORM to use HubSpot's recording and transcription pipeline |
+| Salesforce | The vendor's AppExchange app                                   | Salesforce Voice with Partner Telephony. Open CTI is deprecated, unavailable for new orgs, retiring February 2028                           |
+| Zoho CRM   | A PBX from Zoho's telephony list, or Zoho's built-in telephony | Telephony extensions; admins need the Administrative profile                                                                                |
 
----
+Ask any vendor two questions before you sign: does the call land on the right record without a person matching it, and does the transcript or summary arrive in a field you can report on.
 
-## The Data That AI Calling Should Push to Your CRM
+## What data should an AI call write to the CRM?
 
-Every AI call generates structured data. Here is what your CRM should receive after each conversation:
+HubSpot's calls API is a good checklist, because each item has its own field:
 
-### Essential Fields (Must Have)
+| What              | HubSpot field                          | Why it matters                                |
+| ----------------- | -------------------------------------- | --------------------------------------------- |
+| When              | hs_timestamp (required)                | Places the call on the record timeline        |
+| Direction         | hs_call_direction                      | Inbound and outbound in separate reports      |
+| Outcome           | hs_call_disposition                    | Connected, voicemail, no answer, wrong number |
+| Length            | hs_call_duration (ms)                  | Talk-time reports                             |
+| Numbers           | hs_call_from_number, hs_call_to_number | Matching and caller ID checks                 |
+| Summary and notes | hs_call_body                           | What the rep reads before the next call       |
+| Recording         | hs_call_recording_url                  | HTTPS .mp3 or .wav links play on the record   |
+| Owner             | hubspot_owner_id                       | Who follows up                                |
 
-| Data Field          | What It Contains                                | Why It Matters                     |
-| ------------------- | ----------------------------------------------- | ---------------------------------- |
-| Contact name        | Prospect's full name                            | Record creation and identification |
-| Phone number        | Verified number from the call                   | Follow-up contact                  |
-| Company name        | Prospect's company                              | Account mapping                    |
-| Job title           | Prospect's role                                 | Authority qualification            |
-| Call outcome        | Qualified, not interested, follow up, voicemail | Pipeline stage assignment          |
-| Intent score        | 1 to 100 scoring from AI qualification          | Prioritize follow-up queue         |
-| Next step           | Meeting booked, follow-up scheduled, nurture    | Workflow trigger                   |
-| Call recording link | URL to the full call audio                      | Rep preparation and coaching       |
+Add your own fields for qualification answers (budget, timeline, next step) so workflows can act on them. For the questions an AI agent should ask before writing these, see [AI voice agents for lead qualification](/blog/real-time-ai-lead-qualification-over-phone-2026). For appointment tools that only connect through Zapier, see [AI phone agents that book appointments](/blog/how-ai-voice-agents-book-appointments-calendar-sms-2026).
 
-### Advanced Fields (High Value)
+## Frequently asked questions
 
-| Data Field            | What It Contains                             | Why It Matters                    |
-| --------------------- | -------------------------------------------- | --------------------------------- |
-| Qualification answers | Budget, timeline, authority, needs           | Full context for callback         |
-| Objections raised     | "Already have a solution," "No budget," etc. | Prepare rep for specific concerns |
-| Competitor mentions   | Named competitors the prospect referenced    | Competitive intelligence          |
-| Call transcript       | Full text of the AI conversation             | Searchable call history           |
-| Campaign source       | Which campaign generated this call           | Attribution and ROI tracking      |
-| Call duration         | Length of conversation                       | Engagement quality signal         |
-| AI scenario version   | Which script version was used                | A/B test tracking                 |
+### Which AI cold calling platforms integrate with a CRM?
 
-### Optional Fields (Nice to Have)
+On their own pages on 28 Dec 2026: Nooks integrates with HubSpot and Salesforce (other CRMs by CSV upload); Orum names Salesforce and HubSpot; Kixie names HubSpot, Salesforce, Zoho and Pipedrive with two-way sync on every plan. CallRail, a call tracking tool for marketing teams, names HubSpot and Salesforce.
 
-| Data Field           | What It Contains                       | Why It Matters        |
-| -------------------- | -------------------------------------- | --------------------- |
-| Sentiment score      | Positive, neutral, negative            | Risk flagging         |
-| Follow-up preference | "Call me Tuesday" or "Email is better" | Personalized outreach |
-| Referral mention     | "My colleague [Name] mentioned you"    | Referral tracking     |
+### Which tools transcribe calls and update the CRM automatically?
 
----
+HubSpot transcribes recorded calls for users with a Sales Hub or Service Hub Professional or Enterprise seat, including some third-party calling apps. Zoho CRM transcribes call recordings with Zia. CallRail includes call transcription on every plan from \$50 a month and sends calls and leads to HubSpot. Nooks records, transcribes and summarises calls; Orum records and summarises them; both sync to HubSpot and Salesforce.
 
-## CRM-Specific Integration Guides
+### How do I connect an AI calling tool to Salesforce in 2026?
 
-### HubSpot Integration
+Use the vendor app from the Salesforce AppExchange, or for a custom build use Salesforce Voice with Partner Telephony. Salesforce says Open CTI is deprecated, unavailable for newly created orgs, and scheduled for retirement in February 2028, so do not start a new Open CTI build.
 
-**Integration method:** Native connector or webhook to HubSpot's API
+### What data should an AI call write to the CRM?
 
-**Step-by-step setup:**
+At least the call direction, outcome, duration, the from and to numbers, a summary, the recording link and the record it belongs to. HubSpot calls API has a field for each of these, for example hs_call_disposition for the outcome and hs_call_recording_url for an HTTPS recording link.
 
-1. **Connect your HubSpot account** in [Tough Tongue AI](https://app.toughtongueai.com/) integration settings. Authorize with your HubSpot API key or OAuth.
+**Related:** [How to choose an AI calling platform](/blog/ai-calling-buyers-guide-how-to-evaluate-choose-platform-2026) · [AI calling software compared by price](/blog/top-ai-calling-software-platforms-2026) · [AI voice agents for contact centres](/blog/ai-calling-contact-centers-beyond-ivr-2026)
 
-2. **Map data fields.** Match Tough Tongue AI output fields to HubSpot contact properties:
+## Sources
 
-| Tough Tongue AI Field | HubSpot Property                       |
-| --------------------- | -------------------------------------- |
-| Contact name          | First Name + Last Name                 |
-| Phone number          | Phone Number                           |
-| Company               | Company Name                           |
-| Job title             | Job Title                              |
-| Intent score          | Custom property: AI Intent Score       |
-| Call outcome          | Lead Status                            |
-| Next step             | Custom property: AI Next Step          |
-| Call recording        | Custom property: AI Call Recording URL |
-| Qualification answers | Note on contact timeline               |
+All read on 28 Dec 2026.
 
-3. **Create custom properties** in HubSpot for AI-specific data (Intent Score, AI Call Recording, AI Next Step) under Settings > Properties > Contact Properties.
-
-4. **Set up HubSpot workflows** triggered by AI call data:
-
-| Trigger                         | Workflow Action                                              |
-| ------------------------------- | ------------------------------------------------------------ |
-| Intent score above 70           | Assign to senior SDR + create task "Call back within 1 hour" |
-| Call outcome = "Qualified"      | Move to "Qualified" pipeline stage + notify AE               |
-| Call outcome = "Follow up"      | Add to follow-up email sequence                              |
-| Call outcome = "Not interested" | Move to "Nurture" list + enroll in long-term drip            |
-| Competitor mentioned            | Alert competitive intelligence team                          |
-
-5. **Test the integration** by running 5 test calls. Verify that data appears on the correct HubSpot contact record, custom properties are populated, and workflows fire correctly.
-
-### Salesforce Integration
-
-**Integration method:** Webhook to Salesforce API or native connector
-
-**Step-by-step setup:**
-
-1. **Connect your Salesforce instance** in [Tough Tongue AI](https://app.toughtongueai.com/) integration settings. Use your Salesforce API credentials or Connected App.
-
-2. **Map data fields:**
-
-| Tough Tongue AI Field | Salesforce Field                     |
-| --------------------- | ------------------------------------ |
-| Contact name          | Contact: Name                        |
-| Phone number          | Contact: Phone                       |
-| Company               | Account: Name                        |
-| Call outcome          | Lead: Status                         |
-| Intent score          | Custom field: AI_Intent_Score\_\_c   |
-| Qualification answers | Task: Description                    |
-| Call recording        | Custom field: AI_Call_Recording\_\_c |
-| Next step             | Task: Subject + Due Date             |
-
-3. **Create custom fields** in Salesforce for AI data. Navigate to Setup > Object Manager > Contact > Fields & Relationships > New. Create fields for AI Intent Score (Number), AI Call Recording (URL), and AI Scenario (Text).
-
-4. **Build Salesforce Flows** triggered by AI data:
-
-| Trigger                                  | Flow Action                                  |
-| ---------------------------------------- | -------------------------------------------- |
-| New Contact with AI_Intent_Score &gt; 70 | Create Opportunity + Assign to AE            |
-| Lead Status changed to "AI Qualified"    | Convert Lead to Contact + Create Opportunity |
-| AI call recording logged                 | Create Task for rep to review recording      |
-| Competitor mentioned in call             | Create task for competitive team             |
-
-5. **Test with 5 calls.** Verify Contact creation, custom field population, and Flow triggers.
-
-### Zoho CRM Integration
-
-**Integration method:** Webhook to Zoho CRM API or Zoho Flow
-
-**Step-by-step setup:**
-
-1. **Connect Zoho CRM** in [Tough Tongue AI](https://app.toughtongueai.com/) integration settings using your Zoho API key.
-
-2. **Map data fields:**
-
-| Tough Tongue AI Field | Zoho CRM Field                 |
-| --------------------- | ------------------------------ |
-| Contact name          | Contact: Full Name             |
-| Phone number          | Contact: Phone                 |
-| Company               | Account: Account Name          |
-| Intent score          | Custom field: AI Intent Score  |
-| Call outcome          | Lead Status                    |
-| Call recording        | Custom field: AI Recording URL |
-| Next step             | Activity: Subject              |
-
-3. **Create custom fields** in Zoho CRM under Setup > Customization > Modules > Contacts > Fields > Add Custom Field.
-
-4. **Build Zoho Workflows:**
-
-| Trigger                      | Workflow Action                           |
-| ---------------------------- | ----------------------------------------- |
-| AI Intent Score &gt; 70      | Assign to owner + create task             |
-| Lead Status = "AI Qualified" | Move to sales pipeline + notify owner     |
-| AI Intent Score &lt; 30      | Add to nurture campaign in Zoho Campaigns |
-
-5. **Test and validate** with 5 test calls across different outcomes.
-
----
-
-## Webhook Integration (for Any CRM)
-
-If your CRM is not HubSpot, Salesforce, or Zoho, [Tough Tongue AI](https://app.toughtongueai.com/) supports webhook integration with any system that accepts HTTP POST requests.
-
-### How Webhooks Work
-
-1. After every AI call, Tough Tongue AI sends a JSON payload to your webhook URL
-2. Your CRM or middleware (Zapier, Make, n8n) receives the payload
-3. The payload is mapped to CRM fields and processed
-
-### Sample Webhook Payload Structure
-
-```
-Contact Name: [Name]
-Phone: [Number]
-Company: [Company]
-Intent Score: [0-100]
-Call Outcome: [qualified/not_interested/follow_up/voicemail]
-Qualification Answers: [structured responses]
-Objections: [list of objections raised]
-Next Step: [meeting_booked/follow_up/nurture]
-Call Recording: [URL]
-Call Duration: [seconds]
-Campaign: [campaign name]
-Timestamp: [ISO datetime]
-```
-
-### Using Zapier or Make as Middleware
-
-If direct webhook integration is complex, use a middleware tool:
-
-1. **Zapier:** Create a Zap with "Webhook by Zapier" as the trigger, map fields, and push to your CRM as the action
-2. **Make (Integromat):** Create a scenario with a Webhook module, add data mapping, and connect to your CRM module
-3. **n8n:** Self-hosted option. Create a webhook node, add transformation, and push to CRM
-
----
-
-## Building Automated Workflows Around AI Call Data
-
-### The Lead Routing Workflow
-
-**Goal:** Every AI-qualified lead reaches the right rep within minutes.
-
-| AI Call Result                 | CRM Action                               | Timeline      |
-| ------------------------------ | ---------------------------------------- | ------------- |
-| High intent (score 80+)        | Assign to top closer, create urgent task | Immediate     |
-| Medium intent (score 50 to 79) | Assign to SDR team, create task          | Within 1 hour |
-| Low intent (score below 50)    | Add to nurture sequence                  | Automated     |
-| Voicemail / no answer          | Schedule AI follow-up call               | Next day      |
-
-### The Follow-Up Sequence Workflow
-
-**Goal:** No lead falls through the cracks after an AI call.
-
-| Day     | Channel | Action                                   |
-| ------- | ------- | ---------------------------------------- |
-| Day 0   | AI Call | Initial qualification call               |
-| Day 0   | Email   | Send summary of AI call + resources      |
-| Day 1   | Task    | Rep calls back qualified leads           |
-| Day 3   | Email   | Follow-up with relevant case study       |
-| Day 7   | AI Call | Re-engagement call for unconnected leads |
-| Day 14  | Email   | Value-add content                        |
-| Day 30+ | Email   | Long-term nurture drip                   |
-
-### The Reporting Workflow
-
-**Goal:** Track AI calling ROI in your existing CRM reports.
-
-Create CRM reports that answer:
-
-- How many leads did AI calling qualify this month?
-- What is the conversion rate from AI-qualified to opportunity?
-- What is the average time from AI call to closed deal?
-- Which AI campaign generated the most revenue?
-- What is the cost per AI-qualified lead vs. human-qualified lead?
-
----
-
-## Common Integration Mistakes to Avoid
-
-### Mistake 1: Not Creating Custom Fields
-
-If you try to shoehorn AI data into existing CRM fields that were designed for manual entry, you lose the structured value. Create dedicated custom fields for AI-specific data.
-
-### Mistake 2: Missing the Follow-Up Trigger
-
-Setting up data push without automated follow-up workflows means your reps still need to manually check for new AI-qualified leads. Build workflows that automatically assign leads and create tasks.
-
-### Mistake 3: Ignoring Call Recordings
-
-The call recording URL is one of the most valuable pieces of data AI calling generates. Make sure it is linked to the contact record and easily accessible. Reps who listen to the AI recording before callback are dramatically more prepared.
-
-### Mistake 4: Not Testing Every Outcome
-
-Test all call outcomes (qualified, not interested, voicemail, follow-up) before going live. Each outcome should trigger a different CRM workflow. A "not interested" lead should not enter the same pipeline as a "qualified" lead.
-
----
-
-## Book Your Demo
-
-See AI calling CRM integration in action with your specific CRM.
-
-**Book a free 30-minute live demo with Ajitesh:**
-
-**[Book your demo at cal.com/ajitesh/30min](https://cal.com/ajitesh/30min)**
-
-In 30 minutes you will see:
-
-- Live CRM data push from an AI call
-- Field mapping and custom property setup
-- Automated workflow triggers based on AI call outcomes
-- Reporting dashboards that track AI calling ROI
-
-**Try it yourself today:** [Explore Tough Tongue AI](https://app.toughtongueai.com/)
-
-**Or explore our collections:** [Browse Tough Tongue AI Collections](https://app.toughtongueai.com/collections/68556bd100739c46f6f39110/)
-
----
-
-## Frequently Asked Questions
-
-### Can AI calling integrate with my CRM?
-
-Yes. [Tough Tongue AI](https://app.toughtongueai.com/) integrates with major CRMs including HubSpot, Salesforce, Zoho, and any CRM that accepts webhooks. The integration pushes structured call data (contact details, qualification answers, intent scores, call recordings, next steps) automatically after every AI conversation. No manual data entry required.
-
-### What data does AI calling push to my CRM?
-
-AI calling pushes contact name, phone number, company, job title, call outcome, intent score, qualification answers, objections raised, competitor mentions, call recording link, call transcript, next step agreed, and campaign source. This gives your reps full context before every callback. You configure which fields to push in [Tough Tongue AI](https://app.toughtongueai.com/) integration settings.
-
-### Do I need a developer for CRM integration?
-
-Not with [Tough Tongue AI](https://app.toughtongueai.com/). The platform offers no-code CRM integration through native connectors and webhook configuration. For HubSpot, Salesforce, and Zoho, setup involves connecting credentials, mapping fields, and testing. The entire process takes 30 minutes to 2 hours. For CRMs without native connectors, you can use middleware like Zapier or Make without any coding.
-
-### How do I automate follow-up based on AI call results?
-
-Set up CRM workflows that trigger on specific AI call data. For example: when intent score is above 70, assign to a senior rep and create an urgent task. When call outcome is "follow up," enroll in an email sequence. When call outcome is "not interested," add to a long-term nurture list. Both HubSpot Workflows, Salesforce Flows, and Zoho Workflows support these automations.
-
-### Can I track AI calling ROI in my CRM?
-
-Yes. By pushing campaign source and call data into your CRM, you can build reports that track leads generated by AI calling through your entire pipeline. Track AI-qualified leads, AI-to-opportunity conversion rate, AI-attributed revenue, and cost per AI-qualified lead. This lets you prove AI calling ROI using your existing CRM reporting tools.
-
----
-
-_Disclaimer: CRM integration steps and field mappings described in this article are based on general platform capabilities and standard CRM configurations. Specific setup procedures may vary based on your CRM version, plan tier, and custom configurations. Always test integrations thoroughly in a sandbox environment before deploying to production._
-
-**External Sources:**
-
-- [HubSpot: API Documentation](https://developers.hubspot.com/)
-- [Salesforce: Platform Developer Documentation](https://developer.salesforce.com/)
-- [Zoho CRM: API Documentation](https://www.zoho.com/crm/developer/)
-- [Zapier: Automation Platform](https://zapier.com/)
+- [HubSpot: review call recordings and transcripts](https://knowledge.hubspot.com/calling/review-call-recordings-and-transcripts): seat requirements, third-party apps, automatic associations.
+- [HubSpot developer docs: calls API](https://developers.hubspot.com/docs/api-reference/crm-calls-v3/guide): endpoint and call fields.
+- [Salesforce: Get started with Open CTI](https://developer.salesforce.com/docs/atlas.en-us.api_cti.meta/api_cti/sforce_api_cti_intro.htm): deprecation, retirement date, Salesforce Voice with Partner Telephony.
+- [Zoho CRM help: Telephony introduction](https://help.zoho.com/portal/kb/articles/telephony-introduction): PBX integration, admin permission, Zia call transcription.
+- [Kixie pricing](https://www.kixie.com/pricing/): plan features, dialer lines, trial, integrations.
+- [CallRail pricing](https://www.callrail.com/pricing) and [integrations](https://www.callrail.com/integrations): plans, transcription, HubSpot and Salesforce.
+- [Nooks pricing](https://www.nooks.ai/pricing): quote model, transcription, CRMs, CSV note.
+- [Orum pricing](https://www.orum.com/pricing) and [home page](https://www.orum.com/): seat minimum, trial, recordings, summaries, webhooks, CRMs.
+
+_Features and prices change often. Check the vendor's page before you buy._
