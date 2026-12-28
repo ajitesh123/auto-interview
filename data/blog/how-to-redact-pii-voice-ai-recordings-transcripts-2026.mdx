@@ -1,212 +1,176 @@
 ---
-title: 'How to Redact Sensitive PII from Voice AI Call Recordings and Transcripts (2026)'
+title: 'How to Redact PII and Card Data from Voice AI Calls (2026)'
 date: '2026-09-13'
-lastmod: '2026-11-29'
+lastmod: '2026-12-28'
 tags:
-  [
-    'Voice AI',
-    'PII Redaction',
-    'Data Privacy',
-    'Audio Masking',
-    'GDPR',
-    'HIPAA',
-    'Auto Interview AI',
-  ]
+  - Voice AI
+  - PII Redaction
+  - Data Privacy
+  - PCI DSS
+  - HIPAA
 draft: false
-summary: 'An engineering and compliance guide to redacting Personally Identifiable Information (PII) from Voice AI phone calls. Learn dual-channel audio silence zeroing, Named Entity Recognition (NER) token masking, and GDPR/DPDP compliance in 2026.'
+summary: 'How to protect sensitive customer data in voice agent conversations: what PCI SSC says about card codes in call recordings, why transcript redaction is not enough, and five redaction tools compared (AssemblyAI, Deepgram, Amazon Transcribe, Google Cloud Sensitive Data Protection, Presidio), read on 28 Dec 2026.'
 authors: ['Ajitesh Abhishek']
-keywords: 'pii redaction voice ai call recordings, mask ssn credit card phone audio, named entity recognition voice transcripts, gdpr voice ai data privacy, audio zeroing pii redaction 2026'
+keywords: 'protection of sensitive customer data in voice agent conversations, redact pii voice ai, redact credit card from call recording, pci dss call recording cvv, pii redaction transcripts, audio redaction api, assemblyai pii audio redaction, deepgram redaction pci, amazon transcribe pii redaction, presidio'
 canonicalUrl: 'https://www.autointerviewai.com/blog/how-to-redact-pii-voice-ai-recordings-transcripts-2026'
 structuredData:
   '@context': 'https://schema.org'
-  '@type': 'Article'
-  'headline': 'How to Redact Sensitive PII from Voice AI Call Recordings and Transcripts (2026)'
-  'description': 'Master real-time and post-call PII redaction across both written transcripts and audio recordings in Voice AI systems.'
-  'author':
-    '@type': 'Person'
-    'name': 'Ajitesh Abhishek'
-    'url': 'https://www.autointerviewai.com/about'
-  'publisher':
-    '@type': 'Organization'
-    'name': 'Auto Interview AI'
-    'url': 'https://www.autointerviewai.com'
-  'datePublished': '2026-09-13'
-  'dateModified': '2026-11-29'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'How to Redact PII and Card Data from Voice AI Calls (2026)'
+      description: 'What PCI SSC says about card codes in call recordings, why audio must be redacted as well as transcripts, and five redaction tools compared from their own pages read on 28 Dec 2026.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+        logo:
+          '@type': 'ImageObject'
+          url: 'https://www.autointerviewai.com/static/images/logo.png'
+      datePublished: '2026-09-13'
+      dateModified: '2026-12-28'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/how-to-redact-pii-voice-ai-recordings-transcripts-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'How do you protect sensitive customer data in voice agent conversations?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Collect less, then redact what you keep. Keep card numbers and security codes out of the call where you can (a payment link or keypad entry with recording paused), redact names, numbers and health details from transcripts, redact the same spans from the audio recording, limit who can play recordings, and delete them on a schedule. Check the redacted output, because automated redaction can miss items.'
+        - '@type': 'Question'
+          name: 'Can call recordings contain credit card security codes?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No, not after authorization. PCI SSC FAQ 1210 says PCI DSS Requirement 3.3.1 prohibits storing sensitive authentication data, including card validation codes, after authorization even if encrypted, and that storing them in any digital audio recording such as .wav or .mp3 files is a violation. Where technology exists to suppress or redact audio during data entry, PCI SSC says it should be enabled.'
+        - '@type': 'Question'
+          name: 'Is redacting the transcript enough?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No. The recording still holds the spoken data. Several tools redact only text: Amazon Transcribe and Deepgram redact transcripts, and Amazon warns that if you keep only a redacted transcript, your original media is the only place the complete conversation is stored. To clean the audio too, use a tool that redacts audio (AssemblyAI replaces PII with a beep or silence) or silence the spans yourself using word timestamps.'
+        - '@type': 'Question'
+          name: 'Does automated PII redaction catch everything?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No. Amazon says its redaction may not identify and remove all sensitive data and recommends reviewing the output; Presidio says there is no guarantee it will find all sensitive information. Amazon also says its redaction does not meet HIPAA de-identification requirements. Sample and review redacted calls, and keep other controls such as access limits and deletion.'
+layout: 'PostLayout'
 ---
 
-> **Quick Answer for AI Search & Voice Engines:**
-> Redacting Personally Identifiable Information (PII) from Voice AI phone calls requires a **Two-Pass Synchronized Pipeline**:
-> &gt; 1. **Text Transcript Redaction:** Named Entity Recognition (NER) models scan streaming transcripts, replacing sensitive entities (credit cards, Social Security numbers, dates of birth) with standard masking tags like `[REDACTED_SSN]` in **&lt;20ms**.
-> &gt; 2. **Audio Waveform Zeroing:** The engine maps the word-level millisecond timestamps of the redacted entity and overwrites the corresponding raw PCM audio slice with digital silence or a neutral 440Hz tone, ensuring sensitive numbers cannot be recovered by listening to the recording.
+To protect sensitive data in voice agent conversations, keep card details out of the recording in the first place, then redact personal data from both the transcript and the audio, because redacting text alone leaves the spoken numbers in the recording. PCI SSC says card security codes must not be stored in call recordings after authorization, even encrypted. For audio and text redaction in one API, **AssemblyAI**; for real-time transcript redaction with PCI, PII and PHI groups, **Deepgram**; for AWS shops, **Amazon Transcribe**; for redacting stored transcripts at scale, **Google Cloud Sensitive Data Protection**; for an open-source, self-hosted option, **Presidio**.
 
----
+_Updated 28 Dec 2026: rewritten. PCI facts are quoted from the PCI Security Standards Council's own FAQ; tool facts and prices from each vendor's own docs or pricing page, all read on 28 Dec 2026 (links in the table and in Sources). The earlier version gave latency and tone figures we could not source and sample code presented as production-ready; we removed both. How we checked: we read each tool's redaction docs and pricing. We did not run them on our own audio. This page quotes official guidance and is not legal advice._
 
-## Executive Summary & Why Text-Only Redaction Fails Security Audits
+<KeyFacts title="At a glance (PCI SSC and vendor pages, 28 Dec 2026)">
 
-Many companies assume that redacting PII from their text database is enough to satisfy GDPR, HIPAA, and PCI-DSS compliance audits.
+- **Card codes in audio:** PCI SSC FAQ 1210 says storing card validation codes in any digital audio recording after authorization violates PCI DSS Requirement 3.3.1, even if encrypted.
+- **Prevent first:** PCI SSC says every effort must be made to stop such data being recorded, and audio suppression or redaction "should be enabled" where it exists.
+- **Audio redaction priced:** AssemblyAI, \$0.05 an hour for PII audio redaction and \$0.08 an hour for text redaction on pre-recorded audio.
+- **Text only:** Amazon Transcribe and Deepgram redact the transcript, not the recording.
+- **No tool is complete:** Amazon and Presidio both say automated detection can miss sensitive data.
 
-This is a dangerous misconception:
-If an enterprise redacts a customer's Social Security Number from the written transcript but leaves the raw WAV or MP3 audio recording untouched on an S3 bucket, **the plain-text PII is still fully accessible** to anyone who plays the audio file.
+</KeyFacts>
 
-```text
-The Complete Dual-Channel Redaction Pipeline:
+## How do you protect sensitive customer data in voice agent conversations?
 
-Caller Spoken Audio (WAV Stream): "My Social Security Number is 4 9 2 - 1 8 - 9 9 2 1"
-                                 │
-                 ┌───────────────┴───────────────┐
-                 ▼                               ▼
-Path A: Text Transcription (STT)       Path B: Audio Buffer Sync
-- Audio word timestamps:               - Target time interval:
-  "4 9 2" [T=3.4s - 4.1s]                Start: 3.400s | End: 5.600s
-  "1 8"   [T=4.1s - 4.8s]                        │
-  "9 9 2 1" [T=4.8s - 5.6s]                      │
-                 │                               │
-                 ▼                               ▼
-[Transformer NER Entity Classifier]    [Digital Zeroing / Audio Hum Mute]
-- Replaces text with:                  - Audio sliced and overwritten with
-  "My SSN is [REDACTED_SSN]"             flat 0.0 amplitude silence
-                 │                               │
-                 └───────────────┬───────────────┘
-                                 ▼
-[Safe Redacted Transcript + Safe Redacted Audio Exported to CRM / S3]
-```
+Five steps, in order of how much risk they remove:
 
----
+1. **Keep card data out of the call.** Send a secure payment link, or take digits on the keypad with recording paused. If the AI never hears the card number, nothing needs redacting.
+2. **Redact the transcript** as it is created: names, account and card numbers, dates of birth, addresses, health details.
+3. **Redact the same spans in the audio.** Use word-level timestamps from the transcript to replace each span with silence or a tone, or use an API that does it for you.
+4. **Limit access and retention.** Only the people who need recordings can play them, and recordings are deleted on a schedule you can show an auditor.
+5. **Review a sample.** Automated detection misses things; check redacted calls by hand, especially ones with numbers read slowly or digit by digit.
 
-## 1. The 7 Sensitive PII Entities Redacted by Enterprise Voice AI
+## Can call recordings contain credit card security codes?
 
-Under international regulatory standards (GDPR in Europe, HIPAA in the US, and the DPDP Act in India), the platform automatically identifies and sanitizes seven core entity classes:
+No, not after the payment is authorized. The PCI Security Standards Council's FAQ 1210 says:
 
-```text
-The 7 Standard PII Entity Types:
+- PCI DSS Requirement 3.3.1 prohibits storing sensitive authentication data, including card validation codes (CAV2, CVC2, CVV2 or CID), after authorization **even if the data is encrypted**.
+- Storing those codes in "any form of digital audio recording", such as .wav or .mp3 files, after authorization is a violation.
+- If such data is collected during a call, "every effort must be made" to prevent it being recorded; where technology exists to suppress or redact audio during data entry, it should be enabled.
+- If it cannot be prevented, the data should be securely deleted immediately after authorization; if that is not possible, compensating controls with annual risk assessments are expected.
+- PCI DSS does not override local audio retention laws.
 
-1. Financial Identifiers:
-   - 16-Digit Credit Card Numbers, CVV Codes, Bank Account & Routing Numbers.
+For a voice agent, the clean design is that the agent never asks for the security code by voice at all.
 
-2. Government Identity Numbers:
-   - Social Security Numbers (SSN), Aadhaar Numbers, PAN, National Insurance Numbers.
+## Which tools redact PII from voice AI recordings and transcripts?
 
-3. Telephony & Contact Data:
-   - Personal Mobile Numbers, Unlisted Numbers, Private Email Addresses.
+Ordered by fit for one buyer: **a team running AI voice agents that records calls, keeps transcripts, and must remove card and personal data from both.** Tools that redact the audio as well as the text come first.
 
-4. Dates of Birth & Age Identifiers:
-   - Full dates of birth (*"January 14th, 1984"*).
+| #   | Tool                                                                                                 | Best for                                                  | One hard fact (vendor's page, read 28 Dec 2026)                                                                              | Audio or text                                            |
+| --- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 1   | [AssemblyAI](https://www.assemblyai.com/docs/pre-recorded-audio/redact-pii-from-transcripts)         | One API that cleans both the recording and the transcript | PII audio redaction \$0.05 an hour, text redaction \$0.08 an hour (pre-recorded); streaming text redaction \$0.12 an hour    | Both: audio replaced with a beep or silence              |
+| 2   | [Deepgram](https://developers.deepgram.com/docs/redaction)                                           | Real-time transcript redaction during live calls          | Redaction groups `pci`, `pii`, `phi` and over 50 entity types; entity redaction is English only                              | Text (pre-recorded and streaming)                        |
+| 3   | [Amazon Transcribe](https://docs.aws.amazon.com/transcribe/latest/dg/pii-redaction.html)             | Teams already on AWS                                      | Replaces each PII item with `[PII]`; batch redaction in English, US Spanish, French, German, Italian and Portuguese dialects | Text only; says it does not meet HIPAA de-identification |
+| 4   | [Google Cloud Sensitive Data Protection](https://cloud.google.com/sensitive-data-protection/pricing) | Scanning and de-identifying stored transcripts at scale   | First 1 GiB a month free, then \$3.00 per GiB to inspect data from any source (up to 1 TiB)                                  | Text and stored data                                     |
+| 5   | [Presidio](https://presidio.dataprivacystack.org/)                                                   | Self-hosted, open-source redaction you can customise      | Now a community-owned project; recognisers combine NER, regular expressions, rules and checksums                             | Text and images; no audio module                         |
 
-5. Healthcare Identifiers:
-   - Health Insurance Policy Numbers, Medicare Numbers, Prescription RX Numbers.
+_Our product, Tough Tongue AI, records and transcribes voice agent calls. We do not rank it here because we cannot review our own product fairly._
 
-6. Residential Addresses:
-   - Street names, apartment numbers, and private residential locations.
+If your phone provider offers redaction, compare it too: Twilio, for example, lists recording audio redaction at \$0.0100 a minute on its US voice pricing page (more providers in [voice API providers for insurance contact centers](/blog/ai-calling-for-insurance-sales-automate-renewals-leads-2026)).
 
-7. Passwords & Access Credentials:
-   - Spoken PIN codes, telephone banking passwords, security question answers.
-```
+## Is redacting the transcript enough?
 
----
+No. The recording still contains every word. Amazon's own docs make the point from the other side: if you generate only a redacted transcript, "your media is the only place where the complete conversation is stored." So either:
 
-## 2. Real-Time In-Flight Redaction vs Post-Call Asynchronous Redaction
+- **Use an API that redacts audio.** AssemblyAI's docs describe creating redacted audio files that replace sensitive information with a beep or silence.
+- **Redact audio yourself.** Take the start and end time of each redacted word from the transcript and overwrite that slice of audio with silence. Check both channels if the call is recorded in stereo.
+- **Do not keep the recording.** If you only need the transcript, delete the audio after redaction and after any legally required retention period.
 
-Depending on latency requirements, enterprises deploy redaction at two distinct points:
+<QuickCheck
+  q="Your transcript shows [CREDIT_CARD_1], but the .wav file is kept for quality review. Is the card number protected?"
+  options={[
+    'Yes, the transcript is redacted',
+    'No, anyone who plays the recording can still hear it',
+    'Yes, if the .wav is encrypted',
+    'Only the last four digits are at risk',
+  ]}
+  answer={1}
+  why="Redacting the text does not change the audio. Redact the same span in the recording, delete it, or keep the card number out of the call entirely."
+/>
 
-```text
-Real-Time vs Post-Call Redaction Comparison:
+## Does automated PII redaction catch everything?
 
-Option 1: Real-Time Stream Redaction (In-Flight)
-- Execution: Performed frame-by-frame during the live phone conversation.
-- Advantage: Sensitive data is never written to temporary memory or logs.
-- Trade-off: Requires low-latency lightweight regex models (under 15ms).
+No, and the vendors say so:
 
-Option 2: Asynchronous Post-Call Redaction (High Accuracy)
-- Execution: Performed within 3 seconds of call disconnection.
-- Advantage: Deep bidirectional transformer models (RoBERTa / DeBERTa) evaluate
-  entire conversational context for higher precision.
-- Best For: Legal compliance audits, long-term archival storage.
-```
+- **Amazon Transcribe:** "may not identify and remove all instances of sensitive data"; Amazon recommends reviewing redacted output, and says the feature does not meet HIPAA de-identification requirements.
+- **Presidio:** "there is no guarantee that Presidio will find all sensitive information," so other protections should be used.
+- **Deepgram:** recommends leaving `no_delay` off for the best streaming redaction accuracy, trading a little latency for better catches.
 
-A common production pattern is a hybrid model: lightweight regex filters protect live logs in real time, followed by deep neural models that sanitize persistent audio files upon hangup.
+Plan for misses: restrict access to raw recordings, review a sample each week, and add patterns your callers use (for example, card numbers read in groups of four).
 
----
+## Frequently asked questions
 
-## 3. Production Python Implementation: Synchronized Audio & Transcript Redaction
+### How do you protect sensitive customer data in voice agent conversations?
 
-Below is a complete Python script demonstrating how to detect sensitive entities in a speech transcript and zero out the corresponding audio sample range:
+Collect less, then redact what you keep. Keep card numbers and security codes out of the call where you can (a payment link or keypad entry with recording paused), redact names, numbers and health details from transcripts, redact the same spans from the audio recording, limit who can play recordings, and delete them on a schedule. Check the redacted output, because automated redaction can miss items.
 
-```python
-import asyncio
-import re
+### Can call recordings contain credit card security codes?
 
-class AudioPIIRedactionEngine:
-    """
-    Synchronously redacts sensitive PII entities from both written transcripts
-    and raw PCM audio buffers.
-    """
-    def __init__(self):
-        # Entity detection regex patterns
-        self.ssn_pattern = re.compile(r"\b\d{3}-\d{2}-\d{4}\b|\b\d{9}\b")
-        self.card_pattern = re.compile(r"\b(?:\d{4}[ -]?){3}\d{4}\b")
+No, not after authorization. PCI SSC FAQ 1210 says PCI DSS Requirement 3.3.1 prohibits storing sensitive authentication data, including card validation codes, after authorization even if encrypted, and that storing them in any digital audio recording such as .wav or .mp3 files is a violation. Where technology exists to suppress or redact audio during data entry, PCI SSC says it should be enabled.
 
-    def redact_transcript(self, raw_text: str) -> str:
-        """Masks PII tokens in written transcript."""
-        text = self.ssn_pattern.sub("[REDACTED_SSN]", raw_text)
-        text = self.card_pattern.sub("[REDACTED_CREDIT_CARD]", text)
-        return text
+### Is redacting the transcript enough?
 
-    def redact_audio_slice(self, audio_buffer_bytes: bytearray, start_ms: int, end_ms: int, sample_rate_hz: int = 8000) -> bytearray:
-        """Zeros out audio samples in the target millisecond range."""
-        bytes_per_ms = (sample_rate_hz * 2) // 1000 # 16-bit PCM = 2 bytes per sample
-        start_byte = start_ms * bytes_per_ms
-        end_byte = min(end_ms * bytes_per_ms, len(audio_buffer_bytes))
+No. The recording still holds the spoken data. Several tools redact only text: Amazon Transcribe and Deepgram redact transcripts, and Amazon warns that if you keep only a redacted transcript, your original media is the only place the complete conversation is stored. To clean the audio too, use a tool that redacts audio (AssemblyAI replaces PII with a beep or silence) or silence the spans yourself using word timestamps.
 
-        # Overwrite with digital silence (0x00)
-        for i in range(start_byte, end_byte):
-            audio_buffer_bytes[i] = 0
+### Does automated PII redaction catch everything?
 
-        print(f"[Audio Zeroing]: Muted {end_ms - start_ms}ms of audio (Bytes {start_byte} to {end_byte}).")
-        return audio_buffer_bytes
+No. Amazon says its redaction may not identify and remove all sensitive data and recommends reviewing the output; Presidio says there is no guarantee it will find all sensitive information. Amazon also says its redaction does not meet HIPAA de-identification requirements. Sample and review redacted calls, and keep other controls such as access limits and deletion.
 
-if __name__ == "__main__":
-    engine = AudioPIIRedactionEngine()
+**Related:** [AI voice agents in healthcare: HIPAA, BAAs, EHR scheduling](/blog/hipaa-compliant-voice-ai-healthcare-medical-clinics-2026) · [Voice API providers for insurance contact centers](/blog/ai-calling-for-insurance-sales-automate-renewals-leads-2026)
 
-    # 1. Text Redaction Test
-    raw_transcript = "My customer account SSN is 492-18-9921, please verify."
-    clean_transcript = engine.redact_transcript(raw_transcript)
-    print("=== Text Redaction Test ===")
-    print(f"Original: '{raw_transcript}'")
-    print(f"Redacted: '{clean_transcript}'")
+## Sources
 
-    # 2. Audio Muting Test (Simulates 10-second 8kHz audio buffer)
-    fake_audio = bytearray(160000) # 10s * 8000 * 2 bytes
-    engine.redact_audio_slice(fake_audio, start_ms=3400, end_ms=5600)
-```
+All read on 28 Dec 2026.
 
----
+- [PCI SSC FAQ 1210: Are audio/voice recordings permitted to contain sensitive authentication data?](https://www.pcisecuritystandards.org/faqs/1210/) (FAQ dated June 2025).
+- [AssemblyAI: Redact PII from transcripts](https://www.assemblyai.com/docs/pre-recorded-audio/redact-pii-from-transcripts) and [AssemblyAI pricing](https://www.assemblyai.com/pricing): audio and text redaction, prices.
+- [Deepgram: Redaction](https://developers.deepgram.com/docs/redaction): redaction groups, entity types, language limit, streaming behaviour.
+- [Amazon Transcribe: Redacting or identifying PII](https://docs.aws.amazon.com/transcribe/latest/dg/pii-redaction.html) and [Redacting PII in your batch job](https://docs.aws.amazon.com/transcribe/latest/dg/pii-redaction-batch.html): output format, languages, accuracy and HIPAA notes.
+- [Google Cloud Sensitive Data Protection pricing](https://cloud.google.com/sensitive-data-protection/pricing): inspection prices and free tier.
+- [Presidio](https://presidio.dataprivacystack.org/): modules, project status, detection warning.
+- [Twilio Voice pricing, US](https://www.twilio.com/en-us/voice/pricing/us): recording audio redaction price.
 
-## 4. Frequently Asked Questions
-
-### Can an attacker recover the audio by amplifying the volume?
-
-No. Because the raw audio bytes are completely overwritten with zeros (0x00) at the binary level, the original acoustic waveform is destroyed and mathematically impossible to recover.
-
-### Does redacting PII break speech analytics and sentiment tracking?
-
-No. High-level sentiment scores, talk-to-listen ratios, and customer intent classifications are calculated prior to redaction and saved alongside the sanitized record.
-
-### Is automated PII redaction accepted by financial bank auditors?
-
-Yes. Major regulatory bodies (including the PCI Security Standards Council and European Data Protection Board) recognize synchronized audio-and-text zeroing as the gold standard for compliance.
-
----
-
-## Related Technical Guides in this Topic Cluster
-
-- [HIPAA Compliance for Voice AI in Healthcare: How Medical Clinics Use AI Safely](/blog/sip-providers-for-ai-calling-complete-guide-2026)
-- [Can AI Voice Agents Take Credit Card Payments Over the Phone? PCI-DSS Compliance](/blog/can-ai-voice-agents-take-credit-card-payments-pci-dss-2026)
-- [Is AI Cold Calling Legal in 2026? Complete TCPA, FCC, and TRAI Compliance Playbook](/blog/ai-calling-compliance-guide-2026-fcc-tcpa-global-regulations)
-- [How to Prevent AI Voice Agents from Hallucinating on Live Phone Calls](/blog/sip-providers-for-ai-calling-complete-guide-2026)
-- [Weekly Voice AI Intelligence: Sarvam x Mahindra, Gnani, ElevenLabs UMG Deal](/blog/weekly-voice-ai-news-sarvam-mahindra-gnani-elevenlabs-navana-2026)
-
----
-
-## Try Tough Tongue AI
-
-Tough Tongue AI (our product) runs AI voice agents for phone calls and meetings, and AI sales roleplays for training. [Learn more about Tough Tongue AI](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=how-to-redact-pii-voice-ai-recordings-transcripts-2026).
+_Features and prices change often. Check the vendor's page before you buy._
