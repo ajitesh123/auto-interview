@@ -472,6 +472,7 @@ Summary for Rahul:
 1. Improved the third post in the queue (AI note takers and privacy, 6,336 impressions); we were not on Google page 1 for it.
 2. It now explains the Otter.ai recording lawsuit, which US states need everyone's consent, India's DPDP and EU transfer rules, with a worked example, a consent line, a quiz and a five-step rollout, all sourced; the product plug is gone.
 3. Same address, nothing deleted. Suggestion: merge the five overlapping note-taker posts into this one when you decide where off-topic posts belong.
+
 - 28 Dec, about 14:45 (Rahul: "ok" to sorting the "Crawled - currently not indexed" list):
   - Search Console, Page indexing, report of 25 Dec: 263 URLs crawled but not indexed. 167 are tag pages and 4 are
     tag feeds (tag pages are already noindex,follow; Google has not re-read them yet), 12 are blog list pages, 6
@@ -483,3 +484,16 @@ Summary for Rahul:
   - Posts now: 447 (357 noindex, 90 indexed).
   - No technical cause found for the 21 Dec drop: robots.txt, canonicals and robots meta are correct on the main
     pages, no manual action, and no Google update started that day (core update ended 18 Dec, spam update 8-9 Dec).
+- 28 Dec, evening (Rahul: "views from any engine"; target 1,000 clicks a day across Google, Bing, Copilot, ChatGPT,
+  Brave/Claude, Perplexity). Research, baseline and audit in docs/research/2026-12-28-other-engines-\*.md and
+  docs/research/2026-12-28-copilot-grounding-queries.md.
+  - Bing Webmaster Tools (Rahul signed in): Bing search 135 clicks / 7.1K impressions in 3 months; Copilot cited us
+    46.1K times, about 1,200 a day until 2 Nov, about 30 a day since 3 Nov (cause not found).
+  - Hide tag changed to Google only for the 357 posts and the country pages (Copilot cited 17 of its top 25 from them).
+    IndexNow now sends them. Sitemap (Google) still leaves them out.
+  - Crawler fixes: IndexNow double-send bug, image crawling allowed, tag list pages noindex, text twins noindex,
+    canonicals never point to hidden posts, no scroll animation for bots, builder step titles, dead IndexNow endpoint
+    and old public/robots.txt removed. Umami analytics script was blocked by our CSP: fixed.
+  - Ownership: one linked JSON-LD graph (Auto Interview AI, parent Tough Tongue AI, founder), one publisher on posts,
+    "Made by Tough Tongue AI" footer line, About page names the people and contact@autointerviewai.com.
+  - In progress: citation-ready rewrites of the 8 most Copilot-cited Google-hidden posts.
