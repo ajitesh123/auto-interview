@@ -497,3 +497,11 @@ Summary for Rahul:
   - Ownership: one linked JSON-LD graph (Auto Interview AI, parent Tough Tongue AI, founder), one publisher on posts,
     "Made by Tough Tongue AI" footer line, About page names the people and contact@autointerviewai.com.
   - In progress: citation-ready rewrites of the 8 most Copilot-cited Google-hidden posts.
+- 28 Dec, night: citation rewrites (docs/research/2026-12-28-citation-rewrite-standard.md) of the 8 posts Copilot
+  cited most, all hidden from Google only, all live and checked (200, tables and charts render, self canonical):
+  top-5-ai-calling-agents-outbound-sales-2026, top-ai-calling-software-platforms-2026,
+  ai-calling-buyers-guide-how-to-evaluate-choose-platform-2026, best-ai-calling-software-auto-dealerships-2026,
+  best-ai-roleplay-platforms-2026 (canonical now points to itself), best-sales-roleplay-software-platforms-2026,
+  top-5-sales-enablement-platforms-remote-teams-2026, best-sales-training-platforms-2026 (now about B2B trainers and
+  kickoff providers). Vendor facts read from vendors' own pages on 28 Dec; unsourced numbers and our #1 placements
+  removed; Air AI dropped (FTC settlement, Mar 2026). Contact email is rahul@kiterulab.com everywhere (Rahul).
