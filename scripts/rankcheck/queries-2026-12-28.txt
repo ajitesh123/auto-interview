@@ -1,0 +1,63 @@
+# intent<TAB>query  (rank check baseline, 28 Dec 2026)
+brand	autointerviewai
+brand	auto interview ai
+resume	free resume builder
+resume	free resume builder with word download
+resume	ats resume checker
+resume	free ats resume checker
+resume	resume keyword checker
+resume	cover letter builder free
+resume	financial analyst resume sample
+resume	account executive resume
+resume	customer success manager resume
+resume	business analyst resume template word
+resume	data analyst resume template word free
+resume	product manager resume template
+resume	software engineer resume template word
+resume	internship resume template
+resume	founders office resume
+resume	chief of staff resume
+mock	free mock interview
+mock	ai mock interview free
+mock	mock interview online free
+mock	product manager mock interview
+questions	product manager interview questions
+questions	ai product manager interview questions
+questions	data analyst interview questions
+questions	business analyst interview questions
+questions	product analyst interview questions
+questions	financial analyst interview questions
+questions	customer success manager interview questions
+questions	founders office interview questions
+questions	chief of staff interview questions
+questions	forward deployed engineer interview questions
+salary	product manager salary india
+salary	data analyst salary india
+salary	business analyst salary india
+salary	founders office salary india
+salary	chief of staff salary india
+salary	ai product manager salary india
+salary	financial analyst salary india
+calculator	in hand salary calculator india
+calculator	gratuity calculator
+calculator	notice period calculator
+calculator	job offer comparison calculator
+answers	tell me about yourself answer
+answers	tell me about yourself for freshers
+answers	star method interview
+answers	why should we hire you answer
+case	guesstimate questions with answers
+case	guesstimate practice
+case	product case study interview examples
+case	salary negotiation email
+historical	top 5 ai tools real time objection handling
+historical	sip providers for ai calling
+historical	plivo vs vobiz
+historical	ai note takers privacy
+historical	best sales training companies india
+historical	top employee training companies india
+historical	gemini 3.5 transcribe vs deepgram nova 3
+historical	livekit vs pipecat
+historical	deepgram flux
+historical	paul graham essays summary
+historical	what is openai api
