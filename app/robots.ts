@@ -23,7 +23,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: ['/', '/llms.txt', '/llms-full.txt', '/_next/image'],
         disallow: ['/api/', '/*?*'],
       },
-      // Explicit rule for OpenAI ChatGPT Search (SearchGPT) retrieval crawler (grounded via Bing index)
+      // OpenAI's search crawler: builds the index ChatGPT search uses. A page must allow it to be
+      // eligible for ChatGPT search results (OpenAI bots doc, read 28 Dec 2026).
       {
         userAgent: 'OAI-SearchBot',
         allow: ['/', '/llms.txt', '/llms-full.txt', '/_next/image'],
@@ -50,7 +51,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: ['/', '/llms.txt', '/llms-full.txt', '/_next/image'],
         disallow: ['/api/', '/*?*'],
       },
-      // Parallel Web Systems crawler, one of Claude's web search providers since Oct 2026
+      // Parallel Web Systems' web crawler (parallel.ai/parallel-web-systems-bots). Which AI assistants use
+      // Parallel's results is not confirmed, so this rule only keeps it allowed like other search bots.
       {
         userAgent: ['ShapBot'],
         allow: ['/', '/llms.txt', '/llms-full.txt', '/_next/image'],

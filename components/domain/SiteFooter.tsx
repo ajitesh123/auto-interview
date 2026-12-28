@@ -220,8 +220,20 @@ export default function SiteFooter({ hideDemo = false }: { hideDemo?: boolean })
           ))}
         </div>
 
+        {/* Who runs the site (Dec 28 2026): one line on every page that uses this footer
+            (DomainLayout tool pages and role guides, blog posts, blog lists). */}
+        <p className="mt-8 text-center text-small text-fg-2">
+          Made by Tough Tongue AI. Who we are and how we check pages:{' '}
+          <Link
+            href="/about"
+            className="font-semibold text-signal-strong underline underline-offset-2 hover:text-fg"
+          >
+            About
+          </Link>
+        </p>
+
         {/* Hairline */}
-        <div className="mt-8 h-px bg-border" />
+        <div className="mt-6 h-px bg-border" />
 
         {/* Copyright */}
         <div className="mt-6 text-center text-caption text-fg-3">

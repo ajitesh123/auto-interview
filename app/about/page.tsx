@@ -7,6 +7,14 @@ import { ROLE_SALARIES } from '@/data/roleSalary'
 import { LESSONS } from '@/data/learnAi'
 import { PG_LESSONS } from '@/data/pgCourse'
 import { FREE_RESOURCE_COUNT } from '@/data/freeResources'
+import {
+  SITE_URL,
+  TTAI_URL,
+  ORG_ID,
+  CONTACT_EMAIL,
+  FOUNDER_ID,
+  parentOrgRef,
+} from '@/lib/siteEntities'
 
 /* Every count is computed from the site's own data files at build time. */
 const HUBS = ROLE_HUB_LIST.length
@@ -73,6 +81,23 @@ const RULES = [
   },
 ]
 
+/* Who runs the site. Only people already named in the repo (data/authors, app/layout.tsx), with
+   the profile links from their author files. Do not add people here without Rahul's OK. */
+const PEOPLE = [
+  {
+    name: 'Ajitesh Abhishek',
+    role: 'Founder, Auto Interview AI and Tough Tongue AI',
+    body: 'Studied engineering at IIT Delhi and an MBA at the Kellogg School of Management; earlier a product manager at Google Cloud.',
+    linkedin: 'https://www.linkedin.com/in/ajiteshnandan/',
+  },
+  {
+    name: 'Rahul Umare',
+    role: 'Growth, Tough Tongue AI',
+    body: 'Works on growth at Tough Tongue AI, the team behind Auto Interview AI. Studied at VNIT and IIT Delhi; based in Bengaluru.',
+    linkedin: 'https://www.linkedin.com/in/rahul-umare/',
+  },
+]
+
 const POLICIES = [
   { href: '/contact-policy', title: 'Contact us', body: 'Email and support hours' },
   { href: '/privacy-policy', title: 'Privacy policy', body: 'What we collect and why' },
@@ -89,13 +114,23 @@ export default function AboutPage() {
     url: 'https://www.autointerviewai.com/about',
     about: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: 'Auto Interview AI',
-      url: 'https://www.autointerviewai.com',
-      parentOrganization: {
-        '@type': 'Organization',
-        name: 'Tough Tongue AI',
-        url: 'https://www.toughtongueai.com',
+      url: `${SITE_URL}/`,
+      parentOrganization: parentOrgRef,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: CONTACT_EMAIL,
+        url: `${SITE_URL}/contact-policy`,
       },
+      member: PEOPLE.map((p) => ({
+        '@type': 'Person',
+        ...(p.name === 'Ajitesh Abhishek' ? { '@id': FOUNDER_ID } : {}),
+        name: p.name,
+        jobTitle: p.role,
+        sameAs: [p.linkedin],
+      })),
     },
   }
 
@@ -109,7 +144,7 @@ export default function AboutPage() {
       <section className="bg-bg">
         <div className={`${container} grid gap-10 py-10 md:py-16 lg:grid-cols-12`}>
           <div className="lg:col-span-6">
-            <p className={kicker}>About · Updated Nov 2026</p>
+            <p className={kicker}>About · Updated Dec 2026</p>
             <h1 className="mt-4 max-w-[20ch] text-h1 font-bold tracking-[-0.02em] text-fg md:text-display">
               Free interview prep you can check.
             </h1>
@@ -195,6 +230,73 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="who-title" className="pt-14 md:pt-20">
+        <div className={container}>
+          <div className="max-w-2xl">
+            <p className={kicker}>Who runs this site</p>
+            <h2 id="who-title" className="mt-3 text-h2 font-bold tracking-[-0.02em] text-fg">
+              Made by Tough Tongue AI
+            </h2>
+            <p className="mt-3 text-body text-fg-2">
+              Auto Interview AI is the free interview-prep site of Tough Tongue AI, which makes AI
+              voice agents for calls and meetings and AI roleplays for interview and sales practice.
+              These are the people behind it and how to reach us.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+            <li className="flex flex-col rounded-3xl bg-sun-soft p-5 sm:p-6">
+              <span className="text-caption font-semibold text-sun-ink">Company</span>
+              <h3 className="mt-2 text-h4 font-bold text-fg">Tough Tongue AI</h3>
+              <p className="mt-2 text-small text-fg-2">
+                Owns and runs Auto Interview AI, and runs the voice mock interviews on it.
+              </p>
+              <a
+                href={`${TTAI_URL}/?utm_source=autointerviewai&utm_medium=about&utm_campaign=about`}
+                className="mt-auto inline-flex min-h-11 items-center pt-3 text-small font-semibold text-signal-strong underline underline-offset-2"
+              >
+                toughtongueai.com →
+              </a>
+            </li>
+            {PEOPLE.map((p) => (
+              <li
+                key={p.name}
+                className="flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-6"
+              >
+                <span className="text-caption font-semibold text-fg-2">{p.role}</span>
+                <h3 className="mt-2 text-h4 font-bold text-fg">{p.name}</h3>
+                <p className="mt-2 text-small text-fg-2">{p.body}</p>
+                <a
+                  href={p.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer author"
+                  className="mt-auto inline-flex min-h-11 items-center pt-3 text-small font-semibold text-signal-strong underline underline-offset-2"
+                >
+                  LinkedIn →
+                </a>
+              </li>
+            ))}
+            <li className="flex flex-col rounded-3xl bg-leaf-soft p-5 sm:p-6">
+              <span className="text-caption font-semibold text-leaf-ink">Contact</span>
+              <h3 className="mt-2 text-h4 font-bold text-fg">Email us</h3>
+              <p className="mt-2 text-small text-fg-2">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-semibold text-fg underline underline-offset-2"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+              <Link
+                href="/contact-policy"
+                className="mt-auto inline-flex min-h-11 items-center pt-3 text-small font-semibold text-signal-strong underline underline-offset-2"
+              >
+                Contact page →
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 

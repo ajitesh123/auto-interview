@@ -12,6 +12,17 @@ import MitraBuddy from '@/components/mitra/MitraBuddy'
 import SiteMotion from '@/components/SiteMotion'
 import siteMetadata from '@/data/siteMetadata'
 import { ROLE_HUB_LIST } from '@/data/roleHubs'
+import {
+  SITE_URL,
+  TTAI_URL,
+  WEBSITE_ID,
+  ORG_ID,
+  PARENT_ORG_ID,
+  FOUNDER_ID,
+  SITE_NAME,
+  PARENT_NAME,
+  CONTACT_EMAIL,
+} from '@/lib/siteEntities'
 import { ThemeProviders } from './theme-providers'
 import { Metadata } from 'next'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/react'
@@ -177,163 +188,145 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
       {/* Main body content */}
       <body className="bg-bg pl-[calc(100vw-100%)] text-fg antialiased">
-        {/* JSON-LD Structured Data: WebSite Schema */}
+        {/* Site-wide JSON-LD (Dec 28 2026): one linked graph. Auto Interview AI (the site, its
+            organization and its free tools) and Tough Tongue AI (the company that makes it) are separate
+            nodes joined by parentOrganization, so engines do not merge the two brands. Ids: lib/siteEntities.ts */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              '@id': 'https://www.autointerviewai.com/#website',
-              name: 'Auto Interview AI',
-              alternateName: ['Autointerviewai', 'autointerviewai.com'],
-              url: 'https://www.autointerviewai.com/',
-              publisher: {
-                '@id': 'https://www.autointerviewai.com/#organization',
-              },
-              description: `Free interview prep: reported interview questions for ${ROLE_HUB_LIST.length} roles, salary data, one-page CV templates, Learn AI lessons, free job-search tools and a free AI mock interview by Tough Tongue AI. Plus guides on voice AI and AI sales training.`,
-            }),
-          }}
-        />
-
-        {/* Organization Schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              '@id': 'https://www.autointerviewai.com/#organization',
-              name: 'Auto Interview AI',
-              alternateName: ['Tough Tongue AI', 'Autointerviewai', 'Auto Interview AI Platform'],
-              url: 'https://www.autointerviewai.com/',
-              logo: {
-                '@type': 'ImageObject',
-                '@id': 'https://www.autointerviewai.com/#logo',
-                url: 'https://www.autointerviewai.com/static/images/logo.png',
-                caption: 'Auto Interview AI Logo',
-              },
-              founder: {
-                '@type': 'Person',
-                '@id': 'https://www.autointerviewai.com/#founder',
-                name: 'Ajitesh Abhishek',
-              },
-              contactPoint: {
-                '@type': 'ContactPoint',
-                contactType: 'Customer Support',
-                email: 'ajiteshleo@gmail.com',
-                availableLanguage: ['English', 'Hindi'],
-              },
-              description:
-                'Auto Interview AI is the free interview-prep, learning and blog site of Tough Tongue AI, which makes AI voice agents for calls and meetings and AI sales roleplay for training teams.',
-              areaServed: [
-                { '@type': 'Country', name: 'United States' },
-                { '@type': 'Country', name: 'India' },
-                { '@type': 'Country', name: 'United Kingdom' },
-                { '@type': 'Country', name: 'United Arab Emirates' },
-              ],
-              knowsAbout: [
-                'Voice AI Calling',
-                'AI Sales Training',
-                'SDR Onboarding',
-                'Cold Calling Practice',
-                'Objection Handling Simulation',
-                'MEDDPICC Sales Methodology',
-                'Applicant Tracking Systems',
-                'Interview Preparation',
-              ],
-            }),
-          }}
-        />
-
-        {/* SoftwareApplication Schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'SoftwareApplication',
-              '@id': 'https://www.autointerviewai.com/#software',
-              name: 'Auto Interview AI & Tough Tongue AI',
-              alternateName: ['Tough Tongue AI', 'Autointerviewai', 'AI Sales Roleplay Platform'],
-              operatingSystem: 'Web',
-              applicationCategory: 'BusinessApplication',
-              applicationSubCategory: 'SalesTrainingSoftware, CommunicationSoftware',
-              url: 'https://www.autointerviewai.com/',
-              image: 'https://www.autointerviewai.com/static/images/og-interview-ready.png',
-              description:
-                'Voice AI roleplay for practising interviews and sales calls (Tough Tongue AI), plus free in-browser career tools: resume keyword and ATS checks, answer builders, salary and notice-period calculators.',
-              author: {
-                '@id': 'https://www.autointerviewai.com/#organization',
-              },
-              featureList: [
-                'Voice mock interviews and sales call roleplay (Tough Tongue AI)',
-                `Reported interview questions with model answers for ${ROLE_HUB_LIST.length} roles`,
-                'One-page CV and resume Word templates',
-                'Free resume keyword checker and ATS resume checker',
-                'Free answer builders: tell me about yourself, why should we hire you, STAR',
-                'Free salary, notice period and gratuity calculators',
-              ],
-              offers: {
-                '@type': 'Offer',
-                price: '0',
-                priceCurrency: 'USD',
-                description: 'Free to start; the career tools on this site are free.',
-                seller: {
-                  '@id': 'https://www.autointerviewai.com/#organization',
-                },
-              },
-            }),
-          }}
-        />
-
-        {/* Person Schema for E-E-A-T (Founder Credentials) */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              '@id': 'https://www.autointerviewai.com/#founder',
-              name: 'Ajitesh Abhishek',
-              jobTitle: 'Founder',
-              worksFor: {
-                '@id': 'https://www.autointerviewai.com/#organization',
-              },
-              description:
-                'Founder of Auto Interview AI & Tough Tongue AI. Former Product Manager at Google Cloud; studied engineering at IIT Delhi and an MBA at the Kellogg School of Management.',
-              url: 'https://www.autointerviewai.com/about',
-              image: 'https://www.autointerviewai.com/static/images/avatar.png',
-              sameAs: [
-                'https://www.linkedin.com/in/ajiteshnandan/',
-                'https://github.com/ajitesh123',
-                'https://x.com/ajiteshleo',
-                'https://www.youtube.com/@ajiteshleo',
-              ],
-              alumniOf: [
+              '@graph': [
                 {
-                  '@type': 'CollegeOrUniversity',
-                  name: 'Indian Institute of Technology Delhi (IIT Delhi)',
+                  '@type': 'WebSite',
+                  '@id': WEBSITE_ID,
+                  name: SITE_NAME,
+                  alternateName: ['Autointerviewai', 'autointerviewai.com'],
+                  url: `${SITE_URL}/`,
+                  inLanguage: 'en',
+                  publisher: { '@id': ORG_ID },
+                  description: `Free interview prep: reported interview questions for ${ROLE_HUB_LIST.length} roles, salary data, one-page CV templates, Learn AI lessons, free job-search tools and a free AI mock interview by Tough Tongue AI. Plus guides on voice AI and AI sales training.`,
                 },
                 {
-                  '@type': 'CollegeOrUniversity',
-                  name: 'Kellogg School of Management, Northwestern University',
+                  '@type': 'Organization',
+                  '@id': ORG_ID,
+                  name: SITE_NAME,
+                  alternateName: ['Autointerviewai'],
+                  url: `${SITE_URL}/`,
+                  logo: {
+                    '@type': 'ImageObject',
+                    '@id': `${SITE_URL}/#logo`,
+                    url: `${SITE_URL}/static/images/logo.png`,
+                    caption: 'Auto Interview AI logo',
+                  },
+                  description:
+                    'Auto Interview AI is the free interview-prep, learning and blog site of Tough Tongue AI, which makes AI voice agents for calls and meetings and AI sales roleplay for training teams.',
+                  parentOrganization: { '@id': PARENT_ORG_ID },
+                  founder: { '@id': FOUNDER_ID },
+                  publishingPrinciples: `${SITE_URL}/about`,
+                  contactPoint: {
+                    '@type': 'ContactPoint',
+                    contactType: 'customer support',
+                    email: CONTACT_EMAIL,
+                    url: `${SITE_URL}/contact-policy`,
+                    availableLanguage: ['English', 'Hindi'],
+                  },
+                  areaServed: [
+                    { '@type': 'Country', name: 'United States' },
+                    { '@type': 'Country', name: 'India' },
+                    { '@type': 'Country', name: 'United Kingdom' },
+                    { '@type': 'Country', name: 'United Arab Emirates' },
+                  ],
+                  knowsAbout: [
+                    'Interview Preparation',
+                    'Applicant Tracking Systems',
+                    'Resume Writing',
+                    'Salary Negotiation',
+                    'Voice AI Calling',
+                    'AI Sales Training',
+                  ],
                 },
-              ],
-              knowsAbout: [
-                'Artificial Intelligence',
-                'Voice AI Calling',
-                'Speech-to-Speech Latency',
-                'B2B Sales Training',
-                'Sales Roleplay Simulation',
-                'SDR Onboarding Readiness',
-                'MEDDPICC Sales Methodology',
-                'Cold Calling Objection Handling',
-                'Applicant Tracking Systems',
-                'Natural Language Processing',
-                'Machine Learning',
-                'India TRAI & DPDP Compliance',
-                'USA TCPA Compliance',
+                {
+                  '@type': 'Organization',
+                  '@id': PARENT_ORG_ID,
+                  name: PARENT_NAME,
+                  url: TTAI_URL,
+                  description:
+                    'Tough Tongue AI makes AI voice agents for calls and meetings and AI voice roleplays for interview and sales practice. It runs the voice mock interviews on Auto Interview AI.',
+                  subOrganization: { '@id': ORG_ID },
+                  founder: { '@id': FOUNDER_ID },
+                },
+                {
+                  '@type': 'SoftwareApplication',
+                  '@id': `${SITE_URL}/#software`,
+                  name: SITE_NAME,
+                  alternateName: ['Autointerviewai'],
+                  operatingSystem: 'Web',
+                  applicationCategory: 'EducationalApplication',
+                  url: `${SITE_URL}/`,
+                  image: `${SITE_URL}/static/images/og-interview-ready.png`,
+                  description:
+                    'Free career tools: resume builder, resume keyword and ATS checks, cover letter builder, answer builders, salary and notice-period calculators, plus free voice mock interviews run by Tough Tongue AI.',
+                  author: { '@id': ORG_ID },
+                  publisher: { '@id': ORG_ID },
+                  featureList: [
+                    `Reported interview questions with model answers for ${ROLE_HUB_LIST.length} roles`,
+                    'Free resume builder and one-page CV and resume Word templates',
+                    'Free resume keyword checker and ATS resume checker',
+                    'Free answer builders: tell me about yourself, why should we hire you, STAR',
+                    'Free salary, notice period and gratuity calculators',
+                    'Free voice mock interviews (run by Tough Tongue AI)',
+                  ],
+                  offers: {
+                    '@type': 'Offer',
+                    price: '0',
+                    priceCurrency: 'USD',
+                    description: 'The career tools on this site are free.',
+                    seller: { '@id': ORG_ID },
+                  },
+                },
+                {
+                  '@type': 'Person',
+                  '@id': FOUNDER_ID,
+                  name: 'Ajitesh Abhishek',
+                  jobTitle: 'Founder',
+                  worksFor: [{ '@id': ORG_ID }, { '@id': PARENT_ORG_ID }],
+                  description:
+                    'Founder of Auto Interview AI & Tough Tongue AI. Former Product Manager at Google Cloud; studied engineering at IIT Delhi and an MBA at the Kellogg School of Management.',
+                  url: `${SITE_URL}/about`,
+                  image: `${SITE_URL}/static/images/avatar.png`,
+                  sameAs: [
+                    'https://www.linkedin.com/in/ajiteshnandan/',
+                    'https://github.com/ajitesh123',
+                    'https://x.com/ajiteshleo',
+                    'https://www.youtube.com/@ajiteshleo',
+                  ],
+                  alumniOf: [
+                    {
+                      '@type': 'CollegeOrUniversity',
+                      name: 'Indian Institute of Technology Delhi (IIT Delhi)',
+                    },
+                    {
+                      '@type': 'CollegeOrUniversity',
+                      name: 'Kellogg School of Management, Northwestern University',
+                    },
+                  ],
+                  knowsAbout: [
+                    'Artificial Intelligence',
+                    'Voice AI Calling',
+                    'Speech-to-Speech Latency',
+                    'B2B Sales Training',
+                    'Sales Roleplay Simulation',
+                    'SDR Onboarding Readiness',
+                    'MEDDPICC Sales Methodology',
+                    'Cold Calling Objection Handling',
+                    'Applicant Tracking Systems',
+                    'Natural Language Processing',
+                    'Machine Learning',
+                    'India TRAI & DPDP Compliance',
+                    'USA TCPA Compliance',
+                  ],
+                },
               ],
             }),
           }}

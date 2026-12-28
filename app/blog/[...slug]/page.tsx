@@ -9,6 +9,7 @@ import { components } from '@/components/MDXComponents'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import { sortPosts, coreContent, allCoreContent } from 'pliny/utils/contentlayer'
 import { allBlogs, allAuthors } from 'contentlayer/generated'
+import { FOUNDER_ID, publisherRef } from '@/lib/siteEntities'
 import type { Authors, Blog } from 'contentlayer/generated'
 import PostLayout from '@/layouts/PostLayout'
 import { Metadata } from 'next'
@@ -150,6 +151,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   const enhancedAuthors = authorDetails.map((author) => {
     return {
       '@type': 'Person',
+      // The founder's id matches the Person node in the site-wide graph (app/layout.tsx).
+      ...(author.name === 'Ajitesh Abhishek' ? { '@id': FOUNDER_ID } : {}),
       name: author.name,
       jobTitle: author.occupation || 'Author',
       url: `${siteMetadata.siteUrl}/about`,
@@ -227,6 +230,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     articleNode['image'] = ok[0] ?? siteMetadata.siteUrl + siteMetadata.socialBanner
   }
   articleNode['author'] = enhancedAuthors
+  // One publisher on every post, whatever the frontmatter says: the site, with Tough Tongue AI as its
+  // parent company (lib/siteEntities.ts). Some older frontmatter named Tough Tongue AI as publisher.
+  for (const n of nodes) if (n === articleNode || 'publisher' in n) n['publisher'] = publisherRef
   const citations = extractCitations(post.body.raw)
   if (citations.length > 0) articleNode['citation'] = citations
   const relatedLinks: string[] = []
