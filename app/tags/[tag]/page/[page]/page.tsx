@@ -40,6 +40,8 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://www.autointerviewai.com/tags/${encodeURI(slug(rawTag))}/page/${page}`,
     },
+    // Same as tag page 1: lists of post titles, kept for readers, not for search results.
+    robots: { index: false, follow: true },
   })
 }
 

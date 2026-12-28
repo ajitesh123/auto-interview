@@ -91,6 +91,15 @@ module.exports = () => {
           source: '/tags/:tag/feed.xml',
           headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
         },
+        {
+          // Plain-text twins for AI tools: readable by them, never a search result of their own.
+          source: '/blog/:slug*/llm.txt',
+          headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+        },
+        {
+          source: '/ai-calling/:country/llm.txt',
+          headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+        },
       ]
     },
     async redirects() {

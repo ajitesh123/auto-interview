@@ -60,12 +60,20 @@ export async function generateMetadata({
     }
   })
 
-  const canonicalUrl = post.canonicalUrl || `${siteMetadata.siteUrl}/blog/${slug}`
+  // A canonical that points to a noindexed post would drop both pages; point to this one instead.
+  const canonTarget = (post.canonicalUrl || '').match(/\/blog\/([^/?#]+)/)?.[1]
+  const canonicalUrl =
+    post.canonicalUrl && !(canonTarget && NOINDEX_POSTS.has(canonTarget))
+      ? post.canonicalUrl
+      : `${siteMetadata.siteUrl}/blog/${slug}`
 
+  // Add the site name only while the whole title stays within 65 characters (Bing and Google cut
+  // longer titles; the suffix is 20 characters, so titles up to 45 get it).
+  const TITLE_SUFFIX = ' | Auto Interview AI'
   const pageTitle =
-    post.title.length > 50 || post.title.includes('Auto Interview AI')
+    post.title.length + TITLE_SUFFIX.length > 65 || post.title.includes('Auto Interview AI')
       ? post.title
-      : `${post.title} | Auto Interview AI`
+      : `${post.title}${TITLE_SUFFIX}`
 
   return {
     title: {

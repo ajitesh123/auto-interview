@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/domain/Breadcrumbs'
 import ContentHubTabs from '@/components/domain/ContentHubTabs'
 import FAQSection from '@/components/domain/FAQSection'
 import {
+  getAllDomains,
   getSubDomainBySlug,
   getAllSubDomainSlugs,
   generateBreadcrumbs,
@@ -27,7 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!result) return {}
 
   const { domain, subDomain } = result
-  const title = `${subDomain.name} Interview Questions & Prep Kit`
+  // Two sections can share a name (CA and B.Com both have "Taxation"): name the section then, so
+  // no two pages carry the same title.
+  const shared = getAllDomains().some(
+    (d) => d.slug !== domain.slug && d.subDomains.some((sd) => sd.name === subDomain.name)
+  )
+  const title = shared
+    ? `${subDomain.name} (${domain.name}) Interview Questions & Prep Kit`
+    : `${subDomain.name} Interview Questions & Prep Kit`
   const description = subDomain.aeoSummary
 
   return {

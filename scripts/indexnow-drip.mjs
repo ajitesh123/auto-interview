@@ -49,6 +49,38 @@ function isDraft(file) {
   }
 }
 
+// Pages we do not offer to search engines: noindexed posts and country pages (data/noindex.ts)
+// and blog paths that next.config.js redirects. IndexNow must never ask Bing to crawl them; the
+// sitemap leaves out the same set (app/sitemap.ts). Read as text: this script runs without a TS
+// loader. If the file cannot be read, nothing is filtered and a warning is printed.
+function hiddenPaths() {
+  const blog = new Set()
+  let callingCountries = false
+  try {
+    const src = fs.readFileSync('data/noindex.ts', 'utf8')
+    for (const m of src.matchAll(/^\s+'([a-z0-9-]+)',?\s*$/gm)) blog.add(m[1])
+    callingCountries = /NOINDEX_CALLING_COUNTRIES\s*=\s*true/.test(src)
+  } catch {
+    console.log('  warning: data/noindex.ts not readable; noindexed pages are not filtered')
+  }
+  try {
+    const cfg = fs.readFileSync('next.config.js', 'utf8')
+    for (const m of cfg.matchAll(/source:\s*'\/blog\/([^':]+?)\/?'/g)) blog.add(m[1])
+  } catch {
+    // no redirects file: nothing to add
+  }
+  return { blog, callingCountries }
+}
+const HIDDEN = hiddenPaths()
+
+function isHidden(url) {
+  const path = url.slice(ORIGIN.length)
+  const b = path.match(/^\/blog\/(.+)$/)
+  if (b && HIDDEN.blog.has(b[1])) return true
+  if (HIDDEN.callingCountries && /^\/ai-calling\/[a-z-]+$/.test(path)) return true
+  return false
+}
+
 // Map changed source files to the public URLs they affect. Order = priority.
 // Returns Map url -> latest change time.
 function toUrls(files) {
@@ -194,9 +226,16 @@ if (STATE && fs.existsSync(STATE)) {
   }
 }
 
-const all = toUrls(changedFiles())
+const changed = toUrls(changedFiles())
+// Drop noindexed and redirected pages (see hiddenPaths) before anything else.
+const all = new Map([...changed].filter(([u]) => !isHidden(u)))
+if (changed.size > all.size)
+  console.log(`Skipped ${changed.size - all.size} noindexed or redirected URL(s)`)
 // Only pages changed since we last sent them (never resend an unchanged page).
-const pending = [...all].filter(([u, t]) => !state[u] || state[u] < t).map(([u]) => u)
+// Compare as dates: state holds UTC 'Z' times, git gives '+05:30' times, so string order is wrong.
+const pending = [...all]
+  .filter(([u, t]) => !state[u] || Date.parse(state[u]) < Date.parse(t))
+  .map(([u]) => u)
 console.log(
   `IndexNow: ${all.size} changed URL(s) since "${SINCE}", ${pending.length} not yet sent${DRY ? ' [dry run]' : ''}`
 )

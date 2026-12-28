@@ -33,7 +33,12 @@ export default function SiteMotion() {
     } catch {
       reduce = true
     }
-    if (reduce || typeof IntersectionObserver === 'undefined') return
+    // Crawlers that run JavaScript (Bingbot, Googlebot, AI fetchers) do not scroll, so the hidden
+    // below-the-fold cards would stay at opacity 0 for them. Never animate for a bot.
+    const bot = /bot|crawl|spider|slurp|bing|google|preview|fetch|headless/i.test(
+      navigator.userAgent
+    )
+    if (reduce || bot || typeof IntersectionObserver === 'undefined') return
     const root = document.documentElement
     let io: IntersectionObserver | null = null
     // Once an element has risen into place, drop the marker. React rewrites className on
