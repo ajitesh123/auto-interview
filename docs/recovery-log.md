@@ -508,3 +508,9 @@ Summary for Rahul:
 - 28 Dec, late: 4 more citation rewrites for Copilot opportunity questions, live and checked:
   ai-calling-contact-centers-beyond-ivr-2026, how-ai-voice-agents-book-appointments-calendar-sms-2026,
   real-time-ai-lead-qualification-over-phone-2026, how-to-integrate-ai-calling-crm-hubspot-salesforce-zoho-2026.
+- 29 Dec, early: 5 more citation rewrites for Copilot opportunity questions, live and checked:
+  ai-calling-for-restaurants-reservations-orders-2026, hipaa-compliant-voice-ai-healthcare-medical-clinics-2026 (false
+  claim that our product is HIPAA compliant removed), ai-calling-for-insurance-sales-automate-renewals-leads-2026 (now
+  voice API providers for insurance contact centers), how-to-test-measure-ai-calling-audio-quality-latency-2026 (now
+  voice agent testing tools), how-to-redact-pii-voice-ai-recordings-transcripts-2026. Read via the browser pane.
+  Total citation rewrites 28 to 29 Dec: 17 posts.
