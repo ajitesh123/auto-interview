@@ -451,7 +451,7 @@ Summary for Rahul:
 - Removed: the "Where Tough Tongue AI Fits (Our Product)" section and the closing Tough Tongue AI link (self-promotion on
   an off-topic post; the template's one demo card stays). The 16-vendor table is kept as it was, still dated 1 Dec 2026
   (not re-checked this run). No chart: no numbers that needed one. About 2,900 words rendered.
-- lastmod 28 Dec 2026 (real content change). No IndexNow kick.
+- lastmod 28 Dec 2026 (real content change). No IndexNow kick. Deploy: commit fda02ad, Vercel success (live page not read from this cloud session).
 - Checks: prettier, contentlayer build (449 documents), tsc passed; eslint on the touched code paths shows only 3 old
   warnings (MDX files are not linted by the repo config). The compiled post was server-rendered with the real KeyFacts,
   LessonCards, QuickCheck and Flow components: all new sections present. Queue item ticked.
