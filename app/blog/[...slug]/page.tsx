@@ -84,7 +84,11 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
-    ...(NOINDEX_POSTS.has(slug) ? { robots: { index: false, follow: true } } : {}),
+    // Hidden from Google only (recovery, 24 Dec); Bing, Copilot, ChatGPT, Brave and others may index
+    // them (Rahul, 28 Dec: views from any engine).
+    ...(NOINDEX_POSTS.has(slug)
+      ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }
+      : {}),
     authors: authorDetails.map((author) => ({
       name: author.name,
       url: author.twitter || author.linkedin || `${siteMetadata.siteUrl}/about`,

@@ -26,6 +26,10 @@ Until Rahul lifts this:
   sub-pages; fold thin sub-pages into their parent.
 - Keep the Paul Graham and MBA sections (Rahul: do not delete). Merge thin pages inside them into
   fewer, fuller pages when their turn comes.
+- GOOGLE-ONLY HIDE (Rahul, Dec 28: "views from any engine"): the posts in data/noindex.ts and the /ai-calling/<country>
+  pages carry `googlebot: noindex,follow` but `robots: index,follow`, so Bing, Copilot, ChatGPT, Brave and Perplexity may
+  index and cite them (Copilot cited 17 of its top 25 pages from this list). IndexNow sends them; the sitemap (read by
+  Google) still leaves them out. Never turn them back into an all-engine noindex without Rahul's OK.
 - NOINDEX (Rahul approved, Dec 24): 350 blog posts and the 50 /ai-calling/<country> pages are noindex,follow
   and out of the sitemap. They stay live; nothing is deleted or redirected. The list and the reasons are in
   data/noindex.ts (31 "Tough Tongue AI vs X", 78 self-ranking best/top lists under 5 clicks, 241 zero-click posts).

@@ -32,7 +32,10 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url, types: { 'text/markdown': `${url}/llm.txt` } },
-    ...(NOINDEX_CALLING_COUNTRIES ? { robots: { index: false, follow: true } } : {}),
+    // Hidden from Google only; other engines may index them (Rahul, 28 Dec).
+    ...(NOINDEX_CALLING_COUNTRIES
+      ? { robots: { index: true, follow: true, googleBot: { index: false, follow: true } } }
+      : {}),
     openGraph: {
       title,
       description,
