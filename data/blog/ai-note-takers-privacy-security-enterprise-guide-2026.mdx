@@ -1,14 +1,14 @@
 ---
 title: 'AI Note Takers and Privacy: An Enterprise Checklist (2026)'
 date: '2026-05-10'
-lastmod: '2026-12-01'
+lastmod: '2026-12-28'
 tags:
   - AI Note Takers
   - Enterprise Security
   - GDPR Compliance
   - SOC2
 draft: false
-summary: 'A checklist of questions to ask any AI meeting note taker vendor about audits, model training, retention, data residency, subprocessors, SSO and HIPAA, plus what 16 vendors publish about security (checked 1 Dec 2026).'
+summary: 'A checklist of questions to ask any AI meeting note taker vendor (audits, model training, retention, residency, subprocessors, SSO, HIPAA), the recording-consent rules behind the 2025 Otter.ai lawsuit, India DPDP and EU transfer rules, a five-step rollout and what 16 vendors publish about security.'
 authors: ['default']
 keywords: 'how do ai meeting note takers handle data privacy for enterprises, AI note takers privacy, are AI meeting assistants secure, SOC 2 AI note taker, GDPR compliant AI transcription, AI note taker security checklist, enterprise meeting intelligence 2026'
 canonicalUrl: 'https://www.autointerviewai.com/blog/ai-note-takers-privacy-security-enterprise-guide-2026'
@@ -17,7 +17,7 @@ structuredData:
   '@graph':
     - '@type': 'Article'
       headline: 'AI Note Takers and Privacy: An Enterprise Checklist (2026)'
-      description: 'An enterprise checklist for evaluating AI meeting note takers on privacy and security, with the security notes 16 vendors publish on their own pages, checked 1 Dec 2026.'
+      description: 'An enterprise checklist for evaluating AI meeting note takers on privacy and security: vendor questions, recording-consent law and the Otter.ai class action, India and EU rules, a rollout plan, and the security notes 16 vendors publish.'
       author:
         '@type': 'Person'
         name: 'Ajitesh Abhishek'
@@ -25,7 +25,7 @@ structuredData:
         '@type': 'Organization'
         name: 'Auto Interview AI'
       datePublished: '2026-05-10'
-      dateModified: '2026-12-01'
+      dateModified: '2026-12-28'
       mainEntityOfPage:
         '@type': 'WebPage'
         '@id': 'https://www.autointerviewai.com/blog/ai-note-takers-privacy-security-enterprise-guide-2026'
@@ -51,17 +51,58 @@ structuredData:
           acceptedAnswer:
             '@type': 'Answer'
             text: 'The meeting host can usually remove a note-taker bot from the participant list, and admins can often restrict which bots may join. Recording consent rules vary by country and state, so check what applies to you.'
+        - '@type': 'Question'
+          name: 'Is it legal to use an AI note taker on a call with someone in California?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'California requires the consent of everyone on a confidential call before it is recorded, and its Supreme Court applied that rule in 2006 to calls recorded from another state (Kearney v. Salomon Smith Barney). If anyone on the call may be in an all-party consent state, tell everyone at the start that an AI note taker is recording and let them object. This is general information, not legal advice.'
 ---
 
-_Updated 1 Dec 2026: rewritten. An earlier version made security claims about our own product we could not verify, and quoted figures without sources; removed. This page is now a checklist of questions to ask any AI note taker vendor, plus what vendors publish about security on their own pages._
+<KeyFacts title="Direct answer">
 
-> **Short answer:** Before you roll out an AI note taker, get written answers from the vendor on audits (such as a SOC 2 Type II report), whether your meetings are used to train models, how long recordings and transcripts are kept, where data is stored and processed, which third-party AI providers see it, access control, SSO/SCIM, and HIPAA (a BAA) if you need it. Do not rely on marketing pages alone: ask for the documents.
+- **Ask for documents, not adjectives.** Before rolling out an AI note taker, get written answers on audits (a SOC 2 Type II report or ISO 27001 certificate), whether your meetings train any model, retention, where data is stored and processed, which AI subprocessors see it, access control, SSO/SCIM, and a HIPAA BAA if you need one.
+- **Consent is the risk that reaches court.** In 2025 Otter.ai was sued in a consolidated class action (_In re Otter.ai Privacy Litigation_, N.D. Cal., No. 5:25-cv-06911) by people who were recorded without having an Otter account. California, Florida, Maryland, Massachusetts, New Hampshire and Pennsylvania require everyone's consent to record.
+- **The transcript travels further than the audio.** Summaries are usually written by a large language model, sometimes another company's. That is why the subprocessor, training and retention answers matter most.
+- **India and the EU have their own rules.** India's DPDP Rules were notified on 14 November 2025 with an 18-month phase-in; EU-to-US transfers rest on the Data Privacy Framework, which the EU General Court upheld on 3 September 2025.
 
----
+</KeyFacts>
+
+_Updated 28 Dec 2026: added the recording-consent rules and the Otter.ai lawsuit, India and EU transfer rules, red flags in vendor answers, a five-step rollout, a sample consent line and a quiz. Removed the section about our own product. Updated 1 Dec 2026: rewritten; an earlier version made security claims about our own product we could not verify. This page is general information, not legal advice._
+
+<LessonCards
+  label="This page in 60 seconds"
+  numbered
+  cards={[
+    {
+      tag: 'Before you buy',
+      title: 'Nine questions, in writing',
+      body: 'Audit report, training, retention, residency, subprocessors, access, SSO/SCIM, HIPAA, bot controls. The checklist below has the exact wording.',
+      tone: 'blue',
+    },
+    {
+      tag: 'On every call',
+      title: 'Tell everyone, let them object',
+      body: 'If anyone may be in an all-party consent state or country, say at the start that an AI note taker is recording, and stop it if someone objects.',
+      tone: 'sun',
+    },
+    {
+      tag: 'After the call',
+      title: 'Keep less, for less time',
+      body: 'Every meeting can exist as a recording, transcript, summary and AI analysis. Short default retention cuts both breach and discovery exposure.',
+      tone: 'leaf',
+    },
+    {
+      tag: 'Roll-out',
+      title: 'Pilot with one team first',
+      body: 'Approve one tool, block the rest, set retention and sharing, then widen. The five steps are further down.',
+      tone: 'white',
+    },
+  ]}
+/>
 
 ## Why Note Takers Raise Security Questions
 
-AI meeting assistants are convenient, but they put a third party into conversations that often contain pricing, roadmap details, customer names and personal data. Reps can also add a bot to a call without IT knowing, which makes note takers a common source of shadow IT.
+AI meeting assistants are convenient, but they put a third party into conversations that often contain pricing, roadmap details, customer names, health or HR matters and personal data. Anyone with a calendar integration can add a bot to a call without IT knowing, which makes note takers a common source of shadow IT.
 
 People on the other side of the call may also be less open when they see a recording bot join, so it is worth telling attendees what is recorded and why.
 
@@ -69,7 +110,7 @@ People on the other side of the call may also be less open when they see a recor
 
 ### 1. Model Training
 
-The first question to ask a vendor: _"Do you use our meeting recordings or transcripts to train your models, or let your AI providers do so?"_ Read the terms for every plan you might use, including free ones, and get the answer in your contract.
+The first question to ask a vendor: _"Do you use our meeting recordings or transcripts to train your models, or let your AI providers do so?"_ Read the terms for every plan you might use, including free ones, and get the answer in your contract. Holland & Knight's privacy team (26 Aug 2026) adds two follow-ups: is training opt-in or opt-out, and does a no-training promise survive the end of the contract?
 
 ### 2. Access Control Inside Your Workspace
 
@@ -79,19 +120,74 @@ When a call is recorded, who can see it? If an SDR records a call that includes 
 
 Does the vendor transcribe and summarise with its own models, or send audio and transcripts to third-party AI providers? If it uses third parties, ask which ones, what agreements are in place with them, and whether those providers keep or log the data.
 
+### 4. Recording Consent
+
+The note taker records people who never signed up for it: guests, customers, candidates. Whether that is lawful depends on where each of them is, not on where your company is. This is the risk behind the largest lawsuit so far (next section).
+
+### 5. Retention and Discovery
+
+One meeting can leave a recording, a transcript, a summary and an AI analysis, and each can be requested in litigation. An AI summary can also get things wrong and contradict other records. Set a short default retention with automatic deletion, and make sure your legal-hold process covers these files.
+
+## Consent: What the Otter.ai Lawsuit Shows
+
+In August 2025 Justin Brewer of San Jacinto, California, sued Otter.ai in the US District Court for the Northern District of California, NPR reported. The case is now _In re Otter.ai Privacy Litigation_ (No. 5:25-cv-06911). The consolidated complaint, filed 5 December 2025 by seven named plaintiffs from California, Illinois and Washington, alleges that Otter Notetaker joins Zoom, Google Meet and Teams calls through account holders' calendars, records people who have no Otter account and never agreed, uses the recordings to train its models, and creates voiceprints. It pleads the federal Wiretap Act (ECPA), the California Invasion of Privacy Act, Illinois' biometric privacy law (BIPA) and Washington's wiretap law, among others.
+
+Otter's privacy policy says it gets "explicit permission" when users tick a box allowing their transcripts to be used for training, and that audio is de-identified first. These are allegations, not findings; the case was open when we checked on 28 Dec 2026. Otter says about 25 million people use its tools.
+
+The lesson for any company is the same whichever vendor you pick: the person who turns the bot on is usually not the only person being recorded.
+
+<KeyFacts title="US recording-consent rules (Justia 50-state survey, read 28 Dec 2026)">
+
+- **Federal law (18 U.S.C. § 2511) is one-party consent:** a participant may record.
+- **All-party consent:** California, Florida, Maryland, Massachusetts, New Hampshire, Pennsylvania.
+- **Generally all-party:** Illinois, Washington. **Mixed or unclear:** Michigan, Montana, Delaware, Connecticut (civil), Nevada (phone calls), Oregon (in-person).
+- **Across state lines:** in _Kearney v. Salomon Smith Barney_ (2006), California's Supreme Court applied California's all-party rule to calls a firm in Georgia recorded with clients in California.
+
+</KeyFacts>
+
+### Worked example: one sales call, three states
+
+A rep in New York (one-party) runs a call with a buyer in Chicago (Illinois, generally all-party) and a colleague of the buyer who dials in from San Francisco (California, all-party). Under New York law alone the rep could record. Under the other two, everyone must agree. Because you cannot always know where each attendee is, the safe setting is the strictest one: announce the note taker at the start of every external call and stop it if anyone objects.
+
+A consent line you can adapt (our wording, not legal advice):
+
+> "Before we start: I'm using an AI note taker that records and transcribes this call so I can send a summary afterwards. It's kept for 30 days and isn't used to train AI. Is everyone okay with that? If not, I'll switch it off."
+
+Then make the tool's own disclosure match what you said: a bot name that says what it is, a chat message on join, and a retention setting that really is 30 days.
+
+<QuickCheck
+  q="Your company is in Texas (one-party consent). A rep's AI note taker joins a Zoom call with a prospect who is in California. What is the safe approach?"
+  options={[
+    'Record: the rep is in Texas, so Texas law applies',
+    'Record, but delete the file after the call',
+    'Tell everyone at the start that an AI note taker is recording, and switch it off if anyone objects',
+    'Record only the audio, not the transcript',
+  ]}
+  answer={2}
+  why="California requires the consent of all parties to a confidential call, and its Supreme Court applied that rule to calls recorded from another state (Kearney, 2006). Deleting later or skipping the transcript does not undo a recording made without consent. Announcing and offering to stop covers the strictest rule on the call."
+/>
+
 ## The Enterprise Checklist: Questions to Ask the Vendor
 
 Use these as questions, and ask for documents rather than yes/no answers:
 
 - [ ] **Audit reports:** Can you share your SOC 2 Type II report (or ISO 27001 certificate) under NDA? Which products and plans does it cover?
-- [ ] **Training opt-out:** Is our data used to train any model, yours or a provider's? Is that written into the contract?
-- [ ] **Retention and deletion:** How long are recordings, transcripts and summaries kept? Can we set retention ourselves and delete on request, including for GDPR and CCPA requests?
-- [ ] **Data residency:** Where is data stored and processed, including by AI subprocessors? Is EU-only storage and processing available, and on which plan?
-- [ ] **Subprocessors:** Which third parties receive audio or text? Is there a published subprocessor list?
+- [ ] **Training opt-out:** Is our data used to train any model, yours or a provider's? Is that written into the contract, and does it survive termination?
+- [ ] **Retention and deletion:** How long are recordings, transcripts and summaries kept? Can we set retention ourselves and delete on request, including for GDPR, CCPA and DPDP requests?
+- [ ] **Data residency:** Where is data stored and processed, including by AI subprocessors? Is EU-only (or India-only) storage and processing available, and on which plan?
+- [ ] **Subprocessors:** Which third parties receive audio or text? Is there a published subprocessor list, and will you notify us of changes?
 - [ ] **Access control:** What roles and sharing controls exist? Are there audit logs of who viewed or exported a recording?
 - [ ] **SSO and SCIM:** Is SAML SSO and SCIM provisioning available, on which plan, and with what seat minimum?
 - [ ] **HIPAA:** If you handle health data, will the vendor sign a BAA, and on which plan?
-- [ ] **Bot controls:** Can admins block unapproved note-taker bots, stop auto-joining, and make sure attendees are told about recording?
+- [ ] **Bot controls and consent:** Can admins block unapproved note-taker bots, stop auto-joining, and make sure every attendee (not only the account holder) is told about recording? Do you create voiceprints, and can that be turned off?
+
+### Red flags in the answers
+
+- **"Anonymised" or "aggregated" with no definition.** The vendor may keep a licence to build datasets from your meetings even if you own the transcript. Ask what is removed, and whether speakers can still be identified.
+- **A training opt-out that is a toggle, not a contract term.** Toggles change with product updates; contract terms do not.
+- **"SOC 2 compliant" without a report.** A SOC 2 is an auditor's report for a period of time. Ask for the Type II report and check which product it covers.
+- **Enterprise-only answers.** If SSO, retention controls or a BAA exist only on the top plan, the cheaper plan your team is already using does not have them.
+- **Voice or speaking analytics turned on by default.** Talk time, pace and sentiment scores on employees can trigger employee-monitoring notice rules in several US states (Connecticut, Delaware and New York require advance written notice), and voiceprints raise biometric-law questions such as Illinois' BIPA.
 
 ## What Vendors Publish (Checked 1 Dec 2026)
 
@@ -120,15 +216,41 @@ For Fireflies.ai and Grain the linked page is the vendor's own help page, and fo
 
 ## Technical Note: Where Transcripts Go After the Call
 
-From an engineering point of view, the transcript is often the bigger exposure than the audio file. To summarise a meeting, many tools send the full transcript to a large language model, sometimes run by another company. What happens to that text then depends on the vendor's agreement with that provider: whether it is logged, how long it is kept, and whether it can be used for training. That is why the subprocessor and retention questions above matter.
+From an engineering point of view, the transcript is often a bigger exposure than the audio file. To summarise a meeting, many tools send the full transcript to a large language model, sometimes run by another company. What happens to that text then depends on the vendor's agreement with that provider: whether it is logged, how long it is kept, and whether it can be used for training. That is why the subprocessor and retention questions above matter.
 
-European companies also need to think about international transfers. The Court of Justice of the EU's _Schrems II_ ruling (2020) struck down the EU-US Privacy Shield and made transfers of personal data outside the EU subject to closer scrutiny. In practice, ask where each step (recording, transcription, summarisation) runs, and what legal basis the vendor relies on for any transfer out of the EU.
+## India, the EU and the UK: What Changes
 
-## Where Tough Tongue AI Fits (Our Product)
+**European Union and UK.** The Court of Justice of the EU's _Schrems II_ ruling (2020) struck down the EU-US Privacy Shield. Its replacement, the EU-US Data Privacy Framework, was adopted by the European Commission in 2023, and on 3 September 2025 the EU General Court dismissed a challenge to it (_Latombe_); an appeal or a new challenge is still possible. In practice: ask whether a US vendor is certified under the Framework, where each step (recording, transcription, summarisation) runs, and what transfer basis covers any AI subprocessor outside the EU. Under the GDPR and UK GDPR you also need a lawful basis, a notice to attendees, and to collect no more than you need.
 
-Tough Tongue AI (our product) is not a note taker, so we do not list it in the table above. It is a platform for AI voice agents and AI sales roleplay. You write an agent's instructions (a "scenario"); the agent can join a Google Meet, Zoom or Microsoft Teams meeting as a meeting bot, or a phone call, and talk with the people there. Afterwards it leaves a transcript, a score against your rubric, and the fields you asked it to extract. Reps can also practise sales calls by voice with an AI buyer and get scored.
+**India.** The Digital Personal Data Protection Rules were notified on 14 November 2025 with an 18-month phased compliance period (PIB). Each organisation must give a separate, clear consent notice that explains the specific purpose for which personal data is collected, and inform affected people without delay after a breach. The highest penalty is up to ₹250 crore, for failing to keep reasonable security safeguards. For note takers that means: a notice that says the meeting is recorded and why, a vendor contract that lets you meet deletion requests, and breach terms that let you notify quickly.
 
-If you evaluate it for a use like screening or lead qualification, ask us the same checklist questions you would ask any vendor.
+## A Five-Step Rollout
+
+<Flow
+  label="Rolling out an AI note taker safely"
+  steps={[
+    {
+      title: 'Find what is already in use',
+      body: 'Check calendar integrations and meeting logs for note-taker bots people added on their own.',
+    },
+    {
+      title: 'Pick one tool with the checklist',
+      body: 'Get the nine answers in writing, read the audit report and the subprocessor list, put no-training and retention in the contract.',
+    },
+    {
+      title: 'Set the defaults before anyone uses it',
+      body: 'Short retention, private-by-default recordings, no auto-join on external calls, voice analytics off unless needed.',
+    },
+    {
+      title: 'Pilot with one team',
+      body: 'Use the consent line on every external call for a month. Note objections and any meeting where the bot should not have been present.',
+    },
+    {
+      title: 'Widen, then block the rest',
+      body: 'Roll out to other teams and block unapproved bots in Zoom, Meet or Teams admin settings. Review retention and access every quarter.',
+    },
+  ]}
+/>
 
 ---
 
@@ -150,6 +272,19 @@ Some vendors say on their own pages that they have a SOC 2 Type II report or are
 
 The meeting host can usually remove a note-taker bot from the participant list, and admins can often restrict which bots may join. Recording consent rules vary by country and state, so check what applies to you.
 
+### Is it legal to use an AI note taker on a call with someone in California?
+
+California requires the consent of everyone on a confidential call before it is recorded, and its Supreme Court applied that rule in 2006 to calls recorded from another state (_Kearney v. Salomon Smith Barney_). If anyone on the call may be in an all-party consent state, tell everyone at the start that an AI note taker is recording and let them object. This is general information, not legal advice.
+
 ---
 
-**[Tough Tongue AI (our product)](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=ai-note-takers-privacy-security-enterprise-guide-2026)**: AI voice agents that run a conversation and score it.
+## Sources (read 28 Dec 2026 unless stated)
+
+- NPR, [Class-action suit claims Otter AI secretly records private work conversations](https://www.npr.org/2025/08/15/g-s1-83087/otter-ai-transcription-class-action-lawsuit) (15 Aug 2025).
+- US District Court, N.D. California, [In re Otter.ai Privacy Litigation, consolidated class action complaint](https://storage.courtlistener.com/recap/gov.uscourts.cand.454675/gov.uscourts.cand.454675.35.0.pdf) (No. 5:25-cv-06911, filed 5 Dec 2025, via CourtListener).
+- Justia, [Recording phone calls and conversations: 50-state survey](https://www.justia.com/50-state-surveys/recording-phone-calls-and-conversations/).
+- Supreme Court of California, [Kearney v. Salomon Smith Barney, Inc. (2006)](https://law.justia.com/cases/california/supreme-court/2006/s124739.html).
+- Holland & Knight, [AI Meeting Assistants: Privacy, Security and Data Ownership Issues Companies Are Missing](https://hklaw.com/en/insights/publications/2026/08/ai-meeting-assistants-privacy-security-and-data-ownership-issues) (26 Aug 2026).
+- IAPP, [European General Court dismisses Latombe challenge, upholds EU-US Data Privacy Framework](https://iapp.org/news/a/european-general-court-dismisses-latombe-challenge-upholds-eu-us-data-privacy-framework) (Sep 2025).
+- Press Information Bureau, Government of India, [DPDP Rules backgrounder](https://pib.gov.in/PressReleasePage.aspx?PRID=2190655).
+- Vendor pages in the table above (read 1 Dec 2026).

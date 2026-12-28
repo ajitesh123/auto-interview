@@ -426,3 +426,49 @@ Summary for Rahul:
     RoleHubPage.tsx); they follow once Rahul has seen this one.
   - Fixed a site-wide bug found while testing: the scroll-in animation could hide a card again after a click,
     because React rewrote its class. The animation marker is now removed once a card is in place.
+
+## 2026-12-28 (scheduled run, 10:41): rewrite queue #3, ai-note-takers-privacy-security-enterprise-guide-2026
+
+- Which step: the daily rewrite (CLAUDE.md, Rahul 25 Dec). #1 and #2 ticked, so #3 (3 clicks, 6,336 impressions in 6
+  months, indexed). The 27 Dec suggestion to take the PM items first is still waiting for Rahul, so the queue order held.
+- Google check first (US results): "how do ai meeting note takers handle data privacy for enterprises". Page 1 is
+  monday.com, Zscaler, TechTarget, Dark Reading, Fast Company, Holland & Knight, tl;dv, Fireflies, Mayer Brown, Fellow.
+  We are not on page 1, so improving it was safe.
+- Page: /blog/ai-note-takers-privacy-security-enterprise-guide-2026 (address, canonical, title and every old H2 kept
+  except the product one; all four FAQ questions kept, one added to page and schema). The 1 Dec rewrite had already
+  removed unsourced claims, so this run added substance rather than replacing it.
+- Added, each with a linked, dated source: a direct-answer box; a 4-card summary; two new risks (recording consent,
+  retention and discovery); "Consent: what the Otter.ai lawsuit shows" (NPR 15 Aug 2025; consolidated complaint In re
+  Otter.ai Privacy Litigation, N.D. Cal. 5:25-cv-06911, filed 5 Dec 2025: ECPA, CIPA, BIPA, Washington wiretap law;
+  Otter's reply stated; marked as allegations); US consent rules (Justia 50-state survey: six all-party states plus mixed
+  ones; Kearney v. Salomon Smith Barney 2006 for calls across state lines); a worked example (one call across New York,
+  Illinois and California); a sample consent line (our wording, labelled not legal advice); a QuickCheck; red flags in
+  vendor answers (Holland & Knight, 26 Aug 2026: "anonymised/aggregated", training clause that survives termination,
+  employee-monitoring notice in CT, DE, NY, biometric law); India DPDP Rules (PIB: notified 14 Nov 2025, 18-month phase-in,
+  separate consent notice, breach notice without delay, up to Rs 250 crore); EU-US Data Privacy Framework upheld by the
+  General Court on 3 Sep 2025 (IAPP); a five-step rollout Flow; a dated source list. Checklist questions extended (survives
+  termination, DPDP requests, India-only residency, subprocessor change notice, voiceprints).
+- Removed: the "Where Tough Tongue AI Fits (Our Product)" section and the closing Tough Tongue AI link (self-promotion on
+  an off-topic post; the template's one demo card stays). The 16-vendor table is kept as it was, still dated 1 Dec 2026
+  (not re-checked this run). No chart: no numbers that needed one. About 2,900 words rendered.
+- lastmod 28 Dec 2026 (real content change). No IndexNow kick.
+- Checks: prettier, contentlayer build (449 documents), tsc passed; eslint on the touched code paths shows only 3 old
+  warnings (MDX files are not linted by the repo config). The compiled post was server-rendered with the real KeyFacts,
+  LessonCards, QuickCheck and Flow components: all new sections present. Queue item ticked.
+- Not done: nothing created, deleted, redirected, noindexed or merged. data/noindex.ts unchanged (the post was indexed).
+
+### Proposals for Rahul
+
+- This post is about enterprise IT buying, not interview prep, and it overlaps four other note-taker posts
+  (best-ai-meeting-assistant-tough-tongue-ai-2026, best-free-ai-meeting-note-takers-2026-freemium-plans-ranked (noindex),
+  i-tested-7-free-ai-note-takers-for-sales-2026-review, top-5-ai-meeting-assistants-comparison-tough-tongue-ai-2026,
+  bot-free-ai-notetakers-privacy-first-2026). Suggest one note-taker cluster merge (plan step 3) once you decide where
+  off-topic posts live; this page is now the strongest candidate to keep. Nothing changed.
+- Still open from 27 Dec: take the interview/PM items in the queue (#8, #13, #18, #20) before the voice AI ones; merge
+  /resources and /free-resources; fold /resume-keyword-checker into /ats-resume-checker.
+
+Summary for Rahul:
+
+1. Improved the third post in the queue (AI note takers and privacy, 6,336 impressions); we were not on Google page 1 for it.
+2. It now explains the Otter.ai recording lawsuit, which US states need everyone's consent, India's DPDP and EU transfer rules, with a worked example, a consent line, a quiz and a five-step rollout, all sourced; the product plug is gone.
+3. Same address, nothing deleted. Suggestion: merge the five overlapping note-taker posts into this one when you decide where off-topic posts belong.
