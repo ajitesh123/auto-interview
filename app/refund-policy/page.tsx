@@ -68,7 +68,7 @@ export default function RefundPolicyPage() {
               For billing inquiries or policy clarifications, please reach out:
             </p>
             <p className="font-mono text-xs text-fg">
-              Email: contact@autointerviewai.com | Phone: +91 7972238133
+              Email: rahul@kiterulab.com | Phone: +91 7972238133
             </p>
           </div>
 

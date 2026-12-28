@@ -91,7 +91,7 @@ export default function ContactPolicyPage() {
                     Email Support
                   </span>
                 </div>
-                <p className="text-lg font-medium text-fg">contact@autointerviewai.com</p>
+                <p className="text-lg font-medium text-fg">rahul@kiterulab.com</p>
                 <p className="mt-1 text-xs text-fg-2">Response time: Within 24-48 hours</p>
               </div>
             </div>

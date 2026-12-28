@@ -107,7 +107,7 @@ export default function PrivacyPolicyPage() {
               contact our privacy team:
             </p>
             <p className="font-mono text-xs text-fg">
-              Email: contact@autointerviewai.com | Phone: +91 7972238133
+              Email: rahul@kiterulab.com | Phone: +91 7972238133
             </p>
           </div>
 

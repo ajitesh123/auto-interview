@@ -17,7 +17,7 @@ export const FOUNDER_ID = `${SITE_URL}/#founder`
 export const SITE_NAME = 'Auto Interview AI'
 export const PARENT_NAME = 'Tough Tongue AI'
 /** The public contact address shown on /contact-policy and every policy page. */
-export const CONTACT_EMAIL = 'contact@autointerviewai.com'
+export const CONTACT_EMAIL = 'rahul@kiterulab.com'
 
 /** Short reference to the parent company, for nesting inside other nodes. */
 export const parentOrgRef = {

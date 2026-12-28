@@ -52,7 +52,7 @@ export default function ShippingPolicyPage() {
               connection or contact our support team.
             </p>
             <p className="font-mono text-xs text-fg">
-              Support Phone: +91 7972238133 | Email: contact@autointerviewai.com
+              Support Phone: +91 7972238133 | Email: rahul@kiterulab.com
             </p>
           </div>
 

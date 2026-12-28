@@ -97,7 +97,7 @@ export default function TermsConditionsPage() {
             </h2>
             <p className="mb-2">For inquiries regarding our terms, reach out at:</p>
             <p className="font-mono text-xs text-fg">
-              Email: contact@autointerviewai.com | Phone: +91 7972238133
+              Email: rahul@kiterulab.com | Phone: +91 7972238133
             </p>
           </div>
 
