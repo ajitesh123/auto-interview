@@ -472,3 +472,14 @@ Summary for Rahul:
 1. Improved the third post in the queue (AI note takers and privacy, 6,336 impressions); we were not on Google page 1 for it.
 2. It now explains the Otter.ai recording lawsuit, which US states need everyone's consent, India's DPDP and EU transfer rules, with a worked example, a consent line, a quiz and a five-step rollout, all sourced; the product plug is gone.
 3. Same address, nothing deleted. Suggestion: merge the five overlapping note-taker posts into this one when you decide where off-topic posts belong.
+- 28 Dec, about 14:45 (Rahul: "ok" to sorting the "Crawled - currently not indexed" list):
+  - Search Console, Page indexing, report of 25 Dec: 263 URLs crawled but not indexed. 167 are tag pages and 4 are
+    tag feeds (tag pages are already noindex,follow; Google has not re-read them yet), 12 are blog list pages, 6
+    are files (fonts, favicon), 3 are junk query-string addresses, 5 are MBA/engineering course pages (kept, Rahul:
+    do not delete; improve in turn), 66 are blog posts.
+  - Of the 66 posts: 41 already noindex, 17 already redirected, 8 still open to Google. Those 8 (AI-calling build
+    and sales-ops posts, off topic, 11 to 101 impressions in six months) are now noindex,follow
+    (NOINDEX_NOT_INDEXED in data/noindex.ts). Not deleted. None was in the rewrite queue.
+  - Posts now: 447 (357 noindex, 90 indexed).
+  - No technical cause found for the 21 Dec drop: robots.txt, canonicals and robots meta are correct on the main
+    pages, no manual action, and no Google update started that day (core update ended 18 Dec, spam update 8-9 Dec).

@@ -369,10 +369,25 @@ export const NOINDEX_ZERO_CLICK: string[] = [
   'will-customers-hate-ai-calls-prospect-experience-truth-2026',
 ]
 
+// 28 Dec 2026: Google crawled these and chose not to index them (Search Console, "Crawled - currently
+// not indexed", report of 25 Dec). All are AI-calling build or sales-ops posts, off the site's topic,
+// with 11 to 101 impressions in six months. Hidden, not deleted; they come back only after a rewrite.
+export const NOINDEX_NOT_INDEXED: string[] = [
+  'dead-air-bug-async-processing-voice-agents-2026',
+  '40-advanced-chatgpt-prompts-sales-roleplay-discovery-2026',
+  'how-to-integrate-ai-calling-crm-hubspot-salesforce-zoho-2026',
+  'overcoming-objections-ai-roleplay-scenarios-best-practices-2026',
+  'how-does-ai-calling-work-complete-explainer-2026',
+  'observer-pattern-voice-ai-guardrails-compliance-monitoring-2026',
+  'ai-calling-for-nonprofits-fundraising-donation-outreach-2026',
+  'when-not-to-use-ai-calling-scenarios-2026',
+]
+
 export const NOINDEX_POSTS = new Set<string>([
   ...NOINDEX_VS,
   ...NOINDEX_LISTS,
   ...NOINDEX_ZERO_CLICK,
+  ...NOINDEX_NOT_INDEXED,
 ])
 
 /** The 50 /ai-calling/<country> pages (published in one day, 10 Dec 2026). The /ai-calling hub stays indexed. */
