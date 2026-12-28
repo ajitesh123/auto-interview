@@ -27,3 +27,30 @@ impressions, steady at about 10 clicks a week.
 - 17 of the 25 most-cited pages were in data/noindex.ts; since 28 Dec they are hidden from Google only.
 - Rewrites now in progress (28 Dec): the four AI-calling list posts and the four roleplay/training posts most cited,
   to docs/research/2026-12-28-citation-rewrite-standard.md.
+
+## Topic Portfolio (Bing Webmaster Tools, beta; exports Rahul shared 28 Dec, data to end of Nov)
+
+Three windows: 1M (Nov) 15 topics, 2M (Oct to Nov) 30, 3M (Sep to Nov) 39. Our cited topics are almost all
+voice AI and sales: Call Center Operations (topic size 5M to 10M), AI Tools & Platforms, Speech Recognition, AI Chatbots &
+Assistants, AI Agents, Enterprise Software (CRM), Employment, AI Ethics & Regulation, Onboarding & Training, AI Training
+& Courses. Career, Education, Learning and Recruitment appear only in the 3M window, at the bottom: interview prep is
+barely cited at all.
+
+### Opportunity queries (3M, other sites cited, we are not), with the existing post to improve
+
+| Opportunity query (citation range)                                                                                                                               | Existing post that should answer it                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| contact center platforms ai voice agents crm integrations (1K-5K); ai contact center solutions integrate existing phone systems                                  | ai-calling-contact-centers-beyond-ivr-2026, best-polyai-alternatives-enterprise-contact-centers-2026                     |
+| voice bot vendors barge-in call recording analytics (1K-5K); voice bot services with call transfer and analytics                                                 | top-ai-calling-software-platforms-2026 (rewritten 28 Dec), acoustic-echo-cancellation-barge-in-voice-ai-explained-2026   |
+| ai systems for answering demo questions booking appointments routing calls (1K-5K); ai phone call software appointment booking crm integration                   | how-ai-voice-agents-book-appointments-calendar-sms-2026, ai-calling-appointment-setting-playbook-service-businesses-2026 |
+| ai voice agents for lead qualification (1K-5K); ai platforms outbound lead qualification calls                                                                   | real-time-ai-lead-qualification-over-phone-2026                                                                          |
+| ai marketing operations tools call transcription crm automation (1K-5K); ai cold calling platforms crm integration                                               | how-to-integrate-ai-calling-crm-hubspot-salesforce-zoho-2026                                                             |
+| low latency speech recognition platforms call centers (500-1K)                                                                                                   | best-stt-speech-to-text-models-voice-agents-2026, whisper-vs-deepgram-stt-accuracy-latency-cost-benchmark-2026           |
+| best tools voice ai agents inbound outbound calls (500-1K); top ai voice agent technology companies 2026                                                         | top-5-ai-calling-agents-outbound-sales-2026 (rewritten 28 Dec)                                                           |
+| restaurant phone answering ai vendors comparison                                                                                                                 | ai-calling-for-restaurants-reservations-orders-2026                                                                      |
+| ai voice agents in healthcare                                                                                                                                    | hipaa-compliant-voice-ai-healthcare-medical-clinics-2026, ai-calling-for-healthcare-patient-outreach-appointments-2026   |
+| voice api providers insurance contact centers                                                                                                                    | ai-calling-for-insurance-sales-automate-renewals-leads-2026                                                              |
+| voice bot testing: multilingual testing tools, end-to-end performance testing, QA with accent simulation and noise, tools for simulating realistic conversations | how-to-test-measure-ai-calling-audio-quality-latency-2026                                                                |
+| protection of sensitive customer data in voice agent conversations                                                                                               | how-to-redact-pii-voice-ai-recordings-transcripts-2026                                                                   |
+
+Next citation rewrites take these posts in this order (same standard), after the 8 most-cited posts.
