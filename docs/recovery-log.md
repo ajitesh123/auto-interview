@@ -544,7 +544,8 @@ Summary for Rahul:
   learner and cost per learner-hour, marking the lowest. Runs in the browser, no data sent. Tested in Chromium with
   default, 31, 51, empty and zero people, GST off, a changed pricing type and a negative price: no errors, results match
   the worked example and the QuickCheck; zero people now shows a hint. Default results are in the server HTML.
-- lastmod 29 Dec 2026 (real content change). No IndexNow kick. Queue item ticked.
+- lastmod 29 Dec 2026 (real content change). No IndexNow kick. Queue item ticked. Deploy: commit 6a0aa46, Vercel
+  success. Live page not read: autointerviewai.com is blocked from this cloud session's network.
 - Checks: prettier, eslint (touched code), contentlayer build (449 documents), tsc passed. The compiled post was
   server-rendered with the real KeyFacts, LessonCards, CompareTable, Flow, QuickCheck and the new tool: all sections and
   tool numbers present, no "Tough Tongue" text in the body (the template's one demo card stays).
