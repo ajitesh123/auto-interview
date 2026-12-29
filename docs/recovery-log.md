@@ -514,3 +514,53 @@ Summary for Rahul:
   voice API providers for insurance contact centers), how-to-test-measure-ai-calling-audio-quality-latency-2026 (now
   voice agent testing tools), how-to-redact-pii-voice-ai-recordings-transcripts-2026. Read via the browser pane.
   Total citation rewrites 28 to 29 Dec: 17 posts.
+
+## 2026-12-29 (scheduled run, 10:41): rewrite queue #4, top-employee-training-companies-india
+
+- Which step: the daily rewrite (CLAUDE.md, Rahul 25 Dec). #1 to #3 ticked, so #4 (15 clicks, 5,046 impressions in 6
+  months, indexed). The 27 Dec suggestion to take the PM items first is still waiting for Rahul, so the queue order held.
+- Google check first (US results from the search tool; India results could not be checked from the cloud): "top
+  employee training companies in india" and "corporate training companies india 2026". Page 1 is Clutch, EDUCBA,
+  Edstellar, Henry Harvin, BYLD, housing.com, GoodFirms, The Manifest: mostly vendors ranking themselves. We are not on
+  page 1, so rewriting was safe.
+- Page: /blog/top-employee-training-companies-india (address and canonical kept; H2s "Quick Comparison Table", "How to
+  Choose the Right Training Partner", "Measuring Training ROI: What Actually Matters" and "Frequently Asked Questions
+  (FAQs)" kept; both old FAQ schema questions kept or reworded to match the page). Title "Top 10 Employee Training
+  Companies in India (2026)". About 11,600 words of filler cut to about 2,700 rendered.
+- Removed: Tough Tongue AI ranked #2 with a 4.9 rating and "92% cost savings"; the fake "4.9/5 from 2,847 readers" and
+  "2,847 L&D leaders, 91% satisfaction" lines; per-company price bands, ratings and "success stories" not on the
+  companies' pages; unsourced ROI and market figures (24% productivity, 7x ROI, $7B market, 85% skills gap). Centum
+  Learning and Manipal Global Education dropped: no current corporate training page on their own sites could be found.
+- Added: direct answer; a "shortlist by need" card set (leadership, tech and certifications, outsourced L&D, custom
+  content); a comparison table of 10 companies, alphabetical, one fact each from the company's own page (read 28 to 29
+  Dec, linked; new: NIIT's corporate business is now NIIT Learning Systems, Great Learning, upGrad KnowledgeHut, Wagons
+  Learning); what to ask each group; a five-step buying Flow; 8 questions to ask and 5 proposal red flags; cost section
+  (no company publishes prices; GST 18% from the GST Council; US context $874 per learner and 40 hours from Training
+  magazine 2025); a worked ROI example (made-up numbers, labelled); India rules (labour codes in force 21 Nov 2025 and the
+  Worker Re-skilling Fund, from Herbert Smith Freehills Kramer; DPDP link; India Skills Report 2026 56.35%); dated
+  source list. No chart.
+- New working tool: components/blog/TrainingQuoteCompare.tsx (+ data/trainingQuotes.ts). Type up to three quotes
+  priced per participant, per trainer-day or per batch (with batch caps, travel, GST) and it shows the total, cost per
+  learner and cost per learner-hour, marking the lowest. Runs in the browser, no data sent. Tested in Chromium with
+  default, 31, 51, empty and zero people, GST off, a changed pricing type and a negative price: no errors, results match
+  the worked example and the QuickCheck; zero people now shows a hint. Default results are in the server HTML.
+- lastmod 29 Dec 2026 (real content change). No IndexNow kick. Queue item ticked.
+- Checks: prettier, eslint (touched code), contentlayer build (449 documents), tsc passed. The compiled post was
+  server-rendered with the real KeyFacts, LessonCards, CompareTable, Flow, QuickCheck and the new tool: all sections and
+  tool numbers present, no "Tough Tongue" text in the body (the template's one demo card stays).
+- Not done: nothing created, deleted, redirected, noindexed or merged. data/noindex.ts unchanged (the post was indexed).
+
+### Proposals for Rahul
+
+- Queue #5 top-employee-training-companies-us (noindex, 3 clicks, 4,651 impressions) and best-employee-training-companies-
+  us-2026 (#33, noindex) cover the same job for the US; once #5 is rewritten, consider merging #33 into it. Queue #6
+  best-sales-training-companies-india (9 clicks) and #11 top-5-sales-training-companies-india-2026 (18 clicks) overlap;
+  one page would be stronger. Both need your OK and a Google check. Nothing changed.
+- Still open: take the interview/PM items in the queue (#8, #13, #18, #20) before the voice AI ones; merge /resources and
+  /free-resources; fold /resume-keyword-checker into /ats-resume-checker; the note-taker cluster merge (28 Dec).
+
+Summary for Rahul:
+
+1. Rewrote the fourth post in the queue (top employee training companies in India, 5,046 impressions); we were not on Google page 1 for it.
+2. Our product is no longer ranked #2 and the fake ratings and made-up prices are gone; it now lists 10 companies by need with one checked fact each, the questions to ask, GST and a worked ROI example.
+3. It also has a new tool that compares training quotes (per person, per day or per batch) on cost per learning hour. Same address, nothing deleted.
