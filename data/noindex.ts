@@ -120,7 +120,6 @@ export const NOINDEX_LISTS: string[] = [
   'top-ai-calling-platforms-singapore-sea-businesses-2026',
   'top-ai-calling-platforms-uae-businesses-2026',
   'top-ai-calling-software-platforms-2026',
-  'top-employee-training-companies-us',
   'top-indian-voice-ai-companies-voice-agents-2026',
   'top-voice-ai-calling-agent-for-sales-startups-2026',
 ]

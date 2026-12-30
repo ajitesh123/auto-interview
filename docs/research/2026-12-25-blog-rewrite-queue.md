@@ -13,7 +13,7 @@ generated images, keep the URL. A noindexed post leaves data/noindex.ts only aft
 | 2   | sip-providers-for-ai-calling-complete-guide-2026 (done 27 Dec)      | 22     | 12713       | indexed |
 | 3   | ai-note-takers-privacy-security-enterprise-guide-2026 (done 28 Dec) | 3      | 6336        | indexed |
 | 4   | top-employee-training-companies-india (done 29 Dec)                 | 15     | 5046        | indexed |
-| 5   | top-employee-training-companies-us                                  | 3      | 4651        | noindex |
+| 5   | top-employee-training-companies-us (done 30 Dec)                    | 3      | 4651        | noindex |
 | 6   | best-sales-training-companies-india                                 | 9      | 4358        | indexed |
 | 7   | best-coding-interview-platforms                                     | 1      | 3608        | noindex |
 | 8   | ai-product-management-complete-guide                                | 4      | 3260        | indexed |

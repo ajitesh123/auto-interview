@@ -5,7 +5,8 @@
  * education services, read 29 Dec 2026).
  */
 
-export type QuoteKind = 'person' | 'day' | 'batch'
+/** 'seat' = a yearly per-seat licence for an online library (US page); learning hours come from hoursPerSeat. */
+export type QuoteKind = 'person' | 'day' | 'batch' | 'seat'
 
 export type Quote = {
   name: string
@@ -17,6 +18,8 @@ export type Quote = {
   batchSize: number
   /** Travel, venue or material per batch, rupees. */
   extras: number
+  /** Seat quotes only: hours of learning each person actually completes in the year. */
+  hoursPerSeat?: number
 }
 
 export type Shared = { people: number; hoursPerDay: number; addGst: boolean }
@@ -44,17 +47,18 @@ export function computeQuote(q: Quote, s: Shared): QuoteResult | null {
     const price = num(q.price, 0, 1e9)
     const extrasEach = num(q.extras, 0, 1e9)
     const size = Math.round(num(q.batchSize, 1, 100000))
-    const batches = q.kind === 'person' ? 1 : Math.ceil(people / size)
-    const base =
-      q.kind === 'person'
-        ? price * people
-        : q.kind === 'day'
-          ? price * days * batches
-          : price * batches
-    const extras = extrasEach * batches
+    const perHead = q.kind === 'person' || q.kind === 'seat'
+    const batches = perHead ? 1 : Math.ceil(people / size)
+    const base = perHead
+      ? price * people
+      : q.kind === 'day'
+        ? price * days * batches
+        : price * batches
+    const extras = q.kind === 'seat' ? 0 : extrasEach * batches
     const gst = s.addGst ? (base + extras) * GST_RATE : 0
     const total = base + extras + gst
-    const learnerHours = people * days * hours
+    const learnerHours =
+      q.kind === 'seat' ? people * num(q.hoursPerSeat ?? 0, 0, 2000) : people * days * hours
     return {
       batches,
       base,
@@ -72,6 +76,9 @@ export function computeQuote(q: Quote, s: Shared): QuoteResult | null {
 export const inr = (n: number) =>
   `₹${Math.round(n).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
 
+export const usd = (n: number) =>
+  `$${Math.round(n).toLocaleString('en-US', { maximumFractionDigits: 0 })}`
+
 /** Made-up example quotes (labelled as such on the page). */
 export const SAMPLE_QUOTES: Quote[] = [
   { name: 'Quote A', kind: 'person', price: 6000, days: 2, batchSize: 30, extras: 0 },
@@ -80,3 +87,15 @@ export const SAMPLE_QUOTES: Quote[] = [
 ]
 
 export const SAMPLE_SHARED: Shared = { people: 30, hoursPerDay: 6, addGst: true }
+
+/**
+ * US page: made-up workshop quotes in dollars, plus one seat at $399 a year, the price Coursera publishes for its
+ * Team plan (5 to 499 licences, read 30 Dec 2026). Sales tax on training varies by US state, so no tax is added: type quotes with any tax included.
+ */
+export const US_SAMPLE_QUOTES: Quote[] = [
+  { name: 'Quote A', kind: 'person', price: 1500, days: 2, batchSize: 30, extras: 0 },
+  { name: 'Quote B', kind: 'day', price: 6000, days: 2, batchSize: 20, extras: 2500 },
+  { name: 'Quote C', kind: 'seat', price: 399, days: 1, batchSize: 30, extras: 0, hoursPerSeat: 6 },
+]
+
+export const US_SAMPLE_SHARED: Shared = { people: 30, hoursPerDay: 6, addGst: false }

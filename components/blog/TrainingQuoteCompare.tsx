@@ -4,8 +4,11 @@ import { useState } from 'react'
 import {
   computeQuote,
   inr,
+  usd,
   SAMPLE_QUOTES,
   SAMPLE_SHARED,
+  US_SAMPLE_QUOTES,
+  US_SAMPLE_SHARED,
   type Quote,
   type QuoteKind,
   type Shared,
@@ -14,11 +17,23 @@ import {
 const field =
   'mt-1 h-11 w-full rounded-xl bg-surface px-3 text-small text-fg ring-1 ring-inset ring-border-strong tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-signal'
 
-const KINDS: { id: QuoteKind; label: string; price: string }[] = [
-  { id: 'person', label: 'Per participant', price: 'Price per participant (₹)' },
-  { id: 'day', label: 'Per trainer-day', price: 'Price per trainer-day (₹)' },
-  { id: 'batch', label: 'Per batch', price: 'Price per batch, whole programme (₹)' },
-]
+type Market = 'in' | 'us'
+
+const kindsFor = (m: Market): { id: QuoteKind; label: string; price: string }[] => {
+  const c = m === 'us' ? '$' : '₹'
+  const base: { id: QuoteKind; label: string; price: string }[] = [
+    { id: 'person', label: 'Per participant', price: `Price per participant (${c})` },
+    { id: 'day', label: 'Per trainer-day', price: `Price per trainer-day (${c})` },
+    {
+      id: 'batch',
+      label: 'Per batch',
+      price: `Price per batch, whole ${m === 'us' ? 'program' : 'programme'} (${c})`,
+    },
+  ]
+  return m === 'us'
+    ? [...base, { id: 'seat', label: 'Per seat a year', price: 'Price per seat per year ($)' }]
+    : base
+}
 
 function Num({
   label,
@@ -53,10 +68,16 @@ function Num({
   )
 }
 
-/** Puts per-participant, per-day and per-batch training quotes on one scale: cost per learner-hour. */
-export default function TrainingQuoteCompare() {
-  const [shared, setShared] = useState<Shared>(SAMPLE_SHARED)
-  const [quotes, setQuotes] = useState<Quote[]>(SAMPLE_QUOTES)
+/**
+ * Puts per-participant, per-day and per-batch training quotes on one scale: cost per learner-hour.
+ * market="us": dollars, no GST, and a per-seat yearly licence option (hours each person completes).
+ */
+export default function TrainingQuoteCompare({ market = 'in' }: { market?: Market }) {
+  const us = market === 'us'
+  const money = us ? usd : inr
+  const KINDS = kindsFor(market)
+  const [shared, setShared] = useState<Shared>(us ? US_SAMPLE_SHARED : SAMPLE_SHARED)
+  const [quotes, setQuotes] = useState<Quote[]>(us ? US_SAMPLE_QUOTES : SAMPLE_QUOTES)
 
   const setQuote = (i: number, patch: Partial<Quote>) =>
     setQuotes((qs) => qs.map((q, j) => (j === i ? { ...q, ...patch } : q)))
@@ -95,15 +116,21 @@ export default function TrainingQuoteCompare() {
           step={0.5}
           onChange={(n) => setShared((s) => ({ ...s, hoursPerDay: n }))}
         />
-        <label className="flex min-h-11 items-end gap-2 pb-2.5 text-small text-fg">
-          <input
-            type="checkbox"
-            checked={shared.addGst}
-            onChange={(e) => setShared((s) => ({ ...s, addGst: e.target.checked }))}
-            className="h-5 w-5 accent-signal"
-          />
-          Quotes exclude GST: add 18%
-        </label>
+        {us ? (
+          <p className="flex min-h-11 items-end pb-2.5 text-caption text-fg-2">
+            No tax added: sales tax on training varies by state, so type quotes with tax included.
+          </p>
+        ) : (
+          <label className="flex min-h-11 items-end gap-2 pb-2.5 text-small text-fg">
+            <input
+              type="checkbox"
+              checked={shared.addGst}
+              onChange={(e) => setShared((s) => ({ ...s, addGst: e.target.checked }))}
+              className="h-5 w-5 accent-signal"
+            />
+            Quotes exclude GST: add 18%
+          </label>
+        )}
       </div>
       {(shared.people < 1 || shared.hoursPerDay < 0.5) && (
         <p className="mt-2 text-small font-medium text-fg" role="status">
@@ -160,13 +187,24 @@ export default function TrainingQuoteCompare() {
                     onChange={(n) => setQuote(i, { price: n })}
                   />
                 </div>
-                <Num
-                  label="Days"
-                  value={q.days}
-                  step={0.5}
-                  onChange={(n) => setQuote(i, { days: n })}
-                />
-                {q.kind !== 'person' ? (
+                {q.kind === 'seat' ? (
+                  <div className="col-span-2">
+                    <Num
+                      label="Hours each person completes in the year"
+                      value={q.hoursPerSeat ?? 0}
+                      step={0.5}
+                      onChange={(n) => setQuote(i, { hoursPerSeat: n })}
+                    />
+                  </div>
+                ) : (
+                  <Num
+                    label="Days"
+                    value={q.days}
+                    step={0.5}
+                    onChange={(n) => setQuote(i, { days: n })}
+                  />
+                )}
+                {q.kind === 'seat' ? null : q.kind !== 'person' ? (
                   <Num
                     label="Max people per batch"
                     value={q.batchSize}
@@ -175,17 +213,19 @@ export default function TrainingQuoteCompare() {
                 ) : (
                   <div />
                 )}
-                <div className="col-span-2">
-                  <Num
-                    label="Travel, venue, material per batch (₹)"
-                    value={q.extras}
-                    onChange={(n) => setQuote(i, { extras: n })}
-                  />
-                </div>
+                {q.kind !== 'seat' && (
+                  <div className="col-span-2">
+                    <Num
+                      label={`Travel, venue, material per batch (${us ? '$' : '₹'})`}
+                      value={q.extras}
+                      onChange={(n) => setQuote(i, { extras: n })}
+                    />
+                  </div>
+                )}
               </div>
               {r ? (
                 <dl className="mt-4 space-y-1 text-small text-fg" aria-live="polite">
-                  {q.kind !== 'person' && (
+                  {(q.kind === 'day' || q.kind === 'batch') && (
                     <div className="flex justify-between gap-2">
                       <dt>Batches</dt>
                       <dd className="tabular-nums">{r.batches}</dd>
@@ -193,20 +233,24 @@ export default function TrainingQuoteCompare() {
                   )}
                   <div className="flex justify-between gap-2">
                     <dt>Total{shared.addGst ? ' with GST' : ''}</dt>
-                    <dd className="font-semibold tabular-nums">{inr(r.total)}</dd>
+                    <dd className="font-semibold tabular-nums">{money(r.total)}</dd>
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt>Per learner</dt>
-                    <dd className="tabular-nums">{inr(r.perLearner)}</dd>
+                    <dd className="tabular-nums">{money(r.perLearner)}</dd>
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt>Per learner-hour</dt>
-                    <dd className="font-bold tabular-nums">{inr(r.perLearnerHour)}</dd>
+                    <dd className="font-bold tabular-nums">{money(r.perLearnerHour)}</dd>
                   </div>
                 </dl>
-              ) : (
-                <p className="mt-4 text-small text-fg-2">Check the numbers in this quote.</p>
+              ) : null}
+              {r && r.perLearnerHour === 0 && (
+                <p className="mt-2 text-caption text-fg-2">
+                  Enter the hours of learning to see the cost per learner-hour.
+                </p>
               )}
+              {!r && <p className="mt-4 text-small text-fg-2">Check the numbers in this quote.</p>}
               {isBest && (
                 <p className="mt-2 text-caption font-semibold text-leaf-ink">
                   Lowest per learner-hour
