@@ -565,3 +565,57 @@ Summary for Rahul:
 1. Rewrote the fourth post in the queue (top employee training companies in India, 5,046 impressions); we were not on Google page 1 for it.
 2. Our product is no longer ranked #2 and the fake ratings and made-up prices are gone; it now lists 10 companies by need with one checked fact each, the questions to ask, GST and a worked ROI example.
 3. It also has a new tool that compares training quotes (per person, per day or per batch) on cost per learning hour. Same address, nothing deleted.
+
+## 2026-12-30 (scheduled run, 10:41): rewrite queue #5, top-employee-training-companies-us
+
+- Which step: the daily rewrite (CLAUDE.md, Rahul 25 Dec). #1 to #4 ticked, so #5 (3 clicks, 4,651 impressions in 6
+  months, Google-hidden). The PM-items-first suggestion is still waiting for Rahul, so the queue order held.
+- Google check first (US results from the search tool): "top employee training companies in the us" and "best corporate
+  training companies usa 2026". Page 1 is Clutch, Edstellar, DesignRush, SafetyCulture, Surfe, G2, Training magazine
+  rankings, The Manifest. We are not on page 1, so rewriting was safe.
+- Page: /blog/top-employee-training-companies-us (address and canonical kept; H2s "Quick Comparison Table", "Choosing the
+  Right Training Partner" and "Frequently Asked Questions (FAQs)" kept; FAQ schema questions kept or reworded to match
+  the page). Title "Top 10 Employee Training Companies in the US (2026)". About 9,400 words cut to about 2,600.
+- Removed: Tough Tongue AI ranked #4 in the top-10 and named in two FAQ schema answers (with an unsupported "SOC2/HIPAA"
+  claim); per-company price bands not on the companies' pages; five made-up "case studies"; unsourced figures (7x ROI,
+  24% productivity, $60.4B growth, 46% engagement, 92% innovation); the invented "About the author: 15+ years, $50M ROI"
+  block; dead related links.
+- Added: direct answer; "shortlist by need" cards (leadership, sales, online libraries, outsourced L&D); a comparison
+  table of 10 companies, alphabetical, one fact each from the company's own page (read 29 to 30 Dec, linked): Center for
+  Creative Leadership, Coursera for Business, Dale Carnegie, FranklinCovey, GP Strategies, Korn Ferry, LinkedIn Learning
+  (new), Sandler, Skillsoft, Udemy Business. Published prices only where the company shows them: Coursera Team $399 per
+  licence a year (5 to 499), CCL Leadership Development Program $8,560. Udemy's Team price shows only by region (our
+  view showed rupees), so no US number is given. What to ask each group; five-step Flow; 8 questions and 5 red flags; one
+  chart from Training magazine's 2026 Training Industry Report (7 Nov 2026: $1,023 per learner, small $1,427, midsize $682,
+  large $420; 39 hours; $108.5B); worked quote example and a worked ROI example (made-up numbers, labelled); QuickCheck on
+  library seats that are not used; dated source list. Link to the India post.
+- Tool: components/blog/TrainingQuoteCompare.tsx now takes market="us": dollars, no GST (the page says sales tax varies
+  by state, type quotes with tax), and a fourth pricing type "Per seat a year" with "hours each person completes", so a
+  library licence and a workshop compare per learner-hour. The India page is unchanged (default market). Tested in
+  Chromium: defaults $125 / $81 / $67 as in the text; 2 hours on the seat gives $200 and Quote B becomes lowest (the
+  QuickCheck answer); empty, 0 hours (hint shown), 0 people (hint), negative price, 41 people (3 groups), changing
+  pricing type: no errors. India tool defaults still ₹590 / ₹918 / ₹328 with GST. Server-rendered the compiled post
+  with the real components: all sections, the chart and the tool numbers are in the HTML, no "Tough Tongue" text in the
+  body (the template's one demo card stays).
+- data/noindex.ts: removed 'top-employee-training-companies-us' from NOINDEX_LISTS (the queue rule: a hidden post leaves
+  the list after its rewrite). It is back in Google's index and the sitemap. No other slug changed.
+- lastmod 30 Dec 2026 (real content change). No IndexNow kick. Queue item ticked. Deploy: commit 6973f91, Vercel
+  success. Live page not read: autointerviewai.com is not reachable from this cloud session.
+- Checks: prettier, eslint (touched code), contentlayer build (449 documents), tsc passed.
+- Not done: nothing created, deleted, redirected or merged.
+
+### Proposals for Rahul
+
+- Merge best-employee-training-companies-us-2026 (queue #33, Google-hidden, 1 click, 755 impressions) into this post
+  with a redirect: same job, now the weaker page. Needs your OK.
+- The India post (rewritten 29 Dec) quotes Training magazine 2025 ($874 per learner, 40 hours). The 2026 report is out
+  ($1,023, 39 hours); update that line when the India post's turn comes again, or say if you want it done next run.
+- Still open: take the interview/PM items in the queue (#8, #13, #18, #20) before the voice AI ones; merge /resources and
+  /free-resources; fold /resume-keyword-checker into /ats-resume-checker; the note-taker cluster merge; the two India
+  sales training posts (#6, #11).
+
+Summary for Rahul:
+
+1. Rewrote the fifth post in the queue (top employee training companies in the US, 4,651 impressions); we were not on Google page 1 for it.
+2. Our product is no longer ranked #4, and the made-up case studies, prices and ROI figures are gone; it now lists 10 companies by need with one checked fact each, the real published prices, and the latest US spend-per-employee numbers in a chart.
+3. The quote comparer now works in dollars and compares a per-seat course library with a live workshop. Same address, nothing deleted; the post is back in Google's index.
