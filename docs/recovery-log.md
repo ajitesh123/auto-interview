@@ -619,3 +619,53 @@ Summary for Rahul:
 1. Rewrote the fifth post in the queue (top employee training companies in the US, 4,651 impressions); we were not on Google page 1 for it.
 2. Our product is no longer ranked #4, and the made-up case studies, prices and ROI figures are gone; it now lists 10 companies by need with one checked fact each, the real published prices, and the latest US spend-per-employee numbers in a chart.
 3. The quote comparer now works in dollars and compares a per-seat course library with a live workshop. Same address, nothing deleted; the post is back in Google's index.
+
+## 2026-12-31 (scheduled run, 10:41): rewrite queue #6, best-sales-training-companies-india
+
+- Which step: the daily rewrite (CLAUDE.md, Rahul 25 Dec). #1 to #5 ticked, so #6 (9 clicks, 4,358 impressions in 6
+  months, indexed). The PM-items-first suggestion is still waiting for Rahul, so the queue order held.
+- Google check first (US results from the search tool; India results can't be checked from the cloud): "best sales
+  training companies in india" and "sales training companies india 2026 cost". Page 1 is Inventiva, Clutch, IIM Skills,
+  Edoxi, IndiaMART, EDUCBA, Ripples Learning, Yatharth: lists and directories. We are not on page 1, so changing it was safe.
+- This post was already rewritten on 12 Nov (sourced, 17 companies), so this was an update to the recovery standard, not
+  a fresh rewrite. Address, canonical, H2s and FAQ questions kept. Title now "...: 16 Checked".
+- Removed: Tough Tongue AI as one of the 17 companies (finder row, counts, "AI roleplay" column, price table, "which
+  option fits" table, two FAQ answers); the whole "How Tough Tongue AI does this" section with three tracking links; the
+  worked example that priced our own Growth plan against a workshop (and its component IndiaSalesTrainingTables.tsx,
+  used only here); the dollar exchange-rate source, now unused; city and industry links to thin posts in "Related guides"
+  (kept 3: the India employee-training post, the sales training platforms post, /cold-call-practice). Our product now
+  appears once in the body: the labelled note at the top saying it runs the site and is not in the list. The template's
+  one demo card after the article is unchanged.
+- Rechecked on companies' own pages, 31 Dec: Centum (unchanged), Pinvista (₹1–5 lakh+, unchanged), Edstellar (Hindi,
+  10+ languages, unchanged), Awarathon (22+ languages incl. Hindi, unchanged), Sharpsell.ai (Mumbai, Bengaluru,
+  Hindi/Hinglish, unchanged), The Knowledge Academy (changed: ₹1,54,995 is now stated per person, plus 18% GST;
+  classroom ₹2,91,095). Counts recomputed from the data file: 16 companies, 11 quote only, 2 full current prices, 6 name
+  no city, 5 Hindi.
+- Added: the quote comparer from 29 Dec with a new preset="sales" (20 reps, made-up quotes, labelled) so this page is not
+  a copy of the India employee-training page's tool; a worked example (₹1,18,000 / ₹2,36,000 / ₹1,18,000; ₹492 / ₹983 /
+  ₹328 per learning hour) showing how a 12-rep batch cap doubles a trainer's days; a QuickCheck (24 reps still fit 2
+  batches; a 25th makes ₹3,54,000); a note that a per-person public course price is ₹30,99,900 for 20 seats; a 6-week
+  practice plan to run after any workshop (no software needed), tied to the forgetting-curve section.
+- Tested: tool numbers re-computed by script and in Chromium (defaults, 24 and 25 reps, empty, 0, negative, GST off: no
+  errors, matches the text); the India employee-training page's tool defaults unchanged (₹590 / ₹918 / ₹328); finder
+  filters (kind, city, two checkboxes) work, 16 rows, no Tough Tongue AI. Server-rendered the compiled post with the
+  real components: all sections and numbers in the HTML. Live page read after deploy: title "16 Checked", new sections
+  present, "Tough Tongue" once in the body.
+- Checks: prettier, eslint (touched code), contentlayer build (449 documents), tsc passed. Commit 880a39c, Vercel
+  success. lastmod 31 Dec 2026 (real content change). No IndexNow kick. data/noindex.ts unchanged (the post was indexed).
+- Not done: nothing created, deleted, redirected, noindexed or merged.
+
+### Proposals for Rahul
+
+- Queue #11 top-5-sales-training-companies-india-2026 (18 clicks, 2,197 impressions) already says "this guide moved"
+  and canonicals to this post, but still lives as its own page. Redirect it here (301) so the clicks and links land on
+  one page. Needs your OK.
+- Still open: merge best-employee-training-companies-us-2026 into the US post; take the interview/PM items in the queue
+  (#8, #13, #18, #20) before the voice AI ones; merge /resources and /free-resources; fold /resume-keyword-checker into
+  /ats-resume-checker; the note-taker cluster merge; update the India employee-training post to Training magazine 2026.
+
+Summary for Rahul:
+
+1. Updated the sixth post in the queue (sales training companies in India, 4,358 impressions); we were not on Google page 1 for it.
+2. Our product is out of the company list and its sales section and tracking links are gone; it is now named once, in the note at the top that says we run the site.
+3. In their place: a quote comparer for a 20-rep team, a worked example, a quiz question and a 6-week practice plan; six companies' facts rechecked. Same address, nothing deleted.
