@@ -3,10 +3,12 @@
  * charts, the price table and the worked cost example in
  * /blog/best-sales-training-companies-india.
  *
- * Every company fact was read on the company's own pages on 12 Nov 2026 (URLs per row).
- * Anything not stated on an opened page is left out or written as "Not stated". This is not a
- * ranking: companies are grouped by what you buy from them. Tough Tongue AI, which runs this
- * site, is marked "our product".
+ * Every company fact was read on the company's own pages on 12 Nov 2026 (URLs per row); Centum,
+ * The Knowledge Academy, Pinvista, Edstellar, Awarathon and Sharpsell.ai were read again on
+ * 31 Dec 2026. Anything not stated on an opened page is left out or written as "Not stated".
+ * This is not a ranking: companies are grouped by what you buy from them. Tough Tongue AI, which
+ * runs this site, was removed from the list on 31 Dec 2026 (recovery rule: our product never
+ * inside a list).
  *
  * Not listed: Sandler (its location finder lists no India office); Mercuri International (its
  * India page did not open for us). The Knowledge Academy is listed for its published
@@ -24,7 +26,7 @@
  */
 import { USD_INR, USD_INR_DATE, FX_URL } from './indiaLmsData'
 
-export const CHECKED = '12 Nov 2026'
+export const CHECKED = '12 Nov 2026 (six rechecked 31 Dec 2026)'
 export const GST_RATE = 0.18
 export { USD_INR, USD_INR_DATE, FX_URL }
 
@@ -227,7 +229,7 @@ export const TRAINERS: Trainer[] = [
     languages: '',
     hindi: false,
     price:
-      '₹1,54,995 for a 1-day online instructor-led course, GST extra (18%); page does not say per person',
+      '₹1,54,995 per person for a 1-day online instructor-led course, GST extra (18%); classroom ₹2,91,095 per person; team onsite on quote',
     priceStatus: 'current',
     priceUrl:
       'https://www.theknowledgeacademy.com/in/courses/sales-training/online-sales-training/',
@@ -346,26 +348,6 @@ export const TRAINERS: Trainer[] = [
     priceStatus: 'quote',
     fit: 'Pharma and BFSI teams that want scored practice in Indian languages',
   },
-  {
-    id: 'tough-tongue-ai',
-    name: 'Tough Tongue AI',
-    url: 'https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=best-sales-training-companies-india',
-    kind: 'practice',
-    cities: [],
-    cityBasis: 'online',
-    online: true,
-    formats: 'Voice roleplay on web, phone, Google Meet and Zoom; scored against a rubric',
-    offers:
-      'AI roleplay for sales calls, objections and negotiation; AI voice agents for sales calls',
-    languages: '',
-    hindi: false,
-    price:
-      'Free 25 minutes; $20/month (150 min); Business $299/month (15 seats, 2,990 min); Growth $499/month (25 seats, 6,000 min); prices in US dollars',
-    priceStatus: 'current',
-    priceUrl: 'https://www.toughtongueai.com/pricing/',
-    fit: 'Teams that want reps to practise calls daily between workshops, with a record of every session',
-    ours: true,
-  },
 ]
 
 /* ---------- Counts used in prose, charts and KeyFacts (never typed by hand) ---------- */
@@ -387,54 +369,3 @@ export const CITY_COUNTS = [...cityTally.entries()]
   .sort((a, b) => b.n - a.n || a.city.localeCompare(b.city))
 export const CITIES = CITY_COUNTS.map((c) => c.city)
 export const NO_CITY = TRAINERS.filter((t) => t.cities.length === 0).length
-
-/* ---------- Worked example: 20 reps, one quarter, published prices, 18% GST ---------- */
-
-export const WORKED_REPS = 20
-
-export const inr = (n: number) =>
-  '₹' + Math.round(n).toLocaleString('en-IN', { maximumFractionDigits: 0 })
-
-export interface WorkedRow {
-  option: string
-  basis: string
-  beforeGst: number
-  gst: number
-  total: number
-  perRep: number
-  note: string
-}
-
-function row(option: string, basis: string, beforeGst: number, note: string): WorkedRow {
-  const gst = beforeGst * GST_RATE
-  return {
-    option,
-    basis,
-    beforeGst,
-    gst,
-    total: beforeGst + gst,
-    perRep: (beforeGst + gst) / WORKED_REPS,
-    note,
-  }
-}
-
-export const WORKED: WorkedRow[] = [
-  row(
-    'A trainer-led team programme (Pinvista, low end)',
-    '₹1,00,000 per programme',
-    100000,
-    'The lowest figure in the published ₹1–5 lakh+ range; the top end is 5x this.'
-  ),
-  row(
-    'AI roleplay practice (Tough Tongue AI Growth, our product)',
-    `$499 × 3 months × ₹${USD_INR} (RBI rate, ${USD_INR_DATE})`,
-    499 * 3 * USD_INR,
-    'Covers up to 25 seats and 6,000 minutes a month (300 a month per rep for 20 reps). Priced in US dollars; we added 18% GST (paid by you under reverse charge if billed from outside India).'
-  ),
-  row(
-    'Both: one workshop, then daily practice',
-    'the two rows above',
-    100000 + 499 * 3 * USD_INR,
-    'The pattern most teams end up with: the method from a trainer, the repetitions from practice.'
-  ),
-]

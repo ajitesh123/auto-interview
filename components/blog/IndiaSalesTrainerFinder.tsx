@@ -128,7 +128,7 @@ export default function IndiaSalesTrainerFinder() {
       </ul>
       <p className="mt-3 text-caption text-fg-3">
         Every fact was read on the company&apos;s own pages on {CHECKED}; each name links to the
-        page we opened. Not a ranking. Tough Tongue AI runs this site.
+        page we opened. Not a ranking: listed by kind, in no order of merit.
       </p>
     </section>
   )

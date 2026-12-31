@@ -99,3 +99,15 @@ export const US_SAMPLE_QUOTES: Quote[] = [
 ]
 
 export const US_SAMPLE_SHARED: Shared = { people: 30, hoursPerDay: 6, addGst: false }
+
+/**
+ * Sales training page (India, preset="sales"): made-up quotes for a 20-rep team. Quote B is a roleplay-heavy
+ * workshop that caps batches at 12 so every rep gets speaking time; the cap doubles its trainer-days.
+ */
+export const SALES_SAMPLE_QUOTES: Quote[] = [
+  { name: 'Quote A', kind: 'person', price: 5000, days: 2, batchSize: 20, extras: 0 },
+  { name: 'Quote B', kind: 'day', price: 45000, days: 2, batchSize: 12, extras: 10000 },
+  { name: 'Quote C', kind: 'batch', price: 100000, days: 3, batchSize: 25, extras: 0 },
+]
+
+export const SALES_SAMPLE_SHARED: Shared = { people: 20, hoursPerDay: 6, addGst: true }

@@ -9,6 +9,8 @@ import {
   SAMPLE_SHARED,
   US_SAMPLE_QUOTES,
   US_SAMPLE_SHARED,
+  SALES_SAMPLE_QUOTES,
+  SALES_SAMPLE_SHARED,
   type Quote,
   type QuoteKind,
   type Shared,
@@ -72,12 +74,24 @@ function Num({
  * Puts per-participant, per-day and per-batch training quotes on one scale: cost per learner-hour.
  * market="us": dollars, no GST, and a per-seat yearly licence option (hours each person completes).
  */
-export default function TrainingQuoteCompare({ market = 'in' }: { market?: Market }) {
+export default function TrainingQuoteCompare({
+  market = 'in',
+  preset,
+}: {
+  market?: Market
+  /** 'sales': India sales training page, a 20-rep team (made-up quotes). */
+  preset?: 'sales'
+}) {
   const us = market === 'us'
+  const sales = !us && preset === 'sales'
   const money = us ? usd : inr
   const KINDS = kindsFor(market)
-  const [shared, setShared] = useState<Shared>(us ? US_SAMPLE_SHARED : SAMPLE_SHARED)
-  const [quotes, setQuotes] = useState<Quote[]>(us ? US_SAMPLE_QUOTES : SAMPLE_QUOTES)
+  const [shared, setShared] = useState<Shared>(
+    us ? US_SAMPLE_SHARED : sales ? SALES_SAMPLE_SHARED : SAMPLE_SHARED
+  )
+  const [quotes, setQuotes] = useState<Quote[]>(
+    us ? US_SAMPLE_QUOTES : sales ? SALES_SAMPLE_QUOTES : SAMPLE_QUOTES
+  )
 
   const setQuote = (i: number, patch: Partial<Quote>) =>
     setQuotes((qs) => qs.map((q, j) => (j === i ? { ...q, ...patch } : q)))
