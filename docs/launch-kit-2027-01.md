@@ -7,21 +7,21 @@ Picture (1200 x 630): https://www.autointerviewai.com/static/images/og-interview
 
 ## Where, in this order
 
-| Order | Site               | Link                                     | What it needs from you                                                            |
-| ----- | ------------------ | ---------------------------------------- | --------------------------------------------------------------------------------- |
-| 1     | SaaSHub            | https://www.saashub.com/services/submit  | No account to start. They ask that a person submits. Add competitors (below)      |
-| 2     | AlternativeTo      | https://alternativeto.net/manage-item/   | An account                                                                        |
-| 3     | FutureTools        | https://www.futuretools.io/submit-a-tool | No account. Tick the "human" box                                                  |
-| 4     | Launching Next     | https://www.launchingnext.com/submit/    | No account. A small sum to answer. Skip the $99 offer                             |
-| 5     | Smol Launch        | https://smollaunch.com/submit            | Email. Choose the free launch                                                     |
-| 6     | Tiny Startups      | https://www.tinystartups.com/submit      | Email only. It makes an account and adds you to its newsletter. Skip the upgrades |
-| 7     | PeerPush           | https://peerpush.com/submit              | An account. Join the free queue (it can take months)                              |
-| 8     | HUNT0              | https://hunt0.com/submit                 | Google or email sign-in. Choose Free Launch                                       |
-| 9     | Uneed              | https://www.uneed.best/submit-a-tool     | An account. Use it only if the free line is open                                  |
-| 10    | Peerlist Launchpad | https://peerlist.io                      | A verified profile. Opens on Mondays                                              |
-| Last  | Product Hunt       | https://www.producthunt.com/posts/new    | An account. Do this one when you can answer comments all day                      |
+| Order | Site               | Link                                     | What it needs from you                                                              |
+| ----- | ------------------ | ---------------------------------------- | ----------------------------------------------------------------------------------- |
+| 1     | SaaSHub            | https://www.saashub.com/services/submit  | No account to start. They ask that a person submits. Add competitors (below)        |
+| 2     | AlternativeTo      | https://alternativeto.net/manage-item/   | An account                                                                          |
+| 3     | FutureTools        | https://www.futuretools.io/submit-a-tool | No account. Tick the "human" box                                                    |
+| 4     | Launching Next     | https://www.launchingnext.com/submit/    | No account. A small sum to answer. Skip the $99 offer                               |
+| 5     | Smol Launch        | https://smollaunch.com/submit            | An account with a password. Choose the free launch                                  |
+| 6     | GreatestStartups   | https://greateststartups.com/submit      | An account. Free; the next free day was 16 January when checked. Skip the $19 offer |
+| 7     | PeerPush           | https://peerpush.com/submit              | An account. Join the free queue (it can take months)                                |
+| 8     | HUNT0              | https://hunt0.com/submit                 | Google or email sign-in. Choose Free Launch                                         |
+| 9     | Uneed              | https://www.uneed.best/submit-a-tool     | An account. Use it only if the free line is open                                    |
+| 10    | Peerlist Launchpad | https://peerlist.io                      | A verified profile. Opens on Mondays                                                |
+| Last  | Product Hunt       | https://www.producthunt.com/posts/new    | An account. Do this one when you can answer comments all day                        |
 
-Skip: Fazier (wants a link on our home page), AITopTools ($59), AIxploria ($99).
+Skip: Tiny Startups (£69 is "needed to go live" at the last step), Fazier (wants a link on our home page), AITopTools ($59), AIxploria ($99).
 Do not ask for upvotes or buy them: sites remove launches for that. Tell people you launched and ask what they think.
 
 ## Text to paste

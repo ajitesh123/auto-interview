@@ -800,3 +800,6 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
   Product Hunt style sites (Uneed, PeerPush, Smol Launch, Tiny Startups, HUNT0, Peerlist, Microlaunch) all need an account or payment.
   We do not pass as a person on sites that ask for one.
 - Home page description said 11 roles; the site has 19 guides. Corrected in app/page.tsx.
+- Listings, third round (Rahul, 1 Jan 16:32: use rahul@kiterulab.com and its mailbox). HyzenPro email confirmed. Tiny Startups: account
+  made and listing saved, but it asks £69 to go live, so it stays unpublished. Smol Launch, GreatestStartups and PeerPush are filled in
+  and wait for Rahul (password or human check).
