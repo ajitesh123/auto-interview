@@ -62,7 +62,7 @@ const TOOLS: { href: string; kicker: string; title: string; line: string; tone: 
     href: '/free-resume-builder',
     kicker: 'Build',
     title: 'Resume and CV builder',
-    line: 'Type once, get a Word file. Each line is coached as you write it.',
+    line: 'Bring an old CV or tap through small questions. Each line gets written and scored. PDF and Word.',
     tone: 'bg-surface',
   },
   {

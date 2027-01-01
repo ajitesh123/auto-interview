@@ -6,7 +6,7 @@ import ResumeDownloadClient from '@/features/build-resume/ResumeDownloadClient'
 export const metadata: Metadata = {
   title: 'Download Your Resume | Auto Interview AI',
   description:
-    'Access your completed resume, preview templates, and download ATS-friendly DOCX files from a dedicated completion page.',
+    'Access your completed resume, pick one of six designs, and download it as PDF or Word from a dedicated completion page.',
   alternates: {
     canonical: 'https://www.autointerviewai.com/build-resume/download',
   },

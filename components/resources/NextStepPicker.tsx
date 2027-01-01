@@ -83,7 +83,7 @@ function plan(sit: Situation, when: When, r?: PickerRole): Step[] {
         : []),
       {
         title: 'Build your resume',
-        why: 'Type it once; each line is coached as you write. Download a Word file.',
+        why: 'Bring an old CV or tap through small questions. Each line gets written and scored. PDF and Word.',
         mins: 20,
         href: '/free-resume-builder',
         cta: 'Open the builder',

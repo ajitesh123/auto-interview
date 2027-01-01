@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import TemplateSelectionPage from './components/TemplateSelectionPage'
+import Export from '@/components/resumeGame/Export'
 import { ResumeData } from '@/lib/resumeStore'
 import { scoreBuiltResume } from '@/data/atsFileCheck/builderScore'
 import { findSampleText } from '@/lib/cvPrefill'
@@ -157,12 +157,20 @@ const ResumeDownloadClient = () => {
         </div>
       )}
       <div id="download-options" className="scroll-mt-24">
-        <TemplateSelectionPage
-          resumeData={resumeData}
-          resumeId={resumeId}
-          onBack={() => router.push('/free-resume-builder')}
-          initialTemplate={initialTemplate}
-        />
+        <div className="mx-auto max-w-6xl px-4 py-8">
+          <div className={cardCls}>
+            <Export
+              data={resumeData}
+              design={
+                initialTemplate === 'lbs'
+                  ? 'campus'
+                  : initialTemplate === 'stanford'
+                    ? 'compact'
+                    : 'classic'
+              }
+            />
+          </div>
+        </div>
       </div>
     </>
   )

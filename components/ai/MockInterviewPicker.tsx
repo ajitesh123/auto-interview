@@ -48,7 +48,7 @@ export default function MockInterviewPicker({ options }: { options: MockOption[]
               setActive(n)
               document.getElementById(`mi-tab-${n}`)?.focus()
             }}
-            className={`inline-flex h-10 shrink-0 items-center rounded-full px-4 text-small font-medium transition-colors duration-fast ${
+            className={`inline-flex h-11 shrink-0 items-center rounded-full px-4 text-small font-medium transition-colors duration-fast ${
               i === active
                 ? 'bg-fg text-bg'
                 : 'bg-surface text-fg-2 ring-1 ring-inset ring-border hover:text-fg hover:ring-border-strong'
@@ -67,7 +67,7 @@ export default function MockInterviewPicker({ options }: { options: MockOption[]
       >
         <div className="flex flex-col gap-1 border-b border-border px-5 py-4 md:flex-row md:items-baseline md:justify-between md:gap-6">
           <div>
-            <h2 className="text-h4 font-semibold text-fg">{o.title}</h2>
+            <h3 className="text-h4 font-semibold text-fg">{o.title}</h3>
             <p className="mt-1 max-w-[70ch] text-small text-fg-2">{o.about}</p>
           </div>
           <p className="shrink-0 text-caption text-fg-3">
@@ -82,6 +82,7 @@ export default function MockInterviewPicker({ options }: { options: MockOption[]
             src={`https://app.toughtongueai.com/embed/${o.id}?skipPrecheck=true`}
             width="100%"
             height="720"
+            loading="lazy"
             allow="microphone; camera; display-capture"
             title={`${o.title}: mock interview by Tough Tongue AI`}
             className="block h-[640px] w-full border-0 md:h-[720px]"

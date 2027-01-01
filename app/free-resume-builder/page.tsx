@@ -1,31 +1,26 @@
 import { Metadata } from 'next'
 import DomainLayout from '@/components/domain/DomainLayout'
 import Link from 'next/link'
-import { BuildResumePage } from '@/features/build-resume'
+import ResumeGame from '@/components/resumeGame/ResumeGame'
 import QuickCheck from '@/components/blog/QuickCheck'
 
-const PROMISES = [
-  'Free, no sign-up',
-  'Word (.docx) download',
-  'One column, ATS-readable',
-  'You write every line',
-]
+const PROMISES = ['Free, no sign-up', 'PDF and Word', 'No watermark', 'Stays on your device']
 
-// What the builder does today (checked against features/build-resume, 25 Dec 2026).
+// What the builder does today (checked against components/resumeGame, 1 Jan 2027).
 const BUILDER_FACTS = [
   {
-    title: 'A coach on every line',
-    body: 'As you type, each line is checked for an action word, a number, its length and spelling.',
+    title: 'It fills itself from your old CV',
+    body: 'Drop in a PDF or Word file. Your jobs, dates, marks and lines go to the right places, and you fix what we misread.',
     tone: 'bg-sun-soft',
   },
   {
-    title: 'A score before you download',
-    body: 'You get a score out of 100 and the top fixes, worked out by fixed rules.',
+    title: 'You tap, it writes the line',
+    body: 'Pick what you did, fill in a gap such as how many people, and a full line appears. Every gap shows an example.',
     tone: 'bg-leaf-soft',
   },
   {
-    title: 'A Word file you can edit',
-    body: 'Download a .docx and keep changing it in Word or Google Docs.',
+    title: 'Only weak lines get questions',
+    body: 'No number? A weak first word? You get one small question about that line, and your score moves when you answer.',
     tone: 'bg-signal-tint',
   },
 ]
@@ -33,18 +28,18 @@ const BUILDER_FACTS = [
 const STEPS = [
   {
     n: 1,
-    title: 'Fill in seven short sections',
-    body: 'Contact, education, experience, positions of responsibility, projects, certifications and skills. Skip any you do not need.',
+    title: 'Bring an old CV, or start from zero',
+    body: 'With an old CV there is very little to type. With none, you begin with your name and one story.',
   },
   {
     n: 2,
-    title: 'Pick one of three templates',
-    body: 'All are one column with plain headings, the layout applicant tracking systems read most reliably.',
+    title: 'Answer small questions',
+    body: 'Fill a gap, swap a weak first word, hunt for a number, or cut a long line. Skip anything you do not know.',
   },
   {
     n: 3,
-    title: 'Download the Word file',
-    body: 'Edit it later in Word or Google Docs, and save as PDF from there when a job post asks for one.',
+    title: 'Pick a look and download',
+    body: 'Six one-column designs. Take the PDF to apply and the Word file to edit later.',
   },
 ]
 
@@ -122,23 +117,35 @@ const ROLES: [string, string][] = [
 const FAQS = [
   {
     q: 'Is the resume builder free?',
-    a: 'Yes. You fill in your details, pick one of three one-column templates and download a Word (.docx) file, with no sign-up and no payment.',
+    a: 'Yes. You can make a resume, pick from six designs and download it as PDF and Word, with no sign-up, no payment and no watermark.',
+  },
+  {
+    q: 'Can I use my old CV?',
+    a: 'Yes. Drop in a PDF or Word file and the builder fills in your details, jobs, dates, education and lines. It can misread an unusual layout, so check each step. A scanned picture of a CV has no text to read; paste the text instead.',
+  },
+  {
+    q: 'I have no work experience. What do I put?',
+    a: 'Projects, college events, volunteering and internships all count. Choose “A project” or “College life” and the builder shows the things students most often do, each with gaps to fill.',
   },
   {
     q: 'Does the builder write my resume with AI?',
-    a: 'No. You write every line yourself in seven short sections (contact, education, experience, positions of responsibility, projects, certifications, skills). To check a finished resume against a job post, use the free resume keyword checker.',
+    a: 'No. It uses ready sentences with gaps that you fill, and fixed rules that spot weak lines. It never adds a fact or a number you did not give.',
+  },
+  {
+    q: 'Can I get a PDF?',
+    a: 'Yes, and a Word file too. Both are made from the same page, so they match. The PDF is real text, not a picture, so hiring software can read it.',
+  },
+  {
+    q: 'Where is my resume stored?',
+    a: 'In your own browser, on your device. We do not receive your CV or your answers. If you clear your browser data or use another device, it will not be there, so download a copy.',
   },
   {
     q: 'Is a CV the same as a resume?',
     a: 'For most jobs in India and the US, yes: a one-page summary of your education, work and skills. In the UK "CV" is the usual word. Academic CVs are longer and list publications; this builder makes the one-page kind.',
   },
   {
-    q: 'Can I get a PDF?',
-    a: 'The builder downloads a Word file so you can keep editing it. Open it in Word or Google Docs and choose "Save as PDF" when a job post asks for a PDF.',
-  },
-  {
     q: 'Will an ATS read this resume?',
-    a: 'The templates use one column and standard section headings, the layout parsers handle most reliably. Test your finished file in our free ATS resume checker to see exactly what a parser reads.',
+    a: 'All six designs use one column and standard section headings, the layout parsers handle most reliably. Test your finished file in our free ATS resume checker to see exactly what a parser reads.',
   },
 ]
 
@@ -170,9 +177,9 @@ const NEXT = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Free Resume Builder & CV Maker: Word Download, No Sign-Up',
+  title: 'Free Resume Builder & CV Maker: PDF and Word, No Sign-Up',
   description:
-    'Free resume builder and CV maker: fill in seven short sections, pick a one-column template and download a Word file. No sign-up, no payment.',
+    'Free resume builder: drop in your old CV or tap through short questions, then download a PDF or Word file. Six designs, no sign-up, no watermark.',
   keywords:
     'resume builder, cv builder, professional resume, resume templates, ATS resume, free resume builder, resume creator, online resume builder',
   alternates: {
@@ -180,7 +187,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Free Resume Builder and CV Maker | Auto Interview AI',
-    description: 'Free resume builder with one-column Word templates.',
+    description: 'Drop in an old CV or tap through short questions. PDF and Word, no sign-up.',
     url: 'https://www.autointerviewai.com/free-resume-builder',
     siteName: 'Auto Interview AI',
     images: [
@@ -197,7 +204,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Free Resume Builder and CV Maker | Auto Interview AI',
-    description: 'Free resume builder with one-column Word templates.',
+    description: 'Drop in an old CV or tap through short questions. PDF and Word, no sign-up.',
     images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
   },
@@ -224,12 +231,13 @@ export default function BuildResume() {
 
       <div className="mx-auto w-full max-w-[1200px] px-5 py-10 md:px-8 md:py-14">
         <header className="max-w-3xl">
-          <p className="text-small font-semibold text-fg-3">Free resume maker · Word download</p>
+          <p className="text-small font-semibold text-fg-3">Free resume maker · PDF and Word</p>
           <h1 className="mt-2 text-[clamp(1.9rem,1.4rem+2vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em] text-fg">
             Free resume builder and CV maker
           </h1>
           <p className="mt-4 max-w-[56ch] text-body-lg text-fg-2">
-            Fill in seven short sections, pick a template and download a Word file. Start below.
+            Bring an old CV, or tap through a few small questions. It writes the lines, you add the
+            facts.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {PROMISES.map((p) => (
@@ -247,7 +255,7 @@ export default function BuildResume() {
           id="builder"
           className="mt-8 scroll-mt-28 rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border sm:p-6"
         >
-          <BuildResumePage />
+          <ResumeGame />
         </div>
 
         <ul aria-label="What the builder does" className="mt-4 grid gap-3 sm:grid-cols-3">

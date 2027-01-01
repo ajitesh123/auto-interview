@@ -77,7 +77,7 @@ const STAGES: Stage[] = [
       {
         href: '/free-resume-builder',
         title: 'Free resume builder',
-        body: 'Type it once; each line is coached as you write and scored before you download a Word file.',
+        body: 'Bring an old CV or tap through small questions. It fills the page, scores it, and gives you a PDF and a Word file.',
         tag: 'Start here',
       },
       {

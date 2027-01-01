@@ -7,6 +7,13 @@ import type { RoleHub } from './types'
 // - Glassdoor India Founder's Office interview questions (https://www.glassdoor.co.in/Interview/founders-office-interview-questions-SRCH_KO0,15.htm)
 // - Levels.fyi Chief of Staff, San Francisco (https://www.levels.fyi/t/chief-of-staff/locations/san-francisco-usa)
 // - Hacking the Case Interview, chief of staff case formats (https://www.hackingthecaseinterview.com/pages/chief-of-staff-case-interview)
+// Interview questions re-sourced on 2027-01-01. "Asked at" = a candidate's Glassdoor report for a Founder's Office
+// or CEO's Office title in India; `official` = the startup's own application task or form. Where a review page for one
+// company could not be opened, the source is Glassdoor's founder's office question list, which shows company and date.
+// "(paraphrased)" marks wording we changed beyond small grammar fixes.
+
+const GD_FOUNDERS_OFFICE =
+  'https://www.glassdoor.co.in/Interview/founders-office-interview-questions-SRCH_KO0,15.htm'
 
 const foundersOffice: RoleHub = {
   slug: 'founders-office',
@@ -24,13 +31,13 @@ const foundersOffice: RoleHub = {
       image: '/static/images/roles/founders-office/hiring.webp',
       alt: "3,611 people in India started a Founder's Office title since January 2025; 2,205 of them joined companies with 50 people or fewer (Apollo.io, Nov 4, 2026)",
     },
-    og: '/static/images/roles/founders-office/og.jpg',
+    og: '/static/images/og-interview-ready.png',
   },
   roleName: "Founder's Office",
   shortName: "Founder's Office",
-  metaTitle: "Founder's Office Interview 2026: Questions, Assignment, Pay",
+  metaTitle: "Founder's Office Interview 2027: Questions, Assignment, Pay",
   metaDescription:
-    "How to get a Founder's Office job: what the role really is, the take-home assignment, 25 interview questions with model answers, real posted pay in India.",
+    "How to get a Founder's Office job: what the role is, the take-home task, 32 interview questions (15 reported by candidates) with answers, and pay in India.",
   keywords: [
     "founder's office",
     'founders office role',
@@ -43,10 +50,10 @@ const foundersOffice: RoleHub = {
   ],
   heroTitle: "Founder's Office interview prep",
   heroDescription:
-    "The generalist role that puts you next to a startup's founder. What you will actually do, how the take-home assignment works, 25 questions with model answers, and pay from real job posts.",
+    "The generalist role that puts you next to a startup's founder. What you will actually do, how the take-home assignment works, and pay from real job posts. 32 questions with model answers: 15 reported by candidates, 4 published by startups in their own applications, 13 practice questions we wrote.",
   directAnswer:
     "A Founder's Office role is a generalist job working directly with a startup's founder on whatever matters most this quarter: a new city launch, a pricing test, an investor update, a broken process no one owns. Most hiring loops are a founder call, a take-home assignment and a deep-dive on your answer.",
-  lastUpdated: '2026-11-04',
+  lastUpdated: '2027-01-01',
   story: {
     summary:
       'Founder’s Office is an Indian startup title for a generalist who works directly with the founder. It spread with India’s startup boom, which peaked in 2021 with $41.4 billion raised and 42 new unicorns, and it is now seen as a “live MBA” for future founders and investors.',
@@ -204,6 +211,14 @@ const foundersOffice: RoleHub = {
       ],
     },
     {
+      companyType: 'Nanonets, Bengaluru (one Glassdoor report, Apr 2026)',
+      rounds: [
+        'Two online rounds',
+        'Three rounds in the office',
+        'Tested across the rounds: past problem solving, AI tools, go-to-market cases and unclear business problems',
+      ],
+    },
+    {
       companyType: 'Scale-up (200+ people)',
       rounds: [
         'Recruiter or HR screen',
@@ -278,44 +293,133 @@ const foundersOffice: RoleHub = {
     {
       id: 'fit',
       title: 'Motivation and fit',
-      blurb: 'Founders test whether you want the job or just the title. Be specific.',
+      blurb:
+        'Founders test whether you want the job or just the title. Six of these were reported by candidates at Indian startups.',
       questions: [
         {
-          q: 'Why do you want a Founder’s Office role?',
+          q: "Tell me about yourself, and why do you want to join the firm? (Asked at xalts, Founders' Office, per Glassdoor)",
           answer:
-            'Tie it to something you have already done. "In college I ran our fest sponsorships end to end: pitching, contracts and delivery. I liked owning the whole problem more than any one function."\n\nThen say what you want to learn: how a founder makes decisions with incomplete data.\n\nClose with intent: "In two or three years I want to own a business line, and this is the fastest way to earn that."',
+            'Take about 90 seconds and make it a story of ownership, not a list of jobs.\n\nThree beats: where you started, the biggest thing you built or fixed (with a number), and why that leads here. “I ran sponsorships for our college fest and closed ₹6 lakh. Then at [company] I took over a refund process that took four days and cut it to one. I liked owning the whole problem more than any one function.” (Example numbers: use your own.)\n\nThen the firm: who pays them, one thing you noticed in the product, and what you would work on in your first month.',
           lookFor:
-            'Proof you already act like a generalist, and a realistic view of the grunt work.',
+            'A short story with a thread of initiative, one number, and a reason that fits this firm only.',
+          criteria: [
+            'Under 90 seconds',
+            'One thing you built, with a number',
+            'Knows who pays the company',
+            'One idea for month one',
+          ],
+          source: {
+            label: "Glassdoor, founder's office questions (xalts)",
+            url: GD_FOUNDERS_OFFICE,
+          },
+          reportedAt: 'Apr 2024',
         },
         {
-          q: 'Why our company, and why now?',
+          q: 'Why did you choose our company, and what have you learned from past experience? (Asked at Schmooze, per Glassdoor)',
           answer:
-            'Show you did the homework in three short beats.\n\nWhat they do and who pays, in one line. One thing you noticed, such as a product gap or a pricing page that hides the price. Why this stage excites you: "You just raised, so the next 12 months decide the playbook."\n\nIf you can, bring one concrete idea you would work on in month one.',
-          lookFor: 'Real research, an opinion, and a link between their stage and your skills.',
+            'Answer the two halves and join them.\n\nWhy us: what they do and who pays, in one line, then one thing you noticed by using the product. “I signed up last week. The first match took me eleven taps, and I have an idea for cutting that.”\n\nWhat I learned: one lesson that changed how you work. “In my last internship I built a dashboard nobody opened. Now I ask who will use it and what they will decide with it before I start.”\n\nJoin them: “That habit matters here, because you are a small team and cannot afford work that goes unused.”',
+          lookFor:
+            'Real use of the product, a lesson that changed behaviour, and a link between the two.',
+          criteria: [
+            'Has used the product',
+            'One specific observation',
+            'A lesson that changed how they work',
+            'Links the lesson to this company',
+          ],
+          source: {
+            label: "Glassdoor, Schmooze founder's office (Bengaluru)",
+            url: 'https://www.glassdoor.co.in/Interview/Schmooze-India-Interview-E9851529-RVW98934596.htm',
+          },
+          reportedAt: 'Jul 2025',
         },
         {
-          q: 'Tell me about yourself.',
+          q: "What are your passions and long-term goals, and why this role? (Asked at Fitelo, Founders' Office, per Glassdoor)",
           answer:
-            'Keep it to 60–90 seconds and make it a story of ownership, not a list of jobs.\n\nUse three beats: where you started, the biggest thing you built or fixed (with a number), and why that leads here.\n\nEnd with one sentence on what you would bring in the first 90 days.',
-          lookFor: 'Clarity, brevity and a thread of initiative.',
+            "Keep each part to two or three sentences, and make them point the same way.\n\nPassion: something you do without being paid, with proof. “I coach a beginners' running group of 12 people.”\n\nGoal: “In three years I want to own a business line, with its revenue and its team.”\n\nWhy this role: “I need to see how a founder decides with half the data. I know part of the job is chasing updates and cleaning sheets, and I am fine with that.”\n\nAvoid “an MBA next year”. It tells them you will leave before the hard part.",
+          lookFor:
+            "Goals that fit the company's path, proof behind the passion, and a realistic view of the routine work.",
+          criteria: [
+            'Passion backed by something done',
+            'A goal with a role and a time',
+            'Says what this role teaches',
+            'Accepts the routine work',
+          ],
+          source: {
+            label: "Glassdoor, founder's office questions (Fitelo)",
+            url: GD_FOUNDERS_OFFICE,
+          },
+          reportedAt: 'Mar 2023',
+        },
+        {
+          q: "Why should we hire you? (Asked at Kalvium, Founders' Office Intern, per Glassdoor)",
+          answer:
+            'Pick two needs from the job post and give proof for each. Then lower their risk.\n\n“You need someone who can follow up without reminders and someone who can handle numbers. I ran placements for 80 students with one shared tracker, and we missed no company deadline. I also built the cost sheet our club still uses.” (Example numbers: use your own.)\n\n“If you are not sure, give me one real task this week and judge me on that.”',
+          lookFor: 'Proof matched to what they need, and confidence without a list of adjectives.',
+          criteria: [
+            'Two needs from the job post',
+            'Proof for each',
+            'No list of adjectives',
+            'Offers a small trial task',
+          ],
+          source: {
+            label: "Glassdoor, founder's office questions (Kalvium)",
+            url: GD_FOUNDERS_OFFICE,
+          },
+          reportedAt: 'Jul 2025',
         },
         {
           q: 'How has it been working as a generalist? (Asked at BimaKavach, per Glassdoor)',
           answer:
-            'Be honest about the trade-off.\n\n"The upside is speed: I learned sales, ops and data in one year. The hard part is context-switching, so I keep a single priority list the founder signs off each Monday."\n\nGive one example where switching hats helped, such as using a customer-support insight to fix the onboarding flow.',
+            'Be honest about the trade-off.\n\n“The upside is speed: I learned sales, ops and data in one year. The hard part is context-switching, so I keep a single priority list the founder signs off each Monday.”\n\nGive one example where switching hats helped, such as using a customer-support insight to fix the onboarding flow.',
           lookFor: 'Self-awareness and a system for handling chaos.',
+          criteria: [
+            'Names a real upside',
+            'Names a real cost',
+            'Has a system for switching',
+            'One example across functions',
+          ],
+          source: {
+            label: "Glassdoor, BimaKavach Founders' Office (Bengaluru)",
+            url: 'https://www.glassdoor.co.in/Interview/BimaKavach-Interview-E7654214-RVW98783995.htm',
+          },
+          reportedAt: 'Jul 2025',
         },
         {
           q: 'Can you handle strategy, sales and operations at the same time? (Asked at Bharat Skool, per Glassdoor)',
           answer:
-            'Say yes, then show how.\n\n"Yes, with clear priorities. I would agree with you on the one outcome that matters this month, time-box the rest, and tell you early when something has to drop."\n\nA short example of juggling two workstreams and what you deliberately let slip makes this credible.',
+            'Say yes, then show how.\n\n“Yes, with clear priorities. I would agree with you on the one outcome that matters this month, time-box the rest, and tell you early when something has to drop.”\n\nA short example of juggling two workstreams, and what you chose to let slip, makes this credible.',
           lookFor: 'Prioritisation, not a promise to do everything.',
+          criteria: [
+            'Agrees one outcome for the month',
+            'Time-boxes the rest',
+            'Warns early when something drops',
+            'One real example',
+          ],
+          source: {
+            label: "Glassdoor, Bharat Skool founder's office (New Delhi)",
+            url: 'https://www.glassdoor.com/Interview/Bharat-Skool-Interview-E10096476-RVW98199199.htm',
+          },
+          reportedAt: 'Jun 2025',
         },
         {
-          q: 'Where do you see yourself in two or three years?',
+          q: 'Share three career highlights: what you did, the outcome, and why you are proud.',
           answer:
-            'Founders like ambition that fits the company.\n\nPick a path: an early PM, the owner of a business line, or one day a founder. Explain how this role builds that skill.\n\nAvoid "doing an MBA in a year". It signals you will leave before the hard part.',
-          lookFor: 'Ambition that grows with the company.',
+            'This was a written first task, so treat it as a writing test too.\n\nChoose three that show different skills: one where you built something, one where you sold or persuaded, one where you fixed a mess. Give each four lines: the situation, what you did yourself, the result with a number, and why it matters to you.\n\nPut the strongest first. Link to the real work where you can: a sheet, a deck, a live page. The brief allowed AI as a starting point but not raw AI text, so write it in your own voice.',
+          lookFor:
+            'Range across the three, a clear personal part in each, and writing that is easy to read.',
+          criteria: [
+            'Three different skills shown',
+            'Clear on own part',
+            'A result in each',
+            'Links to real work',
+          ],
+          source: {
+            label: "Inagiffy: Founder's Office Generalist assignment",
+            url: 'https://fueler.io/assignment/inagiffy/founders-office-generalist-at-inagiffy',
+          },
+          reportedAt: 'Sep 2026',
+          round: 'Application task',
+          official: true,
         },
       ],
     },
@@ -324,6 +428,79 @@ const foundersOffice: RoleHub = {
       title: 'Cases, guesstimates and assignments',
       blurb: 'The core of the loop. Structure first, then numbers, then a clear recommendation.',
       questions: [
+        {
+          q: 'Prepare a solution to a problem statement we send you in advance. (Asked at Apna, Founders Office, per Glassdoor; paraphrased)',
+          answer:
+            'The report gives the format, not the problem. So prepare the shape of your answer.\n\nPage one is the recommendation, the two reasons for it and the number that matters most. Page two is how you got there, with every assumption listed. Page three is a 30-day plan with an owner and a stop rule.\n\nBefore you build, send one short email with your two biggest questions. In the room, open with: “I recommend X. It rests on one assumption I could not check, which is Y. Here is how I would test it in a week.”',
+          lookFor:
+            'The answer first, visible assumptions, and a plan someone could start on Monday.',
+          criteria: [
+            'Leads with the recommendation',
+            'Lists the assumptions',
+            'A 30-day plan with owners',
+            'Names the weakest assumption',
+          ],
+          source: {
+            label: 'Glassdoor, Apna Founders Office (Bengaluru)',
+            url: 'https://www.glassdoor.co.in/Interview/Apna-India-Interview-E4662507-RVW54132358.htm',
+          },
+          reportedAt: 'Oct 2021',
+          round: 'Problem sent in advance',
+        },
+        {
+          q: "Create a competitive analysis for us and our competitors. (Asked at Sweet Karam Coffee, Founders' Office, per Glassdoor)",
+          answer:
+            'Don’t stop at a feature table. Compare four or five competitors on who they target, price, channel, range and what buyers complain about. Reviews on marketplaces and app stores are the best free source.\n\nFor a packaged food brand, that means price per 100 g, shelf life, delivery promise, and which products get repeat praise.\n\nEnd with the “so what”: where they are weak, where we can win, and the one move you would make next. Keep it to two or three pages and lead with the recommendation.',
+          lookFor: 'Insight over volume, and a clear “so what”.',
+          criteria: [
+            'Compares on buyer needs, not features',
+            'Uses real reviews',
+            'Says where we can win',
+            'One next move',
+          ],
+          source: {
+            label: "Glassdoor, founder's office questions (Sweet Karam Coffee)",
+            url: GD_FOUNDERS_OFFICE,
+          },
+          reportedAt: 'Jul 2025',
+        },
+        {
+          q: "Explain the unit economics of your business. (Asked at Hike, founder's office, per Glassdoor; paraphrased)",
+          answer:
+            'Pick one unit, usually one customer, and walk from price to profit.\n\n“A subscriber pays ₹500 a month. Serving them costs ₹200, so we keep ₹300. We spend ₹1,500 to win one, so we get that back in five months. The average subscriber stays 12 months and contributes ₹3,600, which is 2.4 times what we spent.” (Made-up numbers.)\n\nThen say which number you trust least and what would move it most. If you have not worked at a business with customers, use their business and say you are estimating.',
+          lookFor:
+            'Comfort going from price to contribution to payback, and honesty about the weak number.',
+          criteria: [
+            'Defines the unit',
+            'Contribution, not revenue',
+            'Payback in months',
+            'Names the weakest number',
+          ],
+          source: {
+            label: "Glassdoor, Hike founder's office",
+            url: 'https://www.glassdoor.fr/Entretien/Hike-Entretien-E791928-RVW100668266.htm',
+          },
+          reportedAt: 'Oct 2025',
+        },
+        {
+          q: "In your assignment, which KPIs did you choose, and why? (Asked at EDXSO, Founder's Office Intern, per Glassdoor; paraphrased)",
+          answer:
+            'Show that each number leads to a decision.\n\n“I chose one main KPI and two checks. The main one is trial-to-paid rate, because the goal was revenue this quarter. The first check is refund rate, so we do not win the wrong customers. The second is hours spent per sale, so the plan can grow.”\n\nThen say what you left out: “I did not use followers or page views. They could double and the decision would not change.”\n\nFinish with the level at which you would stop or change the plan.',
+          lookFor:
+            'KPIs tied to the goal, a guard against bad growth, and a reason for what was left out.',
+          criteria: [
+            'One main KPI tied to the goal',
+            'A check against bad growth',
+            'Says what was left out',
+            'A level that triggers a change',
+          ],
+          source: {
+            label: "Glassdoor, EDXSO Founder's Office Intern",
+            url: 'https://www.glassdoor.co.uk/Interview/EDXSO-Interview-E11155783-RVW104255581.htm',
+          },
+          reportedAt: 'Jun 2026',
+          round: 'After three assignments',
+        },
         {
           q: 'Should we launch in tier-2 cities next quarter?',
           answer:
@@ -335,12 +512,6 @@ const foundersOffice: RoleHub = {
           answer:
             'First check the data: did tracking, the definition or the mix of new users change?\n\nThen segment: by acquisition channel, platform, city and cohort week. A drop is usually concentrated in one segment.\n\nThen look for a cause in that segment, such as a release, a price change or a new ad campaign bringing in a different kind of user.\n\nFinish with the fix and the check: "If it is the new paid channel, pause it and compare retention for organic users only."',
           lookFor: 'Validating the data before theorising, then segmenting.',
-        },
-        {
-          q: 'Make a competitive analysis of us and our competitors. (A take-home reported on Glassdoor)',
-          answer:
-            'Don’t stop at a feature table. Compare 4–5 competitors on who they target, price, channel, product depth and what users complain about (app store reviews are gold).\n\nEnd with the "so what": where they are weak and we can win, and the one move you would make next.\n\nKeep it to two or three pages, and lead with the recommendation.',
-          lookFor: 'Insight over volume. A clear "so what".',
         },
         {
           q: 'Estimate the monthly revenue of a cafe chain with 20 outlets.',
@@ -355,16 +526,38 @@ const foundersOffice: RoleHub = {
           lookFor: 'Comfort with unit economics, and asking for the missing variable.',
         },
         {
-          q: 'EV, hybrid or petrol: which will dominate in ten years, and why? (Asked at Sukhbir Agro Energy, per Glassdoor)',
+          q: 'EV, hybrid or combustion engine: which will dominate in ten years, and why? (Asked at Sukhbir Agro Energy, per Glassdoor)',
           answer:
-            'There is no right answer, so they are testing structure and conviction.\n\nPick a segment (two-wheelers, cars or trucks), because the answer differs by segment. Then compare cost of ownership, charging infrastructure, policy and battery prices.\n\nCommit: "For two-wheelers in cities, EVs win on running cost. For trucks, petrol and hybrid stay longer because of range."',
+            'There is no right answer, so they are testing structure and conviction.\n\nPick a segment (two-wheelers, cars or trucks), because the answer differs by segment. Then compare cost of ownership, charging, policy and battery prices.\n\nCommit: “For two-wheelers in cities, I back EVs on running cost. For long-haul trucks, I think combustion engines stay longer because of range and load.” Then name the one fact that would change your mind.',
           lookFor: 'Segmenting the problem and taking a clear stance.',
+          criteria: [
+            'Splits by segment',
+            'Compares cost of ownership',
+            'Takes a stance',
+            'Says what would change it',
+          ],
+          source: {
+            label: "Glassdoor, founder's office questions (Sukhbir Agro Energy)",
+            url: GD_FOUNDERS_OFFICE,
+          },
+          reportedAt: 'Aug 2024',
         },
         {
-          q: 'Why are manholes round? (Asked at AltiusHub, per Glassdoor)',
+          q: 'Why are manholes round and not square? (Asked at AltiusHub, per Glassdoor)',
           answer:
             'This is a lateral-thinking check, so reason aloud.\n\nA round cover cannot fall through its own opening, whereas a square one can drop in along its diagonal. A round cover is also easy to roll and needs no lining up when you put it back.\n\nThen move on. Don’t over-invest in brainteasers.',
           lookFor: 'Calm, out-loud reasoning.',
+          criteria: [
+            'Thinks aloud',
+            'Gives the falling-in reason',
+            'Adds a second reason',
+            'Stops there',
+          ],
+          source: {
+            label: "Glassdoor, founder's office questions (AltiusHub)",
+            url: GD_FOUNDERS_OFFICE,
+          },
+          reportedAt: 'Dec 2024',
         },
         {
           q: 'The founder gives you five projects. You can do two this quarter. How do you choose?',
@@ -377,8 +570,83 @@ const foundersOffice: RoleHub = {
     {
       id: 'execution',
       title: 'Execution and operations',
-      blurb: 'Can you make things happen without authority?',
+      blurb: 'Can you make things happen without authority? Expect plain, practical tasks.',
       questions: [
+        {
+          q: 'You own our move to a new office. How will you go about it? (Asked at DashLoc, CEO Office, per Glassdoor; paraphrased)',
+          answer:
+            'Treat it as a small project with a date, a budget and one risk that matters.\n\n“First I would ask you three things: the move-in date, the budget, and what must not stop working. Then I would list the long-lead items, because they set the plan: the lease, internet, power and access cards. Each gets an owner and a date.”\n\n“I would move over a weekend, test the internet with a few people the day before, and keep the old office for one extra week as a fallback. You would get one update a week, with money spent against plan.”\n\nIt sounds like a dull task. It tests whether you take dull work seriously.',
+          lookFor:
+            'Clarifying questions, the slow items first, a fallback, and no sign that the task is beneath you.',
+          criteria: [
+            'Asks date, budget and must-haves',
+            'Starts with long-lead items',
+            'Has a fallback',
+            'Takes routine work seriously',
+          ],
+          source: {
+            label: 'Glassdoor, DashLoc CEO Office (Bengaluru)',
+            url: 'https://www.glassdoor.sg/Interview/DashLoc-Interview-E10074931-RVW97592299.htm',
+          },
+          reportedAt: 'May 2025',
+        },
+        {
+          q: "How will you manage work if your boss is away for a week? (Asked at Myntmore, Founders' Office Intern, per Glassdoor; paraphrased)",
+          answer:
+            "Set the rules before they leave.\n\n“The day before, I would take 20 minutes with you to agree three things: what must be finished, what I can decide alone, and what is worth a phone call.”\n\n“During the week I would keep one list of decisions, with what I chose and why. If something can be undone, I decide and note it. If it involves money, a customer promise or a person's job, I wait or call.”\n\n“When you are back, you get one page: done, decided, and waiting for you.”",
+          lookFor: 'Independence with clear limits, and a written trail.',
+          criteria: [
+            'Agrees limits before the week',
+            'Splits reversible and serious decisions',
+            'Keeps a decision list',
+            'One-page handover',
+          ],
+          source: {
+            label: "Glassdoor, Myntmore Founders' Office Intern (Mumbai)",
+            url: 'https://www.glassdoor.com/Interview/Myntmore-Interview-E10972546-RVW103021616.htm',
+          },
+          reportedAt: 'Mar 2026',
+        },
+        {
+          q: 'Walk through onboarding a new US client. What steps go in the SOP?',
+          answer:
+            'The form asks for a one to two minute video, plus three to five steps for the written process (SOP). InboxKit sells cold email infrastructure, so keep the steps about that.\n\nOne: a welcome email the same day with a named contact and a call slot in their time zone. Two: a 20-minute kickoff to agree the goal and who signs off. Three: set up their domains and inboxes from a checklist, with a second person checking. Four: show them the first result and teach one thing. Five: a check-in on day seven.\n\nFor each step, write the owner, the time limit and what “done” looks like.',
+          lookFor:
+            'Steps someone else could follow, care for the time zone, and a clear finish for each step.',
+          criteria: [
+            'Three to five steps, no more',
+            'Works in US hours',
+            'Owner and time limit per step',
+            'Defines done',
+          ],
+          source: {
+            label: "InboxKit: Founder's Office Internship form",
+            url: 'https://tally.so/r/wvRWNA',
+          },
+          reportedAt: 'Read Jan 2027',
+          round: 'Application form',
+          official: true,
+        },
+        {
+          q: 'Which one process would you automate in your first week, with n8n or Google Sheets?',
+          answer:
+            'Choose something small, frequent and safe to get wrong.\n\n“I would automate the daily update on new clients. Today someone likely copies it by hand. I would have n8n read new sign-ups each morning, add them to a sheet with the next step and the owner, and post anything stuck for more than two days in the team chat.”\n\n“Before building, I would do it by hand for two days to learn the odd cases. I would count success in minutes saved and clients no longer forgotten.”\n\nSay what you would not automate yet: refunds, or anything that emails a customer without a check.',
+          lookFor:
+            'A frequent task, a build that fits in a week, and sense about what not to automate.',
+          criteria: [
+            'Frequent and low risk',
+            'Does it by hand first',
+            'Measures time or misses saved',
+            'Says what not to automate',
+          ],
+          source: {
+            label: "InboxKit: Founder's Office Internship form",
+            url: 'https://tally.so/r/wvRWNA',
+          },
+          reportedAt: 'Read Jan 2027',
+          round: 'Application form',
+          official: true,
+        },
         {
           q: 'A project involves three teams and nobody owns it. How do you run it?',
           answer:
@@ -390,12 +658,6 @@ const foundersOffice: RoleHub = {
           answer:
             'Use a fixed structure every month: headline numbers versus plan, wins, misses and what we learned, priorities for next month, and asks (intros, hires, advice).\n\nPull numbers from one source of truth and reconcile them with finance before sending.\n\nKeep it short and honest. Investors trust founders who report bad months clearly.',
           lookFor: 'Accuracy and consistency.',
-        },
-        {
-          q: 'Tell me about a process you built from scratch.',
-          answer:
-            'Use STAR, and make the before and after measurable.\n\n"Refund requests took four days and lived in WhatsApp. I set up a form, a tracker and a rule for who approves what. Average time fell to one day within a month, and the founder stopped getting pinged."',
-          lookFor: 'Ownership and a measurable result.',
         },
         {
           q: 'We need to hire five sales reps in 30 days. What is your plan?',
@@ -423,6 +685,42 @@ const foundersOffice: RoleHub = {
       blurb: 'Short STAR stories with numbers. Prepare six and reuse them.',
       questions: [
         {
+          q: "Tell me about your leadership skills. (Asked at Brand Catapult, Manager, Founder's Office, per Glassdoor; paraphrased)",
+          answer:
+            'In this job you lead people who do not report to you, so choose a story like that.\n\n“Our launch needed design, sales and a vendor, and none of them worked for me. I wrote one page with the goal and dates, asked each person what would stop them, and fixed the two blockers myself. We launched two days late, not two weeks.” (Example numbers: use your own.)\n\nThen name the skill in plain words: “I make the goal clear, I remove blockers, and I say early when we will miss a date.”',
+          lookFor: 'Leading without authority, shown through one story and not a list of traits.',
+          criteria: [
+            'People who did not report to them',
+            'One story, not traits',
+            'What they did themselves',
+            'An honest result',
+          ],
+          source: {
+            label: "Glassdoor, Brand Catapult Founder's Office (New Delhi)",
+            url: 'https://www.glassdoor.com/Interview/Brand-Catapult-Interview-E1727361-RVW101132136.htm',
+          },
+          reportedAt: 'Nov 2025',
+        },
+        {
+          q: 'When were you most challenged in life, and how did you perform at your peak?',
+          answer:
+            'Pick a time with real stakes, then spend most of the answer on what you did.\n\n“In my final year my father fell ill and I ran the family shop for four months while finishing my degree. I opened at seven, studied from two to five, and moved supplier payments to one fixed day so I could plan cash. The shop stayed open and I passed.”\n\nEnd with what it left you with: “I learned to fix the one thing that breaks the day first.” Use a true story, and share only what you are comfortable sharing.',
+          lookFor: 'Real difficulty, specific actions, and a habit that lasted.',
+          criteria: [
+            'Real stakes',
+            'Specific actions, not feelings only',
+            'A clear result',
+            'A habit they still use',
+          ],
+          source: {
+            label: "Figr: Founder's Office job post (Bengaluru)",
+            url: 'https://careers.antler.co/companies/figr/jobs/91699210-founder-s-office',
+          },
+          reportedAt: 'Aug 2026',
+          round: 'Written or video application',
+          official: true,
+        },
+        {
           q: 'Tell me about a time you started something without being asked.',
           answer:
             'This is the most important question for this role. Pick a real example: a club, a side project, a fix at work.\n\nGive the situation in one line, then what YOU did, then the result with a number. End with what you would do differently.',
@@ -435,22 +733,10 @@ const foundersOffice: RoleHub = {
           lookFor: 'Disagreeing with data, privately and constructively.',
         },
         {
-          q: 'Tell me about a failure.',
-          answer:
-            'Pick a real one with stakes, not a humblebrag.\n\nSay what went wrong, what part was your fault, and what you changed afterwards. Then give one example where the change worked.',
-          lookFor: 'Honesty and learning.',
-        },
-        {
           q: 'You will see confidential information about fundraising and people. How do you handle it?',
           answer:
             'Be simple and firm. "Need-to-know only. I don’t discuss it with friends or colleagues, I keep documents access-controlled, and if I am unsure, I ask the founder."\n\nIf you have handled sensitive data before, mention it in one line.',
           lookFor: 'Discretion. This is non-negotiable for the role.',
-        },
-        {
-          q: 'Describe a time you had to work with very little information.',
-          answer:
-            'Show how you reduce ambiguity fast.\n\nSay what you assumed, how you tested the assumption cheaply (a call, a quick survey, a small experiment), and how the answer changed your plan.',
-          lookFor: 'Comfort with ambiguity and bias to action.',
         },
       ],
     },

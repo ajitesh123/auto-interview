@@ -501,11 +501,12 @@ export default function CvTemplatesIndex() {
               ))}
             </ul>
             <p className="mt-6 text-small text-fg-2">
-              Prefer to fill in a form?{' '}
+              Would you rather tap than type?{' '}
               <Link href="/free-resume-builder" className={link}>
                 The free resume builder
               </Link>{' '}
-              walks you through seven sections and downloads a Word file.
+              fills itself from an old CV, or asks small questions, and gives you a PDF and a Word
+              file.
             </p>
           </Section>
 

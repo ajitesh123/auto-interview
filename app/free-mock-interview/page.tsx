@@ -6,11 +6,13 @@ import MockLoopSteps from '@/components/ai/MockLoopSteps'
 import MockInterviewPicker, { type MockOption } from '@/components/ai/MockInterviewPicker'
 import PracticeDeck, { type DeckCard } from '@/components/lessonCards/PracticeDeck'
 import { deckFor } from '@/components/lessonCards/deck'
+import SpeakWarmup from '@/components/speakWarmup/SpeakWarmup'
+import { SPEAK_ROLES } from '@/data/speakWarmup/questions'
 
 export const metadata: Metadata = {
   title: 'AI Mock Interview: Free AI Interview Practice Online',
   description:
-    'Free AI mock interview practice: answer out loud, and a voice interviewer asks follow-ups. PM case, consulting case or AI engineer round, in your browser.',
+    'Free AI mock interview practice. Say your answers out loud with no sign-in, then talk to a voice interviewer who asks follow-ups: PM, consulting, AI engineer.',
   keywords:
     'AI mock interview, AI interview practice, free mock interview, mock interview practice, behavioral interview practice, coding interview prep, technical mock interview, Tough Tongue AI',
   alternates: {
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'AI Mock Interview: Free AI Interview Practice Online',
     description:
-      'Free AI mock interview practice: answer out loud, and a voice interviewer asks follow-ups. PM case, consulting case or AI engineer round, in your browser.',
+      'Free AI mock interview practice. Say your answers out loud with no sign-in, then talk to a voice interviewer who asks follow-ups: PM, consulting, AI engineer.',
     url: 'https://www.autointerviewai.com/free-mock-interview',
     siteName: 'Auto Interview AI',
     images: [
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'AI Mock Interview: Free AI Interview Practice Online',
     description:
-      'Free AI mock interview practice: answer out loud, and a voice interviewer asks follow-ups. PM case, consulting case or AI engineer round, in your browser.',
+      'Free AI mock interview practice. Say your answers out loud with no sign-in, then talk to a voice interviewer who asks follow-ups: PM, consulting, AI engineer.',
     images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
   },
@@ -83,7 +85,7 @@ const OPTIONS: MockOption[] = [
 const FAQS = [
   {
     q: 'Is the AI mock interview free?',
-    a: 'Yes, it is free to start and runs in your browser. The interviews run on Tough Tongue AI, the product behind this site. The warm-up cards and the answer checklist on this page need no sign-in at all.',
+    a: 'Yes, it is free to start and runs in your browser. The interviews run on Tough Tongue AI, the product behind this site. The “Say it out loud” warm-up, the question cards and the answer checklist on this page need no sign-in at all.',
   },
   {
     q: 'Can I use AI for interview practice?',
@@ -91,11 +93,19 @@ const FAQS = [
   },
   {
     q: 'Do I need to install anything or create an account?',
-    a: 'No installation is needed. Tough Tongue AI may ask you to sign in before the session starts. Allow microphone access when your browser asks, use headphones if you can, and start talking.',
+    a: 'Nothing to install. The “Say it out loud” warm-up needs no account. For the voice interview, Tough Tongue AI may ask you to sign in before the session starts. Allow microphone access when your browser asks, use headphones if you can, and start talking.',
+  },
+  {
+    q: 'How does the “Say it out loud” feedback work?',
+    a: 'Fixed rules, not AI. After you stop, the page counts your length, words a minute and filler words, and looks for a number, a result, and “I” compared with “we”. For “tell me about a time” questions it also looks for words that usually mark the situation, task, action and result. These are simple counts. They cannot tell if your answer is right, so you tick the points interviewers listen for yourself.',
+  },
+  {
+    q: 'Where does my voice go in the warm-up?',
+    a: 'We receive none of it: no audio and no text. Your browser turns speech into text, and some browsers use their maker’s servers for that, so Chrome may send the audio to Google. The feedback is worked out on your device. We save your counts and your place in the round in this browser, never your words. If you do not want to use speech-to-text, type your answer and you get the same feedback.',
   },
   {
     q: 'Which interviews can I practise here?',
-    a: 'A product manager case, a consulting case, an AI engineer technical round, and a speaking-clarity coach. For every other role, use the warm-up cards and the role’s question bank below, and check each answer against the five points on this page.',
+    a: 'In the voice interview: a product manager case, a consulting case, an AI engineer technical round, and a speaking-clarity coach. For every other role, use the “Say it out loud” warm-up and the role’s question bank below, and check each answer against the five points on this page.',
   },
   {
     q: 'My role is not one of the four. Which round should I pick?',
@@ -215,15 +225,79 @@ export default function FreeMockInterviewPage() {
             Free AI mock interview practice, out loud
           </h1>
           <p className="mt-4 max-w-[60ch] text-body-lg text-fg-2">
-            Pick an interview, allow your microphone, and answer the way you would in the real room.
-            The interviewer listens and follows up on what you actually said. No mic yet? Start with
-            the warm-up cards below.
+            Say your answer, see what to fix, say it again. No sign-in for the warm-up. When you are
+            ready,{' '}
+            <a
+              href="#mock"
+              className="font-semibold text-signal-strong underline decoration-signal/30 underline-offset-4 hover:decoration-signal"
+            >
+              talk to the AI interviewer
+            </a>
+            , who asks follow-up questions.
           </p>
         </header>
 
-        <div id="mock" className="mt-8 scroll-mt-28">
+        <section
+          id="say-it"
+          aria-labelledby="say-it-title"
+          className="mt-8 grid scroll-mt-28 gap-8 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-8">
+            <h2 id="say-it-title" className="mb-4 text-h3 font-bold tracking-[-0.01em] text-fg">
+              Say it out loud: 5 questions, no sign-in
+            </h2>
+            <SpeakWarmup roles={SPEAK_ROLES} />
+          </div>
+          <div className="space-y-3 lg:col-span-4 lg:pt-11">
+            <div className="rounded-3xl bg-leaf-soft p-5">
+              <h3 className="text-body font-semibold text-fg">What the feedback is</h3>
+              <p className="mt-1.5 text-small leading-relaxed text-fg-2">
+                Simple counts by fixed rules, no AI: length, words a minute, filler words, a number,
+                “I” or “we”, and a result. They do not judge your answer. The points interviewers
+                listen for are there for you to tick.
+              </p>
+            </div>
+            <div className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+              <h3 className="text-body font-semibold text-fg">Where your voice goes</h3>
+              <p className="mt-1.5 text-small leading-relaxed text-fg-2">
+                Your browser turns speech into text. Chrome may send the audio to Google to do that.
+                We receive nothing: no audio, no text. Only your counts are saved, in this browser.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <details className="group mt-6 rounded-3xl bg-surface ring-1 ring-border">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-body font-semibold text-fg [&::-webkit-details-marker]:hidden">
+            See every question in the warm-up, by role
+            <span aria-hidden="true" className="transition-transform group-open:rotate-45">
+              +
+            </span>
+          </summary>
+          <div className="grid gap-6 px-5 pb-6 sm:grid-cols-2 lg:grid-cols-3">
+            {SPEAK_ROLES.map((r) => (
+              <div key={r.slug}>
+                <h3 className="text-body font-semibold text-fg">{r.name}</h3>
+                <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-small leading-snug text-fg-2">
+                  {r.questions.map((q) => (
+                    <li key={q.q}>{q.q}</li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </details>
+
+        <section id="mock" aria-labelledby="mock-title" className="mt-16 scroll-mt-28">
+          <h2 id="mock-title" className="text-h3 font-bold tracking-[-0.01em] text-fg">
+            Next step: talk to the AI interviewer
+          </h2>
+          <p className="mb-5 mt-2 max-w-[68ch] text-body text-fg-2">
+            Pick an interview, allow your microphone, and answer the way you would in the real room.
+            The interviewer follows up on what you actually said. It may ask you to sign in.
+          </p>
           <MockInterviewPicker options={OPTIONS} />
-        </div>
+        </section>
 
         <MockLoopSteps className="mt-6 max-w-4xl" />
 
@@ -269,7 +343,7 @@ export default function FreeMockInterviewPage() {
         <section aria-labelledby="warmup-title" className="mt-16 grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <h2 id="warmup-title" className="text-h3 font-bold tracking-[-0.01em] text-fg">
-              No mic? Warm up with real questions
+              Can’t talk right now? Think it through
             </h2>
             <p className="mt-2 text-body text-fg-2">
               One question from each of our {HUBS.length} role guides, reported ones first. Answer
@@ -282,7 +356,7 @@ export default function FreeMockInterviewPage() {
             </p>
           </div>
           <div className="md:col-span-7">
-            <PracticeDeck cards={WARM_UP} title="Mixed warm-up" outLoudHref="#mock" />
+            <PracticeDeck cards={WARM_UP} title="Mixed warm-up" outLoudHref="#say-it" />
           </div>
         </section>
 

@@ -7,7 +7,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Resume Builder, Step 2: Fill In Your Resume | Auto Interview AI',
   description:
-    'Step 2 of the free resume builder: fill in seven short sections, with a coach on every line, then check your score and download a Word file.',
+    'Step 2 of the free resume builder: fill in seven short sections, with a coach on every line, then check your score and download a PDF or Word file.',
   alternates: { canonical: 'https://www.autointerviewai.com/free-resume-builder' },
 }
 

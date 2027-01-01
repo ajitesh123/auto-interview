@@ -32,6 +32,22 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 export const SITE_UPDATES: SiteUpdate[] = [
   {
     date: '2027-01-01',
+    kind: 'rebuilt',
+    for: 'jobs',
+    title: 'Resume builder, rebuilt as a game',
+    href: '/free-resume-builder',
+    body: 'Drop an old CV and it fills the page, or start from zero. Tap what you did, fill a gap or two, and the line is written. Six designs, PDF and Word, no sign-up.',
+  },
+  {
+    date: '2027-01-01',
+    kind: 'tool',
+    for: 'jobs',
+    title: 'Say it out loud: speaking warm-up',
+    href: '/free-mock-interview',
+    body: 'Speak one answer and see your pace, filler words, numbers and structure. No sign-in, and you can type if you cannot talk.',
+  },
+  {
+    date: '2027-01-01',
     kind: 'tool',
     for: 'jobs',
     title: 'Letter of recommendation maker',

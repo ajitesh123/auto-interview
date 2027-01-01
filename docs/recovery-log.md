@@ -803,3 +803,21 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
 - Listings, third round (Rahul, 1 Jan 16:32: use rahul@kiterulab.com and its mailbox). HyzenPro email confirmed. Tiny Startups: account
   made and listing saved, but it asks £69 to go live, so it stays unpublished. Smol Launch, GreatestStartups and PeerPush are filled in
   and wait for Rahul (password or human check).
+
+## 2027-01-01 (evening): the resume builder is now a game, speaking practice, four role guides
+
+- Asked for by Rahul (18:36): a resume with little typing, questions asked in a fun way, an example for each, a good score at the end.
+- /free-resume-builder (same address): the page now opens on the game. Drop an old CV (PDF, Word, LinkedIn PDF, or pasted text) and it
+  fills the page, or start from zero. Seven short steps. Activities: pick a story, fill the gaps, swap the opener, number hunt, cut it
+  down, tap your skills. About 100 fill-in sentences by role. Code: components/resumeGame, data/resumeGame, lib/resumeDoc.
+  PDF and Word, six one-column designs, real text. The CV is read in the browser and saved only on the device (localStorage
+  aia.resumeGame.v1). Only "Open it in the full form editor" leads to the old builder, which saves through /api/resume/save.
+  The score is the checker's own, less 3 points for each line still to polish (at most 15).
+- /build-resume/download: same new PDF and designs in place of the three old Word layouts.
+- /free-mock-interview: "Say it out loud" warm-up, no sign-in, rules only. The browser turns speech into text (Chrome may use Google).
+- Role guides: reported questions with links. Founder's office 32 (15 reported), GTM engineer 38 (13), AI engineer 40 (20), FDE 39 (19, and 1 told by a former hiring lead).
+  Share pictures with old counts were swapped for the site picture.
+- Old "Word file only" wording corrected on /free-resources, /resources, /cv-templates, llms.txt and the job-ready path.
+- Tests: scripts/test-resume-game.ts, scripts/test-speak-warmup.ts, and a browser walk of both ways in at 390 and 1280 px.
+- Posts for Rahul: docs/launch-kit-2027-01.md.
+- To do: try the speaking warm-up on a real Android phone and an iPhone.

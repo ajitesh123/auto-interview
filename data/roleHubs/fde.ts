@@ -1,5 +1,10 @@
 import type { RoleHub } from './types'
 
+// Reported questions (pages opened 2027-01-01): Exponent on aced.io (Palantir, OpenAI, Databricks), LeetCode
+//   Discuss (HackerRank), Glassdoor (Govini, DevRev, Cartesia) and First Round Review (a former Palantir FDE
+//   recruiting lead). A question with no `source` is our own. `reportedAt` is the month the report was
+//   posted, or the year where the page shows no month.
+
 const fde: RoleHub = {
   slug: 'fde',
   visuals: {
@@ -13,13 +18,13 @@ const fde: RoleHub = {
       image: '/static/images/roles/fde/pay.webp',
       alt: 'Median total pay for Forward Deployed Engineers in the US is $220K (Levels.fyi, Nov 2026)',
     },
-    og: '/static/images/roles/fde/og.jpg',
+    og: '/static/images/og-interview-ready.png',
   },
   roleName: 'Forward Deployed Engineer',
   shortName: 'FDE',
   metaTitle: 'Forward Deployed Engineer: Role, Interview & Salary Guide',
   metaDescription:
-    'What a forward deployed engineer (FDE) does, how it differs from a software engineer, who hires them, 28 interview questions with answers, and pay.',
+    'What a forward deployed engineer (FDE) does, how it differs from a software engineer, who hires them, 39 interview questions (19 reported by candidates) and pay.',
   keywords: [
     'forward deployed engineer',
     'forward deployed engineer interview questions',
@@ -32,7 +37,7 @@ const fde: RoleHub = {
   ],
   heroTitle: 'Forward Deployed Engineer: what they do, the interview and the pay',
   heroDescription:
-    'A forward deployed engineer (FDE) is a software engineer who works inside one customer’s team to get a product running on that customer’s real data. Below: what the job is day to day, how it differs from a software engineer, who hires FDEs, 28 interview questions with model answers, and pay.',
+    'A forward deployed engineer (FDE) is a software engineer who works inside one customer’s team to get a product running on that customer’s real data. Below: what the job is day to day, how it differs from a software engineer, who hires FDEs, 39 interview questions with model answers (20 of them reported by candidates or a hiring leader, each linked to its source), and pay.',
   directAnswer:
     "A Forward Deployed Engineer (FDE) is a software engineer who works directly with a customer to get a product working on that customer's real data, systems and workflows. FDEs write production code, but they also scope problems with business stakeholders, travel to customer sites (20% to 50% of the time in the job posts we read) and feed what they learn back to the product team. Interviews test coding, problem decomposition, system design and customer communication.",
   lastUpdated: '2027-01-01',
@@ -365,10 +370,41 @@ const fde: RoleHub = {
           lookFor: 'Realistic expectations about the job.',
         },
         {
-          q: 'Why this company?',
+          q: 'Why do you want to work at Palantir? (Asked at Palantir, per Exponent)',
           answer:
-            "Tie the company's product to the kind of problems you want to solve. For Palantir, mention specific domains (government, healthcare, manufacturing) and the outcome-ownership culture. For an AI lab, mention a deployment pattern you find interesting, such as agents in regulated industries, and something you built with their models.",
-          lookFor: 'Specific knowledge of the product and its customers.',
+            'Several candidates report this question. A general answer will not last, because the follow-up is “what do you know about what we do?”\n\nGive three parts. First, one thing Palantir does that you can describe in plain words, such as putting engineers inside a customer’s team to turn its data into daily decisions. Second, your proof: a time you worked that way, with a result. Third, why this side of the business: commercial or government.\n\nBe ready to talk about the work you would not want to do, and say it honestly. Palantir works with defence and government customers, and interviewers want to hear that you have thought about it.\n\nFor another company, keep the shape and change the facts: one customer story, your proof, and why that kind of customer.',
+          lookFor:
+            'Plain knowledge of what the company does, proof from your own work, and a considered view on its customers.',
+          criteria: [
+            'Describes the work in plain words',
+            'Gives proof from past work',
+            'Says why commercial or government',
+            'Has an honest view on the mission',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Recruiter screen',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-6248d6',
+          },
+        },
+        {
+          q: 'Tell me about the most complex project you have led. (Asked at OpenAI, per Exponent)',
+          answer:
+            'Pick one where you made technical calls, not only managed tasks. The candidate who reported this was turned down for not showing enough backend experience, so let the engineering show.\n\nSay in two lines what it did and for whom. Then say what made it complex: scale, unclear needs, old systems, or many teams. Name the two hardest decisions, the options, and why you chose as you did.\n\nGo one level down on the part you built: the data model, the queue, the failure you had to handle. Then give the result with a number and one thing you would do differently.\n\nKeep it to three minutes, and let the interviewer choose where to dig.',
+          lookFor: 'Real technical depth, decisions you made yourself, and a result with a number.',
+          criteria: [
+            'Explains what made it complex',
+            'Describes two decisions and the options',
+            'Shows hands-on backend depth',
+            'Gives a measured result',
+          ],
+          reportedAt: 'Oct 2026',
+          round: 'Phone interview',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/openai-forward-deployed-engineer-interview-9a21ff',
+          },
         },
       ],
     },
@@ -391,10 +427,98 @@ const fde: RoleHub = {
           lookFor: 'Pushing back on "use AI" and converging on a measurable pilot.',
         },
         {
-          q: 'Design a system to help a manufacturer predict machine failures.',
+          q: 'Find restaurants where people can comfortably talk at a given date and time. (Asked at Palantir, per Exponent, paraphrased)',
           answer:
-            'Clarify the decision: should maintenance be scheduled earlier, or parts ordered sooner? Identify data: sensor readings, maintenance logs, failure history.\n\nComponents: ingestion from machines, cleaning and labelling of past failures, a model or rules that flag risk, and an app or alert that maintenance staff actually use. Start with simple thresholds and the top failure mode, measure precision of alerts with the maintenance team, then improve.',
-          lookFor: 'Starting simple, involving the end user and measuring alert quality.',
+            'Define “comfortably talk” first. Is it noise level, table spacing, or how full the place is? Assume noise, and ask who the user is: a couple, or a business host?\n\nData to start with: reviews that mention noise, opening hours, size, and busy times. Later, ask users one question after a visit: “could you talk easily?”\n\nModel it by place and time slot, not by place alone. The same restaurant can be quiet at 3pm on Tuesday and loud at 9pm on Friday. For each slot keep a score and how sure you are of it, and give recent evidence more weight.\n\nWhen evidence is thin or disagrees, say so: “probably quiet, 3 reports”. Fall back to similar places at the same hour.\n\nFirst version: one city area, a date and time box, a ranked list with the reason for each place. Measure success by asking after the visit whether people could talk.',
+          lookFor:
+            'A definition before a design, scores by time slot, honest handling of weak data, and a small first version.',
+          criteria: [
+            'Defines the vague term',
+            'Scores each place by time slot',
+            'Handles thin or conflicting evidence',
+            'Proposes a small first version and a measure',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Virtual onsite: decomposition',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-2d15ae',
+          },
+        },
+        {
+          q: 'You have trip data from 8,000 New York taxi drivers. What would you build for them? (Asked at Palantir, per Exponent, paraphrased)',
+          answer:
+            'Choose a goal first. “Make life easier” could mean more income, fewer empty miles or shorter days. Say you will take empty time between trips, and check that drivers care about it.\n\nProblem: after a drop-off, where should I go next? From past trips you can estimate pickups and typical fare by zone, hour and weekday. Show the driver two or three nearby zones, with the expected wait and the drive to get there.\n\nThe trap: if every driver gets the same advice, they all go to one corner. Count how many drivers you have sent to a zone, and lower its score as it fills.\n\nFirst week: a simple table of zone by hour, updated each night, shown on a phone to 50 volunteers. Live traffic and events come later.\n\nMeasure empty minutes per shift against a similar group without the tool. Name the data risk: trips show where people live, so group by zone.',
+          lookFor:
+            'A clear goal, a simple first version from the data given, the crowding problem, and a fair test.',
+          criteria: [
+            'Picks one goal and checks it',
+            'Builds something simple from past trips',
+            'Avoids sending everyone to one place',
+            'Measures against a comparison group',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Final round',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-6248d6',
+          },
+        },
+        {
+          q: 'Design a system that helps employees organise meetups around hobbies. (Asked at Palantir, per Exponent, paraphrased)',
+          answer:
+            'The candidate also had to write code for one core feature, so keep the design small enough to build.\n\nAsk: how big is the company, one office or many, and what goes wrong today? Say the problem is that people do not know who shares their interest.\n\nCore objects: user, interest, event, attendance. An event has a host, place, time, capacity and interests. Main actions: pick interests, create an event, see suggested events, join, and cancel.\n\nDesign: a web app with an API and a relational database, a calendar link, and reminders by chat or email. Suggest events by shared interest, office and free time.\n\nThe feature to code: join an event. Check the capacity and add the person in one transaction, so two people cannot take the last seat. Add a waiting list, and move the first person up when someone cancels.\n\nMeasure events that really took place and people who came back for a second one.',
+          lookFor:
+            'Questions before design, a small data model, one feature built properly, and a measure of real use.',
+          criteria: [
+            'Asks about users and the real problem',
+            'Names the core objects',
+            'Handles the last-seat race',
+            'Measures repeat attendance',
+          ],
+          reportedAt: '2026',
+          round: 'Technical interview',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-6b1d4a',
+          },
+        },
+        {
+          q: 'You have city traffic data. Build a system to improve traffic. (Asked at Databricks, per Exponent, paraphrased)',
+          answer:
+            'Start with the stakeholder. A traffic control room, a bus operator and a road planner need different things. Take the control room, which can change signal timing today.\n\nPick one measure: average delay at the 20 worst junctions in rush hour. Ask what data there is: road sensors, cameras, GPS from buses, signal plans, roadworks and events, and how late each feed arrives.\n\nParts: bring the feeds into one place, clean them and match them to road segments, compute delay per junction every few minutes, compare with normal for that hour, and alert an operator with a suggested signal plan. A person approves the change.\n\nFirst version: one corridor and last month’s data, to show where the delay is and which plan would have helped. Then run it live.\n\nCheck side effects: a faster main road may push queues into side streets. Compare with a similar corridor left unchanged.',
+          lookFor:
+            'A named stakeholder, one success measure, clear components and a check for side effects.',
+          criteria: [
+            'Names the stakeholder and end user',
+            'Picks one success measure',
+            'Breaks the system into clear parts',
+            'Starts with one corridor and checks side effects',
+          ],
+          reportedAt: 'Aug 2026',
+          round: 'Technical interview: decomposition',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a',
+          },
+        },
+        {
+          q: 'How would you design a solution to detect insider trading? (Asked at Palantir, per First Round Review, paraphrased)',
+          answer:
+            'A former Palantir lead for hiring this role describes the case in First Round Review (linked in the resources below). Palantir explained insider trading, then asked what data you need, what you would ask the customer and what you would look for.\n\nRestate it: someone trades on important news before it is public. Ask the customer: are you a bank watching its own staff, or a regulator? What happens after an alert? How many can your team review in a day?\n\nData: trades with times, prices of each stock, company news with release times, staff lists and who worked on which deal, and communications where the law allows.\n\nLook for: trades just before big news, much larger than that person’s normal, in a stock they rarely trade, with a link to someone who knew. One sign is weak. Several together are worth a look.\n\nBuild: a ranked list of cases for an investigator, each with a timeline of trade, news and links. The tool suggests and a person decides.\n\nMeasure how many reviewed cases were worth opening, and test on known past cases.',
+          lookFor:
+            'Good questions to the customer, the right data, signals that combine, and a person making the decision.',
+          criteria: [
+            'Asks who the customer is and what they do next',
+            'Lists trades, news and relationship data',
+            'Combines several signals',
+            'Keeps an investigator in charge',
+          ],
+          reportedAt: 'Feb 2026',
+          round: 'Case interview',
+          source: {
+            label: 'First Round Review',
+          },
         },
         {
           q: "A customer's executive and their engineers want different things. What do you do?",
@@ -422,16 +546,74 @@ const fde: RoleHub = {
           lookFor: 'Clarifying data rules, clean code and tests.',
         },
         {
-          q: "Write a SQL query for each customer's most recent order and the number of orders in the last 30 days.",
+          q: 'SQL: list every auction lot, even with no bids, with bid count, current price and latest bidder. (Asked at HackerRank, per LeetCode Discuss, paraphrased)',
           answer:
-            "Use a window function to rank orders by date per customer and keep rank 1, joined with a filtered count:\n\nSELECT o.customer_id, o.order_id, o.created_at, c.orders_30d FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC) AS rn FROM orders) o JOIN (SELECT customer_id, COUNT(*) AS orders_30d FROM orders WHERE created_at >= CURRENT_DATE - INTERVAL '30 days' GROUP BY customer_id) c ON c.customer_id = o.customer_id WHERE o.rn = 1;\n\nMention that customers with no recent orders drop out of the inner join, so use a LEFT JOIN and COALESCE if they must appear.",
-          lookFor: 'Window functions and attention to edge cases.',
+            'The report gives no table names, so state your own: lots(id, start_price) and bids(id, lot_id, bidder_id, amount, created_at).\n\n“Even with no bids” means a LEFT JOIN from lots:\n\n```sql\nSELECT l.id,\n  COUNT(b.id) AS bid_count,\n  COALESCE(MAX(b.amount), l.start_price) AS current_price,\n  (SELECT b2.bidder_id FROM bids b2 WHERE b2.lot_id = l.id ORDER BY b2.created_at DESC, b2.id DESC LIMIT 1) AS latest_bidder\nFROM lots l\nLEFT JOIN bids b ON b.lot_id = l.id\nGROUP BY l.id, l.start_price;\n```\n\nPoint out two traps. COUNT(*) would show 1 for a lot with no bids, so count b.id. And a filter on bids in the WHERE clause would remove the empty lots, so put it in the ON clause.\n\nAsk what the price of a lot with no bids should be: the start price, zero or blank. An index on bids(lot_id, created_at) helps the latest-bidder lookup.',
+          lookFor:
+            'A LEFT JOIN that keeps empty lots, the right count, and a clear rule for the latest bid.',
+          criteria: [
+            'Keeps lots with zero bids',
+            'Counts b.id, not every row',
+            'Finds the latest bidder with a tie-break',
+            'Asks about the price when there are no bids',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Online assessment',
+          source: { label: 'LeetCode Discuss', url: 'https://leetcode.com/discuss/post/8627292/' },
         },
         {
-          q: 'Here are 400 lines of unfamiliar code with a bug. How do you approach it?',
+          q: 'Call a paginated REST API, parse the responses and compute the result. (Asked at HackerRank, per LeetCode Discuss, paraphrased)',
           answer:
-            'Reproduce the bug first. Read the entry point and trace the path the failing input takes rather than reading every line. Add logging or a breakpoint at the boundary where data looks wrong, narrow down, then fix the root cause, add a test and check for the same bug elsewhere. Narrate your reasoning so the interviewer can follow.',
-          lookFor: 'A calm, systematic method, talked through out loud.',
+            'Read one response by hand first. Find out how paging works: a page number with a total, or a cursor or next link that is empty at the end.\n\nWrite it in three parts: fetch one page, loop over the pages, compute the answer. Keep the computing apart, so you can test it with fixed data.\n\nIn the loop: start at page 1, add the items, and stop when you reach the last page or the cursor is empty. Keep a running total instead of holding everything in memory if that is enough.\n\nDo not forget a timeout on each request, a check of the status code, a retry with a wait on 429 and 5xx, and missing or null fields in the data.\n\nSay what happens if page 7 fails: stop with a clear error, and never return a total that is silently wrong.\n\nTest an empty list, one page, and the exact page limit.',
+          lookFor:
+            'A correct paging loop, parsing kept apart from network code, and no silently wrong totals.',
+          criteria: [
+            'Finds out how paging ends',
+            'Separates fetching from computing',
+            'Handles timeouts, 429 and missing fields',
+            'Fails loudly on a missing page',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Round 1: technical',
+          source: { label: 'LeetCode Discuss', url: 'https://leetcode.com/discuss/post/8627292/' },
+        },
+        {
+          q: 'This road-network code says a reachable town cannot be reached. Find and fix the bug. (Asked at Palantir, per Exponent, paraphrased)',
+          answer:
+            'Make the failure small first. Build a network of three towns where you can see the path by eye, and write a test that fails.\n\nThen follow that one input through the code. Check the usual places in a graph search: are two-way roads added in both directions? Is a town marked as visited at the right time? Does the search give up when the first branch fails, instead of trying the next?\n\nWatch for zero. If a function returns the travel time and the caller writes “if result”, a real path with total time 0 looks like a failure. Return None for “no path” and check for None.\n\nFix the cause, not the one test. Run all tests, and add cases for a start equal to the end, a cycle, and a town that really cannot be reached.\n\nThe reported follow-up was to return the travel time of any valid path. Carry the time so far along with each town in the search.',
+          lookFor:
+            'A small failing test, a traced path through the code, the root cause and new tests.',
+          criteria: [
+            'Reproduces the bug with a small case',
+            'Traces one input through the code',
+            'Separates “no path” from a cost of 0',
+            'Adds tests for cycles and true dead ends',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Virtual onsite: debugging',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-2d15ae',
+          },
+        },
+        {
+          q: 'Customers are receiving duplicate risk alerts. Find out why and fix it. (Asked at Palantir, per Exponent, paraphrased)',
+          answer:
+            'Get facts first: since when, which customers, and are the two alerts identical? Take one real pair and compare ids and times.\n\nSplit the problem: did the same event come in twice, or did one event get handled twice? Logs with an event id answer this. A common cause is a retry: the alert was sent, the reply timed out, and the job ran again.\n\nFix it by giving each alert a key built from the customer, rule and event. Save the key under a unique constraint and send only if it is new. Two workers running at once are then safe as well. Sending and saving cannot be fully atomic, so pass the same key to the alert service if it accepts one.\n\nRelease behind a flag and watch the duplicate rate.\n\nTell the customer in plain words: “One slow reply made our system send the same alert again. No alerts were missed. We have fixed it and are watching it.” Say “none were missed” only after you have checked it.',
+          lookFor:
+            'Evidence before a fix, a unique key enforced in storage, and an honest message to the customer.',
+          criteria: [
+            'Compares one real pair of duplicates',
+            'Separates repeated input from repeated handling',
+            'Enforces a unique key',
+            'Explains it without jargon',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Final round',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-6248d6',
+          },
         },
         {
           q: 'You have one hour to learn a new library and add a feature. How do you work?',
@@ -440,16 +622,60 @@ const fde: RoleHub = {
           lookFor: 'Fast learning with small verified steps.',
         },
         {
-          q: 'An API you integrate with is rate-limited and sometimes fails. How do you make your integration reliable?',
+          q: 'Add support for alert rules that combine conditions with AND and OR. (Asked at Palantir, per Exponent, paraphrased)',
           answer:
-            'Retry with exponential backoff and jitter on errors that can safely be retried, respect rate-limit headers, make writes idempotent with request ids, queue work so spikes do not drop data, set timeouts, and add monitoring and alerts for failure rates. Store failed items for replay.',
-          lookFor: 'Production-grade reliability thinking.',
+            'The reported example: revenue above 1M and region US, or a risk score above 0.8. Store the rule as a tree, not as a string and not as more if-else lines.\n\nTwo kinds of node: a condition (field, operator, value) and a group (AND or OR, with a list of children). To evaluate, a condition compares one field, and a group calls its children and combines the results. That is a short recursive function. A new operator is one entry in a lookup table.\n\nCheck rules when they are saved: known field, right type, no empty group. Decide what a missing value means, for example the condition is false, and write that down. Never run the customer’s text with eval.\n\nFor trust, return the reason too: “fired because risk_score 0.91 is above 0.8”. Log the rule version and the input values for audit.\n\nIf it is needed tomorrow, ship AND, OR and the existing operators, with rules entered as JSON. The visual editor can wait.',
+          lookFor:
+            'A tree with a small recursive evaluator, checks on save, an explanation for each alert, and a sensible first cut.',
+          criteria: [
+            'Models the rule as a tree',
+            'Evaluates it recursively',
+            'Validates rules and never uses eval',
+            'Explains why an alert fired',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Final round',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-6248d6',
+          },
         },
         {
-          q: 'Implement a function that merges overlapping time ranges.',
+          q: 'Jobs depend on other jobs. Return a valid execution order. (Asked at Palantir, per Exponent, paraphrased)',
           answer:
-            'Sort ranges by start time, then walk through them: if the next range starts before the current one ends, extend the end; otherwise push the current range and start a new one. That is O(n log n) for the sort. Mention edge cases: touching ranges, empty input and unsorted input. In customer terms: merging shift schedules or booking slots.',
-          lookFor: 'Correct algorithm, edge cases and a real-world framing.',
+            'This is a topological sort. Draw each job as a node, with an arrow from a job to the ones that wait for it.\n\nKahn’s method: count how many dependencies each job has. Put all jobs with zero in a queue. Take one, add it to the order, and reduce the count of each job that waits for it. When a count reaches zero, add that job to the queue.\n\nIf the order has fewer jobs than the input, there is a cycle and no valid order. Raise an error that names the jobs left over, because a user will need that.\n\nTime and space are O(V + E) for V jobs and E dependencies. Several orders may be valid. If the output must be the same each run, use a min-heap in place of the queue, which makes it O(V log V + E).\n\nTest: no jobs, no dependencies, a diamond shape, a cycle, and a dependency that is not in the list.',
+          lookFor: 'Topological sort, cycle detection with a useful error, and the complexity.',
+          criteria: [
+            'Recognises a topological sort',
+            'Detects cycles',
+            'States O(V + E)',
+            'Tests a diamond, a cycle and a missing job',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Technical interview',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-6248d6',
+          },
+        },
+        {
+          q: 'Implement a trie, then debug a small voice AI codebase. (Asked at Cartesia, per Glassdoor, paraphrased)',
+          answer:
+            'These look like two tasks: one on data structures, one on reading code.\n\nTrie: each node has a map from character to child and a flag for “a word ends here”. Insert walks the word and creates missing nodes. Search walks it and checks the flag at the end. A prefix search is the same walk without the flag. Each costs O(L) for a word of length L. The usual mistake is to forget the flag, so that “car” is found when only “card” was added.\n\nVoice code: follow the audio through the steps: microphone, speech to text, model, text to speech, speaker. Log the time and size at each step to see where it stops. Common faults are a wrong sample rate (speech sounds too fast or slow), a blocking call inside async code, audio chunks out of order, and old audio still playing after the caller interrupts.\n\nFix one thing, test, and say what you are checking as you go.',
+          lookFor:
+            'A correct trie with the end-of-word flag, and a step-by-step way to find a fault in an audio pipeline.',
+          criteria: [
+            'Uses an end-of-word flag',
+            'States O(L) per operation',
+            'Traces audio step by step',
+            'Changes one thing at a time',
+          ],
+          reportedAt: 'Jun 2026',
+          round: 'Debugging and DSA rounds',
+          source: {
+            label: 'Glassdoor',
+            url: 'https://www.glassdoor.com.au/Interview/Cartesia-Interview-E10118282-RVW104217187.htm',
+          },
         },
       ],
     },
@@ -459,10 +685,76 @@ const fde: RoleHub = {
       blurb: 'Most new FDE roles are AI deployments. Know these patterns cold.',
       questions: [
         {
-          q: 'Design an AI agent that answers employee HR questions using company policies.',
+          q: 'Build semantic search over Amazon products so that ChatGPT can use it. (Asked at OpenAI, per Exponent, paraphrased)',
           answer:
-            "Ingest policy documents, chunk them, embed them and store them with metadata (country, effective date). On a question: retrieve relevant chunks filtered by the employee's country, generate an answer that cites the policy, and refuse when sources are missing. Add tools for personal data only through authenticated APIs. Evaluate on 150 real questions labelled by HR, monitor feedback and escalate sensitive topics to a human.",
-          lookFor: 'Retrieval with permissions, citations, evals and escalation.',
+            'This was a take-home with a week to finish, then a walk-through. Start by writing down the use case: a shopper describes a need in a chat, and the assistant must return a few real products that fit.\n\nData: clean titles, descriptions, category, price, rating and stock. Embed a short text built from title, category and key features.\n\nSearch: take hard limits out of the request (under $50, size 9, in stock) and apply them as filters, because embeddings are poor at numbers. Then combine meaning with keyword search for brands and model names, and rerank the top 50.\n\nFor ChatGPT, offer one tool, search_products, with clear inputs (query, maximum price, category) and a small output: id, title, price, link and why it matched. Return an empty list when nothing fits, so the model does not invent a product.\n\nTest with 50 written queries and the products you would accept. Report how often one is in the top 5, and the latency.\n\nIn the walk-through, say what you left out and why.',
+          lookFor:
+            'A use case first, filters for hard limits, a clean tool for the model, and a small test with numbers.',
+          criteria: [
+            'Starts from the shopper’s need',
+            'Uses filters for price and stock',
+            'Designs a simple tool with clear inputs',
+            'Measures results on test queries',
+          ],
+          reportedAt: 'Aug 2026',
+          round: 'Take-home',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/openai-forward-deployed-engineer-interview-0b9c09',
+          },
+        },
+        {
+          q: 'Design an integration between HackerRank and a customer’s applicant tracking system. (Asked at HackerRank, per LeetCode Discuss, paraphrased)',
+          answer:
+            'An applicant tracking system (ATS) is where recruiters manage candidates. Agree on the flow: a recruiter moves a candidate to “test”, an invite goes out, the candidate takes the test, and the score returns to the ATS.\n\nDecide who owns what. The ATS owns the candidate. HackerRank owns the test and the attempt. Keep a mapping table from ATS candidate id to attempt id.\n\nSending the invite: the ATS calls our API with an idempotency key, so a retry does not invite the person twice.\n\nReturning the score: use a webhook, because it is fast and avoids constant polling. Sign it, retry it with growing waits, and accept that it may arrive twice or out of order. Add a slow poll each night to catch what was missed.\n\nFor the first import of old candidates, page through the API and save the cursor, so you can resume.\n\nCover access: one set of credentials per customer, least access, and a rule for deleting candidate data.',
+          lookFor:
+            'Clear ownership of data, webhooks with a polling back-up, safe repeats and care with personal data.',
+          criteria: [
+            'Maps the flow and who owns each record',
+            'Compares webhooks with polling',
+            'Handles duplicates and retries',
+            'Covers credentials and personal data',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Round 1: technical',
+          source: { label: 'LeetCode Discuss', url: 'https://leetcode.com/discuss/post/8627292/' },
+        },
+        {
+          q: 'Build an entity reconciliation system whose output is ready for prediction. (Asked at Govini, per Glassdoor, paraphrased)',
+          answer:
+            'Entity reconciliation means deciding which records are the same real thing: “IBM Corp” and “International Business Machines”. This was a take-home, so agree on the scope in writing first.\n\n1. Clean: lower case, strip punctuation and legal endings, standard addresses.\n\n2. Block: compare only records that share something, such as a postcode or the first letters of the name. Comparing every pair of 100,000 records is about 5 billion pairs.\n\n3. Score each pair: name similarity, address, exact ids. Start with simple weights, and train a small model if you have labels.\n\n4. Decide with two thresholds: merge above the high one, reject below the low one, and send the middle to a person.\n\n5. Group the matches and write one clean record per entity, with a stable id and links back to the sources. That table is what a prediction model can use.\n\nMeasure precision and recall on a few hundred pairs labelled by hand. Say which mistake is worse: a wrong merge is usually harder to undo.\n\nShip a README, tests and one command to run it.',
+          lookFor:
+            'Cleaning, blocking, scoring and review in the right order, measured on labelled pairs, with a written scope.',
+          criteria: [
+            'Uses blocking to avoid comparing every pair',
+            'Scores pairs and sends unclear ones to a person',
+            'Keeps links back to the source records',
+            'Measures precision and recall',
+          ],
+          reportedAt: 'May 2026',
+          round: 'Take-home',
+          source: {
+            label: 'Glassdoor',
+            url: 'https://www.glassdoor.co.in/Interview/Govini-Interview-E675205-RVW104181252.htm',
+          },
+        },
+        {
+          q: 'Design a deduplication store. (Asked at DevRev, per Glassdoor)',
+          answer:
+            'A deduplication store answers one question: have I seen this item before? Ask what counts as the same item, how long to remember it, how many arrive per second, and which mistake is worse: letting a copy through or dropping a real item.\n\nKey: use the event id if there is one. If not, hash the fields that define the item.\n\nThe check and the save must be one atomic step, or two workers can both see “new”. In Redis that is SET key value NX EX seconds. In a database it is a unique constraint with INSERT ... ON CONFLICT DO NOTHING.\n\nFailure case: a worker saves the key and then crashes before doing the work, and the item is lost. Save a status (in progress, done) with a short expiry, and mark it done at the end.\n\nSize it: 1,000 events a second kept for a day is 86.4 million keys. At about 100 bytes each that is roughly 9 GB, so split by key hash. A Bloom filter saves memory but sometimes says “seen” for a new item, so use it only as a first check.',
+          lookFor: 'A clear rule for “same”, an atomic check, the crash case and a size estimate.',
+          criteria: [
+            'Defines what counts as a duplicate',
+            'Makes check and save atomic',
+            'Handles a crash after the save',
+            'Estimates storage and expiry',
+          ],
+          reportedAt: 'May 2026',
+          round: 'Second technical round',
+          source: {
+            label: 'Glassdoor',
+            url: 'https://www.glassdoor.ca/Interview/DevRev-Forward-Deployed-Engineer-Interview-Questions-EI_IE5463314.0,6_KO7,32.htm',
+          },
         },
         {
           q: 'The customer says the AI gives wrong answers. How do you debug it?',
@@ -514,10 +806,23 @@ const fde: RoleHub = {
           lookFor: 'Curiosity before pushback, and a constructive alternative.',
         },
         {
-          q: 'Tell me about a time a project with a customer or stakeholder went badly.',
+          q: 'What would you do when a deployment is going badly? (Asked at Palantir, per Exponent)',
           answer:
-            'Own your part. Describe what went wrong (unclear scope, missed signals), how you recovered (reset expectations, delivered a smaller win) and what you do differently now, such as written success criteria at kickoff.',
-          lookFor: 'Ownership and a specific lesson.',
+            'Answer in order: stop the harm, find the facts, reset the plan.\n\nFirst, is anyone hurt by it right now? If wrong results reach users, roll back or switch to the old process today.\n\nThen find out what “badly” means. The system may be failing, people may not be using it, or the goal may have changed. Each needs a different fix. Talk to two or three real users, not only the sponsor.\n\nTell the customer early, before they tell you: what is wrong, what it affects, what you are doing, and when you will update them next. Keep that promise even if the update is “no news yet”.\n\nReset to a smaller goal you can reach in two weeks, with one measure you both agree on. Ask your own company for help early.\n\nFinish with a real example and what you changed after it.',
+          lookFor:
+            'Limiting harm first, finding the true cause, early and honest updates, and a smaller agreed goal.',
+          criteria: [
+            'Limits the harm first',
+            'Finds out what is really failing',
+            'Tells the customer early',
+            'Resets to a smaller agreed goal',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Hiring manager round',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-6248d6',
+          },
         },
         {
           q: 'A customer engineer is hostile and blocks your access to their systems. How do you handle it?',
@@ -538,10 +843,23 @@ const fde: RoleHub = {
           lookFor: 'A repeatable learning method.',
         },
         {
-          q: 'Tell me about something you owned end to end.',
+          q: 'Tell me about a time you worked with a user whose requirements were unclear. (Asked at Palantir, per Exponent, paraphrased)',
           answer:
-            'Pick a project where you handled the messy parts too: unclear requirements, data access, deployment and support after launch. Show the outcome with a number and what you would do differently.',
-          lookFor: 'True end-to-end ownership.',
+            'Choose a story where the first request was not what the person needed.\n\nSituation: who the user was and what they asked for, in their words. Then show how you found the real need. You watched them do the task, asked for the last three examples, or asked “what would you do with this if you had it today?”\n\nAction: you put something rough in front of them within days, a sketch or a small working version, and changed it after they used it. Say what you wrote down and agreed, so the scope did not keep moving.\n\nResult: what changed for them, with a number if you have one.\n\nEnd with your habit now, such as writing one sentence on who will use it and for which decision before any code.',
+          lookFor:
+            'How you found the real need, a quick rough version, a written agreement and a result.',
+          criteria: [
+            'Shows how the real need was found',
+            'Put a rough version in front of the user',
+            'Wrote down what was agreed',
+            'Gives a result for the user',
+          ],
+          reportedAt: 'Nov 2026',
+          round: 'Recruiter screen',
+          source: {
+            label: 'Exponent (aced.io)',
+            url: 'https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-6248d6',
+          },
         },
       ],
     },
@@ -582,6 +900,13 @@ const fde: RoleHub = {
     },
   ],
   resources: [
+    {
+      title: 'So you want to hire a forward deployed engineer (First Round Review)',
+      url: 'https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/',
+      kind: 'Article',
+      why: 'People who hired FDEs explain what they test, including a former Palantir FDE recruiting lead (Feb 2026).',
+      free: true,
+    },
     {
       title: 'Palantir Forward Deployed Software Engineer posting',
       url: 'https://jobs.lever.co/palantir/dab396d4-2f14-4796-aac0-0d82883dccf0',

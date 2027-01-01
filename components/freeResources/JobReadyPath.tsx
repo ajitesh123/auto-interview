@@ -11,7 +11,7 @@ const STEPS = [
   {
     id: 'resume',
     title: 'Build your resume',
-    line: 'Type it once. Each line is coached as you write. Download a Word file.',
+    line: 'Bring an old CV or tap through small questions. Each line gets written and scored. PDF and Word.',
     href: '/free-resume-builder',
     cta: 'Open the builder',
     mins: '20 min',
