@@ -158,7 +158,7 @@ export const FDE_KITS: RoleKits = {
       },
       {
         label: 'Anthropic, Forward Deployed Engineer, Applied AI',
-        url: 'https://job-boards.greenhouse.io/anthropic/jobs/4985877008',
+        url: 'https://job-boards.greenhouse.io/anthropic/jobs/5302966008',
       },
       {
         label: 'UnifyApps, Forward Deployed Software Engineer, Gurugram (updated Feb 2026)',

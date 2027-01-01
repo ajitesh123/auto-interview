@@ -15,13 +15,13 @@ import {
   ORDERS,
   PARTS,
 } from '@/data/tmay/engine'
-import { STRONG, VARIANTS, WEAK } from '@/data/tmay/samples'
+import { SAMPLES, STRONG, VARIANTS, WEAK } from '@/data/tmay/samples'
 
 const PAGE_URL = 'https://www.autointerviewai.com/tell-me-about-yourself'
-const UPDATED = '2026-11-22'
-const TITLE = 'Tell Me About Yourself: Answer Builder With a Timer'
+const UPDATED = '2027-01-01'
+const TITLE = 'Tell Me About Yourself: How to Answer, With Examples'
 const DESC =
-  "Build your 'tell me about yourself' answer in three parts and see how long it runs out loud, plus 8 checks: life story, resume recital, numbers, this job. Free."
+  'How to answer “Tell me about yourself” in three parts, sample self introductions for freshers and experienced people, and a free builder that times yours.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -165,10 +165,40 @@ const A_STRONG = analyse(STRONG.answer, STRONG.order, STRONG.length, DEFAULT_WPM
 const A_WEAK = analyse(WEAK.answer, WEAK.order, WEAK.length, DEFAULT_WPM)
 const wordsAt = (sec: number) => Math.round((sec / 60) * DEFAULT_WPM)
 
+// Full sample answers shown on the page. All fictional. The first is a short self introduction for
+// a campus HR round, written for this page; the other two are the builder's own samples. The
+// fresher data analyst sample is in the weak vs strong section, so it is not repeated here.
+const SELF_INTRO: (typeof SAMPLES)[number] = {
+  id: 'self-intro-fresher',
+  label: 'Fresher self introduction, 30 seconds',
+  note: 'B.Com, campus HR round. Starts with the name because the question is “Introduce yourself”',
+  order: 'present-first',
+  length: 'short',
+  answer: {
+    stage: 'fresher',
+    role: 'accounts trainee',
+    company: '',
+    skills: 'Tally, Excel, GST',
+    present:
+      'Good morning. I’m Kavya, and I finish my B.Com this May. The work I like most is accounts, because the numbers either match or they don’t.',
+    past: 'Last summer I spent two months with a chartered accountant, where I matched purchase bills for 20 small shops and found ₹60,000 of duplicate entries. I also kept the accounts for our college fest, on a budget of ₹3 lakh.',
+    future:
+      'I applied for this accounts trainee role because it starts with bill matching and GST returns, which I have already done on real books.',
+  },
+}
+const FULL_SAMPLES = [
+  SELF_INTRO,
+  ...SAMPLES.filter((s) => s.id === 'experienced-pm' || s.id === 'switcher-cs'),
+]
+
 const FAQ = [
   {
     q: 'How do I answer "Tell me about yourself"?',
     a: 'In three parts: who you are now (your role or degree and one strength), one or two things you have done that prove you fit the job, with a number, and why this job is your next step. Penn, Grinnell, Tufts, PennWest and Brandeis career services all teach a version of this present-past-future structure. End on the job, not on your hobbies.',
+  },
+  {
+    q: 'How do I give a self introduction in an interview?',
+    a: 'Say your name and your degree or current job in one sentence. Then give one or two things you have done, with a number, and finish with why you applied for this job. Thirty to sixty seconds is enough. “Introduce yourself” and “Tell me about yourself” want the same answer; only the opening line changes.',
   },
   {
     q: 'How long should my answer be?',
@@ -245,6 +275,7 @@ function P({ children }: { children: ReactNode }) {
 
 const SECTIONS = [
   { id: 'builder', label: 'Builder' },
+  { id: 'samples', label: 'Sample answers' },
   { id: 'length', label: 'How long' },
   { id: 'structure', label: 'What to say' },
   { id: 'example', label: 'Weak vs strong' },
@@ -318,9 +349,9 @@ export default function TellMeAboutYourselfPage() {
             <span className="text-fg-2">Tell me about yourself</span>
           </nav>
           <header className="mt-6 max-w-3xl">
-            <p className={`${kicker} text-signal`}>Free tool · Updated 22 Nov 2026</p>
+            <p className={`${kicker} text-signal`}>Free tool · Updated 1 Jan 2027</p>
             <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
-              &ldquo;Tell me about yourself&rdquo; answer builder
+              &ldquo;Tell me about yourself&rdquo;: build your answer
             </h1>
             <p className="mt-3 max-w-2xl text-body-lg text-fg-2">
               Write your answer in three parts and see how long it runs out loud.
@@ -345,11 +376,13 @@ export default function TellMeAboutYourselfPage() {
           >
             <TmayBuilder />
             <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <h2 className="text-h3 font-bold tracking-[-0.01em] text-fg">
+                How do you answer &ldquo;Tell me about yourself&rdquo;?
+              </h2>
               <p className="mt-3 max-w-prose text-body text-fg-2">
                 Answer in three parts: who you are now, one or two things you have done that prove
                 you fit (with a number), and why this job. Keep it to 60 to 90 seconds, about{' '}
-                {wordsAt(std.min)} to {wordsAt(std.max)} spoken words. Write yours below and see, as
+                {wordsAt(std.min)} to {wordsAt(std.max)} spoken words. Write yours above and see, as
                 you type, how long it runs out loud and whether it slips into your life story or
                 your CV.
               </p>
@@ -418,6 +451,38 @@ export default function TellMeAboutYourselfPage() {
               </ul>
             </nav>
           </div>
+
+          <Section
+            id="samples"
+            meta={`Sample answers · ${FULL_SAMPLES.length} in full, all fictional`}
+            title="Self introduction for an interview: 3 sample answers"
+            intro="A fresher, an experienced hire and a career changer. Copy the order, not the words."
+          >
+            <div className="grid items-start gap-4 lg:grid-cols-3">
+              {FULL_SAMPLES.map((s) => {
+                const a = analyse(s.answer, s.order, s.length, DEFAULT_WPM)
+                return (
+                  <article
+                    key={s.id}
+                    className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-6"
+                  >
+                    <h3 className="text-h4 font-bold text-fg">{s.label}</h3>
+                    <p className="mt-1 text-caption text-fg-3">
+                      {s.note} · {a.totalWords} words, {fmtSec(a.seconds)} out loud.
+                    </p>
+                    <dl className="mt-4 space-y-3 text-small leading-relaxed text-fg-2">
+                      {ORDERS[s.order].keys.map((k) => (
+                        <div key={k}>
+                          <dt className="font-semibold text-fg">{PARTS[k].name}</dt>
+                          <dd>&ldquo;{s.answer[k]}&rdquo;</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </article>
+                )
+              })}
+            </div>
+          </Section>
 
           <Section
             id="length"

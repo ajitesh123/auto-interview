@@ -255,7 +255,7 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'sales-sdr',
     roleName: 'Sales & SDR Executive',
     category: 'Sales & GTM',
-    metaTitle: 'Sales & SDR Resume Template (2026 Free ATS Word)',
+    metaTitle: 'Sales & SDR Resume Template (2026 Free ATS Word Format)',
     metaDescription:
       'Download free ATS-friendly SDR & Account Executive resume template (Harvard’s free Word template + Google Docs). Features quota attainment metrics, cold calling playbooks, and sales keywords.',
     heroTitle: 'SDR & Sales Executive Resume Template (ATS-Friendly)',
@@ -370,7 +370,7 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'data-analyst',
     roleName: 'Data Analyst',
     category: 'Data & Analytics',
-    metaTitle: 'Data Analyst Resume Template (2026 Free ATS Word)',
+    metaTitle: 'Data Analyst Resume Template (2026 Free ATS Word Format)',
     metaDescription:
       'Download free ATS-friendly Data Analyst resume template (Harvard’s free Word template + Google Docs). Includes sample SQL/Python bullets, BI dashboard metrics, and ATS keywords.',
     heroTitle: 'Data Analyst Resume Template (ATS-Friendly)',
@@ -472,12 +472,12 @@ export const CV_ROLES: Record<string, CVRoleData> = {
     slug: 'fresher',
     roleName: 'Fresher & Entry-Level Graduate',
     category: 'Students & Graduates',
-    metaTitle: 'Fresher Resume Template (2026 Free ATS Word Format)',
+    metaTitle: 'Resume Format for Freshers: Free Word Template (2027)',
     metaDescription:
-      'Download free ATS resume template for freshers and college graduates (Harvard’s free one-column Word template). Tips for zero-experience candidates, academic projects, and ATS formatting.',
-    heroTitle: 'Fresher & Entry-Level Resume Template (ATS-Friendly)',
+      'Resume format for freshers in Word, free: one page, education and projects first. Section order, sample lines and mistakes to avoid. No sign-up.',
+    heroTitle: 'Resume format for freshers: free Word template',
     heroDescription:
-      'Designed for college graduates, career switchers, and entry-level applicants. Single-column Harvard-style format structured to emphasize capstone projects, academic rigor, and internships.',
+      'The best resume format for freshers is one page in this order: name and contact, education with marks, internships, projects, positions of responsibility, then skills. No internship yet? Put projects straight after education. Start from the sample below or download a Word file.',
     docxUrl:
       'https://cdn-careerservices.fas.harvard.edu/wp-content/uploads/sites/161/2025/09/2025-template_bullet.docx',
     gdocsUrl:
@@ -488,7 +488,6 @@ export const CV_ROLES: Record<string, CVRoleData> = {
       'Internship Experience',
       'Problem-Solving',
       'Team Collaboration',
-      'Quick Learner',
       'Coursework & Certifications',
       'Technical Communication',
       'Agile Basics',
@@ -507,7 +506,7 @@ export const CV_ROLES: Record<string, CVRoleData> = {
       {
         heading: 'Summer Internship Impact',
         bullet:
-          'Assisted senior analysts with daily data reconciliation and customer feedback synthesis using Python and Excel.',
+          'Reconciled daily sales data and summarised customer feedback for senior analysts using Python and Excel.',
         metric:
           'Automated 3 manual reporting spreadsheets, cutting team preparation time by 5 hours weekly.',
       },
@@ -542,10 +541,18 @@ export const CV_ROLES: Record<string, CVRoleData> = {
       },
       {
         do: 'Keep your resume to one page; a fresher rarely needs more.',
-        dont: 'Never include a photograph, marital status, or full street address—recruiters do not need them, and leaving them out keeps the focus on your work.',
+        dont: 'Never include a photograph, marital status, or full street address. Recruiters do not need them, and leaving them out keeps the focus on your work.',
       },
     ],
     faqs: [
+      {
+        q: 'What is the best resume format for freshers?',
+        a: 'One page, with education near the top because it is your strongest proof so far. Follow it with internships, projects, positions of responsibility and skills. Write two or three lines under each project: what you built, the tools you used and what came of it. Leave out the photo, date of birth and full address.',
+      },
+      {
+        q: 'Should a fresher resume be in Word or PDF?',
+        a: 'Write it in Word so it is easy to change, then save a PDF copy to send. If the job post or your placement cell asks for a Word file, send the .docx.',
+      },
       {
         q: 'How can a fresher with no work experience pass an ATS resume filter?',
         a: 'ATS systems look for relevant skill keywords and clear structure, not just years of experience. By detailing substantial course projects, internships, leadership roles, and technical tools using clear bullet points with numbers, you give a recruiter’s search the same words an experienced candidate’s resume would have.',

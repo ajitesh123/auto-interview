@@ -28,7 +28,7 @@ const PAGE_URL = 'https://www.autointerviewai.com/salary-calculator'
 const UPDATED = '2026-11-06'
 const TITLE = 'CTC to In-Hand Salary Calculator India (FY 2026-27)'
 const DESC =
-  'Turn any CTC into monthly in-hand pay on 2026-27 rules: new vs old regime, the ₹25,000 PF ceiling, 8-city HRA, bonus tax. Compare two job offers side by side.'
+  'Turn any CTC into monthly in-hand pay on 2026-27 rules: new vs old tax regime, ₹25,000 PF ceiling, HRA and bonus tax. Compare two job offers.'
 
 export const metadata: Metadata = {
   title: TITLE,

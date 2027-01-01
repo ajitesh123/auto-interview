@@ -11,7 +11,7 @@ tags:
     'WebSockets',
     'Tough Tongue AI',
   ]
-summary: 'OpenAI GPT-4o Realtime Voice API review: sub-200ms latency benchmarks, WebSocket architecture, $0.72/call pricing economics, and SIP trunk telephony tests.'
+summary: 'A review of the OpenAI GPT-4o Realtime API for voice agents: how WebSocket sessions work, Python code, delay on phone calls, and how the costs add up.'
 keywords: 'openai gpt-4o realtime api review, openai realtime voice latency, gpt4o realtime pricing breakdown, openai realtime websocket python, openai realtime vs cascade voice, openai realtime indian telephony'
 authors: ['Ajitesh Abhishek']
 canonicalUrl: 'https://www.autointerviewai.com/blog/openai-gpt4o-realtime-voice-api-deep-dive-2026'
@@ -34,15 +34,45 @@ structuredData:
     - '@type': 'FAQPage'
       mainEntity:
         - '@type': 'Question'
-          name: 'How much does OpenAI GPT-4o Realtime API cost per minute?'
+          name: 'How fast is the OpenAI GPT-4o Realtime API?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'OpenAI GPT-4o Realtime API costs approximately $0.06/min for audio input and $0.24/min for audio output (token-based metering), totaling roughly $0.18 to $0.24 per conversational minute.'
+            text: 'Internal model processing takes 80ms to 120ms. Total user-perceived latency depends heavily on network transit times. In the US, expect 160ms to 220ms total delay.'
         - '@type': 'Question'
-          name: 'What is the latency of OpenAI GPT-4o Realtime API?'
+          name: 'Does it support custom voices or cloning?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'OpenAI GPT-4o Realtime achieves 240ms to 320ms end-to-end speech-to-speech latency over WebSockets, bypassing intermediate text transcription layers.'
+            text: 'No. You are restricted to the 8 official native voices provided by OpenAI. There is currently no official support for voice cloning or custom acoustic profiles.'
+        - '@type': 'Question'
+          name: 'How does it handle function calling?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'The model emits function call arguments mid-stream as JSON events. You must execute the function locally and send back a conversation.item.create event. The model will then naturally incorporate the results into its speech.'
+        - '@type': 'Question'
+          name: 'Is it suitable for Indian SIP trunks?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'It works technically, but the latency is prohibitively high. Network transit from India to US servers adds 180ms to 280ms. This causes noticeable conversational lag and frequent interruptions.'
+        - '@type': 'Question'
+          name: 'Why is my monthly bill so high?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'You are billed for all input audio, including complete silence. The $0.06/min input rate applies continuously while the WebSocket is open. You pay for the time the bot is speaking as well.'
+        - '@type': 'Question'
+          name: 'Can I run it over standard HTTP REST endpoints?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No. The Realtime API requires a persistent WebSocket connection to function. It does not support standard REST HTTP requests for streaming audio.'
+        - '@type': 'Question'
+          name: 'Do I need to do text tokenization before sending audio?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No. The model processes raw 24kHz PCM audio directly in its neural layers. Text tokenization and speech recognition are entirely bypassed in this architecture.'
+        - '@type': 'Question'
+          name: 'What audio formats are supported over the WebSocket?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'The API officially supports PCM16 and G.711 codecs at specific sample rates. Most developers use 24kHz PCM16 encoded as base64 strings. You must configure this format in the initial session update.'
 ---
 
 ## Executive Summary & Quick Answer

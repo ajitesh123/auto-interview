@@ -11,8 +11,8 @@ import { CHECKED_ON, FREE_RESOURCE_COUNT, FREE_RESOURCE_SECTIONS } from '@/data/
 // Nov 2026 rebuild: a hand-checked library of free resources that links to the original publishers.
 const SITE = 'https://www.autointerviewai.com'
 const PAGE_URL = `${SITE}/free-resources`
-const TITLE = 'Free Interview Prep Resources: Casebooks, Resume Templates and Study PDFs'
-const DESCRIPTION = `${FREE_RESOURCE_COUNT} free, hand-checked interview prep resources: McKinsey and Bain practice cases, MBA casebooks, Harvard resume templates, coding lists, statistics PDFs and campus placement guides. Linked to the original source.`
+const TITLE = 'Free Interview Prep Resources: Casebooks, Templates and PDFs'
+const DESCRIPTION = `${FREE_RESOURCE_COUNT} free interview prep resources checked by hand: practice cases, MBA casebooks, resume templates, coding lists and statistics PDFs, linked to the source.`
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -3,15 +3,16 @@ import Link from 'next/link'
 import DomainLayout from '@/components/domain/DomainLayout'
 import type { ReactNode } from 'react'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
-import NegotiationBuilder, { Checks } from '@/components/negotiation/NegotiationBuilder'
+import NegotiationBuilder from '@/components/negotiation/NegotiationBuilder'
 import { BarList, Figure, Flow, Insight, StatRow } from '@/components/viz'
-import { checkMessage, script, SAMPLES, WEAK, words } from '@/data/negotiation/engine'
+import { CopyButton } from '@/components/roleKits/KitClient'
+import { checkMessage, WEAK } from '@/data/negotiation/engine'
 
 const PAGE_URL = 'https://www.autointerviewai.com/salary-negotiation'
-const UPDATED = '2026-11-19'
-const TITLE = 'Salary Negotiation Scripts: Free Counter Email + Call Builder'
+const UPDATED = '2027-01-01'
+const TITLE = 'Salary Negotiation: Email Samples, Phone Script, Replies'
 const DESC =
-  'Turn your offer into a counter email, a call script and replies to "max budget" or "send payslips". India (CTC, LPA) and US. One precise number, 8 checks. Free, no AI.'
+  'Counter-offer email samples, a phone script, and replies to “this is our maximum” and “what is your current CTC?” for India and the US. Free builder.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -92,9 +93,299 @@ const SRC = {
   },
 }
 
-const COUNTER = script(SAMPLES[0].inputs, 'counter', 'email').body
 const R_WEAK = checkMessage(WEAK)
-const R_STRONG = checkMessage(COUNTER)
+
+type Part = { label: string; subject?: string; text: string }
+
+// Full samples, written for this page. People, companies and amounts are made up. The builder above
+// writes the same kinds of message from the reader's own numbers.
+const SCRIPTS: {
+  id: string
+  q: string
+  short: string
+  intro: ReactNode
+  parts: Part[]
+  note: string
+}[] = [
+  {
+    id: 'counter-offer-email',
+    q: 'How do I write a counter-offer email?',
+    short: 'Counter-offer email',
+    intro:
+      'Say yes to the job, give one reason, name one number, and ask for a reply by a date. The reason should be something they told you or something you can show.',
+    parts: [
+      {
+        label: 'India, the role is bigger than the offer',
+        subject: 'Operations Manager offer: the fixed pay',
+        text: `Hi Kavita,
+
+Thank you for the offer. I enjoyed meeting the warehouse team on Tuesday, and I would like to take this job.
+
+One thing before I sign. The offer is ₹14 LPA fixed for running one site. When I met Suresh, he said the second site would come to me from April, which makes it two sites and about 90 people. For that job I am asking for ₹16.4 LPA fixed.
+
+If you can do that, I will sign this week and join on 3 March.
+
+Could you let me know by Thursday? If a ten-minute call is easier, I am free after 4 pm.
+
+Regards,
+Imran Shaikh`,
+      },
+      {
+        label: 'US, you have another written offer',
+        subject: 'Your offer: base salary',
+        text: `Hi Alicia,
+
+Thank you for the offer, and for answering my on-call questions so quickly.
+
+I also have a written offer from another company at $128,000 base. Yours is $118,000. Yours is the team I want to join, so I would like to find a way to say yes. Would you move the base to $126,500?
+
+If so, I will turn down the other offer and sign the same day. They need my answer on Friday, so a reply by noon on Thursday would help.
+
+Thank you,
+Ben Carter`,
+      },
+    ],
+    note: 'Only mention another offer if you hold it in writing. You may be asked to show it.',
+  },
+  {
+    id: 'phone-script',
+    q: 'What do I say when I negotiate salary on the phone?',
+    short: 'Phone script',
+    intro:
+      'This is the same Operations Manager offer, done as a call. The hard part is the silence after the number, so it is marked.',
+    parts: [
+      {
+        label: 'Phone script',
+        text: `You: Hi Kavita, is this a good time for five minutes? It is about the offer.
+
+Kavita: Sure, go ahead.
+
+You: Thank you again for it. I want this job. I have one question, about the fixed pay.
+
+Kavita: Okay.
+
+You: The offer is ₹14 lakh. With both sites in the role, I am asking for ₹16.4 lakh fixed.
+
+(Stop. Count to five in your head. Do not explain it again.)
+
+Kavita: That is well above what we planned.
+
+You: I understand. What would help you take it to the person who approves it?
+
+Kavita: Something on why the second site changes things.
+
+You: I will send you two lines you can forward, in the next half hour. When shall I call you back?`,
+      },
+      {
+        label: 'If she says yes on the call',
+        text: `Thank you, that is great news. Could you send the revised letter today? I will read it tonight and sign it tomorrow.`,
+      },
+    ],
+    note: 'Keep the number on a piece of paper in front of you. Say it once, the way you would say a phone number.',
+  },
+  {
+    id: 'maximum-budget',
+    q: 'What do I reply to “this is our maximum”?',
+    short: '“This is our maximum”',
+    intro:
+      'First find out what is fixed: the job, or the level they put you at. If nothing moves, ask for the difference in a form that does not touch the band.',
+    parts: [
+      {
+        label: 'On the call',
+        text: `Thank you for checking. Is that the maximum for this level, or for this job at any level?
+
+(If it is the level) What would the next level ask for, and where do you see me falling short of it?
+
+(If it still cannot move) Then let us look at the rest of the package. The difference is ₹2.4 lakh. Can you approve a joining bonus, a pay review with the amount written down, or some of both?`,
+      },
+      {
+        label: 'The email afterwards',
+        subject: 'Re: Operations Manager offer',
+        text: `Hi Kavita,
+
+Thank you for going back to the business head. I accept that ₹14 LPA is the top of the band.
+
+Could the letter include these two lines instead?
+1. A joining bonus of ₹1.2 lakh, paid with my first salary.
+2. A pay review in September, with fixed pay going to ₹15.2 LPA once both sites are running.
+
+With those in, I will sign.
+
+Regards,
+Imran Shaikh`,
+      },
+    ],
+    note: 'The bonus covers half the gap now and the review covers the other half later. A spoken promise of a review is worth very little, so ask for the month and the figure.',
+  },
+  {
+    id: 'current-ctc',
+    q: 'How do I answer “what is your current CTC?”',
+    short: '“What is your current CTC?”',
+    intro: (
+      <>
+        In India, tell the truth or wait to tell it, but never raise the figure: payslips are often
+        checked later. In{' '}
+        <a href="#us-law" className={link}>
+          some US states
+        </a>{' '}
+        the employer is not allowed to ask.
+      </>
+    ),
+    parts: [
+      {
+        label: 'You are happy to say it',
+        text: `It is ₹9.2 lakh fixed, plus ₹80,000 variable. For this role I am looking at ₹13.5 lakh fixed, because it adds a team of six and I do not manage anyone today.`,
+      },
+      {
+        label: 'Your current pay is low',
+        text: `I am at ₹6.1 lakh fixed. I joined straight from college and have only had yearly increments since, so it does not say much about what this job pays. My number for this role is ₹9.6 lakh fixed.`,
+      },
+      {
+        label: 'You would rather wait',
+        text: `I am glad to share it once we both think this is a fit. So that we do not waste your time, what is the budget for the role? I will tell you straight away if it does not work for me.`,
+      },
+      {
+        label: 'US',
+        text: `I would rather talk about this job than my last one. I am looking for a base of $96,500. Is that inside your range?`,
+      },
+    ],
+    note: 'Say “fixed” or “total” every time you give a number in India. Mixing the two is an easy way to agree to less than you meant.',
+  },
+  {
+    id: 'ask-for-time',
+    q: 'How do I ask for more time to decide on an offer?',
+    short: 'Ask for time',
+    intro: 'Ask for a day and an hour, not “some time”. Say what you will do with it.',
+    parts: [
+      {
+        label: 'Email',
+        subject: 'Offer received: my answer by Monday',
+        text: `Hi Farah,
+
+The offer letter has reached me. Thank you, I am very happy to have it.
+
+I would like to read the bonus and notice clauses properly and talk it over at home. May I give you my answer by 5 pm on Monday?
+
+If you have a deadline before that, tell me and I will work to it.
+
+Regards,
+Nikhil Rao`,
+      },
+      {
+        label: 'If they offer it on a call',
+        text: `Thank you, this is good news. I do not want to answer on the spot and then change my mind. Can I call you on Monday before five?`,
+      },
+    ],
+    note: 'If you are waiting for another company, tell that company your Monday deadline too. It may speed them up.',
+  },
+  {
+    id: 'joining-bonus',
+    q: 'How do I ask for a joining bonus?',
+    short: 'Joining bonus',
+    intro:
+      'Tie it to something you lose by moving, such as a yearly bonus or unvested shares. That gives the recruiter a figure to take for approval.',
+    parts: [
+      {
+        label: 'Email',
+        subject: 'Joining bonus request',
+        text: `Hi Farah,
+
+I have read the letter and I am happy with the role and the fixed pay. Moving now has one cost. My company pays its yearly bonus in April, and if I join you in February I lose ₹1,60,000.
+
+Could you add a joining bonus of ₹1,60,000 to cover it?
+
+If yes, please put three things in the letter: when it is paid, how long I have to stay, and whether the amount I would owe back gets smaller each month.
+
+I can send last year’s bonus letter if that helps.
+
+Regards,
+Nikhil Rao`,
+      },
+    ],
+    note: 'It is paid once. Do not let it replace a higher fixed salary that you would be paid every year.',
+  },
+  {
+    id: 'notice-buyout',
+    q: 'How do I ask the new company to pay my notice buyout?',
+    short: 'Notice buyout',
+    intro: (
+      <>
+        Work out the days and the cost first; the{' '}
+        <Link href="/notice-period-calculator" className={link}>
+          notice period calculator
+        </Link>{' '}
+        does both. Then give them two choices: pay and get you early, or wait and pay nothing.
+      </>
+    ),
+    parts: [
+      {
+        label: 'Email',
+        subject: 'Joining on 1 February: notice buyout',
+        text: `Hi Deepa,
+
+You asked if I could start on 1 February. My 90 days’ notice ends on 14 March. My employer will release me on 31 January if the remaining 42 days are paid for, and HR has put the cost at ₹1,26,000.
+
+Would you cover that? Please tell me how you usually do it, as a direct payment or as a joining bonus, and how the tax works, so that the full amount is covered.
+
+If it is not possible, I can start on 15 March at no cost to you.
+
+Regards,
+Sana Kulkarni`,
+      },
+    ],
+    note: 'Get your current employer’s agreement to the early date in writing before you promise it to anyone.',
+  },
+  {
+    id: 'confirm-in-writing',
+    q: 'What do I send after they say yes?',
+    short: 'After they say yes',
+    intro: 'Write down what was agreed the same day, while everyone remembers it the same way.',
+    parts: [
+      {
+        label: 'Email',
+        subject: 'What we agreed today',
+        text: `Hi Kavita,
+
+Thank you for the call. This is what I noted:
+
+- Fixed pay: ₹15.6 LPA
+- Joining bonus: ₹80,000, with the first salary
+- Pay review: September
+- Start date: 3 March
+
+Could you send a revised letter with these four points? I will sign it the day it arrives, and I will resign once it is signed by both of us.
+
+Regards,
+Imran Shaikh`,
+      },
+    ],
+    note: 'If the letter comes back with a point missing, reply to this email and ask for it before you sign.',
+  },
+]
+
+// Line by line, what is wrong with the weak draft (WEAK in data/negotiation/engine.ts).
+const FIXES: { says: string; why: string; instead: string }[] = [
+  {
+    says: '“Sorry to ask, but is there any flexibility on the salary?”',
+    why: 'It apologises, and it can be answered with a plain no.',
+    instead: '“Before I sign, I would like to ask about the fixed pay.”',
+  },
+  {
+    says: '“something around 18-20 LPA”',
+    why: 'They hear 18. The top of a range rarely gets discussed.',
+    instead: '“Could you take it to ₹19.3 LPA fixed?”',
+  },
+  {
+    says: '“my rent and EMI have gone up a lot this year”',
+    why: 'True, but it is not a reason the job is worth more.',
+    instead: '“I cut weekly reporting from two days to two hours, and this role needs that.”',
+  },
+  {
+    says: '“I hope this is ok.”',
+    why: 'There is nothing for the recruiter to do next.',
+    instead: '“Could you let me know by Thursday?”',
+  },
+]
 
 const LAWS: {
   state: string
@@ -142,64 +433,44 @@ const LAWS: {
 
 const FAQ = [
   {
-    q: 'How do I negotiate salary after a job offer?',
-    a: 'Thank them, then ask for one precise number with one reason: market pay for the role, a bigger scope than the level offered, or a real competing offer. Put it in writing or say it on a call and then stop talking. If base cannot move, ask for the gap as a joining or sign-on bonus, a notice buyout or a written pay review. Accept only once the revised offer is in writing.',
-  },
-  {
     q: 'Will the company withdraw my offer if I negotiate?',
-    a: 'Asking politely, once, with a reason, is normal. Harvard’s Program on Negotiation says not negotiating is typically a mistake, and that experienced hiring managers may reconsider an offer if they sense bad-faith bargaining. So avoid ultimatums, invented offers and repeated rounds. In Pew’s 2023 survey, of US workers who asked for more pay, 66% got more and 35% kept the first offer; the survey did not ask about withdrawn offers.',
+    a: 'One polite request with a reason is a normal part of hiring. Harvard’s Program on Negotiation says not negotiating is typically a mistake, and also that experienced hiring managers may reconsider an offer if they sense bad-faith bargaining. So no invented offers, no threats and no third or fourth round. We found no reliable figure for how often offers are withdrawn.',
   },
   {
     q: 'How much should I ask for?',
-    a: 'Start from what people in the role are paid, not from your current pay. Our salary pages show employee-reported pay by company for several roles. Pick the top number you can justify, then say it as a precise figure: the builder turns a round ₹19 LPA into ₹19.3 LPA, because a Columbia Business School study found precise numbers read as better researched.',
-  },
-  {
-    q: 'What should I answer to “what is your expected CTC”?',
-    a: 'One number based on the role, then ask for their range: “For this role I am looking at about ₹X fixed, based on the scope and what people in similar roles report. Could you share the budgeted range?” Say fixed or total so there is no confusion, and do not lead with a percentage over your current CTC.',
-  },
-  {
-    q: 'HR is asking for my last 3 payslips. Should I share them?',
-    a: 'Many Indian employers ask for payslips or a relieving letter during background checks, so never inflate your current CTC. You can say you will share documents at the offer stage, and move the talk back to the role: your expectation is about this job, not a percentage over your old pay.',
+    a: 'Start from what people in the role are paid, not from your current pay. Choose the highest number you could explain to a stranger, and the lowest number you would accept. Say only the first one. If it is a round figure, make it exact, such as ₹19.3 LPA in place of ₹19 LPA.',
   },
   {
     q: 'How much hike should I ask for when switching jobs in India?',
-    a: `There is no fair standard percentage, because your current pay may be low or high for the market. For context, Aon’s survey of 1,200+ companies found an average 9% salary increase in India in 2026, and projects 9.1% for 2027. A switch is priced on the new role, so compare the offer with what people in that role report, not with your appraisal.`,
+    a: 'There is no fair standard percentage, because your current pay may already be low or high for the work. Aon found an average increase of 9% in 2026 for people in their existing jobs. That is a yardstick for an appraisal, not for a new role. Compare the offer with what the new role pays.',
   },
   {
-    q: 'HR says this is the maximum budget. What now?',
-    a: 'Accept the band, then ask for the gap in another form: a one-time joining bonus, cover for your notice buyout, or a pay review at 6 months with the amount written into the offer letter. You can also ask whether the role is levelled correctly, since the level usually sets the band.',
+    q: 'Can I negotiate more than once?',
+    a: 'Ask once for the main number. After that, you can raise a different point, such as the joining date or a bonus, but do not send the same number again in new words. If the second answer is also no, decide whether you would take the job as it stands.',
   },
   {
-    q: 'Can I ask the company to pay my notice period buyout?',
-    a: 'You can ask, usually as a joining bonus. Before you accept, get the terms in writing: how long you must stay, whether repayment is pro-rated, and whether your notice period counts towards that time. The builder’s “Bonus + buyout” script asks all three questions.',
+    q: 'Can I negotiate after I have accepted the offer?',
+    a: 'It is hard, and it can cost you goodwill, because you have already agreed to the number. Do it only if something has changed, such as a bigger role or a different city, and say what changed. If you said yes on the phone and have no letter yet, raise it today, once.',
   },
   {
     q: 'When should I resign from my current job?',
-    a: 'After you have the signed, final offer letter, not after a call or an email saying yes. Candidates in India have had offers revoked after they resigned. If your employer asks for a long notice period, confirm the joining date in writing too.',
+    a: 'After you have the final offer letter, signed. Not after a call, and not after an email saying yes. People in India have described offers being withdrawn after they had resigned; one such post is linked in the sources below.',
   },
   {
     q: 'My current company made a counter-offer. Should I stay?',
-    a: 'Ask why it took a resignation to pay you that, and whether the reasons you were leaving (role, manager, growth) change too. Compare both offers on the same basis: fixed pay, variable, bonus clawbacks and joining date. If you have accepted the new offer in writing, tell the new company early if you change your mind; do not use their offer just to get a raise.',
+    a: 'Write down why you started looking. If the reason was pay alone, compare the two offers on the same basis: fixed, variable, bonus conditions. If it was the work, your manager or growth, ask what will change and by when, because more money does not fix those. Whatever you choose, tell the other company quickly.',
   },
   {
     q: 'Can freshers negotiate a campus or first job offer?',
-    a: 'Campus offers are usually fixed for the whole batch, so the base rarely moves. You can still ask about the joining date, location, a relocation allowance and the terms of any service bond or joining-bonus clawback. Off-campus offers for freshers can sometimes move a little with a competing offer or a strong internship; ask once, politely.',
+    a: 'In campus hiring, one package is often set for the whole batch, so the base may not move. You can still ask about the location, the joining date, relocation money and the terms of any service bond. Off campus, ask once if you have another offer or a strong internship behind you.',
   },
   {
-    q: 'What should I type in the "expected CTC" field on a job application?',
-    a: 'One number, the same one you would say on a call, written as total or fixed so it is clear, for example "19.3 LPA fixed". If the form allows text, add "negotiable based on role scope". Avoid 0 or "as per company norms": recruiters filter on this field.',
+    q: 'What should I type in the “expected CTC” box on a job application?',
+    a: 'The same number you would say on a call, with the word fixed or total if the box takes text: “19.3 LPA fixed”. Do not type 0. If you are not ready to commit, check what the role pays before you apply, not after.',
   },
   {
-    q: 'Can US employers ask about my current salary?',
-    a: 'It depends on the state. Several states, including California, New York State and Colorado, ban employers from seeking your salary history, and several states require pay ranges in job postings; see the table on this page with links to each state’s page. Where the question is allowed, you can still steer to the role: “I am targeting about $X base. What range is budgeted?”',
-  },
-  {
-    q: 'Should I negotiate over email or on a call?',
-    a: 'Either works. Email gives you time to choose words and leaves a record; a call is faster and warmer. Many people send a short email asking for a call, then confirm what was agreed in writing. The builder gives both versions of each script.',
-  },
-  {
-    q: 'Is my offer saved or sent anywhere?',
-    a: 'Your inputs are saved only in this browser, so they are there when you come back. Nothing is uploaded and no AI reads your text; every script is a template and every check is a rule shown on this page.',
+    q: 'Is it better to negotiate by email or on a call?',
+    a: 'Email gives you time to choose words and leaves a record. A call lets you ask why and hear how firm the no is. A good mix is a short email with the number, a call to discuss it, and an email to confirm what was agreed.',
   },
 ]
 
@@ -283,12 +554,13 @@ function P({ children }: { children: ReactNode }) {
 
 const SECTIONS = [
   { id: 'builder', label: 'Builder' },
-  { id: 'does-it-work', label: 'Does asking work' },
+  { id: 'scripts', label: 'Emails + scripts' },
   { id: 'steps', label: 'The steps' },
+  { id: 'example', label: 'Fix a weak draft' },
+  { id: 'does-it-work', label: 'Does asking work' },
   { id: 'benchmarks', label: 'Raise benchmarks' },
   { id: 'read-ctc', label: 'Read the CTC' },
   { id: 'us-law', label: 'US laws' },
-  { id: 'example', label: 'Weak vs strong' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -356,14 +628,14 @@ export default function SalaryNegotiationPage() {
           </nav>
 
           <header className="mt-3 max-w-3xl">
-            <p className={`${kicker} text-signal`}>India + US · Updated 19 Nov 2026</p>
+            <p className={`${kicker} text-signal`}>India + US · Updated 1 Jan 2027</p>
             <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
-              Salary negotiation scripts, built from your offer
+              Salary negotiation emails and scripts
             </h1>
             <p className="mt-3 text-body-lg text-fg-2">
-              Type the offer, your ask and your walk-away. Get the number to say and the email.
+              Put in your offer and get the number to say. Or copy one of the full samples below.
             </p>
-            <Promises items={['Free', '7 scripts', 'No AI']} />
+            <Promises items={['Free', `${SCRIPTS.length} situations`, 'India and US']} />
           </header>
         </div>
 
@@ -398,86 +670,177 @@ export default function SalaryNegotiationPage() {
         </nav>
 
         <div className={`${container} space-y-16 py-12 md:space-y-20 md:py-16`}>
-          {/* ---------- In short ---------- */}
-          <section aria-label="In short" className="grid items-start gap-6 lg:grid-cols-12">
-            <div className="min-w-0 space-y-6 lg:col-span-7">
-              <div className="lc-rules-wrap">
-                <div className={`${kicker} text-signal-ink`}>In short</div>
-                <p className="mt-3 max-w-prose text-body text-fg-2">
-                  Type the offer, your ask and your walk-away. You get one precise number to say,
-                  the counter email and the call script, and what to say when they reply &ldquo;this
-                  is the max budget&rdquo;, &ldquo;send your payslips&rdquo; or &ldquo;we will
-                  revise in 6 months&rdquo;. Works in CTC and LPA for India and in base salary for
-                  the US.
-                </p>
-                <ul className="lc-rules mt-3">
-                  <li>
-                    <strong className="font-semibold">Asking usually pays:</strong> of US workers
-                    who asked for more pay the last time they were hired, 66% got more (Pew, 2023).
-                  </li>
-                  <li>
-                    <strong className="font-semibold">
-                      Thank, give one reason, say one number,
-                    </strong>{' '}
-                    then stop. No range, no apology, no rent or EMI.
-                  </li>
-                  <li>
-                    <strong className="font-semibold">If base is stuck,</strong> ask for the gap as
-                    a joining or sign-on bonus, a notice buyout or a written review date.
-                  </li>
-                  <li>
-                    <strong className="font-semibold">Price the role, not your old pay:</strong> the
-                    average salary increase in India was 9% in 2026 (Aon); a new job is priced on
-                    the new role.
-                  </li>
-                </ul>
-              </div>
+          {/* ---------- The direct answer + jump list ---------- */}
+          <section aria-labelledby="how-t" className="grid items-start gap-6 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-7">
+              <h2 id="how-t" className="text-h2 font-bold tracking-[-0.02em] text-fg">
+                How do you negotiate salary after an offer?
+              </h2>
+              <p className="mt-4 max-w-prose text-body text-fg-2 md:text-prose">
+                Say you want the job. Give one reason the role is worth more. Name one exact number,
+                then stop talking. Harvard&apos;s Program on Negotiation advises against asking{' '}
+                <a href={SRC.pon.url} target="_blank" rel="noopener" className={link}>
+                  whether the offer is negotiable
+                </a>
+                : just begin. If the base cannot move, ask for the difference as a joining bonus, a
+                notice buyout or a dated pay review. Sign only when it is all in the letter.
+              </p>
             </div>
-            <aside
-              aria-label="Three rules behind the scripts"
-              className="min-w-0 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 lg:col-span-5"
+            <nav
+              aria-label="Find the script you need"
+              className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-8 lg:col-span-5"
             >
-              <div className={`${kicker} text-signal`}>Three rules behind every script</div>
-              <ol className="mt-4 space-y-3">
-                {(
-                  [
-                    [
-                      'Do not ask if it is negotiable',
-                      '“just begin the negotiation.” Harvard PON',
-                      SRC.pon.url,
-                    ],
-                    [
-                      'Say one precise number',
-                      '₹19.3 LPA reads as researched; ₹19 LPA as rounded. Columbia study',
-                      SRC.columbia.url,
-                    ],
-                    [
-                      'Get every yes in writing',
-                      'Resign only after the signed letter arrives.',
-                      SRC.revoked.url,
-                    ],
-                  ] as const
-                ).map(([t, q, u], i) => (
-                  <li key={t} className="flex items-start gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-tint text-small font-semibold text-signal-ink">
-                      {i + 1}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-small font-semibold text-fg">{t}</span>
-                      <a
-                        href={u}
-                        target="_blank"
-                        rel="noopener"
-                        className="block text-caption text-fg-2 hover:text-fg"
-                      >
-                        {q}
-                      </a>
-                    </span>
+              <p className={`${kicker} text-signal`}>What do you need to say?</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {SCRIPTS.map((x) => (
+                  <li key={x.id}>
+                    <a
+                      href={`#${x.id}`}
+                      className="inline-flex min-h-11 items-center rounded-full bg-bg px-4 text-small font-semibold text-fg ring-1 ring-border hover:bg-sun-soft"
+                    >
+                      {x.short}
+                    </a>
                   </li>
                 ))}
-              </ol>
-            </aside>
+              </ul>
+            </nav>
           </section>
+
+          <Section
+            id="scripts"
+            meta="Full text · made-up people and amounts"
+            title="Salary negotiation email samples and scripts"
+            intro="Copy the one you need, then change the names, the numbers and the reason. The reason matters most, so do not leave ours in."
+          >
+            {SCRIPTS.map((x) => (
+              <article
+                key={x.id}
+                id={x.id}
+                className="scroll-mt-32 border-t border-border pt-6 first:border-t-0 first:pt-0"
+              >
+                <h3 className="text-h3 font-bold tracking-[-0.01em] text-fg">{x.q}</h3>
+                <p className="mt-2 max-w-prose text-body text-fg-2">{x.intro}</p>
+                <div
+                  className={`mt-4 grid items-start gap-4 ${x.parts.length > 1 ? 'lg:grid-cols-2' : 'max-w-3xl'}`}
+                >
+                  {x.parts.map((m) => (
+                    <div
+                      key={m.label}
+                      className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-6"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <h4 className="text-small font-semibold text-fg-2">{m.label}</h4>
+                        <CopyButton text={m.text} />
+                      </div>
+                      {m.subject && (
+                        <p className="mt-2 border-b border-border pb-3 text-small text-fg-2">
+                          Subject: <strong className="font-semibold text-fg">{m.subject}</strong>
+                        </p>
+                      )}
+                      <div className="mt-3 whitespace-pre-wrap break-words text-body text-fg">
+                        {m.text}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 max-w-3xl rounded-2xl bg-sun-soft px-4 py-3 text-small text-fg">
+                  {x.note}
+                </p>
+              </article>
+            ))}
+          </Section>
+
+          <Section
+            id="steps"
+            meta="The steps · from offer to signed letter"
+            title="Six steps, one round, everything in writing"
+            intro="One clear round is enough. This is the order to do it in."
+          >
+            <Flow
+              label="How a salary negotiation runs"
+              steps={[
+                {
+                  title: 'Get it in writing',
+                  body: 'Ask for the full offer letter and CTC breakup or package details.',
+                },
+                {
+                  title: 'Ask for time',
+                  body: 'A specific date, 2–3 working days out, with a reason.',
+                },
+                {
+                  title: 'Counter once',
+                  body: 'Thanks, one reason, one precise number. Then stop talking.',
+                },
+                {
+                  title: 'Handle the reply',
+                  body: '“Max budget”? Ask for the gap as a bonus, buyout or review.',
+                },
+                {
+                  title: 'Get the revision',
+                  body: 'The new number and every promise in a revised letter.',
+                },
+                {
+                  title: 'Sign, then resign',
+                  body: 'Give notice only after the signed letter arrives.',
+                },
+              ]}
+            />
+            <Insight title="Why one precise number">
+              In the study behind a{' '}
+              <a href={SRC.columbia.url} target="_blank" rel="noopener" className={link}>
+                Columbia Business School release
+              </a>
+              , people in negotiation experiments (not salary talks specifically) who received a
+              precise offer ($5,015 rather than $5,000) saw the person making it as better informed
+              and conceded more. The builder does this for you: it moves a round ask up by about
+              1.5%, to the nearest ₹5,000 or $250.
+            </Insight>
+          </Section>
+
+          <Section
+            id="example"
+            meta={`Weak draft · passes ${R_WEAK.passed} of 8 builder checks`}
+            title="How to fix a weak salary email, line by line"
+            intro="Most of this draft is polite. It still fails, because the recruiter has no exact number to take for approval and no reason to go with it."
+          >
+            <blockquote className="max-w-3xl rounded-3xl bg-surface p-5 text-body text-fg ring-1 ring-border sm:p-6">
+              {WEAK}
+            </blockquote>
+            <div
+              className="overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
+              role="region"
+              aria-label="Line by line fixes"
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+              tabIndex={0}
+            >
+              <table className="w-full min-w-[640px] text-left text-small">
+                <thead className="bg-muted text-fg-2">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-medium">
+                      The draft says
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-medium">
+                      What goes wrong
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-medium">
+                      Write this
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {FIXES.map((f) => (
+                    <tr key={f.says}>
+                      <th scope="row" className="px-4 py-3 align-top font-medium text-fg">
+                        {f.says}
+                      </th>
+                      <td className="px-4 py-3 align-top text-fg-2">{f.why}</td>
+                      <td className="px-4 py-3 align-top text-fg">{f.instead}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Section>
 
           <Section
             id="does-it-work"
@@ -535,66 +898,16 @@ export default function SalaryNegotiationPage() {
             <P>
               The shares add to 101% because Pew rounds each one. These are US workers describing
               their own hiring, so treat them as direction, not a promise; we found no survey of the
-              same quality for India. The pattern behind the scripts is the same in both markets:
-              the people who got more were the ones who asked, and among those who did not ask,
-              about as many felt uncomfortable asking (38%) as were happy with the offer (39%). A
-              written script takes some of the discomfort out.
+              same quality for India. Among those who did not ask, about as many felt uncomfortable
+              asking (38%) as were happy with the offer (39%).
             </P>
-          </Section>
-
-          <Section
-            id="steps"
-            meta="The steps · from offer to signed letter"
-            title="Six steps, one round, everything in writing"
-            intro="Negotiation goes best as one clear round, not a long haggle. The builder has a script for each step."
-          >
-            <Flow
-              label="How a salary negotiation runs"
-              steps={[
-                {
-                  title: 'Get it in writing',
-                  body: 'Ask for the full offer letter and CTC breakup or package details.',
-                },
-                {
-                  title: 'Ask for time',
-                  body: 'A specific date, 2–3 working days out, with a reason.',
-                },
-                {
-                  title: 'Counter once',
-                  body: 'Thanks, one reason, one precise number. Then stop talking.',
-                },
-                {
-                  title: 'Handle the reply',
-                  body: '“Max budget”? Ask for the gap as a bonus, buyout or review.',
-                },
-                {
-                  title: 'Get the revision',
-                  body: 'The new number and every promise in a revised letter.',
-                },
-                {
-                  title: 'Sign, then resign',
-                  body: 'Give notice only after the signed letter arrives.',
-                },
-              ]}
-            />
-            <Insight title="Why one precise number">
-              In the study behind the{' '}
-              <a href={SRC.columbia.url} target="_blank" rel="noopener" className={link}>
-                Columbia Business School release
-              </a>
-              , people in negotiation experiments (not salary talks specifically) who received a
-              precise offer ($5,015 rather than $5,000) saw the person making it as better informed
-              and conceded more. The builder applies this as a simple rule: a round ask moves about
-              1.5% up and is rounded to the nearest ₹5,000 or $250. A range does the opposite: it
-              tells them the bottom is fine.
-            </Insight>
           </Section>
 
           <Section
             id="benchmarks"
             meta="Raise benchmarks · Aon India Oct 2026, WTW US Jul 2026"
             title="Average pay rises were about 9% in India and 3.5% in the US in 2026"
-            intro="These are average salary increases from employer surveys. They are a floor for context, not a target for a job switch: a new job is priced on what the role pays."
+            intro="Employer surveys of pay rises for people who stay in their jobs. Useful for an appraisal talk. For a switch, look at what the new role pays."
           >
             <Figure
               label="Projected average salary increase in India for 2027, selected industries"
@@ -680,11 +993,7 @@ export default function SalaryNegotiationPage() {
               <Link href="/founders-office/salary" className={link}>
                 founder&apos;s office
               </Link>
-              . Before you counter in India, run the offer through the{' '}
-              <Link href="/salary-calculator" className={link}>
-                CTC to in-hand calculator
-              </Link>{' '}
-              so you know what the number means each month.
+              .
             </P>
           </Section>
 
@@ -789,38 +1098,19 @@ export default function SalaryNegotiationPage() {
             <P>
               &ldquo;Not checked here&rdquo; means we did not open that state&apos;s salary-history
               rule for this page, not that there is none. None of these rules apply in India, where
-              employers commonly ask for your current CTC and payslips; the builder&apos;s India
-              replies cover that.
+              employers commonly ask for your current CTC and payslips. See{' '}
+              <a href="#current-ctc" className={link}>
+                how to answer the current CTC question
+              </a>
+              .
             </P>
           </Section>
 
           <Section
-            id="example"
-            meta="Worked example · the same 8 checks as the builder"
-            title={`A typical first draft passes ${R_WEAK.passed} of 8 checks; the builder's passes ${R_STRONG.passed === 8 ? 'all 8' : R_STRONG.passed}`}
-            intro={`The weak one is shorter (${words(WEAK)} words) but gives a range, apologises and leans on rent and EMIs. The strong one is the builder's data analyst sample (${words(COUNTER)} words).`}
+            id="faq"
+            meta={`FAQ · ${FAQ.length} questions people ask`}
+            title="Salary negotiation questions"
           >
-            <div className="grid gap-6 lg:grid-cols-2">
-              {[
-                { name: 'Weak', text: WEAK },
-                { name: 'Strong', text: COUNTER },
-              ].map((m) => (
-                <div key={m.name} className="min-w-0 space-y-4">
-                  <div className="rounded-3xl bg-surface p-5 ring-1 ring-border md:p-5">
-                    <div className={`${kicker} text-signal`}>
-                      {m.name} · {words(m.text)} words · fictional
-                    </div>
-                    <pre className="mt-2 whitespace-pre-wrap break-words font-sans text-small text-fg">
-                      {m.text}
-                    </pre>
-                  </div>
-                  <Checks text={m.text} />
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          <Section id="faq" meta={`FAQ · ${FAQ.length} questions people ask`} title="Quick answers">
             <div className="space-y-3">
               {FAQ.map((f, i) => (
                 <details
@@ -858,7 +1148,7 @@ export default function SalaryNegotiationPage() {
               ))}
             </div>
             <p className="max-w-prose text-caption text-fg-3">
-              Sources (opened 19 Nov 2026):{' '}
+              Sources (opened 19 Nov 2026; samples written 1 Jan 2027):{' '}
               {Object.values(SRC).map((s, i) => (
                 <span key={s.url}>
                   {i > 0 && '; '}
@@ -867,8 +1157,8 @@ export default function SalaryNegotiationPage() {
                   </a>
                 </span>
               ))}
-              . Samples, names and the company Northwind Payments are fictional. This page is
-              general information, not legal or financial advice.
+              . People, companies and amounts in the samples are made up. This page is general
+              information, not legal or financial advice.
             </p>
           </Section>
         </div>

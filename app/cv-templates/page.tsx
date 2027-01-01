@@ -2,28 +2,26 @@ import { Metadata } from 'next'
 import { CV_FAQ } from '@/components/CVTemplatesPage'
 import CvTemplatesIndex from '@/components/roleKits/CvTemplatesIndex'
 import DomainLayout from '@/components/domain/DomainLayout'
-import { ROLE_HUB_LIST } from '@/data/roleHubs'
-import { ROLE_KITS } from '@/data/roleKits'
+import { CV_WORD_FILES } from '@/components/roleKits/cvWordFiles'
 
 const URL = 'https://www.autointerviewai.com/cv-templates'
-const TITLE = 'Free Resume (CV) Templates in Word: By Role + Harvard (2026)'
+const TITLE = 'Resume Format in Word: Free Templates by Role (2027)'
 // The count comes from the data, so the description never disagrees with the page.
-const KIT_COUNT = ROLE_HUB_LIST.filter((h) => ROLE_KITS[h.slug]).length
-const DESC = `Free one-page Word resume (CV) templates for ${KIT_COUNT} roles in the Indian table format, plus Harvard's bullet template. One column, plain text, ATS-readable. No sign-up.`
+const DESC = `Free resume format in Word (.docx): one-page CV templates for ${CV_WORD_FILES.length} roles, freshers included. See the section order, font and margins. No sign-up.`
 const IMG = 'https://www.autointerviewai.com/static/images/og-interview-ready.png'
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   keywords:
-    'free resume template, cv template word, ATS friendly resume template, one-page resume template, Indian CV format, harvard resume template, resume template docx, fresher resume template',
+    'resume format, resume format in word, cv format, cv template word, resume templates free download, resume format for freshers, ATS friendly resume template',
   alternates: { canonical: URL },
   openGraph: {
     title: TITLE,
     description: DESC,
     url: URL,
     siteName: 'Auto Interview AI',
-    images: [{ url: IMG, width: 1200, height: 630, alt: 'Free resume (CV) templates in Word' }],
+    images: [{ url: IMG, width: 1200, height: 630, alt: 'Free resume format in Word' }],
     locale: 'en_US',
     type: 'website',
   },
@@ -37,29 +35,28 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  const kitRoles = ROLE_HUB_LIST.filter((h) => ROLE_KITS[h.slug])
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Free resume (CV) templates in Word',
     url: URL,
-    numberOfItems: kitRoles.length + 1,
+    numberOfItems: CV_WORD_FILES.length + 1,
     itemListElement: [
-      ...kitRoles.map((h, i) => ({
+      ...CV_WORD_FILES.map((f, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         item: {
           '@type': 'DigitalDocument',
-          name: `${h.roleName} resume (CV) template (Word)`,
+          name: `${f.name} resume (CV) template (Word)`,
           fileFormat: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
           isAccessibleForFree: true,
-          url: `https://www.autointerviewai.com/downloads/resume-templates/${h.slug}-resume-template.docx`,
+          url: `https://www.autointerviewai.com${f.docx}`,
           author: { '@type': 'Organization', name: 'Auto Interview AI' },
         },
       })),
       {
         '@type': 'ListItem',
-        position: kitRoles.length + 1,
+        position: CV_WORD_FILES.length + 1,
         item: {
           '@type': 'DigitalDocument',
           name: 'Harvard College bullet point resume template (Word)',

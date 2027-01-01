@@ -16,10 +16,10 @@ import {
 } from '@/data/noticePeriod/engine'
 
 const PAGE_URL = 'https://www.autointerviewai.com/notice-period-calculator'
-const UPDATED = '2026-11-27'
+const UPDATED = '2027-01-01'
 const TITLE = 'Notice Period Calculator: Last Working Day, Buyout + Leave'
 const DESC =
-  'Find your last working day from your resignation date, then see leave set-off, notice buyout cost for your joining date and when final wages are due under India’s Labour Codes. Free.'
+  'Enter your resignation date and notice to get your last working day, buyout cost and final pay date. What a notice period is and India’s 2026 rules.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -367,6 +367,7 @@ function P({ children }: { children: ReactNode }) {
 
 const SECTIONS = [
   { id: 'calculator', label: 'Calculator' },
+  { id: 'meaning', label: 'What it is' },
   { id: 'counting', label: 'How it’s counted' },
   { id: 'law', label: 'India rules 2026' },
   { id: 'buyout', label: 'Buyout + early release' },
@@ -438,7 +439,7 @@ export default function NoticePeriodCalculatorPage() {
           </nav>
 
           <header className="mt-3 max-w-3xl">
-            <p className={`${kicker} text-signal`}>India Labour Codes 2026 · Updated 27 Nov 2026</p>
+            <p className={`${kicker} text-signal`}>India Labour Codes 2026 · Updated 1 Jan 2027</p>
             <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
               Notice period calculator
             </h1>
@@ -480,6 +481,18 @@ export default function NoticePeriodCalculatorPage() {
         </nav>
 
         <div className={`${container} space-y-16 py-12 md:space-y-20 md:py-16`}>
+          <Section id="meaning" meta="Notice period meaning" title="What is a notice period?">
+            <P>
+              <strong className="font-semibold text-fg">
+                A notice period is the time between the day you resign and your last working day.
+              </strong>{' '}
+              You stay an employee until it ends. It also works the other way: an employer who ends
+              your job may have to give you notice, or pay instead. In India the length usually
+              comes from your appointment letter. For example, resign on {fmtDate(BASE.resign)} with
+              30 days’ notice and your last working day is {fmtDate(THIRTY.lwd)}.
+            </P>
+          </Section>
+
           {/* ---------- In short ---------- */}
           <section aria-label="In short" className="grid items-start gap-6 lg:grid-cols-12">
             <div className="min-w-0 space-y-6 lg:col-span-7">

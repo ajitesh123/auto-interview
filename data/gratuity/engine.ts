@@ -33,7 +33,7 @@ import {
   serviceLength,
 } from '@/data/noticePeriod/engine'
 
-export { fmtDate, isValidISO } from '@/data/noticePeriod/engine'
+export { fmtDate, isValidISO, serviceLength } from '@/data/noticePeriod/engine'
 
 export const CODE_START = '2025-11-21'
 export const CEILING = 2_000_000 // ₹20 lakh, s.53(3) as notified (MoLE FAQ: "currently ₹ 20 lakhs")
@@ -119,6 +119,51 @@ export const SAMPLE: Inputs = {
   priorExempt: 0,
 }
 
+/** What the page opens with: two inputs, nothing else counted (basic + DA is the whole wage). */
+export const QUICK: Inputs = {
+  ...SAMPLE,
+  joined: '2020-01-01',
+  lwd: '2026-12-31',
+  basic: 50000,
+  special: 0,
+  excluded: 0,
+  employerPf: 0,
+}
+
+const MAX_MONEY = 1_000_000_000
+const safe = (n: number) => (Number.isFinite(n) && n > 0 ? Math.min(n, MAX_MONEY) : 0)
+
+/** Empty, negative or broken numbers count as zero, so no result can be NaN. */
+function clean(i: Inputs): Inputs {
+  return {
+    ...i,
+    basic: safe(i.basic),
+    da: safe(i.da),
+    special: safe(i.special),
+    excluded: safe(i.excluded),
+    employerPf: safe(i.employerPf),
+    absent: safe(i.absent),
+    priorExempt: safe(i.priorExempt),
+  }
+}
+
+export const MAX_YEARS = 59
+
+/**
+ * The same inputs with service set to exactly `years` and `months`. The joining date is worked back
+ * from the last working day, so compute() needs no second path. A last working day late in the
+ * month moves back to one that every month has, otherwise short months would add stray days.
+ */
+export function withService(i: Inputs, years: number, months: number): Inputs {
+  const y = Math.min(MAX_YEARS, Math.floor(safe(years)))
+  const m = Math.min(11, Math.floor(safe(months)))
+  let lwd = isValidISO(i.lwd) ? i.lwd : QUICK.lwd
+  const endDay = Number(addDays(lwd, 1).slice(8))
+  if (endDay > 28) lwd = addDays(lwd, 28 - endDay)
+  const total = y * 12 + m
+  return { ...i, lwd, joined: total > 0 ? addMonths(addDays(lwd, 1), -total) : lwd }
+}
+
 export function validate(i: Inputs): string | undefined {
   if (!isValidISO(i.joined)) return 'Pick the date you joined.'
   if (!isValidISO(i.lwd)) return 'Pick your last working day.'
@@ -152,7 +197,8 @@ export function wages(i: Inputs, specialAsWages = i.specialAsWages) {
   return { remuneration, core, excludedTotal, half, addBack, codeWage: core + addBack }
 }
 
-export function compute(i: Inputs): Result {
+export function compute(raw: Inputs): Result {
+  const i = clean(raw)
   const regime: Result['regime'] = diffDays(CODE_START, i.lwd) >= 0 ? 'code' : 'pga'
   const service = serviceLength(i.joined, i.lwd)
   const roundsUp = service.months > 6 || (service.months === 6 && service.days > 0)
@@ -198,7 +244,7 @@ export function compute(i: Inputs): Result {
   const exemptRoom = Math.max(0, TAX_CAP - Math.max(0, i.priorExempt))
   const taxFormula = i.covered
     ? r0(((oldWage * DAYS) / DIVISOR) * years)
-    : r0((oldWage / 2) * service.years) // s.19 Sl.6: half a month's average salary × completed years
+    : uncoveredTaxFree(oldWage, service.years)
   const paid = (status === 'eligible' || status === 'disputed') && i.kind !== 'death' ? amount : 0
   const exempt = Math.min(paid, taxFormula, exemptRoom)
   const taxable = paid - exempt
@@ -262,6 +308,11 @@ export function fmtService(s: { years: number; months: number; days: number }): 
 /** Gratuity for a monthly wage and counted years (used by the page's worked tables). */
 export function gratuityFor(wage: number, years: number): number {
   return Math.min(r0(((wage * DAYS) / DIVISOR) * years), CEILING)
+}
+
+/** s.19 Table Sl.6 (employer not covered): half a month's average salary × completed years. */
+export function uncoveredTaxFree(wage: number, completedYears: number): number {
+  return Math.min(r0((wage / 2) * completedYears), TAX_CAP)
 }
 
 export const SOURCES = {

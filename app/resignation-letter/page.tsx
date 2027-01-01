@@ -12,7 +12,7 @@ const PAGE_URL = 'https://www.autointerviewai.com/resignation-letter'
 const UPDATED = '2027-01-01'
 const TITLE = 'Resignation Letter Maker: 7 Letters and Emails (Free, Word)'
 const DESC =
-  'Free resignation letter format and maker: simple, email, immediate, personal reasons, early release, relieving letter request and goodbye. Copy or download in Word.'
+  'Free resignation letter maker and format: simple, email, immediate, personal reasons, early release and goodbye. Copy it or download it in Word.'
 
 export const metadata: Metadata = {
   title: TITLE,

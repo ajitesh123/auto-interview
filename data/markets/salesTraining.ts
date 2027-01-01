@@ -32,7 +32,7 @@ export const SALES_MARKETS: SalesMarket[] = [
     slug: 'saudi-arabia',
     name: 'Saudi Arabia',
     inName: 'in Saudi Arabia',
-    title: 'AI sales training in Saudi Arabia (2026): the 60% Saudization rule and Arabic roleplay',
+    title: 'AI Sales Training in Saudi Arabia (2026): Saudization Rule',
     h1: 'AI sales training in Saudi Arabia: ramping a 60% Saudi sales team',
     answer:
       'Since 2026, private companies in Saudi Arabia with three or more sales staff must have Saudi nationals in 60% of their sales roles. That means many teams are hiring and ramping new Saudi reps at the same time. AI roleplay lets each new rep practise the pitch, the price objection and the close out loud in Arabic or English, as many times as they need, before they meet a customer.',
@@ -136,7 +136,7 @@ export const SALES_MARKETS: SalesMarket[] = [
     slug: 'malaysia',
     name: 'Malaysia',
     inName: 'in Malaysia',
-    title: 'AI sales training in Malaysia (2026): HRD Corp levy, e-learning claims and roleplay',
+    title: 'AI Sales Training in Malaysia (2026): HRD Corp Levy Claims',
     h1: 'AI sales training in Malaysia: make the HRD Corp levy work harder',
     answer:
       'Most Malaysian employers with ten or more local staff already pay 1% of wages into the HRD Corp levy, and get it back only by claiming approved training. E-learning is claimable by the hour under the HRD Corp Claimable Courses scheme. AI roleplay adds the piece a classroom day cannot: every rep practising the conversation out loud, in English, Chinese or Tamil, every week. Whether a roleplay tool itself is claimable is a question for your training provider and HRD Corp; we have not confirmed it.',
@@ -243,8 +243,7 @@ export const SALES_MARKETS: SalesMarket[] = [
     slug: 'philippines',
     name: 'the Philippines',
     inName: 'in the Philippines',
-    title:
-      'AI sales training in the Philippines (2026): the EBET Act tax deduction and English roleplay',
+    title: 'AI Sales Training in the Philippines (2026): EBET Act Guide',
     h1: 'AI sales training in the Philippines: practice at scale, in English',
     answer:
       'The Philippines trains salespeople and call agents at huge scale, mostly in English. Since November 2024 the Enterprise-Based Education and Training (EBET) Framework Act gives employers an additional tax deduction for training run as a registered programme with TESDA. AI roleplay fits the way teams here already learn: short, spoken, repeated practice against a scorecard. English roleplays are covered by Tough Tongue AI’s realtime list; Tagalog is understood but has no realtime voice yet.',
@@ -344,8 +343,7 @@ export const SALES_MARKETS: SalesMarket[] = [
     slug: 'indonesia',
     name: 'Indonesia',
     inName: 'in Indonesia',
-    title:
-      'AI sales training in Indonesia (2026): what the 200% super deduction covers, and Bahasa roleplay',
+    title: 'AI Sales Training in Indonesia (2026): 200% Super Deduction',
     h1: 'AI sales training in Indonesia: roleplay in Bahasa Indonesia',
     answer:
       'Indonesia has 285.7 million people and a fast-growing sales workforce, and Bahasa Indonesia is in Tough Tongue AI’s realtime list, so reps can practise real conversations in their own language. One thing to know before you budget: Indonesia’s well-known 200% “super deduction” is for apprenticeship and vocational programmes run with vocational schools, not for ordinary in-house sales training. Plan sales training as a normal cost and judge it on results.',
@@ -445,8 +443,7 @@ export const SALES_MARKETS: SalesMarket[] = [
     slug: 'mexico',
     name: 'Mexico',
     inName: 'in Mexico',
-    title:
-      'AI sales training in Mexico (2026): the legal duty to train, DC-3 certificates and Spanish roleplay',
+    title: 'AI Sales Training in Mexico (2026): DC-3 and the Duty to Train',
     h1: 'AI sales training in Mexico: training is a legal duty, so make it count',
     answer:
       'In Mexico, training workers is an obligation written into the Federal Labour Law (Articles 153-A to 153-X), it must happen within working hours, and completed courses are certified with a DC-3 record. Most companies meet the duty with courses. AI roleplay is how you turn that paperwork into skill: reps practise the actual sales conversation in Spanish, during the working day, in fifteen-minute sessions.',
@@ -543,8 +540,7 @@ export const SALES_MARKETS: SalesMarket[] = [
     slug: 'brazil',
     name: 'Brazil',
     inName: 'in Brazil',
-    title:
-      'AI sales training in Brazil (2026): Senac, the 1% payroll contribution and Portuguese roleplay',
+    title: 'AI Sales Training in Brazil (2026): Senac and Payroll Rules',
     h1: 'AI sales training in Brazil: add daily practice to what Senac teaches',
     answer:
       'Brazilian commerce companies already fund sales education: 1% of payroll goes to Senac, the national commercial training service, by a law from 1946. Senac teaches the knowledge. What most teams still lack is repetition: saying the pitch and handling the objection out loud, many times, with feedback. AI roleplay in Portuguese does that part, and Brazil is the one market we checked where Google already shows roleplay tools for “AI sales training”.',

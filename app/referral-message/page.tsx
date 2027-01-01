@@ -4,14 +4,14 @@ import DomainLayout from '@/components/domain/DomainLayout'
 import type { ReactNode } from 'react'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
 import ReferralBuilder, { Checks } from '@/components/referralMessage/ReferralBuilder'
-import { BarList, Figure, Flow, Insight, RangeList, StatRow } from '@/components/viz'
+import { CopyButton } from '@/components/roleKits/KitClient'
+import { BarList, Figure, Flow, RangeList, StatRow } from '@/components/viz'
 import {
+  chars,
   checkMessage,
-  connectionNote,
   DM_TARGET,
   FOLLOW_UP_WORKING_DAYS,
   linkedinMessage,
-  RELS,
   NOTE_FREE,
   NOTE_PREMIUM,
   SAMPLES,
@@ -20,10 +20,10 @@ import {
 } from '@/data/referralMessage/engine'
 
 const PAGE_URL = 'https://www.autointerviewai.com/referral-message'
-const UPDATED = '2026-11-18'
-const TITLE = 'Referral Message for a Job: Free Builder for LinkedIn + Email'
+const UPDATED = '2027-01-01'
+const TITLE = 'Referral Message for a Job: LinkedIn and Email Samples'
 const DESC =
-  'Build a referral request in a minute: a LinkedIn note that fits 200 characters, the message, an email, a form summary and a follow-up, with 8 checks. Free, no AI.'
+  'Copy a referral message for a job: LinkedIn note, email to a stranger, message to a friend or alumnus, follow-up and thank-you. Free builder included.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -114,54 +114,264 @@ const STRONG = linkedinMessage(SAMPLES[0].inputs)
 const R_WEAK = checkMessage(WEAK_DM, 'dm')
 const R_STRONG = checkMessage(STRONG, 'dm')
 
+type Msg = { label: string; subject?: string; text: string; note?: boolean }
+
+// Full messages, written for this page. The people, the job IDs and the links are made up, and
+// Contoso is a fictional company. No message here repeats a sample from the builder.
+const MESSAGES: {
+  id: string
+  h: string
+  short: string
+  intro: string
+  msgs: Msg[]
+  why: string
+}[] = [
+  {
+    id: 'linkedin',
+    h: 'How to ask for a referral on LinkedIn',
+    short: 'LinkedIn note + message',
+    intro: `Two steps. Send a short note with the connection request, and keep the referral question for the message after they accept. Each note here fits ${NOTE_FREE} characters.`,
+    msgs: [
+      {
+        label: 'Connection note, someone who does the job',
+        note: true,
+        text: `Hi Sneha, I saw that you moved from testing into product at Contoso. I am applying for the Associate PM role there and have one question about the team. May I message you? Vikram`,
+      },
+      {
+        label: 'Connection note, they posted that the team is hiring',
+        note: true,
+        text: `Hi Laura, you posted that your team needs a support engineer. That is my job today, at a smaller company. May I message you my resume and the job ID? Owen`,
+      },
+      {
+        label: 'Message after they accept',
+        text: `Hi Sneha, thank you for accepting.
+
+I am applying for Associate Product Manager at Contoso (job ID KS-2207). I have been a QA lead for 3 years, and last year I wrote the specs for two features we shipped while our PM was on leave.
+
+Would you be comfortable referring me? You do not know me, so please look at my resume first. If you would rather not, no problem. One tip on what the team looks for would help just as much.
+
+Job: https://careers.contoso.example/jobs/KS-2207
+Resume: https://drive.google.com/file/d/vikram-resume
+
+Vikram`,
+      },
+    ],
+    why: 'The note earns a yes to a small question. The message then admits they are strangers and lets Sneha judge the resume before deciding.',
+  },
+  {
+    id: 'email',
+    h: 'Referral email sample: to an employee you do not know',
+    short: 'Email to a stranger',
+    intro:
+      'An email has room for facts, so give three that are quick to check. Say how you found them, and make no reply an acceptable reply.',
+    msgs: [
+      {
+        label: 'Email',
+        subject: 'Referral for Support Engineer, job ID R-3318',
+        text: `Hi Laura,
+
+I found your name on the Contoso engineering blog, under the article on clearing old support tickets. I would like to ask you for a referral for the Support Engineer role (job ID R-3318).
+
+Three facts, so that you can decide quickly:
+- I handle about 45 tickets a week at a 60-person software company.
+- I wrote the help pages that cut our password tickets by 30%.
+- I live in Leeds and can start four weeks after an offer.
+
+Job: https://careers.contoso.example/jobs/R-3318
+Resume: https://www.dropbox.com/s/owen-clarke-resume.pdf
+
+If the form asks how you know me, please say that I wrote to you. I would not want you to claim more than that.
+
+I am sure you get many of these. If it is a no, no problem, and no need to reply.
+
+Kind regards,
+Owen Clarke`,
+      },
+    ],
+    why: 'It protects the reader. They are told exactly what to say about knowing you, so a referral does not put their name at risk.',
+  },
+  {
+    id: 'friend',
+    h: 'Referral message to a friend or former colleague',
+    short: 'To a friend',
+    intro:
+      'Write the way you normally write to them. They already like you; what they lack is the job ID and five minutes, so do the work for them.',
+    msgs: [
+      {
+        label: 'WhatsApp or text',
+        text: `Hey Ritu, how is the new flat? I have a work favour to ask, and it is fine to say no.
+
+Contoso has a Finance Analyst opening, job ID FA-118. You sat next to me through 3 years of month ends, so you know how I work. Would you refer me?
+
+Here is what the form should need:
+Aman Verma, aman@mail.example
+Now: accounts executive, 30 days’ notice
+Job: https://careers.contoso.example/jobs/FA-118
+Resume: https://drive.google.com/file/d/aman-verma-resume
+
+Either way, let us meet this month.`,
+      },
+    ],
+    why: 'It reminds Ritu of something they saw themselves, which is what they can honestly write in the form.',
+  },
+  {
+    id: 'alumni',
+    h: 'Referral message to an alumnus of your college',
+    short: 'To an alumnus',
+    intro:
+      'The same college gets your message opened. It does not make them know your work, so ask for advice first and let the referral follow.',
+    msgs: [
+      {
+        label: 'LinkedIn message or email',
+        text: `Hi Tariq, I am Meenal, civil engineering, 2022 batch.
+
+You went from site engineering to planning at Contoso, and I am trying to make the same move. A Planning Engineer role is open (job ID PE-540).
+
+Could I ask you two things, here or on a call? What did you have to learn first, and what does the team test in the first round?
+
+I have 3 years on two metro sites. Resume: https://drive.google.com/file/d/meenal-resume
+
+If you then think I fit, I would be grateful for a referral. If not, no problem, and please tell me what is missing.
+
+Meenal`,
+      },
+    ],
+    why: 'The two questions are ones only this person can answer. That is more flattering, and more useful, than “we went to the same college”.',
+  },
+  {
+    id: 'fresher',
+    h: 'Referral message for a fresher',
+    short: 'For a fresher',
+    intro:
+      'With no job to point to, link to something they can open and try. Ask whether their company takes referrals for entry-level roles before you assume it.',
+    msgs: [
+      {
+        label: 'LinkedIn message',
+        text: `Hi Anita, I am a final-year computer science student, graduating in May 2027. I am applying for the Graduate Trainee role at Contoso (job ID GT-27).
+
+I have no job experience yet, so here is something you can open instead: a bus timing app that 400 students on my campus use.
+
+App and code: https://github.com/joel-example/campus-bus
+Job: https://careers.contoso.example/jobs/GT-27
+Resume: https://drive.google.com/file/d/joel-resume
+
+Would you be open to referring me? If Contoso only takes referrals for experienced people, no worries, I will apply on the site.
+
+Thank you,
+Joel`,
+      },
+    ],
+    why: 'One working project with real users answers “what can you do?” faster than a list of courses.',
+  },
+  {
+    id: 'form-details',
+    h: 'What to send when they say “sure, send me your details”',
+    short: 'They said yes',
+    intro:
+      'Reply the same day with everything in one message. Write the last lines about yourself in the third person, so they can paste them.',
+    msgs: [
+      {
+        label: 'Reply',
+        text: `Thank you, Laura. Everything is below so you can copy it.
+
+Name: Owen Clarke
+Email: owen@mail.example
+Role: Support Engineer, job ID R-3318
+Current job: support analyst at a 60-person software company
+How we know each other: Owen wrote to me after reading our blog
+Why Owen: handles about 45 tickets a week and wrote the help pages that cut password tickets by 30%
+Resume: https://www.dropbox.com/s/owen-clarke-resume.pdf
+
+Is there anything else the form asks for?`,
+      },
+    ],
+    why: 'Nobody has to open the resume to fill in a box, so the referral can be sent straight away.',
+  },
+  {
+    id: 'follow-up',
+    h: 'Referral follow-up message when they have not replied',
+    short: 'Follow-up',
+    intro: `Send one, about ${FOLLOW_UP_WORKING_DAYS} working days later. Add something new, such as a closing date, instead of “just checking”.`,
+    msgs: [
+      {
+        label: 'Follow-up',
+        text: `Hi Sneha, I wrote last week about the Associate Product Manager role (KS-2207). The posting closes on Friday, so I will apply on the site on Thursday evening.
+
+If you would like to refer me before then, my resume is here: https://drive.google.com/file/d/vikram-resume
+
+If not, no problem at all, and thank you for reading.
+
+Vikram`,
+      },
+    ],
+    why: 'It tells Sneha what happens if they do nothing, so silence is easy and a yes has a date.',
+  },
+  {
+    id: 'thank-you',
+    h: 'Thank-you message after a referral',
+    short: 'Thank-you',
+    intro:
+      'Write twice: once when the referral goes through, and once when you know the result. The second message is the one people forget.',
+    msgs: [
+      {
+        label: 'When the referral goes through',
+        text: `Hi Laura, the email from Contoso arrived this morning, so your referral worked. Thank you. I have finished the application, and I will tell you when I hear about the first round.
+
+Owen`,
+      },
+      {
+        label: 'If you got the job',
+        text: `Ritu, I got it! I start on 5 April. Thank you for putting your name next to mine. Lunch on my first day?
+
+Aman`,
+      },
+      {
+        label: 'If you did not',
+        text: `Hi Laura, a short update. I got to the last round and they chose someone else. They said I need more Linux, which is fair, and I have started on it. Thank you again for the referral. If I can ever help you in return, please ask.
+
+Owen`,
+      },
+    ],
+    why: 'Telling them about a rejection is uncomfortable, and it is also what makes them willing to refer you again.',
+  },
+]
+
 const FAQ = [
   {
-    q: 'How do I ask for a referral on LinkedIn?',
-    a: `Find the exact role first and copy its job ID and link. Send a connection request with a short note (under ${NOTE_FREE} characters) that says who you are and that you are applying. After they accept, send one message with the role, job ID, link, one line on why you fit with a number, a view-only resume link and an easy way to say no. Add a 2–3 line summary they can paste into the referral form.`,
-  },
-  {
-    q: 'How long can a LinkedIn connection note be?',
-    a: `LinkedIn Help, as quoted by Happenstance in August 2026, says free accounts can send up to five personalised invitations with a ${NOTE_FREE}-character limit, Happenstance gives ${NOTE_PREMIUM} characters for Premium. LinkedIn's own help pages block automated reading, so we could not open them ourselves; LinkedIn shows a live counter when you add a note, so trust that.`,
-  },
-  {
     q: 'Is it rude to ask a stranger for a referral?',
-    a: 'Not if you make it easy and give them a way out. A Microsoft engineer writing on workat.tech asks for the job ID and URL; an engineering manager on Blind asks for a resume link in the first message. Some people would rather talk first, so the builder lets you ask for a referral or for a 10-minute chat.',
+    a: 'Not if the message is specific and easy to refuse. Some people are glad to refer a stranger with a good resume and some never do. If you are unsure which you have found, ask for a 10-minute chat or one piece of advice first.',
   },
   {
-    q: 'Should I apply first or get the referral first?',
-    a: 'Advice differs. At companies like AT&T and Johnson & Johnson the employee submits you and you then get an email link to apply, so asking first fits how the process runs. An engineering manager on Blind says the opposite: apply on the website without waiting for a reply. Microsoft says a referral "does not replace the application process", so you apply either way. If you already applied, tick that box and the message tells your referrer politely.',
-  },
-  {
-    q: 'When should I follow up if they do not reply?',
-    a: `Once, after about a week. The guides we read range from 4–5 days (Weekday) to 5–7 business days (Taplio) to 10 business days (HireFlow). The builder uses ${FOLLOW_UP_WORKING_DAYS} working days and gives you one polite nudge. If there is still no reply, thank them and ask someone else; never send "??".`,
-  },
-  {
-    q: 'Should I send my resume in the first message?',
-    a: 'Yes, as a link. An engineering manager on Blind puts it plainly: give a link to your resume in your intro message, from a public place like Google Drive or Dropbox. Set the link to view-only and name the file with your name.',
-  },
-  {
-    q: 'What is the "Ask for a referral" button on LinkedIn?',
-    a: 'Taplio describes it: on desktop LinkedIn Jobs, filter by "In your network" and some listings show an "Ask for a referral" button that pre-fills a message to a connection at that company. It only appears when you already know someone there. Rewrite its pre-filled text with the role, your fit and your resume link; the builder\'s LinkedIn message does that.',
+    q: 'Should I apply first or ask for the referral first?',
+    a: 'It depends on the company. At AT&T and Johnson & Johnson the employee submits you first, and you then get an email link to apply, so ask first. An engineering manager on Blind says to apply anyway and not wait for a reply. Microsoft says a referral “does not replace the application process”, so there you apply either way. If you have already applied, say so in the message.',
   },
   {
     q: 'How do I find someone to ask?',
-    a: 'Start with people who know you: friends, ex-colleagues, then alumni of your college. On LinkedIn, search People, filter by the current company, then by your school. Pick someone who does the job you want or works in that team, not a recruiter. Ask one or two people per role, not ten.',
+    a: 'Start with people who have seen your work, then people from your college. On LinkedIn, search People, filter by current company, then by school. Choose someone who does the job you want or sits in that team, because they can judge your resume.',
   },
   {
-    q: 'What happens after someone refers me?',
-    a: "It depends on the company, but employer pages describe the same steps. The employee enters the job ID in an internal form (AT&T asks for the requisition ID). You get an email inviting you to apply (Johnson & Johnson, AT&T). You complete the application. A recruiter then reviews it. Johnson & Johnson says you cannot check your referral status (Microsoft shows referrals in the candidate's Action Center), so ask your referrer to tell you when it is done.",
+    q: 'What is the “Ask for a referral” button on LinkedIn?',
+    a: 'Taplio describes it: in LinkedIn Jobs on a computer, filter by “In your network”, and some listings show the button next to a connection who works there. It opens a message that is already filled in. Replace that text with your own role, proof and resume link before you send it.',
+  },
+  {
+    q: 'Can I ask two people at the same company?',
+    a: 'Ask one, wait about a week, then ask the next. If both say yes, tell each of them about the other, so that they do not both submit you without knowing.',
+  },
+  {
+    q: 'Can I ask a recruiter for a referral?',
+    a: 'Ask a recruiter to look at your application instead. Filling the role is already their job, so send the job ID, your resume and two lines on why you fit. Keep the word referral for people who work in the team or know you.',
+  },
+  {
+    q: 'What do I say if they say no?',
+    a: 'One line: “No problem, thank you for telling me. I will apply on the site.” Do not ask for the reason and do not send your resume again. Some people only refer those they have worked with.',
   },
   {
     q: 'Does a referral guarantee an interview?',
-    a: "No. In Ashby's data (38M+ applications, 2021–2024), 40% of referred candidates reached an interview, against 3% of inbound applicants, and 16% of interviewed referrals reached an offer. A referral gets your application read; the interview is still yours to win.",
+    a: 'No. In the Ashby figures on this page, 40% of referred applicants reached an interview, so more than half did not. Treat it as a better chance of being read, and prepare as you would for any other application.',
   },
   {
     q: 'Should I pay for a referral?',
-    a: 'No. Real employee referral programmes do not charge candidates. Infosys, for example, says it "does not charge/accept any amount or security deposit from job seekers". Treat anyone who asks for money for a referral as a scam.',
-  },
-  {
-    q: 'Is my information saved or sent anywhere?',
-    a: 'Your details and tracker are saved only in this browser, so they are there when you come back. Nothing is uploaded and no AI reads your text; every message is built from templates and every check is a simple rule shown on this page.',
+    a: 'No. Infosys, for example, says it “does not charge/accept any amount or security deposit from job seekers”. If someone offers to refer you for money, treat it as a scam.',
   },
 ]
 
@@ -210,11 +420,11 @@ function P({ children }: { children: ReactNode }) {
 
 const SECTIONS = [
   { id: 'builder', label: 'Builder' },
-  { id: 'why', label: 'Why referrals' },
-  { id: 'how', label: 'How it works' },
-  { id: 'timing', label: 'Length + timing' },
+  { id: 'messages', label: 'Messages to copy' },
   { id: 'example', label: 'Weak vs strong' },
-  { id: 'templates', label: 'Samples' },
+  { id: 'timing', label: 'Length + timing' },
+  { id: 'how', label: 'After you ask' },
+  { id: 'why', label: 'Do referrals work' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -305,20 +515,22 @@ export default function ReferralMessagePage() {
             <span className="text-fg-2">Referral message builder</span>
           </nav>
           <header className="mt-6 max-w-3xl">
-            <p className={`${kicker} text-signal`}>Free tool · Updated 18 Nov 2026</p>
+            <p className={`${kicker} text-signal`}>Free tool · Updated 1 Jan 2027</p>
             <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
-              Referral message builder
+              Referral message for a job: samples and builder
             </h1>
             <p className="mt-3 max-w-2xl text-body-lg text-fg-2">
-              Fill in the role and why you fit. Get every message, from the first note to the
-              follow-up.
+              Put in the job and why you fit, and get the messages written. Or copy a full sample
+              below.
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {['4 messages + form summary', '8 checks', 'No AI, no upload'].map((c) => (
-                <li key={c} className={chip}>
-                  {c}
-                </li>
-              ))}
+              {[`${MESSAGES.length} situations`, 'LinkedIn, email, WhatsApp', 'Free builder'].map(
+                (c) => (
+                  <li key={c} className={chip}>
+                    {c}
+                  </li>
+                )
+              )}
             </ul>
           </header>
         </div>
@@ -328,79 +540,54 @@ export default function ReferralMessagePage() {
             lead
             id="builder"
             meta="The builder · about 3 minutes per person"
-            title="Fill in once, get every message you need"
-            intro="A sample is loaded so you can see the result. Change the details to yours; the messages and checks update as you type."
+            title="Write your own referral message"
+            intro="A made-up sample is loaded. Type over it and the messages change as you go."
           >
             <ReferralBuilder />
             <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <h2 className="text-h3 font-bold tracking-[-0.01em] text-fg">
+                How do you ask for a job referral?
+              </h2>
               <p className="mt-3 max-w-prose text-body text-fg-2">
-                Fill in the role, the job ID and one line on why you fit. You get a LinkedIn
-                connection note that fits {NOTE_FREE} characters, the message to send once they
-                accept, an email, a summary they can paste into the referral form and a follow-up,
-                each checked against what referrers say they need.
+                Pick one open role, then write to one person who works there. Say how you found
+                them, name the role and its job ID, give one result that shows you can do it, and
+                link your resume. Ask plainly if they would refer you, and make it easy to say no.
+                Keep it under {DM_TARGET} words on LinkedIn.
               </p>
-              <ul className="lc-rules mt-3">
-                <li>
-                  <strong className="font-semibold">Find the role yourself.</strong> Send the job
-                  ID, the link and a view-only resume link in one message; never ask &ldquo;any
-                  openings?&rdquo;.
-                </li>
-                <li>
-                  <strong className="font-semibold">Keep it short:</strong> a note under {NOTE_FREE}{' '}
-                  characters, a message under {DM_TARGET} words, one line of fit with a number.
-                </li>
-                <li>
-                  <strong className="font-semibold">Follow up once</strong> after about{' '}
-                  {FOLLOW_UP_WORKING_DAYS} working days, then ask someone else.
-                </li>
-                <li>
-                  <strong className="font-semibold">It is worth asking:</strong> referred applicants
-                  reached interview 40% of the time in Ashby&apos;s data, against 3% for inbound.
-                </li>
-              </ul>
             </div>
           </Section>
 
-          {/* ---------- After the tool: how it works + jump list ---------- */}
+          {/* ---------- After the tool: find your message + what to have ready ---------- */}
           <div className="grid gap-5 pb-4 lg:grid-cols-12">
             <aside
-              aria-label="What a referrer needs from you"
+              aria-label="Have these ready before you write"
               className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-8 lg:col-span-7"
             >
-              <div className={`${kicker} text-fg-3`}>What referrers and guides ask for</div>
-              <ol className="mt-4 space-y-3">
-                {[
-                  [
-                    'The exact job ID and link',
-                    '“Send your message with the proper job id and URL of the opening.”',
-                    SRC.workat,
-                  ],
-                  [
-                    'Your resume, as a link',
-                    '“provide a link to your resume IN YOUR INTRO MESSAGE.”',
-                    SRC.blind,
-                  ],
-                  ['A short message', '“3 to 5 sentences under 100 words.”', SRC.taplio],
-                ].map(([t, q, s], i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-tint text-small font-semibold text-signal-ink">
-                      {i + 1}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-small font-semibold text-fg">{t as string}</span>
-                      <a
-                        href={(s as { url: string }).url}
-                        target="_blank"
-                        rel="noopener"
-                        className="block text-caption text-fg-2 hover:text-fg"
-                      >
-                        {q as string}
-                      </a>
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <div className={`${kicker} text-fg-3`}>Have these ready before you write</div>
+              <ul className="mt-4 space-y-3 text-body text-fg-2">
+                <li>
+                  <strong className="font-semibold text-fg">The job ID and the link.</strong> A
+                  Microsoft engineer on{' '}
+                  <a href={SRC.workat.url} target="_blank" rel="noopener" className={link}>
+                    workat.tech
+                  </a>{' '}
+                  asks for both, because the posting has to be found in the company&apos;s system.
+                </li>
+                <li>
+                  <strong className="font-semibold text-fg">
+                    Your resume as a view-only link.
+                  </strong>{' '}
+                  An engineering manager on{' '}
+                  <a href={SRC.blind.url} target="_blank" rel="noopener" className={link}>
+                    Blind
+                  </a>{' '}
+                  wants it in the first message, not after a reply.
+                </li>
+                <li>
+                  <strong className="font-semibold text-fg">One result with a number.</strong> It
+                  gives them something true to write about you.
+                </li>
+              </ul>
             </aside>
             <nav
               aria-label="On this page"
@@ -421,6 +608,222 @@ export default function ReferralMessagePage() {
               </ul>
             </nav>
           </div>
+
+          <Section
+            id="messages"
+            meta="Full text · made-up people and a made-up company"
+            title="Referral message samples to copy"
+            intro="Find the person you are writing to. Change the facts, and change how it sounds too, because a message that reads like a template gets treated like one."
+          >
+            <nav aria-label="Jump to a message">
+              <ul className="flex flex-wrap gap-2">
+                {MESSAGES.map((x) => (
+                  <li key={x.id}>
+                    <a
+                      href={`#${x.id}`}
+                      className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-small font-semibold text-fg ring-1 ring-border transition-colors duration-fast hover:bg-sun-soft"
+                    >
+                      {x.short}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            {MESSAGES.map((x) => (
+              <article key={x.id} id={x.id} className="scroll-mt-28 border-t border-border pt-6">
+                <h3 className="text-h3 font-bold tracking-[-0.01em] text-fg">{x.h}</h3>
+                <p className="mt-2 max-w-prose text-body text-fg-2">{x.intro}</p>
+                <div
+                  className={`mt-4 grid items-start gap-4 ${x.msgs.length > 1 ? 'lg:grid-cols-3' : 'max-w-3xl'}`}
+                >
+                  {x.msgs.map((m) => (
+                    <div
+                      key={m.label}
+                      className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-6"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h4 className="text-small font-semibold text-fg-2">{m.label}</h4>
+                          <p className="text-caption text-fg-3">
+                            {m.note ? `${chars(m.text)} characters` : `${words(m.text)} words`}
+                          </p>
+                        </div>
+                        <CopyButton text={m.text} />
+                      </div>
+                      {m.subject && (
+                        <p className="mt-2 border-b border-border pb-3 text-small text-fg-2">
+                          Subject: <strong className="font-semibold text-fg">{m.subject}</strong>
+                        </p>
+                      )}
+                      <div className="mt-3 whitespace-pre-wrap break-words text-body text-fg">
+                        {m.text}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 max-w-3xl rounded-2xl bg-leaf-soft px-4 py-3 text-small text-fg-2">
+                  <strong className="font-semibold text-fg">Why it works:</strong> {x.why}
+                </p>
+              </article>
+            ))}
+          </Section>
+
+          <Section
+            id="example"
+            meta="Weak vs strong · scored by the builder’s 8 checks"
+            title={`Why this common message fails: ${R_WEAK.passed} of 8 checks against ${R_STRONG.passed}`}
+            intro="The first one leaves all the work to the reader: which job, which resume, and why you. The second, from the builder, answers all three."
+          >
+            <div className="grid gap-6 lg:grid-cols-2">
+              {[
+                { name: 'Weak', text: WEAK_DM },
+                { name: 'Strong', text: STRONG },
+              ].map((m) => (
+                <div key={m.name} className="min-w-0 space-y-4">
+                  <div className="rounded-3xl bg-surface p-4 ring-1 ring-border md:p-5">
+                    <div className={`${kicker} text-fg-3`}>
+                      {m.name} · {words(m.text)} words · fictional
+                    </div>
+                    <pre className="mt-2 whitespace-pre-wrap break-words font-sans text-small text-fg">
+                      {m.text}
+                    </pre>
+                  </div>
+                  {m.name === 'Weak' && <Checks text={m.text} channel="dm" />}
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          <Section
+            id="timing"
+            meta="Length and follow-up · 4 guides read 18 Nov 2026"
+            title="How long to make it, and when to follow up"
+            intro="Guides agree on short messages and a polite follow-up. They do not agree on the wait, so the builder uses five working days."
+          >
+            <Figure
+              label="Advised wait before the first follow-up, in days"
+              title="Advice runs from 4 days to 10 working days"
+              source={[SRC.weekday, SRC.taplio, SRC.hireflow, SRC.workat]}
+              updated="Nov 2026"
+              table={{
+                head: ['Guide', 'What it says'],
+                rows: [
+                  ['Weekday', '“After 4–5 days, once.”'],
+                  ['Taplio', '“5 to 7 business days” (3–4 if the posting closes that week)'],
+                  ['HireFlow', '“Wait ten business days”'],
+                  ['workat.tech', '“at max 2-3 followups spread across 10-15 days”'],
+                ],
+              }}
+            >
+              <RangeList
+                domain={[0, 12]}
+                ticks={6}
+                format={{ suffix: ' d' }}
+                rule={{ value: FOLLOW_UP_WORKING_DAYS, label: 'This builder' }}
+                rows={[
+                  { label: 'Weekday', sub: 'calendar days', min: 4, max: 5, display: '4–5' },
+                  { label: 'Taplio', sub: 'business days', min: 5, max: 7, display: '5–7' },
+                  { label: 'HireFlow', sub: 'business days', min: 10, max: 10, display: '10' },
+                ]}
+              />
+            </Figure>
+            <StatRow
+              stats={[
+                {
+                  label: 'First message, Weekday',
+                  value: '50–80 words',
+                  sub: '“50–80 words is enough”',
+                  href: SRC.weekday.url,
+                },
+                {
+                  label: 'Referral request, Taplio',
+                  value: '< 100 words',
+                  sub: '“3 to 5 sentences”',
+                  href: SRC.taplio.url,
+                },
+                {
+                  label: 'LinkedIn message, HireFlow',
+                  value: '< 120 words',
+                  sub: '“four to six sentences”',
+                  href: SRC.hireflow.url,
+                },
+              ]}
+            />
+            <P>
+              The connection note has a hard limit. LinkedIn Help, as{' '}
+              <a href={SRC.happenstance.url} target="_blank" rel="noopener" className={link}>
+                quoted by Happenstance
+              </a>{' '}
+              in August 2026, gives free accounts up to five personalised invitations at {NOTE_FREE}{' '}
+              characters; Happenstance puts Premium at {NOTE_PREMIUM}. We could not open
+              LinkedIn&apos;s own help page, so trust the counter you see when you add a note.
+            </P>
+          </Section>
+
+          <Section
+            id="how"
+            meta={`How a referral works · ${EMPLOYERS.length} employer pages, opened 18 Nov 2026`}
+            title="What happens after someone refers you"
+            intro="Watch your inbox, including spam, after someone says yes. At some companies the link to apply comes by email."
+          >
+            <Flow
+              label="What happens after you ask"
+              steps={[
+                { title: 'You ask', body: 'Role, job ID, link, resume link, one line of fit.' },
+                {
+                  title: 'They submit you',
+                  body: 'In an internal portal, using the job’s requisition ID (AT&T).',
+                },
+                {
+                  title: 'You get an email',
+                  body: 'It invites you to apply for that job (Johnson & Johnson, AT&T).',
+                },
+                {
+                  title: 'You apply',
+                  body: 'A referral does not replace the application (Microsoft).',
+                },
+                {
+                  title: 'A recruiter reviews',
+                  body: 'J&J says you cannot check referral status; Microsoft shows it. Ask your referrer.',
+                },
+              ]}
+            />
+            <div
+              className="overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
+              role="region"
+              aria-label="What employers say about referrals"
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+              tabIndex={0}
+            >
+              <table className="w-full min-w-[560px] text-left text-small">
+                <thead className="bg-muted text-fg-2">
+                  <tr>
+                    <th scope="col" className="sticky left-0 bg-muted px-4 py-3 font-medium">
+                      Employer
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-medium">
+                      What its careers page says
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {EMPLOYERS.map((e) => (
+                    <tr key={e.org}>
+                      <th
+                        scope="row"
+                        className="sticky left-0 bg-surface px-4 py-3 align-top font-medium text-fg"
+                      >
+                        <a href={e.src.url} target="_blank" rel="noopener" className={link}>
+                          {e.org}
+                        </a>
+                      </th>
+                      <td className="px-4 py-3 align-top text-fg-2">&ldquo;{e.quote}&rdquo;</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Section>
 
           <Section
             id="why"
@@ -497,204 +900,10 @@ export default function ReferralMessagePage() {
           </Section>
 
           <Section
-            id="how"
-            meta={`How a referral works · ${EMPLOYERS.length} employer pages, opened 18 Nov 2026`}
-            title="The referrer submits you; you still apply"
-            intro="Employer careers pages describe the same few steps. Knowing them tells you what to send: the referrer needs the job ID, and you need to watch your inbox for the apply link."
+            id="faq"
+            meta={`FAQ · ${FAQ.length} questions people ask`}
+            title="Referral questions people ask"
           >
-            <Flow
-              label="What happens after you ask"
-              steps={[
-                { title: 'You ask', body: 'Role, job ID, link, resume link, one line of fit.' },
-                {
-                  title: 'They submit you',
-                  body: 'In an internal portal, using the job’s requisition ID (AT&T).',
-                },
-                {
-                  title: 'You get an email',
-                  body: 'It invites you to apply for that job (Johnson & Johnson, AT&T).',
-                },
-                {
-                  title: 'You apply',
-                  body: 'A referral does not replace the application (Microsoft).',
-                },
-                {
-                  title: 'A recruiter reviews',
-                  body: 'J&J says you cannot check referral status; Microsoft shows it. Ask your referrer.',
-                },
-              ]}
-            />
-            <div
-              className="overflow-x-auto rounded-3xl bg-surface ring-1 ring-border"
-              role="region"
-              aria-label="What employers say about referrals"
-              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-              tabIndex={0}
-            >
-              <table className="w-full min-w-[560px] text-left text-small">
-                <thead className="bg-muted text-fg-2">
-                  <tr>
-                    <th scope="col" className="sticky left-0 bg-muted px-4 py-3 font-medium">
-                      Employer
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-medium">
-                      What its careers page says
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {EMPLOYERS.map((e) => (
-                    <tr key={e.org}>
-                      <th
-                        scope="row"
-                        className="sticky left-0 bg-surface px-4 py-3 align-top font-medium text-fg"
-                      >
-                        <a href={e.src.url} target="_blank" rel="noopener" className={link}>
-                          {e.org}
-                        </a>
-                      </th>
-                      <td className="px-4 py-3 align-top text-fg-2">&ldquo;{e.quote}&rdquo;</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <Insight title="Apply first or ask first? Advice differs">
-              Where the referrer starts the process (AT&amp;T, J&amp;J), asking first matches how it
-              runs. An engineering manager on Blind says apply anyway, without waiting for a reply.
-              If you have applied, say so and let your referrer check; the builder adds that line
-              when you tick &ldquo;I have already applied&rdquo;.
-            </Insight>
-          </Section>
-
-          <Section
-            id="timing"
-            meta="Length and follow-up · 4 guides read 18 Nov 2026"
-            title={`Under ${DM_TARGET} words, then one nudge after about a week`}
-            intro="Guides agree on short messages and one follow-up, but not on the exact wait. We use the middle: five working days."
-          >
-            <Figure
-              label="Advised wait before the first follow-up, in days"
-              title="Advice runs from 4 days to 10 working days"
-              source={[SRC.weekday, SRC.taplio, SRC.hireflow, SRC.workat]}
-              updated="Nov 2026"
-              table={{
-                head: ['Guide', 'What it says'],
-                rows: [
-                  ['Weekday', '“After 4–5 days, once.”'],
-                  ['Taplio', '“5 to 7 business days” (3–4 if the posting closes that week)'],
-                  ['HireFlow', '“Wait ten business days”'],
-                  ['workat.tech', '“at max 2-3 followups spread across 10-15 days”'],
-                ],
-              }}
-            >
-              <RangeList
-                domain={[0, 12]}
-                ticks={6}
-                format={{ suffix: ' d' }}
-                rule={{ value: FOLLOW_UP_WORKING_DAYS, label: 'This builder' }}
-                rows={[
-                  { label: 'Weekday', sub: 'calendar days', min: 4, max: 5, display: '4–5' },
-                  { label: 'Taplio', sub: 'business days', min: 5, max: 7, display: '5–7' },
-                  { label: 'HireFlow', sub: 'business days', min: 10, max: 10, display: '10' },
-                ]}
-              />
-            </Figure>
-            <StatRow
-              stats={[
-                {
-                  label: 'First message, Weekday',
-                  value: '50–80 words',
-                  sub: '“50–80 words is enough”',
-                  href: SRC.weekday.url,
-                },
-                {
-                  label: 'Referral request, Taplio',
-                  value: '< 100 words',
-                  sub: '“3 to 5 sentences”',
-                  href: SRC.taplio.url,
-                },
-                {
-                  label: 'LinkedIn message, HireFlow',
-                  value: '< 120 words',
-                  sub: '“four to six sentences”',
-                  href: SRC.hireflow.url,
-                },
-              ]}
-            />
-            <P>
-              The connection note has a hard limit. LinkedIn Help, as{' '}
-              <a href={SRC.happenstance.url} target="_blank" rel="noopener" className={link}>
-                quoted by Happenstance
-              </a>{' '}
-              in August 2026, gives free accounts up to five personalised invitations at {NOTE_FREE}{' '}
-              characters; Happenstance puts Premium at {NOTE_PREMIUM}. With so few notes, send the
-              ask itself in the message after they accept, and keep the note to who you are and why
-              you are writing.
-            </P>
-          </Section>
-
-          <Section
-            id="example"
-            meta="Worked example · the same checks as the builder"
-            title={`A common message passes ${R_WEAK.passed} of 8 checks; the builder's passes ${R_STRONG.passed}`}
-            intro={`The weak one is shorter (${words(WEAK_DM)} words) but gives the referrer nothing to act on. The strong one is the builder's alumni sample (${words(STRONG)} words).`}
-          >
-            <div className="grid gap-6 lg:grid-cols-2">
-              {[
-                { name: 'Weak', text: WEAK_DM },
-                { name: 'Strong', text: STRONG },
-              ].map((m) => (
-                <div key={m.name} className="min-w-0 space-y-4">
-                  <div className="rounded-3xl bg-surface p-4 ring-1 ring-border md:p-5">
-                    <div className={`${kicker} text-fg-3`}>
-                      {m.name} · {words(m.text)} words · fictional
-                    </div>
-                    <pre className="mt-2 whitespace-pre-wrap break-words font-sans text-small text-fg">
-                      {m.text}
-                    </pre>
-                  </div>
-                  <Checks text={m.text} channel="dm" />
-                </div>
-              ))}
-            </div>
-          </Section>
-
-          <Section
-            id="templates"
-            meta={`Templates · ${SAMPLES.length} worked samples, fictional`}
-            title="Referral message samples you can copy"
-            intro="Each sample is the builder's own output for a different situation. Swap in your details, or load the sample in the builder above and edit it there."
-          >
-            <div className="grid gap-6 lg:grid-cols-3">
-              {SAMPLES.map((s) => (
-                <article
-                  key={s.id}
-                  className="min-w-0 rounded-3xl bg-surface p-4 ring-1 ring-border md:p-5"
-                >
-                  <h3 className="text-h4 font-bold text-fg">{s.label}</h3>
-                  <p className="mt-1 text-caption text-fg-3">
-                    {RELS.find((r) => r.id === s.inputs.rel)?.name} ·{' '}
-                    {s.inputs.ask === 'chat' ? 'asks for a chat first' : 'asks for the referral'}
-                  </p>
-                  {!s.inputs.connected && (
-                    <>
-                      <div className={`${kicker} mt-4 text-fg-3`}>Connection note</div>
-                      <pre className="mt-1.5 whitespace-pre-wrap break-words rounded-2xl bg-bg p-3 font-sans text-small text-fg ring-1 ring-border">
-                        {connectionNote(s.inputs)}
-                      </pre>
-                    </>
-                  )}
-                  <div className={`${kicker} mt-4 text-fg-3`}>LinkedIn message</div>
-                  <pre className="mt-1.5 whitespace-pre-wrap break-words rounded-2xl bg-bg p-3 font-sans text-small text-fg ring-1 ring-border">
-                    {linkedinMessage(s.inputs)}
-                  </pre>
-                </article>
-              ))}
-            </div>
-          </Section>
-
-          <Section id="faq" meta={`FAQ · ${FAQ.length} questions people ask`} title="Quick answers">
             <div className="space-y-3">
               {FAQ.map((f, i) => (
                 <details
@@ -753,7 +962,7 @@ export default function ReferralMessagePage() {
                   </a>
                 </span>
               ))}
-              . Samples, names and the company Northwind Payments are fictional. Not affiliated with
+              . People, companies, job IDs and links in the samples are made up. Not affiliated with
               LinkedIn or any employer named here.
             </p>
           </Section>

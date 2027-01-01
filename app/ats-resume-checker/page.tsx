@@ -17,10 +17,10 @@ import { PARSE_LIMIT_MB } from '@/data/atsFileCheck/checks'
 import SAMPLES from '@/data/atsFileCheck/sampleResults.json'
 
 const PAGE_URL = 'https://www.autointerviewai.com/ats-resume-checker'
-const UPDATED = '2026-11-24'
-const TITLE = 'Free ATS Resume Checker & Score: No AI, No Upload'
+const UPDATED = '2027-01-01'
+const TITLE = 'Free ATS Resume Checker: ATS Score Check, No Upload'
 const DESC =
-  'Free ATS resume checker: drop your PDF or Word resume and get a 0–100 score, the plain text a parser reads and the exact fixes. Fixed rules, no AI, and the file never leaves your browser.'
+  'Free ATS resume checker: get an ATS score out of 100, see the text a parser reads and what to fix in your PDF or Word resume. No sign-up, no upload.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -42,6 +42,7 @@ const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
 const link =
   'font-medium text-signal-strong underline decoration-signal/30 underline-offset-2 hover:decoration-signal'
 
+const NAUKRI_URL = 'https://www.naukri.com/naukri360/ats-resume-checker'
 const S = SOURCES
 const N_SOURCES = MATRIX.length
 const CHECK_COUNT = 12
@@ -50,7 +51,102 @@ const TOP_PROBLEM = [...PROBLEMS].sort((a, b) => NAMED_BY[b] - NAMED_BY[a])[0]
 const failed = (s: (typeof SAMPLES)[number]) =>
   s.checks.filter((c) => c.status === 'fail').map((c) => c.label)
 
+/**
+ * The score bands, weights and point values below restate data/atsFileCheck/score.ts (bandOf, EARN, LOSE,
+ * totals). If a weight changes there, change the words here too. The sample scores were measured with
+ * that code on 1 Jan 2027, with no target role and no job post.
+ */
+const BANDS = [
+  {
+    range: '85 to 100',
+    name: 'Strong',
+    body: 'Software can read the file and most lines say what you did, with a number. Polish the small things and send it.',
+    tone: 'bg-leaf-soft',
+  },
+  {
+    range: '68 to 84',
+    name: 'Good, with fixes',
+    body: 'Close. Usually one layout problem, or too few lines with a number.',
+    tone: 'bg-signal-tint',
+  },
+  {
+    range: '50 to 67',
+    name: 'Needs work',
+    body: 'Several lines list duties instead of results, or the file has a layout problem too.',
+    tone: 'bg-sun-soft',
+  },
+  {
+    range: 'Under 50',
+    name: 'Weak',
+    body: 'Start with the lines, not the design. They cost the most points.',
+    tone: 'bg-surface ring-1 ring-border',
+  },
+]
+
+const SAMPLE_SCORES: [string, number][] = [
+  ['the one-column PDF', 97],
+  ['the two-column PDF', 77],
+  ['the Word file with a table and header', 70],
+]
+
+const CHECK_STEPS = [
+  {
+    title: 'Drop the file you would send',
+    body: 'Use the same PDF or .docx you upload to job sites, not a draft.',
+  },
+  {
+    title: 'Pick a role or paste a job post',
+    body: 'This is optional. It adds a job match part, so the score also shows which words you are missing.',
+  },
+  {
+    title: 'Fix the top three, then check again',
+    body: 'The report lists the fixes worth the most points first. Save the file and drop it in again.',
+  },
+]
+
+const RAISE: [string, string, string][] = [
+  [
+    'Put a number in more lines',
+    'Up to 33 points',
+    'Full marks when 60% of your lines say how many, how much or how fast. Years and phone numbers do not count.',
+  ],
+  [
+    'Move to one column',
+    '19 points in our sample',
+    'The same resume scored 77 with a sidebar and 97 without one in our test.',
+  ],
+  [
+    'Start lines with an action word',
+    'Up to 18 points',
+    'Full marks when 75% of your lines open with a verb such as built, led or reduced. “Responsible for” and “worked on” lose points.',
+  ],
+  [
+    'Take contact details out of the Word header',
+    '15 points in our sample',
+    'Put your name, email and phone in the first lines of the page.',
+  ],
+  [
+    'Replace layout tables with plain lines',
+    '9 points in our sample',
+    'Only checked in Word files. A PDF does not say where its tables are.',
+  ],
+  [
+    'Get the length right',
+    'Up to 9 points',
+    'Between 200 and 1,000 words gets full marks. Under 200 is too thin to judge.',
+  ],
+  ['Fix spelling', 'Up to 7 points', 'One common mistake is a warning. Three or more lose all 7.'],
+]
+
 const FAQ = [
+  {
+    q: 'What is a good ATS score?',
+    a: 'On this checker, 85 or more is strong, 68 to 84 is good with fixes, 50 to 67 needs work and under 50 is weak. Those are our own bands. There is no universal ATS score and no pass mark that every employer uses, so a number from one checker does not carry over to another.',
+  },
+  {
+    q: 'Can I check my ATS score free, without signing up?',
+    a: 'Yes. There is no account, no email box and no paid report. You see the score, every check and every fix as soon as the file is read.',
+  },
   {
     q: 'How do I check if my resume is ATS friendly?',
     a: `Look at the text a parser gets, not at the design. Drop your file in the checker above: it shows the plain text in the order your file stores it and read straight across the page, and runs up to ${CHECK_COUNT} file checks. By hand: open the PDF, select all, paste into Notepad. If you cannot select the text, Lever says the document “is likely not parseable”; if the pasted lines come out jumbled, columns or tables are the usual cause.`,
@@ -165,6 +261,11 @@ function P({ children }: { children: ReactNode }) {
 
 const SECTIONS = [
   { id: 'checker', label: 'Checker' },
+  { id: 'ats-score', label: 'What is an ATS score?' },
+  { id: 'good-score', label: 'Good score' },
+  { id: 'check-score', label: 'Check yours' },
+  { id: 'raise-score', label: 'Raise it' },
+  { id: 'job-sites', label: 'Naukri, Workday' },
   { id: 'what-breaks', label: 'What breaks parsing' },
   { id: 'three-layouts', label: 'Same resume, 3 layouts' },
   { id: 'how-to-fix', label: 'How to fix' },
@@ -272,7 +373,7 @@ export default function AtsResumeCheckerPage() {
           </nav>
 
           <header className="mt-3 max-w-3xl">
-            <p className={`${kicker} text-signal`}>Free tool · Updated 24 Nov 2026</p>
+            <p className={`${kicker} text-signal`}>Free tool · Updated 1 Jan 2027</p>
             <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
               Free ATS resume checker and score
             </h1>
@@ -386,6 +487,154 @@ export default function AtsResumeCheckerPage() {
               </p>
             </aside>
           </section>
+
+          <Section id="ats-score" meta="The score · what it measures" title="What is an ATS score?">
+            <P>
+              An ATS score is a number a resume checker gives your resume for how easily hiring
+              software can read it and how well it is written. ATS means applicant tracking system,
+              the software companies use to collect applications. The score belongs to the checker,
+              not to the employer. Each checker writes its own rules, so one resume can get
+              different scores on different sites.
+            </P>
+            <P>
+              Ours has two parts. <strong className="font-semibold text-fg">Parsing</strong> is 40%:
+              can software read the file and find your details?{' '}
+              <strong className="font-semibold text-fg">Impact</strong> is 60%: do your lines say
+              what you did, with numbers? If you pick a target role or paste a job post, a third
+              part, <strong className="font-semibold text-fg">Job match</strong>, is added: 20% for
+              a role, 35% for a real post.
+            </P>
+          </Section>
+
+          <Section
+            id="good-score"
+            meta="Our bands · out of 100"
+            title="What is a good ATS score?"
+            intro="On this checker, aim for 85 or more. There is no universal ATS score and no pass mark shared by all employers, so use the number to see what to fix, not as a promise of a call."
+          >
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {BANDS.map((b) => (
+                <li key={b.name} className={`rounded-3xl p-5 ${b.tone}`}>
+                  <span className="block text-h3 font-bold tabular-nums text-fg">{b.range}</span>
+                  <h3 className="mt-1 text-body font-semibold text-fg">{b.name}</h3>
+                  <p className="mt-2 text-small text-fg-2">{b.body}</p>
+                </li>
+              ))}
+            </ul>
+            <P>
+              Two tests show what moves it. We saved one made-up resume in three layouts:{' '}
+              {SAMPLE_SCORES.map(([n, v], i) => (
+                <span key={n}>
+                  {i > 0 && (i === SAMPLE_SCORES.length - 1 ? ' and ' : ', ')}
+                  {n} scored <strong className="font-semibold text-fg">{v}</strong>
+                </span>
+              ))}
+              . Then we wrote two resumes for one made-up person in the same clean layout. The one
+              with results and numbers scored <strong className="font-semibold text-fg">100</strong>
+              . The one full of “Responsible for” scored{' '}
+              <strong className="font-semibold text-fg">45</strong>.
+            </P>
+          </Section>
+
+          <Section
+            id="check-score"
+            meta="3 steps · free"
+            title="How to check the ATS score of your resume"
+          >
+            <ol className="grid gap-4 md:grid-cols-3">
+              {CHECK_STEPS.map((x, i) => (
+                <li key={x.title} className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sun text-small font-bold text-fg"
+                  >
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-3 text-h4 font-bold text-fg">{x.title}</h3>
+                  <p className="mt-2 text-small text-fg-2">{x.body}</p>
+                </li>
+              ))}
+            </ol>
+            <a
+              href="#checker"
+              className="inline-flex min-h-12 items-center rounded-full bg-fg px-6 text-small font-semibold text-white"
+            >
+              Check my resume
+            </a>
+            <P>
+              Some checkers ask for an email or an account before they show the full report. This
+              one does not, because your file is read inside your browser and never reaches us. The
+              trade-off: it follows fixed rules, reads English only, and cannot tell whether your
+              experience suits the job.
+            </P>
+          </Section>
+
+          <Section
+            id="raise-score"
+            meta="Biggest gains first"
+            title="How to increase your ATS score"
+            intro="These are the changes worth the most points on this checker, with no role picked. “In our sample” means we measured it on one file; yours may move more or less."
+          >
+            <ol className="divide-y divide-border overflow-hidden rounded-3xl bg-surface ring-1 ring-border">
+              {RAISE.map(([what, pts, how]) => (
+                <li key={what} className="grid gap-1 p-5 md:grid-cols-[1fr_11rem_1.4fr] md:gap-5">
+                  <h3 className="text-body font-semibold text-fg">{what}</h3>
+                  <span className="text-small font-semibold text-signal-strong">{pts}</span>
+                  <p className="text-small text-fg-2">{how}</p>
+                </li>
+              ))}
+            </ol>
+            <P>
+              Only add a number or a skill that is true. An interviewer can ask about every line.
+              Starting from a blank page? The{' '}
+              <Link href="/free-resume-builder" className={link}>
+                free resume builder
+              </Link>{' '}
+              checks each line with the same rules while you type.
+            </P>
+          </Section>
+
+          <Section
+            id="job-sites"
+            meta="Job sites and hiring software"
+            title="Do Naukri, LinkedIn or Workday give you an ATS score?"
+          >
+            <ul className="grid gap-4 md:grid-cols-3">
+              <li className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <h3 className="text-h4 font-bold text-fg">Naukri: yes, its own</h3>
+                <p className="mt-2 text-small text-fg-2">
+                  Naukri360 has a free checker that scores out of 100 and treats 80 or more as the
+                  top band. Its page also says no single passing mark exists (
+                  <a href={NAUKRI_URL} target="_blank" rel="noopener" className={link}>
+                    Naukri360, read 1 Jan 2027
+                  </a>
+                  ). Its bands and ours are different rules, so do not compare the two numbers.
+                </p>
+              </li>
+              <li className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <h3 className="text-h4 font-bold text-fg">Workday: not in the page we read</h3>
+                <p className="mt-2 text-small text-fg-2">
+                  Its{' '}
+                  <a href={S.workday.url} target="_blank" rel="noopener" className={link}>
+                    resume parsing page
+                  </a>{' '}
+                  is about reading your file into form fields. Your part is to check those fields
+                  before you submit. What recruiters may see is in our{' '}
+                  <Link href="/blog/best-ats-resume-checker-2025" className={link}>
+                    comparison of ATS checkers
+                  </Link>
+                  .
+                </p>
+              </li>
+              <li className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+                <h3 className="text-h4 font-bold text-fg">LinkedIn: we cannot confirm</h3>
+                <p className="mt-2 text-small text-fg-2">
+                  We have not found a LinkedIn help page that describes an ATS score for your
+                  resume, so we will not claim there is one.
+                </p>
+              </li>
+            </ul>
+          </Section>
 
           <Section
             id="what-breaks"
@@ -662,9 +911,10 @@ export default function AtsResumeCheckerPage() {
             <P>
               Starting again is often faster than fixing a design template. Our{' '}
               <Link href="/cv-templates" className={link}>
-                one-page CV templates
+                free resume formats in Word
               </Link>{' '}
-              are single-column Word files with plain headings. Once the file reads cleanly, match
+              have plain headings and no text boxes or images. They use simple tables for labels and
+              dates, so save yours as a PDF before you upload it. Once the file reads cleanly, match
               its words to the job with the{' '}
               <Link href="/resume-keyword-checker" className={link}>
                 resume keyword checker
@@ -733,7 +983,7 @@ export default function AtsResumeCheckerPage() {
             <div className="grid gap-3 sm:grid-cols-3">
               {[
                 ['/resume-keyword-checker', 'Keywords', 'Resume keyword checker'],
-                ['/cv-templates', 'Templates', 'One-page CV templates'],
+                ['/cv-templates', 'Templates', 'Resume format in Word'],
                 ['/interview-prep-plan', 'After you apply', 'Interview prep plan'],
               ].map(([href, k, t]) => (
                 <Link

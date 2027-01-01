@@ -8,18 +8,18 @@ import PracticeDeck, { type DeckCard } from '@/components/lessonCards/PracticeDe
 import { deckFor } from '@/components/lessonCards/deck'
 
 export const metadata: Metadata = {
-  title: 'Free AI Mock Interview: Practice Online With AI (2026)',
+  title: 'AI Mock Interview: Free AI Interview Practice Online',
   description:
-    'Practise a mock interview out loud with an AI voice interviewer: PM case, consulting case, AI engineer round or speaking clarity. Free, in your browser.',
+    'Free AI mock interview practice: answer out loud, and a voice interviewer asks follow-ups. PM case, consulting case or AI engineer round, in your browser.',
   keywords:
-    'free mock interview, AI interview simulator, behavioral interview practice, coding interview prep, technical mock interview, Tough Tongue AI',
+    'AI mock interview, AI interview practice, free mock interview, mock interview practice, behavioral interview practice, coding interview prep, technical mock interview, Tough Tongue AI',
   alternates: {
     canonical: 'https://www.autointerviewai.com/free-mock-interview',
   },
   openGraph: {
-    title: 'Free AI Mock Interview Simulator — Auto Interview AI',
+    title: 'AI Mock Interview: Free AI Interview Practice Online',
     description:
-      'Practice role-specific interview questions with our free AI mock interview simulator.',
+      'Free AI mock interview practice: answer out loud, and a voice interviewer asks follow-ups. PM case, consulting case or AI engineer round, in your browser.',
     url: 'https://www.autointerviewai.com/free-mock-interview',
     siteName: 'Auto Interview AI',
     images: [
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free AI Mock Interview Simulator — Auto Interview AI',
+    title: 'AI Mock Interview: Free AI Interview Practice Online',
     description:
-      'Practice role-specific interview questions with our free AI mock interview simulator.',
+      'Free AI mock interview practice: answer out loud, and a voice interviewer asks follow-ups. PM case, consulting case or AI engineer round, in your browser.',
     images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
   },
@@ -84,6 +84,10 @@ const FAQS = [
   {
     q: 'Is the AI mock interview free?',
     a: 'Yes, it is free to start and runs in your browser. The interviews run on Tough Tongue AI, the product behind this site. The warm-up cards and the answer checklist on this page need no sign-in at all.',
+  },
+  {
+    q: 'Can I use AI for interview practice?',
+    a: 'Yes. It is good for answering out loud, handling follow-up questions and repeating the same round until it feels normal. It cannot tell you how one company really scores people, so check your facts against the role guide and, if you can, do one round with a person who does the job.',
   },
   {
     q: 'Do I need to install anything or create an account?',
@@ -208,7 +212,7 @@ export default function FreeMockInterviewPage() {
             Free to start · runs in your browser · by Tough Tongue AI (our product)
           </p>
           <h1 className="mt-2 text-[clamp(1.9rem,1.4rem+2vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em] text-fg">
-            Free AI mock interview, out loud
+            Free AI mock interview practice, out loud
           </h1>
           <p className="mt-4 max-w-[60ch] text-body-lg text-fg-2">
             Pick an interview, allow your microphone, and answer the way you would in the real room.
@@ -222,6 +226,45 @@ export default function FreeMockInterviewPage() {
         </div>
 
         <MockLoopSteps className="mt-6 max-w-4xl" />
+
+        <section aria-labelledby="what-title" className="mt-16">
+          <div className="max-w-[68ch]">
+            <h2 id="what-title" className="text-h3 font-bold tracking-[-0.01em] text-fg">
+              What is AI interview practice?
+            </h2>
+            <p className="mt-2 text-body text-fg-2">
+              You talk to an AI voice interviewer instead of a person. It asks a question, listens
+              to your answer, asks a follow-up about what you said, and gives you feedback at the
+              end. The interviews on this page are run by Tough Tongue AI, which is our own product.
+            </p>
+          </div>
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
+            <div className="rounded-3xl bg-leaf-soft p-5">
+              <h3 className="text-body font-semibold text-fg">What it is good for</h3>
+              <p className="mt-1.5 text-small leading-relaxed text-fg-2">
+                Saying answers out loud, getting used to follow-ups, and repeating a round as often
+                as you like without booking anyone.
+              </p>
+            </div>
+            <div className="rounded-3xl bg-surface p-5 ring-1 ring-border">
+              <h3 className="text-body font-semibold text-fg">What it cannot do</h3>
+              <p className="mt-1.5 text-small leading-relaxed text-fg-2">
+                It does not know how your company scores people, and its feedback can be wrong.
+                Treat it as practice, not as a forecast of the result.
+              </p>
+            </div>
+            <div className="rounded-3xl bg-sun-soft p-5">
+              <h3 className="text-body font-semibold text-fg">
+                Have an AI job interview coming up?
+              </h3>
+              <p className="mt-1.5 text-small leading-relaxed text-fg-2">
+                If the employer says an AI will interview you, practise the same way: quiet room,
+                headphones, one clear point per answer. Finish your sentence, then stop, so it knows
+                you are done. Ask the recruiter how long it runs and who reads the result.
+              </p>
+            </div>
+          </div>
+        </section>
 
         <section aria-labelledby="warmup-title" className="mt-16 grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">

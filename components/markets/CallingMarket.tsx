@@ -803,7 +803,7 @@ export function CallingMarketPage({ m }: { m: Market }) {
 
 /* ------------------------------------------------------------------ hub */
 
-export const HUB_TITLE = `AI calling rules in ${MARKETS.length} countries: consent, do-not-call registers, languages (2026)`
+export const HUB_TITLE = `AI Calling Rules in ${MARKETS.length} Countries: Consent and Languages`
 export const HUB_DESCRIPTION = `Compare AI calling rules in ${MARKETS.length} countries across Europe, the Gulf, Asia, Latin America and Africa: consent, do-not-call registers, languages a voice agent can speak, and market size. Checked ${CHECKED_LABEL}.`
 
 const HUB_FAQS = [

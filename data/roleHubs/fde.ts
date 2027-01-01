@@ -13,17 +13,13 @@ const fde: RoleHub = {
       image: '/static/images/roles/fde/pay.webp',
       alt: 'Median total pay for Forward Deployed Engineers in the US is $220K (Levels.fyi, Nov 2026)',
     },
-    hiring: {
-      image: '/static/images/roles/fde/hiring.webp',
-      alt: 'New Forward Deployed Engineers by company in 2025–26: Palantir 387, Salesforce 275, Databricks 162, UnifyApps 153, OpenAI 57 (Apollo.io, Nov 3, 2026)',
-    },
     og: '/static/images/roles/fde/og.jpg',
   },
   roleName: 'Forward Deployed Engineer',
   shortName: 'FDE',
-  metaTitle: 'Forward Deployed Engineer Interview Guide 2026: Questions & Pay',
+  metaTitle: 'Forward Deployed Engineer: Role, Interview & Salary Guide',
   metaDescription:
-    'FDE interview prep: what forward deployed engineers do, 28 questions with model answers, Palantir and AI-lab interview loops, pay in India, US and Europe.',
+    'What a forward deployed engineer (FDE) does, how it differs from a software engineer, who hires them, 28 interview questions with answers, and pay.',
   keywords: [
     'forward deployed engineer',
     'forward deployed engineer interview questions',
@@ -31,14 +27,15 @@ const fde: RoleHub = {
     'forward deployed engineer salary india',
     'palantir forward deployed software engineer interview',
     'what is a forward deployed engineer',
+    'forward deployed engineer vs software engineer',
     'fde interview preparation',
   ],
-  heroTitle: 'Forward Deployed Engineer interview prep',
+  heroTitle: 'Forward Deployed Engineer: what they do, the interview and the pay',
   heroDescription:
-    'What FDEs really do at Palantir, OpenAI, Anthropic, Databricks and AI startups, the interview loop round by round, 28 questions with model answers, and real pay data.',
+    'A forward deployed engineer (FDE) is a software engineer who works inside one customer’s team to get a product running on that customer’s real data. Below: what the job is day to day, how it differs from a software engineer, who hires FDEs, 28 interview questions with model answers, and pay.',
   directAnswer:
-    "A Forward Deployed Engineer (FDE) is a software engineer who works directly with a customer to get a product working on that customer's real data, systems and workflows. FDEs write production code, but they also scope problems with business stakeholders, travel to customer sites (often 25–50% of the time) and feed what they learn back to the product team. Interviews test coding, problem decomposition, system design and customer communication.",
-  lastUpdated: '2026-11-03',
+    "A Forward Deployed Engineer (FDE) is a software engineer who works directly with a customer to get a product working on that customer's real data, systems and workflows. FDEs write production code, but they also scope problems with business stakeholders, travel to customer sites (20% to 50% of the time in the job posts we read) and feed what they learn back to the product team. Interviews test coding, problem decomposition, system design and customer communication.",
+  lastUpdated: '2027-01-01',
   story: {
     summary:
       'The Forward Deployed Engineer was born at Palantir, where engineers embedded with customers are known internally as “Deltas”. It took off in 2025, when AI companies such as OpenAI, Anthropic and Cohere built FDE teams to get their models working inside real businesses.',
@@ -81,10 +78,20 @@ const fde: RoleHub = {
   mustKnow:
     'FDE interviews reward decomposition: take a vague customer problem, break it into parts, ship the smallest useful piece, and say what you would measure.',
   whatTheRoleIs: [
-    'Palantir made the role famous: its postings describe embedding engineers directly with customers to solve their hardest problems and owning projects from the first conversation to deployment. In 2025–26 AI companies adopted the model, because getting an AI model to work inside a bank, hospital or factory takes engineering, not just a sales demo.',
-    'An FDE sits between a software engineer and a consultant. You write real code (integrations, data pipelines, agents, internal apps), but your success is measured by whether the customer gets the outcome, not by how many tickets you close.',
-    "Because you see every customer's edge cases first, you also act as the product team's eyes in the field: spotting patterns that should become product features instead of one-off code.",
+    'A forward deployed engineer is a software engineer who is placed with a customer. Palantir, which made the role famous, says it pioneered the job by embedding engineers directly with customers, and its engineers run projects from the first idea to deployment. AI companies later took up the model, because getting an AI model to work inside a bank, hospital or factory takes engineering, not just a sales demo.',
+    'Day to day, a Palantir engineer describes three blocks of work on the company blog: designing, writing and testing workflows; configuring the platform, such as new data models, upgrades and stability fixes; and time set aside for messages, meetings and stand-ups. Code reviews and looking after live systems are part of it too. At an AI lab the output changes but the shape does not: Anthropic’s post asks FDEs to build production apps with its models inside the customer’s systems and to deliver MCP servers, sub-agents and agent skills.',
+    'Which companies hire forward deployed engineers? On 1 January 2027 we counted open FDE posts on nine companies’ own job boards: Palantir, Databricks, OpenAI, Cohere, Anthropic, C3 AI, Scale AI, ElevenLabs and Glean. For India, Databricks lists remote FDE roles at three levels; the FDE post asks for 3+ years of experience and 20% travel.',
+    'Because you see every customer’s edge cases first, you are also the product team’s eyes in the field. Palantir, Anthropic and Databricks all ask FDEs to send what they learn back, so that one customer’s fix can become a feature for everyone.',
   ],
+  expectationLabels: {
+    nav: 'B2B vs B2C',
+    title: 'What does a forward deployed engineer do?',
+    sub: 'Almost all FDE roles are B2B. Read that column first.',
+    a: 'B2B',
+    b: 'B2C',
+    aNote: 'Most roles today',
+    differenceTitle: 'FDE vs software engineer, solutions engineer and consultant',
+  },
   expectations: {
     b2b: {
       headline:
@@ -123,11 +130,12 @@ const fde: RoleHub = {
       ],
     },
     difference: [
-      "You are judged on the customer's outcome, not only on code quality.",
-      'You talk to executives and end users weekly, not just to other engineers.',
-      "You work on the customer's infrastructure and security rules, not your own clean stack.",
-      'Travel is part of the job: Palantir and Anthropic postings list 25–50%.',
-      'Scope changes constantly, so prioritisation and saying no are core skills.',
+      'Software engineer: builds one feature that many customers use. An FDE builds many things for one customer. That is how Palantir’s own engineers draw the line.',
+      'Solutions engineer: mostly helps to win the deal, with demos and technical answers. An FDE mostly builds after the deal is agreed, and owns whether it works.',
+      'Consultant: Palantir’s answer is “not really”. FDEs start from a working product and write software on top of it, so they do not begin from zero with each client.',
+      'Where you work: on the customer’s systems and under their security rules, not in your own clean stack.',
+      'Who you talk to: end users and executives every week, not only other engineers.',
+      'Travel: Palantir says up to 25%, Anthropic about 25%, Databricks India 20% and most OpenAI FDE posts up to 50% (posts read 1 January 2027).',
     ],
   },
   skills: [
@@ -211,6 +219,7 @@ const fde: RoleHub = {
     },
   ],
   pay: {
+    title: 'Forward deployed engineer salary, and who is hiring',
     intro:
       'Levels.fyi tracks Forward Deployed Engineer as its own title. Samples are smaller than for general software engineers, so we show the FDE data and point to broader software-engineer data where FDE data is thin.',
     tables: [
@@ -306,26 +315,29 @@ const fde: RoleHub = {
       },
     ],
     crossCheck:
-      "Posted base salary ranges, checked Nov 3, 2026: Palantir Forward Deployed Software Engineer, New York, $135,000–$200,000 (1+ years' experience); Palantir FDSE New Grad, Chicago, $135,000–$145,000; Anthropic Forward Deployed Engineer, Applied AI, $200,000–$300,000 (4+ years in a technical customer-facing role). Base pay excludes equity and bonus.",
+      'Posted salary ranges, read on the companies’ own job boards on 1 January 2027: Palantir Forward Deployed Software Engineer, New York, $135,000–$200,000 (1+ years’ experience); Palantir FDSE New Grad, New York and Chicago, $135,000–$145,000; OpenAI Forward Deployed Engineer, Seattle, $185,000–$300,000 plus equity; Anthropic Forward Deployed Engineer, $280,000–$320,000 (4+ years in a technical, customer-facing role). These ranges do not include equity.',
   },
   hiring: {
+    title: 'Which companies hire forward deployed engineers?',
     intro:
-      'Companies with the most people who started a Forward Deployed Engineer title in 2025–26. No public source reports hires per company, so this counts people whose current title is an FDE title and who started it in the last 22 months.',
+      'Open FDE posts on nine companies’ own job boards, counted on 1 January 2027. Boards change daily, so open the company’s careers page before you apply.',
     companies: [
-      { name: 'Palantir', count: 387, segment: 'Data and AI platform' },
-      { name: 'Salesforce', count: 275, segment: 'Enterprise SaaS' },
-      { name: 'Databricks', count: 162, segment: 'Data and AI platform' },
-      { name: 'UnifyApps', count: 153, segment: 'AI startup (India)' },
-      { name: 'OpenAI', count: 57, segment: 'AI lab' },
-      { name: 'C3 AI', count: 51, segment: 'Enterprise AI' },
-      { name: 'Scale AI', count: 24, segment: 'AI data and apps' },
-      { name: 'UiPath', count: 23, segment: 'Automation' },
-      { name: 'Rippling', count: 14, segment: 'HR and finance SaaS' },
+      { name: 'Palantir', count: 50, segment: 'Data and AI platform' },
+      { name: 'Databricks', count: 41, segment: 'Data and AI platform' },
+      { name: 'OpenAI', count: 32, segment: 'AI lab' },
+      { name: 'Cohere', count: 11, segment: 'AI lab' },
+      { name: 'Anthropic', count: 7, segment: 'AI lab' },
+      { name: 'C3 AI', count: 7, segment: 'Enterprise AI' },
+      { name: 'Scale AI', count: 7, segment: 'AI data and apps' },
+      { name: 'ElevenLabs', count: 4, segment: 'Voice AI' },
+      { name: 'Glean', count: 3, segment: 'Enterprise AI search' },
     ],
     method:
-      'Source: Apollo.io people database, searched Nov 3, 2026. Titles counted: Forward Deployed Engineer, Forward Deployed Software Engineer, Senior Forward Deployed Engineer and Forward Deployed AI Engineer, held for 670 days or less. Across all companies, 8,443 people match, including 1,404 based in India, where UnifyApps, gnani.ai, Databricks and Skit.ai appear most often. Counts are a lower bound: variants such as "Forward Deployed Engineer, Applied AI" are not included, which is why some AI labs show few or none.',
-    sourceLabel: 'Apollo.io people search',
-    asOf: 'Nov 3, 2026',
+      'We read the public job feed behind each company’s careers page and counted posts with “forward deployed” or “FDE” and “engineer” in the title. New-grad posts are in; managers, product managers, internships and deployment leads are out. The same job posted for two cities counts twice. Companies whose boards we could not read this way, such as Salesforce and UnifyApps, are not in the chart, which does not mean they are not hiring.',
+    sourceLabel: 'Company job boards (Greenhouse, Lever, Ashby)',
+    countLabel: 'Open posts',
+    figureSub: 'Open posts with an FDE engineer title, all countries, 1 January 2027.',
+    asOf: 'Jan 1, 2027',
   },
   questionGroups: [
     {
@@ -578,8 +590,22 @@ const fde: RoleHub = {
       free: true,
     },
     {
-      title: 'Anthropic Forward Deployed Engineer, Applied AI posting',
-      url: 'https://job-boards.greenhouse.io/anthropic/jobs/4985877008',
+      title: 'A day in the life of a Palantir Forward Deployed Software Engineer',
+      url: 'https://blog.palantir.com/a-day-in-the-life-of-a-palantir-forward-deployed-software-engineer-45ef2de257b1',
+      kind: 'Article',
+      why: 'A working FDE explains the day, and how it differs from a software engineer and a consultant (2020).',
+      free: true,
+    },
+    {
+      title: 'Databricks Forward Deployed Engineer posting, India (remote)',
+      url: 'https://databricks.com/company/careers/open-positions/job?gh_jid=8876613002',
+      kind: 'Job description',
+      why: 'A live India FDE post: 3+ years, 20% travel, data and AI projects built with customers.',
+      free: true,
+    },
+    {
+      title: 'Anthropic Forward Deployed Engineer posting',
+      url: 'https://job-boards.greenhouse.io/anthropic/jobs/5302966008',
       kind: 'Job description',
       why: 'What an AI-lab FDE builds: MCP servers, sub-agents, evals and production deployments.',
       free: true,
@@ -634,6 +660,8 @@ const fde: RoleHub = {
     },
   ],
   related: [
+    { label: 'FDE salary: posted offers, US and India', href: '/fde/salary' },
+    { label: 'FDE resume guide', href: '/fde/resume' },
     { label: 'Software engineer resume template', href: '/cv-templates/software-engineer' },
     { label: 'Free AI mock interview', href: '/free-mock-interview' },
     { label: 'AI Product Manager hub', href: '/aipm' },
@@ -645,8 +673,20 @@ const fde: RoleHub = {
       a: 'A forward deployed engineer is a software engineer who works directly with customers to make a product work on their real data and workflows. FDEs write production code, scope problems with business stakeholders and often travel to customer sites. The role started at Palantir and is now common at AI companies.',
     },
     {
+      q: 'What does a forward deployed engineer do day to day?',
+      a: 'Most of the day goes on building: writing and testing workflows, connecting the customer’s data, and configuring or fixing the product on their systems. The rest is customer work: stand-ups, demos, questions from users and agreeing what to build next. A Palantir engineer describes this mix on the company’s blog.',
+    },
+    {
+      q: 'What is the difference between a forward deployed engineer and a software engineer?',
+      a: 'Both write production code. A software engineer usually builds one feature for many customers. A forward deployed engineer builds many things for one customer, on that customer’s data and systems, and talks to its users and executives every week.',
+    },
+    {
+      q: 'Which companies hire forward deployed engineers?',
+      a: 'On 1 January 2027, Palantir, Databricks, OpenAI, Cohere, Anthropic, C3 AI, Scale AI, ElevenLabs and Glean all had open forward deployed engineer posts on their own job boards. Databricks had remote roles for India.',
+    },
+    {
       q: 'How much does a forward deployed engineer earn?',
-      a: 'Levels.fyi reports a median total compensation of $220,000 for Forward Deployed Engineers in the US and about ₹17.7 lakh in India (small sample), as of November 2026. Posted base ranges include $135,000–$200,000 at Palantir in New York and $200,000–$300,000 at Anthropic for experienced FDEs.',
+      a: 'Levels.fyi reports a median total compensation of $220,000 for Forward Deployed Engineers in the US and about ₹17.7 lakh in India (small sample), as of November 2026. Posted ranges on 1 January 2027 include $135,000–$200,000 at Palantir in New York and $280,000–$320,000 at Anthropic for experienced FDEs.',
     },
     {
       q: 'Is a forward deployed engineer the same as a solutions engineer?',
@@ -658,7 +698,7 @@ const fde: RoleHub = {
     },
     {
       q: 'Can freshers become forward deployed engineers?',
-      a: 'Yes. Palantir hires new graduates into its Forward Deployed Software Engineer role, with a posted New Grad base range of $135,000–$145,000 in Chicago. Strong coding, a practical project built for real users and clear communication matter most.',
+      a: 'Yes. Palantir hires new graduates into its Forward Deployed Software Engineer role, with a posted New Grad range of $135,000–$145,000 in New York and Chicago, and Databricks has an FDE new-grad post for 2027. Strong coding, a practical project built for real users and clear communication matter most.',
     },
   ],
 }

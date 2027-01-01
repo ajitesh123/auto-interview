@@ -53,20 +53,56 @@ structuredData:
             [
               {
                 '@type': 'Question',
-                'name': 'How does OpenAI GPT-Live Transcribe compare to Gemini 3.5 Transcribe in latency?',
-                'acceptedAnswer':
+                name: 'What does the Artificial Analysis benchmark show for Gemini 3.5 Transcribe vs OpenAI?',
+                acceptedAnswer:
                   {
                     '@type': 'Answer',
-                    'text': 'OpenAI GPT-Live Transcribe operates with an average chunk latency of 220ms, while Gemini 3.5 Transcribe clocks in at 240ms. Both models offer near-human speed, with OpenAI leading in English conversational speech and Gemini leading in non-English accents.',
+                    text: "Artificial Analysis benchmarks demonstrate that Gemini 3.5 Transcribe achieves a 2.60% WER in batch mode and 4.00% WER in streaming mode, outperforming OpenAI's 4.20% batch WER and 6.10% streaming WER.",
                   },
               },
               {
                 '@type': 'Question',
-                'name': 'Can you use Gemini 3.5 Transcribe directly with Twilio SIP?',
-                'acceptedAnswer':
+                name: 'Why does Gemini 3.5 Transcribe outperform OpenAI on the FLEURS benchmark?',
+                acceptedAnswer:
                   {
                     '@type': 'Answer',
-                    'text': 'Yes, both Gemini 3.5 Transcribe and OpenAI live transcribe can be integrated into Twilio or Telnyx SIP media streams via WebSockets.',
+                    text: "Gemini 3.5 Transcribe is a purpose-built ASR engine pre-trained on Google's Universal Speech Model corpus across 85+ languages, avoiding the alignment errors common in OpenAI's sliding-window decoders.",
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'How does Gemini 3.5 Transcribe prevent hallucinations during silent audio?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'Gemini uses explicit voice activity conditioning inside its Conformer-2 acoustic encoder, ensuring that the decoder suppresses token emission when audio energy drops below baseline thresholds.',
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'Can OpenAI GPT Live Transcribe be used as a standalone ASR API?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'OpenAI does not expose GPT Live Transcribe as an independent streaming STT endpoint; it must be consumed through the Realtime API at $0.06/min audio input rates. Whisper API remains batch-only.',
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'Does Gemini 3.5 Transcribe support speaker diarization?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'Yes. Gemini 3.5 Transcribe natively clusters audio streams into up to 8 distinct speaker labels, whereas OpenAI does not expose diarization in its API.',
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'What is the network latency difference for international users?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'Google operates local endpoints in Mumbai (asia-south1) and Belgium (europe-west1), delivering <35ms network transit. OpenAI hosts exclusively in the US, adding 180ms to 280ms of unavoidable network delay for international callers.',
                   },
               },
             ],

@@ -11,7 +11,7 @@ tags:
     'Voice AI',
     'Tough Tongue AI',
   ]
-summary: 'Gemini 3.5 Transcribe vs Deepgram Nova-3 compared: streaming latency, FLEURS multilingual Word Error Rate (WER), cost per audio minute, and real-time voice AI suitability.'
+summary: 'Gemini 3.5 Transcribe and Deepgram Nova-3 compared for live voice agents: streaming, word error rate, phone-quality audio, turn detection and cost.'
 keywords: 'gemini 3.5 transcribe vs deepgram nova 3, best speech to text 2026, deepgram vs google stt, gemini transcribe accuracy, deepgram nova 3 wer, stt comparison 2026, asr benchmark fleurs, artificial analysis stt'
 authors: ['Ajitesh Abhishek']
 canonicalUrl: 'https://www.autointerviewai.com/blog/gemini-3-5-transcribe-vs-deepgram-nova-3-comparison-2026'
@@ -23,7 +23,7 @@ structuredData:
         {
           '@type': 'Article',
           'headline': 'Gemini 3.5 vs Deepgram Nova-3 (2026): ASR Tested',
-          'description': 'Gemini 3.5 Transcribe vs Deepgram Nova-3 compared: streaming latency, FLEURS multilingual Word Error Rate (WER), cost per audio minute, and real-time voice AI suitability.',
+          'description': 'Gemini 3.5 Transcribe and Deepgram Nova-3 compared for live voice agents: streaming, word error rate, phone-quality audio, turn detection and cost.',
           'author':
             {
               '@type': 'Person',
@@ -53,20 +53,65 @@ structuredData:
             [
               {
                 '@type': 'Question',
-                'name': 'Which ASR model is better for real-time voice agents: Gemini 3.5 Transcribe or Deepgram Nova-3?',
-                'acceptedAnswer':
+                name: 'What does the Artificial Analysis benchmark show for Gemini 3.5 Transcribe?',
+                acceptedAnswer:
                   {
                     '@type': 'Answer',
-                    'text': 'Deepgram Nova-3 achieves lower streaming time-to-first-word (180ms vs 260ms) and superior punctuation formatting for fast conversational turn-taking. However, Gemini 3.5 Transcribe achieves a 14% lower Word Error Rate (WER) across low-resource Indic and European languages on the FLEURS benchmark.',
+                    text: "Artificial Analysis benchmarks reveal that Gemini 3.5 Transcribe achieves a 2.60% WER in batch non-streaming mode and a 4.00% WER in streaming mode, outperforming Deepgram Nova-3's 4.80% batch score.",
                   },
               },
               {
                 '@type': 'Question',
-                'name': 'How much does Deepgram Nova-3 cost compared to Gemini 3.5 Transcribe?',
-                'acceptedAnswer':
+                name: 'Why did Deepgram Nova-3 score 15.77% on the FLEURS benchmark?',
+                acceptedAnswer:
                   {
                     '@type': 'Answer',
-                    'text': 'Deepgram Nova-3 starts at $0.0043 per minute for batch and $0.0059 per minute for streaming WebSockets. Gemini 3.5 Transcribe pricing is approximately $0.0060 per minute with significant discounts when using Google Cloud committed use.',
+                    text: 'Deepgram Nova-3 is optimized primarily for English conversational speech. On multilingual benchmarks containing diverse phonetic scripts (Arabic, Hindi, Bengali, Tamil), its compact sub-word vocabulary suffers from extreme character fragmentation and high token error rates.',
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'Is Gemini 3.5 Transcribe faster than Deepgram Nova-3?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'For clean English streaming, Deepgram Nova-3 has a slight speed advantage at 120ms to 150ms. Gemini 3.5 Transcribe Live delivers <200ms streaming latency (with 0.40s finalization delay) while performing real-time disfluency removal and multilingual decoding.',
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'What are the session duration limits for Gemini 3.5 Transcribe?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'The Live API (gemini-3.5-transcribe-live) supports WebSocket streaming sessions up to 10 minutes per connection. The Interactions API (gemini-3.5-transcribe) accepts audio files up to 60 minutes (reduced to 30 minutes if speaker diarization or word timestamps are enabled).',
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'Can I use Gemini 3.5 Transcribe with WebSockets?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'Yes. The Live API operates over full-duplex WebSockets and gRPC streams, accepting 16kHz or 24kHz linear PCM audio chunks.',
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'Does Gemini 3.5 Transcribe support custom vocabulary?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'Yes. It supports dynamic speech context biasing, allowing developers to inject domain-specific phrase lists with probability boost multipliers up to 20.0.',
+                  },
+              },
+              {
+                '@type': 'Question',
+                name: 'How does disfluency removal affect downstream LLMs?',
+                acceptedAnswer:
+                  {
+                    '@type': 'Answer',
+                    text: 'By stripping filler sounds and resolving self-corrections directly in the ASR decoder, Gemini 3.5 Transcribe reduces downstream LLM prompt tokens by 18% to 25%, cutting reasoning delays and preventing conversational errors.',
                   },
               },
             ],

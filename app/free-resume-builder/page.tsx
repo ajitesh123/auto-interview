@@ -172,14 +172,14 @@ const NEXT = [
 export const metadata: Metadata = {
   title: 'Free Resume Builder & CV Maker: Word Download, No Sign-Up',
   description:
-    'Free resume builder and CV maker: fill in seven short sections, pick a one-column template an ATS can read and download a Word file. No sign-up, no payment, no watermark.',
+    'Free resume builder and CV maker: fill in seven short sections, pick a one-column template and download a Word file. No sign-up, no payment.',
   keywords:
     'resume builder, cv builder, professional resume, resume templates, ATS resume, free resume builder, resume creator, online resume builder',
   alternates: {
     canonical: 'https://www.autointerviewai.com/free-resume-builder',
   },
   openGraph: {
-    title: 'Free Resume Builder — Auto Interview AI',
+    title: 'Free Resume Builder and CV Maker | Auto Interview AI',
     description: 'Free resume builder with one-column Word templates.',
     url: 'https://www.autointerviewai.com/free-resume-builder',
     siteName: 'Auto Interview AI',
@@ -196,7 +196,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Resume Builder — Auto Interview AI',
+    title: 'Free Resume Builder and CV Maker | Auto Interview AI',
     description: 'Free resume builder with one-column Word templates.',
     images: ['https://www.autointerviewai.com/static/images/og-interview-ready.png'],
     creator: '@ajiteshleo',
@@ -224,9 +224,9 @@ export default function BuildResume() {
 
       <div className="mx-auto w-full max-w-[1200px] px-5 py-10 md:px-8 md:py-14">
         <header className="max-w-3xl">
-          <p className="text-small font-semibold text-fg-3">Free resume builder and CV maker</p>
+          <p className="text-small font-semibold text-fg-3">Free resume maker · Word download</p>
           <h1 className="mt-2 text-[clamp(1.9rem,1.4rem+2vw,3rem)] font-bold leading-[1.05] tracking-[-0.03em] text-fg">
-            Free resume (CV) builder.
+            Free resume builder and CV maker
           </h1>
           <p className="mt-4 max-w-[56ch] text-body-lg text-fg-2">
             Fill in seven short sections, pick a template and download a Word file. Start below.

@@ -1,7 +1,6 @@
 export interface BehavioralQuestionData {
   slug: string
   questionText: string
-  searchVolumeTier: string
   metaTitle: string
   metaDescription: string
   psychologyInsight: string
@@ -54,7 +53,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'tell-me-about-yourself': {
     slug: 'tell-me-about-yourself',
     questionText: 'Tell Me About Yourself',
-    searchVolumeTier: '450,000+ Searches/Mo',
     metaTitle: 'How to Answer "Tell Me About Yourself" (2026 Example Answers)',
     metaDescription:
       'Proven formula to answer "Tell me about yourself" in job interviews. Word-for-word scripts for software engineers, product managers, sales, and freshers.',
@@ -113,7 +111,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'what-is-your-greatest-weakness': {
     slug: 'what-is-your-greatest-weakness',
     questionText: 'What Is Your Greatest Weakness?',
-    searchVolumeTier: '300,000+ Searches/Mo',
     metaTitle: 'How to Answer "What Is Your Greatest Weakness?" (2026 Guide)',
     metaDescription:
       'Authentic, high-scoring answers to "What is your greatest weakness?". How to answer without humblebragging ("I work too hard") or disqualifying yourself.',
@@ -166,7 +163,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'why-should-we-hire-you': {
     slug: 'why-should-we-hire-you',
     questionText: 'Why Should We Hire You?',
-    searchVolumeTier: '220,000+ Searches/Mo',
     metaTitle: 'How to Answer "Why Should We Hire You?" (2026 Winning Scripts)',
     metaDescription:
       'How to answer "Why should we hire you?" with a 3-part pitch: what you are good at, proof you have done it, and what you would deliver first. Examples for tech, sales and management.',
@@ -219,7 +215,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'why-do-you-want-to-work-here': {
     slug: 'why-do-you-want-to-work-here',
     questionText: 'Why Do You Want to Work Here?',
-    searchVolumeTier: '200,000+ Searches/Mo',
     metaTitle: 'How to Answer "Why Do You Want to Work Here?" (2026 Guide)',
     metaDescription:
       'Prove your company research and cultural alignment. Word-for-word scripts for "Why do you want to work here?" that impress hiring managers.',
@@ -272,7 +267,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'where-do-you-see-yourself-in-5-years': {
     slug: 'where-do-you-see-yourself-in-5-years',
     questionText: 'Where Do You See Yourself in 5 Years?',
-    searchVolumeTier: '180,000+ Searches/Mo',
     metaTitle: 'How to Answer "Where Do You See Yourself in 5 Years?" (2026)',
     metaDescription:
       'Realistic, ambitious example answers for "Where do you see yourself in 5 years?". How to demonstrate retention and career progression.',
@@ -325,7 +319,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'describe-a-conflict-with-coworker': {
     slug: 'describe-a-conflict-with-coworker',
     questionText: 'Describe a Conflict with a Coworker and How You Handled It',
-    searchVolumeTier: '110,000+ Searches/Mo',
     metaTitle: 'How to Answer "Conflict with a Coworker" (STAR Method Examples)',
     metaDescription:
       'Master the conflict resolution behavioral interview question. STAR examples focusing on empathy, data-driven compromise, and results.',
@@ -380,7 +373,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'tell-me-about-a-time-you-failed': {
     slug: 'tell-me-about-a-time-you-failed',
     questionText: 'Tell Me About a Time You Failed',
-    searchVolumeTier: '90,000+ Searches/Mo',
     metaTitle: 'How to Answer "Tell Me About a Time You Failed" (STAR Method)',
     metaDescription:
       'How to answer the failure interview question without sabotaging your candidacy. Real examples showing accountability, learning, and rebound.',
@@ -434,7 +426,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'what-is-your-greatest-strength': {
     slug: 'what-is-your-greatest-strength',
     questionText: 'What Is Your Greatest Strength?',
-    searchVolumeTier: '150,000+ Searches/Mo',
     metaTitle: 'How to Answer "What Is Your Greatest Strength?" (2026 Guide)',
     metaDescription:
       'The definitive guide to answering "What is your greatest strength?". How to back up your strengths with quantitative proof and storytelling.',
@@ -483,7 +474,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'why-are-you-leaving-your-current-job': {
     slug: 'why-are-you-leaving-your-current-job',
     questionText: 'Why Are You Leaving Your Current Job?',
-    searchVolumeTier: '130,000+ Searches/Mo',
     metaTitle: 'How to Answer "Why Are You Leaving Your Job?" (2026 Scripts)',
     metaDescription:
       'Professional, diplomatic scripts to answer "Why are you leaving your job?". How to frame career transitions positively without badmouthing employers.',
@@ -534,7 +524,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'how-do-you-handle-stress-pressure': {
     slug: 'how-do-you-handle-stress-pressure',
     questionText: 'How Do You Handle Stress and High-Pressure Situations?',
-    searchVolumeTier: '95,000+ Searches/Mo',
     metaTitle: 'How to Answer "How Do You Handle Stress?" (2026 Guide)',
     metaDescription:
       'Best answers to "How do you handle stress and pressure?". Real frameworks for prioritization, proactive communication, and composure under fire.',
@@ -587,7 +576,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'tell-me-about-a-time-you-showed-leadership': {
     slug: 'tell-me-about-a-time-you-showed-leadership',
     questionText: 'Tell Me About a Time You Showed Leadership',
-    searchVolumeTier: '210,000+ Searches/Mo',
     metaTitle: 'How to Answer "Tell Me About a Time You Showed Leadership"',
     metaDescription:
       'STAR method model answer for demonstrating leadership without a formal management title. Proven examples for engineers, PMs, and individual contributors.',
@@ -642,7 +630,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'how-do-you-prioritize-your-work': {
     slug: 'how-do-you-prioritize-your-work',
     questionText: 'How Do You Prioritize Your Work?',
-    searchVolumeTier: '160,000+ Searches/Mo',
     metaTitle: 'How to Answer "How Do You Prioritize Your Work?" (2026)',
     metaDescription:
       'Step-by-step formula for answering task prioritization questions. How to explain Eisenhower matrix, trade-off communication, and managing competing deadlines.',
@@ -696,7 +683,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'tell-me-about-a-time-you-disagreed-with-your-manager': {
     slug: 'tell-me-about-a-time-you-disagreed-with-your-manager',
     questionText: 'Tell Me About a Time You Disagreed With Your Manager',
-    searchVolumeTier: '190,000+ Searches/Mo',
     metaTitle: 'How to Answer "Disagreed With Your Manager" (STAR Examples)',
     metaDescription:
       'Diplomatic STAR method examples for answering conflict with management questions. How to show data-driven pushback and the "Disagree and Commit" principle.',
@@ -748,7 +734,6 @@ export const BEHAVIORAL_QUESTIONS: Record<string, BehavioralQuestionData> = {
   'what-are-your-salary-expectations': {
     slug: 'what-are-your-salary-expectations',
     questionText: 'What Are Your Salary Expectations?',
-    searchVolumeTier: '290,000+ Searches/Mo',
     metaTitle: 'How to Answer "What Are Your Salary Expectations?" (2026)',
     metaDescription:
       'Negotiation scripts to answer salary expectations questions without lowballing yourself or pricing yourself out. Includes market range scripts and equity guidance.',

@@ -5,9 +5,9 @@ import type { RoleCases } from './types'
 
 const AIPM_CASES: RoleCases = {
   slug: 'aipm',
-  metaTitle: 'AI Product Manager Case Studies: 5 Interview Cases Solved Step by Step',
+  metaTitle: 'AI Product Manager Case Studies: 5 Interview Cases Solved',
   metaDescription:
-    'Five AI PM interview cases with full worked answers: design an AI feature, debug a quality drop, set launch evals, cut cost per task, and copilot vs agent. Free, with a self-check for each.',
+    'Five AI PM interview cases with worked answers: design an AI feature, debug a quality drop, set launch evals, cut cost per task, and copilot vs agent.',
   h1: 'AI product manager case studies, solved step by step',
   intro:
     'Try each case out loud first. Then open the steps one at a time and compare. Each case ends with a checklist to score your own answer.',

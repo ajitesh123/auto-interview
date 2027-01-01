@@ -10,10 +10,10 @@ import { analyse, fmtTime, PARTS, TARGETS, DEFAULT_WPM } from '@/data/starMethod
 import { AMAZON_LP_COUNT, COMPETENCIES, SAMPLES } from '@/data/starMethod/questions'
 
 const PAGE_URL = 'https://www.autointerviewai.com/star-method'
-const UPDATED = '2026-11-16'
-const TITLE = 'STAR Method Answer Builder: Time and Check Your Answers'
+const UPDATED = '2027-01-01'
+const TITLE = 'STAR Method: Interview Questions, Examples, Free Builder'
 const DESC =
-  'Write a STAR interview answer and see, live, how long it runs out loud, its time split and 8 checks: I vs we, a number in the result, hedges. Free, no sign-up.'
+  'What the STAR method is, 12 STAR interview questions, 3 full example answers, and a free builder that times your own answer out loud. No sign-up.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -134,10 +134,52 @@ const WEAK = SAMPLES.find((s) => s.id === 'sample-analyst-weak')!
 const A_STRONG = analyse(STRONG, DEFAULT_WPM)
 const A_WEAK = analyse(WEAK, DEFAULT_WPM)
 
+// Three complete example answers. All fictional; the first is the builder's fresher sample, the
+// other two are written for this page. Word counts and times come from the same engine.
+const EXAMPLES: {
+  who: string
+  question: string
+  why: string
+  story: { s: string; t: string; a: string; r: string }
+}[] = [
+  {
+    who: 'Conflict · fresher, college project',
+    question: 'Tell me about a conflict with a teammate and how you resolved it.',
+    why: 'The action starts with a private talk, and the fix stops the problem coming back. The set-up could be shorter: Action is just under half.',
+    story: SAMPLES.find((s) => s.id === 'sample-fresher')!,
+  },
+  {
+    who: 'Failure · 2 years in operations',
+    question: 'Tell me about a time you failed.',
+    why: 'It is a real mistake, owned in one line. Most of the answer is the repair.',
+    story: {
+      s: 'In my second year as an operations executive at an online furniture store, I was put in charge of our first weekend sale.',
+      t: 'I had to make sure there was a delivery slot behind every order we took.',
+      a: 'I planned the slots from the previous month’s average and did not ask the warehouse how many drivers they had that weekend. By Saturday noon we had sold more slots than we could deliver. I switched off same-week delivery at checkout, then called the warehouse lead for the true number: 60 drops a day, not 90. That evening I wrote to all 48 customers who were affected, gave each one a new date and offered free assembly. On Monday I told my manager the miss was mine. Then I wrote a one-page checklist, so that whoever runs a sale has to get the driver count in writing before slots open.',
+      r: '41 of the 48 customers kept their order, and the next sale had no missed slots. I learned to check capacity with the people who do the work, not with last month’s report.',
+    },
+  },
+  {
+    who: 'Influence · customer success, no authority',
+    question: 'Tell me about a time you persuaded someone who did not report to you.',
+    why: 'Evidence first, then a small ask, then an answer to the objection.',
+    story: {
+      s: 'I was a customer success associate at a school software company, and three schools had asked for the same attendance export in one month.',
+      t: 'The product team had already said no once, and I had no say over their plan.',
+      a: 'I went through six months of support tickets and counted the request: 27 times, from 11 schools. I asked two of those schools to show me on a call what they did without it, and I timed it at about 40 minutes of copying every Friday. I put that on one page with the cheapest version I could think of, a plain CSV download. Then I asked the product manager for fifteen minutes, showed her the recording, and asked what it would take. She was worried about student privacy, so I checked with our legal lead and came back the next day with the two fields we had to leave out.',
+      r: 'The export shipped in the next release, 9 of the 11 schools used it in the first month, and the tickets stopped. I learned to bring the size of the problem, not just the request.',
+    },
+  },
+]
+
 const FAQ = [
   {
     q: 'What is the STAR method?',
     a: 'STAR is a way to answer behavioural questions ("Tell me about a time…") with one real story in four parts: the Situation, your Task, the Actions you took, and the Result. Amazon, Microsoft, Meta, Deloitte, the UK Civil Service and the US Office of Personnel Management all name it in their own interview guidance.',
+  },
+  {
+    q: 'What are common STAR method interview questions?',
+    a: `Most start with "Tell me about a time" or "Describe a situation". The ${COMPETENCIES.length} to prepare cover ${COMPETENCIES.map((c) => c.name.toLowerCase()).join(', ')}. The list with full wording is on this page.`,
   },
   {
     q: 'How long should a STAR answer be?',
@@ -218,6 +260,8 @@ function P({ children }: { children: ReactNode }) {
 
 const SECTIONS = [
   { id: 'builder', label: 'Builder' },
+  { id: 'questions', label: 'STAR questions' },
+  { id: 'examples', label: '3 example answers' },
   { id: 'length', label: 'How long' },
   { id: 'example', label: 'Weak vs strong' },
   { id: 'who', label: 'Who asks for STAR' },
@@ -290,9 +334,9 @@ export default function StarMethodPage() {
             <span className="text-fg-2">STAR method answer builder</span>
           </nav>
           <header className="mt-6 max-w-3xl">
-            <p className={`${kicker} text-signal`}>Free tool · Updated 16 Nov 2026</p>
+            <p className={`${kicker} text-signal`}>Free tool · Updated 1 Jan 2027</p>
             <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
-              STAR method answer builder
+              STAR method: build your interview answer
             </h1>
             <p className="mt-3 max-w-2xl text-body-lg text-fg-2">
               Write one story in four boxes. See how long it runs and what it misses.
@@ -319,13 +363,15 @@ export default function StarMethodPage() {
           >
             <StarBuilder />
             <div className="lc-rules-wrap mt-8">
-              <div className={`${kicker} text-signal-ink`}>In short</div>
+              <h2 className="text-h3 font-bold tracking-[-0.01em] text-fg">
+                What is the STAR method?
+              </h2>
               <p className="mt-3 max-w-prose text-body text-fg-2">
                 The STAR method answers &ldquo;Tell me about a time&hellip;&rdquo; with one real
-                story: Situation, Task, Action, Result. Write yours in four boxes and see, as you
-                type, how long it runs out loud, whether the Action gets most of the time, and
-                whether you say &ldquo;I&rdquo;, give a number and say what you learned. Save 3 to 5
-                stories and see which questions they cover.
+                story: Situation, Task, Action, Result. Write yours in the four boxes above and see,
+                as you type, how long it runs out loud, whether the Action gets most of the time,
+                and whether you say &ldquo;I&rdquo;, give a number and say what you learned. Save 3
+                to 5 stories and see which questions they cover.
               </p>
               <ul className="lc-rules mt-3">
                 <li>
@@ -397,6 +443,88 @@ export default function StarMethodPage() {
               </ul>
             </nav>
           </div>
+
+          <Section
+            id="questions"
+            meta={`STAR questions · ${COMPETENCIES.length} to prepare`}
+            title="STAR method interview questions"
+            intro="One question for each thing behavioural interviews test. Three to five good stories will cover most of them."
+          >
+            <ol className="grid gap-3 md:grid-cols-2">
+              {COMPETENCIES.map((c, i) => (
+                <li
+                  key={c.id}
+                  className="flex min-w-0 gap-4 rounded-3xl bg-surface p-5 ring-1 ring-border"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sun-soft text-caption font-bold tabular-nums text-fg"
+                  >
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-caption text-fg-3">{c.name}</p>
+                    <h3 className="mt-0.5 text-body font-semibold text-fg">{c.question}</h3>
+                    <p className="mt-1.5 text-caption text-fg-2">
+                      At Amazon it tends to test: {c.lp.join('; ')}.
+                    </p>
+                    {c.href && (
+                      <Link
+                        href={c.href}
+                        className={`${link} mt-1 inline-flex min-h-11 items-center text-small`}
+                      >
+                        See a model answer
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="text-caption text-fg-3">
+              The link to Amazon&apos;s{' '}
+              <a href={SRC.amazonLp.url} target="_blank" rel="noopener" className={link}>
+                Leadership Principles
+              </a>{' '}
+              is our reading, not Amazon&apos;s list.
+            </p>
+          </Section>
+
+          <Section
+            id="examples"
+            meta={`STAR examples · ${EXAMPLES.length} full answers, all fictional`}
+            title="STAR method examples: 3 complete answers"
+            intro="Read them for the shape, then write your own with your real numbers."
+          >
+            <div className="grid items-start gap-4 lg:grid-cols-3">
+              {EXAMPLES.map((e) => {
+                const a = analyse(e.story, DEFAULT_WPM)
+                return (
+                  <article
+                    key={e.question}
+                    className="min-w-0 rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-6"
+                  >
+                    <p className="text-caption text-fg-3">{e.who}</p>
+                    <h3 className="mt-1 text-h4 font-bold text-fg">&ldquo;{e.question}&rdquo;</h3>
+                    <p className="mt-2 text-caption text-fg-3">
+                      {a.totalWords} words · {fmtTime(a.seconds)} at {DEFAULT_WPM} words a minute ·
+                      Action {a.share.a}%
+                    </p>
+                    <dl className="mt-4 space-y-3 text-small leading-relaxed text-fg-2">
+                      {PARTS.map((p) => (
+                        <div key={p.key}>
+                          <dt className="font-semibold text-fg">{p.name}</dt>
+                          <dd>{e.story[p.key]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-4 rounded-2xl bg-leaf-soft px-4 py-3 text-small text-fg">
+                      <span className="font-semibold">Why it works:</span> {e.why}
+                    </p>
+                  </article>
+                )
+              })}
+            </div>
+          </Section>
 
           <Section
             id="length"
@@ -636,26 +764,6 @@ export default function StarMethodPage() {
               </a>
               ; the builder shows which ones each question tends to test.
             </P>
-            <div>
-              <div className={`${kicker} text-fg-3`}>
-                Model answers for the most asked questions
-              </div>
-              <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {COMPETENCIES.filter((c) => c.href).map((c) => (
-                  <li key={c.id}>
-                    <Link
-                      href={c.href!}
-                      className="block h-full rounded-3xl bg-surface px-4 py-3 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
-                    >
-                      <span className="block text-caption text-fg-3">{c.name}</span>
-                      <span className="mt-0.5 block text-small font-medium text-fg">
-                        {c.question}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </Section>
 
           <Section id="faq" meta={`FAQ · ${FAQ.length} questions`} title="Quick answers">

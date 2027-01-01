@@ -3,7 +3,7 @@ title: 'Deepgram Flux Review (2026): Nova-3 & Turn Detection Tested'
 date: '2026-08-19'
 lastmod: '2026-11-29'
 tags: ['Deepgram Flux', 'STT', 'Speech to Text', 'Voice AI', 'Turn Detection', 'Tough Tongue AI']
-summary: 'Deepgram Flux review & benchmarks for 2026: semantic end-of-turn detection vs classical VAD, Nova-3 streaming latency, silence billing traps, and voice AI tests.'
+summary: 'A Deepgram Flux review: how it decides a speaker has finished, how that differs from silence-based detection, streaming code, and how silence is billed.'
 keywords: 'deepgram flux review, deepgram semantic end of turn, deepgram nova 3 benchmarks, deepgram flux vs vad, deepgram streaming latency 2026, deepgram silence billing'
 authors: ['Ajitesh Abhishek']
 canonicalUrl: 'https://www.autointerviewai.com/blog/deepgram-flux-semantic-end-of-turn-stt-review-2026'
@@ -26,15 +26,35 @@ structuredData:
     - '@type': 'FAQPage'
       mainEntity:
         - '@type': 'Question'
-          name: 'What is Deepgram Flux?'
+          name: 'How does Deepgram Flux differ from traditional VAD?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Deepgram Flux is an end-of-turn detection and real-time speech-to-text model that unifies acoustic feature analysis with semantic linguistic prediction, firing turn-completion events in ~260ms without requiring awkward silence timeouts.'
+            text: 'Deepgram Flux uses linguistic prediction to guess if a sentence is complete. Traditional VAD only looks at acoustic silence. Flux prevents interruptions during cognitive pauses by analyzing the actual words spoken.'
         - '@type': 'Question'
-          name: 'How does Deepgram Flux compare to classical VAD?'
+          name: 'Can I use Deepgram Flux with legacy 8kHz telephony audio?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Classical VAD relies purely on acoustic silence thresholds (typically 600-1000ms), which causes premature interruptions or sluggish latency. Deepgram Flux analyzes sentence completion semantically, cutting premature interruptions by 65%.'
+            text: 'Yes. You can stream 8kHz audio to the Deepgram WebSocket. However, you will see a higher Word Error Rate compared to clean VoIP audio. Our benchmarks show a degradation to 14.8% WER on Indian PSTN lines.'
+        - '@type': 'Question'
+          name: 'What is the recommended endpointing threshold for Nova-3?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Start with an endpointing value of 500ms. Combine this with an utterance_end_ms of 1000ms or 1500ms. Adjust based on your specific user demographics and background noise profiles to optimize the experience.'
+        - '@type': 'Question'
+          name: 'Does Deepgram charge for silence?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Yes. Deepgram meters all audio processed through the WebSocket connection. You must manage your connection lifecycle carefully to avoid massive silence billing charges. Close the socket when you know the turn is complete.'
+        - '@type': 'Question'
+          name: 'Why did Nova-3 perform poorly on Indian telecom audio?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Indian PSTN networks apply aggressive compression and have high background noise floors. Models explicitly trained on this regional data, like Gnani, perform better than generalized models like Nova-3.'
+        - '@type': 'Question'
+          name: 'Is Deepgram Flux available for on premise deployment?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Deepgram offers on premise deployments for enterprise customers. However, the exact availability of the Flux semantic endpointing features depends on the specific enterprise contract and hardware provisioning. You should consult their sales team for exact requirements.'
 ---
 
 ## Executive Summary

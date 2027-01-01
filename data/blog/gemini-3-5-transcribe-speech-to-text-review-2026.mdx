@@ -3,7 +3,7 @@ title: 'Gemini 3.5 Transcribe Review (2026): ASR & FLEURS Benchmarks'
 date: '2026-08-28'
 lastmod: '2026-12-11'
 tags: ['Gemini 3.5 Transcribe', 'Speech to Text', 'Google AI', 'ASR', 'Voice AI', 'Tough Tongue AI']
-summary: 'Google Gemini 3.5 Transcribe review: 5.5% FLEURS streaming WER, Nova-3 benchmarks, token pricing, neural disfluency filtering, and voice AI performance for 2026.'
+summary: 'A review of Google Gemini 3.5 Transcribe: word error rate on the FLEURS test, its two API modes, token pricing worked out as a unit cost, and Python code.'
 keywords: 'gemini 3.5 transcribe review, gemini transcribe vs deepgram nova 3, best speech to text 2026, gemini transcribe fleurs benchmark, gemini transcribe pricing, google speech to text api 2026, asr research 2026, artificial analysis stt'
 authors: ['Ajitesh Abhishek']
 canonicalUrl: 'https://www.autointerviewai.com/blog/gemini-3-5-transcribe-speech-to-text-review-2026'
@@ -26,15 +26,35 @@ structuredData:
     - '@type': 'FAQPage'
       mainEntity:
         - '@type': 'Question'
-          name: 'How accurate is Google Gemini 3.5 Transcribe?'
+          name: "What is Gemini 3.5 Transcribe's streaming Word Error Rate?"
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Gemini 3.5 Transcribe achieves a 5.50% Word Error Rate (WER) on the multilingual FLEURS benchmark across 25 top languages and 2.60% batch WER on Artificial Analysis tests, outperforming Chirp 3 (7.32%) and Deepgram Nova-3 (15.77%).'
+            text: 'Gemini 3.5 Transcribe Live achieves a 5.50% WER on the multilingual FLEURS benchmark across 25 top locales, and 4.00% WER on the independent Artificial Analysis benchmark suite.'
         - '@type': 'Question'
-          name: 'What does Gemini 3.5 Transcribe cost per minute?'
+          name: 'How does it remove filler words and hesitations?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Gemini 3.5 Transcribe costs approximately $0.005 per minute for batch transcription and $0.009 per minute for real-time streaming via Google Cloud Interactions and Live APIs.'
+            text: 'Disfluencies like "um", "uh", and stuttered syllables are pruned directly inside the neural decoder during beam search generation rather than using post-hoc regex scripts.'
+        - '@type': 'Question'
+          name: 'Can Gemini 3.5 Transcribe handle noisy telephony audio?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Yes. The Conformer-2 encoder is pre-trained with synthetic SpecAugment noise injection and narrowband 8kHz PSTN compression modeling, preventing accuracy degradation over mobile networks.'
+        - '@type': 'Question'
+          name: 'What is the difference between Live API and Interactions API?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'The Live API (gemini-3.5-transcribe-live) provides real-time streaming over WebSockets with sub-200ms interim latency and a 10-minute session limit. The Interactions API (gemini-3.5-transcribe) provides offline batch transcription with maximum 2.60% (AA-WER) and 5.04% (FLEURS) accuracy.'
+        - '@type': 'Question'
+          name: 'Does it support speaker diarization?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Yes. It natively identifies and labels up to 8 distinct speakers in a single audio channel with millisecond timestamp alignments in the Interactions API.'
+        - '@type': 'Question'
+          name: 'How does pricing compare to Chirp 3?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Gemini 3.5 Transcribe Live costs $0.0090/min, which is 44% cheaper than Google Cloud Chirp 3 ($0.0160/min) while reducing transcription finalization delay by 70%.'
 ---
 
 > **Executive Summary & Research Verdict**

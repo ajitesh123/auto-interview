@@ -726,3 +726,34 @@ Summary for Rahul:
 1. Rewrote the seventh post in the queue (best coding interview platforms, 3,608 impressions); we were not on Google page 1 and it was hidden from Google.
 2. Our product is no longer ranked second, and the made-up prices, "pass rates" and hidden AI text are gone; 10 platforms are now grouped by what they help with, each with facts and prices from its own page.
 3. New on the page: a scorecard to rate a practice coding round and get the drills to fix, a worked answer said out loud, and a 21-day plan. Same address, nothing deleted; the post is back in Google's index.
+
+## 2027-01-01 (Rahul's request, in chat: "best on Brave and Bing... research, plan, execute, don't stop")
+
+Research: docs/research/2027-01-01-bing-demand.md and docs/research/2027-01-01-plan-bing-brave.md. Many pages changed in one day on
+Rahul's explicit request (other engines first); the one-page-a-run rule for the scheduled task is unchanged.
+
+- **Speed:** the single vendors script file is gone (652 KB to 134 KB compressed per page, measured live); the 2.6 MB search index loads only on Ctrl+K.
+- **Crawl fixes (848 addresses crawled, plus the Ahrefs audit):** 10 dead links, about 96 links through redirects, 29 pages without a
+  share image, site-wide SoftwareApplication schema error, prep-plan ?role= duplicates.
+- **Prices shown as broken formulas** fixed in 21+ posts. Run `node scripts/fix-price-math.mjs` after editing any post with dollar prices.
+- **New page (Rahul OK, 1 Jan):** /resignation-letter, 7 letters and emails, last working day worked out, Word download.
+- **Pages rewritten for proven Bing searches:** /gratuity-calculator (two inputs, one answer, table), /notice-period-calculator,
+  /ats-resume-checker, /cv-templates (now "resume format in Word"; 2 new table-free ATS templates that score 99 and 100 in our
+  checker), /cv-templates/fresher, /free-resume-builder, /star-method, /tell-me-about-yourself, /interview-questions,
+  /free-mock-interview, /cover-letter, /fde, /why-should-we-hire-you, /salary-negotiation, /referral-message.
+- **Bing exclusions:** Webmaster Tools, Site Explorer, filter "URLs with guidelines issues" listed 13 pages: /star-method,
+  /why-should-we-hire-you, /salary-negotiation, /referral-message, /cv-templates/customer-success-manager,
+  /learn-ai/how-llms-are-trained, /learn-ai/n8n-ai-automation, /founders-office/cover-letter, /management-consultant/resume,
+  /product-manager/resume, /strategy-and-operations/resume, /data-analyst/cover-letter, /data-analyst/resume. The first 4 are
+  rewritten. Recheck the list weekly; the role resume pages may be seen as copies of /cv-templates/<role>.
+- **Statistics posts rebuilt:** ai-calling-statistics-benchmarks-data-2026 (our most linked page) had 47 numbers, nearly all unsourced. It now has
+  40, each with source, sample, date and link. ai-cold-calling-success-rates-statistics-2026 the same way.
+- **Titles and descriptions:** about 400 posts shortened to fit (52 of them open to Google). Article text and lastmod unchanged.
+  FAQ schema rebuilt from the visible FAQ on 28 open posts, removed on 4.
+- **Wrong claim fixed:** role Word templates were called "one column, ATS-readable"; they use tables. Pages now say so.
+- Brave: #2 for "founders office interview questions", #7 for "founders office salary india"; not in the top 20 for 6 other role queries. Brave blocks after about 8 searches.
+
+### For Rahul
+
+- voice-ai-calling-comparison-blind-test-tough-tongue-vs-gnani-vs-bolna-2026 reports a blind test with 150 people that scores two named
+  rivals low. No evidence in the repo. Did it happen? If not, the post should go.

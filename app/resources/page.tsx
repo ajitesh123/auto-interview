@@ -36,7 +36,7 @@ const CHECKED_LABEL = new Date(CHECKED_ON + 'T00:00:00Z').toLocaleDateString('en
 })
 
 const TITLE = 'Free Interview Prep Resources, Step by Step (2026)'
-const DESCRIPTION = `Tell us your role and where you are; get the free tools to use next, in order. Resume builder and checker, ${HUB_COUNT} role guides with ${QUESTION_COUNT} questions, ${CASE_COUNT} playable cases, a mock interview, salary tools and a printable checklist.`
+const DESCRIPTION = `Tell us your role and where you are, and get the free tools to use next: resume builder and checker, ${HUB_COUNT} role guides, a mock interview and salary tools.`
 
 export const metadata: Metadata = {
   title: TITLE,

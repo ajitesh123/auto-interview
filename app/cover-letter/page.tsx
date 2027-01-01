@@ -25,16 +25,17 @@ import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 
 const PAGE_URL = 'https://www.autointerviewai.com/cover-letter'
 // 25 Dec 2026: Lesson Cards rebuild. Builder first, new "Spot the weak line" game, reading in cards.
-const UPDATED = '2026-12-25'
-const TITLE = 'Cover Letter Builder, Format + 6 Samples (Free, No AI)'
+// 1 Jan 2027: fill-in template added; examples moved up, right after it.
+const UPDATED = '2027-01-01'
+const TITLE = 'Cover Letter Examples, Template and Free Builder (Word)'
 const DESC =
-  'Free cover letter builder: write it part by part, see the right format for email, PDF or a Naukri box, get 10 checks and a Word file. 6 samples. No AI, no sign-up.'
+  '6 full cover letter examples, a template to copy, and a free builder that checks your letter and saves it as a Word file. No sign-up.'
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   keywords:
-    'cover letter, cover letter format, cover letter builder, covering letter, cover letter for freshers, cover letter sample, cover letter template word',
+    'cover letter, cover letter examples, cover letter template, cover letter format, cover letter builder, covering letter, cover letter for freshers, cover letter sample, cover letter template word',
   alternates: { canonical: PAGE_URL },
   openGraph: {
     images: ['/static/images/og-interview-ready.png'],
@@ -260,6 +261,18 @@ const MOVES: { label: string; weak: string; strong: string }[] = [
   },
 ]
 
+// The fill-in letter in the Template section. Same five parts, in the same order, as the builder.
+const TEMPLATE = [
+  'Dear [Mr or Ms surname, or Hiring Manager],',
+  'I am applying for the [job title] role at [company], which I found on [where you saw it]. [One reason you want this job, taken from the job post or the company’s own work.]',
+  'At [company, college or project], I [what you did] for [who it was for]. Before that, [what the problem was]. I [the two or three steps you took], and [the result, with a number].',
+  'Your post also asks for [a skill from the job post]. I used it when I [a second, shorter example with a result], so I can start on that part of the work from the first week.',
+  'In my first month I would [one useful thing you would do, tied to something in the post]. I chose [company] because [a reason that would not fit any other company].',
+  'I have attached my resume. I would welcome a short call about the role. Thank you for your time.',
+  'Yours sincerely,',
+  '[Your name] · [phone] · [email] · [LinkedIn or portfolio link]',
+]
+
 const AI_PROMPT: AiPromptDef = {
   id: 'cover-letter-edit',
   title: 'Tighten my cover letter (your facts only)',
@@ -280,6 +293,10 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: 'What is the correct cover letter format?',
     a: `A greeting, then 3 to 5 short paragraphs on one page: the role and why you want it, one or two proof stories with numbers, why this company and what you would do first, and a close that asks for a conversation. The UK National Careers Service and Prospects both describe 3 to 5 paragraphs; MIT says no longer than one page at 10 to 12 point. In an email the letter goes in the body with a subject line; in a portal box you drop the greeting and signature.`,
+  },
+  {
+    q: 'Is there a free cover letter template I can copy?',
+    a: 'Yes, on this page. Copy the template and replace everything in brackets with your own facts, or fill the same five parts in the builder and download the letter as a Word file. Both are free and need no sign-up.',
   },
   {
     q: 'How long should a cover letter be?',
@@ -371,12 +388,13 @@ function Chevron() {
 
 const SECTIONS = [
   { id: 'builder', label: 'Builder' },
+  { id: 'template', label: 'Template' },
+  { id: 'samples', label: 'Examples' },
   { id: 'game', label: 'Spot the weak line' },
   { id: 'format', label: 'Format' },
   { id: 'length', label: 'Length' },
   { id: 'need', label: 'Do you need one?' },
   { id: 'example', label: 'Weak vs strong' },
-  { id: 'samples', label: 'Samples' },
   { id: 'ai', label: 'Using AI' },
   { id: 'roles', label: 'By role' },
   { id: 'faq', label: 'FAQ' },
@@ -528,9 +546,9 @@ export default function CoverLetterPage() {
           </nav>
 
           <header className="mt-3 max-w-3xl">
-            <p className={kicker}>Cover letter builder · Updated 25 Dec 2026</p>
+            <p className={kicker}>Cover letter builder · Updated 1 Jan 2027</p>
             <h1 className="mt-3 text-h1 font-bold tracking-[-0.02em] text-fg sm:text-display">
-              Cover letter builder, format and samples
+              Cover letter builder, template and examples
             </h1>
             <p className="mt-3 text-body-lg text-fg-2">
               Write a one-page cover letter part by part, and see what to fix before you send it.
@@ -594,7 +612,7 @@ export default function CoverLetterPage() {
           <section aria-labelledby="short-t">
             <p className={kicker}>In short</p>
             <h2 id="short-t" className="mt-2 text-h2 font-bold tracking-[-0.01em] text-fg">
-              A cover letter in three rules
+              What is a cover letter, and what goes in it?
             </h2>
             <p className="mt-3 max-w-2xl text-body text-fg-2">
               A cover letter (covering letter) is a one-page note, usually {TARGET.attach.min} to{' '}
@@ -625,6 +643,88 @@ export default function CoverLetterPage() {
               </li>
             </ul>
           </section>
+
+          {/* ---------- Template ---------- */}
+          <Section
+            id="template"
+            meta="Cover letter template · copy and fill in"
+            title="Cover letter template"
+            intro="Copy the text, then replace everything in [brackets]. If you cannot fill a bracket with a fact, cut that sentence."
+          >
+            <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-3">
+              <div className="min-w-0 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-7 lg:col-span-2">
+                <p className="text-caption text-fg-3">Tap the letter once to select all of it.</p>
+                <div className="mt-3 select-all space-y-3 break-words text-body leading-relaxed text-fg">
+                  {TEMPLATE.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-3">
+                <div className="rounded-3xl bg-sun-soft p-5">
+                  <h3 className="text-h4 font-bold text-fg">Want it as a Word file?</h3>
+                  <p className="mt-1.5 text-small text-fg-2">
+                    Fill the same five parts in the builder. It checks the letter and saves it as a
+                    Word file.
+                  </p>
+                  <a
+                    href="#builder"
+                    className={`${pillBtn} mt-4 bg-signal text-white hover:opacity-90`}
+                  >
+                    Use the builder
+                  </a>
+                </div>
+                <div className={flat}>
+                  <h3 className="text-h4 font-bold text-fg">Sending it by email or portal?</h3>
+                  <p className="mt-1.5 text-small text-fg-2">
+                    Email: put the role and your name in the subject line, and the letter in the
+                    body. Portal box: drop the greeting and the sign-off.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Section>
+
+          {/* ---------- Samples ---------- */}
+          <Section
+            id="samples"
+            meta={`Cover letter examples · ${SAMPLES.length} in full, all fictional`}
+            title="Cover letter examples for freshers, interns, career changers and experienced hires"
+            intro="Every person, company and number below is made up. Open one in the builder and replace each line with your own facts. The checks will tell you what you missed."
+          >
+            <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+              {SAMPLES.map((s, i) => {
+                const r = check(s.draft)
+                return (
+                  <details key={s.id} className={`group ${flat}`} open={i === 0}>
+                    <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3">
+                      <span className="min-w-0">
+                        <span className="block text-h4 font-bold text-fg">{s.title}</span>
+                        <span className="mt-1 block text-caption text-fg-3">
+                          {s.who} · {r.bodyWords} words · {r.passed} of {r.checks.length} checks
+                        </span>
+                      </span>
+                      <Chevron />
+                    </summary>
+                    <div className="mt-4">
+                      <p className="rounded-2xl bg-sun-soft px-4 py-3 text-small text-fg">
+                        <span className="font-semibold">Why it works:</span> {s.note}
+                      </p>
+                      <div className="mt-4">
+                        <LetterText draft={s.draft} />
+                      </div>
+                      <a
+                        href={`/cover-letter?sample=${s.id}#builder`}
+                        className={`${pillBtn} mt-5 bg-signal text-white hover:opacity-90`}
+                      >
+                        Edit this sample in the builder
+                      </a>
+                    </div>
+                  </details>
+                )
+              })}
+            </div>
+          </Section>
 
           {/* ---------- Game ---------- */}
           <Section
@@ -995,47 +1095,6 @@ export default function CoverLetterPage() {
                   </li>
                 ))}
               </ol>
-            </div>
-          </Section>
-
-          {/* ---------- Samples ---------- */}
-          <Section
-            id="samples"
-            meta={`Samples · ${SAMPLES.length} cover letters, all fictional`}
-            title="Cover letter samples for freshers, interns, switchers and experienced hires"
-            intro="Every person, company and number below is made up. Open one in the builder and replace each line with your own facts. The checks will tell you what you missed."
-          >
-            <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
-              {SAMPLES.map((s, i) => {
-                const r = check(s.draft)
-                return (
-                  <details key={s.id} className={`group ${flat}`} open={i === 0}>
-                    <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3">
-                      <span className="min-w-0">
-                        <span className="block text-h4 font-bold text-fg">{s.title}</span>
-                        <span className="mt-1 block text-caption text-fg-3">
-                          {s.who} · {r.bodyWords} words · {r.passed} of {r.checks.length} checks
-                        </span>
-                      </span>
-                      <Chevron />
-                    </summary>
-                    <div className="mt-4">
-                      <p className="rounded-2xl bg-sun-soft px-4 py-3 text-small text-fg">
-                        <span className="font-semibold">Why it works:</span> {s.note}
-                      </p>
-                      <div className="mt-4">
-                        <LetterText draft={s.draft} />
-                      </div>
-                      <a
-                        href={`/cover-letter?sample=${s.id}#builder`}
-                        className={`${pillBtn} mt-5 bg-signal text-white hover:opacity-90`}
-                      >
-                        Edit this sample in the builder
-                      </a>
-                    </div>
-                  </details>
-                )
-              })}
             </div>
           </Section>
 

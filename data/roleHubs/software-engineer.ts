@@ -1474,7 +1474,7 @@ const softwareEngineer: RoleHub = {
       title: 'Software engineer CV template',
       url: '/cv-templates/software-engineer',
       kind: 'Our guide',
-      why: 'A single-column CV layout that applicant tracking systems read as plain text, with sample bullets.',
+      why: 'A one-page CV in Word with sample bullets. Save it as a PDF before you upload it.',
       free: true,
     },
     {

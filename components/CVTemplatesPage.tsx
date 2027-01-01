@@ -10,24 +10,32 @@ import { KIT_PATHS, ROLE_KITS } from '@/data/roleKits'
 // One source for the visible FAQ and the FAQPage schema (app/cv-templates/page.tsx).
 export const CV_FAQ: { q: string; a: string }[] = [
   {
+    q: 'How do I download a resume format in Word for free?',
+    a: 'Choose your role on this page and press “Download Word file”. You get a .docx that opens in Word, Google Docs or LibreOffice. There is no sign-up and no payment. Replace the sample text with your own, then save a PDF copy to send.',
+  },
+  {
+    q: 'Which resume format is best for freshers?',
+    a: 'One page with education at the top, then internships, projects, positions of responsibility and skills. If you have no internship, move projects up. Recruiters can see your strongest proof first, and nothing on the page looks empty.',
+  },
+  {
     q: 'What makes a resume (CV) template ATS-friendly?',
-    a: 'Real text rather than text boxes, images or skill bars; plain section headings (Education, Experience, Skills); contact details in the body rather than in the page header; and a .docx or text-based PDF file. Harvard’s template is a single column. Our Indian-format templates use simple tables for labels, marks and dates, the layout placement cells expect; if a job portal jumbles it when you upload, paste the text or use the Harvard layout for that application. No template can promise you pass a screen: recruiters search the text for skills, so what you write matters more than the layout.',
+    a: 'Real text rather than text boxes, images or skill bars; plain section headings (Education, Experience, Skills); and contact details in the body rather than in the page header. Our role templates meet those three, but they use simple tables for labels, marks and dates. In a Word file tables can confuse a parser, so save yours as a PDF, or use the Classic layout in our free builder if a portal accepts only Word. No template can promise you pass a screen: recruiters search the text for skills, so what you write matters more than the layout.',
   },
   {
     q: 'Should I use a resume or a CV in India?',
-    a: 'In Indian job posts and campus placements the two words mean the same one-to-two page document. Our Word templates use the one-page table format that placement cells and Indian recruiters know (marks, positions of responsibility, a label beside each bullet). For US and UK applications, the Harvard bullet template is the safer starting point.',
+    a: 'In Indian job posts and campus placements the two words mean the same one-to-two page document. Our Word templates use the one-page table format common in campus placements (marks, positions of responsibility, a label beside each line). For US and UK applications, a plain one-column layout is the safer starting point.',
   },
   {
     q: 'Should I send my resume as Word or PDF?',
-    a: 'Send the format the job post asks for. If it does not say, a PDF exported from Word or Google Docs keeps your layout, and a .docx is easy for recruiters to edit. Both are read as text by applicant tracking systems as long as the PDF was exported, not scanned.',
+    a: 'Send the format the job post asks for. If it does not say, a PDF exported from Word or Google Docs keeps your layout. Applicant tracking systems can read both as text, as long as the PDF was exported and not scanned.',
   },
   {
     q: 'Are these templates free?',
-    a: 'Yes. Our 10 Word templates download directly with no sign-up. The Harvard template comes from Harvard’s Mignone Center for Career Success, which publishes it free; we link to its own files and are not affiliated with Harvard.',
+    a: 'Yes. Our Word templates download directly with no sign-up. The Harvard template comes from Harvard’s Mignone Center for Career Success, which publishes it free; we link to its own files and are not affiliated with Harvard.',
   },
   {
     q: 'Should my resume have a photo, age or date of birth?',
-    a: 'No. Recruiters do not need them, and leaving them out keeps attention on your work. Our templates leave out photo, age, gender and date of birth on purpose.',
+    a: 'No, unless the job post asks. Leaving them out keeps attention on your work. Our templates leave out photo, age, gender and date of birth on purpose.',
   },
 ]
 

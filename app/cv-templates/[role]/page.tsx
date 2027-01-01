@@ -26,6 +26,8 @@ interface PageProps {
 }
 
 const UPDATED = '18 Nov 2026'
+/** Pages reworked after UPDATED, by slug. */
+const UPDATED_ON: Record<string, string> = { fresher: '1 Jan 2027' }
 const HARVARD_PAGE =
   'https://careerservices.fas.harvard.edu/resources/bullet-point-resume-template/'
 
@@ -76,6 +78,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
   }
 }
+
+const FRESHER_FORMAT = [
+  ['Name and contact', 'Name, phone, email, city and one link such as LinkedIn or GitHub.'],
+  [
+    'Education',
+    'Degree, college, year and marks. Add Class XII and Class X for campus placements.',
+  ],
+  [
+    'Internships',
+    'Company, role, dates, and two or three lines on what you did. Skip it if you have none.',
+  ],
+  ['Projects', 'What you built, the tools you used and what came of it. Two good ones are enough.'],
+  [
+    'Positions of responsibility',
+    'Clubs, fests, sports or volunteering, with the size of the team or event.',
+  ],
+  ['Skills', 'Tools and languages you can answer questions on. Leave out “hard-working”.'],
+]
 
 const pl = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
@@ -203,7 +223,7 @@ export default async function RoleCVPage({ params }: PageProps) {
   const r = roleData.roleName
   const deep = CV_DEEP[roleData.slug]
   const short = r.replace(/\s*\(.*\)$/, '')
-  const updated = deep?.updated ?? UPDATED
+  const updated = deep?.updated ?? UPDATED_ON[roleData.slug] ?? UPDATED
   const faqs = deep ? deep.faqs : roleData.faqs
   // The sample on this page in the resume builder's shape (lib/cvPrefill.ts)
   const prefill = deep
@@ -350,6 +370,50 @@ export default async function RoleCVPage({ params }: PageProps) {
               </div>
             )}
           </div>
+
+          {roleData.slug === 'fresher' && (
+            <Section
+              id="format"
+              meta="One page · in this order"
+              title="Resume format for freshers, section by section"
+              intro={
+                <>
+                  Want it already laid out? Our student resume is a one-page Word file with marks,
+                  projects and positions filled in as a made-up sample.{' '}
+                  <a href={CV_DEEP['internship-resume'].docx} download className={link}>
+                    Download the student resume in Word
+                  </a>
+                  .
+                </>
+              }
+            >
+              <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {FRESHER_FORMAT.map(([t, b], i) => (
+                  <li key={t} className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sun text-small font-bold text-fg"
+                    >
+                      {i + 1}
+                    </span>
+                    <h3 className="mt-3 text-h4 font-bold text-fg">{t}</h3>
+                    <p className="mt-1 text-small text-fg-2">{b}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-5 max-w-prose text-body text-fg-2">
+                When it is full, save it as a PDF and check it in the{' '}
+                <Link href="/ats-resume-checker" className={link}>
+                  free ATS resume checker
+                </Link>
+                . All our roles are on the{' '}
+                <Link href="/cv-templates" className={link}>
+                  resume format in Word
+                </Link>{' '}
+                page.
+              </p>
+            </Section>
+          )}
 
           {deep && (
             <>
