@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
 import type { RoleHub } from '@/data/roleHubs/types'
 import { KIT_PATHS } from '@/data/roleKits'
+import type { KitGuide } from '@/data/roleKits/types'
 import { ArrowRightIcon } from '@/components/roleHub/icons'
 import KitStrip from './KitStrip'
 import { linkCard, tint } from '@/components/roleHub/tones'
@@ -53,6 +54,37 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
     >
       {children}
     </div>
+  )
+}
+
+/** A table only one role needs, as cards at every width (so the words appear once in the HTML). */
+export function GuideTable({ guide }: { guide: KitGuide }) {
+  return (
+    <>
+      <ul className="space-y-3">
+        {guide.rows.map(([head, ...cells]) => (
+          <li
+            key={head}
+            className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6"
+          >
+            <h3 className="text-h4 font-bold text-fg">{head}</h3>
+            <dl className="mt-3 grid gap-4 md:grid-cols-3">
+              {cells.map((c, i) => (
+                <div key={guide.columns[i + 1]}>
+                  <dt className="text-caption font-semibold text-signal-strong">
+                    {guide.columns[i + 1]}
+                  </dt>
+                  <dd className="mt-1 text-small leading-relaxed text-fg-2">{c}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <p className="max-w-[68ch] text-small leading-relaxed text-fg-2">
+        {guide.note} The example lines are made up.
+      </p>
+    </>
   )
 }
 

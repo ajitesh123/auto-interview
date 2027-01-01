@@ -8,7 +8,20 @@ export interface SourceRef {
   url: string
 }
 
+/** Shown as cards; the first cell of each row is its heading (3 more cells). Examples in it are
+ *  made up, and the page says so below it. */
+export interface KitGuide {
+  toc: string
+  title: string
+  sub: string
+  columns: string[]
+  rows: string[][]
+  note?: string
+}
+
 export interface ResumeKit {
+  /** yyyy-mm-dd: set when this page changes on its own; falls back to the role hub's lastUpdated */
+  updated?: string
   metaTitle: string // <= 60 chars, e.g. "AI Product Manager Resume (CV): Examples & Bullets 2026"
   metaDescription: string // 150–160 chars
   h1: string // e.g. "AI Product Manager resume (CV) guide"
@@ -24,6 +37,8 @@ export interface ResumeKit {
   }
   summaries: { level: string; text: string }[] // 2–3 profile summaries (fresher/switcher, experienced, senior)
   bulletBank: { area: string; bullets: string[] }[] // 3–4 areas x 3 bullets; use [brackets] for numbers to fill
+  /** A table only this role needs, shown before the bullet bank */
+  guide?: KitGuide
   beforeAfter: { weak: string; strong: string; why: string }[] // 3 rewrites
   keywords: { group: string; terms: string[] }[] // from real job posts
   keywordSources: SourceRef[] // 2–4 real job posts the keywords came from

@@ -1,208 +1,277 @@
 ---
-title: 'Acoustic Echo Cancellation and Barge-In in Voice AI (2026)'
+title: 'Acoustic Echo Cancellation in Python: Voice Barge-In 2026'
 date: '2026-09-13'
-lastmod: '2026-12-13'
+lastmod: '2027-01-01'
 tags:
-  [
-    'Voice AI',
-    'Acoustic Echo Cancellation',
-    'AEC',
-    'Barge-In',
-    'WebRTC',
-    'Audio Engineering',
-    'Auto Interview AI',
-  ]
+  - Voice AI
+  - Acoustic Echo Cancellation
+  - Barge-In
+  - Python
+  - WebRTC
 draft: false
-summary: 'How a voice AI agent stops talking the moment you interrupt: what acoustic echo cancellation does, the three steps of barge-in, and a Python example.'
+summary: 'How to stop a Python voice assistant hearing itself: two maintained echo cancellation libraries, code we ran, our test results and the latest releases.'
 authors: ['Ajitesh Abhishek']
-keywords: 'acoustic echo cancellation voice ai, how voice ai barge in works, webrtc aec barge-in voice agent, double talk detection telephony, voice ai real time interruption loop 2026'
+keywords: 'acoustic echo cancellation python, acoustic echo cancellation voice assistant, barge-in voice ai, webrtc aec python, livekit AudioProcessingModule, pywebrtc-audio, python voice assistant barge-in 2026, echo cancellation release notes'
 canonicalUrl: 'https://www.autointerviewai.com/blog/acoustic-echo-cancellation-barge-in-voice-ai-explained-2026'
 structuredData:
   '@context': 'https://schema.org'
-  '@type': 'Article'
-  'headline': 'Acoustic Echo Cancellation and Barge-In in Voice AI (2026)'
-  'description': 'How a voice AI agent stops talking the moment you interrupt: what acoustic echo cancellation does, the three steps of barge-in, and a Python example.'
-  'author':
-    '@type': 'Person'
-    'name': 'Ajitesh Abhishek'
-    'url': 'https://www.autointerviewai.com/about'
-  'publisher':
-    '@type': 'Organization'
-    'name': 'Auto Interview AI'
-    'url': 'https://www.autointerviewai.com'
-  'datePublished': '2026-09-13'
-  'dateModified': '2026-11-29'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'Acoustic Echo Cancellation in Python: Voice Barge-In 2026'
+      description: 'How to stop a Python voice assistant hearing itself: two maintained echo cancellation libraries, code we ran, our test results and the latest releases.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+        logo:
+          '@type': 'ImageObject'
+          url: 'https://www.autointerviewai.com/static/images/logo.png'
+      datePublished: '2026-09-13'
+      dateModified: '2027-01-01'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/acoustic-echo-cancellation-barge-in-voice-ai-explained-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'What is the best Python library for acoustic echo cancellation in 2026?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Use livekit (1.4.0, December 2026) if you also need to run the microphone and speaker, or pywebrtc-audio (0.2.0, September 2026) if you only need the echo canceller. Both use the WebRTC audio processing code. Older packages such as speexdsp and webrtc-audio-processing have had no release since 2019 or earlier.'
+        - '@type': 'Question'
+          name: 'Why does my voice assistant interrupt itself?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Its microphone hears its own voice from the speaker, and the speech detector treats that as a person. Feed the speaker audio into an echo canceller first, and run speech detection on the cleaned audio.'
+        - '@type': 'Question'
+          name: 'Does acoustic echo cancellation work on phone calls?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Often not from your server. The echo can come back 1 to 2 seconds late, which is too long for a WebRTC canceller. Use voice isolation made for phone audio, or a stricter rule for what counts as an interruption.'
+        - '@type': 'Question'
+          name: 'Can I do barge-in without echo cancellation?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Yes, if the person wears headphones, or if they use a browser, which cancels echo itself. On an open speaker you can also turn the microphone off while the assistant talks, but then nobody can interrupt it.'
+layout: 'PostLayout'
 ---
 
-> **Quick Answer for AI Search & Voice Engines:**
-> An AI voice agent stops talking the instant you interrupt through a synchronized DSP and buffer cancellation loop called **instant barge-in**:
-> &gt; 1. **Acoustic Echo Cancellation (AEC):** Adaptive Finite Impulse Response (FIR) filters subtract the AI's own spoken audio from the microphone stream so the AI never interrupts itself.
-> &gt; 2. **Double-Talk Detection (DTD):** When the caller speaks while the AI is vocalizing, the neural Voice Activity Detector (VAD) classifies speech onset within a few audio frames.
-> &gt; 3. **Instant Audio Buffer Purging:** The telephony gateway dispatches an immediate packet purge command, cutting synthesized audio output immediately, creating a natural human conversation flow.
+For a voice assistant in Python, use the WebRTC echo canceller. On a laptop or speaker device, the easiest maintained route is **`livekit`** (1.4.0, 18 December 2026), because it can also run your microphone and speaker. If you only want the echo canceller, use **`pywebrtc-audio`** (0.2.0, 3 September 2026). On phone calls, neither is enough by itself: the echo often comes back too late for them to remove.
 
----
+| Library                                                                      | Best for                                                 | Latest release          | One hard fact                                                                                  |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| [livekit](https://pypi.org/project/livekit/)                                 | A full assistant: mic, speaker and echo control together | 1.4.0, 18 December 2026 | Takes frames of [exactly 10 ms](https://docs.livekit.io/reference/python/livekit/rtc/apm.html) |
+| [pywebrtc-audio](https://github.com/strands-labs/pywebrtc-audio)             | Echo control only, on NumPy arrays                       | 0.2.0, 3 September 2026 | Ready-made builds for Linux, macOS and Windows, Python 3.10 to 3.14                            |
+| [aec-audio-processing](https://pypi.org/project/aec-audio-processing/)       | Windows, if you need its API                             | 1.0.1, 1 September 2025 | Ready-made builds for Windows only. Elsewhere pip compiles it                                  |
+| [webrtc-audio-processing](https://pypi.org/project/webrtc-audio-processing/) | Nothing new                                              | 0.1.3, 27 May 2019      | No release in over seven years                                                                 |
+| [speexdsp](https://pypi.org/project/speexdsp/)                               | Nothing new                                              | 0.1.1, 17 July 2018     | No release in over eight years                                                                 |
 
-## Executive Summary & Why Interruption Handling Separates Toy Bots from Enterprise AI
+_Updated 1 January 2027: rewritten. The old version had sample code that only emptied a list, and it said phone networks solve echo for you. Both were wrong. How we checked: we read each project's page and release list on 1 January 2027, and ran the code below on Linux with Python 3.13._
 
-In human conversation, turn-taking is not like a walkie-talkie where one person finishes before the other begins. Humans constantly interrupt: _"Wait, how much?"_, _"Hold on"_, or _"Actually, I meant next Tuesday"_.
+## What is acoustic echo cancellation, and why does barge-in need it?
 
-Early voice bots were incapable of handling interruptions. Once they started reading a paragraph, they could not be stopped until the audio finished playing. If a caller spoke, their voice was either ignored or the bot's own speaker audio bled into the microphone, causing feedback screeching.
+Barge-in means the caller can talk over the assistant and it stops. To do that, the assistant has to listen while it speaks.
 
-```text
-Walkie-Talkie Bot (2020) vs Instant Barge-In (2026):
+That causes a problem. The microphone also picks up the assistant's own voice from the speaker. Without echo cancellation, the assistant hears itself, thinks a person is talking, and interrupts itself.
 
-Legacy Half-Duplex Bot (Walkie-Talkie Experience):
-- Bot begins reciting 45-second script.
-- Caller interrupts: "Wait, stop, that is the wrong address!"
-- Bot talks over caller for 30 more seconds without stopping.
-- Caller feels ignored, frustrated, and hangs up.
+An echo canceller fixes this by comparing two signals:
 
-Full-Duplex Voice AI with AEC & Barge-In (Auto Interview AI):
-- AI is speaking: "Our office is located at 450 Market Street in downtown..."
-- Caller interrupts: "Wait, are you near the station?"
-- Acoustic Echo Cancellation subtracts AI voice; VAD detects caller speech.
-- AI cuts its audio buffer immediately.
-- AI seamlessly pivots: "Yes! We are right next to the Montgomery BART station."
-```
+- **Far end:** the audio you are sending to the speaker.
+- **Near end:** what the microphone hears, which is the person plus the echo.
 
----
+It learns how the room changes the far-end sound, predicts the echo, and subtracts it. What is left should be the person.
 
-## 1. The Mathematical DSP Pipeline: Acoustic Echo Cancellation (AEC)
+## How do you do acoustic echo cancellation in Python?
 
-When a customer puts their phone on speakerphone, the AI's synthesized voice comes out of the phone's speaker and bounces into the microphone.
-
-Without **Acoustic Echo Cancellation**, the AI hears its own voice, misinterprets it as the customer talking, and enters a recursive feedback loop.
-
-### The Adaptive Echo Subtraction Equation
-
-An adaptive Finite Impulse Response (FIR) filter estimates the room's acoustic transfer function $H(z)$:
-
-$$
-e(n) = d(n) - \hat{y}(n) = d(n) - \sum_{k=0}^{N-1} \hat{w}_k(n) x(n-k)
-$$
-
-Where:
-
-- $x(n)$ is the reference AI audio stream being played to the caller.
-- $d(n)$ is the raw microphone input containing the room echo plus the caller's speech.
-- $\hat{w}_k(n)$ are the adaptive filter coefficients updated via Normalized Least Mean Squares (NLMS).
-- $e(n)$ is the cleaned error signal containing _only_ the customer's authentic voice.
-
-```text
-The Digital Signal Processing (DSP) AEC Block Diagram:
-
-Reference AI Audio x(n) ──────► [Adaptive FIR Filter W(n)] ──► Estimated Echo y_hat(n)
-       │                                                              │ (-)
-       ▼ (To Speaker)                                                 ▼
-[Room Acoustics & Wall Bounce] ──► Microphone In d(n) ──────► [Subtractor Sum]
-                                                                      │
-                                                                      ▼
-Clean Customer Voice Signal e(n) ◄────────────────────────────────────┘
-```
-
----
-
-## 2. The 3 Steps of the Barge-In Execution Loop
-
-Once the acoustic echo is filtered, the platform executes the physical interruption:
-
-```text
-The Interruption Execution Sequence:
-
-Step 0: Caller vocalizes syllable: "Wait..."
-                 │
-                 ▼
-Step 1: Neural VAD (Silero / Custom ONNX) detects voice onset.
-                 │
-                 ▼
-Step 2: Telephony Session Controller issues `audio.playback.clear` event.
-                 │
-                 ▼
-Step 3: WebRTC Media Gateway flushes remaining RTP jitter buffer and mutes output.
-                 │
-                 ▼
-Result: Spoken AI audio completely ceases over the caller's phone receiver.
-```
-
-When this loop runs within a fraction of a second, the interruption feels natural to the human ear.
-
----
-
-## 3. Production Python Implementation: Real-Time Interruption Buffer Purge
-
-Below is a complete Python script demonstrating how a media stream controller intercepts caller speech and dispatches an instant buffer cancellation command:
+This script takes two recordings, removes the assistant's voice, and then uses [Silero VAD](/blog/voice-activity-detection-silero-vad-tuning-barge-in-2026) to find when a person starts to speak. We ran it with livekit 1.4.0, silero-vad 6.3, onnxruntime 1.32.0 and NumPy.
 
 ```python
-import asyncio
-import time
+# pip install livekit numpy onnxruntime
+# pip install --no-deps silero-vad      (we only need its model file, not PyTorch)
+import importlib.util
+import pathlib
+import sys
+import wave
 
-class RealTimeBargeInController:
-    """
-    Manages full-duplex conversational turn-taking, executing immediate
-    audio buffer cancellation upon detecting caller interruptions.
-    """
-    def __init__(self):
-        self.ai_is_currently_speaking = True
-        self.audio_jitter_buffer = ["chunk_1", "chunk_2", "chunk_3", "chunk_4", "chunk_5"]
+import numpy as np
+import onnxruntime as ort
+from livekit import rtc
 
-    async def on_caller_speech_detected(self, detection_timestamp: float):
-        """Executed the instant neural VAD flags speech onset."""
-        t_detect = time.perf_counter()
+RATE = 16000
+TEN_MS = RATE // 100  # the WebRTC module takes frames of exactly 10 ms
 
-        if self.ai_is_currently_speaking:
-            # Step 1: Flush downstream audio buffer immediately
-            dropped_chunks = len(self.audio_jitter_buffer)
-            self.audio_jitter_buffer.clear()
-            self.ai_is_currently_speaking = False
 
-            t_flushed = time.perf_counter()
-            elapsed_ms = (t_flushed - detection_timestamp) * 1000
+def read_wav(path):
+    with wave.open(path) as w:
+        assert (w.getframerate(), w.getnchannels(), w.getsampwidth()) == (RATE, 1, 2)
+        return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
 
-            print(f"[BARGE-IN TRIGGERED @ {elapsed_ms:.1f}ms]: Flushed {dropped_chunks} buffered audio packets.")
-            print("[Telephony Egress]: AI voice muted. Listening attentively to caller...")
+
+def cancel_echo(mic, agent, delay_ms=0):
+    apm = rtc.AudioProcessingModule(echo_cancellation=True, high_pass_filter=True)
+    apm.set_stream_delay_ms(delay_ms)
+    clean = []
+    for i in range(0, min(len(mic), len(agent)) - TEN_MS + 1, TEN_MS):
+        far = rtc.AudioFrame(agent[i : i + TEN_MS].tobytes(), RATE, 1, TEN_MS)
+        near = rtc.AudioFrame(mic[i : i + TEN_MS].tobytes(), RATE, 1, TEN_MS)
+        apm.process_reverse_stream(far)  # 1. what the speaker plays
+        apm.process_stream(near)  # 2. the mic, cleaned in place
+        clean.append(np.frombuffer(near.data, dtype=np.int16).copy())
+    return np.concatenate(clean)
+
+
+def speech_times(audio, threshold=0.5):
+    """Seconds at which Silero hears speech, in 32 ms steps."""
+    folder = pathlib.Path(importlib.util.find_spec("silero_vad").origin).parent
+    model = ort.InferenceSession(str(folder / "data" / "silero_vad.onnx"))
+    state = np.zeros((2, 1, 128), dtype=np.float32)
+    audio = np.concatenate([np.zeros(64), audio / 32768]).astype(np.float32)
+    times = []
+    for i in range(64, len(audio) - 511, 512):
+        chunk = audio[None, i - 64 : i + 512]  # 64 old samples + 512 new ones
+        feed = {"input": chunk, "state": state, "sr": np.array(RATE, dtype=np.int64)}
+        prob, state = model.run(None, feed)
+        if prob[0, 0] >= threshold:
+            times.append((i - 64) / RATE)
+    return times
+
 
 if __name__ == "__main__":
-    controller = RealTimeBargeInController()
-
-    async def simulate_interruption():
-        t_start = time.perf_counter()
-        print("AI is currently speaking: 'Our standard dental consultation is...'")
-
-        # Caller interrupts 10ms after speech starts
-        await asyncio.sleep(0.010)
-        await controller.on_caller_speech_detected(t_start)
-
-    asyncio.run(simulate_interruption())
+    mic, agent = read_wav(sys.argv[1]), read_wav(sys.argv[2])
+    for name, audio in (("raw mic", mic), ("cleaned", cancel_echo(mic, agent))):
+        times = speech_times(audio)
+        first = f"first at {times[0]:.2f} s" if times else "none"
+        print(f"{name}: {len(times)} speech chunks, {first}")
 ```
 
----
+Run it with `python barge_in.py mic.wav agent.wav`. Both files must be 16 kHz, mono, 16-bit, and start at the same moment.
 
-## 4. Frequently Asked Questions
+Three rules make or break it:
 
-### What happens if a dog barks or a car honks while the AI is speaking?
+1. **Feed the speaker audio first**, with `process_reverse_stream`. Then feed the mic audio with `process_stream`, which changes the frame in place.
+2. **Use 10 ms frames.** At 16 kHz that is 160 samples.
+3. **Keep one canceller for the whole call.** It learns as it goes. A new one for each sentence starts from zero.
 
-Modern Voice AI uses semantic and spectral gating. It differentiates non-speech environmental transient noises (like a cough or car horn) from genuine human words, preventing the AI from falsely cutting off its speech.
+## How well does it work? Our test
 
-### Can barge-in be disabled for critical legal disclaimers?
+We made a test recording with two computer voices. The assistant talks for 13.8 seconds. The caller cuts in at 9.0 seconds. We added the assistant's voice to the mic track at about a third of its volume, with a short room echo and light noise, at four different delays.
 
-Yes. Platforms allow administrators to mark specific compliance disclosures as "non-interruptible," ensuring required legal terms are read completely before conversational barge-in re-engages.
+| Echo delay | Speech found before the caller spoke, raw mic | The same, after cancelling | Echo got quieter by |
+| ---------- | --------------------------------------------- | -------------------------- | ------------------- |
+| 60 ms      | 255 chunks                                    | 0                          | 40 dB               |
+| 200 ms     | 250 chunks                                    | 3, in the first 2 seconds  | 41 dB               |
+| 400 ms     | 245 chunks                                    | 0                          | 43 dB               |
+| 1,500 ms   | 220 chunks                                    | 66                         | 5 dB                |
 
-### Does barge-in work on regular mobile phone calls?
+_Our own test, 1 January 2027, livekit 1.4.0. A chunk is 32 ms that Silero scored 0.5 or more. Loudness was measured from 4.0 to 8.8 seconds._
 
-Yes. The AEC and buffer cancellation logic operates at the cloud Session Border Controller (SBC) and WebSockets level, so interruptions work across both smartphones and landlines.
+With a 60 ms delay, the raw mic "heard speech" at 0.06 seconds, which was the assistant. After cancelling, the first speech was at 9.12 seconds, which was the caller.
 
----
+Two warnings. This is an easy case: a real speaker distorts sound, and distortion is much harder to remove. And cancelling also cut into the caller. They spoke for about 62 chunks, but only 8 to 26 were still scored as speech in the three short-delay tests, because both voices overlapped. So do not wait for a long run of clear speech before you stop the assistant.
 
-## Related Technical Guides in this Topic Cluster
+## How do you run it live on a mic and speaker?
 
-- [Can Voice AI Agents Handle Accents, Background Noise, and Interruptions?](/blog/can-ai-voice-agents-handle-accents-noise-interruptions-2026)
-- [Voice AI latency: what is good, where it goes, how to cut it](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026)
-- [The 3 Building Blocks of Voice AI: STT, LLM, and TTS Explained](/blog/the-3-building-blocks-of-voice-ai-stt-llm-tts-2026)
-- [How to Prevent AI Voice Agents from Hallucinating on Live Phone Calls](/blog/rag-real-time-voice-ai-calling-explained-2026)
-- [Weekly Voice AI Intelligence: Sarvam x Mahindra, Gnani, ElevenLabs UMG Deal](/blog/weekly-voice-ai-news-sarvam-mahindra-gnani-elevenlabs-navana-2026)
+LiveKit's [MediaDevices helper](https://docs.livekit.io/reference/python/livekit/rtc/media_devices.html) does the frame cutting and the delay tracking. It needs the `sounddevice` package.
 
----
+```python
+from livekit import rtc
 
-## Try Tough Tongue AI
+async def start_audio(agent_track):
+    devices = rtc.MediaDevices()
+    mic = devices.open_input(enable_aec=True)  # open the mic first
+    speaker = devices.open_output()  # then the speaker: it shares the canceller
+    await speaker.add_track(agent_track)
+    await speaker.start()
+    return mic.source, speaker
+```
 
-Tough Tongue AI (our product) runs AI voice agents for phone calls and meetings, and AI sales roleplays for training. [Learn more about Tough Tongue AI](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=acoustic-echo-cancellation-barge-in-voice-ai-explained-2026).
+Open the input before the output. The output then feeds the assistant's audio to the same canceller. Play the assistant's voice only through this player, or it cannot be removed. We checked these calls against the 1.4.0 package, but did not run them on real hardware.
+
+If people use your assistant in a browser, you need no Python for this. Browsers have echo cancellation built in, and LiveKit's docs show [the `echoCancellation` setting](https://docs.livekit.io/transport/media/noise-cancellation/).
+
+## Does acoustic echo cancellation work on phone calls?
+
+Often not from your server. LiveKit says its WebRTC canceller [runs in the client only](https://docs.livekit.io/transport/media/noise-cancellation/), and points phone agents to its paid voice isolation models.
+
+The reason is delay. In August 2026 a developer running a Twilio phone bot [reported on LiveKit's forum](https://community.livekit.io/t/server-side-echo-cancellation-on-pstn-audio-advice-delay-limits-and-recommended-config/1789) that the echo came back 1 to 2 seconds late, and the canceller removed about 0 dB with no error. Our 1,500 ms test failed in the same way.
+
+For phone calls, try these in order:
+
+1. **Voice isolation** that keeps the main speaker, such as Krisp's telephony model or ai-coustics.
+2. **A stricter interruption rule**, such as two or more real words before the assistant stops.
+3. **No interruptions** for a few key lines, such as a legal notice.
+
+## What are the steps of barge-in after speech is detected?
+
+Detecting speech is step one. Most bugs are in the two steps after it.
+
+| Step                          | What to do                                   | How three tools do it                                                                                                                                                                           |
+| ----------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Detect                     | Find speech in the cleaned audio             | Silero VAD, or your speech-to-text                                                                                                                                                              |
+| 2. Stop the sound             | Throw away audio that is queued but unplayed | Twilio: send a [`clear` message](https://www.twilio.com/docs/voice/media-streams/websocket-messages). Pipecat: [flushes it for you](https://docs.pipecat.ai/pipecat/fundamentals/interruptions) |
+| 3. Fix the assistant's memory | Keep only the words the caller heard         | OpenAI over WebSocket: send [`conversation.item.truncate`](https://developers.openai.com/api/docs/guides/realtime-conversations)                                                                |
+
+Skip step 3 and the assistant believes it already said the part that was cut. Then it will not repeat it.
+
+<QuickCheck
+  q="Your phone bot keeps interrupting itself. The echo returns about 1.5 seconds late. What should you try first?"
+  options={[
+    'Raise the Silero threshold to 0.9',
+    'Use voice isolation or a stricter interruption rule',
+    'Set a longer delay in the WebRTC canceller',
+    'Send the audio in 20 ms frames',
+  ]}
+  answer={1}
+  why="A WebRTC canceller failed at a 1.5 second delay in our test, and a developer reported the same on real Twilio calls. Frames must also be exactly 10 ms."
+/>
+
+## What changed in the latest release notes?
+
+- **livekit 1.4.0** (18 December 2026). The [release notes](https://github.com/livekit/python-sdks/releases) list no change to the echo canceller. One fix matters if you build frames yourself: an `AudioFrame` now uses only its own samples, not extra bytes after them. Closing an audio source also no longer blocks your event loop.
+- **pywebrtc-audio 0.2.0** (3 September 2026). [Adds more sample rates](https://github.com/strands-labs/pywebrtc-audio/releases). The [docs](https://github.com/strands-labs/pywebrtc-audio) now give a range of 8,000 to 384,000 Hz.
+- **silero-vad 6.3** (23 November 2026). [New models](https://github.com/snakers4/silero-vad/releases) that are slightly stricter at the same threshold, so check your setting again.
+
+The PyPI pages show the dates. Run `pip index versions livekit` to see if there is a newer one.
+
+## Frequently asked questions
+
+### What is the best Python library for acoustic echo cancellation in 2026?
+
+Use livekit (1.4.0, December 2026) if you also need to run the microphone and speaker, or pywebrtc-audio (0.2.0, September 2026) if you only need the echo canceller. Both use the WebRTC audio processing code. Older packages such as speexdsp and webrtc-audio-processing have had no release since 2019 or earlier.
+
+### Why does my voice assistant interrupt itself?
+
+Its microphone hears its own voice from the speaker, and the speech detector treats that as a person. Feed the speaker audio into an echo canceller first, and run speech detection on the cleaned audio.
+
+### Does acoustic echo cancellation work on phone calls?
+
+Often not from your server. The echo can come back 1 to 2 seconds late, which is too long for a WebRTC canceller. Use voice isolation made for phone audio, or a stricter rule for what counts as an interruption.
+
+### Can I do barge-in without echo cancellation?
+
+Yes, if the person wears headphones, or if they use a browser, which cancels echo itself. On an open speaker you can also turn the microphone off while the assistant talks, but then nobody can interrupt it.
+
+## Related guides
+
+- [Silero VAD settings for voice agents](/blog/voice-activity-detection-silero-vad-tuning-barge-in-2026)
+- [Turn detection and interruption handling](/blog/turn-detection-adaptive-interruption-handling-voice-ai-2026)
+- [Can voice AI handle accents, noise and interruptions?](/blog/can-ai-voice-agents-handle-accents-noise-interruptions-2026)
+
+## Sources
+
+All read on 1 January 2027.
+
+- [LiveKit: AudioProcessingModule reference](https://docs.livekit.io/reference/python/livekit/rtc/apm.html)
+- [LiveKit: MediaDevices reference](https://docs.livekit.io/reference/python/livekit/rtc/media_devices.html)
+- [LiveKit: noise and echo cancellation](https://docs.livekit.io/transport/media/noise-cancellation/)
+- [LiveKit Python SDK release notes](https://github.com/livekit/python-sdks/releases)
+- [LiveKit forum: echo on phone audio](https://community.livekit.io/t/server-side-echo-cancellation-on-pstn-audio-advice-delay-limits-and-recommended-config/1789) (August 2026)
+- [pywebrtc-audio readme and releases](https://github.com/strands-labs/pywebrtc-audio)
+- [Silero VAD releases](https://github.com/snakers4/silero-vad/releases)
+- [Twilio: Media Streams messages](https://www.twilio.com/docs/voice/media-streams/websocket-messages)
+- [Pipecat: interruptions](https://docs.pipecat.ai/pipecat/fundamentals/interruptions)
+- [OpenAI: realtime conversations](https://developers.openai.com/api/docs/guides/realtime-conversations)
+- Release dates: the PyPI record of each package

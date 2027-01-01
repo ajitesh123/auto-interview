@@ -17,12 +17,13 @@ const ISH = 'https://internshala.com/blog/your-guide-to-going-from-applied-to-hi
 
 export const DATA_ANALYST_COVER_LETTER: CoverLetterKit = {
   slug: 'data-analyst',
-  metaTitle: 'Data Analyst Cover Letter: 3 Samples + Word Template',
+  updated: '2027-01-01',
+  metaTitle: 'Data Analyst Cover Letter: 3 Samples and Word Template',
   metaDescription:
-    'Data analyst cover letter (covering letter) guide: 3 samples, a before/after rewrite, {n} real job posts checked, a free Word template and a letter checker.',
-  h1: 'Data analyst cover letter: samples, structure and a free Word template',
+    'Data analyst cover letter samples for experienced, fresher and switcher, which analysis to write about for each team, a Word template and a checker.',
+  h1: 'Data analyst cover letter: tell one analysis, start to finish',
   directAnswer:
-    'A good data analyst cover letter is 250–350 words in four short paragraphs, built around one analysis you did: the question, the data, the method, the decision it changed and the number that moved. None of the {n} live analyst posts we checked on {checked} required one, so write it when the form has a field, when you email a person, or when you are switching careers.',
+    'Write a data analyst cover letter around a single analysis: what someone needed to know, which tables you used, how you checked the answer, and what they did next. Four short paragraphs, 250 to 350 words. None of the {n} live analyst posts we checked on {checked} required a letter, so save it for a form with a field, a direct email or a career switch.',
   checked: '2026-11-12',
   evidence: [
     {
@@ -216,6 +217,45 @@ export const DATA_ANALYST_COVER_LETTER: CoverLetterKit = {
       body: 'What moved and how fast: repeat rate back to its old level in four weeks.',
     },
   ],
+  guide: {
+    toc: 'Pick the analysis',
+    title: 'Which analysis to write about, by team',
+    sub: 'Analyst jobs differ by who asks the questions. Choose the piece of work that this team would have asked for.',
+    columns: ['Team', 'Write about', 'Leave out', 'An opening line that fits'],
+    rows: [
+      [
+        'Product or growth team',
+        'A funnel, a cohort or a test readout, including what you told them not to ship',
+        'Report schedules and row-level security',
+        'Half the people who added a card never used it, and I can show you the screen where they stop.',
+      ],
+      [
+        'Finance, billing or payments',
+        'A reconciliation: two systems that disagreed and the reason',
+        'Chart design',
+        'Our gateway and our ledger were ₹3 lakh apart each month; the cause was refunds booked on the wrong date.',
+      ],
+      [
+        'Operations, stores or logistics',
+        'A delay or a shortage you split by hour, place or shift',
+        'Statistical terms the store head would not use',
+        'Our late loads were not random: most left after 6 pm from one gate.',
+      ],
+      [
+        'Services or consulting firm',
+        'A messy client file you turned into one clear page under a deadline',
+        'Loyalty to a single tool, since the client chooses it',
+        'I was given nine spreadsheets and two days, and the client used my one page in the meeting.',
+      ],
+      [
+        'Healthcare, education or public data',
+        'How you handled missing records and privacy, then the finding',
+        'Any detail that could identify a person',
+        'A fifth of the visit records had no end time, so I worked out which clinics could still be compared.',
+      ],
+    ],
+    note: 'If you have done none of these, use a public dataset from the same field and say so in the first sentence.',
+  },
   metricFinder: [
     {
       kind: 'Scale',
@@ -440,8 +480,8 @@ export const DATA_ANALYST_COVER_LETTER: CoverLetterKit = {
       body: 'Indian posts and placement cells often say “covering letter”. It is the same document; use the format on this page.',
     },
     {
-      title: 'Drop the old formulas',
-      body: '“Respected Sir/Madam”, “your esteemed organisation” and “Yours faithfully” read as copied. Find a name on the post, LinkedIn or the company page; if there is none, use “Dear Hiring Manager”.',
+      title: 'Writing to a services firm',
+      body: 'Deloitte, EY, ZS and Mu Sigma hire analysts in batches, so there may be no team to name. Name the practice or the office, and say which kind of client data you have handled.',
     },
     {
       title: 'CTC and notice period',
@@ -454,18 +494,16 @@ export const DATA_ANALYST_COVER_LETTER: CoverLetterKit = {
   ],
   ai: {
     finding:
-      'When Freelancer.com added an AI writing tool for proposals in April 2023, access to it raised letter tailoring and callbacks a little. But the link between a well-matched letter and a callback fell by about half, and employers leaned more on work history. A polished letter now proves less; your own proof proves more.',
-    quote:
-      'Time spent editing AI-generated cover letter drafts is positively correlated with hiring success.',
+      'A chatbot can write a tidy letter about an analysis it never saw, and that is the risk: it fills gaps with row counts and percentages that sound right. Give it your real query notes and ask only for a shorter version. In a study of about 5 million Freelancer.com letters, time spent editing the AI draft went with getting hired.',
     src: {
       label:
         'Cui, Dias and Ye, “Signaling in the Age of AI: Evidence from Cover Letters”, arXiv 2509.25054',
       url: YALE,
     },
     whatToDo: [
-      'Use AI for structure and grammar, never for facts. Every number must be yours.',
-      'Rewrite the analysis story in your own words; it is the part a generic draft cannot fake.',
-      'Read it aloud. Cut any sentence you would not say to the hiring manager’s face.',
+      'Paste the question, the tables and the result. Tell it to add no figure that you did not type.',
+      'Check each number in the draft against your query output, as you would for a report.',
+      'Write the sentence about what you ruled out by hand. It is the one an interviewer will ask about.',
     ],
   },
   checkerTerms: [
@@ -488,20 +526,20 @@ export const DATA_ANALYST_COVER_LETTER: CoverLetterKit = {
   ],
   mistakes: [
     {
-      mistake: 'Repeating the resume as a paragraph',
-      fix: 'Tell one story the resume only lists. MIT’s careers office: “Try not to simply repeat your resume in paragraph form.”',
+      mistake: 'Explaining the method before the finding',
+      fix: 'Open with what you found. “Late orders lose repeat customers” comes first; the cohort query that showed it comes second.',
     },
     {
       mistake: 'A list of tools with nothing done with them',
       fix: 'Tie each tool the post names to one line of what you did with it.',
     },
     {
-      mistake: 'Numbers you cannot explain',
-      fix: 'Use only numbers you could walk through in the interview. They will ask.',
+      mistake: 'Figures from your employer’s private data',
+      fix: 'Use percentages, rounded row counts or time saved. A company that trusts you with data will notice how you treat the last one’s.',
     },
     {
-      mistake: 'One letter sent to every company',
-      fix: 'Change the opening, the tools paragraph and the “why this team” line every time. ResumeGo’s callback lift was for letters tailored to the job.',
+      mistake: 'Attaching a dashboard nobody can open',
+      fix: 'Test the link in a private window. If it asks for a login, paste one screenshot into the file and describe it in a line.',
     },
     {
       mistake: 'Tables, columns or graphics in the letter',
@@ -524,7 +562,7 @@ export const DATA_ANALYST_COVER_LETTER: CoverLetterKit = {
   faqs: [
     {
       q: 'Do data analysts need a cover letter?',
-      a: 'Usually not required. Of {n} live data analyst posts we checked on {checked}, {requiredWord} required one and {optional} had an optional field. Write one when the form has a field, when you email a person, or when you are switching careers; skip it on Easy Apply and Naukri.',
+      a: 'Usually not. On {checked} we opened {n} live analyst posts: {requiredWord} required a letter and {optional} had an optional field. It earns its time when you are changing careers, when you write to the analytics manager directly, or when the form has a box for it.',
     },
     {
       q: 'How long should a data analyst cover letter be?',
@@ -535,8 +573,8 @@ export const DATA_ANALYST_COVER_LETTER: CoverLetterKit = {
       a: 'One project told as question, data, method, decision and number, with a link to the queries or dashboard. A public dataset analysis with a clear finding is proof; a course list is not.',
     },
     {
-      q: 'Can I use ChatGPT or Claude to write my cover letter?',
-      a: 'For structure and grammar, yes. A Yale economics paper on about 5M Freelancer.com letters found the AI tool raised callbacks a little, but tailored letters stopped standing out as much, and time spent editing the AI draft went with hiring success. Put your own numbers and story in, and edit hard.',
+      q: 'Will a hiring manager mind if AI helped with my letter?',
+      a: 'Less than they will mind a wrong number. Use it to cut length and fix grammar, and keep the analysis in your own words, because the first interview question is likely to be about it.',
     },
     {
       q: 'Is a covering letter the same as a cover letter?',

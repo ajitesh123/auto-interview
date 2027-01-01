@@ -1,356 +1,249 @@
 ---
-title: 'Speech-to-Text Models for Voice AI Agents (2026) Compared'
+title: 'Best STT Models for Voice Agents (2026): Price and Errors'
 date: '2026-08-12'
-lastmod: '2026-12-12'
-tags: ['STT', 'Speech to Text', 'Deepgram', 'AssemblyAI', 'Whisper', 'Gladia', 'Voice AI']
-summary: 'Deepgram Nova-3, AssemblyAI, Whisper, Gladia and Gnani compared as speech-to-text for voice agents, on streaming, turn detection, languages and accuracy.'
-keywords: 'best STT 2026, deepgram vs assemblyai, speech to text voice agents, best speech recognition AI, Deepgram Nova-3, AssemblyAI Universal, Whisper v3, Gladia, Gnani AI STT, voice agent speech recognition'
+lastmod: '2027-01-01'
+tags:
+  - 'STT'
+  - 'Speech to Text'
+  - 'Deepgram'
+  - 'AssemblyAI'
+  - 'ElevenLabs'
+  - 'Whisper'
+  - 'Voice AI'
+draft: false
+summary: 'Best STT models for voice agents, compared on independent word error rates, speed and price: Scribe v3 Live, AssemblyAI, Deepgram Flux, Gemini and Soniox.'
 authors: ['Ajitesh Abhishek']
+keywords: 'best STT model for voice agents, best speech to text models 2026, best models for voice agents llm stt tts, deepgram vs assemblyai, Deepgram Flux, Scribe v3 Live, STT price per minute, end of turn detection, whisper-1 shutdown, best STT for Hinglish'
 canonicalUrl: 'https://www.autointerviewai.com/blog/best-stt-speech-to-text-models-voice-agents-2026'
 structuredData:
   '@context': 'https://schema.org'
   '@graph':
     - '@type': 'Article'
-      headline: 'Speech-to-Text Models for Voice AI Agents (2026) Compared'
-      datePublished: '2026-08-12'
-      dateModified: '2026-12-08'
+      headline: 'Best STT Models for Voice Agents (2026): Price and Errors'
+      description: 'Streaming speech-to-text models for voice agents compared on two independent boards and vendor prices, read on 1 January 2027.'
       author:
         '@type': 'Person'
         name: 'Ajitesh Abhishek'
-        knowsAbout:
-          [
-            'Voice AI',
-            'Speech to Text',
-            'Artificial Intelligence',
-            'Deepgram',
-            'AssemblyAI',
-            'Whisper',
-            'Gladia',
-            'Gnani',
-          ]
+        url: 'https://www.autointerviewai.com/about'
       publisher:
         '@type': 'Organization'
         name: 'Auto Interview AI'
+        url: 'https://www.autointerviewai.com'
+      datePublished: '2026-08-12'
+      dateModified: '2027-01-01'
       mainEntityOfPage:
         '@type': 'WebPage'
         '@id': 'https://www.autointerviewai.com/blog/best-stt-speech-to-text-models-voice-agents-2026'
-      mentions:
-        - '@type': 'SoftwareApplication'
-          name: 'Deepgram Nova-3'
-        - '@type': 'SoftwareApplication'
-          name: 'AssemblyAI Universal-3.5'
-        - '@type': 'SoftwareApplication'
-          name: 'OpenAI Whisper large-v3'
-        - '@type': 'SoftwareApplication'
-          name: 'Gladia'
-        - '@type': 'SoftwareApplication'
-          name: 'Gnani Prisma v2.5'
     - '@type': 'FAQPage'
       mainEntity:
         - '@type': 'Question'
-          name: 'What is the fastest STT model for real-time voice agents in 2026?'
+          name: 'What is the best STT model for voice agents in 2026?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Deepgram Nova-3 is the fastest production STT for streaming voice agents, delivering ~250ms to 300ms latency with native semantic end-of-turn prediction.'
+            text: "ElevenLabs Scribe v3 Live is our first pick for most agents. Artificial Analysis measured a 2.66% word error rate and final text 0.08 seconds after speech ended, and it costs $0.22 an hour. AssemblyAI STT-3.7 Realtime Agent made fewer errors on Coval's board, at $0.45 an hour. All read on 1 January 2027."
         - '@type': 'Question'
-          name: 'Which speech-to-text model is best for Indian languages and accents?'
+          name: 'What is the fastest STT model for voice agents?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Gnani Prisma v2.5 leads in Indian telephony and 8kHz PSTN audio, accurately handling Hindi, Hinglish, Tamil, and regional Indian dialects.'
+            text: 'Deepgram Flux v1.5 was fastest on Artificial Analysis: final text 0.04 seconds after speech ended, with a 5.07% word error rate. Coval, a second independent board, had Saidwire Wire-1 first at 6 ms. The two boards measure different ways, so compare models within one board only.'
+        - '@type': 'Question'
+          name: 'Can you use Whisper for a real-time voice agent?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "It is a poor fit. OpenAI's whisper-1 shuts down on 26 February 2027, and OpenAI points live use to gpt-live-transcribe at $0.017 a minute. Streaming models built for agents, such as Deepgram Flux or Scribe v3 Live, also predict when the caller has finished."
+        - '@type': 'Question'
+          name: 'Which STT is best for Hindi and Hinglish?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Start with Sarvam Saaras v4, which covers 22 Indian languages plus English and has a mode for mixed speech, at ₹0.49 a minute. Deepgram Flux Multilingual v1.5 lists 55 languages, including Hindi, Bengali, Gujarati, Kannada, Marathi, Tamil and Telugu. We found no independent Hinglish score for either.'
+        - '@type': 'Question'
+          name: 'How much does speech-to-text cost per minute?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "From about $0.002 to $0.017 a minute for the streaming models here. Soniox is the cheapest at about $0.12 an hour. Scribe v3 Live is $0.22 an hour, AssemblyAI's agent model $0.45 an hour and OpenAI's gpt-live-transcribe $0.017 a minute, or $1.02 an hour."
+layout: 'PostLayout'
 ---
 
-For real-time voice agents, **Deepgram Nova-3 is the best STT in 2026** with **~300ms streaming latency** and native end-of-turn detection. For Indian language telephony, **Gnani Prisma v2.5** handles 8kHz audio and Hinglish better than any global model. If you are building voice AI systems that interact with humans natively, your Speech-to-Text (STT) layer is the foundation that dictates how intelligent, fast, and conversational your agent feels.
+The best speech-to-text (STT) model for most voice agents is **ElevenLabs Scribe v3 Live**: low errors, text ready almost at once, and \$0.22 an hour. Pick **AssemblyAI STT-3.7 Realtime Agent** when wrong words cost you most, **Deepgram Flux v1.5** when speed and turn-taking come first, **Soniox** for the lowest price, and **Sarvam Saaras v4** for Indian languages.
+
+_Updated 1 January 2027: rewritten from scratch. How we checked: we read each vendor's price or model page and two independent boards on that day. We ran no tests of our own. The earlier version had error rates, speeds and scores out of 10 with no source, and we removed them._
+
+## Comparison table: which STT model is best for voice agents?
+
+The order is for a team building a phone agent that hears mostly English.
 
-Choosing the right Automatic Speech Recognition (ASR) or Speech-to-Text (STT) model is the single most critical decision in voice AI architecture. Get this wrong, and your LLM will hallucinate on garbage input, your latency will skyrocket beyond the conversational threshold of **500ms**, and your users will hang up. In this guide, we dive deep into the five absolute best STT models available right now, looking closely at latency, accuracy, pricing, and domain-specific edge cases.
+| Model                                | Best for                                     | Word errors, final text | Wait for final text | Price on the vendor's page                                         |
+| ------------------------------------ | -------------------------------------------- | ----------------------- | ------------------- | ------------------------------------------------------------------ |
+| 1. ElevenLabs Scribe v3 Live         | Best balance                                 | 2.66%                   | 0.08 s              | [\$0.22 an hour](https://elevenlabs.io/pricing/api)                |
+| 2. AssemblyAI STT-3.7 Realtime Agent | Fewest errors of these on Coval's board      | 3.03%                   | 0.10 s              | [\$0.45 an hour](https://www.assemblyai.com/pricing)               |
+| 3. Gemini Transcribe Live 1          | 8 kHz phone audio, up to 1,000 special terms | 2.43%                   | 0.33 s              | [About \$0.38 an hour](https://aistudio.google.com/docs/pricing)   |
+| 4. Deepgram Flux v1.5                | Speed and built-in turn-taking               | 5.07%                   | 0.04 s              | [\$0.0065 a minute](https://deepgram.com/pricing), promo price     |
+| 5. Soniox v6 Real-Time               | Lowest cost                                  | 4.35%                   | 0.08 s              | [About \$0.12 an hour](https://soniox.com/pricing)                 |
+| 6. OpenAI gpt-live-transcribe        | Teams tied to OpenAI                         | 3.85%                   | 0.81 s              | [\$0.017 a minute](https://developers.openai.com/api/docs/pricing) |
+| For India: Sarvam Saaras v4          | 22 Indian languages plus English             | 3.31%, English test     | 0.42 s              | [₹0.49 a minute](https://www.sarvam.ai/api-pricing)                |
 
-## Why STT Choice Matters More Than People Think
+Errors and waits are from [Artificial Analysis](https://artificialanalysis.ai/speech-to-text/streaming), an independent tester. It plays [about eight hours of audio](https://artificialanalysis.ai/methodology/speech-to-text): voice agent speech (half the score), parliament speeches and earnings calls. The wait starts when a shared detector hears speech end.
 
-STT is the first domino in the cascade of a voice agent. Consider the cascading error effect of a single misheard word. Imagine a user says, "I want to reschedule my meeting to three PM". If your STT engine drops a syllable and hears "free PM" instead of "three PM", the LLM downstream receives a completely corrupted context. The LLM, trying to be helpful, hallucinates a response about free software plans or free availability, the Text-to-Speech (TTS) synthesizer confidently speaks nonsense back to the user, the user gets frustrated, and the call fails. One STT error at the very start breaks everything down the line. The LLM cannot recover from information it never received.
+## Which STT model is the most accurate?
+
+**It depends on the board, so check two.** On Artificial Analysis the lowest streaming error rate was 1.87%, from a preview of Alibaba's Qwen-Audio-4. But it took 0.79 seconds to finish, which is slow for a call.
 
-Word Error Rate (WER) on clean audio versus telephony audio presents a massive chasm that vendors try to hide. Most STT providers benchmark their engines on datasets like LibriSpeech, which consists of clean, high-fidelity studio audio. But real phone calls don't sound like audiobooks. Real phone calls are **8kHz**, heavily compressed with lossy codecs, and filled with background noise like traffic, wind, or other people talking. A model that proudly advertises a **4% WER** on LibriSpeech might easily suffer an **18% WER** on a compressed Indian phone call. You must evaluate STT engines on the actual acoustic environment your agent will operate in.
+[Coval's board](https://benchmarks.coval.ai/stt) uses different clips, with accents, noise and phone-line audio, plus real voice agent turns. It ranks some models differently:
 
-Streaming versus batch architecture fundamentally dictates your latency floor, and the difference must be clearly understood. A streaming STT architecture sends partial, rolling transcripts as the audio arrives via WebSocket ("I want to..." -> "I want to reschedule..." -> "I want to reschedule my meeting... to three PM"). A batch STT model waits for absolute silence, processes the entire chunk of audio, and then returns the transcription. For voice agents, streaming is absolutely mandatory. The LLM needs to start processing and generating a response before the user has even finished their last syllable. If you use a batch model, you are guaranteeing at least a 2-3 second delay.
+| Model                             | Artificial Analysis errors | Coval errors | Coval wait, p95 |
+| --------------------------------- | -------------------------- | ------------ | --------------- |
+| AssemblyAI STT-3.7 Realtime Agent | 3.03%                      | 1.4%         | 74 ms           |
+| ElevenLabs Scribe v3 Live         | 2.66%                      | 2.8%         | 82 ms           |
+| Soniox v6                         | 4.35%                      | 3.3%         | 286 ms          |
+| Deepgram Nova-3                   | 4.19%                      | 5.3%         | 112 ms          |
+| Deepgram Flux, version not shown  | 5.72% for the older Flux   | 6.6%         | 147 ms          |
+
+p95 means 95% of requests were at least this fast. Both boards test English. Neither tells you how a model handles your callers' names, accents or products.
+
+<Figure
+  label="Streaming word error rate, final text (lower is better)"
+  title="Scribe v3 Live and Gemini make about half the errors of Flux, which is the fastest"
+  source={[
+    {
+      label: 'Artificial Analysis: streaming speech to text',
+      url: 'https://artificialanalysis.ai/speech-to-text/streaming',
+    },
+  ]}
+  updated="Read 1 January 2027"
+  note="English audio. Saaras v4 is built for Indian languages, which this test does not cover."
+  table={{
+    head: ['Model', 'Word error rate', 'Seconds to final text'],
+    rows: [
+      ['Gemini Transcribe Live 1', '2.43%', '0.33'],
+      ['ElevenLabs Scribe v3 Live', '2.66%', '0.08'],
+      ['AssemblyAI STT-3.7 Realtime Agent', '3.03%', '0.10'],
+      ['Sarvam Saaras v4 Realtime', '3.31%', '0.42'],
+      ['OpenAI gpt-live-transcribe', '3.85%', '0.81'],
+      ['Soniox v6 Real-Time', '4.35%', '0.08'],
+      ['Deepgram Flux v1.5', '5.07%', '0.04'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ decimals: 2, suffix: '%' }}
+    rows={[
+      { label: 'Gemini Transcribe Live 1', value: 2.43 },
+      { label: 'Scribe v3 Live', value: 2.66, highlight: true },
+      { label: 'AssemblyAI STT-3.7 Agent', value: 3.03, highlight: true },
+      { label: 'Saaras v4 Realtime', value: 3.31 },
+      { label: 'gpt-live-transcribe', value: 3.85 },
+      { label: 'Soniox v6', value: 4.35 },
+      { label: 'Deepgram Flux v1.5', value: 5.07 },
+    ]}
+  />
+</Figure>
 
-Finally, end-of-turn detection (semantic vs VAD) is where the conversational magic happens. Traditional Voice Activity Detection (VAD) triggers based purely on silence. But imagine a user saying: "I want to book a table for... [thinking pause] ...four people". There might be **500ms** of silence in the middle of that sentence. Traditional VAD incorrectly triggers the end-of-turn, causing your voice agent to interrupt the user mid-thought with "For how many people?". Semantic detection, like Deepgram's Flux model, fundamentally shifts this paradigm. It predicts the end of an utterance based on linguistic context and grammatical completeness, not just the absence of sound, resulting in a drastically more natural conversational flow.
+## Why does end-of-turn detection matter?
 
-## The End-of-Turn Detection Problem
+**Because an agent must know when you have finished, not only what you said.** People pause mid-sentence. "I want to book a table for... four" has a gap in the middle. An agent that waits only for silence will cut in.
 
-Most developers focus on transcription accuracy (WER) when evaluating STT providers. They should be focused on end-of-turn detection. Here is why.
+Newer models predict the end of a turn from the words and the sound:
 
-In a voice AI conversation, the system needs to know when the human has finished speaking before it can respond. The naive approach is Voice Activity Detection (VAD): detect silence lasting longer than 300ms and declare the turn over. This works fine in a controlled environment. It fails constantly in real conversations.
+- **Deepgram Flux** has [turn detection inside the model](https://developers.deepgram.com/docs/models-languages-overview). Deepgram's own docs say Nova-3 does not.
+- **ElevenLabs Scribe v3 Live** lists [turn prediction from the conversation](https://elevenlabs.io/docs/overview/models).
+- **LiveKit and Pipecat** can add turn detection on top of other models. See [LiveKit vs Pipecat](/blog/livekit-vs-pipecat-voice-ai-framework-2026).
 
-Human speech has natural pauses that are not turn-ending. "I want to... [250ms pause]... book a table for four people." A 300ms VAD fires incorrectly and the AI interrupts before "book a table." Now two things are speaking. The user stops, confused. The AI finishes its incorrect response. The conversation is broken.
+This wait is not in the scores above. Coval notes that [common default settings add 300 to 500 ms](https://www.coval.ai/blog/lowest-latency-voice-ai-stack) before the agent even starts to think.
 
-The fix is semantic end-of-turn detection. Instead of listening for silence, the system predicts — from the linguistic content of what was said — whether the utterance is complete. "I want to..." is grammatically incomplete. The model predicts more speech is coming and holds the turn open. "I want to book a table for four people." is complete. The model fires the end-of-turn signal.
+## Deepgram: should you use Flux or Nova-3?
 
-Deepgram's Flux model implements this natively. The model runs two parallel streams: a transcription stream and an utterance-completion prediction stream. The utterance-completion model is fine-tuned to distinguish incomplete thoughts from complete ones. In practice this reduces false end-of-turn fires by about 60% compared to VAD alone, according to Deepgram's published benchmarks.
+**Use Flux for a live agent and Nova-3 for meetings or captions.** That is Deepgram's own advice. [Flux Multilingual v1.5](https://developers.deepgram.com/docs/flux/language-prompting) covers 55 languages at \$0.0078 a minute. The English version is \$0.0065 on promo, down from \$0.0077.
 
-AssemblyAI implements something similar through their streaming real-time API with smart formatting enabled. OpenAI Whisper does not have a streaming mode designed for this use case. Gladia supports streaming with end-of-utterance detection via their `utterance_end_ms` parameter.
+One trap: when we read the docs, the plain name `flux-general-en` still gave you version 1.0. Ask for `flux-general-en-v1.5` by name to get the newer model. Our [Flux review](/blog/deepgram-flux-semantic-end-of-turn-stt-review-2026) covers turn detection in more depth.
 
-For Indian languages, the problem compounds. Hinglish sentences do not follow consistent grammatical patterns that English-trained models can predict. "Main soch raha hun..." (I am thinking...) is often the beginning of a longer statement. A model trained primarily on English cannot reliably predict when a Hinglish speaker has finished their thought. Ringg's Parrot model and Gnani's Prisma model are specifically tuned for Indian conversational patterns and perform better on end-of-turn detection for Hindi and Hinglish than global models.
+## AssemblyAI: when is it worth twice the price of Scribe?
 
-## Deepgram: The Real-Time Champion
+**When a wrong word breaks the task.** Think of policy numbers, drug names or addresses. [STT-3.7 Realtime Agent](https://www.assemblyai.com/docs/streaming/select-the-speech-model) takes a list of key terms and remembers the conversation. It supports 32 languages and can switch between them mid-call. Older posts call AssemblyAI's model Universal-3.5 or 3.6 Pro. STT-3.7 is now the one it recommends.
 
-The Nova-3 model from Deepgram has redefined what we expect from real-time transcription. Trained on over **100,000+ hours** of diverse conversational audio, Nova-3 significantly outperforms Nova-2 on accented English and phone-quality audio. Offering an astonishing **~300ms streaming latency**, Nova-3 provides best-in-class English recognition that simply outperforms older architectures. When you need immediate responsiveness, Deepgram is the undisputed king.
+## Is Whisper still a good choice?
 
-The introduction of the Flux model brought integrated semantic VAD and end-of-turn detection natively into the STT stream. Technically, this works by running two simultaneous streams—one for transcription and one for end-of-turn prediction. The end-of-turn signal fires when the model predicts the human has completed a thought linguistically, not just stopped making sound. This allows your orchestration layer to trigger the LLM instantly without awkward interruptions.
+**Not for a live agent, and not for long on OpenAI's API.** [OpenAI shuts down `whisper-1`](https://developers.openai.com/api/docs/deprecations), `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` on 26 February 2027. It names `gpt-live-transcribe` or `gpt-transcribe` as the replacement. The open Whisper weights are a separate matter: you can still run those yourself.
 
-Deepgram also excels in domain customization. If your product is called "Vobiz" or "Exotel", standard STT models will almost certainly mishear them as "Voe biz" or "Exo tell". Deepgram allows dynamic keyterm boosting: you can pass a list of custom terms that should be recognized more confidently via the API on the fly.
+## Which STT is best for Indian languages?
 
-Here is a full Python streaming code implementation utilizing Nova-3, Flux, and keyterm boosting:
+**Start with Sarvam Saaras v4.** [Sarvam lists](https://docs.sarvam.ai/api/getting-started/models) 22 Indian languages plus English, and an output mode for mixed speech. Gemini Transcribe Live 1 (88 languages) and Deepgram Flux Multilingual are worth testing beside it.
 
-```python
-import asyncio
-from deepgram import DeepgramClient, LiveTranscriptionEvents, LiveOptions
+Our earlier version put Gnani Prisma first for phone calls in India. We could not find a public price or an independent score for it, so we no longer rank it. [Gnani](https://www.gnani.ai/) does offer private installs, which some banks need: ask for a test on your own calls. More detail is in [STT for Indian accents and Hinglish](/blog/best-stt-models-indian-accents-hinglish-2026).
 
-async def transcribe_stream(audio_stream):
-    dg = DeepgramClient("YOUR_DEEPGRAM_KEY")
-    dg_connection = dg.listen.asynclive.v("1")
+Gladia is another multilingual option. [Its price page](https://www.gladia.io/pricing) lists Solaria-3 at €0.35 an hour for live audio in 42 languages. Coval measured 3.8% errors.
 
-    transcript_buffer = ""
+## How much does STT cost for 10,000 call minutes?
 
-    async def on_message(self, result, **kwargs):
-        nonlocal transcript_buffer
-        sentence = result.channel.alternatives[0].transcript
-        if result.is_final:
-            transcript_buffer += sentence + " "
-            if result.speech_final:  # Flux end-of-turn detection
-                yield transcript_buffer.strip()
-                transcript_buffer = ""
+Our arithmetic from the vendors' list prices, with no volume discount:
 
-    dg_connection.on(LiveTranscriptionEvents.Transcript, on_message)
+| Model                                | Per minute | 10,000 minutes |
+| ------------------------------------ | ---------- | -------------- |
+| Soniox v6 Real-Time                  | \$0.0020   | \$20           |
+| ElevenLabs Scribe v3 Live            | \$0.0037   | \$37           |
+| Deepgram Nova-3, one language, promo | \$0.0048   | \$48           |
+| Gemini Transcribe Live 1             | \$0.0064   | \$64           |
+| Deepgram Flux English, promo         | \$0.0065   | \$65           |
+| AssemblyAI STT-3.7 Realtime Agent    | \$0.0075   | \$75           |
+| OpenAI gpt-live-transcribe           | \$0.0170   | \$170          |
 
-    options = LiveOptions(
-        model="nova-3",
-        language="en-US",
-        smart_format=True,
-        interim_results=True,
-        endpointing=300,  # ms of silence before end of utterance
-        filler_words=True,
-        keywords=["Exotel:3", "Vobiz:3", "Plivo:2"],  # boost custom terms
-    )
-    await dg_connection.start(options)
+Extras can change the order. Deepgram charges \$0.0013 a minute for key terms, and ElevenLabs \$0.05 an hour.
 
-    async for chunk in audio_stream:
-        await dg_connection.send(chunk)
-```
+<QuickCheck
+  q="Callers read out 12-digit policy numbers to your agent. What should you test first?"
+  options={[
+    'The model with the shortest wait',
+    'The cheapest model per minute',
+    'How often each model gets the whole number right on your own phone recordings',
+    'The model with the most languages',
+  ]}
+  answer={2}
+  why="A general word error rate does not tell you how often a full 12-digit number comes out right, and one wrong digit fails the task. Test on your own phone audio, with key terms switched on."
+/>
 
-Pricing is highly competitive at **\$0.0043/min** for Nova-3 streaming and **\$0.0059/min** for pre-recorded audio. Custom pricing is available at high volumes. For high-volume enterprise deployments, this cost efficiency combined with unparalleled speed makes Deepgram the default choice for English-primary real-time voice agents.
+## What are the best models for voice agents (LLM, STT and TTS)?
 
-However, Deepgram's weakness lies in its Indian language support. While it handles English flawlessly, its grasp on deep regional dialects, Hinglish, and code-switching is not as robust as specialized providers like Gnani.
+For speech to text, start with Scribe v3 Live or AssemblyAI STT-3.7 Realtime Agent. For the voice, start with Eleven v4 Turbo or Inworld TTS-2 Flash: the numbers are in [best TTS models for voice agents](/blog/best-tts-text-to-speech-models-voice-agents-2026). Choose the language model with most care, because it takes the largest share of the wait. In [Coval's December stack](https://www.coval.ai/blog/lowest-latency-voice-ai-stack) it took 583 ms, and the two speech models took 72 ms together.
 
-## AssemblyAI: The Intelligence Powerhouse
+## What about batch transcription of recorded calls?
 
-AssemblyAI’s Universal-3.5 Pro model boasts the top WER on conversational audio. It is trained specifically for high-accuracy transcription fused with embedded audio intelligence. What "audio intelligence" means in this context goes far beyond basic text mapping. The model provides sentiment per utterance, identifies and labels specific speakers in chaotic multi-speaker environments, performs key topic extraction natively, and handles dynamic PII detection and redaction (such as credit card numbers and SSNs) at the processing layer. It also automatically detects chapter breaks within long conversations.
-
-The real differentiator is LeMUR, AssemblyAI's LLM-over-audio layer. LeMUR allows you to query the transcribed audio directly. After transcription, you can send questions in natural language about the call content: "What objections did the customer raise?" or "What was the customer's sentiment at the end of the call?". This is immensely useful for post-call analytics and automated quality assurance.
-
-Here is a full Python example demonstrating both streaming and post-call LeMUR intelligence:
-
-```python
-import assemblyai as aai
-
-aai.settings.api_key = "YOUR_ASSEMBLYAI_KEY"
-
-def real_time_transcribe(audio_stream_url: str):
-    transcriber = aai.RealtimeTranscriber(
-        sample_rate=16000,
-        on_data=llambda transcript: process_transcript(transcript),
-        on_error=llambda error: print(f"Error: {error}"),
-    )
-    transcriber.connect()
-    transcriber.stream(audio_stream_url)
-
-def analyze_completed_call(audio_url: str):
-    config = aai.TranscriptionConfig(
-        sentiment_analysis=True,
-        entity_detection=True,
-        speaker_labels=True,
-        auto_chapters=True,
-    )
-    transcript = aai.Transcriber().transcribe(audio_url, config)
-    # Query with natural language
-    result = transcript.lemur.task("What objections did the customer raise?")
-    return result.response
-```
-
-Pricing for streaming sits slightly higher at **\$0.0066/min**. While they offer streaming endpoints, their latency is generally not as optimized for ultra-fast real-time voice agents compared to Deepgram. AssemblyAI is better suited as a powerful backend intelligence layer rather than the front-line streaming STT for a sub-500ms voice bot.
-
-## OpenAI Whisper: The Multilingual Standard
-
-OpenAI's Whisper large-v3 remains the gold standard for open-weight transcription. Supporting **99+ languages**, it delivers the best multilingual accuracy of any model on the market. Its ability to zero-shot transcribe and translate obscure languages is practically magical.
-
-The ecosystem around Whisper, particularly `faster-whisper`, has made it highly deployable. Self-hosted deployments can run **4-8x faster** than the original PyTorch implementation. This makes Whisper an incredibly powerful tool for engineering teams that have the GPU infrastructure to host their own models.
-
-However, Whisper is not designed for real-time streaming. It is fundamentally a batch model. While you can hack streaming by continuously chunking audio and feeding it to Whisper, the latency footprint makes it unviable for fluid human-computer interaction. It inherently waits for audio segments, causing jarring delays in conversational agents.
-
-Cost-wise, Whisper is **free if self-hosted**, though you must account for compute costs. Using OpenAI's API incurs standard usage fees. Whisper is unquestionably best for multilingual batch transcription, massive archive processing, and post-call analysis where latency is irrelevant. It is emphatically not suitable as a primary STT for real-time voice agents.
-
-## Gladia: The Multilingual Streaming Expert
-
-Gladia has carved out a fascinating niche with native code-switching support. If a user starts a sentence in French, switches to English midway, and ends in Spanish, Gladia handles it seamlessly without requiring you to specify the language upfront. This mixed-language mid-sentence capability is a game-changer for international markets.
-
-It also offers exceptional speaker diarization across **100+ languages** in real-time. Distinguishing who said what in a chaotic multi-speaker environment is notoriously difficult, but Gladia’s API manages this gracefully while maintaining low latency.
-
-Crucially, Gladia bundles audio intelligence at no extra cost. Real-time translation, sentiment tracking, and entity extraction are part of the core transcription payload. At **\$0.0077/min** for streaming, you get an incredibly feature-dense offering.
-
-Gladia is best for multilingual contact centers, diarization-heavy use cases, and agents deployed in regions like Europe where users frequently jump between languages. Their latency is highly competitive, though deeply specialized for complex linguistic environments rather than pure English speed.
-
-## Gnani Prisma v2.5: The Indian Telephony Titan
-
-If you are deploying in India, global models often fall short because they fail to account for the 8kHz problem in depth. Telephony in India extensively uses G.711 compression which samples audio at **8kHz**. This captures acoustic frequencies up to **4kHz**—which is enough for basic human speech intelligibility but incredibly lossy compared to 16kHz or 44kHz microphone audio. Most top-tier STT models are exclusively trained on 16kHz data and perform terribly on 8kHz input, losing crucial phonetic distinctions. Gnani's Prisma model, however, was trained specifically on massive volumes of 8kHz telephony audio, giving it an unparalleled edge in real-world Indian telecom networks.
-
-Gnani shines with Hinglish and code-mixed Hindi-English. In India, people rarely speak pure Hindi or pure English; they interleave them constantly. Gnani's models are trained on thousands of hours of real Indian call center audio, making its accuracy on these specific dialects peerless.
-
-Crucially for the financial sector, Gnani offers complete on-premise deployment for BFSI (Banking, Financial Services, and Insurance) clients. The architecture allows Gnani's model to run entirely inside the bank's private cloud or bare-metal servers, meaning the raw audio never leaves the corporate network perimeter. This satisfies strict DPDP (Digital Personal Data Protection) compliance and RBI (Reserve Bank of India) data residency requirements, which public cloud APIs simply cannot meet.
-
-For developers, integration is highly streamlined via a LiveKit plugin. Gnani provides a LiveKit plugin that slots in directly as the STT provider in modern WebRTC pipelines, allowing engineering teams to swap it in seamlessly alongside their existing orchestration code.
-
-## Real Cost Comparison: STT at Production Scale
-
-Let us do the actual math for a mid-sized Indian AI calling operation: 5,000 calls per day, 4 minutes average call duration.
-
-Total daily audio: 5,000 calls × 4 min = 20,000 minutes per day.
-Monthly: 20,000 × 30 = 600,000 minutes.
-
-| Provider                    | Rate                  | Monthly Cost (600K min) | Notes                              |
-| :-------------------------- | :-------------------- | :---------------------- | :--------------------------------- |
-| Deepgram Nova-3 (streaming) | \$0.0043/min          | **\$2,580/mo**          | Best-in-class English real-time    |
-| AssemblyAI (streaming)      | \$0.0066/min          | **\$3,960/mo**          | Includes audio intelligence        |
-| Gladia                      | \$0.0077/min          | **\$4,620/mo**          | Includes diarization               |
-| OpenAI Whisper (API)        | ~\$0.006/min          | **\$3,600/mo**          | Not streaming; batch only          |
-| Self-hosted Whisper         | GPU cost ~\$0.001/min | **~\$600/mo**           | Requires GPU infra management      |
-| Gnani Prisma v2.5           | Custom enterprise     | **Custom**              | On-premise option available        |
-| Ringg Parrot V1             | Per-minute (contact)  | **Bundled**             | Included in Ringg platform pricing |
-
-The cost comparison reveals an interesting dynamic: self-hosted Whisper is 4-6x cheaper than any cloud provider if you can manage the GPU infrastructure. But for real-time streaming voice agents, Whisper is not the right architecture. You end up paying 4-6x more for real-time capability (Deepgram), or you build your own real-time serving layer around faster-whisper — which is an engineering project, not a provider swap.
-
-For Indian enterprise deployments, Gnani's on-premise model can be cost-competitive with cloud providers at high volume while delivering better accuracy on Indian telephony audio. The economics depend on whether you can amortize the on-premise infrastructure cost across sufficient call volume. Typically this makes sense above 1 million minutes per month.
-
-## Keyterm and Domain Vocabulary Boosting
-
-Every AI calling system has domain-specific vocabulary that general STT models mishear. Product names, competitor names, industry terms, proper nouns — these are where standard models fail and cascade errors cascade.
-
-"Did you see the Exotel demo?" — a model that has never seen "Exotel" mishears it as "exit tell" or "Exo tell". The LLM receives a broken transcript and cannot recover.
-
-All major STT providers except Whisper support some form of keyterm/keyword boosting:
-
-**Deepgram**: pass a `keywords` array in your API request. Each term can have a boost weight (1-10): `keywords=["Exotel:5", "Vobiz:5", "Plivo:3"]`. Higher weight = the model is more confident when it hears that phoneme pattern.
-
-**AssemblyAI**: use `word_boost` parameter with the list of terms. No weight parameter but similar effect.
-
-**Gladia**: uses `custom_vocabulary` parameter.
-
-**Ringg Parrot V1**: handles Indian brand names natively because it was trained on Indian conversational data including brand names.
-
-```python
-# Deepgram keyword boosting example
-options = LiveOptions(
-    model="nova-3",
-    language="en-US",
-    keywords=["Exotel:3", "Vobiz:3", "Plivo:2"]
-)
-```
-
-## Choosing Based on Your Audio Source
-
-The right STT provider depends heavily on where your audio comes from:
-
-- **Telephony audio** (Indian PSTN, 8kHz G.711): Gnani Prisma > Ringg Parrot > Deepgram Nova-3 > others
-- **WebRTC audio** (browser, 16-48kHz Opus): Deepgram Nova-3 ≈ AssemblyAI Universal ≈ Gladia
-- **Microphone audio** (recorded interviews, 44.1kHz): OpenAI Whisper > others for accuracy
-- **Multilingual mixed audio**: Gladia > OpenAI Whisper > others
-
-This ordering is not absolute — it reflects the training data and optimization priorities of each provider. Deepgram Nova-3 handles telephony better than older Deepgram models because Nova-3 includes telephony audio in training. But it still lacks Gnani's specific optimization for Indian 8kHz TRAI-network audio.
-
-## Comparison Table
-
-| Feature                 | Deepgram Nova-3   | AssemblyAI Univ-3.5 | Whisper large-v3 | Gladia              | Gnani Prisma v2.5  |
-| ----------------------- | ----------------- | ------------------- | ---------------- | ------------------- | ------------------ |
-| **Architecture**        | Streaming/Batch   | Streaming/Batch     | Batch            | Streaming/Batch     | Streaming/Batch    |
-| **Streaming Latency**   | **~300ms**        | ~600ms              | N/A (Batch)      | ~400ms              | ~450ms             |
-| **English Clean WER**   | **&lt; 2.5%**     | **&lt; 2.5%**       | &lt; 3%          | &lt; 3.5%           | &lt; 4%            |
-| **Telephony 8kHz WER**  | Excellent         | Excellent           | Good             | Good                | **Best-in-class**  |
-| **Code-Switching**      | Moderate          | Good                | Excellent        | **Best-in-class**   | Excellent (India)  |
-| **Semantic VAD**        | **Native (Flux)** | No                  | No               | No                  | No                 |
-| **Speaker Diarization** | Good              | Excellent           | Good             | **Best-in-class**   | Good               |
-| **Built-in Intel**      | No                | **Yes (LeMUR)**     | No               | Yes (Free)          | Yes                |
-| **Languages Supported** | 30+               | 80+                 | **99+**          | 100+                | 15+ (Indian focus) |
-| **Self-Hosted Option**  | Enterprise        | Enterprise          | **Yes (Free)**   | Enterprise          | **Yes (BFSI)**     |
-| **Pricing (Streaming)** | **\$0.0043/min**  | \$0.0066/min        | API or Compute   | \$0.0077/min        | Enterprise         |
-| **Best Use Case**       | Real-time English | Intelligence/QA     | Batch/Post-call  | Multilingual stream | Indian Telephony   |
-
-## Latency Benchmark Table
-
-| Model               | Avg Streaming Latency | English Clean WER | Est. Telephony WER | Indian Language Score |
-| ------------------- | --------------------- | ----------------- | ------------------ | --------------------- |
-| Deepgram Nova-3     | **300ms**             | 2.2%              | 6.5%               | 6/10                  |
-| AssemblyAI Univ-3.5 | 600ms                 | 2.3%              | 5.8%               | 7/10                  |
-| Whisper large-v3    | N/A (Batch)           | 2.8%              | 8.2%               | 8/10                  |
-| Gladia              | 400ms                 | 3.1%              | 7.5%               | 8/10                  |
-| Gnani Prisma v2.5   | 450ms                 | 3.8%              | **4.5%**           | **10/10**             |
-
-## Decision Framework
-
-Making the final call depends entirely on your architectural constraints and target market:
-
-- **Building real-time English voice agent:** Deepgram. The latency is unbeatable, and the semantic VAD makes orchestration trivial.
-- **Need post-call intelligence:** AssemblyAI. LeMUR will save you months of prompt engineering and pipeline building.
-- **Multilingual batch:** Whisper. Run `faster-whisper` on your own GPUs and process infinite audio for practically nothing.
-- **Code-switching multilingual:** Gladia. If your users fluidly switch between French and Arabic mid-sentence, this is your engine.
-- **Indian enterprise telephony:** Gnani. For BFSI and BPO deployments dealing with 8kHz Hinglish, nothing else comes close.
-
-## Batch transcription leaders (December 2026)
-
-**For recorded calls and meetings rather than live agents, the most accurate APIs on the independent Artificial Analysis English leaderboard (read 8 Dec 2026) are Alibaba Fun-Realtime-ASR-preview (1.73% word error rate), Microsoft MAI Transcribe 2.5 and ElevenLabs Scribe v3 (both 1.95%).** MAI Transcribe 2.5, released December 3, is also the cheapest of the three at \$0.10 per audio hour (a limited-time price), against \$0.20 for Scribe v3, \$0.27 for OpenAI GPT-Transcribe and \$0.30 for Gemini 3.5 Transcribe, and lists 13 languages spoken in India, Hindi included. It takes files only, so it does not replace the streaming models above. Full comparison, monthly costs and the top 5 ranked: [MAI Transcribe 2.5 review](/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026).
-
-| Batch model (Dec 2026)             | English WER (AA) | Price per audio hour |
-| ---------------------------------- | ---------------- | -------------------- |
-| Alibaba Fun-Realtime-ASR-preview   | 1.73%            | \$0.17               |
-| Microsoft MAI Transcribe 2.5       | 1.95%            | \$0.10               |
-| ElevenLabs Scribe v3               | 1.95%            | \$0.20               |
-| Zoom Scribe V2.1 Pro               | 2.06%            | \$0.35               |
-| Mistral Voxtral Small Transcribe 3 | 2.09%            | \$0.24               |
-| Google Gemini Transcribe 1 (new)   | 2.18%            | \$0.19               |
-
-Source: [Artificial Analysis speech-to-text leaderboard](https://artificialanalysis.ai/speech-to-text/non-streaming), read 8 Dec 2026 (Gemini Transcribe 1 row read 11 Dec); price per hour = its price per 1,000 minutes × 0.06.
-
-**New from Google (Dec 11 update):** Gemini Transcribe 1 (recordings, 93 languages) and Gemini Transcribe Live 1 (live calls and 8 kHz phone audio, 88 languages) replaced the 3.5 Transcribe models on December 10. Transcribe 1 scores 2.18% on the Artificial Analysis English test at about \$0.19 an audio hour, down from 2.6% and \$0.30; Google reports Live 1 first for streaming on Voice Arena. Price, top 5 ranked and who should switch: [Gemini Transcribe 1 review](/blog/gemini-transcribe-1-live-1-review-price-vs-scribe-v3-mai-transcribe-2026).
-
-**Scribe v3 as an app (Dec 12 update):** ElevenLabs now ships its own Mac app on Scribe v3, ElevenAI, for bot-free meeting notes and dictation in 90+ languages, free during early access. How it compares with Granola, Wispr Flow, Fireflies and Otter: [ElevenAI review](/blog/elevenai-review-elevenlabs-meeting-notes-dictation-vs-granola-wispr-flow-2026).
-
-**Open-weight option (Dec 10 update):** Cohere Transcribe 2, released December 7 under Apache 2.0, is free to self-host and claims a 4.39% English error rate on Cohere's own Open ASR sets, ahead of Whisper large-v3 (7.84%) on the same run. It has no streaming, no speaker labels and no Indian languages, and no independent score yet. Review and the top 5 open-weight models ranked: [Cohere Transcribe 2 review](/blog/cohere-transcribe-2-review-vs-whisper-scribe-v3-best-open-source-speech-to-text-2026).
-
-## Where Tough Tongue AI Fits
-
-Tough Tongue AI (our product) runs AI voice agents for phone calls and meetings, and AI sales roleplays for training. [Learn more about Tough Tongue AI](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=best-stt-speech-to-text-models-voice-agents-2026).
+Recorded files do not need speed, so other models lead. On the [Artificial Analysis recorded audio board](https://artificialanalysis.ai/speech-to-text/non-streaming), Qwen-Audio-4-ASR had 1.6% errors. ElevenLabs Scribe v3 and Microsoft MAI-Transcribe-2.5 had 1.9%. We review the main ones separately: [MAI-Transcribe-2.5](/blog/microsoft-mai-transcribe-2-5-review-price-vs-scribe-v3-gpt-transcribe-2026), [Gemini Transcribe 1](/blog/gemini-transcribe-1-live-1-review-price-vs-scribe-v3-mai-transcribe-2026) and the open-weight [Cohere Transcribe 2](/blog/cohere-transcribe-2-review-vs-whisper-scribe-v3-best-open-source-speech-to-text-2026).
 
 ## FAQ
 
+### What is the best STT model for voice agents in 2026?
+
+ElevenLabs Scribe v3 Live is our first pick for most agents. Artificial Analysis measured a 2.66% word error rate and final text 0.08 seconds after speech ended, and it costs \$0.22 an hour. AssemblyAI STT-3.7 Realtime Agent made fewer errors on Coval's board, at \$0.45 an hour. All read on 1 January 2027.
+
 ### What is the fastest STT model for voice agents?
 
-Deepgram Nova-3 is currently the fastest streaming STT model, consistently delivering transcriptions with approximately **300ms** of latency. This ultra-low latency makes it fundamentally ideal for interactive conversational agents where delays above **500ms** cause users to talk over the bot. Deepgram achieves this via its highly optimized streaming WebSocket architecture, which processes audio chunks the moment they hit the server, drastically outperforming batch-oriented engines.
+Deepgram Flux v1.5 was fastest on Artificial Analysis: final text 0.04 seconds after speech ended, with a 5.07% word error rate. Coval, a second independent board, had Saidwire Wire-1 first at 6 ms. The two boards measure different ways, so compare models within one board only.
 
-### Can Whisper be used for real-time voice bots?
+### Can you use Whisper for a real-time voice agent?
 
-Whisper is inherently a batch model and is not recommended for real-time voice bots. While workarounds exist using chunking methodologies, the resulting latency typically stretches to **2-4 seconds**, and unnatural pauses severely degrade the human-computer user experience. If you are building a live agent, the cumulative delay of processing a Whisper batch operation guarantees that the conversation will feel disjointed and heavily robotic.
+It is a poor fit. OpenAI's whisper-1 shuts down on 26 February 2027, and OpenAI points live use to gpt-live-transcribe at \$0.017 a minute. Streaming models built for agents, such as Deepgram Flux or Scribe v3 Live, also predict when the caller has finished.
 
-### Which STT is best for Indian languages and Hinglish?
+### Which STT is best for Hindi and Hinglish?
 
-Gnani Prisma v2.5 is the absolute best STT for Indian languages, specifically designed for **8kHz** telephony audio and complex code-switching between Hindi, English, and deep regional dialects. Global models typically suffer an **18-25% WER** when faced with compressed Indian cellular network audio. Gnani, having trained exclusively on localized telecom data, easily manages highly accented Hinglish and maintains accuracy rates that US-centric models cannot approach.
+Start with Sarvam Saaras v4, which covers 22 Indian languages plus English and has a mode for mixed speech, at ₹0.49 a minute. Deepgram Flux Multilingual v1.5 lists 55 languages, including Hindi, Bengali, Gujarati, Kannada, Marathi, Tamil and Telugu. We found no independent Hinglish score for either.
 
-### What is the difference between acoustic VAD and semantic VAD?
+### How much does speech-to-text cost per minute?
 
-Acoustic VAD triggers based purely on silence, which can prematurely interrupt users who pause for just **300-500ms** to think midway through a complex sentence. Semantic VAD, however, analyzes the actual transcript in real-time to determine if the grammatical structure of the sentence is truly complete. By looking at linguistic cues rather than just decibel levels, semantic detection ensures the bot only responds when the human has actually finished conveying their thought.
+From about \$0.002 to \$0.017 a minute for the streaming models here. Soniox is the cheapest at about \$0.12 an hour. Scribe v3 Live is \$0.22 an hour, AssemblyAI's agent model \$0.45 an hour and OpenAI's gpt-live-transcribe \$0.017 a minute, or \$1.02 an hour.
 
-### Does AssemblyAI offer real-time streaming?
+_Our product, Tough Tongue AI, is a ready-made voice agent platform. It is not ranked here._
 
-Yes, AssemblyAI offers dedicated streaming WebSocket endpoints, but their overall architecture is generally heavier. They prioritize maximum transcription accuracy, built-in sentiment tracking, and intelligence over the ultra-low latency required for real-time agents. Expect streaming latencies closer to **600-800ms**, which makes it a phenomenal choice for live agent-assist and compliance monitoring, but potentially too slow to drive the core interaction loop of a conversational AI.
+## Sources
 
-### Why is 8kHz audio so hard to transcribe?
+All read on 1 January 2027.
 
-Traditional telephony compresses audio to **8kHz** via the G.711 codec to save bandwidth, stripping out all high-frequency acoustic data above **4kHz**. Models trained purely on high-fidelity **16kHz+** studio audio struggle immensely to map these degraded, muffled acoustic features accurately. The loss of high-frequency consonants makes words sound similar to the AI, forcing the engine to guess, which drastically spikes the error rate unless the model is specifically trained on 8kHz data.
-
-### Is open-source STT better than commercial APIs?
-
-Open-source models like Whisper are exceptional for bulk batch processing if you have the dedicated GPU infrastructure, allowing you to transcribe massive archives virtually for free. However, commercial APIs like Deepgram and Gladia heavily optimize their streaming infrastructure, offering edge-routing and custom C++ backends that deliver latency (**~300ms**) which is incredibly difficult to replicate in-house. For live interactions, commercial APIs almost always win on speed and reliability.
+- [Artificial Analysis: streaming](https://artificialanalysis.ai/speech-to-text/streaming), [recorded audio](https://artificialanalysis.ai/speech-to-text/non-streaming) and [method](https://artificialanalysis.ai/methodology/speech-to-text)
+- [Coval: STT benchmark](https://benchmarks.coval.ai/stt) and [stack article](https://www.coval.ai/blog/lowest-latency-voice-ai-stack) (11 December 2026). Coval sells testing tools for voice agents
+- [ElevenLabs API pricing](https://elevenlabs.io/pricing/api) and [models](https://elevenlabs.io/docs/overview/models)
+- [AssemblyAI pricing](https://www.assemblyai.com/pricing) and [model selection](https://www.assemblyai.com/docs/streaming/select-the-speech-model)
+- [Google Gemini API pricing](https://aistudio.google.com/docs/pricing)
+- [Deepgram pricing](https://deepgram.com/pricing), [models](https://developers.deepgram.com/docs/models-languages-overview) and [Flux languages](https://developers.deepgram.com/docs/flux/language-prompting)
+- [Soniox pricing](https://soniox.com/pricing)
+- [OpenAI pricing](https://developers.openai.com/api/docs/pricing) and [deprecations](https://developers.openai.com/api/docs/deprecations)
+- [Sarvam pricing](https://www.sarvam.ai/api-pricing) and [models](https://docs.sarvam.ai/api/getting-started/models)
+- [Gladia pricing](https://www.gladia.io/pricing)

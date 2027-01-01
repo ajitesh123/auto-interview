@@ -1,7 +1,7 @@
 ---
 title: 'What Is a Voice-to-Voice (Speech-to-Speech) Model? (2026)'
 date: '2026-08-29'
-lastmod: '2026-12-13'
+lastmod: '2027-01-01'
 tags:
   [
     'Voice to Voice',
@@ -30,7 +30,7 @@ _New, 3 Dec 2026: Google's Gemini 4 Live is now the fastest voice-to-voice model
 >
 > - **What is a Voice-to-Voice (V2V) Model?** A Voice-to-Voice (also known as Speech-to-Speech or S2S) model is an end-to-end multimodal neural network that ingests continuous acoustic audio waveforms and directly synthesizes output speech waveforms within a single unified neural pass, eliminating intermediate text conversion.
 > - **The Core Breakthrough:** By utilizing **Neural Audio Codecs (RVQ-VAE)** and dual-stream multimodal transformers, native V2V models bypass the text serialization bottleneck entirely. Turnaround latency drops to **&lt;180ms to &lt;220ms**, preserving authentic emotional inflections, laughter, sighs, and full-duplex barge-in interruptions.
-> - **Production Enterprise Economics:** Proprietary cloud multimodal APIs (such as OpenAI Realtime) cost roughly **\$0.10 to \$0.30 per minute**. Compare that with cascaded stacks and with voice agent platforms on total cost per resolved call.
+> - **Production Enterprise Economics:** List prices read on 1 January 2027 run from about **\$0.023 a minute at most** ([Gemini Live 1](https://aistudio.google.com/docs/pricing)) to **\$0.05 a minute plus a backend model** ([GPT-Live-1.2](https://developers.openai.com/api/docs/pricing)). Compare that with cascaded stacks and with voice agent platforms on total cost per resolved call.
 
 ---
 
@@ -430,12 +430,12 @@ By sharing cross-lingual latent representations, the model transfers conversatio
 
 Latency figures are approximate, commonly cited ranges, not independent measurements. Measure from your own region.
 
-| Model Platform             | Core Architecture             | Median Latency (P50) | Full-Duplex Barge-In | Paralinguistic Emotion       | Indian Telephony & Hinglish | Pricing per Calling Minute  |
-| -------------------------- | ----------------------------- | -------------------- | -------------------- | ---------------------------- | --------------------------- | --------------------------- |
-| **Google Gemini Live**     | Native Multimodal Transformer | **220ms**            | Native Full-Duplex   | Exceptional                  | High                        | Enterprise API Quota        |
-| **OpenAI GPT-4o Realtime** | Multimodal Audio Decoder      | **250ms**            | WebRTC Full-Duplex   | High                         | Moderate                    | **\$0.120 - \$0.300 / min** |
-| **Hume EVI 3**             | Empathic Prosody Model        | **280ms**            | Supported            | **Industry-Leading Empathy** | Moderate                    | **\$0.090 - \$0.180 / min** |
-| **Kyutai Moshi**           | Mimi Codec + Helium Backbone  | **180ms**            | Inner Monologue      | High                         | Open-Source Self-Host       | GPU Compute Costs           |
+| Model Platform             | Core Architecture             | Median Latency (P50) | Full-Duplex Barge-In | Paralinguistic Emotion       | Indian Telephony & Hinglish | Pricing per Calling Minute                                                                                                               |
+| -------------------------- | ----------------------------- | -------------------- | -------------------- | ---------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Google Gemini Live**     | Native Multimodal Transformer | **220ms**            | Native Full-Duplex   | Exceptional                  | High                        | Enterprise API Quota                                                                                                                     |
+| **OpenAI GPT-4o Realtime** | Multimodal Audio Decoder      | **250ms**            | WebRTC Full-Duplex   | High                         | Moderate                    | [Shuts down 20 January 2027](https://developers.openai.com/api/docs/deprecations). GPT-Live-1.2 is **\$0.05 / min** plus a backend model |
+| **Hume EVI 3**             | Empathic Prosody Model        | **280ms**            | Supported            | **Industry-Leading Empathy** | Moderate                    | **\$0.090 - \$0.180 / min**                                                                                                              |
+| **Kyutai Moshi**           | Mimi Codec + Helium Backbone  | **180ms**            | Inner Monologue      | High                         | Open-Source Self-Host       | GPU Compute Costs                                                                                                                        |
 
 ---
 
@@ -473,18 +473,18 @@ Conversations resulting in successful issue resolution are labeled as winning tr
 
 ## 8. 25-Point Comprehensive V2V Architecture Matrix
 
-| Architectural Dimension         | Traditional Cascaded Pipeline                      | Standard Speech-to-Speech      | Native V2V Voice Agent                          |
-| ------------------------------- | -------------------------------------------------- | ------------------------------ | ----------------------------------------------- |
-| **Underlying Neural Engine**    | Sequential STT $\rightarrow$ LLM $\rightarrow$ TTS | Monolithic Audio Transformer   | **Multimodal Audio-Latent Transformer**         |
-| **Turnaround Latency**          | **650ms - 1,400ms**                                | **220ms - 350ms**              | **Close to human turn gaps (vendor-dependent)** |
-| **Vocal Information Loss**      | 100% loss (Flat ASCII text)                        | Zero Loss (Continuous Latents) | **Zero Loss (Acoustic RVQ Codebooks)**          |
-| **Barge-In Interruption Speed** | **180ms - 350ms**                                  | **60ms - 120ms**               | **Stops on detected caller speech**             |
-| **Emotion & Prosody Modeling**  | SSML simulation only                               | Native Neural Prosody          | **Native Empathy & Cadence**                    |
-| **Code-Switching (Hinglish)**   | Frequent phonetic errors                           | Moderate Multilingual          | **Native Multilingual & Dialects**              |
-| **Tool Calling Execution**      | Serialized JSON payloads                           | Async Tool Tokens              | **Optimistic Acoustic Latency Hiding**          |
-| **Carrier Telephony Protocol**  | Fragmented WebRTC bridges                          | Cloud API WebSockets           | **Direct Regional SIP Trunks (asia-south1)**    |
-| **Concurrency Scaling**         | Multi-vendor rate limits                           | Cloud API Limits               | **Elastic GPU Scaling (vendor-dependent)**      |
-| **All-In Cost per Minute**      | **\$0.084 - \$0.140 / min**                        | **\$0.120 - \$0.300 / min**    | **Varies by vendor**                            |
+| Architectural Dimension         | Traditional Cascaded Pipeline                      | Standard Speech-to-Speech                                                                  | Native V2V Voice Agent                          |
+| ------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| **Underlying Neural Engine**    | Sequential STT $\rightarrow$ LLM $\rightarrow$ TTS | Monolithic Audio Transformer                                                               | **Multimodal Audio-Latent Transformer**         |
+| **Turnaround Latency**          | **650ms - 1,400ms**                                | **220ms - 350ms**                                                                          | **Close to human turn gaps (vendor-dependent)** |
+| **Vocal Information Loss**      | 100% loss (Flat ASCII text)                        | Zero Loss (Continuous Latents)                                                             | **Zero Loss (Acoustic RVQ Codebooks)**          |
+| **Barge-In Interruption Speed** | **180ms - 350ms**                                  | **60ms - 120ms**                                                                           | **Stops on detected caller speech**             |
+| **Emotion & Prosody Modeling**  | SSML simulation only                               | Native Neural Prosody                                                                      | **Native Empathy & Cadence**                    |
+| **Code-Switching (Hinglish)**   | Frequent phonetic errors                           | Moderate Multilingual                                                                      | **Native Multilingual & Dialects**              |
+| **Tool Calling Execution**      | Serialized JSON payloads                           | Async Tool Tokens                                                                          | **Optimistic Acoustic Latency Hiding**          |
+| **Carrier Telephony Protocol**  | Fragmented WebRTC bridges                          | Cloud API WebSockets                                                                       | **Direct Regional SIP Trunks (asia-south1)**    |
+| **Concurrency Scaling**         | Multi-vendor rate limits                           | Cloud API Limits                                                                           | **Elastic GPU Scaling (vendor-dependent)**      |
+| **All-In Cost per Minute**      | **\$0.084 - \$0.140 / min**                        | **\$0.023 to \$0.05 / min** for the model (Gemini Live 1, GPT-Live-1.2 before its backend) | **Varies by vendor**                            |
 
 ---
 
@@ -584,7 +584,7 @@ The neural network listens and speaks simultaneously. When the user vocalizes mi
 Yes, if the model is trained on multilingual audio. Test any platform on recordings of your own Hinglish callers before going live.
 
 **What is the cost of running a native Voice-to-Voice model?**
-Commercial multimodal APIs charge roughly **\$0.10 to \$0.30 per calling minute**. Voice agent platforms, including Tough Tongue AI, publish their own pricing; compare total cost per resolved call.
+On 1 January 2027 Google listed Gemini Live 1 at **\$0.005 a minute in and \$0.018 out**, and OpenAI listed GPT-Live-1.2 at **\$0.05 a minute** plus a backend model. Phone line and hosting are extra. See [the two compared](/blog/gemini-4-live-vs-gpt-live-1-2-price-speed-scores-video-2026). Voice agent platforms, including Tough Tongue AI, publish their own pricing; compare total cost per resolved call.
 
 **What does Tough Tongue AI do?**
 Tough Tongue AI runs AI voice agents for calls and meetings and AI sales roleplay practice. It streams speech in and out so the agent can be interrupted mid-sentence.

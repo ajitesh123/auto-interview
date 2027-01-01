@@ -1,7 +1,7 @@
 ---
 title: 'SIP Providers for AI Calling (2026): US and India Prices Checked'
 date: '2026-03-30'
-lastmod: '2026-12-27'
+lastmod: '2027-01-01'
 tags:
   - ai-calling
   - sip-trunking
@@ -19,7 +19,7 @@ structuredData:
       name: 'Which SIP providers support call recording and AI transcription?'
       acceptedAnswer:
         '@type': 'Answer'
-        text: 'Twilio Elastic SIP Trunking lists call recording at $0.0025 a minute and Telnyx at $0.002 a minute on their US pricing pages (opened 27 Dec 2026). Plivo and Vobiz also offer recording; check the price on your own quote. Transcription is usually done by your voice agent platform or a speech-to-text service, not by the SIP trunk.'
+        text: 'Twilio Elastic SIP Trunking lists call recording at $0.0025 a minute and Telnyx at $0.002 a minute on their US pricing pages (opened 27 Dec 2026). Vobiz lists $0.0012 a minute on its US page (read 1 Jan 2027). Plivo also offers recording; check the price on your own quote. Transcription is usually done by your voice agent platform or a speech-to-text service, not by the SIP trunk.'
     - '@type': 'Question'
       name: 'What is the most reliable low latency SIP trunk for voice AI?'
       acceptedAnswer:
@@ -56,7 +56,7 @@ structuredData:
 
 - **A SIP trunk is the phone line for your AI agent.** It carries calls between the phone network and the server where your agent runs. The trunk is usually the smallest part of the bill; speech and AI models cost more.
 - **US prices, from each provider's own page (opened 27 Dec 2026):** outbound local calls at **\$0.0100/min on Twilio** (48 states), **from \$0.005 on Telnyx**, **from \$0.0046 on Plivo**. Local numbers **\$1.15, \$1.00 and \$0.50 a month**. Recording **\$0.0025/min (Twilio)** and **$0.002/min (Telnyx)**.
-- **India:** Twilio says it has **no voice-enabled Indian numbers**. Plivo lists **₹0.38/min with a 30-second pulse** and **₹200 a month** per number. Vobiz (Bengaluru) is built for voice agents; ask for a quote.
+- **India:** Twilio says it has **no voice-enabled Indian numbers**. Plivo lists **₹0.38/min with a 30-second pulse** and **₹200 a month** per number. Vobiz (Bengaluru) is built for voice agents and shows its India price [on request only](https://www.vobiz.ai/sip-trunking/pricing/in/).
 - **Rules decide more than price.** India requires 140-series numbers for promotional calls. The US treats AI voices as "artificial" under the TCPA, so you need the callee's prior consent.
 
 </KeyFacts>
@@ -154,10 +154,13 @@ All the large programmable voice providers sell SIP trunking and let you stream 
       label: 'Vobiz',
       sub: 'Telephony for voice agents',
       cells: [
-        'Not checked: no public price page we could open',
-        'Ask for a quote',
         {
-          v: 'Bengaluru company founded 2025; powers Sarvam AI, Bolna and Razorpay (Inc42, Jun 2026)',
+          v: 'Local $0.0046/min; inbound $0.0055/min (read 1 Jan 2027)',
+          href: 'https://www.vobiz.ai/pricing/',
+        },
+        '$1.00 (toll-free $1.50)',
+        {
+          v: 'India price on request; company founded 2025 in Bengaluru; powers Sarvam AI, Bolna and Razorpay (Inc42, Jun 2026)',
           href: 'https://inc42.com/startups/how-vobiz-ai-is-building-the-backbone-of-indias-voice-ai-boom/',
         },
         'Indian voice agent teams that want a local telephony partner',
@@ -254,7 +257,7 @@ These are summaries, not legal advice. Read the regulator's text or ask a lawyer
 
 ### Which SIP providers support call recording and AI transcription?
 
-Twilio lists call recording at \$0.0025 a minute (plus \$0.0005 a minute a month for storage) and Telnyx at $0.002 a minute on their US pages. Plivo and Vobiz also record calls; get the price on your quote. Transcription is usually done by your voice agent platform or a speech-to-text service, not the trunk.
+Twilio lists call recording at \$0.0025 a minute (plus \$0.0005 a minute a month for storage) and Telnyx at \$0.002 a minute on their US pages. Vobiz lists \$0.0012 a minute on its US page (read 1 Jan 2027). Plivo also records calls; get the price on your quote. Transcription is usually done by your voice agent platform or a speech-to-text service, not the trunk.
 
 ### What is the most reliable low latency SIP trunk for voice AI?
 
@@ -295,6 +298,7 @@ Opened 26 to 27 Dec 2026 unless a date is given.
 - Telnyx Elastic SIP pricing, United States: [telnyx.com](https://telnyx.com/pricing/elastic-sip/us)
 - Plivo SIP trunking pricing, United States: [plivo.com](https://www.plivo.com/sip-trunking/pricing/)
 - Plivo SIP trunking pricing, India: [plivo.com](https://www.plivo.com/sip-trunking/pricing/in/)
+- Vobiz prices, United States and India (read 1 January 2027): [US](https://www.vobiz.ai/pricing/), [India](https://www.vobiz.ai/sip-trunking/pricing/in/)
 - Inc42, "How Vobiz.ai is building the backbone of India's voice AI boom" (6 Jun 2026): [inc42.com](https://inc42.com/startups/how-vobiz-ai-is-building-the-backbone-of-indias-voice-ai-boom/)
 - Tribune India, TRAI clarifies framework for 1600 and 140 number series (10 Jul 2026): [tribuneindia.com](https://www.tribuneindia.com/news/business/telecom-regulatory-authority-of-india-clarifies-framework-for-1600-and-140-number-series/)
 - Bar & Bench (SS Rana & Co), TRAI's crackdown on spam calls and AI-driven telemarketing (9 Mar 2026): [barandbench.com](https://www.barandbench.com/view-point/trais-crackdown-on-spam-calls-and-ai-driven-telemarketing)

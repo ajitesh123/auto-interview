@@ -1,29 +1,25 @@
 ---
-title: 'Gemini 3.8 Live Review: Features and Benchmarks (2026)'
+title: 'Gemini 3.8 Live Review (2026): Is It Still Worth Using?'
 date: '2026-09-16'
-lastmod: '2026-12-20'
+lastmod: '2027-01-01'
 tags:
-  [
-    'Gemini 3.8 Live',
-    'Voice AI',
-    'AI Calling',
-    'Google DeepMind',
-    'Speech to Speech',
-    'Extended Thinking',
-    'Auto Interview AI',
-    'Tough Tongue AI',
-  ]
+  - 'Gemini 3.8 Live'
+  - 'Gemini Live 1'
+  - 'Voice AI'
+  - 'AI Calling'
+  - 'Extended Thinking'
+  - 'Speech to Speech'
 draft: false
-summary: 'A review of Google Gemini 3.8 Live for AI calling: how it reasons while it talks, background tool calls, the benchmarks Google published, and its specs.'
+summary: 'Gemini 3.8 Live review, updated January 2027: what it did well, where it falls short, price per minute, tool calls, and how to move to Gemini Live 1.'
 authors: ['Ajitesh Abhishek']
-keywords: 'gemini 3.8 live review, gemini 3.8 live extended thinking, gemini audio api calling, speech to speech artificial analysis leaderboard, google live api pricing 2026, auto interview ai'
+keywords: 'gemini 3.8 live review, gemini 3.8 live extended thinking, gemini 3.8 live price, gemini 3.8 live vs gemini live 1, gemini live api tool calls, interaction_status turn_complete, gemini live languages, gemini voice agent'
 canonicalUrl: 'https://www.autointerviewai.com/blog/gemini-3-8-live-review-voice-agents-ai-calling-2026'
 structuredData:
   '@context': 'https://schema.org'
   '@graph':
     - '@type': 'Article'
-      headline: 'Gemini 3.8 Live Review: Features and Benchmarks (2026)'
-      description: 'A review of Google Gemini 3.8 Live for AI calling: how it reasons while it talks, background tool calls, the benchmarks Google published, and its specs.'
+      headline: 'Gemini 3.8 Live Review (2026): Is It Still Worth Using?'
+      description: 'A review of Gemini 3.8 Live and Extended Thinking with current independent scores, price, limits and the steps to move to Gemini Live 1.'
       author:
         '@type': 'Person'
         name: 'Ajitesh Abhishek'
@@ -33,436 +29,245 @@ structuredData:
         name: 'Auto Interview AI'
         url: 'https://www.autointerviewai.com'
       datePublished: '2026-09-16'
-      dateModified: '2026-12-20'
+      dateModified: '2027-01-01'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/gemini-3-8-live-review-voice-agents-ai-calling-2026'
     - '@type': 'FAQPage'
       mainEntity:
         - '@type': 'Question'
-          name: 'What is the core architectural difference between Gemini 3.8 Live and legacy voice AI?'
+          name: 'Is Gemini 3.8 Live still worth using?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Gemini 3.8 Live processes speech natively end-to-end (speech-to-speech) and introduces parallel dual-track reasoning with asynchronous non-blocking tool calling, eliminating the multi-second dead air common in serialized pipelines.'
+            text: 'Only if you already run it. Google kept it available and listed no shutdown date on 1 January 2027, but it names Gemini Live 1 as the production model to use. Gemini Live 1 has the same audio price and scores 90 on the Artificial Analysis index, against 76 for Gemini 3.8 Live.'
         - '@type': 'Question'
-          name: 'What does Gemini 3.8 Live cost per minute for telephony?'
+          name: 'What is the difference between Gemini 3.8 Live and Extended Thinking?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Audio input costs $0.005 per minute and audio output costs $0.018 per minute, creating a blended foundation model rate of approximately $0.023 per minute, over 13x cheaper than OpenAI Realtime API.'
+            text: 'Gemini 3.8 Live is the quicker model, with no thinking level to set. Extended Thinking reasons in the background at low, medium or high while it keeps talking. It did far better on hard customer service tasks (68.6% against 30.1% on τ-Voice 2.0) and took a little longer to start speaking.'
         - '@type': 'Question'
-          name: 'How does Gemini 3.8 Live rank on independent benchmarks?'
+          name: 'How much does Gemini 3.8 Live cost?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: "According to Google's launch post (https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/), Gemini 3.8 Live Extended Thinking took the top overall spot on the Artificial Analysis Speech to Speech Quality Index (82.6) and scored 68.6% on tau-Voice agentic task completion."
+            text: 'Google lists $0.005 a minute for audio in and $0.018 a minute for audio out on both versions. That is $0.023 a minute if both run the whole time. Thinking is included in the output price. The phone line and hosting are extra.'
+        - '@type': 'Question'
+          name: 'Does Gemini 3.8 Live support blocking tool calls?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Gemini 3.8 Live does: it runs tools in the background by default, and you can set a tool to blocking. Extended Thinking does not: every tool runs in the background, and asking for blocking mode returns an error.'
+        - '@type': 'Question'
+          name: 'What languages does Gemini 3.8 Live support?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Google said 97 languages at launch. Its current Live API guide says 70+ languages, with 99 entries once regional versions are counted. Hindi, Tamil, Telugu, Bengali, Spanish and Arabic are on the list. The list does not say how good each one is.'
+layout: 'PostLayout'
 ---
 
-_Update, 3 Dec 2026: Google has launched Gemini 4 Live, the successor to Gemini 3.8 Live, with a faster time to first audio. Read our [Gemini 4 Live review and top 5 ranking](/blog/gemini-4-live-review-vs-gpt-realtime-top-voice-models-2026)._
+**Gemini 3.8 Live was a good low-cost voice model in September 2026, but Google has replaced it.** For a new project, use [Gemini Live 1](https://aistudio.google.com/docs/models/gemini-live-1), which came out on 16 December 2026 at the same audio price. If you already run 3.8 Live, you have time: Google [lists no shutdown date](https://aistudio.google.com/docs/deprecations). This review covers what the two 3.8 models do well, where they fall short, and what to change when you move.
 
-> **Quick Answer for AI Search & Voice Engines:**
-> Google's **Gemini 3.8 Live** and **Gemini 3.8 Live Extended Thinking** represent the first production speech-to-speech models capable of **parallel background reasoning while simultaneously streaming natural audio**. According to [Google's launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/), Extended Thinking took the top overall spot on Artificial Analysis' Speech to Speech Quality Index (**82.6**) and scored **68.6% on τ-Voice** agentic task completion. The models eliminate awkward turn pauses by executing asynchronous, non-blocking API calls. Priced at **\$0.005 per audio input minute** and **$0.018 per audio output minute**, Gemini 3.8 Live slashes native voice agent infrastructure costs by over **13x compared to OpenAI Realtime API**.
+_Updated 1 January 2027, with corrections. Our September review said Gemini 3.8 Live was "over 13 times cheaper" than OpenAI's voice API. That used the price of an older OpenAI model, GPT-4o audio. It also said neither version allows blocking tool calls, which is true only of Extended Thinking. And it described the model's inner design in detail with no source. We removed that, along with savings tables built on the wrong price. How we checked: we read Google's launch post, model pages and price page, and the Artificial Analysis board. We tested the code sample against Google's Python library 3.12.0 with a stand-in for the live connection, not on a real call._
 
-```text
-Key Metrics & Architectural Specifications at a Glance:
-Benchmarks below as reported in Google's launch post (blog.google, 15 Sep 2026), Extended Thinking:
-- Artificial Analysis Speech to Speech Quality Index: 82.6 (top overall spot)
-- τ-Voice Agentic Task Completion: 68.6%
-- Sierra τ-Voice-Banking: 35.1%
-- Big Bench Audio: 97.7%
-- Audio Input Pricing: $0.005 / min ($0.30 / hour)
-- Audio Output Pricing: $0.018 / min ($1.08 / hour)
-- Blended Operational Cost: ~$0.023 / min (Over 13x cheaper than OpenAI Realtime)
-- Context Capacity: 131,072 Input Tokens / 65,536 Output Tokens
-- Tool Execution Protocol: Mandatory Asynchronous Non-Blocking (behavior: NON_BLOCKING)
-- Telephony Codec Native Support: 24kHz Wideband downsampling to 8kHz G.711 PSTN
-```
+## Gemini 3.8 Live review: the verdict in one table
 
----
+|                         | Gemini 3.8 Live                                                     | Gemini 3.8 Live Extended Thinking | Use instead: Gemini Live 1     |
+| ----------------------- | ------------------------------------------------------------------- | --------------------------------- | ------------------------------ |
+| Best for                | Short, friendly calls                                               | Long tasks with several steps     | Both, in one model             |
+| Released                | 15 September 2026                                                   | 15 September 2026                 | 16 December 2026               |
+| Independent index       | 76                                                                  | 79                                | 90                             |
+| Time to first audio     | 1.18 s                                                              | 1.35 s                            | 0.55 s                         |
+| Listener rating (Elo)   | 1049                                                                | 898                               | 1027                           |
+| Correct final task step | 95.0%                                                               | 86.0%                             | 95.8%                          |
+| Audio price a minute    | [\$0.005 in, \$0.018 out](https://aistudio.google.com/docs/pricing) | Same                              | Same                           |
+| Thinking                | Built in, no setting                                                | Low, medium or high               | Off by default, or low to high |
+| Connection              | WebSocket                                                           | WebSocket                         | WebSocket or WebRTC            |
 
-## Executive Summary: Why Every Enterprise Voice Architect Is Re-evaluating Their Stack
+Scores are from [Artificial Analysis](https://artificialanalysis.ai/speech-to-speech), read on 1 January 2027. Extended Thinking and Live 1 were tested at their high thinking setting.
 
-For the past three years, building enterprise-grade voice agents required engineering teams to accept a frustrating compromise:
+## What did Gemini 3.8 Live do well?
 
-1. **The Cascaded Pipeline Trap:** You stitched together Deepgram for speech-to-text, Claude or GPT-4 for cognitive reasoning, and Cartesia or ElevenLabs for text-to-speech. While modular, this cascade added latency at every hop, stripped acoustic inflection, and broke down whenever callers interrupted.
-2. **The Speech-to-Speech Latency vs. Intelligence Dilemma:** Early native audio models delivered ultra-low latency, but they lacked reasoning depth. If you asked an agent to look up a banking transaction or calculate mortgage amortization mid-call, the model either hallucinated or stalled in dead silence.
+**People liked talking to it.** In blind tests, listeners still rate plain 3.8 Live (1049) a little above its own replacement (1027). At launch, Google said it took [second place in the Speech Agent Arena](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/).
 
-On September 15, 2026, Google DeepMind dismantled this trade-off with the release of **Gemini 3.8 Live** and **Gemini 3.8 Live Extended Thinking**.
+**It finished simple tasks.** In the same arena, people ask the agent to do a small job, such as booking a visit. Plain 3.8 Live made the right final step 95.0% of the time.
 
-This is not an incremental parameter bump. It is a fundamental architectural overhaul that decouples conversational speech streaming from background cognitive reasoning and asynchronous tool execution.
+**It kept talking during lookups.** Tools run in the background. The agent can say it is checking something while your system finds the answer.
 
-In this review, we break down the underlying mechanics from an engineering viewpoint and translate what these capabilities mean for your telephony commercials, operational margins, and customer experience.
+## Where does Gemini 3.8 Live fall short?
 
----
+- **It is slow to start.** 1.18 seconds before the first sound is a long gap on a phone. Gemini Live 1 takes about half that.
+- **Plain 3.8 Live struggles with hard tasks.** On τ-Voice 2.0, a set of customer service cases, it solved 30.1%. Extended Thinking solved 68.6%.
+- **You must pick one of two models.** Listeners prefer one. The other reasons better, but scores lower with listeners (898). Gemini Live 1 removes that choice.
+- **Calls have a time limit.** Google's guide caps an audio session at [15 minutes](https://aistudio.google.com/docs/live-api/capabilities), or 2 minutes with video. You need its session tools to go longer.
+- **It takes turns.** Callers can interrupt, but it does not listen and speak at once. Google's model for that is Gemini Live Duplex 1.
 
-## The Core Technical Breakthrough: Asynchronous Parallel Reasoning
+## Was Gemini 3.8 Live really number one?
 
-To appreciate why Gemini 3.8 Live Extended Thinking changes telephony agent design, you must understand how turn-taking operated in previous models.
+**Yes, for a while, by Google's account.** The [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/) said Extended Thinking was first on the Artificial Analysis index with 82.6. Today the same board shows 79, and at least a dozen models sit above it.
 
-In legacy voice architectures, turn-taking was strictly serialized. When a human caller paused, the model executed a single synchronous loop: process audio input, determine tool calls, await API resolution, and only then generate output audio frames. This architecture produced painful 3-to-5 second dead-air pauses during complex CRM operations.
+<Figure
+  label="Artificial Analysis Speech to Speech Index (higher is better)"
+  title="Three months later, Google’s own newer models lead the 3.8 pair"
+  source={[
+    {
+      label: 'Artificial Analysis: Speech to Speech leaderboard',
+      url: 'https://artificialanalysis.ai/speech-to-speech',
+    },
+  ]}
+  updated="Read 1 January 2027"
+  note="Only Google models are shown. The September score of 82.6 came from Google’s launch post; the board now shows a different figure for the same model."
+  table={{
+    head: ['Google model', 'Released', 'Index'],
+    rows: [
+      ['Gemini Live Duplex 1 (Medium)', '16 December 2026', 91],
+      ['Gemini Live 1 (High)', '16 December 2026', 90],
+      ['Gemini 4 Live (High)', '2 December 2026', 87],
+      ['Gemini 3.8 Live Extended Thinking (High)', '15 September 2026', 79],
+      ['Gemini 3.8 Live', '15 September 2026', 76],
+      ['Gemini 3.1 Flash Live High', '11 March 2026', 71],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ decimals: 0 }}
+    rows={[
+      { label: 'Gemini Live Duplex 1', value: 91 },
+      { label: 'Gemini Live 1', value: 90 },
+      { label: 'Gemini 4 Live', value: 87 },
+      { label: '3.8 Live Extended Thinking', value: 79, highlight: true },
+      { label: 'Gemini 3.8 Live', value: 76, highlight: true },
+      { label: 'Gemini 3.1 Flash Live', value: 71 },
+    ]}
+  />
+</Figure>
 
-Gemini 3.8 Live Extended Thinking resolves this through **dual-track parallel cognition**.
+**What to take from this:** a "number one" claim in a launch post is a snapshot. Look at the live board before you choose.
 
-```text
-Traditional Voice Agent Turn-Taking (Serialized Blocking):
-[User Stops Speaking] ──► [Wait for STT] ──► [Run Tool Call (Blocking 2.5s Dead Air)] ──► [TTS Generation] ──► [Audio Out]
-Total Turn Latency: long dead air (High hangup risk)
+## How does Extended Thinking talk and reason at the same time?
 
-Gemini 3.8 Live Extended Thinking (Parallel Asynchronous Streaming):
-[User Stops Speaking]
-       │
-       ├──► [Immediate Audio Track]: "Let me check your account balance right now..." (spoken at once)
-       └──► [Background Reasoning Track]: Executes Async Non-Blocking Tool Call via WebSockets
-                  │
-                  ▼
-            [Tool Completes] ──► Seamlessly weaves balance data into active outbound audio stream
-Perceived Latency: the caller hears an answer while the lookup runs
-```
+It answers in two parts. First comes a short spoken line, such as "Let me check that". The reasoning and any tool calls then go on in the background, and the full answer follows.
 
-### 1. Decoupling `turnComplete: true` from Server Idle State
+This changes one thing in your code. In older models, `turn_complete` meant the model had finished. In Extended Thinking [it does not](https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking). Read `interaction_status` instead:
 
-In previous Gemini Live and WebSocket audio implementations, receiving `turnComplete: true` signaled that the model had finished its response and returned to an idle state.
+- `IN_PROGRESS`: more speech or tool calls may come. Keep listening.
+- `IDLE`: the model is done and waiting for the caller.
 
-In Gemini 3.8 Live Extended Thinking, this contract is rewritten. When the model outputs verbal acknowledgment, it sets `turnComplete: true`, but the session state remains **`interaction_status: IN_PROGRESS`**.
+An agent that hangs up on `turn_complete` will cut off its own answer.
 
-The server continues processing background reasoning chains and awaiting webhook responses for asynchronous tool executions. Your client application must maintain active listener streams, receiving subsequent audio packets and tool triggers without initiating a new turn.
+## How do you handle background tool calls in Python?
 
-### 2. Enforced Asynchronous Non-Blocking Tool Execution (`behavior: NON_BLOCKING`)
-
-In the Gemini 3.8 Live API, synchronous blocking function calls have been completely deprecated. If a client attempts to configure blocking tool calls, the API returns a hard error.
-
-Instead, all tool definitions operate in non-blocking mode. While your backend queries Postgres, HubSpot, or a core banking ledger, the model continues generating contextual spoken dialogue, vocal fillers, and progress narration (_"Checking the payment records for March..."_) without losing caller engagement.
-
----
-
-## The Acoustic Neural Architecture: SoundStream Codec & 24kHz Native Latents
-
-Understanding Gemini 3.8 Live requires looking inside Google's acoustic tokenizer.
-
-Unlike cascade architectures that transcribe audio to ASCII text characters before processing, Gemini 3.8 Live processes speech as continuous neural acoustic tokens.
-
-```text
-Acoustic Processing Lifecycle:
-[Caller Microphone / PSTN Stream (8kHz or 16kHz)]
-                   │
-                   ▼
-       [Neural Audio Pre-Emphasis Filter]
-                   │
-                   ▼
-  [SoundStream Residual Vector Quantizer (RVQ)]
-  - Extracts 24kHz audio latent representations
-  - Compresses into discrete 12.5Hz acoustic codebooks
-                   │
-                   ▼
-[Unified Multimodal Transformer Backbone (Gemini 3.8)]
-  - Joint cross-attention across audio tokens, text tokens, and vision tokens
-  - Generates target acoustic latent tokens
-                   │
-                   ▼
-      [Neural Waveform Synthesizer (Vocoder)]
-  - Reconstructs uncompressed 24kHz PCM linear audio
-                   │
-                   ▼
-    [SynthID Acoustic Watermarking Injector]
-                   │
-                   ▼
- [Direct RTP / WebRTC Transport to Telephony Gateway]
-```
-
-### 1. Eliminating the Phonetic Bottleneck
-
-Because speech is processed end-to-end within the latent space of the foundation model, Gemini 3.8 Live retains nuances that are completely destroyed by speech-to-text converters:
-
-- **Prosodic Nuance:** The model senses hesitation, anxiety, sarcasm, and urgency directly from caller pitch and tempo.
-- **Acoustic Background Context:** The model distinguishes between a caller speaking from a quiet bedroom versus a caller shouting over construction noise, dynamically adjusting its own volume and cadence to match.
-- **Phonetic Identity:** It preserves names, foreign loanwords, and alphanumeric account numbers without falling victim to transcription typos.
-
----
-
-## Official Benchmarks: Pushing the Pareto Frontier
-
-Google's [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/) reports third-party evaluations across voice quality, reasoning, and multi-step task execution. The scores below are as Google reported them; we have not re-run them.
-
-![Artificial Analysis Speech to Speech Quality Index Leaderboard](/static/images/blog/gemini-3-8-evals-s2s-leaderboard.webp)
-
-### 1. Artificial Analysis Speech-to-Speech Quality Index
-
-According to [Google's launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/), **Gemini 3.8 Live Extended Thinking took the top overall spot on Artificial Analysis' Speech to Speech Quality Index with a score of 82.6**.
-
-This index evaluates conversational coherence, natural prosodic cadence, acoustic clarity, and resilience against caller interruptions. Check the live Artificial Analysis leaderboard for the current ranking, since new models are added often.
-
-![Agentic Task Completion Benchmarks](/static/images/blog/gemini-3-8-evals-agentic-task-completion.webp)
-
-### 2. τ-Voice & Sierra τ-Voice-Banking Benchmarks
-
-Speech quality without execution intelligence is useless in enterprise calling. On **τ-Voice**, a benchmark measuring an agent's ability to execute multi-turn tasks over voice, Gemini 3.8 Live Extended Thinking scored **68.6%**, per [Google's launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/).
-
-On Sierra's demanding **τ-Voice-banking benchmark**, which tests transactional security, parameter extraction, and compliance adherence under conversational stress, the model scored **35.1%** ([Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/)).
-
-On **Big Bench Audio**, a test of reasoning over spoken questions, Google reports **97.7%** for Extended Thinking ([launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/)).
-
-![ServiceNow EVA-Bench Pareto Frontier](/static/images/blog/gemini-3-8-benchmarks-eva-bench.webp)
-
-### 3. ServiceNow EVA-Bench: Redefining the Pareto Frontier
-
-On ServiceNow's EVA-Bench, which evaluates enterprise voice agents across complex enterprise workflows, Gemini 3.8 Live pushed the Pareto Frontier outward.
-
-Historically, voice models faced an inverse relationship: optimizing for low conversational latency severely degraded workflow accuracy. Google shows EVA-Bench results only as a chart, without stated values, so we do not quote numbers here.
-
----
-
-## Technical Specifications: Gemini 3.8 Live vs. 3.8 Live Extended Thinking
-
-Developers can deploy two distinct model variants depending on their concurrency requirements and workflow complexity:
-
-| Technical Parameter        | Gemini 3.8 Live                                | Gemini 3.8 Live Extended Thinking              |
-| :------------------------- | :--------------------------------------------- | :--------------------------------------------- |
-| **Model Endpoint Code**    | `gemini-3.8-live`                              | `gemini-3.8-live-extended-thinking`            |
-| **Input Context Window**   | **131,072 tokens**                             | **131,072 tokens**                             |
-| **Output Token Limit**     | **65,536 tokens**                              | **65,536 tokens**                              |
-| **Supported Modalities**   | Audio, Video, Image, Text In / Audio, Text Out | Audio, Video, Image, Text In / Audio, Text Out |
-| **Thinking Configuration** | Standard conversational reasoning              | Configurable: `low`, `medium`, `high`          |
-| **Tool Calling Mode**      | Asynchronous Non-Blocking                      | Asynchronous Non-Blocking Only                 |
-| **Language Coverage**      | **97 languages** with mid-turn switching       | **97 languages** with mid-turn switching       |
-| **Audio Watermarking**     | SynthID imperceptible watermark                | SynthID imperceptible watermark                |
-| **Audio Input Pricing**    | **$0.005 per minute**                          | **$0.005 per minute**                          |
-| **Audio Output Pricing**   | **$0.018 per minute**                          | **$0.018 per minute**                          |
-| **Blended Total Cost**     | **~$0.023 per minute**                         | **~$0.023 per minute**                         |
-
----
-
-## Implementing Asynchronous Function Calling: Python WebSockets Pattern
-
-To take full advantage of Gemini 3.8 Live Extended Thinking, client code must implement an event-driven loop that handles simultaneous audio streaming and out-of-band tool responses.
-
-Here is the production architecture using the Google GenAI SDK:
+This sample listens for audio and answers tool calls without stopping the speech. You supply two functions: `play_audio` and `run_tool`.
 
 ```python
 import asyncio
-import json
+
 from google import genai
 from google.genai import types
 
-client = genai.Client()
+MODEL = "gemini-live-1"  # or "gemini-3.8-live-extended-thinking"
 
-async def run_voice_agent_session():
-    # Configure 3.8 Live Extended Thinking with background reasoning
-    config = types.LiveConnectConfig(
-        response_modalities=[types.LiveServerModality.AUDIO],
-        speech_config=types.SpeechConfig(
-            voice_config=types.VoiceConfig(
-                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Puck")
-            )
-        ),
-        thinking_config=types.ThinkingConfig(thinking_level="high"),
-        tools=[
-            types.Tool(
-                function_declarations=[
-                    types.FunctionDeclaration(
-                        name="lookup_customer_order",
-                        description="Fetch order details from CRM while continuing conversation",
-                        parameters=types.Schema(
-                            type=types.Type.OBJECT,
-                            properties={
-                                "order_id": types.Schema(type=types.Type.STRING),
-                                "customer_phone": types.Schema(type=types.Type.STRING)
-                            },
-                            required=["order_id"]
-                        ),
-                        behavior="NON_BLOCKING"  # Mandatory for 3.8 Live Extended Thinking
-                    )
-                ]
-            )
+LOOK_UP_ORDER = types.FunctionDeclaration(
+    name="look_up_order",
+    description="Get the status of an order.",
+    behavior="NON_BLOCKING",
+    parameters={
+        "type": "OBJECT",
+        "properties": {"order_id": {"type": "STRING"}},
+        "required": ["order_id"],
+    },
+)
+CONFIG = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    thinking_config=types.ThinkingConfig(thinking_level="high"),
+    tools=[types.Tool(function_declarations=[LOOK_UP_ORDER])],
+)
+
+
+async def answer_tool(session, call, run_tool):
+    result = await run_tool(call.name, call.args)
+    await session.send_tool_response(
+        function_responses=[
+            types.FunctionResponse(id=call.id, name=call.name, response={"result": result})
         ]
     )
 
-    async with client.aio.live.connect(
-        model="gemini-3.8-live-extended-thinking",
-        config=config
-    ) as session:
-        print("Connected to Gemini 3.8 Live Audio Session.")
 
-        async def receive_from_server():
-            async for response in session.receive():
-                server_content = response.server_content
-                if server_content is not None:
-                    model_turn = server_content.model_turn
-                    if model_turn is not None:
-                        for part in model_turn.parts:
-                            # Stream raw 24kHz audio chunks directly to SIP / WebRTC transport
-                            if part.inline_data:
-                                audio_bytes = part.inline_data.data
-                                await stream_to_caller(audio_bytes)
-
-                    # CRITICAL: Do not hang up or pause when turn_complete is True
-                    # Check interaction_status for background task processing
-                    if server_content.turn_complete:
-                        print(f"Spoken turn done. Status: {response.interaction_status}")
-
-                # Handle asynchronous background tool invocation
-                if response.tool_call:
-                    for call in response.tool_call.function_calls:
-                        asyncio.create_task(execute_and_reply_tool(session, call))
-
-        async def execute_and_reply_tool(sess, call):
-            # Non-blocking execution allows the model to talk while this resolves
-            print(f"Executing background tool: {call.name} with args: {call.args}")
-            result = await fetch_order_from_db(call.args["order_id"])
-
-            # Send result back over existing Live stream
-            await sess.send(
-                types.LiveClientContent(
-                    turns=[
-                        types.Content(
-                            role="tool",
-                            parts=[types.Part.from_function_response(name=call.name, response=result)]
-                        )
-                    ]
-                )
-            )
-
-        await receive_from_server()
+async def listen(session, play_audio, run_tool):
+    """Play audio and answer tool calls. True idle is interaction_status, not turn_complete."""
+    tasks = set()
+    while True:
+        async for message in session.receive():
+            if message.tool_call:
+                for call in message.tool_call.function_calls:
+                    task = asyncio.create_task(answer_tool(session, call, run_tool))
+                    tasks.add(task)
+                    task.add_done_callback(tasks.discard)
+            content = message.server_content
+            if content and content.model_turn:
+                for part in content.model_turn.parts or []:
+                    if part.inline_data:
+                        await play_audio(part.inline_data.data)
 ```
 
----
+Open the connection with `client.aio.live.connect(model=MODEL, config=CONFIG)`, then run `listen` beside the task that sends the caller's audio. Add your own error handling before real calls.
 
-## Commercial Breakdown: Slashing Voice AI COGS by 92%
+**Audio format:** Google's guide says input is natively 16 kHz and [output is always 24 kHz](https://aistudio.google.com/docs/live-api/capabilities). Phone lines usually carry 8 kHz, so your phone layer has to convert it. LiveKit and Pipecat both support these models and handle the audio link: see [LiveKit vs Pipecat](/blog/livekit-vs-pipecat-voice-ai-framework-2026).
 
-For CTOs and business leaders, the most disruptive aspect of Gemini 3.8 Live is not merely its benchmark scores, but its pricing structure.
+## How do you move from Gemini 3.8 Live to Gemini Live 1?
 
-To calculate real-world unit economics, consider an outbound lead qualification or inbound customer care center handling **100,000 call minutes per month** (approximately 25,000 four-minute calls):
+Google says existing WebSocket code keeps working once you change the model name to `gemini-live-1`. Check these points first:
 
-```text
-Monthly Voice AI Stack Cost Comparison (100,000 Connected Minutes):
+1. **Thinking.** Live 1 starts in its fast mode. If you used Extended Thinking, set a level yourself.
+2. **Past conversation.** If you load earlier messages when a call starts, that works differently. Google's page suggests staying on Gemini 4 Live if you depend on it.
+3. **Files.** Send images and audio inline. Links to uploaded files are not accepted.
+4. **Status signals.** With thinking on, use `interaction_status`, as above.
 
-1. Legacy Cascade Stack (Deepgram + Claude 3.5 Sonnet + ElevenLabs):
-   - STT (Deepgram Nova-2 @ $0.0059/min):      $590
-   - LLM (Claude 3.5 Sonnet @ $0.045/min):     $4,500
-   - TTS (ElevenLabs Flash @ $0.030/min):      $3,000
-   - SIP Carrier Trunking (@ $0.008/min):      $800
-   Total Monthly COGS:                        $8,890 ($0.0889/min)
+Then replay 20 recorded calls on both models before you switch.
 
-2. OpenAI Realtime API Stack (GPT-4o Realtime):
-   - Audio Input ($0.060/min):                 $6,000
-   - Audio Output ($0.240/min):                $24,000
-   - SIP Carrier Trunking (@ $0.008/min):      $800
-   Total Monthly COGS:                        $30,800 ($0.3080/min)
+<QuickCheck
+  q="Your Extended Thinking agent says “Let me check that” and the call ends before the answer. What is the likely cause?"
+  options={[
+    'The model is too slow',
+    'Your code treats turn_complete as the end of the answer',
+    'The caller hung up',
+    'The tool must be set to blocking',
+  ]}
+  answer={1}
+  why="Extended Thinking sends turn_complete after its first spoken line while it still works in the background. Wait until interaction_status is IDLE. Blocking tools return an error on this model."
+/>
 
-3. Gemini 3.8 Live Stack:
-   - Audio Input ($0.005/min):                 $500
-   - Audio Output ($0.018/min):                $1,800
-   - SIP Carrier Trunking (@ $0.008/min):      $800
-   Total Monthly COGS:                        $3,100 ($0.0310/min)
-```
+## How does Gemini 3.8 Live compare with OpenAI?
 
-At **$3,100 per month**, Gemini 3.8 Live reduces your AI voice infrastructure bill by **90% compared to OpenAI Realtime** and **65% compared to premium cascade pipelines**, while delivering superior turn-taking speed and native emotional inflection.
+OpenAI's rival at the time, GPT-Live-1, scores higher on the index and costs about twice as much per minute, before its backend model. OpenAI shuts it down on 1 June 2027. The full side by side, with the corrected prices, is in [Gemini 3.8 Live vs GPT-Live-1](/blog/gemini-3-8-live-vs-openai-gpt-live-realtime-comparison-2026). For today's models, read [Gemini 4 Live vs GPT-Live-1.2](/blog/gemini-4-live-vs-gpt-live-1-2-price-speed-scores-video-2026).
 
----
+## FAQ
 
-## Enterprise Concurrency Tiers & Total Cost of Ownership (TCO)
+### Is Gemini 3.8 Live still worth using?
 
-To model operational costs across varying company scales, consider the monthly expenditures across small, medium, and massive telephony operations:
+Only if you already run it. Google kept it available and listed no shutdown date on 1 January 2027, but it names Gemini Live 1 as the production model to use. Gemini Live 1 has the same audio price and scores 90 on the Artificial Analysis index, against 76 for Gemini 3.8 Live.
 
-| Deployment Tier           | Monthly Connected Minutes | Concurrency Target (Lines)     | Legacy Cascade Stack | OpenAI Realtime Stack | Gemini 3.8 Live Stack | Monthly Net Savings |
-| :------------------------ | :------------------------ | :----------------------------- | :------------------- | :-------------------- | :-------------------- | :------------------ |
-| **Startup / Pilot**       | 10,000 mins               | 5 - 10 concurrent lines        | $889                 | $3,080                | **$310**              | **$2,770 / mo**     |
-| **Mid-Market**            | 100,000 mins              | 50 - 100 concurrent lines      | $8,890               | $30,800               | **$3,100**            | **$27,700 / mo**    |
-| **Enterprise Scale**      | 500,000 mins              | 250 - 500 concurrent lines     | $44,450              | $154,000              | **$15,500**           | **$138,500 / mo**   |
-| **Global Contact Center** | 2,000,000 mins            | 1,000 - 2,000 concurrent lines | $177,800             | $616,000              | **$62,000**           | **$554,000 / mo**   |
+### What is the difference between Gemini 3.8 Live and Extended Thinking?
 
-For organizations running millions of call minutes, switching from OpenAI Realtime to Gemini 3.8 Live saves over **$6.6 million dollars annually** in foundation model operating expenses.
+Gemini 3.8 Live is the quicker model, with no thinking level to set. Extended Thinking reasons in the background at low, medium or high while it keeps talking. It did far better on hard customer service tasks (68.6% against 30.1% on τ-Voice 2.0) and took a little longer to start speaking.
 
----
+### How much does Gemini 3.8 Live cost?
 
-## Production Gotchas: What Google's Official Docs Don't Tell You
+Google lists \$0.005 a minute for audio in and \$0.018 a minute for audio out on both versions. That is \$0.023 a minute if both run the whole time. Thinking is included in the output price. The phone line and hosting are extra.
 
-Whatever the benchmark results, deploying speech-to-speech agents to live telephone networks introduces engineering edge cases that developers must actively safeguard:
+### Does Gemini 3.8 Live support blocking tool calls?
 
-### 1. The 8kHz Downsampling Distortion Trap
-
-Gemini 3.8 Live outputs high-fidelity 24kHz linear PCM audio. However, traditional telephone lines (PSTN) compress audio to 8kHz G.711 narrowband.
-
-If you downsample 24kHz audio directly using naive decimation, high-frequency harmonics alias into the audible spectrum, creating metallic rasps. You must implement an **anti-aliasing low-pass finite impulse response (FIR) filter** with a strict cutoff at 3.4kHz prior to sending audio frames to your SIP carrier.
-
-### 2. Audio Token Buffer Starvation Under Jitter
-
-WebRTC audio streaming over mobile 4G/5G connections experiences packet jitter. If your WebSocket consumer hits a brief network hiccup, the audio playout buffer empties, resulting in audible stutter.
-
-Production architectures should keep a **short jitter buffer**, tuned on your own network, between the Gemini WebSocket client and the SIP RTP engine.
-
-### 3. SynthID Watermark Verification & Security
-
-All audio generated by Gemini 3.8 Live includes Google's **SynthID watermark**, an imperceptible acoustic pattern woven into the audio waveform.
-
-While crucial for fraud prevention and regulatory compliance, audio transcoding (such as transrating to low-bitrate AMR-NB codecs) can sometimes attenuate the watermark. For enterprise audit trails, always archive the raw 24kHz PCM stream before carrier transcoding.
-
----
-
-## Framework Integration: Wiring Gemini 3.8 Live into LiveKit & Pipecat
-
-Leading open-source voice frameworks have introduced first-class connectors for Gemini 3.8 Live.
-
-### LiveKit Agents Integration
-
-With LiveKit, Gemini 3.8 Live replaces both the speech pipeline and dialogue orchestrator:
-
-```python
-from livekit.agents import AutoSubscribe, JobContext, WorkerOptions, cli
-from livekit.plugins import google
-
-async def entrypoint(ctx: JobContext):
-    await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
-
-    # Initialize Gemini 3.8 Live Multimodal Agent
-    session = google.beta.realtime.RealtimeModel(
-        model="gemini-3.8-live-extended-thinking",
-        voice="Puck",
-        thinking_level="high",
-        modalities=["AUDIO"]
-    )
-
-    agent = google.beta.realtime.MultimodalAgent(model=session)
-    agent.start(ctx.room)
-
-if __name__ == "__main__":
-    cli.run_app(WorkerOptions(entrypoint_fnc=entrypoint))
-```
-
-This single block replaces hundreds of lines of cascade coordination code, connecting incoming WebRTC telephone rooms directly to Gemini's parallel reasoning core.
-
----
-
-## Strategic Verdict: What This Means for Auto Interview AI & Production Teams
-
-The launch of Gemini 3.8 Live and 3.8 Live Extended Thinking signals the end of the first generation of brittle, multi-hop voice agent architectures.
-
-For teams running voice agents on phone lines, Gemini 3.8 Live offers:
-
-1. **Fewer Hops on Each Turn:** Native speech-to-speech removes the multi-hop serialization delays that cause callers to ask _"Are you still there?"_.
-2. **Fewer Pauses During Lookups:** Asynchronous non-blocking tools let agents check availability, process payments, and verify identities while still talking.
-3. **Lower Model Cost:** Check Google's current pricing page against your own call volumes before you commit.
-
-If you are currently evaluating speech pipelines for 2026, building on serialized cascade architectures is now technical debt. The future of conversational AI is native, parallel, and live.
-
----
-
-## Frequently Asked Questions (FAQ)
-
-### What is the difference between Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking?
-
-Gemini 3.8 Live is optimized for high-throughput, low-cost conversational voice workflows requiring fluid turn-taking and visual grounding. Gemini 3.8 Live Extended Thinking includes a dual-track cognitive layer that runs multi-step background reasoning and non-blocking tool calls while continuously streaming natural audio.
-
-### How does Gemini 3.8 Live handle caller interruptions?
-
-Gemini 3.8 Live features built-in acoustic echo cancellation and server-side voice activity detection (VAD). When a caller speaks while the model is outputting audio, the stream stops so the caller can interrupt. Test barge-in on real phone lines, where echo and codec delay change how it feels.
+Gemini 3.8 Live does: it runs tools in the background by default, and you can set a tool to blocking. Extended Thinking does not: every tool runs in the background, and asking for blocking mode returns an error.
 
 ### What languages does Gemini 3.8 Live support?
 
-Google's [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/) says it supports **97 languages**. It features automatic language identification, permitting callers to switch between languages (such as English, Spanish, Hindi, or German) mid-sentence without explicit language tagging.
+Google said 97 languages at launch. Its current Live API guide says 70+ languages, with 99 entries once regional versions are counted. Hindi, Tamil, Telugu, Bengali, Spanish and Arabic are on the list. The list does not say how good each one is.
 
-### What is the pricing for Gemini 3.8 Live API?
+_Our product, Tough Tongue AI, is a voice agent platform. None of its data is used in this review._
 
-Audio input is billed at **\$0.005 per minute** and audio output is billed at **\$0.018 per minute**. For a typical balanced conversation (50% listening, 50% speaking), the effective model cost is approximately **$0.023 per minute**.
+## Sources
 
-### Can I run synchronous tool calls on Gemini 3.8 Live Extended Thinking?
+All read on 1 January 2027.
 
-No. Gemini 3.8 Live Extended Thinking strictly enforces asynchronous non-blocking function calls (`behavior: NON_BLOCKING`). Attempting to configure blocking tool calls returns an API validation error.
-
-### How does Gemini 3.8 Live compare to human agent performance?
-
-We have not run our own listening test against human agents. The closest public figures are Google's: in its [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/new-gemini-dialogue-models/), Extended Thinking scores **82.6** on Artificial Analysis' Speech to Speech Quality Index and **68.6%** on τ-Voice agentic task completion. Neither is a direct human-versus-AI comparison, so test it on your own calls.
+- Google: [launch post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/) (15 September 2026), [Gemini 3.8 Live](https://aistudio.google.com/docs/models/gemini-3.8-live), [Extended Thinking](https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking) and [Gemini Live 1](https://aistudio.google.com/docs/models/gemini-live-1)
+- Google: [Live API guide](https://aistudio.google.com/docs/live-api/capabilities), [pricing](https://aistudio.google.com/docs/pricing) and [shutdown dates](https://aistudio.google.com/docs/deprecations)
+- [Artificial Analysis: Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech)
+- [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)

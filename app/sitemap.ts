@@ -241,7 +241,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const hub = ROLE_HUB_LIST.find((h) => h.slug === slug)
     return [KIT_PATHS.resume(slug), KIT_PATHS.lor(slug)].map((path) => ({
       url: `${siteUrl}${path}`,
-      lastModified: hub?.lastUpdated ?? today,
+      // The resume page keeps its own date; the recommendation letter follows the hub.
+      lastModified:
+        (path === KIT_PATHS.resume(slug) ? ROLE_KITS[slug].resume.updated : undefined) ??
+        hub?.lastUpdated ??
+        today,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
     }))
@@ -259,7 +263,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Cover letter kits under each hub
   const roleCoverLetterRoutes = Object.values(ROLE_COVER_LETTERS).map((c) => ({
     url: `${siteUrl}/${c.slug}/cover-letter`,
-    lastModified: c.checked,
+    lastModified: c.updated ?? c.checked,
     changeFrequency: 'monthly' as const,
     priority: 0.85,
   }))
@@ -339,12 +343,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ]
 
-  const cvRoleRoutes = Object.keys(CV_ROLES).map((role) => ({
-    url: `${siteUrl}/cv-templates/${role}`,
-    ...(CV_DEEP[role] ? { lastModified: new Date(CV_DEEP[role].lastmod) } : {}),
-    changeFrequency: 'weekly' as const,
-    priority: 0.95,
-  }))
+  const cvRoleRoutes = Object.keys(CV_ROLES).map((role) => {
+    const changed = CV_DEEP[role]?.lastmod ?? CV_ROLES[role].lastmod
+    return {
+      url: `${siteUrl}/cv-templates/${role}`,
+      ...(changed ? { lastModified: new Date(changed) } : {}),
+      changeFrequency: 'weekly' as const,
+      priority: 0.95,
+    }
+  })
 
   const interviewBehavioralRoutes = Object.keys(BEHAVIORAL_QUESTIONS).map((question) => ({
     url: `${siteUrl}/interview-questions/behavioral/${question}`,

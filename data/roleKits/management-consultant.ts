@@ -7,101 +7,140 @@ import type { RoleKits } from './types'
 
 export const MANAGEMENT_CONSULTANT_KITS: RoleKits = {
   resume: {
-    metaTitle: 'Management Consultant Resume (CV): Examples & Bullets',
+    metaTitle: 'Consulting Resume (CV): How to Write Lines MBB Can Scan',
     metaDescription:
-      'Consulting resume and CV guide for MBB, Big 4 and Accenture Strategy: what screeners look for, 12 bullet examples, keywords from real posts and a free Word template.',
-    h1: 'Management consultant resume (CV): examples, bullets and keywords',
+      'Write a consulting CV line by line: turn sales, audit, plant or startup work into consulting bullets, show leadership with size, and fit it on one page.',
+    h1: 'Management consultant resume (CV): turn your work into consulting lines',
+    updated: '2027-01-01',
     directAnswer:
-      'A consulting CV must prove three things on one page: results with numbers, leadership, and a record of academic or professional excellence. Every bullet should read action, scale, result; Indian campus CVs use the one-page table format with marks and ranks.',
+      'A consulting CV is one page on which every line can be read as a small case: the problem, what you did about it, and the result with a number. Screeners look for three kinds of proof, in any order: marks or ranks, people you led, and a business result. If one of the three is missing from the page, fix that before you polish the wording.',
     recruiterLens: [
-      'Impact with numbers: what you changed and by how much. McKinsey’s Business Analyst post asks for an “outstanding record of academic achievement” and “proven record of leadership”.',
-      'Analytical spikes: ranks, scores, competitions, quantitative projects, models you built.',
-      'Leadership in a work setting or extracurriculars: teams led, events run, with sizes and outcomes.',
-      'Structured, crisp writing. Screeners read the CV as a sample of how you would write a slide.',
+      'Marks, ranks and scholarships. McKinsey’s Business Analyst post asks for an “outstanding record of academic achievement”, so state the rank and the size of the batch.',
+      'Leadership you can count. The same post asks for a “proven record of leadership”: how many people, what budget, what changed while you ran it.',
+      'One unusual thing. A national medal, a book, a shop you ran at 19: the line an interviewer will open the fit round with.',
+      'Writing. Uneven dates, three styles of bullet or a stray full stop suggest how your first slide would look.',
     ],
     format: {
       length:
-        'One page for campus and early-career roles. Two pages only for senior laterals, and only if every line still shows a result.',
+        'One page for campus and for laterals up to manager level. Senior laterals with a client list may use two.',
       sections: [
-        'Name and contact (city, email, LinkedIn)',
-        'Education first for campus roles (degree, institute, year, marks or rank)',
-        'Work experience or internships (each bullet: action, scale, result)',
-        'Projects and case competitions (essential for freshers)',
-        'Positions of responsibility and leadership',
-        'Achievements and extracurriculars (scholarships, ranks, sports, arts)',
-        'Skills (Excel modelling, data tools, languages)',
+        'Name, phone, email and city; no photo and no objective statement',
+        'Education at the top for students: institute, degree, year, CGPA or rank, major scholarship',
+        'Work and internships: two to four lines each, and the best number in the first line',
+        'Live projects and case competitions, with your place out of how many teams',
+        'Positions of responsibility: team size, budget, outcome',
+        'Interests specific enough to talk about: “half marathon, 1:58”, not “sports”',
       ],
       indiaNote:
-        'In India “CV” and “resume” mean the same document. IIM, ISB and IIT placement cells use a one-page table format with marks, ranks, positions of responsibility and extracurriculars, so our Word template follows it. Leave out the photo, date of birth and marital status. Do not put CTC on the CV.',
+        'At the IIMs, ISB and the IITs the placement cell sets a one-page table with marks, ranks and positions of responsibility. Follow it exactly, and keep proof of each claim ready in case you are asked. Spend your effort on which achievements get a row: one line each for academics, leadership and work beats six for the same internship.',
       usNote:
-        'US consulting resumes are one page with education at the top for students, simple formatting and no photo or personal details. Firms read for “spikes”: one or two clearly exceptional achievements.',
+        'Undergraduates and MBAs put education first, including test scores if they are strong. Experienced hires start with work. Write “student consulting group president” in full, since a US screener will not know “POR” or “PGP”.',
     },
     summaries: [
       {
         level: 'Campus (MBA or undergraduate)',
-        text: 'MBA candidate with 2 years in FMCG sales operations. Grew distributor fill rate from 81% to 92% across 140 outlets; national finalist in [case competition]. Builds Excel models and presents answer-first.',
+        text: 'Most campus CVs skip the summary, because the table has no room for it. If yours has a headline, use three facts: “Mechanical engineer, batch rank 4 of 118; ran a 35-person workshop team; 2 years in plant maintenance planning”.',
       },
       {
-        level: 'Lateral (industry to consulting)',
-        text: 'Pricing analyst with 4 years in consumer durables. Built the scenario model behind a 12-SKU price change that lifted margin by 1.8 points; led a 5-person cross-functional pricing council.',
+        level: 'Industry to consulting',
+        text: 'Chartered accountant with 4 years in audit, now on a cost review team. Found that freight was booked under three heads at a cement client, rebuilt the cost base and took the finding to the plant head. Looking for operations or cost work.',
       },
       {
         level: 'Experienced consultant',
-        text: 'Consultant with [N] years in [practice], leading workstreams on [growth/cost/operations] programmes for [industry] clients. Delivered [result] for a [size] client and coached [N] analysts.',
+        text: '[Practice] consultant with [N] years at [type of firm]. Leads one workstream at a time, usually [diagnostic / cost / growth], with [N] analysts and a client team of [N]. Most recent: [client type], [decision taken], [result after N months].',
       },
     ],
     bulletBank: [
       {
-        area: 'Analysis and problem solving',
+        area: 'Structuring and sizing',
         bullets: [
-          'Sized the [market] at ₹[X] crore from [N] expert calls and public data; the client used it to choose [decision].',
-          'Built a [N]-scenario model for [decision]; recommended [option], adopted by [leader] in [month].',
-          'Found that [segment] drove [X]% of [problem] through a [method] analysis; fix cut it by [Y]% in [N] weeks.',
+          'Broke a [X]% fall in profit at [business] into price, volume, mix and cost; [driver] explained [Y]% of it, which redirected the project.',
+          'Estimated demand for [product] in [N] cities two ways, from households up and from category sales down; the gap between them was [X]%.',
+          'Ruled out [popular option] with a payback sum on one page; the client put the money into [alternative].',
         ],
       },
       {
-        area: 'Results in operations or business roles',
+        area: 'Working with a client or a plant',
         bullets: [
-          'Cut [process] time from [A] to [B] by redesigning [steps]; saved ₹[X] lakh a year.',
-          'Grew [metric] from [A] to [B] across [N] [outlets/accounts/cities] in [N] months.',
-          'Launched [product/process] in [N] cities with a team of [N]; reached [result] in [N] weeks.',
+          'Spent [N] days on the shop floor timing [process]; the queue before [step], not the machine, was the limit, and re-sequencing it added [X] units a shift.',
+          'Ran [N] interviews with dealers in [N] towns and wrote the quotes into the first slide the board saw.',
+          'Trained [N] client staff to run [tracker or model] and left it with them; it was still in use [N] months later.',
         ],
       },
       {
-        area: 'Leadership and extracurriculars',
+        area: 'Leading people',
         bullets: [
-          'Led a [N]-member team to [rank] of [N] teams at [national case competition].',
-          'Ran [event] with a budget of ₹[X] lakh and [N] volunteers; [N] participants, [N] sponsors.',
-          'Captain of [team]; [result] at [level] in [year].',
+          'Elected [post] by [N] students; cut the fest from [N] events to [N], and still raised ₹[X] lakh against ₹[Y] lakh the year before.',
+          'Managed [N] volunteers across [N] shifts for [event]; replaced [N] no-shows on the day without cancelling a session.',
+          'Started [club or initiative] with [N] people; [N] now run it after I handed over.',
         ],
       },
       {
-        area: 'Client and stakeholder work',
+        area: 'Academic and competitive record',
         bullets: [
-          'Interviewed [N] senior executives to map [process]; findings shaped a [N]-week programme.',
-          'Presented [recommendation] to the [CXO/board] of a [size] client; approved in the next budget.',
-          'Coordinated [N] client teams across [N] locations to deliver [output] on time.',
+          'Ranked [N] of [N] in [degree]; awarded [scholarship], given to [N] students a year.',
+          'Placed [N] of [N] teams at [case competition] with a turnaround plan for [type of company]; built the cost model.',
+          'Thesis on [topic] using [method] and [N] observations; finding: [one sentence a non-expert can follow].',
         ],
       },
     ],
+    guide: {
+      toc: 'Translate your job',
+      title: 'Turn the job you have into lines a consulting screener can read',
+      sub: 'Most applicants describe an industry. Describe a problem instead. Find the row closest to your background.',
+      columns: ['You come from', 'Lead with', 'Cut', 'How the line reads'],
+      rows: [
+        [
+          'Sales or FMCG field work',
+          'A territory problem you diagnosed',
+          'Target achievement with no cause',
+          'Found that 22 of 90 outlets made up half the returns; changed their order size, and returns in the area fell by a third in two months.',
+        ],
+        [
+          'Engineering or a plant',
+          'The constraint you found and what it freed',
+          'Machine names and part numbers',
+          'Showed that paint-shop waiting, not assembly, held back output; a second drying rack added 30 units a day for ₹2 lakh.',
+        ],
+        [
+          'CA, audit or banking',
+          'The question behind the numbers',
+          'Lists of standards and filings',
+          'Asked why two similar branches had different cost ratios; one was paying for unused locker space, and the lease was renegotiated.',
+        ],
+        [
+          'Software or analytics',
+          'The decision your work fed',
+          'Frameworks and version numbers',
+          'Built the query that showed 3 of 8 features had under 1% use; the team stopped supporting two of them.',
+        ],
+        [
+          'Startup or founder’s office',
+          'One thing taken from nothing to working',
+          '“Wore many hats”',
+          'Opened a second warehouse in 7 weeks: chose the site, hired 9 people, and moved 40% of orders to it.',
+        ],
+      ],
+      note: 'Each example is made up. In the fit round an interviewer may spend ten minutes on one of your lines, so keep only the ones you can take apart.',
+    },
     beforeAfter: [
       {
-        weak: 'Responsible for market research and competitor analysis.',
+        weak: 'Assisted senior consultants on a cost reduction engagement.',
         strong:
-          'Benchmarked 8 competitors on price and range across 3 channels; findings set the launch price for 2 new SKUs.',
-        why: 'Scale and a decision it fed, instead of a duty.',
+          'Owned the packaging workstream of a cost review: compared 46 box sizes, showed that 12 covered nine-tenths of orders, and the client ended 3 supplier contracts.',
+        why: '“Assisted” hides the part that was yours. One workstream, one finding and one action show it.',
       },
       {
-        weak: 'Part of the student council.',
+        weak: 'Captain of the college football team.',
         strong:
-          'General Secretary of a 2,400-student council; raised ₹6 lakh in sponsorship for the annual fest, up 40% on the year before.',
-        why: 'Size, money and a result show leadership a screener can compare.',
+          'Captained a 22-player squad that had lost its coach; set up twice-weekly practice run by seniors and went from last in the group to the semi-final.',
+        why: 'The title is common. The problem you inherited and what you did about it are not.',
       },
       {
-        weak: 'Worked on supply chain improvement.',
+        weak: 'Excellent analytical and communication skills.',
         strong:
-          'Reduced stock-outs at 140 outlets from 19% to 8% by moving to weekly replenishment; sales in those outlets rose 6%.',
-        why: 'A before-and-after number and the business effect.',
+          'Explained a break-even model to 15 shopkeepers in Hindi using a chalkboard; 11 joined the pooled buying scheme it supported.',
+        why: 'Both skills are on display, and there is a result. The adjectives are no longer needed.',
       },
     ],
     keywords: [
@@ -185,24 +224,24 @@ export const MANAGEMENT_CONSULTANT_KITS: RoleKits = {
     ],
     mistakes: [
       {
-        mistake: 'Listing duties (“responsible for”) instead of results.',
-        fix: 'Rewrite every bullet as action, scale, result.',
+        mistake: 'Consulting words without consulting content',
+        fix: '“Synergies”, “strategic alignment” and “value creation” read as filler from a student. Use the plain noun: price, waste, staff, rent.',
       },
       {
-        mistake: 'Two pages for a campus role.',
-        fix: 'Cut to one page; drop school projects that show no result.',
+        mistake: 'Six bullets on one internship and none on leadership',
+        fix: 'Balance the page. Cap each job at four lines until academics, leadership and work all have proof.',
       },
       {
-        mistake: 'Hiding ranks and scores.',
-        fix: 'Put academic ranks, scholarships and test scores where they are seen first.',
+        mistake: 'A rank with no denominator',
+        fix: '“2nd place” could be out of three. Write “2nd of 64 teams” or “top 5% of 240 students”.',
       },
       {
-        mistake: 'Leadership claims with no size.',
-        fix: 'Give team size, budget and outcome for every position of responsibility.',
+        mistake: 'Naming a confidential client',
+        fix: 'Write “a listed cement maker” or “a 200-branch bank”. Firms read a leaked name as a warning.',
       },
       {
-        mistake: 'Typos or uneven formatting.',
-        fix: 'Consulting screeners treat the CV as a work sample; get two people to proofread it.',
+        mistake: 'Hiding a weak grade',
+        fix: 'Leave the gap and they will ask. State the CGPA and let a strong rank, test score or project sit beside it.',
       },
     ],
     sample: {
@@ -264,20 +303,20 @@ export const MANAGEMENT_CONSULTANT_KITS: RoleKits = {
     },
     faqs: [
       {
-        q: 'Is a consulting CV different from a normal resume?',
-        a: 'It is stricter: one page, every bullet with a result and a number, and leadership and academic spikes easy to find. In India the campus table format is the norm.',
+        q: 'How is a consulting CV different from a normal resume?',
+        a: 'It carries less description and more proof. There is no objective, few adjectives and hardly any tool lists; academics and leadership get as much room as work. Each line should stand alone, because screeners do not read top to bottom.',
       },
       {
-        q: 'Should I include my marks and ranks?',
-        a: 'Yes, for campus and early-career roles. McKinsey’s Business Analyst post asks for an outstanding record of academic achievement, and screeners compare marks and ranks.',
+        q: 'Which marks and scores should I include?',
+        a: 'For campus and early-career roles, all the ones the placement table asks for, plus any rank that compares you with a group. McKinsey’s Business Analyst post asks for an “outstanding record of academic achievement”, so academics will be checked. After about five years of work, one line is enough.',
       },
       {
         q: 'Do consulting firms ask for a cover letter?',
-        a: 'Some do. Kearney Belgium asks for a CV and cover letter; Bain’s associate consultant page asks for a CV and does not mention one. If the form has a field, write a short, specific letter.',
+        a: 'It varies by firm and office. Kearney Belgium asks for a CV and a cover letter; Bain’s associate consultant page asks for a CV and does not mention a letter. Check the form for the office you are applying to.',
       },
       {
-        q: 'How do I write a CV for consulting if I am from industry?',
-        a: 'Translate your work into problems you solved: the question, your analysis, the decision it fed and the number that moved. Drop jargon from your company.',
+        q: 'Can I apply to consulting from a non-business job?',
+        a: 'Yes, and the table above shows how to write it. Keep the technical result, drop the technical vocabulary, and add the business effect: money, time, customers or people.',
       },
     ],
   },

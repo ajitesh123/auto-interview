@@ -81,7 +81,8 @@ export function PromptKit({
     <div>
       <div className="max-w-2xl">
         <div className="font-mono text-kicker uppercase tracking-[0.08em] text-signal-strong">
-          {prompts.length} ready prompts · opens Claude or ChatGPT · free
+          {prompts.length} ready {prompts.length === 1 ? 'prompt' : 'prompts'} · opens Claude or
+          ChatGPT · free
         </div>
         <h2 className="mt-2 text-h2 font-semibold text-fg">{title}</h2>
         {sub && <p className="mt-2 text-body text-fg-2">{sub}</p>}

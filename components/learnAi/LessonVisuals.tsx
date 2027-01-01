@@ -64,7 +64,7 @@ export function LessonVisualBlock({ v }: { v: LessonVisual }) {
         rows={v.rows}
         corner={v.corner}
         label={v.title}
-        caption={`${v.columns.length} options compared`}
+        caption={v.title}
         framed={false}
       />
     </Figure>

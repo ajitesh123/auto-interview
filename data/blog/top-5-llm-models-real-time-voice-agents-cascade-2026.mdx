@@ -1,148 +1,228 @@
 ---
-title: 'LLMs for Real-Time Voice AI Agents (2026): 5 Compared'
+title: 'Best LLMs for Voice Agents (2026): 5 Ranked on Phone Tests'
 date: '2026-10-23'
-lastmod: '2026-12-22'
+lastmod: '2027-01-01'
 tags:
-  - Voice AI LLM
-  - Cascaded Architecture
-  - Claude 3.5 Haiku
-  - GPT-4o-mini
-  - Groq Llama 3.3
-  - Low Latency AI
-  - Tough Tongue AI
+  - 'Voice AI'
+  - 'LLM'
+  - 'Voice Agents'
+  - 'DeepSeek'
+  - 'Gemma'
+  - 'Claude Haiku'
 draft: false
-summary: 'Five language models compared for cascade voice agents, including Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5, on how soon they answer and tool use.'
+summary: 'Best LLMs for voice agents, ranked on phone-call tests: task success, time to first token and cost for fastlane-1, DeepSeek, Gemma 4, Claude and Tell-1.'
 authors: ['default']
-keywords: 'best llm for voice ai, time to first token voice agent, ttft benchmarks, claude 3.5 haiku voice ai, gpt 4o mini latency, groq llama 3.3 voice agent, cascaded voice architecture'
+keywords: 'best llm for voice agents, best llm for voice ai, llm for real time voice agent, time to first token voice agent, callm bench, gemma 4 31b voice agent, deepseek v4.1 flash voice, claude haiku 5.5 voice agent, gpt-4o mini shutdown'
 canonicalUrl: 'https://www.autointerviewai.com/blog/top-5-llm-models-real-time-voice-agents-cascade-2026'
+structuredData:
+  '@context': 'https://schema.org'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'Best LLMs for Voice Agents (2026): 5 Ranked on Phone Tests'
+      description: 'Five language models for voice agents compared on published phone-call tests, first token speed and cost, with the status of older models.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+        url: 'https://www.autointerviewai.com'
+      datePublished: '2026-10-23'
+      dateModified: '2027-01-01'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/top-5-llm-models-real-time-voice-agents-cascade-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'What is the best LLM for voice agents in 2026?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'On CALLM, a phone-call test run by Bluejay, Moss fastlane-1 leads: it passed 71.7% of tasks on all five tries, with a typical first token in 242 ms (board dated 17 December 2026). For an open model you can host anywhere, start with Gemma 4 31B or DeepSeek V4.1 Flash.'
+        - '@type': 'Question'
+          name: 'How fast should an LLM be for a voice agent?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "Aim for a first token in well under 700 ms. Pipecat's guide is that a model much above that is too slow for most voice agents. Coval suggests under 650 ms for 95% of requests. Measure it with your own prompt, because long prompts and tools slow a model down."
+        - '@type': 'Question'
+          name: 'Can I still use GPT-4o mini or Claude 3.5 Haiku for a voice agent?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No. Anthropic retired Claude 3.5 Haiku on 19 February 2026. OpenAI shuts down GPT-4o mini on 14 January 2027. Groq ended Llama 3.3 70B for free and developer accounts on 16 August 2026, and Google now sends Gemini 2.5 Flash requests to Gemini 3.5 Flash-Lite.'
+        - '@type': 'Question'
+          name: 'Is a cheaper LLM good enough for phone calls?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'It can be. On CALLM, DeepSeek V4.1 Flash cost about $0.03 an hour of calls and passed 55.5% of tasks on all five tries, more than GPT-4.1, which cost about 30 times as much. But the cheapest models in the list also failed most tasks, so test before you choose.'
 layout: 'PostLayout'
 ---
 
-> **Newer ranking (22 Dec 2026):** the models below are from October. For December's voice-agent LLMs with independent phone-call scores (Moss fastlane-1, Retell Tell-1, Claude Haiku 5.5, Vapi Sapien, DeepSeek V4.1 Flash on Bluejay's CALLM benchmark), read [the best LLMs for voice agents, ranked on CALLM](/blog/vapi-sapien-review-best-llm-voice-agents-callm-vs-retell-tell-1-moss-fastlane-2026).
+The best LLM for a voice agent is the one that finishes the caller's task every time and starts its reply quickly. On the phone-call test we trust most, **Moss fastlane-1** leads. **DeepSeek V4.1 Flash** is the value pick, **Gemma 4 31B** is an open model that did well on two tests, **Claude Haiku 5.5** is accurate but slow to start, and **Retell Tell-1** is the one to try if you already build on Retell.
 
-The best Large Language Model (LLM) for real-time conversational voice AI cascades in 2026 is **Claude 3.5 Haiku** for nuanced objection handling and cultural reasoning at a 165ms Time-to-First-Token (TTFT), followed by **Groq Llama 3.3 70B Versatile** for raw throughput (280 tokens/sec, TTFT under 90ms) and **GPT-4o-mini** for low-cost function calling (~140ms TTFT). In a cascaded voice pipeline (STT $\rightarrow$ LLM $\rightarrow$ TTS), the model must stream its first response token in under 180ms to keep total conversational turn-taking within the 500ms human threshold.
+_Updated 1 January 2027: rewritten from scratch. All five models in our October version are now retired, replaced or about to shut down. That version also gave speeds and prices with no source, so we removed them. How we checked: we read three published voice agent tests and each maker's price and shutdown pages. We ran no tests of our own._
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        VOICE CASCADE LLM BENCHMARK MATRIX (2026)                       │
-├──────────────────────────┬──────────────┬──────────────┬──────────────┬────────────────┤
-│ Model / Provider         │ P50 TTFT ms  │ Throughput   │ Tool Call ms │ Price / 1M Tok │
-├──────────────────────────┼──────────────┼──────────────┼──────────────┼────────────────┤
-│ **Claude 3.5 Haiku**     │ **165 ms**   │ 72 tok/sec   │ **240 ms**   │ \$0.80 / \$4.00│
-│ **Groq Llama 3.3 70B**   │ **85 ms**    │ **285 tok/s**│ **190 ms**   │ \$0.59 / \$0.79│
-│ **GPT-4o-mini**          │ **140 ms**   │ 115 tok/sec  │ **210 ms**   │ \$0.15 / \$0.60│
-│ **Gemini 2.5 Flash**     │ **180 ms**   │ 130 tok/sec  │ **260 ms**   │ \$0.075 / \$0.3│
-│ **DeepSeek-V3 (vLLM)**   │ **170 ms**   │ 95 tok/sec   │ **280 ms**   │ \$0.14 / \$0.28│
-└──────────────────────────┴──────────────┴──────────────┴──────────────┴────────────────┘
-```
+## Which LLMs are best for real-time voice agents?
 
----
+The order is for a team building its own agent for phone calls. Speed counts as well as accuracy, so Claude Haiku 5.5 is fourth despite a higher score. Tell-1 is last because you can only use it on Retell.
 
-## Why Cascaded Architectures Outperform Speech-to-Speech in Enterprise Telephony
+| Model                  | Best for                     | Tasks passed on all 5 tries | Typical first token | Cost per hour of calls                                                                         |
+| ---------------------- | ---------------------------- | --------------------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
+| 1. Moss fastlane-1     | Finishing the task           | 71.7%                       | 242 ms              | \$0.117                                                                                        |
+| 2. DeepSeek V4.1 Flash | Low cost                     | 55.5%                       | 168 ms              | \$0.030                                                                                        |
+| 3. Gemma 4 31B         | Open model you can host      | 52.2%                       | 199 ms              | \$0.295                                                                                        |
+| 4. Claude Haiku 5.5    | Accuracy, if a pause is fine | 58.9%                       | 1,060 ms            | \$0.202                                                                                        |
+| 5. Retell Tell-1       | Teams on Retell              | 62.2%                       | 358 ms              | Not on the board. Retell charges [\$0.035 a minute](https://www.retellai.com/changelog/tell-1) |
 
-While native Speech-to-Speech (S2S) models like OpenAI GPT-4o Realtime and Gemini Live offer fast acoustic turn-taking, over 88% of enterprise production voice agents continue to run on **Cascaded Pipelines (STT $\rightarrow$ LLM $\rightarrow$ TTS)**. Enterprise teams choose cascades for four architectural reasons:
+All scores are from [CALLM Bench](https://fireworks.ai/specialized-intelligence-index/benchmarks/conversational-ai-llms/callm-bench), as shown by Fireworks on a board dated 17 December 2026. Fireworks sells model hosting, but Bluejay runs the test. Cost is for the language model only.
 
-1. **Deterministic Business Guardrails:** A cascaded architecture allows developers to inspect, filter, and validate the transcribed text before it enters the LLM, and audit LLM text before it streams to the voice synthesizer. S2S models cannot be intercepted mid-stream to prevent hallucinated compliance violations.
-2. **Tool Execution & Real-Time Actions:** In enterprise sales and banking, agents must check CRM records, book appointments, and trigger OTP SMS verification mid-call. Cascaded LLMs execute JSON function calls deterministically within 200ms. S2S models struggle with synchronous mid-turn tool interrupts.
-3. **Modular Cost Optimization:** S2S audio token APIs charge between \$0.05 and \$0.12 per audio minute. Cascaded architectures combining Deepgram STT, Groq/Claude LLM, and Cartesia TTS cost less than **\$0.018 per minute**—a 75% operational cost reduction.
-4. **Regional Localization Flexibility:** S2S models are trained overwhelmingly on American English. In a cascade, developers can pair a specialized Indic STT engine (like Sarvam Saaras) with an enterprise reasoning LLM (Claude 3.5 Haiku) and an authentic Indic TTS engine (Sarvam Bulbul), creating authentic regional workflows.
+## What does the CALLM test measure?
 
----
+**Whether the model gets a whole phone task right, five times out of five.** It plays the front desk at a skin clinic, a law firm and an electronics shop. There are 180 tasks.
 
-## Detailed Evaluation of the Top 5 Voice AI LLMs
+The model does not see what the caller said. It sees what a speech recogniser would have heard, [with words dropped and names misheard](https://github.com/bluejay-ai-dev/callm-bench). To pass, it must use the right tools, hand over to the right agent and leave the right record in the database.
 
-### 1. Claude 3.5 Haiku (Anthropic)
+That makes the score look low. It is meant to be strict: a model that books the visit four times in five fails one caller in five.
 
-- **Primary Role:** The premier reasoning engine for high-stakes B2B sales, medical triage, and executive qualification.
-- **Latency Profile:** **165ms TTFT**, streaming at 72 tokens per second.
-- **Conversational Reasoning:** Unrivaled ability to handle complex human interruptions, sarcastic deflections, and nuanced objections without sounding like a robotic script. It understands regional cultural subtext (e.g., Hinglish idioms, Australian High Rising Tone) with zero prompt drift.
-- **Pricing:** \$0.80 per 1M input tokens / \$4.00 per 1M output tokens.
+<Figure
+  label="Tasks passed on all five tries (higher is better)"
+  title="The older favourites now trail by a wide gap"
+  source={[
+    {
+      label: 'CALLM Bench by Bluejay, shown by Fireworks',
+      url: 'https://fireworks.ai/specialized-intelligence-index/benchmarks/conversational-ai-llms/callm-bench',
+    },
+  ]}
+  updated="Board dated 17 December 2026, read 1 January 2027"
+  note="Nine of 34 models. The bottom four are models people still ask about; our old version recommended three of them."
+  table={{
+    head: ['Model', 'Passed all 5 tries', 'Typical first token'],
+    rows: [
+      ['Moss fastlane-1', '71.7%', '242 ms'],
+      ['Retell Tell-1', '62.2%', '358 ms'],
+      ['Claude Haiku 5.5', '58.9%', '1,060 ms'],
+      ['DeepSeek V4.1 Flash', '55.5%', '168 ms'],
+      ['Gemma 4 31B', '52.2%', '199 ms'],
+      ['GPT-4.1', '38.3%', '548 ms'],
+      ['Gemini 2.5 Flash', '32.8%', '634 ms'],
+      ['GPT-4o mini', '23.9%', '588 ms'],
+      ['Llama 3.3 70B', '13.9%', '293 ms'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ decimals: 1, suffix: '%' }}
+    rows={[
+      { label: 'Moss fastlane-1', value: 71.7, highlight: true },
+      { label: 'Retell Tell-1', value: 62.2 },
+      { label: 'Claude Haiku 5.5', value: 58.9 },
+      { label: 'DeepSeek V4.1 Flash', value: 55.5 },
+      { label: 'Gemma 4 31B', value: 52.2 },
+      { label: 'GPT-4.1', value: 38.3 },
+      { label: 'Gemini 2.5 Flash', value: 32.8 },
+      { label: 'GPT-4o mini', value: 23.9 },
+      { label: 'Llama 3.3 70B', value: 13.9 },
+    ]}
+  />
+</Figure>
 
-### 2. Groq Llama 3.3 70B Versatile (Groq LPU)
+## Do other voice agent tests agree?
 
-- **Primary Role:** The undisputed speed champion for latency-critical customer support and transactional triage.
-- **Latency Profile:** **85ms TTFT**, generating an astonishing 285 tokens per second on Groq's Language Processing Unit (LPU) silicon.
-- **Conversational Reasoning:** Delivers near-GPT-4o intelligence at hardware-accelerated speeds. By the time a user finishes speaking, Groq has already generated the first sentence for the TTS buffer.
-- **Pricing:** \$0.59 per 1M input tokens / \$0.79 per 1M output tokens.
+**On Gemma, yes.** [LiveKit's hotel test](https://livekit.com/benchmarks/capabilities), updated 21 December 2026, gave seven models the same 100 front-desk calls:
 
-### 3. GPT-4o-mini (OpenAI)
+| Model             | Calls passed | Typical first token |
+| ----------------- | ------------ | ------------------- |
+| Gemma 4 31B       | 85%          | 279 ms              |
+| Gemini 4 Hydrogen | 84%          | 1,520 ms            |
+| Gemini 3.8 Flash  | 82%          | 1,523 ms            |
+| GPT-6.2 Sol       | 81%          | 712 ms              |
+| Gemini 4 Neon     | 81%          | 2,895 ms            |
+| GPT-6.1 Terra     | 75%          | 742 ms              |
+| GPT-6 Luna        | 54%          | 655 ms              |
 
-- **Primary Role:** The balanced workhorse for automated appointment booking, lead qualification, and CRM updates.
-- **Latency Profile:** **140ms TTFT**, generating 115 tokens per second.
-- **Conversational Reasoning:** Exceptional structured JSON function calling. Rarely fails schema validation when extracting dates, customer names, and phone numbers during a live call.
-- **Pricing:** \$0.15 per 1M input tokens / \$0.60 per 1M output tokens.
+LiveKit sells access to these models and hosts Gemma itself, so treat this as a vendor's own test. It did not include Claude, DeepSeek, fastlane-1 or Tell-1.
 
-### 4. Gemini 2.5 Flash (Google Cloud)
+An older test warns about one tempting swap. In [Pipecat's August 2026 run](https://www.pipecat.ai/benchmarks/voice-readiness), Gemini 3.5 Flash-Lite passed only 68.6% of turns, against 89.9% for Gemini 2.5 Flash. Google now sends Gemini 2.5 Flash traffic to Flash-Lite. If your agent got worse in December, check this first.
 
-- **Primary Role:** Multilingual enterprise support across 40+ global and regional languages.
-- **Latency Profile:** **180ms TTFT**, generating 130 tokens per second.
-- **Conversational Reasoning:** Native multimodal context processing. Excels at ingesting massive product knowledge bases and technical documentation while maintaining sub-200ms turnaround.
-- **Pricing:** \$0.075 per 1M input tokens / \$0.30 per 1M output tokens.
+## What happened to the models we used to recommend?
 
-### 5. DeepSeek-V3 (Self-Hosted on vLLM / TensorRT-LLM)
+| Old pick              | Status on 1 January 2027                                                                        | What the maker suggests               |
+| --------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Claude 3.5 Haiku      | [Retired 19 February 2026](https://platform.claude.com/docs/en/about-claude/model-deprecations) | Claude Haiku 4.5. Haiku 5.5 is newer  |
+| Llama 3.3 70B on Groq | [Ended 16 August 2026](https://console.groq.com/docs/deprecations) for free and developer plans | gpt-oss-120b or a Qwen model          |
+| GPT-4o mini           | [Shuts down 14 January 2027](https://developers.openai.com/api/docs/deprecations)               | GPT-6 Luna                            |
+| Gemini 2.5 Flash      | [Sent to another model since 1 December 2026](https://aistudio.google.com/docs/deprecations)    | Gemini 3.5 Flash-Lite                 |
+| DeepSeek V3           | No longer on [DeepSeek's price page](https://api-docs.deepseek.com/quick_start/pricing)         | V4.1 Flash is the current small model |
 
-- **Primary Role:** On-premise enterprise deployments requiring total data sovereignty (banking, healthcare, defense).
-- **Latency Profile:** **170ms TTFT** on multi-GPU HGX H100 nodes.
-- **Conversational Reasoning:** Exceptional mathematical and programmatic reasoning with open-weights transparency.
-- **Pricing:** \$0.14 per 1M input tokens / \$0.28 per 1M output tokens (API tier).
+The maker's suggestion is not always the best choice for calls. GPT-6 Luna came last in LiveKit's test.
 
----
+## How fast must the first token be?
 
-## Technical Implementation: Punctuation-Delimited Streaming to TTS
+**Well under 700 ms, and faster is better.** The agent cannot speak until the first words arrive. Pipecat's guide says a model [much above 700 ms](https://www.pipecat.ai/benchmarks/voice-readiness) is too slow for most voice agents. Coval draws its line at [650 ms for 95% of requests](https://www.coval.ai/blog/lowest-latency-voice-ai-stack).
 
-To achieve sub-500ms conversational turn-taking, your application must never wait for the LLM to complete its entire response. You must stream tokens into an active buffer and dispatch text chunks to the TTS engine as soon as a punctuation mark (comma, period, question mark, exclamation mark) is detected:
+Look at slow cases, not only the typical one. In LiveKit's test, Gemma's typical first token took 279 ms, but one request in twenty took 1,145 ms or longer.
 
-```python
-# Example: Punctuation-Delimited Streaming Chunking
-import asyncio
-import re
+Claude Haiku 5.5 shows the trade. It passes more tasks than DeepSeek or Gemma, but the caller waits about a second before the voice can even start.
 
-PUNCTUATION_REGEX = re.compile(r'([.,?!;:\n])')
+## What do these LLMs cost per token?
 
-async def stream_llm_to_tts(token_stream, tts_queue):
-    buffer = ""
-    async for token in token_stream:
-        buffer += token
+- **Claude Haiku 5.5:** [\$0.10 in and \$0.50 out](https://platform.claude.com/docs/en/about-claude/pricing) per million tokens, for prompts up to 100,000 tokens.
+- **DeepSeek V4.1 Flash:** [\$0.15 in and \$0.60 out](https://api-docs.deepseek.com/quick_start/pricing) off-peak, and double at peak. Peak is 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays. That is 6:30 to 9:30am and 11:30am to 3:30pm in India.
+- **Gemma 4 31B on LiveKit:** [\$0.40 in and \$1.20 out](https://livekit.com/benchmarks/capabilities). Other hosts set their own prices.
 
-        # Check if punctuation boundary is reached
-        parts = PUNCTUATION_REGEX.split(buffer)
-        if len(parts) > 1:
-            # Complete sentence or clause ready
-            sentence_to_speak = "".join(parts[:-1]).strip()
-            buffer = parts[-1] # Retain trailing token fragment
+For most calls the language model is a small part of the bill. Look at cost per finished task before cost per token.
 
-            if len(sentence_to_speak) > 3:
-                # Dispatch immediately to streaming TTS WebSocket
-                await tts_queue.put(sentence_to_speak)
+<QuickCheck
+  q="Model A starts in 170 ms and passes 24% of tasks five times out of five. Model B starts in 240 ms and passes 72%. Which suits a clinic's booking line?"
+  options={[
+    'Model A, because it is faster',
+    'Model B, because both are fast enough and B finishes far more bookings',
+    'Neither, because both are under 100%',
+    'The cheaper one',
+  ]}
+  answer={1}
+  why="Both start well under 700 ms, so callers would barely notice the 70 ms gap. A wrong or missing booking costs far more than that."
+/>
 
-    # Flush any remaining buffer at end of generation
-    if buffer.strip():
-        await tts_queue.put(buffer.strip())
-```
+## How should you test an LLM for your own agent?
 
----
+1. Write 20 tasks from real calls. Include five that went wrong.
+2. Use transcripts with mistakes in them. Clean text hides problems.
+3. Run each task five times. Count only the ones that pass every time.
+4. Check your database after each run, not only what the agent said.
+5. Time the first token from your own server, and note the slowest one in twenty.
 
-## Frequently Asked Questions
+For a closer look at the models built by voice platforms, read [Vapi Sapien vs Tell-1 vs fastlane-1](/blog/vapi-sapien-review-best-llm-voice-agents-callm-vs-retell-tell-1-moss-fastlane-2026). For the other two parts of the stack, see [speech to text](/blog/best-stt-speech-to-text-models-voice-agents-2026) and [text to speech](/blog/best-tts-text-to-speech-models-voice-agents-2026).
 
-### What is Time-to-First-Token (TTFT) and why is it critical for voice bots?
+## FAQ
 
-Time-to-First-Token (TTFT) is the duration between sending the transcribed prompt to the LLM and receiving the very first output token. In conversational voice agents, TTFT must remain **under 180 milliseconds** so the TTS engine can begin generating audio before the user notices conversational delay.
+### What is the best LLM for voice agents in 2026?
 
-### Can Groq Llama 3.3 70B handle complex sales objection handling?
+On CALLM, a phone-call test run by Bluejay, Moss fastlane-1 leads: it passed 71.7% of tasks on all five tries, with a typical first token in 242 ms (board dated 17 December 2026). For an open model you can host anywhere, start with Gemma 4 31B or DeepSeek V4.1 Flash.
 
-Yes. Llama 3.3 70B matches GPT-4-class intelligence on benchmark reasoning evaluations. Running on Groq's LPU architecture, it delivers 285 tokens per second, making it ideal for aggressive objection handling where fast counter-arguments prevent call drop-offs.
+### How fast should an LLM be for a voice agent?
 
-### Why not use GPT-4o for voice bots instead of GPT-4o-mini?
+Aim for a first token in well under 700 ms. Pipecat's guide is that a model much above that is too slow for most voice agents. Coval suggests under 650 ms for 95% of requests. Measure it with your own prompt, because long prompts and tools slow a model down.
 
-Full GPT-4o has a TTFT between 380ms and 550ms, which is too slow for conversational voice turn-taking. GPT-4o-mini achieves a TTFT of ~140ms at 1/15th the token cost, making it significantly better suited for real-time voice pipelines.
+### Can I still use GPT-4o mini or Claude 3.5 Haiku for a voice agent?
 
-### How does Claude 3.5 Haiku handle multilingual and Hinglish conversations?
+No. Anthropic retired Claude 3.5 Haiku on 19 February 2026. OpenAI shuts down GPT-4o mini on 14 January 2027. Groq ended Llama 3.3 70B for free and developer accounts on 16 August 2026, and Google now sends Gemini 2.5 Flash requests to Gemini 3.5 Flash-Lite.
 
-Claude 3.5 Haiku demonstrates superior natural language understanding on mixed Hinglish, Australian colloquialisms, and regional idioms compared to smaller open-source models, preventing the bot from becoming confused when callers switch between languages.
+### Is a cheaper LLM good enough for phone calls?
 
----
+It can be. On CALLM, DeepSeek V4.1 Flash cost about \$0.03 an hour of calls and passed 55.5% of tasks on all five tries, more than GPT-4.1, which cost about 30 times as much. But the cheapest models in the list also failed most tasks, so test before you choose.
 
-## Authoritative References & Technical Documentation
+_Our product, Tough Tongue AI, is a voice agent platform. It is not ranked here._
 
-- **Groq Research:** [LPU Hardware Inference Architecture & Token Throughput](https://groq.com)
-- **OpenAI API Documentation:** [Real-Time Streaming & Function Calling Optimization](https://platform.openai.com)
+## Sources
+
+All read on 1 January 2027.
+
+- [CALLM Bench board on Fireworks](https://fireworks.ai/specialized-intelligence-index/benchmarks/conversational-ai-llms/callm-bench) (17 December 2026) and [Bluejay's method](https://github.com/bluejay-ai-dev/callm-bench)
+- [LiveKit model benchmark](https://livekit.com/benchmarks/capabilities) (21 December 2026)
+- [Pipecat voice readiness benchmark](https://www.pipecat.ai/benchmarks/voice-readiness) (August 2026)
+- [Coval on voice agent delay](https://www.coval.ai/blog/lowest-latency-voice-ai-stack) (11 December 2026)
+- [Moss on fastlane-1](https://www.moss.dev/blog/moss-fastlane) and [Retell on Tell-1](https://www.retellai.com/changelog/tell-1)
+- Shutdown pages: [Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations), [OpenAI](https://developers.openai.com/api/docs/deprecations), [Google](https://aistudio.google.com/docs/deprecations) and [Groq](https://console.groq.com/docs/deprecations)
+- Prices: [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing)

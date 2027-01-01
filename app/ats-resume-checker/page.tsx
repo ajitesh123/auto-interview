@@ -913,9 +913,13 @@ export default function AtsResumeCheckerPage() {
               <Link href="/cv-templates" className={link}>
                 free resume formats in Word
               </Link>{' '}
-              have plain headings and no text boxes or images. They use simple tables for labels and
-              dates, so save yours as a PDF before you upload it. Once the file reads cleanly, match
-              its words to the job with the{' '}
+              have plain headings and no text boxes or images. If a portal wants a Word file, start
+              from the{' '}
+              <Link href="/cv-templates#ats" className={link}>
+                ATS-friendly template with no tables
+              </Link>
+              ; the role templates use simple tables, so save those as a PDF. Once the file reads
+              cleanly, match its words to the job with the{' '}
               <Link href="/resume-keyword-checker" className={link}>
                 resume keyword checker
               </Link>

@@ -7,20 +7,32 @@ import { CopyButton, KeywordChecker } from './KitClient'
 import CampusResumePreview from './CampusResumePreview'
 import StartInBuilderButton from './StartInBuilderButton'
 import { sampleToResumeData } from '@/lib/cvPrefill'
-import { Card, KitShell, Section, SITE, kitSchemas } from './KitLayout'
+import { Card, GuideTable, KitShell, Section, SITE, kitSchemas } from './KitLayout'
 import { PromptKit } from '@/components/ai/AiPrompt'
-import { resumePrompt, coverLetterPrompt, lorPrompt } from '@/data/aiPrompts'
+import { resumePrompt } from '@/data/aiPrompts'
+import { CV_ROLES } from '@/data/cvRolesData'
 import { ROLE_COVER_LETTERS, coverLetterPath } from '@/data/roleCoverLetters'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeKit }) {
   const url = `${SITE}${KIT_PATHS.resume(hub.slug)}`
-  const [y, m] = hub.lastUpdated.split('-').map(Number)
+  const updated = kit.updated ?? hub.lastUpdated
+  const [y, m] = updated.split('-').map(Number)
+  // /cv-templates/<role> is the file and the format; this page is how to write each line.
+  const format = CV_ROLES[hub.slug]
+    ? {
+        href: `/cv-templates/${hub.slug}`,
+        label: `${hub.roleName} template in Word and Google Docs`,
+      }
+    : { href: '/cv-templates', label: 'All resume formats in Word' }
+  // Section numbers move when a role has its own guide table
+  const g = kit.guide ? 1 : 0
   const toc = [
     { id: 'recruiter', label: 'What recruiters check' },
     { id: 'format', label: 'Format' },
     { id: 'summary', label: 'Summary' },
+    ...(kit.guide ? [{ id: 'guide', label: kit.guide.toc }] : []),
     { id: 'bullets', label: 'Bullet bank' },
     { id: 'rewrites', label: 'Before and after' },
     { id: 'keywords', label: 'Keywords' },
@@ -44,7 +56,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         url,
         name: kit.metaTitle,
         description: kit.metaDescription,
-        dateModified: hub.lastUpdated,
+        dateModified: updated,
         hub,
         crumb: 'Resume (CV)',
         faqs: kit.faqs,
@@ -68,15 +80,14 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
           ))}
         </ol>
         <p className="max-w-[68ch] text-caption leading-relaxed text-fg-3">
-          Recruiters spend about 7.4 seconds on the first skim, and simple one-column layouts with
-          clear headings held attention best (
+          Put the strongest of these in the top third: a first skim lasts about 7.4 seconds (
           <a
             href="https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/"
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-2 hover:text-fg"
           >
-            Ladders eye-tracking study, 2018
+            Ladders, 2018
           </a>
           ).
         </p>
@@ -117,7 +128,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         id="summary"
         n={3}
         title="Profile summary examples"
-        sub="Two lines at the top. Lead with your strongest result for this role."
+        sub="Made-up people and numbers. Keep the shape, change the facts."
       >
         <div className="grid gap-3 md:grid-cols-2">
           {kit.summaries.map((s) => (
@@ -132,11 +143,17 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         </div>
       </Section>
 
+      {kit.guide && (
+        <Section id="guide" n={4} title={kit.guide.title} sub={kit.guide.sub}>
+          <GuideTable guide={kit.guide} />
+        </Section>
+      )}
+
       <Section
         id="bullets"
-        n={4}
+        n={4 + g}
         title={`${hub.shortName} resume bullet bank`}
-        sub="Swap the [brackets] for your own numbers. Each bullet: verb, what you did, measurable result."
+        sub="Swap the [brackets] for your own facts."
       >
         <div className="grid gap-4 md:grid-cols-2">
           {kit.bulletBank.map((g) => (
@@ -160,9 +177,9 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
 
       <Section
         id="rewrites"
-        n={5}
+        n={5 + g}
         title="Before and after"
-        sub="The same experience, rewritten so a recruiter sees the result."
+        sub="Made-up examples of weak lines, rewritten."
       >
         <div className="space-y-3">
           {kit.beforeAfter.map((b) => (
@@ -193,9 +210,9 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
 
       <Section
         id="keywords"
-        n={6}
+        n={6 + g}
         title={`${hub.roleName} resume keywords`}
-        sub="Taken from real job posts. Use the ones you can prove, inside bullets, not as a list."
+        sub={`From ${kit.keywordSources.length} job posts, linked below. Use the ones you can prove.`}
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
@@ -237,12 +254,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         </div>
       </Section>
 
-      <Section
-        id="projects"
-        n={7}
-        title="No experience yet? Build proof"
-        sub="Each of these can become a line on your resume and a story in the interview."
-      >
+      <Section id="projects" n={7 + g} title="No experience yet? Build proof">
         <div className="grid gap-3 md:grid-cols-3">
           {kit.projects.map((p) => (
             <Card key={p.title}>
@@ -259,16 +271,19 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
 
       <Section
         id="sample"
-        n={8}
+        n={8 + g}
         title={`Free ${hub.shortName} resume template (Word) with a sample`}
-        sub="One Word file in the one-page table format that Indian recruiters, placement cells and founders know, filled with a made-up example for this role. Replace every line with your own."
+        sub="The one-page table format used on Indian campuses, filled with a made-up person. Replace every line."
       >
         <div className="flex flex-col gap-4 rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:flex-row sm:items-center sm:justify-between md:p-6">
           <div>
             <div className="text-h4 font-bold text-fg">{hub.roleName} resume template (.docx)</div>
             <p className="mt-1 text-small leading-relaxed text-fg-2">
-              Education with marks, experience with a label beside every bullet, co-curriculars,
-              extra-curriculars, positions of responsibility and skills. One page.
+              Want a plain layout without tables?{' '}
+              <Link href={format.href} className="underline underline-offset-2 hover:text-fg">
+                {format.label}
+              </Link>
+              .
             </p>
           </div>
           <a
@@ -279,27 +294,11 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
             Download Word template
           </a>
         </div>
-        <p className="text-caption leading-relaxed text-fg-3">
-          Opens in Microsoft Word, Google Docs and LibreOffice. Everything is real text (no text
-          boxes or images), so applicant tracking systems can read it. We left out photo, age,
-          gender and date of birth on purpose: recruiters do not need them.
-        </p>
         <CampusResumePreview slug={hub.slug} sample={kit.sample} />
         <StartInBuilderButton data={sampleToResumeData(kit.sample)} roleName={hub.shortName} note />
-        <Link
-          href="/free-resume-builder"
-          className="inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-        >
-          Prefer to fill it in online? Use the free resume builder <ArrowRightIcon />
-        </Link>
       </Section>
 
-      <Section
-        id="cover-letter"
-        n={9}
-        title="Cover letter and LinkedIn"
-        sub="Short and specific beats long and generic."
-      >
+      <Section id="cover-letter" n={9 + g} title="Cover letter and LinkedIn">
         <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
           <Card>
             <div className="flex items-start justify-between gap-3">
@@ -317,14 +316,15 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
             <p className="mt-3 whitespace-pre-line rounded-2xl bg-muted p-4 text-small leading-relaxed text-fg">
               {kit.coverLetter.body}
             </p>
-            {ROLE_COVER_LETTERS[hub.slug] && (
-              <Link
-                href={coverLetterPath(hub.slug)}
-                className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-              >
-                Full cover letter guide: 3 samples, Word template, checker <ArrowRightIcon />
-              </Link>
-            )}
+            <Link
+              href={ROLE_COVER_LETTERS[hub.slug] ? coverLetterPath(hub.slug) : '/cover-letter'}
+              className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-signal-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            >
+              {ROLE_COVER_LETTERS[hub.slug]
+                ? `${hub.shortName} cover letter: 3 samples`
+                : 'Full cover letter examples'}{' '}
+              <ArrowRightIcon />
+            </Link>
           </Card>
           <Card>
             <div className="flex items-start justify-between gap-3">
@@ -341,7 +341,7 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         </div>
       </Section>
 
-      <Section id="mistakes" n={10} title="Mistakes that get resumes rejected">
+      <Section id="mistakes" n={10 + g} title={`${hub.shortName} resume mistakes`}>
         <ul className="divide-y divide-border overflow-hidden rounded-3xl bg-surface shadow-lift ring-1 ring-border">
           {kit.mistakes.map((x) => (
             <li key={x.mistake} className="grid gap-1 p-4 md:grid-cols-[1fr_1.4fr] md:gap-6 md:p-5">
@@ -356,9 +356,6 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
         <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="text-h4 font-bold text-fg">Need a recommendation letter too?</div>
-            <p className="mt-1 text-small text-fg-2">
-              Who to ask, what they should say, a sample letter and the email to send.
-            </p>
           </div>
           <Link
             href={KIT_PATHS.lor(hub.slug)}
@@ -370,16 +367,14 @@ export default function ResumeKitPage({ hub, kit }: { hub: RoleHub; kit: ResumeK
       </Section>
       <section id="with-ai" className="scroll-mt-24 border-t border-border py-12 md:py-16">
         <PromptKit
-          title="Write yours with AI, using your own facts"
-          sub="The template shows the shape. These prompts make the AI ask for your job description and your real numbers first, so the result is yours."
+          title={`Rewrite your ${hub.shortName} resume with AI`}
           prompts={[
             resumePrompt(
               hub,
               kit.keywords.flatMap((g) => g.terms)
             ),
-            coverLetterPrompt(hub),
-            lorPrompt(hub),
           ]}
+          columns={1}
         />
       </section>
     </KitShell>

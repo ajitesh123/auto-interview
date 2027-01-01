@@ -23,12 +23,13 @@ const ROUND =
 
 export const FOUNDERS_OFFICE_COVER_LETTER: CoverLetterKit = {
   slug: 'founders-office',
-  metaTitle: 'Founder’s Office Cover Letter: 3 Samples + Word Template',
+  updated: '2027-01-01',
+  metaTitle: 'Founder’s Office Cover Letter: 3 Samples and Founder Email',
   metaDescription:
-    'Founder’s Office cover letter and founder email: 3 samples, a before/after rewrite, {n} live job posts checked, a free Word template and a letter checker.',
-  h1: 'Founder’s Office cover letter: samples, the founder email and a free Word template',
+    'Founder’s Office cover letter samples plus the short email to the founder: what to write at each startup stage, a 30-day plan line and a Word template.',
+  h1: 'Founder’s Office cover letter: samples and the email to the founder',
   directAnswer:
-    'A strong Founder’s Office cover letter is a 150–300 word note to the founder: the role, one messy problem you owned end to end with a number, one problem you noticed in their business and what you would do in your first 30 days, and a small ask. None of the {n} live Founder’s Office posts we checked on {checked} required a letter, so spend it where it is read: an email to the founder, a written question on the form, or an optional upload.',
+    'Write to the founder, not to HR. In 150 to 300 words, tell them about a mess you took on and closed, name one thing in their business you would start on in your first 30 days, and ask for 20 minutes. None of the {n} live Founder’s Office posts we checked on {checked} required a letter, so put the effort into the founder’s inbox or the written question on the form.',
   checked: '2026-12-04',
   evidence: [
     {
@@ -353,6 +354,44 @@ export const FOUNDERS_OFFICE_COVER_LETTER: CoverLetterKit = {
       body: 'What still runs without you: the playbook, the tracker, the process. It shows you close loops.',
     },
   ],
+  guide: {
+    toc: 'Match the stage',
+    title: 'What to write about at each startup stage',
+    sub: 'The work changes as the company grows. Check the stage on the post or the founder’s LinkedIn, then pick your story.',
+    columns: [
+      'Stage',
+      'What likely sits on the founder’s desk',
+      'Tell a story about',
+      'A first-30-days line that fits',
+    ],
+    rows: [
+      [
+        'Pre-seed or seed, under about 15 people',
+        'Early customers, first hires, anything nobody has time for',
+        'Starting from nothing with little money',
+        'I would call the last 20 people who stopped using the product and bring you their words, not a summary.',
+      ],
+      [
+        'Series A, about 15 to 80 people',
+        'A second city, channel or product, and the first repeatable process',
+        'Something you launched and then handed over',
+        'I would write down how the first city was opened, then mark the steps that only work because you are in the room.',
+      ],
+      [
+        'Series B and later',
+        'Planning, board material, projects that cross several teams',
+        'Getting leaders who disagreed to one decision',
+        'I would list every running project with its owner and cost, and bring you the three that should stop.',
+      ],
+      [
+        'Bootstrapped or family business',
+        'Cash, vendors, systems still on paper',
+        'Saving money or moving a manual process without losing people',
+        'I would sit with accounts for a week and find out which payments are made late and why.',
+      ],
+    ],
+    note: 'Headcounts are a rough guide, not a rule. If the post names a project, write about that instead.',
+  },
   metricFinder: [
     {
       kind: 'Scale',
@@ -577,8 +616,8 @@ export const FOUNDERS_OFFICE_COVER_LETTER: CoverLetterKit = {
       body: 'Founder’s Office, Founder’s Associate, Office of the CEO and, at some startups, Chief of Staff. Use the exact title from the post in your first line.',
     },
     {
-      title: 'Drop the old formulas',
-      body: '“Respected Sir/Madam” and “your esteemed organisation” read as copied. Most founders are on LinkedIn; write to them by first name.',
+      title: 'First names, short lines',
+      body: 'Many founders will read you on a phone. Use their first name, keep paragraphs to three lines, and put the memo topic in the subject.',
     },
     {
       title: 'CTC stays out of the letter',
@@ -591,18 +630,16 @@ export const FOUNDERS_OFFICE_COVER_LETTER: CoverLetterKit = {
   ],
   ai: {
     finding:
-      'When Freelancer.com added an AI writing tool for proposals in April 2023, access to it raised letter tailoring and callbacks a little. But the link between a well-matched letter and a callback fell by about half, and employers leaned more on work history. A polished letter now proves less; a memo and a real story prove more.',
-    quote:
-      'Time spent editing AI-generated cover letter drafts is positively correlated with hiring success.',
+      'A founder can spot a generated note by what it praises: the vision, the mission, the growth. None of that tells them what you would do on Monday. Use AI to shorten your draft and to argue against your memo. A study of about 5 million Freelancer.com letters found that, once an AI writing tool arrived, a well-matched letter told employers less than before.',
     src: {
       label:
         'Cui, Dias and Ye, “Signaling in the Age of AI: Evidence from Cover Letters”, arXiv 2509.25054',
       url: YALE,
     },
     whatToDo: [
-      'Use AI for structure and grammar, never for facts. Every number must be yours.',
-      'Write the ownership story and the 30-day plan yourself; a generic draft cannot fake them.',
-      'If the post asks how you used AI (CIC’s does), say so plainly in one line.',
+      'Ask it to play the founder and list three objections to your 30-day idea. Answer the best one in the memo.',
+      'Keep the facts about their business to what you saw yourself: the app, a store visit, a call.',
+      'If the post asks how you used AI (CIC’s does), say so in one line.',
     ],
   },
   checkerTerms: [
@@ -640,8 +677,8 @@ export const FOUNDERS_OFFICE_COVER_LETTER: CoverLetterKit = {
       fix: 'Offer a scoped one-page memo or a paid trial. A memo shows how you think without giving away weeks.',
     },
     {
-      mistake: 'Repeating the resume as a paragraph',
-      fix: 'Tell one story the resume only lists. MIT’s careers office: “Try not to simply repeat your resume in paragraph form.”',
+      mistake: 'A memo that tells the founder they are wrong',
+      fix: 'You have seen the product for an evening; they have lived with it for years. Write “if this is true, I would test” and invite the correction.',
     },
   ],
   sources: [
@@ -666,7 +703,7 @@ export const FOUNDERS_OFFICE_COVER_LETTER: CoverLetterKit = {
   faqs: [
     {
       q: 'Do I need a cover letter for a Founder’s Office role?',
-      a: 'Rarely as a form field. Of {n} live Founder’s Office posts we checked on {checked}, none required one and {optional} had an optional upload. What founders do read is a short note sent to them directly, often with a one-page memo, and the written questions some forms ask.',
+      a: 'Seldom on the form. We opened {n} live posts on {checked}: none required a letter and {optional} had an optional upload. A short note to the founder does the same job and goes straight to the person who decides.',
     },
     {
       q: 'How long should a Founder’s Office cover letter be?',
@@ -689,8 +726,8 @@ export const FOUNDERS_OFFICE_COVER_LETTER: CoverLetterKit = {
       a: 'Yes. A Founder’s Office letter proves range and hands-on execution with one story. A Chief of Staff letter leads with the operating rhythm you ran for a leader: reviews, planning and decisions across teams.',
     },
     {
-      q: 'Can I use ChatGPT or Claude to write it?',
-      a: 'For structure and grammar, yes. A Yale paper on about 5M Freelancer.com letters found AI-written letters made tailoring a weaker signal, and time spent editing the AI draft went with hiring success. Write the story and the 30-day plan yourself.',
+      q: 'What goes in the one-page memo?',
+      a: 'One problem, why you think it exists, two or three numbers you would check, and a test that fits in two weeks. State what you do not know. Leave out logos, market-size slides and a list of ten ideas.',
     },
   ],
   template: {

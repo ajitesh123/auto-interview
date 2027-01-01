@@ -289,7 +289,7 @@ Building a production Indian voice AI calling system requires making the right c
 
 The optimal stack for Indian AI calling in 2026:
 
-- **Telephony layer**: Vobiz (7972 or 92-series numbers for 30-48% pickup rates)
+- **Telephony layer**: Plivo or Vobiz. Sales calls need a registered 140-series number; see [our guide to the 140 series](/blog/trai-140-series-dlt-regulations-ai-calling-india-2026)
 - **STT layer**: Gnani Prisma v2.5 for BFSI/regulated environments; Ringg Parrot V1 for mid-market
 - **Voice orchestration**: Ringg's complete platform or a custom LiveKit + Pipecat pipeline
 - **TTS layer**: Smallest.ai Lightning V3 for all Indian-language output
@@ -345,7 +345,7 @@ The architecture that works at 100 calls per day breaks in specific ways when yo
 
 **TTS throughput**: Smallest.ai Lightning V3 is a cloud API. At 10,000 calls per day with TTS generating 3-4 minutes of audio per call, you are synthesizing 30,000-40,000 minutes of audio per day. At this volume, contact Smallest.ai for enterprise pricing and dedicated infrastructure to guarantee sub-100ms TTFB at scale.
 
-**Number rotation**: at 10,000 outbound calls per day, a single DID number accumulates enough call history that Indian carriers start flagging it as commercial. Rotate across 10-20 DIDs, tracking the call-to-pickup ratio per number and retiring numbers when their pickup rate drops below 15%.
+**Use the right number series**: promotional calls in India go out from a registered 140-series number, and software-placed calls must be declared first. Do not rotate numbers to avoid being marked as commercial. See [our guide to the 140 series](/blog/trai-140-series-dlt-regulations-ai-calling-india-2026).
 
 **Monitoring**: instrument every layer with latency percentiles. The metric that matters most for call quality is p99 latency (the 99th percentile). If your p50 latency is 180ms but your p99 is 1,400ms, 1% of your calls feel broken — that is 100 calls per day at 10,000 scale.
 

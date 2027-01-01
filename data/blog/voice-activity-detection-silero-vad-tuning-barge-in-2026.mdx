@@ -1,142 +1,274 @@
 ---
-title: 'Voice Activity Detection (VAD) Tuning: Silero v5 & Barge-In'
+title: 'Silero VAD Settings for Voice Agents: Barge-In Tuning 2026'
 date: '2026-10-23'
-lastmod: '2026-10-23'
+lastmod: '2027-01-01'
 tags:
   - Voice Activity Detection
   - Silero VAD
-  - Barge In Tuning
-  - Voice AI Architecture
-  - WebRTC
-  - Tough Tongue AI
+  - Barge-In
+  - Turn Detection
+  - Voice AI
 draft: false
-summary: 'Master Voice Activity Detection (VAD) tuning for voice AI agents in 2026: Silero VAD v5 parameters, barge-in interruption thresholds, and AEC configuration.'
+summary: 'Silero VAD settings with the real names and defaults in Silero, LiveKit, Pipecat and OpenAI, what to change for each problem, and Python code we tested.'
 authors: ['default']
-keywords: 'silero vad tuning, voice activity detection voice ai, barge in threshold, min speech duration ms, webrtc vad vs silero, conversational turn taking, voice ai interruption handling'
+keywords: 'silero vad settings, silero vad threshold, min_silence_duration_ms, silero vad tuning, voice assistant interruption handling techniques 2026, barge in threshold, livekit silero vad, pipecat vad params, webrtc vad vs silero'
 canonicalUrl: 'https://www.autointerviewai.com/blog/voice-activity-detection-silero-vad-tuning-barge-in-2026'
+structuredData:
+  '@context': 'https://schema.org'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'Silero VAD Settings for Voice Agents: Barge-In Tuning 2026'
+      description: 'Silero VAD settings with the real names and defaults in Silero, LiveKit, Pipecat and OpenAI, what to change for each problem, and Python code we tested.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+        logo:
+          '@type': 'ImageObject'
+          url: 'https://www.autointerviewai.com/static/images/logo.png'
+      datePublished: '2026-10-23'
+      dateModified: '2027-01-01'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/voice-activity-detection-silero-vad-tuning-barge-in-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'What are the default Silero VAD settings?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'In silero-vad 6.3 the defaults are threshold 0.5, min_speech_duration_ms 250, min_silence_duration_ms 100 and speech_pad_ms 30. The level for leaving speech is the threshold minus 0.15, so 0.35. The streaming class, VADIterator, has no min_speech_duration_ms.'
+        - '@type': 'Question'
+          name: 'What is a good Silero VAD threshold for phone calls?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Start at the default of 0.5 and test on your own calls. Raise it in steps of 0.1 if noise sets it off, and lower it if quiet callers are missed. We found no published test that proves one number is best for phone audio.'
+        - '@type': 'Question'
+          name: 'Why does load_silero_vad fail with torch.jit has no attribute load?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'PyTorch 2.16 removed torch.jit.load, which the default loader in silero-vad 6.3 still uses. Install onnxruntime and call load_silero_vad(onnx=True), or stay on PyTorch 2.15.'
+        - '@type': 'Question'
+          name: 'How do I stop a voice agent from being interrupted by "uh-huh"?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Ask for a minimum length or number of words before the agent stops, or use a model that recognises listening noises, such as adaptive interruption handling in LiveKit. ElevenLabs agents can also ignore a list of words.'
 layout: 'PostLayout'
 ---
 
-To eliminate conversational deadlocks and premature speech cutoffs in production voice AI agents in 2026, engineering teams deploy **Silero VAD v5** tuned with a **speech threshold of 0.65**, a **minimum speech duration of 250ms**, and a **minimum silence padding of 450ms to 500ms**. Default VAD configurations trigger false barge-in interruptions on ambient cellular noise or cut off human callers while thinking, destroying conversational naturalness.
+Start with Silero VAD's own defaults: **threshold 0.5** and **250 ms minimum speech**. For a live voice agent, raise the **minimum silence from 100 ms to about 500 ms**, unless a turn detection model decides when the caller has finished. There is no proven "best" setting for every agent. Silero's own FAQ says [most uses need no tuning](https://github.com/snakers4/silero-vad/wiki/FAQ). Change one value at a time, on your own recordings.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        VAD AUDIO STREAMING FRAMEWORK & BUFFERING                       │
-├────────────────────────────────────────────────────────────────────────────────────────┤
-│ Incoming Audio (PCM 16kHz) ──> 30ms Frame Window (512 samples) ──> Silero VAD v5 ONNX │
-│ ├── If Probability > 0.65 AND Duration >= 250ms  ──> Trigger Barge-In (Halt TTS Audio) │
-│ └── If Probability < 0.35 AND Silence >= 450ms   ──> Finalize Utterance (Trigger LLM)  │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+| Setting                | [Silero VAD 6.3](https://github.com/snakers4/silero-vad) | [LiveKit Agents](https://docs.livekit.io/agents/logic/turns/vad/) | [Pipecat](https://docs.pipecat.ai/pipecat/learn/speech-input) | [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime-vad) (docs example) |
+| ---------------------- | -------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| How sure it must be    | `threshold` 0.5                                          | `activation_threshold` 0.5                                        | `confidence` 0.7                                              | `threshold` 0.5                                                                              |
+| Speech before "start"  | `min_speech_duration_ms` 250 (files only)                | `min_speech_duration` 0.05 s                                      | `start_secs` 0.2 s                                            | Not offered                                                                                  |
+| Silence before "end"   | `min_silence_duration_ms` 100                            | `min_silence_duration` 0.55 s                                     | `stop_secs` 0.2 s                                             | `silence_duration_ms` 500                                                                    |
+| Extra audio kept       | `speech_pad_ms` 30                                       | `prefix_padding_duration` 0.5 s                                   | Not in `VADParams`                                            | `prefix_padding_ms` 300                                                                      |
+| Level to drop back out | `neg_threshold`: threshold minus 0.15                    | `deactivation_threshold`: the same rule                           | Not offered                                                   | Not offered                                                                                  |
+| Volume floor           | Not offered                                              | Not offered                                                       | `min_volume` 0.6                                              | Not offered                                                                                  |
 
----
+_Updated 1 January 2027: rewritten. The old version gave a "golden" setup for Silero v5, scores out of 10, and failure rates. None had a source, and some of its setting names do not exist. How we checked: we read each project's docs on 1 January 2027, and read the defaults in the code of silero-vad 6.3, LiveKit Agents 1.9.8 and Pipecat 1.19.0._
 
-## Why Default VAD Configurations Fail in Production
+## Which Silero VAD version should you use in 2026?
 
-Voice Activity Detection (VAD) is the sensory nervous system of a conversational voice agent. While developers focus heavily on LLM reasoning and TTS emotional inflection, **over 65% of voice bot call failures stem directly from misconfigured VAD**:
+**Version 6.3**, released 23 November 2026. Version 5 is two major steps behind.
 
-1. **The False Barge-In Trap (Interruption Thrashing):** A prospect is listening to the bot explain a service. The prospect breathes heavily, coughs, or their office air conditioner surges. An uncalibrated VAD flags this as human speech, abruptly cancels the bot's synthesized audio mid-sentence, and leaves an awkward silence.
-2. **The Premature Cutoff Trap:** In B2B sales and complex technical support, callers pause to think mid-sentence (_"Well, our current budget is... [pause for 380ms]... roughly fifty thousand dollars"_). If the silence threshold is set to 300ms, the bot cuts off the prospect mid-sentence, transcribes an incomplete fragment, and hallucinates a nonsensical answer.
-3. **The Self-Interruption Loop (Acoustic Echo):** If Acoustic Echo Cancellation (AEC) is misconfigured or network jitter delays the audio round-trip, the bot’s microphone picks up its own synthesized voice leaking from the caller's mobile speaker, causing the bot to interrupt itself.
+The [release notes](https://github.com/snakers4/silero-vad/releases) say it finds short pauses better and notices the end of speech faster. They also say it is slightly stricter than 6.2 at the same threshold. If you tuned your threshold on 6.2, test it again.
 
-According to research from the [Speech Processing Society (IEEE 2025)](https://www.ieee.org), user satisfaction drops by 52% when an automated voice bot commits more than two false barge-in interruptions within a two-minute telephone interaction.
+Two things can catch you out today:
 
----
+- **PyTorch 2.16 breaks the default loader.** The new PyTorch [removed `torch.jit.load`](https://github.com/pytorch/pytorch/releases/tag/v2.16.0), and `load_silero_vad()` still calls it. We got an `AttributeError` with silero-vad 6.3 and torch 2.16.0. There is an [open bug report](https://github.com/snakers4/silero-vad/issues/846). The fix: install `onnxruntime` and call `load_silero_vad(onnx=True)`. PyTorch 2.15 still works, the report says.
+- **Your framework may not have 6.3.** LiveKit Agents 1.9.8 and Pipecat 1.19.0 carry their own copy of the model. We compared the files: both are the one from silero-vad 6.2, not 6.3.
 
-## VAD Engine Comparison: Silero vs. WebRTC vs. Deepgram Flux
+## What does each Silero VAD setting do?
 
-| VAD Engine        | Architecture                  | Detection Latency | CPU Usage (Per Stream) | 8kHz Phone Noise Resilience      | Best Use Case               |
-| :---------------- | :---------------------------- | :---------------- | :--------------------- | :------------------------------- | :-------------------------- |
-| **Silero VAD v5** | Deep Neural Network (ONNX)    | **30 ms**         | ~1.5% core             | **9.6 / 10** — Industry Standard | Production Telephony Agents |
-| **Deepgram Flux** | Semantic End-of-Turn Acoustic | **25 ms**         | Zero (Cloud API)       | **9.8 / 10** — Context Aware     | High-Speed Low-Code Clouds  |
-| **WebRTC VAD**    | Gaussian Mixture Model (GMM)  | **10 ms**         | Extremely Low          | **6.5 / 10** — Flawed on Noise   | Clean Browser Headsets Only |
-| **Ten.dev VAD**   | Edge Neural Architecture      | **20 ms**         | Very Low               | **8.9 / 10** — Mobile Optimized  | On-Device Mobile SDKs       |
+- **`threshold`**: how sure the model must be before a chunk counts as speech. Raise it if noise sets it off. Lower it if it misses quiet callers.
+- **`neg_threshold`**: once speech has started, the score must fall below this before it counts as silence. The gap stops it flickering.
+- **`min_speech_duration_ms`**: speech shorter than this is ignored. It exists in `get_speech_timestamps`, which reads whole files. **`VADIterator`, the streaming class, does not have it.** In a live agent you add that rule yourself.
+- **`min_silence_duration_ms`**: how long a pause must be before speech counts as ended.
+- **`speech_pad_ms`**: extra audio kept on each side, so the first sound of a word is not lost.
 
-```
-Acoustic Noise Resilience Score (Out of 10 — Higher is Better)
-Deepgram Flux       : 9.8  ██████████
-Silero VAD v5       : 9.6  ██████████
-Ten.dev VAD         : 8.9  █████████
-WebRTC VAD (Legacy) : 6.5  ███████
-```
+Silero takes 8,000 or 16,000 Hz audio. Send 512 samples at a time at 16 kHz, or 256 at 8 kHz. Both are 32 ms.
 
----
+## How do you use Silero VAD for barge-in in Python?
 
-## The Golden Production Configuration for Silero VAD v5
-
-To achieve natural conversational turn-taking on mobile telephony lines, configure these exact parameters:
+This script reads audio as if it were live. It stops the agent after 250 ms of speech and ends the turn after 500 ms of silence. We ran it with silero-vad 6.3, torch 2.16.0 and onnxruntime.
 
 ```python
-# Production-Grade Silero VAD v5 Parameter Tuning
-VAD_CONFIG = {
-    # 1. Speech Probability Threshold
-    # Default is 0.50. Increasing to 0.65 eliminates road/fan noise triggers.
-    "speech_threshold": 0.65,
+# pip install silero-vad onnxruntime
+import sys
+import wave
 
-    # 2. Minimum Continuous Speech Duration (Barge-In Barrier)
-    # The user must speak for at least 250ms continuously before the bot halts TTS.
-    # Eliminates false interruptions from coughs, clicks, and throat clears.
-    "min_speech_duration_ms": 250,
+import numpy as np
+import torch
+from silero_vad import VADIterator, load_silero_vad
 
-    # 3. Minimum Silence Duration (End-of-Utterance Window)
-    # The silence required before declaring the user finished speaking.
-    # Set to 450ms-500ms for conversational sales; 350ms for transactional IVR.
-    "min_silence_duration_ms": 480,
+RATE = 16000
+CHUNK = 512  # 32 ms at 16 kHz. Use 256 at 8 kHz.
+BARGE_IN_MS = 250  # our own rule: VADIterator has no min_speech_duration_ms
 
-    # 4. Audio Chunk Window Size (512 samples @ 16kHz = 32ms)
-    "chunk_size": 512,
+vad = VADIterator(
+    load_silero_vad(onnx=True),
+    threshold=0.5,
+    sampling_rate=RATE,
+    min_silence_duration_ms=500,
+    speech_pad_ms=30,
+)
 
-    # 5. Pre-Speech Audio Padding Buffer
-    # Prepends 160ms of audio prior to VAD trigger so the STT engine hears
-    # the initial soft consonant (e.g., 'p', 't', 'k') that preceded detection.
-    "pre_speech_padding_ms": 160
-}
+
+def mic_chunks(path):
+    """Stand-in for a live microphone: 16 kHz, mono, 16-bit WAV."""
+    with wave.open(path) as w:
+        audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+    for i in range(0, len(audio) - CHUNK + 1, CHUNK):
+        yield torch.from_numpy(audio[i : i + CHUNK] / 32768).float()
+
+
+started, interrupted = None, False
+for n, chunk in enumerate(mic_chunks(sys.argv[1]), start=1):
+    now = n * CHUNK / RATE
+    event = vad(chunk) or {}
+    if "start" in event:
+        started, interrupted = now, False
+    if "end" in event:
+        print(f"{now:.2f} s  caller finished")
+        started = None
+    if started and not interrupted and (now - started) * 1000 >= BARGE_IN_MS:
+        interrupted = True
+        print(f"{now:.2f} s  stop the agent's voice")
 ```
 
----
+Run it with `python turns.py call.wav`. In a real agent, replace the first `print` with the call that ends the turn, and the second with the call that stops the audio.
 
-## Acoustic Echo Cancellation (AEC) Architecture
+## How long should the silence setting be?
 
-When operating over WebRTC or cellular SIP lines, preventing the bot from hearing its own voice requires a synchronized Acoustic Echo Cancellation (AEC) pipeline:
+Long enough to survive a thinking pause. We tested one sentence with a 400 ms pause in the middle: "Our budget is around... fifty thousand dollars."
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        ACOUSTIC ECHO CANCELLATION (AEC) PIPELINE                       │
-├────────────────────────────────────────────────────────────────────────────────────────┤
-│ [Bot TTS Audio Egress] ──> Sent to Caller Speaker AND Cached in Far-End Reference Buffer│
-│ [Microphone Audio Ingress] ──> Contains User Voice + Speaker Echo Leakage              │
-│ [WebRTC AEC3 Engine] ──> Subtracts Far-End Reference Audio from Microphone Ingress     │
-│ [Clean User Audio] ──> Passed to Silero VAD v5 for Clean Barge-In Analysis             │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+| Minimum silence | Turns found | What the agent would do                     |
+| --------------- | ----------- | ------------------------------------------- |
+| 100 ms          | 2           | Cuts in after "Our budget is around"        |
+| 300 ms          | 2           | Cuts in after "Our budget is around"        |
+| 500 ms          | 1           | Hears the whole sentence, replies at 4.51 s |
+| 700 ms          | 1           | Hears the whole sentence, replies at 4.70 s |
 
-1. **Hardware vs Software AEC:** When users call from mobile phones without headphones, the phone's speakerphone mode introduces acoustic echo. If your telephony provider does not handle hardware AEC at the media gateway, deploy **WebRTC AEC3** on your media server worker.
-2. **Audio Clock Drift:** Ensure that both the audio egress stream and incoming microphone stream share a synchronized clock. A 10ms drift between audio reference frames degrades echo cancellation performance by 80%.
+_Our own test, 1 January 2027, with a computer voice and light noise. The speech ends at about 3.9 seconds._
 
----
+This is the whole trade. A longer wait cuts fewer people off, but adds that wait to every reply. A fixed silence rule cannot tell a pause from an ending.
 
-## Frequently Asked Questions
+That is why LiveKit and Pipecat both use a turn detection model by default. Pipecat keeps `stop_secs` at a short 0.2 seconds and lets its [Smart Turn model](https://docs.pipecat.ai/pipecat/learn/speech-input) decide. LiveKit pairs Silero with its [turn detector](https://docs.livekit.io/agents/logic/turns/). If you use one of these, tune the model's settings, not the silence.
 
-### What is the difference between WebRTC VAD and Silero VAD v5?
+## What are the main voice assistant interruption handling techniques in 2026?
 
-WebRTC VAD uses simple energy-level Gaussian Mixture Models (GMM) developed over a decade ago. It struggles in real-world environments because it cannot distinguish human speech from ambient background noise (fans, car engines, paper rustling). Silero VAD v5 uses a modern deep neural network trained on thousands of hours of noisy speech, delivering 9.6/10 accuracy on mobile telephony.
+From simplest to smartest:
 
-### What is the ideal silence threshold for B2B sales voice agents?
+1. **Voice only.** Any speech stops the agent. Fast, but "mm-hmm" stops it too.
+2. **Minimum length.** LiveKit asks for [0.5 seconds of speech](https://docs.livekit.io/agents/logic/turns/tuning/) by default (`interruption.min_duration`).
+3. **Minimum words.** Wait for real words from the transcript. Pipecat has [`MinWordsUserTurnStartStrategy`](https://docs.pipecat.ai/pipecat/fundamentals/interruptions). LiveKit has `min_words`, which is 0 by default.
+4. **A list of words to ignore.** ElevenLabs agents can [skip terms such as "okay" and "got it"](https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow) while the agent talks.
+5. **A model that judges intent.** LiveKit's [adaptive mode](https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/) tells a real interruption from a listening noise by its sound. It is on by default on LiveKit Cloud.
+6. **Resume after a false alarm.** In LiveKit, if no words follow within 2.0 seconds, the agent [carries on where it stopped](https://docs.livekit.io/agents/logic/turns/).
 
-For B2B sales agents, set `min_silence_duration_ms` between **450ms and 550ms**. Setting it lower causes the bot to interrupt human prospects who pause briefly to formulate their thoughts.
+Use 2 and 6 together first. Add 5 if short agreement noises keep stopping your agent.
 
-### How do I stop my voice bot from interrupting itself?
+## Which setting fixes which problem?
 
-Self-interruption occurs when the bot's own synthesized audio leaks from the caller's mobile speaker back into the microphone stream and triggers the VAD. To eliminate this, implement **Acoustic Echo Cancellation (AEC)** on your media gateway or programmatically mute VAD triggers while the bot is outputting audio, unless a verified human voice threshold is maintained.
+| Problem                             | Change this first                                                                      | Watch for                         |
+| ----------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------- |
+| Agent cuts callers off mid-sentence | Longer silence, or a turn detection model                                              | Slower replies                    |
+| Coughs and clicks stop the agent    | Longer minimum speech                                                                  | Misses a quick "no"               |
+| Background voices stop the agent    | Noise or voice isolation before the VAD                                                | Extra cost                        |
+| Agent stops itself                  | [Echo cancellation](/blog/acoustic-echo-cancellation-barge-in-voice-ai-explained-2026) | Long phone delays defeat it       |
+| First letter of a sentence is lost  | More padding before speech                                                             | Slightly more audio to transcribe |
+| Quiet callers are missed            | Lower threshold, by 0.1 at a time                                                      | More false starts                 |
 
-### What is pre-speech audio padding in VAD?
+Pipecat's docs give the same warning about noise: raising the threshold is a blunt tool, and it is [usually better to clean the audio first](https://docs.pipecat.ai/pipecat/learn/speech-input).
 
-When a human begins speaking, the initial consonant (like the _P_ in "pricing" or _T_ in "technical") is often quiet and precedes the VAD's probability threshold trigger. Pre-speech padding maintains a rolling circular audio buffer (160ms) and prepends it to the STT stream, ensuring the first word is transcribed accurately.
+## Silero VAD vs WebRTC VAD vs TEN VAD: which is most accurate?
 
----
+Silero publishes [a comparison](https://github.com/snakers4/silero-vad/wiki/Quality-Metrics) on 17 hours of mixed audio. It is the vendor's own test, and it covers version 6, not 6.3.
 
-## Authoritative References & Academic Papers
+<Figure
+  label="Telling speech from everything else"
+  title="Silero v6 scored highest in Silero's own test"
+  source={[
+    {
+      label: 'Silero VAD wiki, Quality Metrics',
+      url: 'https://github.com/snakers4/silero-vad/wiki/Quality-Metrics',
+    },
+  ]}
+  updated="Read 1 January 2027"
+  note="ROC-AUC on the Multi-Domain Validation set, in 31.25 ms pieces. 1.0 is perfect and 0.5 is guessing. Run by Silero, which makes one of the models."
+  table={{
+    head: ['Model', 'ROC-AUC'],
+    rows: [
+      ['Silero v6', '0.97'],
+      ['Silero v5', '0.96'],
+      ['FireRed VAD', '0.94'],
+      ['TEN VAD', '0.93'],
+      ['WebRTC VAD', '0.73'],
+    ],
+  }}
+>
+  <BarList
+    rows={[
+      { label: 'Silero v6', value: 0.97, display: '0.97' },
+      { label: 'Silero v5', value: 0.96, display: '0.96' },
+      { label: 'FireRed VAD', value: 0.94, display: '0.94' },
+      { label: 'TEN VAD', value: 0.93, display: '0.93' },
+      { label: 'WebRTC VAD', value: 0.73, display: '0.73' },
+    ]}
+  />
+</Figure>
 
-- **Silero AI:** [Silero VAD v5 Architecture and ONNX Inference Benchmarks](https://github.com/snakers4/silero-vad)
-- **IEEE Signal Processing Society:** [Conversational Voice Turn-Taking and Latency Thresholds](https://www.ieee.org)
-- **LiveKit Engineering:** [Voice Agent Interruption Management & WebRTC AEC3](https://docs.livekit.io)
+The bigger gap is on noise. On noisy calls with nobody speaking, Silero v6 was right for 71% of recordings, TEN VAD for 47% and WebRTC VAD for 15%. That is the case that makes an agent stop for no reason.
+
+<QuickCheck
+  q="Your agent replies while callers are still thinking. What should you change first?"
+  options={[
+    'Raise the threshold to 0.8',
+    'Lower the speech padding',
+    'Lengthen the silence, or add a turn detection model',
+    'Switch to WebRTC VAD',
+  ]}
+  answer={2}
+  why="Cutting in during a pause is a silence problem. In our test, a 400 ms pause split the sentence at 100 and 300 ms, but not at 500 ms."
+/>
+
+## Frequently asked questions
+
+### What are the default Silero VAD settings?
+
+In silero-vad 6.3 the defaults are threshold 0.5, min_speech_duration_ms 250, min_silence_duration_ms 100 and speech_pad_ms 30. The level for leaving speech is the threshold minus 0.15, so 0.35. The streaming class, VADIterator, has no min_speech_duration_ms.
+
+### What is a good Silero VAD threshold for phone calls?
+
+Start at the default of 0.5 and test on your own calls. Raise it in steps of 0.1 if noise sets it off, and lower it if quiet callers are missed. We found no published test that proves one number is best for phone audio.
+
+### Why does load_silero_vad fail with torch.jit has no attribute load?
+
+PyTorch 2.16 removed torch.jit.load, which the default loader in silero-vad 6.3 still uses. Install onnxruntime and call load_silero_vad(onnx=True), or stay on PyTorch 2.15.
+
+### How do I stop a voice agent from being interrupted by "uh-huh"?
+
+Ask for a minimum length or number of words before the agent stops, or use a model that recognises listening noises, such as adaptive interruption handling in LiveKit. ElevenLabs agents can also ignore a list of words.
+
+## Related guides
+
+- [Turn detection and interruption handling in voice AI](/blog/turn-detection-adaptive-interruption-handling-voice-ai-2026)
+- [End-of-turn detection: how to stop interruptions](/blog/solving-end-of-turn-detection-voice-ai-agent-2026)
+- [Prompts for interruptions and latency](/blog/prompt-engineering-voice-ai-interruptions-latency-2026)
+
+## Sources
+
+All read on 1 January 2027.
+
+- [Silero VAD: readme](https://github.com/snakers4/silero-vad), [releases](https://github.com/snakers4/silero-vad/releases), [FAQ](https://github.com/snakers4/silero-vad/wiki/FAQ) and [quality metrics](https://github.com/snakers4/silero-vad/wiki/Quality-Metrics)
+- [PyTorch 2.16.0 release notes](https://github.com/pytorch/pytorch/releases/tag/v2.16.0)
+- [LiveKit: Silero VAD plugin](https://docs.livekit.io/agents/logic/turns/vad/), [turns](https://docs.livekit.io/agents/logic/turns/), [tuning](https://docs.livekit.io/agents/logic/turns/tuning/) and [adaptive interruptions](https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/)
+- [Pipecat: speech input](https://docs.pipecat.ai/pipecat/learn/speech-input) and [interruptions](https://docs.pipecat.ai/pipecat/fundamentals/interruptions)
+- [OpenAI: voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad)
+- [ElevenLabs: conversation flow](https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow)
+- Defaults not shown in the docs: the code of the silero-vad, livekit-plugins-silero and pipecat-ai packages

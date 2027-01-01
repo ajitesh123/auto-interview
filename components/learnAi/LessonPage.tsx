@@ -846,7 +846,7 @@ export default function LessonPage({
               <Section id="sources">
                 <SectionHead
                   id="sources-title"
-                  k={`${lesson.sources.length} sources · checked Nov 2026`}
+                  k={`${lesson.sources.length} sources`}
                   title="Sources and further reading"
                 />
                 <ul className="max-w-[72ch] space-y-2">

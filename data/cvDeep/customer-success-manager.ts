@@ -3,30 +3,30 @@ import type { CvDeep } from './types'
 // Keyword scan: 14 Customer Success Manager posts opened on 11 Dec 2026 (8 India, 6 US / remote).
 // Counts = number of posts that mention the term (or an obvious variant) in the job text.
 const customerSuccessManager: CvDeep = {
-  updated: '11 Dec 2026',
-  lastmod: '2026-12-11',
+  updated: '1 Jan 2027',
+  lastmod: '2027-01-01',
   answer:
-    'A Customer Success Manager resume should prove you keep and grow customers: the book you managed (accounts and revenue), your renewal or retention rate, the expansion you drove, and how you got customers to adopt the product. In the 14 live CSM posts we read on 11 Dec 2026, "adoption" appeared in 12, "retention" and "renewal" in 11 each and "expansion or upsell" in 10, while CS tools like Gainsight were named in only one.',
+    'Open a Customer Success Manager resume with your book of business: how many accounts, what they pay, and what share of that revenue you kept. Then show why they stayed, with the adoption you caused, the renewals you ran and the accounts you saved. The 14 live CSM posts we read on 11 Dec 2026 talk about adoption (12 posts) far more than about tools such as Gainsight (one post).',
   firstSkim: [
     {
       tag: 'First line',
-      title: 'Your book, in numbers',
-      body: 'How many accounts and how much revenue you owned (for example 45 accounts, ₹6 Cr ARR). Nine of the 14 posts talk about a portfolio or book of business.',
+      title: 'The size of your book',
+      body: '“45 accounts, ₹6 Cr a year” tells a manager at once if you have handled a load like theirs. A pooled CSM can write the number of customers and the channel instead.',
     },
     {
       tag: 'Next',
-      title: 'Retention and renewals',
-      body: 'Gross or net revenue retention, renewal rate, churn you prevented. Eleven posts ask for retention and eleven for renewals.',
+      title: 'What you kept',
+      body: 'Gross retention for one named year. If a big customer left for reasons outside your control, give the figure with and without it, and say so.',
     },
     {
       tag: 'Then',
-      title: 'Adoption you caused',
-      body: 'Onboarding time, active users, features switched on. Adoption was in 12 of 14 posts, as many as any skill except communication.',
+      title: 'Why they stayed',
+      body: 'The change in how customers used the product: admins trained, seats in use, a feature that became part of their week.',
     },
     {
       tag: 'Last',
-      title: 'Who you worked with',
-      body: 'Executive sponsors, business reviews, product feedback that shipped. Stakeholders appeared in 7 posts, executives in 6, cross-functional work in 10.',
+      title: 'A hard conversation',
+      body: 'A price rise, an outage, a sponsor who quit. One line on what you did proves more than “strong relationship skills”.',
     },
   ],
   scan: {
@@ -204,10 +204,10 @@ const customerSuccessManager: CvDeep = {
       summary:
         'CSM for [45] mid-market accounts ([₹6 Cr] ARR); [94]% gross revenue retention and [112]% net revenue retention in [2025], driven by an adoption plan for every account.',
       bullets: [
-        'Kept [94]% gross revenue retention across [45] accounts ([₹6 Cr] ARR) in [2025], up from [88]%',
-        'Grew the book to [112]% net revenue retention: [₹1.08 Cr] expansion from [9] accounts adding seats or modules',
-        'Raised weekly active users from [41]% to [63]% of licensed seats with a 30-60-90 adoption plan',
-        'Ran [38] business reviews with executive sponsors; [3] product requests from them shipped',
+        'Called [31] of [33] renewals correctly a quarter ahead; the two misses were both sponsor changes, so I now track sponsors monthly',
+        'Found that accounts without a trained admin renewed least, ran [6] admin sessions, and moved [11] accounts from red to amber',
+        'Turned a [₹14 lakh] downgrade into a smaller plan with a 2-year term by showing the customer which seats were in use',
+        'Sent the product team one ranked list of requests each month, with the revenue behind each; [3] shipped',
       ],
       skills:
         'Retention · Expansion · Adoption plans · Business reviews · Salesforce · Health scores',
@@ -231,94 +231,94 @@ const customerSuccessManager: CvDeep = {
   ],
   bulletBank: [
     {
-      area: 'Retention and renewals',
+      area: 'Renewals and risk',
       bullets: [
-        'Kept [X]% gross revenue retention across [X] accounts ([₹/$X] ARR) in [year]',
-        'Renewed [X] of [X] accounts due in [year], [X] of them early or on multi-year terms',
-        'Saved [X] at-risk accounts ([₹/$X]) with a recovery plan agreed with the sponsor',
+        'Ran [X] renewals worth [₹/$X] in [year]; [X] closed before the notice date and [X] moved to a longer term',
+        'Kept [account type] after their sponsor left: mapped [X] new users, met the new head in week one, and renewed at [X]% of the old value',
+        'Forecast renewals each quarter within [X]% of the final figure by asking about budget [X] months ahead',
       ],
     },
     {
-      area: 'Expansion',
+      area: 'Onboarding and handover from sales',
       bullets: [
-        'Reached [X]% net revenue retention: [₹/$X] from [X] accounts adding seats or modules',
-        'Passed [X] expansion leads to sales; [X] closed for [₹/$X]',
-        'Moved [X] accounts from monthly to annual plans',
+        'Wrote the one-page handover that sales fills in before kickoff; customers stopped being asked the same [X] questions twice',
+        'Got [X] accounts live in [X] days on average, down from [X], by setting up data import before the first call',
+        'Agreed one success measure with each new customer in the first [X] days and reported on it every month',
       ],
     },
     {
-      area: 'Adoption and onboarding',
+      area: 'Usage and health',
       bullets: [
-        'Cut time to first value from [X] to [X] days with a [X]-step onboarding plan',
-        'Raised active users from [X]% to [X]% of licensed seats in [X] months',
-        'Trained [X] customer admins; support tickets per account fell [X]%',
+        'Spotted that [feature] use fell [X] weeks before most cancellations, and added it to the health score',
+        'Brought [X] sleeping accounts back with a [X]-session clinic on [task]; seats in use rose from [X]% to [X]%',
+        'Served [X] small accounts through monthly webinars and email, keeping [X]% of them without one-to-one calls',
       ],
     },
     {
-      area: 'Executives and the product team',
+      area: 'Growth and the voice of the customer',
       bullets: [
-        'Ran [X] business reviews with executive sponsors, each ending with an agreed goal for next quarter',
-        'Brought [X] customer requests to the product team; [X] shipped',
-        'Built the health score with [X] signals now used for [X] accounts',
+        'Passed sales [X] accounts that had hit their seat limit; [X] bought more, worth [₹/$X] a year',
+        'Took an outage call with [customer], sent a dated fix plan the same day, and kept the [₹/$X] account',
+        'Turned [X] customers into references by asking right after a good business review',
       ],
     },
   ],
   mistakes: [
     {
-      mistake: '"Managed customer relationships" with no book size.',
-      fix: 'State the book: number of accounts and the revenue they pay. It is the first thing a hiring manager uses to compare you with the opening.',
+      mistake: '“Managed key client relationships”',
+      fix: 'Count them and price them. “38 accounts paying $1.9M a year” can be compared with the job; “key clients” cannot.',
     },
     {
-      mistake: 'Retention figures with no definition ("95% retention").',
-      fix: 'Say which: gross revenue retention, net revenue retention or logo retention, and for which year.',
+      mistake: '“95% retention” with no definition',
+      fix: 'Is it customers or revenue, and for which year? Write “gross revenue retention, 2025”. An interviewer will ask you to work it out.',
     },
     {
-      mistake: 'A long list of CS tools.',
-      fix: 'In the posts we read, tools were named rarely (Gainsight in 1 of 14). One line of tools is enough; spend the space on outcomes.',
+      mistake: 'Net retention quoted alone',
+      fix: 'A few large upgrades can hide many cancellations. Put the gross figure beside it, or expect the question.',
     },
     {
-      mistake: 'Support work written as success work ("resolved 1,200 tickets").',
-      fix: 'Switching from support? Turn tickets into accounts: which accounts you onboarded, renewed or saved, and what changed for them.',
+      mistake: 'A support CV with a new title',
+      fix: 'Tickets closed is a support number. Regroup the same work by account: who you got live, who you kept, who you warned the team about.',
     },
     {
-      mistake: 'Expansion credited only to you when sales closed it.',
-      fix: 'Say what you did: "found and passed 12 expansion leads; sales closed 7 for ₹40L". Honest credit reads as senior.',
+      mistake: 'Taking full credit for an upsell',
+      fix: 'Say your part: “found 12 accounts ready for more seats; sales closed 7”. Sales leaders on the panel know how the deal was split.',
     },
   ],
   check: {
     q: 'In 14 live Customer Success Manager posts read on 11 Dec 2026, which of these appeared in the most posts?',
     options: ['Gainsight', 'Adoption', 'Zendesk', 'SQL'],
     answer: 1,
-    why: 'Adoption appeared in 12 of 14 posts. Gainsight was named in 1, Zendesk and SQL in none. Write about the adoption you caused before you list tools.',
+    why: 'Adoption, in 12 of 14. Gainsight was named once; Zendesk and SQL never. So the line about how customers used the product should sit above the line of tools.',
   },
   faqs: [
     {
       q: 'What should a Customer Success Manager put on a resume?',
-      a: 'Your book (number of accounts and revenue), your retention and renewal results, the expansion you drove, and the adoption you caused (onboarding time, active users). Then who you worked with: executive sponsors, sales and the product team. In 14 live posts we read, the outcome words that came up most were adoption (12), retention (11), renewal (11) and expansion (10).',
+      a: 'The book you looked after, the revenue you kept, and what you changed in how customers used the product. After that, one renewal you saved and one piece of customer feedback that reached the product. Tools go on a single line at the end.',
+    },
+    {
+      q: 'How do I work out GRR and NRR for my own accounts?',
+      a: 'Take the yearly revenue of your accounts on day one, say ₹6 Cr. Over the year, cancellations and downgrades take away ₹36 lakh: ₹5.64 Cr is left, so gross retention is 94%. Upgrades in the same accounts add ₹1.08 Cr: ₹6.72 Cr ÷ ₹6 Cr gives net retention of 112%. Leave out customers who joined during the year. (Made-up figures; they match the sample CV on this page.)',
     },
     {
       q: 'Should I list NRR or GRR on a customer success resume?',
-      a: 'List the one you were measured on, and say which it is. Gross revenue retention shows how much you kept; net revenue retention adds expansion. If you have both, give both for the same year. Three of the 14 posts we read named NRR and three named GRR.',
+      a: 'Give both if you can, for the same year. If you only know one, label it. Gross retention is the harder test of a CSM because upgrades cannot hide losses. Among the 14 posts we read, three named each term.',
     },
     {
-      q: 'What metrics should a Customer Success Manager include on a resume?',
-      a: 'Book size (accounts and ARR), gross and net revenue retention, renewal rate, churn saved, expansion revenue, time to onboard, active users as a share of seats, and customer scores such as NPS or CSAT if you owned them.',
+      q: 'I do not have access to my retention numbers. What can I write?',
+      a: 'Use what you can count yourself: accounts looked after, renewals you joined, customers taken live, days to go live, training sessions, seats in use. Ask your manager for a percentage you may quote before you leave the job.',
     },
     {
-      q: 'How do I write a Customer Success Manager resume with no CSM experience?',
-      a: 'Show the customer success parts of your current job: accounts you onboarded, renewals you helped with, at-risk customers you spotted, training you ran. Support, account management and implementation roles all count. Entry posts in the US asked for 2+ years; India posts usually asked for 3+.',
+      q: 'How do I write a CSM resume with no CSM experience?',
+      a: 'Support, implementation, account management and teaching all contain the work. Find the customers you got started, calmed down or kept, and write one line on each. US posts for pooled or mid-market roles asked for 2 years or more; posts in India asked for at least 3.',
     },
     {
-      q: 'What is the difference between a Customer Success Manager and an Account Manager resume?',
-      a: 'A CSM resume leads with adoption, retention and the customer reaching their goal; an account manager resume leads with renewals and upsell revenue against a target. Many companies mix the two, so mirror the words in the post: in our sample, 10 of 14 CSM posts also asked for expansion or upsell.',
+      q: 'How is a CSM resume different from an account manager’s?',
+      a: 'The account manager is measured on a sales target, so revenue won goes first. The CSM is measured on customers who stay, so retention and usage go first. Titles overlap, and 10 of the 14 CSM posts also asked for expansion or upsell, so keep one growth line near the top.',
     },
     {
-      q: 'How long should a customer success manager resume be?',
-      a: 'One page for most people; two pages only with long enterprise experience. Put the book size and retention numbers in the top third.',
-    },
-    {
-      q: 'Which customer success tools should I put on my resume?',
-      a: 'Only the ones you used every week, in a single line. Of the 14 posts we read, Salesforce was named in 3, and Gainsight, Totango and ChurnZero in one post each. Outcomes matter far more than tool names.',
+      q: 'Which customer success tools should I name?',
+      a: 'The ones you opened every day. Salesforce was in 3 of the 14 posts, and Gainsight, Totango and ChurnZero in one. If you built something in the tool, such as a health score or a renewal view, write about that instead.',
     },
   ],
   sample: {
@@ -364,13 +364,13 @@ const customerSuccessManager: CvDeep = {
   related: [
     {
       href: '/interview-questions/customer-success-manager',
-      title: 'Customer Success Manager interview questions',
-      body: 'What CSM interviewers ask after they read your resume, with answers.',
+      title: 'Questions CSM interviewers ask',
+      body: 'Renewals, unhappy customers and the mock business review, with answers.',
     },
     {
-      href: '/star-method',
-      title: 'Turn a bullet into a story',
-      body: 'Your best retention save, told in STAR form and timed out loud.',
+      href: '/customer-success-manager',
+      title: 'The CSM role guide',
+      body: 'Rounds, the presentation task and pay for customer success managers.',
     },
     {
       href: '/salary-negotiation',

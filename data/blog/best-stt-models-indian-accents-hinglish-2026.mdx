@@ -1,193 +1,236 @@
 ---
-title: 'Best Speech-to-Text Models for Indian Accents & Hinglish (2026)'
+title: 'Best Local STT Models for Hindi and English Under 2 GB (2026)'
 date: '2026-10-23'
-lastmod: '2026-12-09'
+lastmod: '2027-01-01'
 tags:
-  - Speech to Text India
-  - Hinglish STT
-  - Indian Accents
-  - Sarvam Saaras
-  - Soniox v4
-  - Deepgram Nova 3
-  - Voice AI India
+  - 'Speech to Text India'
+  - 'Hinglish STT'
+  - 'Indian Accents'
+  - 'Open Source STT'
+  - 'On-Device AI'
+  - 'Voice AI India'
 draft: false
-summary: 'Ten speech-to-text models compared for Indian accents and Hinglish on phone-quality audio, including Sarvam Saaras, Soniox, Gnani and Deepgram, with code.'
+summary: 'Nine small speech to text models for Hindi, Hinglish and Indian accents that run on your own device, with real file sizes, licences and test results.'
 authors: ['default']
-keywords: 'best stt indian accents, speech to text hinglish, sarvam saaras v2 latency, soniox v4 indic, deepgram nova 3 hindi, gnani prisma 8khz, indic speech recognition'
+keywords: 'best local stt model hindi english under 2gb, best local speech to text model hindi english 2026, best multilingual stt model 2026 hindi english accuracy small, open source hinglish speech to text, best stt indian accents, offline hindi speech to text'
 canonicalUrl: 'https://www.autointerviewai.com/blog/best-stt-models-indian-accents-hinglish-2026'
+structuredData:
+  '@context': 'https://schema.org'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'Best Local STT Models for Hindi and English Under 2 GB (2026)'
+      description: 'Nine small speech to text models for Hindi, Hinglish and Indian accents that run on your own device, with real file sizes, licences and test results.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+        logo:
+          '@type': 'ImageObject'
+          url: 'https://www.autointerviewai.com/static/images/logo.png'
+      datePublished: '2026-10-23'
+      dateModified: '2027-01-01'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/best-stt-models-indian-accents-hinglish-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'What is the best local STT model for Hindi and English under 2 GB?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "For Hinglish on a phone or laptop, Shruti is the smallest we found at 29.5 MB. It writes Hindi in Devanagari and English words in English letters. With a graphics card, Srota (1.57 GB) is trained for the same mixed output. For Hindi only, Koyal-hi-120M (481 MB) made far fewer errors than Shruti in Shruti's own tests."
+        - '@type': 'Question'
+          name: 'Is Whisper good for Hinglish?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Not out of the box. In tests by Udgam Labs, the maker of Shruti, Whisper large-v3 got 79.94% of words wrong on a mixed Hindi and English lecture set, partly because that test expects English words in English letters. It was the best of the group on Indian-accented English, with 7.39%.'
+        - '@type': 'Question'
+          name: 'Can I use these Hindi speech models in a paid product?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "Often, but read the licence. Shruti, Srota and TinyASR use Apache 2.0, and Whisper uses MIT. Koyal uses CC BY 4.0, which asks for credit. Hima-ASR also carries Google's Gemma terms, and the Shunya Labs model uses OpenRAIL. Both add use limits."
+        - '@type': 'Question'
+          name: 'Can a model under 2 GB run without a graphics card?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "Yes. Shruti transcribed 60 seconds of audio in 9.5 seconds on a 2021 Samsung phone, by its maker's test. IndicConformer Hindi also runs on a normal processor. The publisher of its GGUF files reports about 140 MB of memory in use."
 layout: 'PostLayout'
 ---
 
-_December 2026 update: two new Indian-language speech models launched in late November. [Sarvam Dictate](/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026) (₹0.50 a minute, English and 22 Indian languages, transcription plus clean-up in one call) and Murf Finch (streaming, \$0.12 an hour, 11 Indian languages). Our review sets each vendor's own benchmark next to the other's, with a ranked top 5 and a monthly cost._
+The best **local speech to text model for Hindi and English under 2 GB** depends on your device. For a phone or laptop, try **Shruti**: one 29.5 MB file that writes real Hinglish. For Hindi only, try **Koyal-hi-120M** (481 MB). With a graphics card, try **Srota** (1.57 GB), which is trained on Hinglish talk. All three are free to download.
 
-The best Speech-to-Text (STT) model for Indian accents and conversational Hinglish in 2026 is **Sarvam AI (Saaras v2)** with an industry-low **9.2% Word Error Rate (WER)** on 8kHz mobile telephony audio and a 190ms streaming endpoint, followed by **Soniox v4 Indic** for native code-switching vocabulary and **Deepgram Nova-3** for ultra-fast raw endpointing (145ms). When deploying across enterprise contact centers in India, **Gnani.ai Prisma** provides the strongest acoustic resilience against ambient street and call-center background noise.
+_Rewritten 1 January 2027. The earlier version ranked ten services with error rates and delays that we could not trace to any test. We removed them. How we checked: on 1 January 2027 we read each model's card on Hugging Face and the file sizes in its file list. We did not run the models. Error rates below come from the model makers, and we say who ran each test._
 
+| Model                                                                               | Best for                             | File size                                                                   | Languages                       | Licence                     |
+| ----------------------------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------- | ------------------------------- | --------------------------- |
+| [Shruti](https://huggingface.co/udgamlabs/shruti)                                   | Hinglish on a phone or in a browser  | 29.5 MB                                                                     | Hindi, English, Hinglish        | Apache 2.0                  |
+| [TinyASR, Hindi pack](https://huggingface.co/TelegramMessenger/TinyASR)             | Hindi, Urdu and Marathi in an app    | 31.8 MB, zipped                                                             | Hindi, Urdu, Marathi            | Apache 2.0                  |
+| [IndicConformer Hindi, GGUF](https://huggingface.co/Singla0009/IndicConformer-GGUF) | Hindi on a normal processor          | 225 MB in 8-bit, 517 MB full                                                | Hindi (a Punjabi file too)      | CC BY 4.0 on the card       |
+| [Koyal-hi-120M](https://huggingface.co/adalat-ai/koyal-hi-120m-1.0)                 | Hindi dictation with punctuation     | 481 MB                                                                      | Hindi only                      | CC BY 4.0                   |
+| [Hima-ASR](https://huggingface.co/Prahaladha/hima-asr)                              | Many Indian languages in one model   | 920 MB, or 360 MB in 4-bit                                                  | 11 Indian languages and English | Apache 2.0 plus Gemma terms |
+| [Shunya Labs Hinglish](https://huggingface.co/shunyalabs/zero-stt-hinglish)         | A Hinglish version of Whisper Medium | 1.53 GB                                                                     | Hinglish                        | OpenRAIL                    |
+| [Srota](https://huggingface.co/Surajgameramp/srota)                                 | Hinglish talk, with a graphics card  | 1.57 GB                                                                     | Hindi, English, mixed           | Apache 2.0                  |
+| [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo)      | English with some Hindi              | 1.62 GB, or [574 MB in 5-bit](https://huggingface.co/ggerganov/whisper.cpp) | Many                            | MIT                         |
+| [Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B)                        | A base to train on your own audio    | 1.88 GB                                                                     | 30 languages, Hindi included    | Apache 2.0                  |
+
+The table runs from the smallest file to the largest. It is not a ranking. We count 1 GB as 1,000 MB.
+
+## What is the best local speech to text model for Hindi and English in 2026?
+
+**If people mix Hindi and English in one sentence, pick a model trained for that.** Many models write everything in one script. Ask for "मेरा order कब आएगा" and some will write "मेरा ऑर्डर कब आएगा". That is fine for reading. It is a problem when your software searches for the word "order".
+
+Three small models say they keep English words in English letters:
+
+- **[Shruti](https://huggingface.co/udgamlabs/shruti)** does it in 29.5 MB. It was trained on 2,732 hours of openly licensed Indian speech.
+- **[Srota](https://huggingface.co/Surajgameramp/srota)** is a retrained Qwen3-ASR-0.6B. Its maker reports 15.85% word errors on a Hinglish conversation test, against 24.73% for the model it started from.
+- **[Hima-ASR](https://huggingface.co/Prahaladha/hima-asr)** has a "mixed" setting. It also covers Tamil, Telugu, Kannada and more.
+
+TinyASR, [released by Telegram's team](https://huggingface.co/TelegramMessenger/TinyASR) in December 2026, is just as small. But its Hindi pack lists Hindi, Urdu and Marathi, and not English. We would not pick it for Hinglish without a test.
+
+<Figure
+  label="Download size in MB, smallest first"
+  title="Hindi speech models now start at about 30 MB"
+  source={[
+    { label: 'Shruti', url: 'https://huggingface.co/udgamlabs/shruti' },
+    { label: 'TinyASR', url: 'https://huggingface.co/TelegramMessenger/TinyASR' },
+    { label: 'IndicConformer GGUF', url: 'https://huggingface.co/Singla0009/IndicConformer-GGUF' },
+    { label: 'Koyal', url: 'https://huggingface.co/adalat-ai/koyal-hi-120m-1.0' },
+    { label: 'Hima-ASR', url: 'https://huggingface.co/Prahaladha/hima-asr' },
+    { label: 'Srota', url: 'https://huggingface.co/Surajgameramp/srota' },
+    { label: 'Whisper turbo', url: 'https://huggingface.co/openai/whisper-large-v3-turbo' },
+    { label: 'Qwen3-ASR', url: 'https://huggingface.co/Qwen/Qwen3-ASR-0.6B' },
+  ]}
+  updated="Read 1 January 2027"
+  note="Main weights file in each Hugging Face repository. A smaller file is not a better model. Memory use while running is different from file size."
+  table={{
+    head: ['Model file', 'Size in MB'],
+    rows: [
+      ['Shruti', '29.5'],
+      ['TinyASR Hindi pack, zipped', '31.8'],
+      ['IndicConformer Hindi, 8-bit', '225'],
+      ['Koyal-hi-120M', '481'],
+      ['Hima-ASR', '920'],
+      ['Srota', '1,565'],
+      ['Whisper large-v3-turbo', '1,618'],
+      ['Qwen3-ASR-0.6B', '1,876'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: ' MB' }}
+    rows={[
+      { label: 'Shruti', value: 30 },
+      { label: 'TinyASR Hindi pack, zipped', value: 32 },
+      { label: 'IndicConformer Hindi, 8-bit', value: 225 },
+      { label: 'Koyal-hi-120M', value: 481 },
+      { label: 'Hima-ASR', value: 920 },
+      { label: 'Srota', value: 1565 },
+      { label: 'Whisper large-v3-turbo', value: 1618 },
+      { label: 'Qwen3-ASR-0.6B', value: 1876 },
+    ]}
+  />
+</Figure>
+
+## Which small multilingual STT model is most accurate for Hindi and English?
+
+**No small model wins at everything.** The clearest side-by-side test we found is by [Udgam Labs](https://huggingface.co/udgamlabs/shruti), in October 2026. It ran every model on the same clips. Udgam Labs makes Shruti, so treat it as the vendor's own test. Numbers are words wrong in every 100, so lower is better.
+
+| Model                  | File size | Hindi, read aloud (FLEURS) | Hindi, many accents (Lahaja) | Hinglish lectures (MUCS) | Indian English (Svarah) |
+| ---------------------- | --------- | -------------------------- | ---------------------------- | ------------------------ | ----------------------- |
+| Shruti                 | 29.5 MB   | 19.92                      | 26.28                        | **35.21**                | 22.47                   |
+| Koyal-hi-120M          | 481 MB    | **9.56**                   | 18.70                        | 57.51                    | Hindi only              |
+| IndicConformer Hindi   | 482 MB    | 11.31                      | **13.18**                    | 64.48                    | Hindi only              |
+| Vosk small, two models | 139 MB    | 18.07                      | 26.60                        | 61.14                    | 38.51                   |
+| Whisper large-v3       | 3,087 MB  | 28.88                      | 31.19                        | 79.94                    | **7.39**                |
+
+Three things to know before you quote this:
+
+- Whisper's last three scores come from a smaller set of clips than the others.
+- The Hinglish test expects English words in English letters. Models that write them in Devanagari lose points for that.
+- Even the best Hinglish score here means about one word in three was wrong. Small models are not ready for contracts or medical notes.
+
+[Hima-ASR's maker](https://huggingface.co/Prahaladha/hima-asr) reports 8.8% on the same accent set, Lahaja. But that test used its own scoring, so you cannot compare it with the table above.
+
+## Which model handles Indian accents in English?
+
+**For English spoken with an Indian accent, the big models still win.** In the test above, Whisper large-v3 got 7.39% of words wrong on Svarah, a set of Indian-accented English. Shruti got 22.47%.
+
+A [second test, by the maker of Hima-ASR](https://huggingface.co/Prahaladha/hima-asr), gives 4.7% for Sarvam's paid Saaras v3 and 11.4% for Hima-ASR on the same set. If English is most of your audio, use Whisper large-v3-turbo on your own machine, or a paid service.
+
+## What if 2 GB is not a hard limit?
+
+Two open models are worth the extra space:
+
+- **[Tara](https://huggingface.co/Trelis/tara)** is 3.09 GB, under Apache 2.0. Its maker, Trelis, reports an average of 12.06% word errors across seven Hindi test sets, against 12.32% for Sarvam Saaras v3. Trelis ran the test and sells a hosted version.
+- **[IndicConformer 600M](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual)** from AI4Bharat is about 2.56 GB in total, under the MIT licence. You must accept terms on Hugging Face first. It got [6.5% on Hindi phone calls](https://elevenlabsreport.ai.joshtalks.com/) in the Voice of India test, ahead of several paid services.
+
+Two popular names do not fit. [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) lists 14 languages, and Hindi is not one of them. [Gnani Prisma v2.5](https://huggingface.co/gnani-ai/gnani) has a Hugging Face page, but it says "No model weights are shipped". It runs on Gnani's servers.
+
+## How do you run a Hindi speech model on your own computer?
+
+This is the quick start from [Shruti's model card](https://huggingface.co/udgamlabs/shruti), read on 1 January 2027. We have not run it ourselves. First install the engine and download the file:
+
+```bash
+pip install cactus-compute
+hf download udgamlabs/Shruti shruti.cact config.json --local-dir .
 ```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        INDIAN STT TELEPHONY BENCHMARK (2026)                           │
-├──────────────────────────┬──────────────────────────┬──────────────┬───────────────────┤
-│ Model / Provider         │ Code-Switching Ability   │ Telephony WER│ Streaming P50 ms  │
-├──────────────────────────┼──────────────────────────┼──────────────┼───────────────────┤
-│ Sarvam Saaras v2         │ **Exceptional (9.4/10)** │ **9.2%**     │ **190 ms**        │
-│ Soniox v4 Indic          │ **Superior (9.1/10)**    │ **9.8%**     │ **210 ms**        │
-│ Gnani.ai Prisma          │ **Very Strong (8.8/10)** │ **10.4%**    │ **220 ms**        │
-│ Deepgram Nova-3          │ **Good (8.1/10)**        │ **11.2%**    │ **145 ms**        │
-│ Reverie Gopal            │ **Strong (8.4/10)**      │ **11.5%**    │ **295 ms**        │
-│ Azure AI Speech (Indic)  │ **Good (8.2/10)**        │ **11.8%**    │ **280 ms**        │
-│ Google Cloud Chirp 2     │ **Good (8.0/10)**        │ **12.1%**    │ **340 ms**        │
-│ AssemblyAI Universal-2   │ **Moderate (7.9/10)**    │ **12.6%**    │ **260 ms**        │
-│ OpenAI Whisper v3 Turbo  │ **Moderate (7.5/10)**    │ **13.8%**    │ **310 ms**        │
-│ AI4Bharat Conformer      │ **Moderate (7.2/10)**    │ **14.2%**    │ **360 ms**        │
-└──────────────────────────┴──────────────────────────┴──────────────┴───────────────────┘
-```
 
----
-
-## The Acoustic Reality of Indian Telephony Audio
-
-Engineering teams transitioning from clean desktop microphones to real-world phone calls across India experience an immediate drop in speech recognition accuracy. Three acoustic challenges define the Indian telephony landscape:
-
-1. **Intra-Sentence Code-Switching (Hinglish):** In commercial calls, users speak Hindi mixed with English business terms (e.g., _"Mera loan account number verify kardo, I need to check my balance."_). Standard Western models transcribe English words into Devanagari script phonetically or translate Hindi words arbitrarily, causing downstream LLM hallucinations.
-2. **Bandwidth Compression (8,000 Hz):** Cellular phone calls in India stream over G.711u or AMR-NB codecs at 8kHz sample rates. High-frequency acoustic information above 3.8kHz is eliminated, making subtle dental and retroflex consonants (_Ta_ vs _Tha_, _Da_ vs _Dha_) difficult for models trained on 16kHz audio to distinguish.
-3. **Severe Ambient Background Noise:** Urban Indian callers frequently speak from busy streets, trains, autos, or open offices with ceiling fan noise. Voice Activity Detection (VAD) models and STT endpointing algorithms require aggressive acoustic filtering to avoid hallucinating text during silent pauses.
-
-According to research from the [IIT Delhi Speech and Audio Processing Lab (2025)](https://home.iitd.ac.in), standard non-adapted Whisper models exhibit a 47% hallucination rate on silent background noise common on Indian cellular carrier lines.
-
----
-
-## Detailed Evaluation of the Top 10 Indian STT Engines
-
-### 1. Sarvam AI (Saaras v2)
-
-- **Primary Strength:** The undisputed benchmark for conversational Hinglish and 12 regional Indic languages.
-- **Telephony Accuracy:** **9.2% WER** on real-world 8kHz carrier recordings.
-- **Latency Profile:** **190ms Time-to-First-Transcript (TTFT)** via WebSocket streaming.
-- **Pricing:** ₹28.00 per audio hour (~$0.34 USD).
-
-### 2. Soniox (v4 Indic)
-
-- **Primary Strength:** Contextual biasing and native Romanized code-switching tokenization.
-- **Telephony Accuracy:** **9.8% WER**. Keeps English entity names (brand names, software terms, locations) properly formatted in Latin script while transcribing Hindi words cleanly.
-- **Latency Profile:** **210ms TTFT**.
-- **Pricing:** $0.36 per audio hour.
-
-### 3. Gnani.ai (Prisma 8kHz)
-
-- **Primary Strength:** Telecom-native acoustic models trained on millions of Indian cellular calls.
-- **Telephony Accuracy:** **10.4% WER**. Highly resilient to low-bitrate carrier audio and background noise.
-- **Latency Profile:** **220ms TTFT**.
-- **Pricing:** ₹32.00 per audio hour (~$0.38 USD).
-
-### 4. Deepgram (Nova-3)
-
-- **Primary Strength:** Blazing-fast End-Of-Utterance (EOU) detection and low streaming latency floor.
-- **Telephony Accuracy:** **11.2% WER** on Indian English; requires custom keyword glossary for pure Hindi.
-- **Latency Profile:** **145ms TTFT**.
-- **Pricing:** $0.26 per audio hour.
-
-### 5. Reverie Language Technologies (Gopal)
-
-- **Primary Strength:** Enterprise BFSI and banking IVR deployments with strict on-premise governance.
-- **Telephony Accuracy:** **11.5% WER**.
-- **Latency Profile:** **295ms TTFT**.
-
-### 6. Microsoft Azure AI Speech (Indic)
-
-- **Primary Strength:** Enterprise SLA stability and custom acoustic model training.
-- **Telephony Accuracy:** **11.8% WER**.
-- **Latency Profile:** **280ms TTFT**.
-- **Pricing:** $0.60 per audio hour.
-
-### 7. Google Cloud Speech-to-Text (Chirp 2)
-
-- **Primary Strength:** Extensive regional Indic dialect coverage (Tamil, Telugu, Marathi, Bengali).
-- **Telephony Accuracy:** **12.1% WER**.
-- **Latency Profile:** **340ms TTFT**.
-- **Pricing:** $0.96 per audio hour.
-
-### 8. AssemblyAI (Universal-2)
-
-- **Primary Strength:** Corporate entity recognition, numbers, and currency formatting.
-- **Telephony Accuracy:** **12.6% WER**.
-- **Latency Profile:** **260ms TTFT**.
-- **Pricing:** $0.37 per audio hour.
-
-### 9. OpenAI Whisper (v3 Turbo)
-
-- **Primary Strength:** Open-weights model capable of being self-hosted on private GPU clusters.
-- **Telephony Accuracy:** **13.8% WER**. Prone to hallucinating repetitively during long telephony silences.
-- **Latency Profile:** **310ms TTFT** (when hosted on vLLM/TensorRT-LLM).
-- **Pricing:** Free (hardware infrastructure cost).
-
-### 10. AI4Bharat (Conformer ASR)
-
-- **Primary Strength:** Academic open-source model developed by IIT Madras across 22 Indian languages.
-- **Telephony Accuracy:** **14.2% WER**.
-- **Latency Profile:** **360ms TTFT**.
-- **Pricing:** Free (open-source).
-
----
-
-## Technical Implementation: Streaming STT with Custom Word Boosting
-
-To eliminate transcription errors on corporate brand names and technical jargon, implement contextual word boosting over persistent WebSockets:
+Then transcribe a clip:
 
 ```python
-# Example: Deepgram / Sarvam Streaming WebSocket Ingestion
-import asyncio
-import websockets
-import json
+from cactus import Whistle
 
-async def stream_audio_to_stt(audio_generator):
-    uri = "wss://api.deepgram.com/v1/listen?model=nova-3&language=en-IN&smart_format=true&endpointing=150"
-    headers = {"Authorization": "Token YOUR_DEEPGRAM_API_KEY"}
-
-    async with websockets.connect(uri, extra_headers=headers) as ws:
-        # Send initial configuration with custom entity boosting
-        config = {
-            "keywords": ["Tough Tongue:3", "EMI:2", "UPI:2", "KYC:2", "Aadhaar:2"]
-        }
-        await ws.send(json.dumps(config))
-
-        async def send_audio():
-            async for audio_chunk in audio_generator:
-                await ws.send(audio_chunk)
-
-        async def receive_transcripts():
-            async for message in ws:
-                data = json.loads(message)
-                if data.get("is_final"):
-                    transcript = data["channel"]["alternatives"][0]["transcript"]
-                    print(f"User Spoke: {transcript}")
-                    # Dispatch directly to LLM stream
-
-        await asyncio.gather(send_audio(), receive_transcripts())
+model = Whistle("shruti.cact")
+result = model.transcribe("clip.wav", keywords=["Aadhaar", "UPI"])
+print(result["text"])
 ```
 
----
+The card says the Python package sends anonymous usage counts. Set `CACTUS_TELEMETRY=0` to turn that off.
 
-## Frequently Asked Questions
+<QuickCheck
+  q="Your app must find the word 'refund' in Hinglish calls, on a phone, with no internet. What should you check first?"
+  options={[
+    'Which model has the biggest file',
+    'Whether the model writes English words in English letters',
+    'Whether the model supports 50 languages',
+  ]}
+  answer={1}
+  why="If the model writes रिफंड, a search for 'refund' finds nothing. Shruti, Srota and the mixed setting in Hima-ASR keep English words in English letters."
+/>
 
-### Which Speech-to-Text model is best for conversational Hinglish?
+## When is a paid service the better choice?
 
-**Sarvam Saaras v2** and **Soniox v4 Indic** are the two best models for conversational Hinglish. They transcribe intra-sentence code-switches cleanly into Romanized English script without translating or hallucinating Devanagari text.
+Use a paid service when you need live phone calls, many speakers or the lowest error rate, and the audio may leave your building. Our [comparison of Hindi STT and TTS services](/blog/best-tts-stt-models-indian-languages-hinglish-trai-compliance-2026) has prices, an accuracy chart and the TRAI calling rules. Sarvam's models are covered in [our Sarvam review](/blog/sarvam-ai-bulbul-saaras-indic-voice-models-review-2026). Saaras itself is not an open download, but you can rent version 3 [inside your own AWS account](https://docs.sarvam.ai/api/self-hosted/introduction).
 
-### Why does OpenAI Whisper hallucinate during Indian phone calls?
+Before you choose, test 50 of your own clips. Count wrong words, wrong numbers and wrong names.
 
-OpenAI Whisper is an autoregressive sequence-to-sequence model. When it encounters continuous background static or silence typical of cellular PSTN lines, it attempts to predict the next word from token probability distributions rather than acoustic inputs, causing repeated hallucinations like _"Thank you for watching"_.
+## Frequently asked questions
 
-### What is the maximum acceptable latency for speech recognition in voice bots?
+### What is the best local STT model for Hindi and English under 2 GB?
 
-To keep total conversational latency under 500ms, the Speech-to-Text engine must deliver its final transcript within **150ms to 200ms** of the user finishing their utterance.
+For Hinglish on a phone or laptop, Shruti is the smallest we found at 29.5 MB. It writes Hindi in Devanagari and English words in English letters. With a graphics card, Srota (1.57 GB) is trained for the same mixed output. For Hindi only, Koyal-hi-120M (481 MB) made far fewer errors than Shruti in Shruti's own tests.
 
-### Can Deepgram Nova-3 transcribe Hindi?
+### Is Whisper good for Hinglish?
 
-Yes, Deepgram Nova-3 supports Hindi transcription, but it achieves its best accuracy on Indian English and mixed urban speech. For pure regional Hindi or vernacular dialects, Sarvam Saaras v2 delivers lower Word Error Rates.
+Not out of the box. In tests by Udgam Labs, the maker of Shruti, Whisper large-v3 got 79.94% of words wrong on a mixed Hindi and English lecture set, partly because that test expects English words in English letters. It was the best of the group on Indian-accented English, with 7.39%.
 
----
+### Can I use these Hindi speech models in a paid product?
 
-## Authoritative References & Academic Papers
+Often, but read the licence. Shruti, Srota and TinyASR use Apache 2.0, and Whisper uses MIT. Koyal uses CC BY 4.0, which asks for credit. Hima-ASR also carries Google's Gemma terms, and the Shunya Labs model uses OpenRAIL. Both add use limits.
 
-- **Sarvam AI Technical Documentation:** [Saaras v2 Telephony Recognition Benchmarks](https://sarvam.ai)
-- **IIT Delhi Speech Lab:** [Acoustic Adaptation on Low-Bandwidth Cellular PSTN Audio](https://home.iitd.ac.in)
-- **Deepgram Research:** [End-of-Utterance Endpointing Benchmarks](https://deepgram.com)
+### Can a model under 2 GB run without a graphics card?
+
+Yes. Shruti transcribed 60 seconds of audio in 9.5 seconds on a 2021 Samsung phone, by its maker's test. IndicConformer Hindi also runs on a normal processor. The publisher of its GGUF files reports about 140 MB of memory in use.
+
+## Sources
+
+All read on 1 January 2027. File sizes come from each repository's file list.
+
+- Hugging Face model cards: [Shruti](https://huggingface.co/udgamlabs/shruti), [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), [IndicConformer GGUF](https://huggingface.co/Singla0009/IndicConformer-GGUF), [Koyal-hi-120M](https://huggingface.co/adalat-ai/koyal-hi-120m-1.0), [Hima-ASR](https://huggingface.co/Prahaladha/hima-asr), [Shunya Labs Hinglish](https://huggingface.co/shunyalabs/zero-stt-hinglish), [Srota](https://huggingface.co/Surajgameramp/srota), [Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B), [Tara](https://huggingface.co/Trelis/tara), [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Gnani](https://huggingface.co/gnani-ai/gnani)
+- Hugging Face file lists and licence tags: [Whisper large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo), [whisper.cpp files](https://huggingface.co/ggerganov/whisper.cpp), [IndicConformer 600M](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual)
+- [Josh Talks: Voice of India benchmark](https://elevenlabsreport.ai.joshtalks.com/) (August 2026, draft v2)
+- [Sarvam: self-hosted deployments](https://docs.sarvam.ai/api/self-hosted/introduction)

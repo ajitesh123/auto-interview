@@ -7,7 +7,7 @@ export const lesson: Lesson = {
   title: 'Your first AI automation in n8n',
   metaTitle: 'n8n Tutorial for Beginners: Build Your First AI Workflow',
   metaDescription:
-    'Learn n8n: what triggers and nodes are, how the AI nodes work, and how to build a form to AI summary to email workflow. Free and paid options, Nov 2026.',
+    'n8n tutorial for beginners: build a form to AI summary to email workflow, work out how many runs you will pay for, and fix 5 common errors.',
   h1: 'n8n for beginners: build your first AI automation',
   tldr: 'n8n is a workflow automation tool: you join apps together as boxes on a canvas, and the workflow runs by itself when something happens. You can add an AI step that reads, summarises or sorts text with a model like GPT, Claude or Gemini. In this lesson you build one real workflow: a form is submitted, an AI summarises it, and the summary lands in your email or Slack.',
   minutes: 14,
@@ -65,13 +65,58 @@ export const lesson: Lesson = {
       },
     },
     {
-      heading: 'Test it, publish it, and what it costs',
+      heading: 'Test it, publish it, and work out the cost',
       body: [
         'Click Execute workflow and open the form’s test URL. Submit a sample answer and watch each node turn green. Click a node to see exactly what data went in and out. That is how you debug in n8n. When it works, publish the workflow and share the production URL. Production runs no longer show in the editor, but you can see them in the Executions tab.',
-        'Prices, as of Nov 2026, from n8n’s official pages. The self-hosted Community edition is listed as free, "with almost the complete feature set". n8n Cloud starts with a free trial (1,000 executions on the trial). Starter is €20 a month billed annually with 2,500 executions a month, and Pro is €50 a month billed annually with 10,000. The self-hosted Business plan is €667 a month billed annually. AI model usage is billed separately, by Gateway credits or by your own provider.',
+        'Cost depends on how often the workflow fires. Only production runs count toward a plan’s limit; runs you start by hand while testing do not. AI model usage is billed apart from the plan, through Gateway credits or your own provider.',
       ],
+      visual: {
+        kind: 'compare',
+        label: 'n8n plans · billed annually',
+        title: 'How many runs a day each plan covers',
+        corner: 'Plan',
+        columns: [
+          { name: 'Price a month' },
+          { name: 'Runs a month' },
+          { name: 'Runs a day (÷ 30)' },
+        ],
+        rows: [
+          {
+            label: 'Community, self-hosted',
+            cells: ['Free', 'No plan limit listed', 'Depends on your server'],
+          },
+          { label: 'Starter, cloud', cells: ['€20', '2,500', '83'] },
+          { label: 'Pro, cloud', cells: ['€50', '10,000', '333'] },
+          { label: 'Business, self-hosted', cells: ['€667', '40,000', '1,333'] },
+        ],
+        note: 'Watch timers. A published workflow that runs every 15 minutes uses 2,880 runs in 30 days, which is already more than Starter. Once an hour uses 720.',
+        source: [
+          { label: 'n8n pricing', url: 'https://n8n.io/pricing/' },
+          {
+            label: 'n8n docs: Understand executions',
+            url: 'https://docs.n8n.io/build/understand-workflows/understand-executions.md',
+          },
+        ],
+        updated: '1 Jan 2027',
+      },
       keyIdea:
         'Always test with fake data first. A published workflow runs every time the trigger fires, including AI calls that cost money.',
+    },
+    {
+      heading: 'What to check when your n8n workflow does not run',
+      body: [
+        'Two things trip up a first workflow: mixing up test mode and live mode, and a node waiting for a field that is not there. Go down this list before you rebuild anything.',
+        'Then set a safety net. Make a second workflow that starts with the Error Trigger node and sends you an email. In the settings of your form workflow, choose it as the error workflow. It runs whenever a live run fails.',
+      ],
+      bullets: [
+        'The form opens but nothing happens: you shared the test URL. It only listens after you click Execute workflow. Publish, then share the production URL.',
+        'The live form works but the canvas is empty: that is normal. Open the Executions tab and click the run to see its data.',
+        'The AI node complains about a missing chatInput: its prompt is set to “Take from previous node automatically”. Change it to “Define below”.',
+        'It worked with your sample but not live: you may have pinned data on a node. Live runs ignore pinned data.',
+        'Dates from Google Sheets arrive as numbers: in the Sheets trigger, add the DateTime Render option and choose Formatted String.',
+      ],
+      keyIdea:
+        'Test URL while building, production URL after publishing, Executions tab to see what went wrong.',
     },
   ],
   keyTerms: [
@@ -154,10 +199,10 @@ export const lesson: Lesson = {
       why: 'A Basic LLM Chain sends one prompt to a model and returns the answer. An agent is for tasks where the model must decide between tools or steps.',
     },
     {
-      q: 'Your workflow has 5 nodes and runs once. How many executions does n8n count?',
-      options: ['5', '1', '0, tests are never counted', 'It depends on the AI model'],
+      q: 'A form submission starts your published workflow, which has 5 nodes. How many executions does n8n count?',
+      options: ['5', '1', '0', 'It depends on the AI model'],
       answer: 1,
-      why: 'An execution is one full run of the workflow, however many nodes it has. Cloud plans are priced by executions per month.',
+      why: 'One full run is one execution, however many nodes it has. Test runs that you start by hand do not count toward the plan.',
     },
   ],
   fromTheSource: [
@@ -200,6 +245,18 @@ export const lesson: Lesson = {
       url: 'https://docs.n8n.io/choose-how-to-use-n8n.md',
     },
     { label: 'n8n docs: Key concept glossary', url: 'https://docs.n8n.io/key-concept-glossary.md' },
+    {
+      label: 'n8n docs: Understand executions (read 1 Jan 2027)',
+      url: 'https://docs.n8n.io/build/understand-workflows/understand-executions.md',
+    },
+    {
+      label: 'n8n docs: Handle errors gracefully (read 1 Jan 2027)',
+      url: 'https://docs.n8n.io/build/flow-logic/handle-errors-gracefully.md',
+    },
+    {
+      label: 'n8n docs: Google Sheets Trigger common issues (read 1 Jan 2027)',
+      url: 'https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.googlesheetstrigger/common-issues.md',
+    },
     { label: 'n8n on GitHub (README and license)', url: 'https://github.com/n8n-io/n8n' },
     { label: 'n8n docs: Integrate AI', url: 'https://docs.n8n.io/advanced-ai/' },
     {
@@ -256,7 +313,7 @@ export const lesson: Lesson = {
   faqs: [
     {
       q: 'Is n8n free?',
-      a: 'The self-hosted Community edition is listed as free, and you can stay on it indefinitely. n8n Cloud, where n8n hosts it for you, has a free trial and then paid plans. As of Nov 2026, Starter is €20 a month and Pro is €50 a month, both billed annually. AI model usage is paid separately.',
+      a: 'The self-hosted Community edition is listed as free, and you can stay on it indefinitely. n8n Cloud, where n8n hosts it for you, has a free trial and then paid plans. On 1 Jan 2027, Starter was €20 a month and Pro €50 a month, both billed annually. AI model usage is paid separately.',
     },
     {
       q: 'Do I need to know coding to use n8n?',

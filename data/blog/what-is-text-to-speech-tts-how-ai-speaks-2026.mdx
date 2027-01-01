@@ -1,7 +1,7 @@
 ---
 title: 'What Is Text-to-Speech (TTS)? How AI Learned to Talk (2026)'
 date: '2026-08-29'
-lastmod: '2026-12-13'
+lastmod: '2027-01-01'
 tags:
   ['Text to Speech', 'TTS', 'Voice AI', 'Neural Vocoder', 'State Space Models', 'Tough Tongue AI']
 summary: 'How text-to-speech works, from turning letters into sounds to generating the audio, with a short history, voice cloning and what makes speech start fast.'
@@ -437,19 +437,19 @@ The media server converts these frames to wideband Opus for web callers or compr
 
 ## 8. 25-Point Comprehensive TTS Provider Benchmark Matrix
 
-| Feature / Dimension            | OpenAI TTS-1 HD        | ElevenLabs Eleven v3       | ElevenLabs Flash v2.5   | Cartesia Sonic              | Smallest.ai Lightning V3    |
-| ------------------------------ | ---------------------- | -------------------------- | ----------------------- | --------------------------- | --------------------------- |
-| **Underlying Architecture**    | Diffusion Transformer  | Autoregressive Transformer | Fast Non-Autoregressive | **State Space Model (SSM)** | State Space Hybrid          |
-| **Time-to-First-Audio (TTFA)** | **250ms - 450ms**      | **220ms - 350ms**          | **75ms - 120ms**        | **Low (see vendor's page)** | **&lt;90ms**                |
-| **Mean Opinion Score (MOS)**   | **4.30 / 5.0**         | **4.85 / 5.0 (Highest)**   | **4.65 / 5.0**          | **4.60 / 5.0**              | **4.55 / 5.0**              |
-| **Audio Output Sampling**      | 24kHz PCM              | 44.1kHz Studio PCM         | 24kHz PCM               | 24kHz / 44.1kHz PCM         | 44.1kHz Native              |
-| **Zero-Shot Voice Cloning**    | None (6 Fixed Voices)  | Instant (1-min sample)     | Instant (1-min sample)  | Instant Clone               | Instant Clone               |
-| **Emotion & Prosody Control**  | Flat / Inflexible      | SSML + Dynamic Sliders     | SSML Support            | Dynamic Speed/Emotion       | Instruction Following       |
-| **Indian Language Coverage**   | Poor                   | 31 Languages (Generic)     | 31 Languages            | 17 Languages                | **15 Indian Languages**     |
-| **Hinglish Code-Switching**    | Fails completely       | Unnatural phonetics        | Moderate                | Good                        | **Native SOTA**             |
-| **Streaming WebSocket API**    | Yes                    | Yes                        | Yes                     | Yes (Sub-50ms chunks)       | Yes                         |
-| **On-Premise / Edge Deploy**   | Cloud API only         | Enterprise Dedicated       | Cloud API only          | Cloud API only              | Edge Container (&lt;1GB)    |
-| **Normalized Cost / Min**      | **\$0.015 / 1k chars** | **\$0.300 / 1k chars**     | **\$0.150 / 1k chars**  | **\$0.050 / min (Credits)** | **\$0.090 - \$0.210 / min** |
+| Feature / Dimension            | OpenAI TTS-1 HD                                   | ElevenLabs Eleven v3       | ElevenLabs Flash v2.5   | Cartesia Sonic              | Smallest.ai Lightning V3    |
+| ------------------------------ | ------------------------------------------------- | -------------------------- | ----------------------- | --------------------------- | --------------------------- |
+| **Underlying Architecture**    | Diffusion Transformer                             | Autoregressive Transformer | Fast Non-Autoregressive | **State Space Model (SSM)** | State Space Hybrid          |
+| **Time-to-First-Audio (TTFA)** | **250ms - 450ms**                                 | **220ms - 350ms**          | **75ms - 120ms**        | **Low (see vendor's page)** | **&lt;90ms**                |
+| **Mean Opinion Score (MOS)**   | **4.30 / 5.0**                                    | **4.85 / 5.0 (Highest)**   | **4.65 / 5.0**          | **4.60 / 5.0**              | **4.55 / 5.0**              |
+| **Audio Output Sampling**      | 24kHz PCM                                         | 44.1kHz Studio PCM         | 24kHz PCM               | 24kHz / 44.1kHz PCM         | 44.1kHz Native              |
+| **Zero-Shot Voice Cloning**    | None (6 Fixed Voices)                             | Instant (1-min sample)     | Instant (1-min sample)  | Instant Clone               | Instant Clone               |
+| **Emotion & Prosody Control**  | Flat / Inflexible                                 | SSML + Dynamic Sliders     | SSML Support            | Dynamic Speed/Emotion       | Instruction Following       |
+| **Indian Language Coverage**   | Poor                                              | 31 Languages (Generic)     | 31 Languages            | 17 Languages                | **15 Indian Languages**     |
+| **Hinglish Code-Switching**    | Fails completely                                  | Unnatural phonetics        | Moderate                | Good                        | **Native SOTA**             |
+| **Streaming WebSocket API**    | Yes                                               | Yes                        | Yes                     | Yes (Sub-50ms chunks)       | Yes                         |
+| **On-Premise / Edge Deploy**   | Cloud API only                                    | Enterprise Dedicated       | Cloud API only          | Cloud API only              | Edge Container (&lt;1GB)    |
+| **Normalized Cost / Min**      | **\$0.030 / 1k chars**, shuts down 6 January 2027 | **\$0.08 / 1k chars**      | **\$0.04 / 1k chars**   | **\$0.050 / min (Credits)** | **\$0.090 - \$0.210 / min** |
 
 ---
 
@@ -551,7 +551,7 @@ Text normalization and Inverse Text Normalization (ITN) rules expand abbreviatio
 Speech Synthesis Markup Language (SSML) is an XML-based standard allowing developers to control pause durations (`<break time="200ms"/>`), pitch shifts, emphasis, and phonetic pronunciations explicitly.
 
 **What is the cost per minute for running production TTS?**
-Commercial TTS APIs charge between **\$0.05 and \$0.30 per 1,000 characters** (approx. **\$0.09 to \$0.21 per minute**).
+On the price pages we read on 1 January 2027, **\$0.015 to \$0.08 per 1,000 characters**. ElevenLabs treats 1,000 characters as about one minute of speech. Prices by model are in [best TTS models for voice agents](/blog/best-tts-text-to-speech-models-voice-agents-2026).
 
 ---
 

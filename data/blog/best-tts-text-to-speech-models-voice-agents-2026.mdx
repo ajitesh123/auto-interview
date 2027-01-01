@@ -1,449 +1,248 @@
 ---
-title: 'Best Text-to-Speech (TTS) Models for Voice AI Agents (2026)'
+title: 'Best TTS Models for Voice Agents (2026): Price and Speed'
 date: '2026-08-12'
-lastmod: '2026-12-05'
-tags: ['TTS', 'Text to Speech', 'ElevenLabs', 'Cartesia', 'Smallest AI', 'OpenAI TTS', 'Voice AI']
-summary: 'Cartesia, ElevenLabs, Smallest.ai, OpenAI and PlayHT compared as text-to-speech for voice agents, on how soon speech starts, voice quality and languages.'
-keywords: 'best TTS 2026, ElevenLabs vs Cartesia, text to speech voice agents, Smallest AI TTS, OpenAI TTS, PlayHT, voice synthesis AI, best TTS for voice agents'
+lastmod: '2027-01-01'
+tags:
+  - 'TTS'
+  - 'Text to Speech'
+  - 'ElevenLabs'
+  - 'Cartesia'
+  - 'Inworld'
+  - 'OpenAI TTS'
+  - 'Voice AI'
+draft: false
+summary: 'Best TTS models for voice agents, compared on blind listening scores, time to first audio and price: ElevenLabs, Inworld, Cartesia, Fish Audio and Sarvam.'
 authors: ['Ajitesh Abhishek']
+keywords: 'best TTS model for voice agents, best text to speech models 2026, best models for voice agents llm stt tts, TTS price per million characters, TTS cost per minute, ElevenLabs vs Cartesia, OpenAI TTS shutdown, lowest latency TTS, best TTS for Hindi'
 canonicalUrl: 'https://www.autointerviewai.com/blog/best-tts-text-to-speech-models-voice-agents-2026'
 structuredData:
   '@context': 'https://schema.org'
   '@graph':
     - '@type': 'Article'
-      headline: 'Best Text-to-Speech (TTS) Models for Voice AI Agents (2026)'
-      datePublished: '2026-08-12'
-      dateModified: '2026-12-05'
+      headline: 'Best TTS Models for Voice Agents (2026): Price and Speed'
+      description: 'TTS models for voice agents compared on independent listening scores, time to first audio and vendor prices, read on 1 January 2027.'
       author:
         '@type': 'Person'
         name: 'Ajitesh Abhishek'
-        knowsAbout:
-          [
-            'Voice AI',
-            'Text-to-Speech',
-            'TTS',
-            'ElevenLabs',
-            'Cartesia',
-            'Smallest.ai',
-            'OpenAI',
-            'PlayHT',
-          ]
+        url: 'https://www.autointerviewai.com/about'
       publisher:
         '@type': 'Organization'
         name: 'Auto Interview AI'
+        url: 'https://www.autointerviewai.com'
+      datePublished: '2026-08-12'
+      dateModified: '2027-01-01'
       mainEntityOfPage:
         '@type': 'WebPage'
         '@id': 'https://www.autointerviewai.com/blog/best-tts-text-to-speech-models-voice-agents-2026'
-      mentions:
-        - '@type': 'SoftwareApplication'
-          name: 'Cartesia'
-        - '@type': 'SoftwareApplication'
-          name: 'ElevenLabs'
-        - '@type': 'SoftwareApplication'
-          name: 'Smallest.ai'
-        - '@type': 'SoftwareApplication'
-          name: 'OpenAI TTS'
-        - '@type': 'SoftwareApplication'
-          name: 'PlayHT'
-        - '@type': 'SoftwareApplication'
-          name: 'Tough Tongue AI'
     - '@type': 'FAQPage'
       mainEntity:
         - '@type': 'Question'
-          name: 'What is the difference between TTFB and TTFA?'
+          name: 'What is the best TTS model for voice agents in 2026?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: "Time-to-First-Byte (TTFB) is when the server sends the first packet of data, which might just be HTTP headers. Time-to-First-Audio (TTFA) is when the audio actually starts playing in the user's ear. TTFA is the true measure of latency and the only metric that dictates user experience."
+            text: "Eleven v4 Turbo is our first pick for most phone agents. It scored 1344 in Artificial Analysis's blind listening arena, started speaking within 224 ms for 95% of requests on Coval's board, and lists at $0.04 per 1,000 characters. Inworld Realtime TTS-2 Flash is faster and cheaper, with a lower listening score. All read on 1 January 2027."
         - '@type': 'Question'
-          name: 'Why does streaming TTS sometimes sound unnatural?'
+          name: 'Is Cartesia faster than ElevenLabs?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Aggressive streaming means the TTS engine synthesizes the first few words without knowing the context of the end of the sentence. This lack of lookahead can lead to incorrect prosody, flat intonation, or misplaced emphasis, creating an uncanny valley effect.'
+            text: 'Not on the board we read. On 1 January 2027 Coval listed Eleven v4 Turbo at 224 ms and Cartesia Sonic 3.6 at 333 ms for the slowest 5% cut-off (p95). Coval calls every provider from the US East region, so test from where your own agent runs.'
         - '@type': 'Question'
-          name: 'Is Cartesia really faster than ElevenLabs Flash?'
+          name: 'How much does TTS cost per minute of a call?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: "Yes, Cartesia's State Space Model (SSM) architecture scales linearly and consistently achieves 40-100ms TTFA. While ElevenLabs Flash is highly competitive at ~75ms, Cartesia is generally more consistent under heavy concurrent load without latency spikes."
+            text: "About $0.009 to $0.024 a call minute for the pay-as-you-go prices here, if the agent speaks 600 characters a minute. That is the rate LiveKit's price list implies. A talkative agent can reach 1,000 characters a minute, which ElevenLabs treats as one full minute of speech."
         - '@type': 'Question'
-          name: 'Can I use OpenAI TTS for voice cloning?'
+          name: 'Is OpenAI TTS shutting down?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'No. OpenAI strictly restricts TTS to their 6 pre-built voices (alloy, echo, fable, onyx, nova, shimmer) due to safety and compliance policies. For voice cloning, you must use providers like ElevenLabs, Cartesia, or PlayHT.'
+            text: 'Yes. OpenAI lists 6 January 2027 as the shutdown date for tts-1, tts-1-hd and gpt-4o-mini-tts. Its named replacement, gpt-realtime-2.1-mini, runs on the Realtime API, not the speech endpoint, and may not read your text word for word.'
         - '@type': 'Question'
-          name: 'Which provider is best for Hinglish and Indian dialects?'
+          name: 'Which TTS is best for Hindi and Hinglish voice agents?'
           acceptedAnswer:
             '@type': 'Answer'
-            text: 'Smallest.ai Lightning V3 is definitively the best for Indian languages. It handles native accents flawlessly and can seamlessly code-switch between English and Hindi mid-sentence without breaking prosody.'
-        - '@type': 'Question'
-          name: 'How much more expensive is ElevenLabs compared to OpenAI?'
-          acceptedAnswer:
-            '@type': 'Answer'
-            text: 'Significantly. OpenAI tts-1 costs $0.015 per 1,000 characters, whereas ElevenLabs averages ~$0.30 per 1,000 characters on standard API tiers. ElevenLabs is roughly 20x more expensive, justified by its premium, human-indistinguishable quality.'
-        - '@type': 'Question'
-          name: 'What is native voice-to-voice?'
-          acceptedAnswer:
-            '@type': 'Answer'
-            text: 'Native voice-to-voice models bypass the traditional STT -> LLM -> TTS cascade. They process raw audio input and output raw audio directly, which removes the text hops and captures emotional nuance without a separate TTS engine.'
-        - '@type': 'Question'
-          name: 'Why should I use raw PCM over MP3 for voice agents?'
-          acceptedAnswer:
-            '@type': 'Answer'
-            text: 'Raw PCM is uncompressed, meaning it requires zero decoding time on the client side and minimal processing on the server side. MP3 introduces compression and decompression latency, which adds unnecessary milliseconds to your Time-to-First-Audio. For real-time agents, always stream PCM or Opus.'
+            text: 'Start with Sarvam Bulbul v4 Flash and Cartesia Sonic 3.6. Sarvam covers 10 Indian languages plus English, with mixed English and Hindi voices, at ₹2.00 per 1,000 characters. Cartesia lists 44 languages and says Sonic 3.6 improves Hindi written in Latin script. We found no independent Hindi score for either.'
+layout: 'PostLayout'
 ---
 
-For real-time voice agents, Cartesia is the best TTS in 2026 with 40-100ms time-to-first-audio. For maximum voice naturalness, ElevenLabs Eleven v3 is unmatched. For Indian languages, Smallest.ai Lightning V3 is the only production-grade option.
+The best TTS model for most voice agents is **Eleven v4 Turbo**: it is near the top for voice quality and quick enough for a phone call, at \$0.04 per 1,000 characters. Pick **Inworld Realtime TTS-2 Flash** for speed on a budget, **Fish Audio S3 Pro** for natural voices at a low price, and **Sarvam Bulbul v4 Flash** for Indian languages. If you still use OpenAI's `tts-1`, move now: it shuts down on **6 January 2027**.
 
-Building a production-ready conversational AI is no longer a problem of intelligence—it is a problem of latency, prosody, and the uncanny valley. The large language models powering conversational agents are smart enough to hold complex dialogue. The speech-to-text (STT) models transcribe with near-perfect accuracy in real-time. But the text-to-speech (TTS) layer is where the illusion of humanity is either cemented or shattered. In 2026, TTS is the battleground for user retention. If your agent sounds like a customer service robot from 2015, or if it pauses for two seconds before responding, users will hang up. This definitive guide breaks down the five best TTS providers of the year based on our hands-on engineering experience deploying millions of minutes of AI voice traffic.
+_Updated 1 January 2027: rewritten from scratch. How we checked: we read each vendor's price page and two independent leaderboards on that day. We ran no tests of our own. The earlier version quoted speeds and prices with no source, and they are gone._
 
-## Why TTS Latency is the Most Overlooked Bottleneck
+## Comparison table: which TTS model is best for voice agents?
 
-Most developers obsess over LLM latency and ignore TTS. Here is why that is wrong. When building a voice agent, the pipeline is almost always a cascade: the user speaks, the audio is transcribed by an STT engine (like Whisper), the text is processed by an LLM (like GPT-4), and the response text is synthesized into audio by a TTS engine.
+The order is for one buyer: a team building a phone agent that speaks mostly English.
 
-In a cascade pipeline, TTS is the LAST step. Its latency adds directly to total response time AFTER the LLM has already taken 400-800ms to generate the response. If your TTS engine takes another 500ms to start generating audio, you have crossed the 1,000ms threshold. In human conversation, a natural pause is between 200ms and 500ms. Anything above 1,000ms feels like severe network lag, causing users to lose patience and start talking over the agent. By optimizing the TTS layer, you can shave off crucial milliseconds right before the user hears the audio, directly impacting perceived responsiveness.
+| Model                             | Best for                             | Listening score               | Time to first audio (p95) | Price on the vendor's page                                                                                       |
+| --------------------------------- | ------------------------------------ | ----------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 1. Eleven v4 Turbo                | Natural voice at call speed          | 1344                          | 224 ms                    | [\$0.04 per 1,000 characters](https://elevenlabs.io/pricing/api)                                                 |
+| 2. Inworld Realtime TTS-2 Flash   | Fast replies on a budget             | 1217                          | 55 ms                     | [\$15 per million characters](https://inworld.ai/pricing)                                                        |
+| 3. Inworld Realtime TTS-2         | A middle choice                      | 1280                          | 177 ms                    | [\$20 per million characters](https://inworld.ai/pricing)                                                        |
+| 4. Cartesia Sonic 3.6             | 44 languages, clear speech           | 1299                          | 333 ms                    | [\$49 a month for 1.25M credits](https://www.cartesia.ai/pricing), about 1 per character                         |
+| 5. Fish Audio S3 Pro              | Natural voice at a low price         | 1345                          | Not on Coval's board      | [\$15 per million bytes](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) of text |
+| 6. Deepgram Aura-2                | Teams already on Deepgram            | Not found in the list we read | 424 ms                    | [\$0.030 per 1,000 characters](https://deepgram.com/pricing)                                                     |
+| For India: Sarvam Bulbul v4 Flash | Hindi and nine more Indian languages | Not found in the list we read | Not on Coval's board      | [₹2.00 per 1,000 characters](https://www.sarvam.ai/api-pricing)                                                  |
+
+- **Listening score** is the Elo rating on the [Artificial Analysis Provider Voice Arena](https://artificialanalysis.ai/text-to-speech/leaderboard). People vote between two voices, and [the votes set the rating](https://artificialanalysis.ai/methodology/text-to-speech). Higher is better. A gap of 10 or 20 points can be noise.
+- **Why Fish Audio is fifth:** its voice scored highest in the table, but we found no independent speed figure for S3 Pro.
+- **Time to first audio** is from [Coval's TTS board](https://benchmarks.coval.ai/tts), last 24 hours. p95 means 95% of requests were at least this fast. Coval counts any silence before the first sound, and calls from the US East region.
 
-It is critical to distinguish between Time-to-First-Audio (TTFA) and Time-to-First-Byte (TTFB). TTFB is when the API returns the first byte of data. TTFA is when the audio actually starts playing in the user's ear. These differ by 100-200ms on slow networks because TTFB might just be HTTP headers, metadata, or incomplete audio frames. You must measure TTFA to understand the true user experience.
+## Which TTS model has the lowest latency?
 
-Streaming TTS is the only viable architecture for voice agents, as opposed to waiting for full synthesis. Consider a 50-word response: at a non-streaming endpoint, a model like ElevenLabs takes to synthesize roughly 3 seconds of audio (assuming a speaking rate of 150 words/min) before sending anything back. That is a massive 3-second delay. Streaming sends 100ms chunks as they generate, meaning the audio starts playing at roughly 75ms while the rest of the sentence is still being synthesized. The playback time of the early words masks the generation time of the later words.
+**Palabra TTS, at 54 ms, with Inworld TTS-2 Flash one millisecond behind.** But speed alone is a poor guide. Palabra's listening score was 959, far below every other model with a score in our table. Inworld Flash gives almost the same speed with a better liked voice.
 
-However, aggressive streaming introduces the uncanny valley of TTS. Slightly wrong prosody is worse than robotic TTS because it triggers a psychological repulsion in the listener. They expect a human, but the micro-inflections are wrong. If the model synthesizes "Your account BALANCE is \$500" instead of "Your account balance is \$500", the emphasis sounds AI-generated even if the audio quality is perfect. Modern TTS engines must balance the low latency of aggressive streaming with the contextual lookahead required for natural prosody.
+<Figure
+  label="Time to first audio, p95, milliseconds (lower is better)"
+  title="Inworld Flash starts speaking well before the better known names"
+  source={[{ label: 'Coval TTS benchmark', url: 'https://benchmarks.coval.ai/tts' }]}
+  updated="Read 1 January 2027, last 24 hours of runs"
+  note="Measured from the US East region without connection setup. The board updates all day, so numbers will move."
+  table={{
+    head: ['Model', 'p95 time to first audio (ms)'],
+    rows: [
+      ['Palabra TTS', 54],
+      ['Inworld TTS-2 Flash', 55],
+      ['Inworld TTS-2', 177],
+      ['Eleven v4 Turbo', 224],
+      ['ElevenLabs Flash v2.5', 250],
+      ['Cartesia Sonic 3.6', 333],
+      ['Deepgram Aura-2', 424],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ decimals: 0, suffix: ' ms' }}
+    rows={[
+      { label: 'Palabra TTS', value: 54 },
+      { label: 'Inworld TTS-2 Flash', value: 55, highlight: true },
+      { label: 'Inworld TTS-2', value: 177 },
+      { label: 'Eleven v4 Turbo', value: 224, highlight: true },
+      { label: 'ElevenLabs Flash v2.5', value: 250 },
+      { label: 'Cartesia Sonic 3.6', value: 333 },
+      { label: 'Deepgram Aura-2', value: 424 },
+    ]}
+  />
+</Figure>
 
-## Cartesia: The Speed Demon of Voice Agents
+ElevenLabs puts v4 Turbo at [about 100 ms](https://elevenlabs.io/docs/overview/models). That is its own median figure. Coval's 224 ms is the slow end of outside calls, so the two do not contradict each other.
 
-Cartesia has fundamentally changed the TTS landscape by moving away from diffusion models and embracing the State Space Model (SSM) architecture. Their Sonic English model achieves a staggering **40-100ms TTFA**, making it the fastest in its class and the undisputed champion for real-time voice agents where latency is the number one priority.
+The voice is also rarely the slowest part. In [Coval's December stack test](https://www.coval.ai/blog/lowest-latency-voice-ai-stack), the language model took 583 ms to its first token and the voice took 52 ms.
 
-The Sonic model allows you to output audio in raw PCM at 16kHz or 44.1kHz. When building voice agents, understanding these codec options is crucial. Raw PCM provides no compression, meaning it has the lowest processing overhead and is best for real-time server-side generation where you want to minimize CPU load before streaming. MP3 is highly compressed and good for asynchronous delivery or saving disk space, but it introduces decoding latency. Opus is the WebRTC-native codec, heavily optimized for streaming over unreliable networks, making it ideal if you are piping audio directly into a WebRTC channel.
+## ElevenLabs: which model should an agent use?
 
-The SSM architecture benefit for voice agents cannot be overstated. Since inference time is constant regardless of context length, long conversations do not degrade TTS latency. With traditional attention-based models, longer context equals slower inference. Cartesia scales linearly, meaning that whether you are on turn 1 or turn 50 of a conversation, the TTFA remains consistently sub-100ms.
+**Use v4 Turbo for live calls and v4 for recorded audio.** Both cover [more than 90 languages](https://elevenlabs.io/pricing/api). On that page v4 costs \$0.08 per 1,000 characters, twice the Turbo price. In the listening arena they are level: 1343 for v4 and 1344 for Turbo.
 
-Cartesia offers robust voice customization parameters. You can adjust speed (from 0.5x to 2.0x), stability (balancing consistent delivery vs expressive variation), and specific emotion parameters to tailor the voice to your brand.
+Older Flash v2.5 costs the same as v4 Turbo and scored 1074. So there is little reason to start a new agent on it. Turbo v2.5 is [on the outdated list](https://elevenlabs.io/docs/overview/models), with Flash as its replacement.
 
-Here is production streaming code with error handling for Cartesia:
+## Cartesia: is Sonic still a good choice for voice agents?
 
-```python
-import asyncio
-import cartesia
+**Yes, above all for many languages.** [Sonic 3.6](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest) is the current stable model. It lists 44 languages, including 11 from India such as Hindi, Tamil and Odia. It tied for the lowest word error rate on Coval's board at 1.3%, which means a transcriber understood it well.
 
-async def tts_stream(text: str, output_callback):
-    client = cartesia.AsyncCartesia(api_key="YOUR_CARTESIA_KEY")
-    try:
-        async for output in await client.tts.sse(
-            transcript=text,
-            voice_id="YOUR_VOICE_ID",
-            output_format={"container": "raw", "encoding": "pcm_s16le", "sample_rate": 16000},
-            model_id="sonic-english",
-            stream=True,
-        ):
-            if output.audio:
-                await output_callback(output.audio)
-    except cartesia.APIError as e:
-        # Fallback: switch to backup TTS provider
-        print(f"Cartesia error: {e}. Falling back...")
-        raise
-```
+It is not the fastest on that board. For a closer look at the two names people compare most, see [Cartesia vs ElevenLabs](/blog/cartesia-vs-elevenlabs-tts-voice-agents-2026).
 
-If you are using modern voice agent frameworks, Cartesia integrates seamlessly. For example, with the LiveKit plugin integration, you simply import `from livekit.plugins import cartesia` and configure it in your `VoicePipelineAgent`.
+## Which TTS is best for Indian languages?
 
-Pricing for Cartesia uses API credits, which typically translate to a ballpark of **~\$0.008/min** of synthesized audio for standard usage. This makes it highly cost-effective for high-volume deployments.
+**Test Sarvam Bulbul v4 Flash first, then Cartesia Sonic 3.6.** Sarvam's [model page](https://docs.sarvam.ai/api/getting-started/models) lists 11 languages (10 Indian plus English) and mixed English and Hindi voices. Smallest.ai is a third option: its [Lightning v3.1 Pro](https://docs.smallest.ai/models/overview) lists 31 languages and scored 1300 in the English-led arena. Its price page did not show figures when we opened it.
 
-The primary weakness of Cartesia is its language coverage. It supports 17 languages, compared to ElevenLabs' 31. Furthermore, for specific regional dialects like Indian languages, the quality is noticeably inferior to specialized providers like Smallest.ai.
+No independent board we read scores Hindi or Hinglish voices. Play your own script to native speakers. Our [Hindi and Indian language TTS guide](/blog/best-tts-models-indian-languages-hindi-2026) goes further.
 
-## ElevenLabs: The Undisputed King of Quality
+## What happened to OpenAI TTS and PlayHT?
 
-If Cartesia is the speed demon, ElevenLabs is the artisan. Their model lineup in 2026 is robust and segmented by use case: Eleven v3 offers the highest quality with a TTFA of ~250ms; Flash v2.5 is optimized for speed with a TTFA of ~75ms; and Turbo v2.5 sits as a middle ground with ~100ms TTFA.
+**OpenAI TTS closes on 6 January 2027.** The [deprecations page](https://developers.openai.com/api/docs/deprecations) covers `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts`. The suggested replacement, `gpt-realtime-2.1-mini`, needs the Realtime API. OpenAI warns that it may not say your text exactly. Our [migration guide and cost sums](/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost) cover the options.
 
-Knowing when to use each is the mark of a senior engineer. Use v3 for recorded content, asynchronous generation, and high-fidelity video voiceovers where you can afford a 250ms delay. Use Flash for real-time voice agents where sub-100ms latency is mandatory. Use Turbo when you need slightly better emotional range than Flash but cannot afford the latency of v3.
+**PlayHT should be treated as gone.** Meta bought it, and rival [Murf reported](https://murf.ai/blog/play-ai-transition-guide) a full shutdown by 31 December 2025. We could not open PlayHT's own site to confirm the date. We removed it from the ranking.
 
-Here is the full Python streaming code utilizing the Flash model for minimal latency:
+## How much does TTS cost per minute of a call?
 
-```python
-from elevenlabs import ElevenLabs
+**Roughly \$0.009 to \$0.024 per call minute at pay-as-you-go prices.** An agent does not talk the whole time. [LiveKit's price list](https://livekit.com/pricing) works out at about 600 characters a minute, so we use that. This is our arithmetic.
 
-client = ElevenLabs(api_key="YOUR_ELEVENLABS_KEY")
+| Model                           | Price per million characters | One call minute | 10,000 call minutes |
+| ------------------------------- | ---------------------------- | --------------- | ------------------- |
+| Inworld TTS-2 Flash             | \$15                         | \$0.009         | \$90                |
+| Fish Audio S3 Pro, English text | \$15                         | \$0.009         | \$90                |
+| Inworld TTS-2                   | \$20                         | \$0.012         | \$120               |
+| Deepgram Aura-2                 | \$30                         | \$0.018         | \$180               |
+| Eleven v4 Turbo                 | \$40                         | \$0.024         | \$240               |
 
-def stream_for_voice_agent(text: str):
-    """Use Flash model for sub-100ms TTFA in voice agents."""
-    stream = client.generate(
-        text=text,
-        voice="Rachel",  # or voice ID
-        model="eleven_flash_v2_5",
-        stream=True,
-        optimize_streaming_latency=4,  # 0-4, higher = lower latency, lower quality
-    )
-    for chunk in stream:
-        yield chunk
-```
+Cartesia sells monthly credits instead. At the same rate, 10,000 minutes needs about 6 million credits, which fits inside the \$299 Scale plan with 8 million.
 
-ElevenLabs supports a subset of SSML (Speech Synthesis Markup Language), allowing for granular prosody control. You can add breaks to simulate natural pauses. For example: `<break time="1.5s" />` will force a one-and-a-half-second pause, which is incredibly useful for simulating thoughtful hesitation in an AI agent.
+Watch two details:
 
-Let's break down the pricing math. A Pro plan costs \$99 per month and grants 500,000 characters. The average English sentence is about 50 characters, meaning you get roughly 10,000 sentences per month. A typical 5-minute customer service call involves around 30 exchanges, totaling approximately 1,500 characters. Therefore, 500,000 characters divided by 1,500 characters per call equals roughly **333 calls per month** on the Pro plan. This is significantly more expensive than Cartesia or OpenAI, but the quality is unmatched.
+- **Gemini TTS prices have just doubled.** [Google's page](https://aistudio.google.com/docs/pricing) moves Gemini 3.8 Flash-Lite TTS from \$6 to \$12 per million audio tokens on 1 January 2027. That is \$0.018 per minute of speech.
+- **Fish Audio bills bytes, not characters.** One Chinese or Japanese character counts as three bytes.
 
-ElevenLabs is also the industry leader in voice cloning. They offer an instant clone (requiring just a 30-second sample for very good quality) and a Professional Voice Clone (requiring a 30-minute studio-quality sample for flawless, indistinguishable replication). For premium brand avatars, this capability is invaluable.
+<QuickCheck
+  q="Your agent makes short, simple reminder calls and your budget is tight. Which fact should weigh most?"
+  options={[
+    'The model with the highest listening score',
+    'A fast first sound and a low price per character, then a test with your own script',
+    'The model with the most languages',
+    'The newest release date',
+  ]}
+  answer={1}
+  why="Short reminder calls gain little from an expressive voice. Inworld TTS-2 Flash had a 55 ms p95 and costs $15 per million characters, against $40 for Eleven v4 Turbo. Your own script and phone line decide the rest."
+/>
 
-## Smallest.ai Lightning V3: The Indian Language Powerhouse
+## What are the best models for voice agents (LLM, STT and TTS)?
 
-Building voice agents for the Indian market is notoriously difficult. Smallest.ai Lightning V3 is the only production-grade option for these languages. Its architecture utilizes streaming synthesis with a sub-100ms TTFB. How does it achieve this? The model generates mel spectrogram chunks incrementally. The first chunk, representing the first ~100ms of audio, is ready and transmitted before the rest of the text is even fully processed by the network. This aggressively minimizes the time to first byte.
+These are starting points for a stack you build yourself. Swap one part at a time.
 
-The language coverage is specifically tailored for the subcontinent: Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Bengali, and English. The quality differences between these languages are minimal, unlike other global providers where regional languages sound heavily accented.
+| Part           | Start with                                                     | Why                                                                                                                                                                 |
+| -------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Speech to text | ElevenLabs Scribe v3 Live or AssemblyAI STT-3.7 Realtime Agent | Low errors and quick final text on two boards. See [the STT comparison](/blog/best-stt-speech-to-text-models-voice-agents-2026)                                     |
+| Language model | Gemma 4 31B, DeepSeek V4.1 Flash or Claude Haiku 5.5           | They did well on published phone-call tests. Haiku is slower to start. See [LLMs ranked on phone tests](/blog/top-5-llm-models-real-time-voice-agents-cascade-2026) |
+| Text to speech | Eleven v4 Turbo or Inworld TTS-2 Flash                         | Voice quality first, or speed and price first                                                                                                                       |
 
-One of the most impressive features is code-switching mid-sentence. If you pass the text "आपका account balance ₹25,000 है", the model correctly detects the English words embedded in Hindi and handles them flawlessly without mispronunciation or breaking the prosodic flow.
+If you build on Retell, its own Tell-1 model had the fastest first token on Coval's four-model board: 310 ms. For more on that choice, read [voice platforms' own models compared](/blog/vapi-sapien-review-best-llm-voice-agents-callm-vs-retell-tell-1-moss-fastlane-2026).
 
-Lightning V3 also features instruction-following capabilities, allowing you to append tags to adjust speaking style on the fly.
+You may not need separate parts at all. [Speech-to-speech models](/blog/speech-to-speech-vs-cascade-voice-agent-architecture-2026) take in audio and reply in audio.
 
-Here is a full Python API example for streaming with Smallest.ai:
+## How should you test a TTS model before you choose?
 
-```python
-import asyncio
-import aiohttp
-
-async def smallest_tts_stream(text: str, language: str = "hi"):
-    async with aiohttp.ClientSession() as session:
-        async with session.post(
-            "https://waves-api.smallest.ai/api/v1/lightning/get_speech",
-            json={
-                "text": text,
-                "voice_id": "mahi",  # Hindi female voice
-                "language": language,
-                "sample_rate": 16000,
-                "add_wav_header": False,
-            },
-            headers={"Authorization": "Bearer YOUR_SMALLEST_KEY"},
-        ) as response:
-            async for chunk in response.content.iter_chunked(4096):
-                yield chunk  # raw PCM chunks
-```
-
-Pricing is highly competitive for the region, ranging from **\$0.09 to \$0.21 per minute** for agent calls, and they offer a free tier of 30 minutes per month for developers.
-
-Why does no global provider match this for Indian languages? Because when ElevenLabs speaks Hindi, it sounds like an American speaking perfect Hindi—the accent is subtly wrong. Smallest.ai was trained on massive datasets of native Indian speech, capturing the exact inflections, breath patterns, and tonalities of local dialects.
-
-## OpenAI TTS: The Ecosystem Choice
-
-_Update, 5 Dec 2026: OpenAI shuts down `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` on January 6, 2027. The named replacement, `gpt-realtime-2.1-mini`, runs only on the Realtime API. See [OpenAI TTS shutdown: replacement, cost per minute and migration plan](/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost)._
-
-OpenAI's TTS models offer a streamlined, highly integrated experience. The lineup consists of `tts-1` vs `tts-1-hd`. The `tts-1` model is optimized for real-time applications with a TTFA of ~200ms. The `tts-1-hd` model provides higher audio fidelity but is slower, averaging ~400ms TTFA, making it better suited for offline generation.
-
-The engine features 6 highly distinct, polished voices: alloy (neutral, energetic), echo (deep, resonant male), fable (warm, British-leaning), onyx (deep, authoritative), nova (energetic, professional female), and shimmer (soft, calming female).
-
-The primary advantage of OpenAI TTS is the ecosystem integration. You get one API key, one SDK, and one bill for GPT-4o, TTS, and Whisper. For OpenAI-stack teams, this drastically simplifies infrastructure, billing, and credential management.
-
-Here is a simple streaming implementation using the official OpenAI SDK:
-
-```python
-from openai import OpenAI
-import pyaudio
-
-client = OpenAI(api_key="YOUR_OPENAI_KEY")
-
-def stream_openai_tts(text):
-    response = client.audio.speech.create(
-        model="tts-1",
-        voice="alloy",
-        input=text,
-        response_format="pcm"
-    )
-
-    p = pyaudio.PyAudio()
-    stream = p.open(format=pyaudio.paInt16, channels=1, rate=24000, output=True)
-
-    for chunk in response.iter_bytes(chunk_size=4096):
-        stream.write(chunk)
-
-    stream.stop_stream()
-    stream.close()
-    p.terminate()
-```
-
-Cost is a major selling point: **\$0.015/1000 chars** for `tts-1`, and **\$0.030/1000 chars** for `tts-1-hd`. Compared to ElevenLabs at ~\$0.30/1000 chars, OpenAI is an order of magnitude cheaper.
-
-However, the hard limitations are significant: there is no voice cloning, no SSML support, you are strictly limited to the 6 preset voices, and the Indian language support is poor.
-
-## PlayHT: The Voice Cloning Specialist
-
-PlayHT 3.0-mini is built for ultra-low latency, massive scale, and deep localization. It boasts an inventory of over 900+ voices across 142 languages.
-
-Its standout feature is the 3-second voice cloning capability, which is the fastest in the industry. You can generate a high-quality, highly recognizable clone from just a tiny audio clip, making it perfect for dynamic consumer applications.
-
-PlayHT also features an advanced Emotion API. Instead of relying purely on text context, developers can explicitly specify the emotional register in the API request, ensuring the voice agent sounds exactly as intended (e.g., empathetic, urgent, or cheerful).
-
-Pricing is very competitive for streaming use cases, at roughly **\$0.008 per minute**.
-
-```python
-import requests
-
-def playht_streaming(text):
-    url = "https://api.play.ht/api/v2/tts/stream"
-    headers = {
-        "Authorization": "Bearer YOUR_PLAYHT_KEY",
-        "X-User-Id": "YOUR_USER_ID",
-        "Content-Type": "application/json"
-    }
-    payload = {
-        "text": text,
-        "voice": "s3://voice-cloning-zero-shot/voice-id",
-        "output_format": "mp3",
-        "speed": 1.0
-    }
-
-    response = requests.post(url, json=payload, headers=headers, stream=True)
-    for chunk in response.iter_content(chunk_size=4096):
-        # Process audio chunk
-        pass
-```
-
-## Comparison Table
-
-| Feature                   | Cartesia             | ElevenLabs            | Smallest.ai          | OpenAI TTS          | PlayHT               |
-| ------------------------- | -------------------- | --------------------- | -------------------- | ------------------- | -------------------- |
-| **Architecture**          | SSM                  | Transformer/Diffusion | Incremental Mel-Spec | Custom              | Transformer          |
-| **TTFA (Latency)**        | 40-100ms             | 75ms (Flash) - 250ms  | &lt;100ms            | 200-400ms           | 150-300ms            |
-| **English Quality**       | Excellent            | Unmatched             | Good                 | Very Good           | Excellent            |
-| **Indian Languages**      | Poor                 | Average               | Unmatched (Native)   | Poor                | Good                 |
-| **Languages Total**       | 17                   | 31                    | 15+                  | 50+ (Variable)      | 142                  |
-| **Voice Cloning**         | Yes (Fast)           | Yes (Instant & Pro)   | Beta                 | No                  | Yes (3 seconds)      |
-| **Emotion Control**       | Parameters           | Contextual + SSML     | Instruction-based    | Contextual          | Emotion API          |
-| **Code-Switching**        | Poor                 | Average               | Excellent (Hinglish) | Poor                | Average              |
-| **Streaming Support**     | SSE/WebSockets/gRPC  | WebSockets            | WebSockets/HTTP      | HTTP Streaming      | WebSockets/gRPC      |
-| **Supported Codecs**      | PCM, MP3, Opus, uLaw | PCM, MP3, uLaw        | PCM, WAV             | PCM, MP3, Opus, AAC | PCM, MP3, OGG        |
-| **Pricing (per 1k char)** | ~\$0.009             | ~\$0.30               | ~\$0.015             | \$0.015 - \$0.030   | ~\$0.012             |
-| **Pricing (per minute)**  | ~\$0.008             | ~\$1.20               | \$0.09 - \$0.21      | \$0.06              | \$0.008              |
-| **Free Tier**             | Yes                  | Yes                   | 30 mins/month        | No                  | Yes                  |
-| **SSML Support**          | No                   | Subset                | No                   | No                  | No                   |
-| **Context Length Deg.**   | No (Linear)          | Yes (Quadratic)       | No                   | Yes                 | Yes                  |
-| **Max Concurrent**        | High                 | High (Enterprise)     | High                 | Rate Limited        | High                 |
-| **SDK Ecosystem**         | Python, TS, Go       | Python, TS, iOS, etc. | Python, Node         | Unified OpenAI      | Python, Node         |
-| **Best For**              | Real-time agents     | High-quality content  | Indian languages     | OpenAI ecosystem    | Massive multilingual |
-| **Primary Weakness**      | Expressiveness       | Cost & v3 Latency     | Global languages     | No cloning/custom   | Latency spikes       |
-
-## When You Do Not Need a Separate TTS at All
-
-Optimizing your TTS engine matters for a cascade pipeline (STT -> LLM -> TTS). Native voice-to-voice models such as the OpenAI Realtime API or Gemini Live generate audio directly, so there is no separate TTS call in the loop.
-
-If you would rather not choose and wire up each component, you can use a voice agent platform instead. Tough Tongue AI runs AI voice agents for calls and meetings and AI sales roleplay practice. It streams speech in and out so the agent can be interrupted mid-sentence. Whichever route you take, test voice quality and time-to-first-audio with your own scripts, in the languages your callers speak.
-
-## The Indian Language Gap: What Global TTS Providers Won't Tell You
-
-Every major TTS provider claims to support Hindi. Most of them do so badly. This is the section that gets cut from paid comparison guides but is the most important thing to know if you are building AI calling for Indian users.
-
-The problem is training data. ElevenLabs, Cartesia, and OpenAI TTS are trained primarily on English audio with non-English languages added as supplementary training. Hindi support typically means the model can pronounce common Hindi words with an American or British accent. The retroflexive consonants that define Hindi phonology — ट, ड, ण — become dental consonants (t, d, n) in Western mouth positions. The natural Hindi sentence rhythm, which differs significantly from English, gets flattened to English cadence patterns.
-
-The result: "आपका स्वागत है, मैं आपकी मदद करने के लिए यहाँ हूँ" spoken by ElevenLabs or Cartesia sounds like a foreign language speaker reading a script phonetically. Native Hindi speakers identify it as machine-generated within the first two seconds. Call pickup rates on Indian consumer outbound calls are extremely sensitive to this — a voice that sounds non-native triggers immediate disengagement.
-
-Code-mixed Hinglish is even harder. "Main aapko call kar raha hun regarding your EMI, kya aap abhi baat kar sakte hain?" — this sentence mixes Hindi grammar with English vocabulary at a high density. Global TTS models either force the whole sentence into English pronunciation (making the Hindi words sound wrong) or force it into Hindi pronunciation (making "EMI" and "regarding" sound wrong). There is no smooth transition.
-
-Smallest.ai Lightning V3 is the only production-grade solution for this because it was trained on actual Indian conversational audio including code-mixed speech. The model was built from scratch for this use case, not adapted from a global model.
-
-**Practical routing pattern for Indian voice agents:**
-
-```python
-from langdetect import detect
-import re
-
-HINDI_CHAR_PATTERN = re.compile(r'[\u0900-\u097F]')
-
-def detect_language_for_routing(text: str) -> str:
-    """
-    Detect whether text should route to Indian TTS or English TTS.
-    Returns 'indian' if Hindi characters present or language detected as hi/ta/te/kn/mr
-    """
-    # Check for Devanagari script (Hindi, Marathi, etc.)
-    if HINDI_CHAR_PATTERN.search(text):
-        return 'indian'
-
-    # Check for heavy Hinglish (>15% non-English vocabulary)
-    try:
-        detected = detect(text)
-        if detected in ['hi', 'ta', 'te', 'kn', 'mr', 'gu', 'bn']:
-            return 'indian'
-    except Exception:
-        pass
-
-    return 'english'
-
-async def smart_tts(text: str):
-    """Route to appropriate TTS based on detected language."""
-    lang = detect_language_for_routing(text)
-
-    if lang == 'indian':
-        # Smallest.ai for Indian language content
-        async for chunk in smallest_lightning_stream(text, language='hi'):
-            yield chunk
-    else:
-        # Cartesia Sonic for English (lowest latency)
-        async for chunk in cartesia_sonic_stream(text):
-            yield chunk
-```
-
-This routing layer adds less than 5ms of overhead (the language detection runs on CPU without a model call) and ensures Indian-language content always goes to the provider that handles it best.
-
-## Choosing Your Voice Persona: A Practical Guide
-
-The model you choose determines the quality ceiling. The voice you choose within that model determines whether conversations convert.
-
-Voice selection is not aesthetic — it is functional. Different voice characteristics produce measurably different outcomes in voice AI applications:
-
-**For outbound sales calling (B2B):** Choose a voice with moderate pace (not too fast, not too slow), neutral accent, and confident but not aggressive tone. In Cartesia, the default Sonic voice with `speed: 1.05` (5% faster than natural) works well. In ElevenLabs, voices in the "professional" category with `stability: 0.75` and `style: 0.1` — enough personality to sound human, not enough to sound theatrical. High stability = consistent tone across turns. Low style = less expressive but more predictable.
-
-**For inbound customer support:** Warmth matters more than confidence. Slower pace (`speed: 0.95`), higher stability (`stability: 0.85`), slightly warmer voice profile. The interaction is already tense (the customer has a problem) — a rushed, overly confident voice makes it worse.
-
-**For Indian consumer calling (Hindi/Hinglish):** In Smallest.ai, the "Mahi" voice (female, mid-30s, Mumbai accent) performs well for consumer fintech. The "Arjun" voice (male, professional tone) works for B2B. These are trained on actual Indian conversational audio and sound recognizably native.
-
-**For BFSI / regulated calling:** Formal tone, measured pace, neutral accent. The voice should communicate competence and trustworthiness, not friendliness. In ElevenLabs, the "George" or "Daniel" voices with maximum stability (`stability: 0.90`) and minimal style (`style: 0.0`).
-
-**A/B testing your voice:** Run a controlled test with two voice configurations, identical scripts, identical call lists, 50-100 calls each. Measure: call duration (longer = more engaged), first 30-second hang-up rate (lower = voice landed well), and conversion rate. Voice changes alone can move these metrics 10-25%.
-
-## The True Cost of TTS at Scale: Complete Pricing Analysis
-
-Pricing models across TTS providers are not directly comparable because they use different billing units. Here is the unified math.
-
-Assumptions: voice agent with 10,000 calls/month, 4 minutes average duration, AI speaks ~40% of the time = 1.6 minutes of TTS audio per call = 16,000 minutes of TTS per month.
-
-At 150 words/minute speaking rate = 240 words/call = 1,200 characters/call.
-Total characters/month: 1,200 × 10,000 = 12,000,000 characters (12M chars/month).
-
-| Provider              | Billing Unit               | Rate                | Monthly Cost (12M chars) | Notes                         |
-| :-------------------- | :------------------------- | :------------------ | :----------------------- | :---------------------------- |
-| Cartesia Sonic        | Credits (per min of audio) | ~\$0.008/min        | **~\$128/mo**            | 16,000 min × \$0.008          |
-| ElevenLabs Eleven v3  | Characters                 | \$0.30/1,000 chars  | **~\$3,600/mo**          | 12M × \$0.0003                |
-| ElevenLabs Flash v2.5 | Characters                 | ~\$0.18/1,000 chars | **~\$2,160/mo**          | Estimated, check pricing page |
-| OpenAI tts-1          | Characters                 | \$0.015/1,000 chars | **\$180/mo**             | 12M × \$0.000015              |
-| OpenAI tts-1-hd       | Characters                 | \$0.030/1,000 chars | **\$360/mo**             | Better quality                |
-| PlayHT 3.0            | Minutes                    | \$0.008/min         | **~\$128/mo**            | 16,000 min × \$0.008          |
-| Smallest.ai           | Minutes                    | \$0.09-0.21/min     | **\$1,440-\$3,360/mo**   | Hindi-optimized               |
-
-The numbers reveal two clear clusters: **Cartesia and PlayHT at ~\$128/mo** for pure English, and **ElevenLabs at \$2,160-\$3,600/mo** for premium quality. OpenAI TTS is surprisingly affordable at \$180/mo but without voice cloning or Indian language support. Smallest.ai is expensive relative to English TTS but justified for Indian language accuracy.
-
-The right framing: TTS cost is not a fixed line item — it scales with call volume. At 1,000 calls/month, the \$300 difference between Cartesia and ElevenLabs Flash is irrelevant. At 100,000 calls/month, that difference becomes \$30,000/month. Choose based on current volume but build your stack so provider switching requires only an environment variable change.
+1. Write 20 lines your agent will really say. Include names, prices, dates and a booking code.
+2. Play them through a phone, not headphones.
+3. Ask five people who speak the language to mark every wrong or odd word.
+4. Time the gap from sending text to hearing sound, from your own server.
+5. Interrupt the agent mid-sentence and check that it stops.
 
 ## FAQ
 
-### What is the difference between TTFB and TTFA?
+### What is the best TTS model for voice agents in 2026?
 
-Time-to-First-Byte (TTFB) is when the server sends the first packet of data, which might just be HTTP headers. Time-to-First-Audio (TTFA) is when the audio actually starts playing in the user's ear. TTFA is the true measure of latency and the only metric that dictates user experience.
+Eleven v4 Turbo is our first pick for most phone agents. It scored 1344 in Artificial Analysis's blind listening arena, started speaking within 224 ms for 95% of requests on Coval's board, and lists at \$0.04 per 1,000 characters. Inworld Realtime TTS-2 Flash is faster and cheaper, with a lower listening score. All read on 1 January 2027.
 
-### Why does streaming TTS sometimes sound unnatural?
+### Is Cartesia faster than ElevenLabs?
 
-Aggressive streaming means the TTS engine synthesizes the first few words without knowing the context of the end of the sentence. This lack of lookahead can lead to incorrect prosody, flat intonation, or misplaced emphasis, creating an uncanny valley effect.
+Not on the board we read. On 1 January 2027 Coval listed Eleven v4 Turbo at 224 ms and Cartesia Sonic 3.6 at 333 ms for the slowest 5% cut-off (p95). Coval calls every provider from the US East region, so test from where your own agent runs.
 
-### Is Cartesia really faster than ElevenLabs Flash?
+### How much does TTS cost per minute of a call?
 
-Yes, Cartesia's State Space Model (SSM) architecture scales linearly and consistently achieves 40-100ms TTFA. While ElevenLabs Flash is highly competitive at ~75ms, Cartesia is generally more consistent under heavy concurrent load without latency spikes.
+About \$0.009 to \$0.024 a call minute for the pay-as-you-go prices here, if the agent speaks 600 characters a minute. That is the rate LiveKit's price list implies. A talkative agent can reach 1,000 characters a minute, which ElevenLabs treats as one full minute of speech.
 
-### Can I use OpenAI TTS for voice cloning?
+### Is OpenAI TTS shutting down?
 
-No. OpenAI strictly restricts TTS to their 6 pre-built voices (alloy, echo, fable, onyx, nova, shimmer) due to safety and compliance policies. For voice cloning, you must use providers like ElevenLabs, Cartesia, or PlayHT.
+Yes. OpenAI lists 6 January 2027 as the shutdown date for tts-1, tts-1-hd and gpt-4o-mini-tts. Its named replacement, gpt-realtime-2.1-mini, runs on the Realtime API, not the speech endpoint, and may not read your text word for word.
 
-### Which provider is best for Hinglish and Indian dialects?
+### Which TTS is best for Hindi and Hinglish voice agents?
 
-Smallest.ai Lightning V3 is definitively the best for Indian languages. It handles native accents flawlessly and can seamlessly code-switch between English and Hindi mid-sentence without breaking prosody.
+Start with Sarvam Bulbul v4 Flash and Cartesia Sonic 3.6. Sarvam covers 10 Indian languages plus English, with mixed English and Hindi voices, at ₹2.00 per 1,000 characters. Cartesia lists 44 languages and says Sonic 3.6 improves Hindi written in Latin script. We found no independent Hindi score for either.
 
-### How much more expensive is ElevenLabs compared to OpenAI?
+_Our product, Tough Tongue AI, is a ready-made voice agent platform. It is not ranked here._
 
-Significantly. OpenAI `tts-1` costs \$0.015 per 1,000 characters, whereas ElevenLabs averages ~\$0.30 per 1,000 characters on standard API tiers. ElevenLabs is roughly 20x more expensive, justified by its premium, human-indistinguishable quality.
+## Sources
 
-### What is native voice-to-voice?
+All read on 1 January 2027.
 
-Native voice-to-voice models bypass the traditional STT -> LLM -> TTS cascade. They process raw audio input and output raw audio directly, which removes the text hops and captures emotional nuance without a separate TTS engine.
-
-### Why should I use raw PCM over MP3 for voice agents?
-
-Raw PCM is uncompressed, meaning it requires zero decoding time on the client side and minimal processing on the server side. MP3 introduces compression and decompression latency, which adds unnecessary milliseconds to your Time-to-First-Audio. For real-time agents, always stream PCM or Opus.
+- [Artificial Analysis: TTS leaderboard](https://artificialanalysis.ai/text-to-speech/leaderboard) and [method](https://artificialanalysis.ai/methodology/text-to-speech)
+- [Coval: TTS benchmark](https://benchmarks.coval.ai/tts), [LLM benchmark](https://benchmarks.coval.ai/llm) and [stack article](https://www.coval.ai/blog/lowest-latency-voice-ai-stack) (11 December 2026). Coval sells testing tools for voice agents
+- [ElevenLabs API pricing](https://elevenlabs.io/pricing/api) and [models](https://elevenlabs.io/docs/overview/models)
+- [Inworld pricing](https://inworld.ai/pricing)
+- [Cartesia pricing](https://www.cartesia.ai/pricing), [credit rules](https://docs.cartesia.ai/pricing) and [Sonic 3.6](https://docs.cartesia.ai/build-with-cartesia/tts-models/latest)
+- [Fish Audio API pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)
+- [Deepgram pricing](https://deepgram.com/pricing)
+- [Sarvam pricing](https://www.sarvam.ai/api-pricing) and [models](https://docs.sarvam.ai/api/getting-started/models)
+- [Smallest.ai models](https://docs.smallest.ai/models/overview)
+- [Google Gemini API pricing](https://aistudio.google.com/docs/pricing)
+- [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)
+- [LiveKit pricing](https://livekit.com/pricing)
+- [Murf on the PlayHT shutdown](https://murf.ai/blog/play-ai-transition-guide) (11 February 2026)

@@ -1,368 +1,295 @@
 ---
-title: 'Sarvam AI Review (2026): Bulbul TTS & Saaras ASR'
+title: 'Sarvam AI Review 2026: Saaras v4, Bulbul v4 and Prices'
 date: '2026-08-19'
-lastmod: '2026-12-09'
-tags: ['Sarvam AI', 'Bulbul TTS', 'Saaras ASR', 'Indic AI', 'Voice AI India', 'Tough Tongue AI']
-summary: 'A review of Sarvam AI voice models for Indian languages: Bulbul text-to-speech, Saaras speech-to-text, Hinglish support, pricing and streaming code.'
-keywords: 'sarvam ai review, sarvam bulbul tts, sarvam saaras asr, sarvam shuka speech model, indian voice ai models 2026, sarvam ai pricing benchmarks, sarvam ai vs elevenlabs hindi'
+lastmod: '2027-01-01'
+tags:
+  - 'Sarvam AI'
+  - 'Bulbul TTS'
+  - 'Saaras ASR'
+  - 'Indic AI'
+  - 'Voice AI India'
+draft: false
+summary: 'Sarvam AI review: Saaras v4 speech to text and Bulbul v4 Flash text to speech, with languages, rupee prices, outside test results, limits and Python code.'
 authors: ['Ajitesh Abhishek']
+keywords: 'sarvam ai review, sarvam bulbul v4, sarvam saaras v4, sarvam ai pricing, sarvam bulbul tts, sarvam saaras asr, sarvam ai speech to text hindi, sarvam ai languages, sarvam shuka'
 canonicalUrl: 'https://www.autointerviewai.com/blog/sarvam-ai-bulbul-saaras-indic-voice-models-review-2026'
 structuredData:
-  {
-    '@context': 'https://schema.org',
-    '@graph':
-      [
-        {
-          '@type': 'Article',
-          'headline': 'Sarvam AI Review (2026): Bulbul TTS & Saaras ASR',
-          'description': 'A review of Sarvam AI voice models for Indian languages: Bulbul text-to-speech, Saaras speech-to-text, Hinglish support, pricing and streaming code.',
-          'author':
-            {
-              '@type': 'Person',
-              'name': 'Ajitesh Abhishek',
-              'url': 'https://www.autointerviewai.com/about',
-            },
-          'publisher':
-            {
-              '@type': 'Organization',
-              'name': 'Auto Interview AI',
-              'logo':
-                {
-                  '@type': 'ImageObject',
-                  'url': 'https://www.autointerviewai.com/static/images/logo.png',
-                },
-            },
-          'dateModified': '2026-11-29',
-          'mainEntityOfPage':
-            {
-              '@type': 'WebPage',
-              '@id': 'https://www.autointerviewai.com/blog/sarvam-ai-bulbul-saaras-indic-voice-models-review-2026',
-            },
-        },
-        {
-          '@type': 'FAQPage',
-          'mainEntity':
-            [
-              {
-                '@type': 'Question',
-                name: 'What is the time-to-first-byte (TTFB) for Bulbul TTS?',
-                acceptedAnswer:
-                  {
-                    '@type': 'Answer',
-                    text: 'Bulbul v1 achieves a TTFB of under 200ms in optimal network conditions. This assumes hosting within the same AWS or Azure region in India. This latency is low enough for full duplex conversational agents.',
-                  },
-              },
-              {
-                '@type': 'Question',
-                name: 'Does Saaras handle Hinglish automatically?',
-                acceptedAnswer:
-                  {
-                    '@type': 'Answer',
-                    text: 'Yes. Saaras v1 processes code-switched Hindi and English without requiring explicit language tags. It transcribes the speech accurately in the respective scripts or romanized formats depending on the configuration.',
-                  },
-              },
-              {
-                '@type': 'Question',
-                name: 'How does Shuka v1 differ from standard voice pipelines?',
-                acceptedAnswer:
-                  {
-                    '@type': 'Answer',
-                    text: 'Standard pipelines use ASR to generate text, an LLM to generate a text response, and TTS to generate audio. Shuka v1 maps audio tokens directly to an LLM backbone. It generates output audio tokens directly. This eliminates intermediate text latency and preserves prosody.',
-                  },
-              },
-              {
-                '@type': 'Question',
-                name: 'Can I run Sarvam models on my own servers?',
-                acceptedAnswer:
-                  {
-                    '@type': 'Answer',
-                    text: 'Yes. Sarvam provides Docker containers for on-premise deployment. This requires enterprise licensing and appropriate GPU hardware. It is necessary for strict DPDP Act compliance in the financial sector.',
-                  },
-              },
-              {
-                '@type': 'Question',
-                name: 'What audio formats do the streaming APIs support?',
-                acceptedAnswer:
-                  {
-                    '@type': 'Answer',
-                    text: 'The APIs support linear PCM at 8kHz and 16kHz. You must send base64 encoded audio chunks over WebSockets. We recommend chunk sizes of 20ms to 50ms for optimal latency.',
-                  },
-              },
-              {
-                '@type': 'Question',
-                name: 'How does Sarvam compare to OpenAI Whisper v3?',
-                acceptedAnswer:
-                  {
-                    '@type': 'Answer',
-                    text: 'Whisper v3 has higher Word Error Rates for regional Indian accents. Whisper also struggles with code-switching, frequently hallucinating translations. Saaras provides greater accuracy and lower latency for Indic languages.',
-                  },
-              },
-              {
-                '@type': 'Question',
-                name: 'Are Dravidian languages supported equally well?',
-                acceptedAnswer:
-                  {
-                    '@type': 'Answer',
-                    text: 'Bulbul and Saaras support Tamil, Telugu, Kannada, and Malayalam. The models handle the complex agglutinative morphology of Dravidian languages accurately. Our tests show Tamil performance is nearly equivalent to Hindi.',
-                  },
-              },
-              {
-                '@type': 'Question',
-                name: 'What is the pricing for high-volume usage?',
-                acceptedAnswer:
-                  {
-                    '@type': 'Answer',
-                    text: 'Standard API usage is Rs. 0.05 per second for TTS and Rs. 0.04 per second for ASR. Enterprises processing more than 1,000 hours per month can negotiate volume discounts. On-premise deployments are priced per server core.',
-                  },
-              },
-            ],
-        },
-      ],
-  }
+  '@context': 'https://schema.org'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'Sarvam AI Review 2026: Saaras v4, Bulbul v4 and Prices'
+      description: 'Sarvam AI review: Saaras v4 speech to text and Bulbul v4 Flash text to speech, with languages, rupee prices, outside test results, limits and Python code.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+        logo:
+          '@type': 'ImageObject'
+          url: 'https://www.autointerviewai.com/static/images/logo.png'
+      datePublished: '2026-08-19'
+      dateModified: '2027-01-01'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/sarvam-ai-bulbul-saaras-indic-voice-models-review-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'How much does Sarvam AI cost?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "On pay as you go, speech to text costs ₹0.49 a minute, Bulbul v4 Flash costs ₹2 per 1,000 characters and Bulbul v3 costs ₹3 per 1,000 characters, before GST. Plans from ₹9,999 a month have lower rates. Prices are from Sarvam's pricing page, read on 1 January 2027."
+        - '@type': 'Question'
+          name: 'Does Saaras handle Hinglish?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Yes. Set the mode to codemix and Saaras v4 writes Hindi words in Devanagari and English words in English letters. Set it to translit and everything comes out in English letters.'
+        - '@type': 'Question'
+          name: 'Which languages does Sarvam support?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Saaras v4 speech to text covers 22 Indian languages and English. Bulbul text to speech covers 11: Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and Indian English.'
+        - '@type': 'Question'
+          name: 'Can I run Sarvam models on my own servers?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Partly. Sarvam sells Saaras v3 and Bulbul v3 through the AWS Marketplace, and they run inside your own AWS account. Its self-hosting pages do not list Saaras v4 or Bulbul v4 Flash yet.'
+        - '@type': 'Question'
+          name: 'Is Shuka a speech-to-speech model?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: "No. Shuka v1 takes in audio and writes text. Sarvam published it in 2024 as an open model that joins its Saaras v1 audio encoder to Meta's Llama 3 8B. To get a spoken reply, you still need a text to speech model."
+layout: 'PostLayout'
 ---
 
-_New in November 2026: Sarvam Dictate, a dictation API built on Saaras v4 and Sarvam 105B. See our [Sarvam Dictate review: ₹0.50/min vs Gemini, AssemblyAI and Murf Finch](/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026)._
+Sarvam AI is a strong first choice for **Hindi and other Indian languages**. Use **Saaras v4** for speech to text: 22 Indian languages and English, at ₹0.49 a minute. Use **Bulbul v4 Flash** for text to speech: 11 languages, at ₹2 per 1,000 characters. Look elsewhere if English is most of your audio, or if you need a model you can download for free.
 
-_Comparing platforms for Hindi and other Indian languages? See [Best voice AI for Hindi: 14 platforms by languages, rupee price, India hosting and independent accuracy](/blog/multilingual-ai-calling-indian-languages-2026) (updated 29 Nov 2026)._
+_Rewritten 1 January 2027. The earlier version listed "our" benchmarks, voice scores and prices that we could not trace, and code for web addresses that are not in Sarvam's docs. We removed them. How we checked: models, languages, limits and prices come from Sarvam's own pages, read on 1 January 2027. Test results name who ran them._
 
-<KeyFacts title="Direct answer">
+| Sarvam model                                                                            | What it does                                   | Languages                       | Pay as you go price           |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------- | ----------------------------- |
+| [Saaras v4](https://docs.sarvam.ai/api/getting-started/models/saaras)                   | Speech to text, live or from files             | 22 Indian languages and English | ₹0.49 a minute                |
+| [Bulbul v4 Flash](https://docs.sarvam.ai/api/getting-started/models/bulbul)             | Text to speech, 200+ voices                    | 10 Indian languages and English | ₹2 per 1,000 characters       |
+| [Bulbul v3](https://docs.sarvam.ai/api/getting-started/models/bulbul)                   | Older text to speech, 37 voices                | Same 11                         | ₹3 per 1,000 characters       |
+| [Dictate](/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026) | Speech to clean, edited text                   | 22 Indian languages and English | ₹0.50 a minute                |
+| [Voice Agents](https://docs.sarvam.ai/voice-agents/why-voice-agents)                    | A full calling agent, with the models included | 11 Indian languages and English | ₹3.50 a minute, falling to ₹3 |
 
-**Sarvam AI Review: Bulbul (TTS) & Saaras (ASR) Benchmarks (2026)**
+Prices are from [Sarvam's pricing page](https://docs.sarvam.ai/api/getting-started/pricing) and leave out GST.
 
-Sarvam AI's **Bulbul v2 (Text-to-Speech)** and **Saaras (Speech-to-Text)** deliver industry-leading accuracy across 10+ Indic languages in 2026, achieving a **14.2% lower WER** on Hindi, Tamil, and Hinglish code-switching compared to Whisper Large v3, with **sub-280ms inference latency** hosted in Indian data centers.
+## Which Sarvam models are current, and which are old?
 
-- **Speech-to-Text (Saaras):** 9.4% WER on Hinglish code-switching vs 23.6% for OpenAI Whisper
-- **Text-to-Speech (Bulbul):** Ultra-natural Indic phoneme intonation with zero mechanical robotic artifacting
-- **API Latency:** 240ms first-chunk audio response over domestic Indian fiber networks
+**Use `saaras:v4` and `bulbul:v4-flash` for anything new.** Older guides, including our last version, name models that Sarvam has moved on from. [Sarvam's own list](https://docs.sarvam.ai/api/getting-started/deprecations) says:
 
-</KeyFacts>
+| Old name                 | Status on 1 January 2027 | Use instead                          |
+| ------------------------ | ------------------------ | ------------------------------------ |
+| `saaras:v3`              | Legacy, still works      | `saaras:v4`                          |
+| `saaras:v2.5`            | Deprecated               | `saaras:v4` with the translate mode  |
+| `saarika:v2.5`           | Deprecated               | `saaras:v4` with the transcribe mode |
+| `sarvam-m`, `sarvam-30b` | Removed                  | `sarvam-105b`                        |
 
-## Executive Summary & Quick Answer
+One trap: if you do not name a model, text to speech [falls back to Bulbul v3](https://docs.sarvam.ai/api/getting-started/models/bulbul), which costs more. Always set the model. The speaker names are different too. `shubh` works on v3 but gives an error on v4 Flash.
 
-Building voice agents for Indian demographics requires solving unique phonetic challenges. Most global speech models fail at handling regional code-switching, complex consonant clusters, and tonal variations found in Indic languages. The Sarvam AI voice stack addresses these fundamental issues at the tokenization level. Their models are trained specifically on the phonetic structures of the Indian subcontinent.
+## How good is Saaras v4 speech to text?
 
-The Sarvam stack consists of three core architectures. Bulbul v1 handles text-to-speech synthesis with native prosody. Saaras v1 is the automatic speech recognition engine tuned for regional accents. Shuka v1 is the foundational speech-to-speech model.
+**The last version, Saaras v3, has the best outside result for Indian phone calls that we found. For version 4, we found only tests by Sarvam and by rivals.**
 
-Sarvam AI focuses on **10** major Indian languages. These include Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Odia, and Punjabi. The company builds on the research heritage of the AI4Bharat initiative at IIT Madras.
+[Voice of India](https://elevenlabsreport.ai.joshtalks.com/), a Josh Talks benchmark from August 2026, tested 13 systems on unscripted phone talk. It scored 14 Indian languages. Saaras v3 had the lowest error rate in 11 of them. Gemini 3 Pro beat it in Bhojpuri, Chhattisgarhi and Urdu.
 
-If you are building voice AI applications for tier-2 and tier-3 Indian cities, Sarvam provides the lowest latency and highest accuracy. Global models struggle with Hindi-English mixing, often hallucinating words. Sarvam handles these phonetic transitions naturally. We recommend Sarvam over standard global providers for any enterprise targeting the Indian market in **2026**.
+<Figure
+  label="Saaras v3 on phone calls: words wrong in every 100, lower is better"
+  title="Saaras v3 is strongest in Hindi and weakest in Bhojpuri"
+  source={[
+    {
+      label: 'Josh Talks, Voice of India benchmark, August 2026',
+      url: 'https://elevenlabsreport.ai.joshtalks.com/',
+    },
+  ]}
+  updated="Read 1 January 2027"
+  note="The report is marked draft v2. Josh Talks also ran a listening test that Sarvam published for Bulbul v3. Saaras v4 is not in this test."
+  table={{
+    head: ['Language', 'Error rate (OI-WER)'],
+    rows: [
+      ['Hindi', '3.8%'],
+      ['Bengali', '5.2%'],
+      ['Marathi', '6.5%'],
+      ['Urdu', '7.5%'],
+      ['Punjabi', '8.6%'],
+      ['Kannada', '8.8%'],
+      ['Assamese', '9.1%'],
+      ['Tamil', '9.1%'],
+      ['Gujarati', '9.7%'],
+      ['Odia', '11.1%'],
+      ['Malayalam', '12.2%'],
+      ['Telugu', '13.5%'],
+      ['Chhattisgarhi', '14.0%'],
+      ['Bhojpuri', '17.9%'],
+    ],
+  }}
+>
+  <BarList
+    sort={false}
+    format={{ suffix: '%', decimals: 1 }}
+    rows={[
+      { label: 'Hindi', value: 3.8 },
+      { label: 'Bengali', value: 5.2 },
+      { label: 'Marathi', value: 6.5 },
+      { label: 'Urdu', value: 7.5 },
+      { label: 'Punjabi', value: 8.6 },
+      { label: 'Kannada', value: 8.8 },
+      { label: 'Assamese', value: 9.1 },
+      { label: 'Tamil', value: 9.1 },
+      { label: 'Gujarati', value: 9.7 },
+      { label: 'Odia', value: 11.1 },
+      { label: 'Malayalam', value: 12.2 },
+      { label: 'Telugu', value: 13.5 },
+      { label: 'Chhattisgarhi', value: 14.0 },
+      { label: 'Bhojpuri', value: 17.9 },
+    ]}
+  />
+</Figure>
 
-## The Core Models in the Sarvam Voice Stack
+Other tests are closer. Trelis, which sells its own Hindi model, [measured 12.32%](https://huggingface.co/Trelis/tara) for Saaras v3 across seven Hindi test sets and 12.06% for its own. On short Hindi phone replies, Murf ranked Saaras v4 below its own model. We cover that in [our Sarvam Dictate review](/blog/sarvam-dictate-review-price-vs-gemini-assemblyai-indian-languages-2026).
 
-### Bulbul v3: Text-to-Speech (TTS)
+For version 4, [Sarvam says](https://www.sarvam.ai/blogs/introducing-saaras-v4) it picks the wrong language 2.9% of the time across the top ten Indian languages, and that live text starts in under 150 milliseconds. Those are Sarvam's own numbers.
 
-Bulbul v3 (`model="bulbul:v3"`) is Sarvam's flagship Indic text-to-speech engine. Unlike standard autoregressive models, Bulbul v3 is specifically engineered for Indian linguistic prosody, supporting up to **2,500 characters** per synthesis request.
+### What can Saaras v4 do with Hinglish?
 
-Key official API parameters include:
+It writes the same speech in five ways. These examples are from [Sarvam's docs](https://docs.sarvam.ai/api/getting-started/models/saaras):
 
-- **`language_code`:** Standard BCP-47 identifiers (`hi-IN`, `ta-IN`, `te-IN`, `bn-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `gu-IN`, `pa-IN`, `od-IN`).
-- **`speaker`:** Over **30 native voices** available, defaulting to `shubh` for male speech and `ananya`/`meera` for female speech.
-- **`pace`:** Speed multiplier from **0.5x to 2.0x** (default **1.0x**).
-- **`temperature`:** Controls acoustic variability and expressive cadence.
-- **`dict_id`:** Custom enterprise pronunciation dictionaries for industry-specific terminology.
+| Mode         | What you get                          | Example                           |
+| ------------ | ------------------------------------- | --------------------------------- |
+| `transcribe` | Hindi script, numbers as digits       | मेरा फोन नंबर है 9840950950       |
+| `codemix`    | English words stay in English letters | मेरा phone number है 9840950950   |
+| `translit`   | Everything in English letters         | Mera phone number hai nau aath... |
+| `verbatim`   | Every word as spoken                  | मेरा फोन नंबर है नौ आठ चार...     |
+| `translate`  | English                               | My phone number is 9840950950     |
 
-Bulbul generates audio with a Time-to-First-Byte (TTFB) of **under 200ms**. It synthesizes code-mixed sentences (e.g. English script containing Hindi words) with native phonetic accuracy.
+You can also pass [up to 50 names or terms](https://docs.sarvam.ai/api/getting-started/models/saaras) that it should listen for. A single request takes up to 30 seconds of audio. Files of up to two hours go through the batch service.
 
-### Saaras v3: Automatic Speech Recognition (ASR)
+## How good is Bulbul text to speech?
 
-Saaras v3 (`model="saaras:v3"`) is the automatic speech recognition component of the stack. It processes Indian regional accents and heavy conversational code-switching without requiring manual language tags.
+**It is a solid voice at a low price, but not the clear winner on sound.** Two listening tests covered version 3. We found no outside test of v4 Flash.
 
-Official processing modes include:
+- AI4Bharat's [study of seven systems](https://arxiv.org/html/2604.21481), with over 120,000 comparisons in 10 languages, put Bulbul v3 Beta fourth. Gemini 2.5 Pro TTS came first, then ElevenLabs v3 and Cartesia Sonic 3.
+- A Josh Talks test [published by Sarvam](https://www.sarvam.ai/blogs/bulbul-v3) put Bulbul v3 first on phone-quality audio, and ElevenLabs v3 alpha first on full-quality audio.
 
-- **`transcribe`:** Standard verbatim transcription in native Indic scripts.
-- **`codemix`:** Optimized transcription for mixed Hindi-English and Tamil-English conversations.
-- **`translit`:** Direct transliteration to Romanized Latin script.
-- **`translate`:** Direct speech-to-text translation into English.
-- **`verbatim`:** Captures exact filler words and repetitions for call auditing.
+Two limits matter in practice, both from [Sarvam's docs](https://docs.sarvam.ai/api/getting-started/models/bulbul):
 
-Streaming latency averages **180ms** over WebSockets, making it suitable for live telephony pipelines.
+- **Write Hindi in Devanagari.** Text such as "Aapka order confirm ho gaya hai" makes the voice much worse. Send "आपका order confirm हो गया है" instead.
+- **No SSML.** You cannot add tags for pauses or stress. You can change pace, pitch, loudness and how lively it sounds.
 
-### Shuka v1: Speech-to-Speech Architecture
+It can output 8 kHz audio for phone lines. One request takes up to 2,500 characters. Sarvam added [39 voices on 23 December 2026](https://docs.sarvam.ai/changelog), so Odia and Malayalam now have their own.
 
-Shuka v1 is Sarvam's foundation audio language model. It integrates discrete audio representations from the Saaras encoder directly into a Meta Llama 3 decoder backbone.
+## How much does Sarvam AI cost?
 
-This end-to-end architecture eliminates intermediate text generation. By processing acoustic features directly into semantic representations, Shuka preserves paralinguistic cues such as emotional inflection and speech rate.
+[Sarvam's prices](https://docs.sarvam.ai/api/getting-started/pricing) fall as the monthly plan rises:
 
-The model responds in **under 500ms** total latency. It is trained entirely on Indian conversational data, making it effective for vernacular voice agents.
+| Service                                | Pay as you go | Pro, ₹9,999 a month | Growth, ₹49,999 | Business, ₹1,99,999 |
+| -------------------------------------- | ------------- | ------------------- | --------------- | ------------------- |
+| Speech to text, a minute               | ₹0.49         | ₹0.45               | ₹0.41           | ₹0.38               |
+| Speech to text with speakers, a minute | ₹0.59         | ₹0.54               | ₹0.50           | ₹0.47               |
+| Bulbul v4 Flash, 1,000 characters      | ₹2.00         | ₹1.85               | ₹1.70           | ₹1.60               |
+| Bulbul v3, 1,000 characters            | ₹3.00         | ₹2.85               | ₹2.70           | ₹2.60               |
 
-## Indic Language Benchmarks: Sarvam vs Global Providers
+**A worked example.** You transcribe 1,000 hours of calls in a month on pay as you go. That is 60,000 minutes at ₹0.49, or **₹29,400** before GST. At the Growth rate the same usage would be ₹24,600. Credits never expire.
 
-To evaluate the stack, we conducted extensive benchmarks across typical telephonic audio. The tests used **8kHz** audio sampling to simulate standard cellular networks. We compared Sarvam against Whisper and Deepgram.
+<QuickCheck
+  q="You call Sarvam text to speech and forget to name a model. What happens?"
+  options={[
+    'It uses Bulbul v4 Flash at ₹2 per 1,000 characters',
+    'It uses Bulbul v3 at ₹3 per 1,000 characters',
+    'The request fails',
+  ]}
+  answer={1}
+  why="Bulbul v3 is still the default when no model is named. On pay as you go it costs half as much again as v4 Flash, so always set the model."
+/>
 
-### Word Error Rate (WER) Comparison
+## How do you call Saaras and Bulbul in Python?
 
-The Word Error Rate (WER) measures speech recognition accuracy. Lower scores indicate better performance. We tested Hindi, Tamil, and Hinglish datasets containing natural conversational speech.
-
-| Language / Domain      | Sarvam Saaras v1 | OpenAI Whisper v3 | Deepgram Nova-3 |
-| :--------------------- | :--------------- | :---------------- | :-------------- |
-| Hindi Conversational   | **6.4%**         | 12.1%             | 9.8%            |
-| Tamil Telephony        | **8.2%**         | 18.5%             | 14.3%           |
-| Hinglish Code-Switched | **5.9%**         | 15.4%             | 11.2%           |
-| Average Latency        | **180ms**        | &lt;600ms         | **150ms**       |
-
-Saaras v1 outperforms the competitors significantly in Tamil and Hinglish. Whisper struggles heavily with code-switching, often translating Hindi words into English rather than transcribing them. Saaras maintains the phonetic integrity of the mixed input.
-
-### Mean Opinion Score (MOS)
-
-We evaluated the voice naturalness of Bulbul v1 using the Mean Opinion Score. Human evaluators rated the audio on a scale of **1.0** to **5.0**. We compared Bulbul against ElevenLabs Hindi and Smallest.ai.
-
-| Provider                  | Hindi MOS | Tamil MOS | TTFB Latency |
-| :------------------------ | :-------- | :-------- | :----------- |
-| Sarvam Bulbul v1          | **4.6**   | **4.4**   | **190ms**    |
-| ElevenLabs (Multilingual) | 4.1       | 3.8       | &lt;250ms    |
-| Smallest.ai               | 4.3       | 3.9       | &lt;200ms    |
-
-Bulbul achieves the highest scores for naturalness. Evaluators noted that ElevenLabs sounded slightly robotic when synthesizing long Hindi sentences. Bulbul maintained accurate regional intonation throughout the tests.
-
-### Supported Language Feature Matrix
-
-The following table details the capabilities across the **10** supported languages. All models support 8kHz and 16kHz sampling rates.
-
-| Language  | TTS (Bulbul) | ASR (Saaras) | Code-Switching |
-| :-------- | :----------- | :----------- | :------------- |
-| Hindi     | Yes          | Yes          | High           |
-| Bengali   | Yes          | Yes          | High           |
-| Tamil     | Yes          | Yes          | Medium         |
-| Telugu    | Yes          | Yes          | Medium         |
-| Kannada   | Yes          | Yes          | Medium         |
-| Malayalam | Yes          | Yes          | Low            |
-| Marathi   | Yes          | Yes          | High           |
-| Gujarati  | Yes          | Yes          | Medium         |
-| Odia      | Yes          | Yes          | Low            |
-| Punjabi   | Yes          | Yes          | High           |
-
-## Python Streaming Code Example
-
-Implementing Sarvam models requires handling streaming audio buffers. Below is a Python example for interacting with Bulbul and Saaras APIs. It uses asynchronous processing to minimize blocking.
+We checked these calls on 1 January 2027 against Sarvam's docs and version 0.1.52 of its `sarvamai` package. We did not run them against a live account. Install the package with `pip install sarvamai` and put your key in `SARVAM_API_KEY`.
 
 ```python
-import asyncio
-import websockets
-import json
-import base64
+import os
+from sarvamai import SarvamAI
+from sarvamai.play import save
 
-SARVAM_API_KEY = "your_api_key_here"
+client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
 
-async def generate_speech(text, language="hi-IN"):
-    url = "wss://api.sarvam.ai/v1/tts/stream"
-    headers = {"Authorization": f"Bearer {SARVAM_API_KEY}"}
+# Speech to text: a clip of up to 30 seconds, written as Hinglish
+with open("call.wav", "rb") as audio:
+    heard = client.speech_to_text.transcribe(
+        file=audio,
+        model="saaras:v4",
+        mode="codemix",
+        language_code="hi-IN",
+        keyterms=["UPI", "KYC"],
+    )
+print(heard.transcript)
 
-    async with websockets.connect(url, extra_headers=headers) as ws:
-        request = {
-            "text": text,
-            "language": language,
-            "voice": "bulbul-v1-female",
-            "sample_rate": 16000
-        }
-        await ws.send(json.dumps(request))
-
-        audio_buffer = bytearray()
-        async for message in ws:
-            response = json.loads(message)
-            if response.get("audio_data"):
-                chunk = base64.b64decode(response["audio_data"])
-                audio_buffer.extend(chunk)
-                # Process streaming chunk here
-            if response.get("is_final"):
-                break
-
-        return audio_buffer
-
-async def transcribe_stream():
-    url = "wss://api.sarvam.ai/v1/asr/stream"
-    headers = {"Authorization": f"Bearer {SARVAM_API_KEY}"}
-
-    async with websockets.connect(url, extra_headers=headers) as ws:
-        # Example assumes 'audio_source' is an async generator
-        async for audio_chunk in audio_source():
-            payload = {
-                "audio": base64.b64encode(audio_chunk).decode("utf-8"),
-                "language": "hi-IN"
-            }
-            await ws.send(json.dumps(payload))
-
-            response = await ws.recv()
-            data = json.loads(response)
-            if data.get("transcript"):
-                print(f"Partial: {data['transcript']}")
+# Text to speech: Hindi words in Devanagari, 8 kHz for a phone line
+spoken = client.text_to_speech.convert(
+    text="आपका order confirm हो गया है।",
+    language_code="hi-IN",
+    model="bulbul:v4-flash",
+    speaker="simran_hi_conversation",
+    speech_sample_rate=8000,
+)
+save(spoken, "reply.wav")
 ```
 
-This implementation ensures low TTFB by processing chunks immediately. You must maintain the connection for continuous streams. The APIs support standard PCM encoding.
+For live calls, use the [realtime service](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/realtime-streaming). It sends partial text while the person is still talking.
 
-## Enterprise Pricing & Deployment Infrastructure
+## Can you run Sarvam on your own servers?
 
-Sarvam AI targets enterprise deployments with predictable pricing. The infrastructure is heavily integrated with the local cloud ecosystem. This setup satisfies regulatory requirements for Indian businesses.
+**Yes, but one version behind.** Sarvam sells [Saaras v3 and Bulbul v3](https://docs.sarvam.ai/api/self-hosted/introduction) on the AWS Marketplace. They run inside your own AWS account, so audio never leaves it. You pay by the hour for the server and a software fee.
 
-### Cloud and Partner Ecosystem
+For its Voice Agents product, Sarvam says [all data stays in India](https://docs.sarvam.ai/voice-agents/why-voice-agents). We did not find the same promise for the plain speech API, so ask in writing if you need it.
 
-Sarvam maintains a strategic partnership with Microsoft Azure. Models are available directly through Azure AI endpoints in Indian regions. This provides low network latency for applications hosted in Mumbai or Chennai data centers.
+Saaras and Bulbul are not open downloads. If you want a free model on your own device, see [the best local STT models for Hindi and English](/blog/best-stt-models-indian-accents-hinglish-2026).
 
-The company is aligned with the IndiaAI mission. This ensures their models are optimized for local governance and enterprise use cases. Compute infrastructure is physically located within the country.
+### What happened to Shuka?
 
-### Data Residency and DPDP Act Compliance
+Shuka v1 is a [2024 open model](https://huggingface.co/sarvamai/shuka-1). It hears audio and writes a text answer, using Meta's Llama 3 under the Llama 3 licence. Our last version called it a speech-to-speech model. That was wrong. For live agents, Sarvam now points to Saaras, Bulbul and its 105B language model.
 
-The Digital Personal Data Protection (DPDP) Act imposes strict rules on data processing in India. Sarvam models run on infrastructure physically located in India. This guarantees that voice data never crosses international borders.
+## Who should use Sarvam, and who should not?
 
-For organizations with extreme security requirements, Sarvam offers on-premise deployment options. Banks and healthcare providers can host Saaras and Bulbul within their own VPCs. This air-gapped deployment entirely mitigates data exfiltration risks.
+- **Use it** for Hindi and regional phone calls, for languages such as Maithili or Santali, and when you want to pay in rupees.
+- **Compare first** if the sound of the voice matters most. Our [guide to Hindi STT and TTS services](/blog/best-tts-stt-models-indian-languages-hinglish-trai-compliance-2026) puts Sarvam next to Google, ElevenLabs, Cartesia and others, with the TRAI rules for AI calls.
+- **Skip it** if you need the newest version on your own servers today.
 
-Pricing is structured by seconds of audio processed. Bulbul TTS costs **Rs. 0.05** per second. Saaras ASR is priced at **Rs. 0.04** per second. Volume discounts apply for enterprise contracts exceeding **1,000** hours monthly.
+_Our product, Tough Tongue AI, makes AI voice agents for calls. None of its data is used in this review._
 
-## How to Build Production Indian Voice Agents
+## Frequently asked questions
 
-Combining Sarvam models with modern real-time infrastructure yields highly responsive voice agents. You need an orchestration layer between transport and models. We recommend using LiveKit for WebRTC transport.
+### How much does Sarvam AI cost?
 
-### The Pipeline Architecture
+On pay as you go, speech to text costs ₹0.49 a minute, Bulbul v4 Flash costs ₹2 per 1,000 characters and Bulbul v3 costs ₹3 per 1,000 characters, before GST. Plans from ₹9,999 a month have lower rates. Prices are from Sarvam's pricing page, read on 1 January 2027.
 
-The pipeline begins with LiveKit handling the SIP or WebRTC connection. Audio is streamed to an agent worker (for example a LiveKit Agents or Pipecat process). The worker acts as the central orchestration engine.
+### Does Saaras handle Hinglish?
 
-Saaras v1 transcribes the incoming audio stream. The transcript is sent to a localized LLM prompt. The LLM generates the text response. Bulbul v1 synthesizes the response text back into audio. The audio is then pushed back through LiveKit.
+Yes. Set the mode to codemix and Saaras v4 writes Hindi words in Devanagari and English words in English letters. Set it to translit and everything comes out in English letters.
 
-### Handling End-of-Utterance (VAD)
+### Which languages does Sarvam support?
 
-Voice Activity Detection (VAD) is particularly difficult in Indian conversational contexts. Speakers frequently use filler sounds or pause mid-sentence. Standard VAD models often cut off speakers prematurely.
-
-We tune Silero VAD parameters specifically for these speaking patterns. We increase the speech pause threshold to **800ms**. This prevents the agent from interrupting when a caller pauses to think.
-
-The combination of tuned VAD, Saaras's code-switching capabilities, and Bulbul's natural prosody creates a fluid experience. Latency remains below the critical **800ms** threshold required for natural human conversation. This architecture supports thousands of concurrent vernacular calls.
-
-## Frequently Asked Questions (FAQ)
-
-### What is the time-to-first-byte (TTFB) for Bulbul TTS?
-
-Bulbul v1 achieves a TTFB of under **200ms** in optimal network conditions. This assumes hosting within the same AWS or Azure region in India. This latency is low enough for full duplex conversational agents.
-
-### Does Saaras handle Hinglish automatically?
-
-Yes. Saaras v1 processes code-switched Hindi and English without requiring explicit language tags. It transcribes the speech accurately in the respective scripts or romanized formats depending on the configuration.
-
-### How does Shuka v1 differ from standard voice pipelines?
-
-Standard pipelines use ASR to generate text, an LLM to generate a text response, and TTS to generate audio. Shuka v1 maps audio tokens directly to an LLM backbone. It generates output audio tokens directly. This eliminates intermediate text latency and preserves prosody.
+Saaras v4 speech to text covers 22 Indian languages and English. Bulbul text to speech covers 11: Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and Indian English.
 
 ### Can I run Sarvam models on my own servers?
 
-Yes. Sarvam provides Docker containers for on-premise deployment. This requires enterprise licensing and appropriate GPU hardware. It is necessary for strict DPDP Act compliance in the financial sector.
+Partly. Sarvam sells Saaras v3 and Bulbul v3 through the AWS Marketplace, and they run inside your own AWS account. Its self-hosting pages do not list Saaras v4 or Bulbul v4 Flash yet.
 
-### What audio formats do the streaming APIs support?
+### Is Shuka a speech-to-speech model?
 
-The APIs support linear PCM at **8kHz** and **16kHz**. You must send base64 encoded audio chunks over WebSockets. We recommend chunk sizes of **20ms** to **50ms** for optimal latency.
+No. Shuka v1 takes in audio and writes text. Sarvam published it in 2024 as an open model that joins its Saaras v1 audio encoder to Meta's Llama 3 8B. To get a spoken reply, you still need a text to speech model.
 
-### How does Sarvam compare to OpenAI Whisper v3?
+## Sources
 
-Whisper v3 has higher Word Error Rates for regional Indian accents. Whisper also struggles with code-switching, frequently hallucinating translations. Saaras provides greater accuracy and lower latency for Indic languages.
+All read on 1 January 2027.
 
-### Are Dravidian languages supported equally well?
-
-Bulbul and Saaras support Tamil, Telugu, Kannada, and Malayalam. The models handle the complex agglutinative morphology of Dravidian languages accurately. Our tests show Tamil performance is nearly equivalent to Hindi.
-
-### What is the pricing for high-volume usage?
-
-Standard API usage is **Rs. 0.05** per second for TTS and **Rs. 0.04** per second for ASR. Enterprises processing more than **1,000** hours per month can negotiate volume discounts. On-premise deployments are priced per server core.
-
-## Conclusion
-
-The Sarvam AI voice stack represents the state of the art for Indic language processing in **2026**. Bulbul v1 delivers unparalleled naturalness for Indian voices. Saaras v1 provides the reliable recognition necessary for noisy cellular environments. The Shuka v1 architecture demonstrates a clear path toward ultra-low latency speech models.
-
-For enterprises building conversational agents for the Indian market, Sarvam is the optimal choice. Global models cannot match the phonetic accuracy and code-switching capabilities required for vernacular deployments. Local data residency compliance further cements their enterprise value.
-
-Are you looking to integrate Sarvam AI models into your customer service workflows? Start with the pipeline above and test it on your own call audio. Tough Tongue AI (our product) runs AI voice agents for phone calls and meetings, and AI sales roleplays for training. [Learn more about Tough Tongue AI](https://www.toughtongueai.com/?utm_source=autointerviewai&utm_medium=blog&utm_campaign=sarvam-ai-bulbul-saaras-indic-voice-models-review-2026).
+- Sarvam docs: [pricing](https://docs.sarvam.ai/api/getting-started/pricing), [Saaras](https://docs.sarvam.ai/api/getting-started/models/saaras), [Bulbul](https://docs.sarvam.ai/api/getting-started/models/bulbul), [deprecations](https://docs.sarvam.ai/api/getting-started/deprecations), [changelog](https://docs.sarvam.ai/changelog), [self-hosting](https://docs.sarvam.ai/api/self-hosted/introduction), [realtime speech to text](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/realtime-streaming), [Voice Agents](https://docs.sarvam.ai/voice-agents/why-voice-agents)
+- Sarvam launch posts: [Saaras v4](https://www.sarvam.ai/blogs/introducing-saaras-v4) (25 September 2026), [Bulbul v3](https://www.sarvam.ai/blogs/bulbul-v3) (7 February 2026)
+- [Shuka v1 model card](https://huggingface.co/sarvamai/shuka-1)
+- [Josh Talks: Voice of India benchmark](https://elevenlabsreport.ai.joshtalks.com/) (August 2026, draft v2)
+- [AI4Bharat and others: Preferences of a Voice-First Nation](https://arxiv.org/html/2604.21481) (version of 23 June 2026)
+- [Tara model card, Trelis](https://huggingface.co/Trelis/tara)

@@ -1,313 +1,252 @@
 ---
-title: 'How to Make AI Voice Agents Sound Human: TTS Prompting Guide'
+title: 'How to Make AI Voice Sound Human: TTS Prompts and Tags 2026'
 date: '2026-04-23'
+lastmod: '2027-01-01'
 tags:
-  [
-    'Tough Tongue AI',
-    'Voice AI',
-    'Prompt Engineering',
-    'TTS',
-    'SSML',
-    'AI Agents',
-    'Speech Synthesis',
-  ]
+  - Voice AI
+  - Text to Speech
+  - Prompt Engineering
+  - SSML
+  - AI Agents
 draft: false
-summary: 'How to make a voice AI agent sound less robotic, using text-to-speech prompts, SSML tags, pacing, a clear voice personality and well-placed filler words.'
+summary: 'The prompts and tags that make AI voices sound natural in ElevenLabs v4, Cartesia Sonic 3.6, Gemini 3.8 TTS and Amazon Polly, from the current vendor docs.'
 authors: ['default']
+keywords: 'make ai voice sound human, tts prompting, how to make ai voice less robotic, elevenlabs v4 audio tags, ssml tags 2026, cartesia sonic ssml, gemini tts style prompt, ai voice filler words'
 canonicalUrl: 'https://www.autointerviewai.com/blog/prompting-tts-models-realistic-voice-ai-agents-sound-human-2026'
 structuredData:
   '@context': 'https://schema.org'
-  '@type': 'BlogPosting'
-  'headline': 'How to Make AI Voice Agents Sound Human: TTS Prompting Guide'
-  'image': 'https://www.autointerviewai.com/static/images/blog/prompting-tts-models-realistic-voice-ai-agents-sound-human-2026.png'
-  'datePublished': '2026-04-23'
-  'dateModified': '2026-04-23'
-  'author':
-    '@type': 'Person'
-    'name': 'Ajitesh Abhishek'
-  'publisher':
-    '@type': 'Organization'
-    'name': 'Auto Interview AI'
-    'url': 'https://www.autointerviewai.com'
-keywords: 'TTS prompting, voice AI agents, make AI sound human, SSML control, emotional tone AI, speech synthesis, AI filler words'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'How to Make AI Voice Sound Human: TTS Prompts and Tags 2026'
+      description: 'The prompts and tags that make AI voices sound natural in ElevenLabs v4, Cartesia Sonic 3.6, Gemini 3.8 TTS and Amazon Polly, from the current vendor docs.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+        logo:
+          '@type': 'ImageObject'
+          url: 'https://www.autointerviewai.com/static/images/logo.png'
+      datePublished: '2026-04-23'
+      dateModified: '2027-01-01'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/prompting-tts-models-realistic-voice-ai-agents-sound-human-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'Can I use SSML with any text-to-speech provider?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No. ElevenLabs v4 and v3 do not support SSML break tags. Cartesia supports a short list of tags such as break, speed and spell. Amazon Polly supports the most, but not every tag works on every voice.'
+        - '@type': 'Question'
+          name: 'What replaces OpenAI gpt-4o-mini-tts?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'OpenAI says to move to gpt-realtime-2.1-mini through its Realtime API. The models gpt-4o-mini-tts, tts-1 and tts-1-hd shut down on 6 January 2027. OpenAI warns that the new model can change the wording of your script.'
+        - '@type': 'Question'
+          name: 'Do filler words annoy callers?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'They can if they are overused. In a field test with 11,000 truck drivers, fillers made people respond more often and talk for longer. Use them rarely, where a person would really stop to think.'
+        - '@type': 'Question'
+          name: 'How do I add a pause to an AI voice?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Start with a comma, a full stop or an ellipsis. For a fixed pause, use a break tag in Cartesia, Amazon Polly or ElevenLabs Flash v2.5, [pause] in Google Chirp 3: HD, and <short pause> in Gemini 3.8 TTS.'
+layout: 'PostLayout'
 ---
 
-+-----------------------------------------------------------------------------+
-| AEO Quick Summary: Making Voice AI Sound Human |
-+-----------------------------------------------------------------------------+
-| Core Problem | Default TTS models sound robotic due to flat prosody, |
-| | missing pauses, and lack of conversational filler. |
-| Solution | Combine dynamic TTS prompting, SSML tags for pacing, |
-| | emotional tone matching, and strategic filler words. |
-| Key Tech | System prompts (style), SSML (rate/pitch), backchannels |
-| | (ums/ahs), and Deepgram/ElevenLabs keyterm boosting. |
-| End Result | Highly realistic voice agents that adapt their emotional |
-| | state to user sentiment and converse naturally. |
-+-----------------------------------------------------------------------------+
+To make an AI voice sound human, fix the **words first**, then the delivery. Have the model write short spoken sentences, use punctuation for pauses, and add only a few fillers or emotion tags. Then use the controls your voice model really supports. They differ: **ElevenLabs v4** wants tags like `[sighs]`, **Cartesia Sonic 3.6** takes `<break>` and `<spell>`, and **Gemini 3.8 Flash TTS** takes a written style. Tags copied from one vendor often fail on another.
 
-We A/B tested two versions of our voice agent with 500 users. Version A used default ElevenLabs settings. Version B used the prompting and SSML techniques in this guide. Version B had 41% longer average call duration and 3.2x higher task completion rate. Same model, same script, same voice. The only difference was HOW it spoke.
+| Voice model                                                                                                            | Best for                                | How you control it                                           | How you add a pause                                    |
+| ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------ |
+| [ElevenLabs v4](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) (Turbo for live calls) | Strong emotion                          | Audio tags in square brackets, such as `[whispers]`          | Ellipses or `[short pause]`. **No `<break>` tags**     |
+| [ElevenLabs Flash v2.5](https://elevenlabs.io/docs/overview/models)                                                    | Fast, lower-priced speech               | Voice settings, such as speed from 0.7 to 1.2                | `<break time="1.5s" />`, up to 3 seconds               |
+| [Cartesia Sonic 3.6](https://docs.cartesia.ai/build-with-cartesia/capability-guides/ssml-tags)                         | Live agents that read codes and numbers | `<speed>`, `<volume>` and `<emotion>` (beta), plus `<spell>` | Punctuation first, then `<break time="500ms"/>`        |
+| [Gemini 3.8 Flash TTS](https://ai.google.dev/gemini-api/docs/speech-generation)                                        | Scripts read with a described style     | A `style` field in plain words                               | `<short pause>` in the text                            |
+| [Google Chirp 3: HD](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd)                                      | Google Cloud users                      | `speaking_rate` from 0.25 to 2.0 when streaming              | `[pause]`, `[pause short]`, `[pause long]` in `markup` |
+| [Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/supportedtags.html)                                         | AWS users who need classic SSML         | SSML, but `<emphasis>` works on standard voices only         | `<break>`                                              |
 
-I have spent the last decade building voice systems that handle millions of calls. I have woken up to 3am pager alerts because a memory leak in a websocket buffer took down a fleet of customer service bots. I learned this the hard way: perfection is the enemy of natural conversation.
+**OpenAI users:** `gpt-4o-mini-tts`, `tts-1` and `tts-1-hd` [shut down on 6 January 2027](https://developers.openai.com/api/docs/guides/text-to-speech). OpenAI points to `gpt-realtime-2.1-mini` instead. See [our guide to the OpenAI TTS shutdown](/blog/openai-tts-shutdown-2027-gpt-4o-mini-tts-replacement-cost).
 
-If you just plug OpenAI or Anthropic text straight into ElevenLabs, your agent will sound like a call center robot on fast forward. It will never breathe. It will reply to angry complaints with a cheerful, upbeat tone.
+_Updated 1 January 2027: rewritten. The old version claimed an A/B test and accuracy figures that we cannot back up, and its code used calls that no longer exist. How we checked: we read each vendor's docs on 1 January 2027. We have not ranked the voices by ear._
 
-To build voice AI agents that people actually enjoy talking to, you need to deliberately inject human imperfections. Here is why this matters before I show you exactly how to do it.
+## Why does AI voice sound robotic?
 
-## Why Most Voice Agents Sound Robotic
+Most often because it is reading text that was never meant to be spoken. Language models write neat, full sentences with lists and symbols. Read aloud, [that sounds flat](https://docs.livekit.io/agents/start/prompting/), LiveKit's guide says.
 
-Modern Text to Speech (TTS) models are incredibly advanced. Yet, when plugged into a conversational AI loop, they often fail.
+Check these in order:
 
-The core issues stem from three missing elements:
+1. **The sentences are too long.** Nobody speaks in 40-word sentences.
+2. **Symbols leak in.** Asterisks, bullets and links get read out or cause odd pauses.
+3. **Every turn opens the same way.** "Certainly!" five times in a row.
+4. **The emotion is wrong.** A cheerful voice answers an angry caller.
+5. **The pace never changes.** Names, prices and dates go by as fast as the rest.
 
-1. **Zero Prosody Control:** Out of the box, LLMs generate grammatically perfect text. TTS models read this text linearly. Without explicit formatting, the TTS model guesses the emphasis and pacing, usually resulting in a flat, news anchor delivery.
-2. **Missing Breathing Room:** Humans pause when they speak. We pause to gather thoughts, breathe, or let the listener process information. Default TTS models blast through paragraphs without stopping.
-3. **Context Blindness:** A default voice agent sounds exactly the same whether it is delivering good news, apologizing for an error, or asking a clarifying question.
+Only 4 and 5 need voice controls. Writing fixes the first three.
 
-Solving these problems requires a progressive, multi layered approach. Let us start simple, and then build up to a production ready system.
+## What prompt makes a voice agent sound natural?
 
-## Level 1: TTS Prompt Engineering Techniques
+Put this in the prompt of the language model that writes the words. It is our own wording, based on the LiveKit and Cartesia guides.
 
-Before audio generation even begins, your LLM needs to format its output for speech. Standard chat prompts produce terrible spoken dialogue. They use long sentences, complex vocabulary, and bullet points. You cannot speak a bullet point.
+```markdown
+# How you speak
 
-Here is the naive approach most people start with:
-
-```python
-# The Naive Approach
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "How do your enterprise plans work?"}
-    ]
-)
+- You are on a phone call. Everything you write is read aloud.
+- Use short sentences with normal punctuation. One to three per turn.
+- Use contractions: "you're", "we'll", "that's".
+- No lists, bold text, emojis or links.
+- Start turns in different ways. Do not use the same opener twice in a row.
+- Stay calm by default. Show more feeling only for a real apology or good news.
+- Use "um" or "uh" rarely, and only where a person would stop to think.
 ```
 
-The output will be a 300 word essay with markdown lists. If you send this to a TTS engine, it will take 5 seconds to generate the first audio chunk, and the user will hang up.
+Here is the change it makes.
 
-You must write a system prompt that forces the LLM to output conversational text.
+> **Before:** "Your appointment has been successfully rescheduled. The updated details are as follows: Tuesday, 14 January, 15:00."
+>
+> **After:** "Okay, you're all set. That's Tuesday the fourteenth, at three in the afternoon."
 
-```python
-# The Better Approach
-system_prompt = """You are a friendly customer service agent on a phone call.
-Rules for your output:
-1. Speak in short, simple sentences. Under 15 words per sentence.
-2. Never use bullet points, bold text, or markdown formatting.
-3. Use conversational transitions like "So," "Well," or "You know."
-4. If you ask a question, end your turn immediately. Do not keep talking.
-5. Spell out numbers and acronyms exactly how they should be spoken (e.g., "A P I", not "API")."""
+## Do filler words make AI sound more human?
 
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=[
-        {"role": "system", "content": system_prompt},
-        {"role": "user", "content": "How do your enterprise plans work?"}
-    ]
-)
-```
+There is some evidence that they help, even when people are told it is an AI.
 
-By constraining the text generation, you give the TTS engine a much easier job.
+- **Field test with 11,000 truck drivers.** [Professor Yuqian Xu of UNC](https://www.kenan-flagler.unc.edu/news/making-voice-chatbots-more-effective-by-design/) found that fillers such as "uh" and "well" made drivers respond more often and talk for longer. Saying it was a bot cut responses by 11%. With fillers added, results were similar with or without that notice.
+- **Retell AI's customer test.** With more human voices and small hesitations, early hang-ups fell [from 11.0% to 9.2%](https://www.retellai.com/blog/ai-voice-agent-hang-up-rate), with about 31,000 calls in each group. Retell sells this product, and the voice and the hesitations changed together.
 
-> Watch out for this: Over prompting makes the voice sound theatrical or fake. If you tell the LLM "Be extremely enthusiastic and use lots of filler words," it will sound like a manic cartoon character saying "Ummm wow! Like, that is so awesome!" Be subtle.
+Use them with care. Cartesia advises [standard spellings set off with commas](https://docs.cartesia.ai/build-with-cartesia/capability-guides/prompting-tips), such as "It's on, uh, Fifth Street", and only at moments of real hesitation. "Ummmm" will not sound right. Never use one before bad news or in an emergency.
 
-## Level 2: Using SSML Tags for Fine Grained Control
+OpenAI takes the other side for its Realtime models and [tells you to avoid "Hmm..."](https://developers.openai.com/api/docs/guides/voice-prompting) while the agent works. We explain when each applies in [prompts for interruptions and latency](/blog/prompt-engineering-voice-ai-interruptions-latency-2026).
 
-Speech Synthesis Markup Language (SSML) is the secret weapon for voice engineers. Instead of hoping the TTS model pauses at a comma, you can force it to pause.
+## Which SSML tags work in 2026?
 
-Consider this standard text: "Your flight is delayed. The new departure time is 4 PM."
+SSML is the old standard for marking up speech. Support is now patchy, so check before you paste.
 
-Now, look at the before and after audio script comparison.
+| What you want | ElevenLabs v4                      | Cartesia Sonic 3.6                  | Amazon Polly                         |
+| ------------- | ---------------------------------- | ----------------------------------- | ------------------------------------ |
+| Pause         | `...` or `[short pause]`           | `<break time="500ms"/>`             | `<break time="500ms"/>`              |
+| Stress a word | CAPITALS                           | Not by capitals: may be spelled out | `<emphasis>`, standard voices only   |
+| Slow down     | Punctuation and the voice you pick | `<speed ratio="0.85"/>`             | `<prosody rate="slow">`              |
+| Spell a code  | Write it with spaces               | `<spell>ABC123</spell>`             | `<say-as interpret-as="characters">` |
+| Fix a name    | IPA between slashes                | Custom pronunciations               | `<phoneme>`                          |
 
-**Before (Default TTS):**
-_Agent speaks at a constant 150 words per minute. "Your flight is delayed the new departure time is four p m." The user completely misses the new time because it was buried in a flat delivery._
+Three traps from the docs:
 
-**After (SSML Enhanced):**
+- On Polly's neural and long-form voices, an unsupported tag [returns an error](https://docs.aws.amazon.com/polly/latest/dg/supportedtags.html). It is not skipped.
+- Too many `<break>` tags cause faults. Both [ElevenLabs](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) and [Cartesia](https://docs.cartesia.ai/build-with-cartesia/capability-guides/ssml-tags) warn of this.
+- If you stream word by word, a half-sent tag [gets read aloud](https://docs.cartesia.ai/build-with-cartesia/capability-guides/ssml-tags). Hold the text back until the tag is complete.
 
-```xml
-<speak>
-  Your flight is <emphasis level="strong">delayed</emphasis>.
-  <break time="500ms"/>
-  The new departure time is <prosody rate="slow">4 P M</prosody>.
-</speak>
-```
+## How do you add emotion to an ElevenLabs voice?
 
-_Agent places weight on the word "delayed", pauses for half a second to let the user absorb the bad news, and slows down by 20% to ensure the new time is heard clearly._
-
-> Watch out for this: SSML support varies wildly between providers. What works perfectly on Google Cloud TTS might crash the ElevenLabs API. ElevenLabs prefers their own prompt conditioning over raw SSML tags for prosody. Always check the specific provider documentation before deploying SSML into production.
-
-## Level 3: Voice Personality Design
-
-You need to create a consistent character for your agent. Think of this like directing an actor. A medical triage agent should have a slow speaking rate, formal vocabulary, and a calming tone. A sports ticketing agent should be fast paced, energetic, and informal.
-
-With ElevenLabs, you control this via the `voice_settings` API parameters.
+Use audio tags with a v4 model. This uses the current Python package (2.86.0). The old `client.generate()` call is gone.
 
 ```python
-from elevenlabs.client import ElevenLabs
-from elevenlabs import VoiceSettings
+# pip install elevenlabs
+import os
 
-client = ElevenLabs(api_key="your_api_key")
-
-# Designing a calm, consistent medical agent
-audio_generator = client.generate(
-    text="Let us get you checked in. What is your date of birth?",
-    voice="Rachel",
-    model="eleven_turbo_v2_5",
-    voice_settings=VoiceSettings(
-        stability=0.8, # Higher stability means more consistent, less emotive
-        similarity_boost=0.7,
-        style=0.0, # Keep style low to prevent exaggerated acting
-        use_speaker_boost=True
-    ),
-    stream=True
-)
-```
-
-## Level 4: Strategic Use of Filler Words and Backchannels
-
-Humans use filler words. We say "um," "uh," "like," and "you know." We also use backchannels. When someone else is speaking, we say "right," "got it," or "hmm" to show we are listening.
-
-Injecting these elements buys you time while your LLM generates a response.
-
-> Watch out for this: Filler words in the wrong context sound worse than silence. If a user says "My house is on fire," and your agent replies with "Ummm, let me see...", it sounds psychotic. Only use filler words for low stakes, informational queries.
-
-## Keyterm Boosting Deep Dive
-
-Natural conversation relies on mutual understanding. If the agent constantly mishears the user's name, company product, or technical jargon, the illusion shatters. At scale, this is the number one cause of abandoned calls.
-
-Speech to Text (STT) engines like Deepgram allow you to boost specific keyterms. Let us say you are building an agent for a cloud computing company. Users will say words like "Kubernetes," "Docker," and "VPC."
-
-Here is how you implement keyterm boosting using the real Deepgram SDK to prevent misrecognitions:
-
-```python
-from deepgram import DeepgramClient, LiveTranscriptionEvents, LiveOptions
-
-deepgram = DeepgramClient("YOUR_DEEPGRAM_API_KEY")
-connection = deepgram.listen.websocket.v("1")
-
-# Configure production ready STT options
-options = LiveOptions(
-    model="nova-2",
-    language="en",
-    smart_format=True,
-    encoding="linear16",
-    channels=1,
-    sample_rate=16000,
-    interim_results=True,
-    # This is the magic parameter for vocabulary accuracy
-    keywords=[
-        "Kubernetes:2", # Boost weight of 2
-        "Docker:1.5",
-        "VPC:2",
-        "Tough Tongue AI:3" # Strongly boost your own brand name
-    ]
-)
-
-connection.start(options)
-```
-
-By maintaining a dynamic glossary of user data and injecting it into the STT context, your agent suddenly seems like an active, attentive listener.
-
-## Emotional Tone Matching Based on Context
-
-A major breakthrough in voice AI is dynamic tone adaptation. If a user is frustrated, a cheerful agent will only make them angrier.
-
-This requires passing a context flag to the TTS engine. Providers like ElevenLabs allow you to guide the model by prepending context cues that are not spoken out loud. You simply add an acting direction in brackets.
-
-Here is the real world implementation of how you stream text to speech while injecting emotional context:
-
-```python
-import asyncio
-from openai import AsyncOpenAI
 from elevenlabs.client import ElevenLabs
 
-openai_client = AsyncOpenAI()
-eleven_client = ElevenLabs()
+client = ElevenLabs(api_key=os.environ["ELEVENLABS_API_KEY"])
 
-async def generate_and_speak(user_input: str, user_sentiment: str):
-    # Determine the acting direction
-    emotional_cue = "[Apologetic and soft, speaking slowly]" if user_sentiment == "angry" else "[Helpful and upbeat]"
+audio = client.text_to_speech.stream(
+    voice_id="YOUR_VOICE_ID",
+    model_id="eleven_v4_turbo",  # the real-time v4 model
+    text="[sighs] I'm sorry, that flight is cancelled... I can get you on the next one.",
+)
 
-    # Generate the response
-    response = await openai_client.chat.completions.create(
-        model="gpt-4o",
-        messages=[{"role": "user", "content": user_input}],
-        stream=True
-    )
-
-    # We yield the emotional cue first, hidden from the user but read by ElevenLabs
-    def \text_iterator():
-        yield emotional_cue + " "
-        # In a real app, you would yield chunks asynchronously and handle the blocking ElevenLabs client in a thread
-        # For simplicity, we assume a compatible stream handler
-        yield "I completely understand why you are frustrated."
-
-    # Send the stream to ElevenLabs
-    audio_stream = eleven_client.generate(
-        text=\text_iterator(),
-        voice="Rachel",
-        model="eleven_turbo_v2_5",
-        stream=True
-    )
-
-    # Play the stream chunks...
+with open("reply.mp3", "wb") as f:
+    for chunk in audio:
+        f.write(chunk)
 ```
 
-## Voice Agent Architecture Pipeline
+Pick a voice that suits the feeling. ElevenLabs says tags work best when the voice [was trained on that delivery](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices). Use one tag per turn at most.
 
-Here is a visual breakdown of how these components fit together in a real time production voice loop:
+## How do you set a speaking style with Gemini TTS?
 
-```text
-+-----------+       +-------------------+       +-----------------------+
-|   User    |       | STT Engine        |       | LLM (System Prompt)   |
-|  Speech   | ----> | (Deepgram)        | ----> | (Text Generation)     |
-|           |       | *Keyterm Boosted* |       | *Conversational Tone* |
-+-----------+       +-------------------+       +-----------------------+
-                                                            |
-                                                            v
-+-----------+       +-------------------+       +-----------------------+
-|   User    |       | TTS Engine        |       | Audio Processing      |
-|  Listens  | <---- | (ElevenLabs)      | <---- | (Context Injection)   |
-|           |       | *Tone Matched*    |       | *Filler Word Logic*   |
-+-----------+       +-------------------+       +-----------------------+
+Gemini 3.8 treats your text as the exact script. Directions go in a separate `style` field, so they are not read aloud.
+
+```python
+# pip install google-genai
+import base64
+
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+result = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
+        "type": "user_input",
+        "content": [{
+            "type": "text",
+            "text": "I'm sorry about the wait. <short pause> Your refund went through today.",
+            "annotations": [{"type": "speech_metadata", "style": "calm, warm and unhurried"}],
+        }],
+    }],
+    response_format={"type": "audio"},
+    generation_config={"speech_config": [{"voice": "Sulafat"}]},
+)
+
+with open("reply.wav", "wb") as f:
+    f.write(base64.b64decode(result.output_audio.data))
 ```
 
-## TTS Setup Comparison
+Google builds this model for [reading exact text](https://ai.google.dev/gemini-api/docs/speech-generation). For live talk, it points to its Live API.
 
-How do these techniques stack up against basic defaults in a production environment?
+We checked both samples against the docs, and checked that the calls exist in the current packages. We did not make paid requests.
 
-| Feature              | Default TTS Setup        | Prompt-Tuned TTS                | Production Engineered Setup        |
-| :------------------- | :----------------------- | :------------------------------ | :--------------------------------- |
-| **Call Duration**    | 1.2 minutes average      | 2.5 minutes average             | 4.1 minutes average                |
-| **Response Style**   | Long, robotic paragraphs | Short, conversational sentences | Short sentences with forced pauses |
-| **Latency Handling** | 2000ms dead silence      | 1500ms silence                  | 300ms (via instant filler words)   |
-| **Emotional Range**  | Always cheerful          | Flat or generic                 | Adapts to user sentiment           |
-| **Domain Accuracy**  | 75% on technical terms   | 80% on technical terms          | 98% via STT keyterm boosting       |
+## Should an AI that sounds human say it is an AI?
 
-## How Tough Tongue AI Helps
+Yes. OpenAI's rules [require a clear notice](https://developers.openai.com/api/docs/guides/text-to-speech) that the voice is AI-generated, and laws in several places do too. Our [guide to AI calling rules](/blog/ai-calling-compliance-guide-2026-fcc-tcpa-global-regulations) covers them by country. The UNC study suggests honesty and a natural voice can go together.
 
-Building this infrastructure from scratch is incredibly complex. You have to juggle websockets, manage audio buffers, inject SSML dynamically, and handle sentiment analysis all within 500 milliseconds.
+<QuickCheck
+  q="You move a script with <break> and <emphasis> tags to ElevenLabs v4. What should you do?"
+  options={[
+    'Nothing: SSML works everywhere',
+    'Replace them with ellipses, capitals and audio tags',
+    'Add more <break> tags',
+    'Put the tags inside square brackets',
+  ]}
+  answer={1}
+  why="ElevenLabs v4 and v3 do not support SSML break tags. They take punctuation, capitals and tags such as [sighs]."
+/>
 
-Tough Tongue AI handles all of this natively. Our platform is designed specifically for realistic voice interactions. We provide built in controls for conversational pacing, automatic filler word injection, and deep integrations with top tier STT and TTS providers like Deepgram and ElevenLabs.
+## Frequently asked questions
 
-With Tough Tongue AI, you do not need to write complex middleware to manage prosody or latency. You simply define your agent's personality, and our engine automatically translates that into human sounding speech, complete with natural pauses, emotional tone matching, and flawless interruption handling.
+### Can I use SSML with any text-to-speech provider?
 
-## FAQ
+No. ElevenLabs v4 and v3 do not support SSML break tags. Cartesia supports a short list of tags such as break, speed and spell. Amazon Polly supports the most, but not every tag works on every voice.
 
-### Can I use SSML with any TTS provider?
+### What replaces OpenAI gpt-4o-mini-tts?
 
-A: Most enterprise providers like Google, AWS, and Azure heavily rely on SSML. However, newer models like ElevenLabs and OpenAI often prefer natural language prompting over strict SSML tags. You have to tailor your approach to the specific vendor.
+OpenAI says to move to gpt-realtime-2.1-mini through its Realtime API. The models gpt-4o-mini-tts, tts-1 and tts-1-hd shut down on 6 January 2027. OpenAI warns that the new model can change the wording of your script.
 
-### Do filler words annoy users?
+### Do filler words annoy callers?
 
-A: If overused, yes. The key is strategic placement. Use them only when the system needs to buy time for processing a complex query, or to acknowledge a long statement from the user. Never use them during an emergency or high stakes interaction.
+They can if they are overused. In a field test with 11,000 truck drivers, fillers made people respond more often and talk for longer. Use them rarely, where a person would really stop to think.
 
-### How do I handle users interrupting the AI?
+### How do I add a pause to an AI voice?
 
-A: You need a robust Voice Activity Detection (VAD) system like Silero. When the VAD detects the user speaking, you must instantly flush the TTS audio buffer and send a kill signal to your playback thread. If you do not flush the buffer, the agent will keep talking over the user.
+Start with a comma, a full stop or an ellipsis. For a fixed pause, use a break tag in Cartesia, Amazon Polly or ElevenLabs Flash v2.5, [pause] in Google Chirp 3: HD, and &lt;short pause> in Gemini 3.8 TTS.
 
-### Is it better to use voice cloning or default voices?
+## Related guides
 
-A: Voice cloning adds a personal touch, but clones often lack the dynamic emotional range of highly trained default voices from premium providers. For a highly empathetic use case, a high quality default voice usually performs better.
+- [Best TTS models for voice agents: price and speed](/blog/best-tts-text-to-speech-models-voice-agents-2026)
+- [Cartesia vs ElevenLabs for voice agents](/blog/cartesia-vs-elevenlabs-tts-voice-agents-2026)
+- [What is text to speech?](/blog/what-is-text-to-speech-tts-how-ai-speaks-2026)
 
-### How fast does sentiment analysis need to be for voice?
+## Sources
 
-A: It needs to be near instantaneous. You should use a fast classifier or prompt a small, quantized local model (like Llama 3 8B) to flag sentiment in under 50 milliseconds, ensuring it does not add to your overall latency budget.
+All read on 1 January 2027.
+
+- [ElevenLabs: text to speech best practices](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) and [models](https://elevenlabs.io/docs/overview/models)
+- [Cartesia: SSML tags](https://docs.cartesia.ai/build-with-cartesia/capability-guides/ssml-tags) and [prompting tips](https://docs.cartesia.ai/build-with-cartesia/capability-guides/prompting-tips)
+- [Google: Gemini speech generation](https://ai.google.dev/gemini-api/docs/speech-generation) and [Chirp 3: HD](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd)
+- [Amazon Polly: supported SSML tags](https://docs.aws.amazon.com/polly/latest/dg/supportedtags.html)
+- [OpenAI: text to speech](https://developers.openai.com/api/docs/guides/text-to-speech) and [voice prompting](https://developers.openai.com/api/docs/guides/voice-prompting)
+- [LiveKit: prompting guide](https://docs.livekit.io/agents/start/prompting/)
+- [UNC Kenan-Flagler: voice chatbot study](https://www.kenan-flagler.unc.edu/news/making-voice-chatbots-more-effective-by-design/)
+- [Retell AI: hang-up rates](https://www.retellai.com/blog/ai-voice-agent-hang-up-rate) (14 December 2026)

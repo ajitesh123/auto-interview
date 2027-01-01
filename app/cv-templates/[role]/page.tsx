@@ -4,7 +4,10 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import DomainLayout from '@/components/domain/DomainLayout'
 import MockInterviewCTA from '@/components/ai/MockInterviewCTA'
+import MockInterviewButton from '@/components/ai/MockInterviewButton'
+import { CopyButton } from '@/components/roleKits/KitClient'
 import { CV_ROLES } from '@/data/cvRolesData'
+import type { CVRoleData } from '@/data/cvRolesData'
 import { ROLE_KITS } from '@/data/roleKits'
 import { ROLE_HUBS } from '@/data/roleHubs'
 import { CV_DEEP } from '@/data/cvDeep'
@@ -96,6 +99,218 @@ const FRESHER_FORMAT = [
   ],
   ['Skills', 'Tools and languages you can answer questions on. Leave out “hard-working”.'],
 ]
+
+/** Nearby jobs for each page, closest first. Every role is linked from at least one other. */
+const RELATED: Record<string, string[]> = {
+  'software-engineer': [
+    'full-stack-developer',
+    'devops-engineer',
+    'frontend-developer',
+    'machine-learning-engineer',
+    'cybersecurity-analyst',
+  ],
+  'product-manager': [
+    'business-analyst',
+    'scrum-master',
+    'ui-ux-designer',
+    'data-analyst',
+    'marketing-manager',
+  ],
+  'sales-sdr': [
+    'account-executive',
+    'customer-success-manager',
+    'marketing-manager',
+    'business-analyst',
+    'fresher',
+  ],
+  'data-analyst': [
+    'business-analyst',
+    'data-scientist',
+    'financial-analyst',
+    'product-manager',
+    'fresher',
+  ],
+  fresher: [
+    'internship-resume',
+    'data-analyst',
+    'software-engineer',
+    'sales-sdr',
+    'human-resources-specialist',
+  ],
+  'devops-engineer': [
+    'software-engineer',
+    'cybersecurity-analyst',
+    'full-stack-developer',
+    'machine-learning-engineer',
+    'scrum-master',
+  ],
+  'frontend-developer': [
+    'full-stack-developer',
+    'ui-ux-designer',
+    'software-engineer',
+    'devops-engineer',
+    'internship-resume',
+  ],
+  'full-stack-developer': [
+    'frontend-developer',
+    'software-engineer',
+    'devops-engineer',
+    'ui-ux-designer',
+    'internship-resume',
+  ],
+  'data-scientist': [
+    'machine-learning-engineer',
+    'data-analyst',
+    'business-analyst',
+    'software-engineer',
+    'financial-analyst',
+  ],
+  'machine-learning-engineer': [
+    'data-scientist',
+    'software-engineer',
+    'devops-engineer',
+    'data-analyst',
+    'full-stack-developer',
+  ],
+  'cybersecurity-analyst': [
+    'devops-engineer',
+    'software-engineer',
+    'business-analyst',
+    'data-analyst',
+    'fresher',
+  ],
+  'ui-ux-designer': [
+    'frontend-developer',
+    'product-manager',
+    'marketing-manager',
+    'full-stack-developer',
+    'internship-resume',
+  ],
+  'account-executive': [
+    'sales-sdr',
+    'customer-success-manager',
+    'marketing-manager',
+    'business-analyst',
+    'financial-analyst',
+  ],
+  'customer-success-manager': [
+    'account-executive',
+    'sales-sdr',
+    'product-manager',
+    'business-analyst',
+    'human-resources-specialist',
+  ],
+  'financial-analyst': [
+    'business-analyst',
+    'data-analyst',
+    'data-scientist',
+    'account-executive',
+    'internship-resume',
+  ],
+  'business-analyst': [
+    'data-analyst',
+    'product-manager',
+    'scrum-master',
+    'financial-analyst',
+    'customer-success-manager',
+  ],
+  'scrum-master': [
+    'business-analyst',
+    'product-manager',
+    'software-engineer',
+    'devops-engineer',
+    'human-resources-specialist',
+  ],
+  'marketing-manager': [
+    'sales-sdr',
+    'product-manager',
+    'ui-ux-designer',
+    'account-executive',
+    'business-analyst',
+  ],
+  'human-resources-specialist': [
+    'scrum-master',
+    'marketing-manager',
+    'customer-success-manager',
+    'business-analyst',
+    'fresher',
+  ],
+  'internship-resume': [
+    'fresher',
+    'data-analyst',
+    'software-engineer',
+    'marketing-manager',
+    'financial-analyst',
+  ],
+}
+
+type Sample = NonNullable<CVRoleData['sample']>
+
+/** The sample as plain text, in the same order as on the page, to paste into a Word file. */
+const sampleText = (s: Sample) =>
+  [
+    s.name,
+    s.headline,
+    s.contact,
+    `\nSUMMARY\n${s.summary}`,
+    '\nEXPERIENCE',
+    ...s.experience.map(
+      (e) => `${e.role}, ${e.org}, ${e.dates}\n${e.bullets.map((b) => `• ${b}`).join('\n')}\n`
+    ),
+    ...(s.projects?.length
+      ? [`PROJECTS\n${s.projects.map((p) => `${p.name}: ${p.line}`).join('\n')}\n`]
+      : []),
+    `SKILLS\n${s.skills.join('\n')}`,
+    `\nEDUCATION\n${s.education}`,
+  ].join('\n')
+
+function SampleResume({ s }: { s: Sample }) {
+  const h = 'mt-6 border-b border-border pb-1 text-small font-bold text-fg'
+  return (
+    <div className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border sm:p-8 md:p-10">
+      <h3 className="text-h3 font-bold text-fg">{s.name}</h3>
+      <p className="mt-1 text-body text-fg">{s.headline}</p>
+      <p className="mt-1 break-words text-small text-fg-2">{s.contact}</p>
+      <h4 className={h}>Summary</h4>
+      <p className="mt-2 text-body text-fg-2">{s.summary}</p>
+      <h4 className={h}>Experience</h4>
+      {s.experience.map((e) => (
+        <div key={e.role + e.org} className="mt-3">
+          <p className="flex flex-wrap justify-between gap-x-4 text-body text-fg">
+            <span>
+              <span className="font-semibold">{e.role}</span>, {e.org}
+            </span>
+            <span className="text-small text-fg-2">{e.dates}</span>
+          </p>
+          <ul className="mt-1.5 list-disc space-y-1.5 pl-5 text-body text-fg-2">
+            {e.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {s.projects && s.projects.length > 0 && (
+        <>
+          <h4 className={h}>Projects</h4>
+          {s.projects.map((p) => (
+            <p key={p.name} className="mt-2 text-body text-fg-2">
+              <span className="font-semibold text-fg">{p.name}: </span>
+              {p.line}
+            </p>
+          ))}
+        </>
+      )}
+      <h4 className={h}>Skills</h4>
+      <ul className="mt-2 space-y-1 text-body text-fg-2">
+        {s.skills.map((k) => (
+          <li key={k}>{k}</li>
+        ))}
+      </ul>
+      <h4 className={h}>Education</h4>
+      <p className="mt-2 text-body text-fg-2">{s.education}</p>
+    </div>
+  )
+}
 
 const pl = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const kicker = 'text-caption font-semibold uppercase tracking-[0.08em]'
@@ -217,13 +432,14 @@ export default async function RoleCVPage({ params }: PageProps) {
     notFound()
   }
 
-  const allRoles = Object.values(CV_ROLES)
+  const related = (RELATED[roleData.slug] ?? []).map((s) => CV_ROLES[s]).filter(Boolean)
+  const sample = roleData.sample
   const hub = ROLE_HUBS[roleData.slug]
   const kit = ROLE_KITS[roleData.slug] && hub
   const r = roleData.roleName
   const deep = CV_DEEP[roleData.slug]
   const short = r.replace(/\s*\(.*\)$/, '')
-  const updated = deep?.updated ?? UPDATED_ON[roleData.slug] ?? UPDATED
+  const updated = deep?.updated ?? roleData.updated ?? UPDATED_ON[roleData.slug] ?? UPDATED
   const faqs = deep ? deep.faqs : roleData.faqs
   // The sample on this page in the resume builder's shape (lib/cvPrefill.ts)
   const prefill = deep
@@ -231,7 +447,9 @@ export default async function RoleCVPage({ params }: PageProps) {
         deep.sample,
         (CAMPUS as unknown as Record<string, CampusExtras>)[roleData.slug]
       )
-    : cvRoleToResumeData(roleData)
+    : sample
+      ? sampleToResumeData(sample)
+      : cvRoleToResumeData(roleData)
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -327,24 +545,24 @@ export default async function RoleCVPage({ params }: PageProps) {
                   )}
                 </p>
                 <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
-                  <StartInBuilderButton data={prefill} roleName={short} note />
+                  <StartInBuilderButton data={prefill} roleName={short} note={Boolean(deep)} />
                   {deep ? (
                     <a href={deep.docx} download className={btnSecondary}>
                       <DownloadIcon />
                       Download the Word CV
                     </a>
                   ) : (
-                    <a href="#download" className={btnSecondary}>
+                    <Link href="/cv-templates#ats" className={btnSecondary}>
                       <DownloadIcon />
-                      Get the template
-                    </a>
+                      Get the Word file, no tables
+                    </Link>
                   )}
                 </div>
-                <p className="mt-4 text-small text-fg-3">
-                  {deep
-                    ? `On this page: 3 resume examples · ${deep.scan.n} real job posts counted · ${deep.bulletBank.reduce((n, g) => n + g.bullets.length, 0)} bullets to fill in · the Word template · ${pl(faqs.length, 'FAQ')}`
-                    : `On this page: the template · ${roleData.atsKeywords.length} keywords · ${roleData.sampleBullets.length} sample bullets · skills · do and don't · ${pl(faqs.length, 'FAQ')}`}
-                </p>
+                {deep && (
+                  <p className="mt-4 text-small text-fg-3">
+                    {`On this page: 3 resume examples · ${deep.scan.n} real job posts counted · ${deep.bulletBank.reduce((n, g) => n + g.bullets.length, 0)} bullets to fill in · the Word template · ${pl(faqs.length, 'FAQ')}`}
+                  </p>
+                )}
               </header>
               {deep && <LevelPicker levels={deep.levels} role={short} />}
             </div>
@@ -353,19 +571,17 @@ export default async function RoleCVPage({ params }: PageProps) {
               <div className="mt-8 flex flex-col gap-4 rounded-3xl bg-sun-soft p-5 text-small sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <span>
                   <span className="block font-semibold text-fg">
-                    Applying in India? Use the one-page table CV.
+                    Have the template? Now write each line.
                   </span>
                   <span className="text-fg-2">
-                    Our {kit.roleName} CV guide has a free Word template in the Indian campus format
-                    (marks, positions of responsibility), bullet examples and keywords from real job
-                    posts.
+                    Our {kit.shortName} guide shows how, and has the campus table CV in Word.
                   </span>
                 </span>
                 <Link
                   href={`/${roleData.slug}/resume`}
                   className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-surface px-5 py-2 font-semibold text-fg ring-1 ring-inset ring-border-strong transition-colors duration-fast hover:bg-surface/70"
                 >
-                  Open the {kit.roleName} CV guide →
+                  {kit.roleName} resume, line by line →
                 </Link>
               </div>
             )}
@@ -406,6 +622,14 @@ export default async function RoleCVPage({ params }: PageProps) {
                 <Link href="/ats-resume-checker" className={link}>
                   free ATS resume checker
                 </Link>
+                . If a portal accepts only Word, use the{' '}
+                <a
+                  href="/downloads/resume-templates/ats-friendly-resume-format-fresher.docx"
+                  download
+                  className={link}
+                >
+                  fresher format with no tables
+                </a>
                 . All our roles are on the{' '}
                 <Link href="/cv-templates" className={link}>
                   resume format in Word
@@ -413,6 +637,36 @@ export default async function RoleCVPage({ params }: PageProps) {
                 page.
               </p>
             </Section>
+          )}
+
+          {sample && !deep && (
+            <>
+              <Section
+                id="sample"
+                meta="Full sample · made-up person and numbers"
+                title={`${short} resume sample, one page`}
+              >
+                <div className="mb-4 flex justify-end">
+                  <CopyButton text={sampleText(sample)} label="Copy the sample" />
+                </div>
+                <SampleResume s={sample} />
+              </Section>
+              {roleData.layout && (
+                <Section id="layout" meta="Section by section" title="What to put where">
+                  <dl className="grid gap-4 md:grid-cols-2">
+                    {roleData.layout.map((l) => (
+                      <div
+                        key={l.part}
+                        className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
+                      >
+                        <dt className="text-h4 font-bold text-fg">{l.part}</dt>
+                        <dd className="mt-1 text-body text-fg-2">{l.note}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </Section>
+              )}
+            </>
           )}
 
           {deep && (
@@ -572,65 +826,40 @@ export default async function RoleCVPage({ params }: PageProps) {
 
           <Section
             id="download"
-            meta={
-              deep ? 'For US and global applications' : 'Template · Word and Google Docs · Free'
-            }
+            meta="Word and Google Docs · free"
             title={
-              deep
-                ? `A one-column ${short} resume for US applications`
-                : `Download a ${r} resume template`
-            }
-            intro={
-              <>
-                Both links open the bullet-point template published free by Harvard&apos;s Mignone
-                Center for Career Success (
-                <a href={HARVARD_PAGE} target="_blank" rel="noopener noreferrer" className={link}>
-                  its page
-                </a>
-                ). One column, real text, nothing in the header or footer. We are not affiliated
-                with Harvard; fill it with the {r} keywords and bullets on this page.
-              </>
+              deep ? `A plain ${short} resume without tables` : `${short} resume files for Word`
             }
           >
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-              {[
-                {
-                  tag: 'Word (.docx)',
-                  title: 'Edit in Word, LibreOffice or Pages',
-                  body: 'Downloads the .docx straight from Harvard’s site. Best when a job portal asks for a Word file or you want to keep a master copy offline.',
-                  href: roleData.docxUrl,
-                  cta: 'Download the .docx',
-                },
-                {
-                  tag: 'Google Docs',
-                  title: 'Make your own copy in Google Drive',
-                  body: 'The link asks you to make a copy, so you edit your own file. When you finish: File → Download → PDF or Microsoft Word.',
-                  href: roleData.gdocsUrl,
-                  cta: 'Open in Google Docs',
-                },
-              ].map((c) => (
-                <div
-                  key={c.tag}
-                  className="flex flex-col justify-between rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6"
+            <div className="rounded-3xl bg-sun-soft p-5 sm:p-8">
+              <Link href="/cv-templates#ats" className={btnSecondary}>
+                <DownloadIcon />
+                Table-free Word resume
+              </Link>
+              <p className="mt-4 max-w-prose text-small text-fg-2">
+                Or use Harvard&apos;s free bullet template (
+                <a href={HARVARD_PAGE} target="_blank" rel="noopener noreferrer" className={link}>
+                  source
+                </a>
+                ; we are not affiliated):{' '}
+                <a
+                  href={roleData.docxUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={link}
                 >
-                  <div>
-                    <span className="inline-flex h-6 items-center rounded-full bg-sun-soft px-2.5 text-caption font-medium text-fg-2">
-                      {c.tag}
-                    </span>
-                    <h3 className="mt-3 text-h4 font-bold text-fg">{c.title}</h3>
-                    <p className="mt-2 text-small text-fg-2">{c.body}</p>
-                  </div>
-                  <a
-                    href={c.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${btnSecondary} mt-6 w-full`}
-                  >
-                    {c.cta}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              ))}
+                  Word
+                </a>{' '}
+                ·{' '}
+                <a
+                  href={roleData.gdocsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={link}
+                >
+                  Google Docs
+                </a>
+              </p>
             </div>
           </Section>
 
@@ -639,44 +868,49 @@ export default async function RoleCVPage({ params }: PageProps) {
               {/* ---------- Keywords ---------- */}
               <Section
                 id="keywords"
-                meta={`${roleData.atsKeywords.length} terms · use the ones you can back up`}
-                title={`${r} keywords to use, if you have done the work`}
+                meta={`${roleData.atsKeywords.length} terms`}
+                title={`${short} resume keywords`}
                 intro={
                   <>
-                    Recruiters search applicant tracking systems for the skills a job post names.
-                    Use the post&apos;s own words for the work you have done, in your bullets and
-                    skills line. To see which words a specific post uses, paste it into the{' '}
+                    Use only what you have done. To compare with one post, try the{' '}
                     <Link href="/resume-keyword-checker" className={link}>
-                      free resume keyword checker
+                      resume keyword checker
                     </Link>
                     .
                   </>
                 }
               >
-                <ul className="flex flex-wrap gap-2">
-                  {roleData.atsKeywords.map((kw) => (
-                    <li
-                      key={kw}
-                      className="max-w-full break-words rounded-full bg-surface px-3 py-1.5 text-caption font-medium text-fg ring-1 ring-border"
-                    >
-                      {kw}
-                    </li>
-                  ))}
-                </ul>
+                {sample ? (
+                  <dl className="grid gap-4 sm:grid-cols-2">
+                    {roleData.skillsMatrix.map((g) => (
+                      <div
+                        key={g.category}
+                        className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border"
+                      >
+                        <dt className="text-h4 font-bold text-fg">{g.category}</dt>
+                        <dd className="mt-2 text-body text-fg-2">{g.skills.join(', ')}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <ul className="flex flex-wrap gap-2">
+                    {roleData.atsKeywords.map((kw) => (
+                      <li
+                        key={kw}
+                        className="max-w-full break-words rounded-full bg-surface px-3 py-1.5 text-caption font-medium text-fg ring-1 ring-border"
+                      >
+                        {kw}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Section>
 
               {/* ---------- Bullets ---------- */}
               <Section
                 id="bullets"
                 meta={`${roleData.sampleBullets.length} samples · made-up numbers`}
-                title={`${r} resume bullet examples`}
-                intro={
-                  <>
-                    Each sample follows one pattern: what you did, how it was measured, and how you
-                    did it. The numbers are invented to show the shape; replace them with your own,
-                    and be ready to explain each one in an interview.
-                  </>
-                }
+                title={`${short} resume bullet examples`}
               >
                 <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {roleData.sampleBullets.map((item, idx) => (
@@ -685,37 +919,26 @@ export default async function RoleCVPage({ params }: PageProps) {
                       className="rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border md:p-6"
                     >
                       <div className={`${kicker} text-fg-3`}>
-                        {String(idx + 1).padStart(2, '0')} · {item.heading}
+                        {sample
+                          ? item.heading
+                          : `${String(idx + 1).padStart(2, '0')} · ${item.heading}`}
                       </div>
                       <p className="mt-3 text-body text-fg">{item.bullet}</p>
                       <p className="mt-3 rounded-2xl bg-sun-soft px-4 py-3 text-small text-fg-2">
-                        <span className="font-semibold text-fg">Result line: </span>
                         {item.metric}
                       </p>
                     </li>
                   ))}
                 </ol>
-                <div className="mt-6 rounded-3xl bg-leaf-soft p-5 sm:p-8">
-                  <p className="text-h4 font-bold text-fg">
-                    Put these bullets and skills into a CV you can edit
-                  </p>
-                  <p className="mb-4 mt-1 max-w-prose text-small text-fg-2">
-                    The builder opens with the {roleData.sampleBullets.length} sample bullets and
-                    the skills list below already in place. The numbers are made up, so change each
-                    line to your own before you download.
-                  </p>
-                  <StartInBuilderButton data={prefill} roleName={short} />
-                </div>
               </Section>
             </>
           )}
           {/* ---------- Skills ---------- */}
-          {!deep && (
+          {!deep && !sample && (
             <Section
               id="skills"
               meta={pl(roleData.skillsMatrix.length, 'group')}
-              title={`Your ${r} skills section, grouped`}
-              intro="Group skills the way a recruiter reads them, and list only what you could be asked about."
+              title={`${short} skills, grouped`}
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {roleData.skillsMatrix.map((matrix) => (
@@ -747,29 +970,23 @@ export default async function RoleCVPage({ params }: PageProps) {
               {/* ---------- Do / Don't ---------- */}
               <Section
                 id="rules"
-                meta={pl(roleData.dosAndDonts.length, 'pair')}
-                title={`Do and don't for a ${r} resume`}
+                meta={pl(roleData.dosAndDonts.length, 'mistake')}
+                title={`${short} resume mistakes, and the fix`}
               >
                 <ul className="space-y-3">
                   {roleData.dosAndDonts.map((rule) => (
                     <li key={rule.do} className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                      <div className="flex gap-3 rounded-2xl bg-leaf-soft p-4 text-small ring-1 ring-inset ring-leaf/25">
-                        <span aria-hidden="true" className="mt-0.5 font-semibold text-leaf">
-                          ✓
-                        </span>
-                        <span>
-                          <span className="font-semibold text-fg">Do: </span>
-                          <span className="text-fg-2">{rule.do}</span>
-                        </span>
-                      </div>
                       <div className="flex gap-3 rounded-2xl bg-sun-soft p-4 text-small ring-1 ring-inset ring-sun/40">
                         <span aria-hidden="true" className="mt-0.5 font-semibold text-fg">
                           ✕
                         </span>
-                        <span>
-                          <span className="font-semibold text-fg">Don&apos;t: </span>
-                          <span className="text-fg-2">{rule.dont}</span>
+                        <span className="text-fg">{rule.dont}</span>
+                      </div>
+                      <div className="flex gap-3 rounded-2xl bg-leaf-soft p-4 text-small ring-1 ring-inset ring-leaf/25">
+                        <span aria-hidden="true" className="mt-0.5 font-semibold text-leaf">
+                          ✓
                         </span>
+                        <span className="text-fg-2">{rule.do}</span>
                       </div>
                     </li>
                   ))}
@@ -779,53 +996,30 @@ export default async function RoleCVPage({ params }: PageProps) {
           )}
           {/* ---------- Next steps ---------- */}
           {!deep && (
-            <Section id="next" meta="3 free tools · no sign-up" title="Then make it fit one job">
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <Section id="next" meta="Next" title={`After the ${short} resume`}>
+              <ul className="flex flex-wrap gap-3">
                 {[
-                  {
-                    href: '/resume-keyword-checker',
-                    k: 'Step 1 · Check',
-                    t: 'Match your CV to a job post',
-                    b: 'Paste the post and your resume; see which of its skills you already name.',
-                  },
-                  {
-                    href: '/star-method',
-                    k: 'Step 2 · Prepare',
-                    t: 'Turn a bullet into a STAR answer',
-                    b: 'Write the story behind your best bullet and time it out loud.',
-                  },
-                  kit
-                    ? {
-                        href: `/${roleData.slug}`,
-                        k: 'Step 3 · Learn',
-                        t: `${kit.roleName} interview hub`,
-                        b: 'Real reported questions, pay and what the loop looks like.',
-                      }
+                  { href: '/ats-resume-checker', t: 'Check the finished file' },
+                  { href: '/cover-letter', t: 'Write the cover letter' },
+                  hub
+                    ? { href: `/${roleData.slug}`, t: `${hub.roleName} interview guide` }
                     : {
-                        href: '/cover-letter',
-                        k: 'Step 3 · Write',
-                        t: 'Write the cover letter',
-                        b: 'A short letter that points at the same two or three results.',
+                        href: `/interview-questions/${roleData.slug}`,
+                        t: `${short} interview questions`,
                       },
                 ].map((c) => (
-                  <Link
-                    key={c.href}
-                    href={c.href}
-                    className="group relative rounded-3xl bg-surface p-5 shadow-lift ring-1 ring-border transition-transform duration-base hover:-translate-y-1 md:p-6"
-                  >
-                    <div className={`${kicker} text-fg-3`}>{c.k}</div>
-                    <h3 className="mt-2 text-h4 font-bold text-fg">
-                      {c.t}{' '}
-                      <span
-                        aria-hidden="true"
-                        className="inline-block transition-transform duration-fast group-hover:translate-x-0.5"
-                      >
-                        →
-                      </span>
-                    </h3>
-                    <p className="mt-2 text-small text-fg-2">{c.b}</p>
-                  </Link>
+                  <li key={c.href}>
+                    <Link href={c.href} className={btnSecondary}>
+                      {c.t} <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
                 ))}
+              </ul>
+              <div className="mt-6">
+                <MockInterviewButton
+                  label={`Practise ${short} questions out loud`}
+                  caption={false}
+                />
               </div>
             </Section>
           )}
@@ -857,31 +1051,28 @@ export default async function RoleCVPage({ params }: PageProps) {
           {/* ---------- Other roles ---------- */}
           <section aria-labelledby="roles-t" className="py-10 md:py-14">
             <h2 id="roles-t" className={`${kicker} text-fg-3`}>
-              Resume templates for {allRoles.length - 1} other roles
+              Close to {short}
             </h2>
-            <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {allRoles
-                .filter((x) => x.slug !== roleData.slug)
-                .map((x) => (
-                  <li key={x.slug}>
-                    <Link
-                      href={`/cv-templates/${x.slug}`}
-                      className="flex h-full min-h-11 flex-col rounded-3xl bg-surface p-4 ring-1 ring-border transition-transform duration-fast hover:-translate-y-0.5"
-                    >
-                      <span className="text-small font-semibold text-fg">{x.roleName}</span>
-                      <span className="mt-1 text-caption text-fg-3">{x.category}</span>
-                    </Link>
-                  </li>
-                ))}
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {related.map((x) => (
+                <li key={x.slug}>
+                  <Link href={`/cv-templates/${x.slug}`} className={btnSecondary}>
+                    {x.roleName.replace(/\s*\(.*\)$/, '')}{' '}
+                    {CV_DEEP[x.slug] ? 'resume examples' : 'resume template'}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
         </div>
 
-        <MockInterviewCTA
-          roleName={r}
-          title="Your resume gets the call. Practise what comes next."
-          questions={ctaQuestions}
-        />
+        {deep && (
+          <MockInterviewCTA
+            roleName={r}
+            title="Your resume gets the call. Practise what comes next."
+            questions={ctaQuestions}
+          />
+        )}
       </div>
     </DomainLayout>
   )

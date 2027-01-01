@@ -2,6 +2,8 @@
 // Rules: every number has an opened source; sample people, companies and colleges are fictional
 // and labelled; counts shown on the page are computed from `jobPosts`, never typed into prose.
 
+import type { KitGuide } from '@/data/roleKits/types'
+
 export interface Src {
   label: string
   url: string
@@ -39,7 +41,9 @@ export interface CoverLetterKit {
   h1: string
   /** directAnswer, faqs and portal text may use {n} {required} {requiredWord} {optional} {none} {checked}; filled from jobPosts. */
   directAnswer: string
-  checked: string // yyyy-mm-dd
+  checked: string // yyyy-mm-dd: the day the job posts were opened
+  /** yyyy-mm-dd: the day the page text last changed, if later than `checked` */
+  updated?: string
   evidence: { value: string; label: string; sub: string; href: string }[]
   jobPosts: JobPostCheck[]
   decision: {
@@ -51,6 +55,8 @@ export interface CoverLetterKit {
   lengthGuides: { label: string; sub: string; min: number; max: number; href: string }[]
   structure: { title: string; body: string }[]
   story: { title: string; body: string }[]
+  /** A table only this role needs, shown after the story paragraph */
+  guide?: KitGuide
   metricFinder: { kind: string; ask: string; example: string; noJob: string }[]
   rewrite: {
     weak: CoverLetterSample
@@ -61,7 +67,7 @@ export interface CoverLetterKit {
   portalAnswer: { question: string; body: string; src: Src }
   portals: { name: string; whatWeFound: string; doThis: string; src?: Src }[]
   india: { title: string; body: string }[]
-  ai: { finding: string; quote: string; src: Src; whatToDo: string[] }
+  ai: { finding: string; quote?: string; src: Src; whatToDo: string[] }
   /** Terms the letter checker looks for (role tools and words from the job posts). */
   checkerTerms: string[]
   mistakes: { mistake: string; fix: string }[]

@@ -7,9 +7,9 @@ export const lesson: Lesson = {
   title: 'How ChatGPT and Claude are trained',
   metaTitle: 'How Are LLMs Trained? Pretraining, Fine-Tuning and RLHF',
   metaDescription:
-    'How are ChatGPT and Claude trained? A simple guide to pretraining, instruction tuning, RLHF and Constitutional AI, and why base models differ from chat models.',
+    'How LLMs are trained, with numbers: 2 trillion tokens of pretraining, 27,540 written examples, 1.4 million human comparisons and one worked ranking.',
   h1: 'How ChatGPT and Claude are trained: pretraining, fine-tuning and RLHF',
-  tldr: 'LLMs like ChatGPT and Claude are trained in stages. First, pretraining on huge amounts of text creates a base model that can only continue text. Then instruction tuning on example conversations and reinforcement learning from feedback (from humans in RLHF, or from AI guided by written principles in Anthropic’s Constitutional AI) turn it into a helpful, safer assistant. Newer reasoning models add more reinforcement learning on problems with checkable answers.',
+  tldr: 'An LLM is trained in three passes. Pretraining: it reads a huge amount of text and learns to guess the next piece. Instruction tuning: people write example conversations and it copies the format. Feedback: people (RLHF) or an AI following written rules (Constitutional AI) compare its answers, and it is pushed toward the better ones. Reasoning models get a further round on problems whose answers can be checked.',
   minutes: 12,
   level: 'Beginner',
   steps: [
@@ -17,8 +17,49 @@ export const lesson: Lesson = {
       heading: 'The big picture: three stages',
       body: [
         'Think of a student preparing for a competitive exam. First they read every textbook they can find. Then a teacher shows them model answers in the right format. Finally, they write practice answers and a teacher grades them, and they adjust.',
-        'LLM training follows the same shape. Each stage builds on the one before. The first stage is by far the most expensive; the later stages are smaller but change the model’s behaviour the most.',
+        'LLM training follows the same shape. Each stage builds on the one before. Meta published how much data each stage of Llama 2 used, which makes the difference in size easy to see.',
       ],
+      visual: {
+        kind: 'compare',
+        label: 'Llama 2 · what each stage was fed',
+        title: 'Trillions of tokens first, then a small pile of human work',
+        corner: 'Stage',
+        columns: [
+          { name: 'Data used' },
+          { name: 'Who made it' },
+          { name: 'What the model learns' },
+        ],
+        rows: [
+          {
+            label: 'Pretraining',
+            cells: [
+              '2 trillion tokens',
+              'Text that already existed online',
+              'To continue any text',
+            ],
+          },
+          {
+            label: 'Instruction tuning',
+            cells: ['27,540 written examples', 'Hired annotators', 'To answer as an assistant'],
+          },
+          {
+            label: 'Feedback',
+            cells: [
+              '1,418,091 comparisons of answers',
+              'Hired annotators, in batches',
+              'Which of its answers people prefer',
+            ],
+          },
+        ],
+        note: 'Meta wrote that tens of thousands of examples were enough for the middle stage, so it stopped there.',
+        source: [
+          {
+            label: 'Touvron et al., Llama 2 paper (2023)',
+            url: 'https://arxiv.org/abs/2307.09288',
+          },
+        ],
+        updated: '1 Jan 2027',
+      },
       flow: [
         'Pretraining on internet text',
         'Base model',
@@ -30,7 +71,7 @@ export const lesson: Lesson = {
     {
       heading: 'Stage 1: Pretraining builds a base model',
       body: [
-        'In pretraining, the model reads a huge amount of text and practises one task: predict the next token. Every wrong guess nudges its billions of parameters a little. For Llama 2 70B, Karpathy estimates about 10 TB of text, about 6,000 GPUs and about 12 days, costing roughly $2 million.',
+        'In pretraining, the model reads a huge amount of text and practises one task: predict the next token. Every wrong guess nudges its billions of parameters a little. For Llama 2 70B, Karpathy estimates about 10 TB of text, about 6,000 GPUs and about 12 days, costing roughly $2 million. The paper lets you check him: it reports 1,720,320 GPU hours, and dividing that by 6,000 GPUs and 24 hours gives 11.9 days.',
         'The result is a base model. It has absorbed grammar, facts and patterns from its data, but it has no idea it is supposed to be an assistant. It is a document-completer: it continues whatever text you give it, in the style of the internet.',
       ],
       example: {
@@ -44,8 +85,26 @@ export const lesson: Lesson = {
       heading: 'Stage 2: Instruction tuning teaches the assistant format',
       body: [
         'Next comes supervised fine-tuning (SFT), also called instruction tuning. People write example conversations: a user’s request and an ideal assistant reply. For ChatGPT, OpenAI says human trainers wrote both sides of the conversation.',
-        'Training on these examples teaches the model the format and personality of a helpful assistant: answer the question, follow instructions, be polite, say when it does not know. This stage uses far less data than pretraining, so it is much cheaper.',
+        'Training on these examples teaches the model the format and personality of a helpful assistant: answer the question, follow instructions, be polite, say when it does not know. How much cheaper? OpenAI gave the computing bill for its InstructGPT models next to the bill for pretraining GPT-3.',
       ],
+      visual: {
+        kind: 'bars',
+        label: 'InstructGPT · computing used, in petaflop/s-days',
+        title: 'Both later stages together took under 2% of the pretraining compute',
+        rows: [
+          { label: 'Pretraining GPT-3 (175B)', value: 3640, display: '3,640' },
+          { label: 'Feedback stage (RLHF)', value: 60, display: '60', highlight: true },
+          { label: 'Instruction tuning (SFT)', value: 4.9, display: '4.9', highlight: true },
+        ],
+        note: '60 + 4.9 = 64.9, and 64.9 ÷ 3,640 = 1.8%. A petaflop/s-day is a quadrillion calculations a second, kept up for a day. These are 2022 models; the split can differ for newer ones.',
+        source: [
+          {
+            label: 'Ouyang et al., InstructGPT paper (2022)',
+            url: 'https://arxiv.org/abs/2203.02155',
+          },
+        ],
+        updated: '1 Jan 2027',
+      },
     },
     {
       heading: 'Stage 3: Learning from feedback (RLHF)',
@@ -59,6 +118,10 @@ export const lesson: Lesson = {
         'Reward model learns the rankings',
         'Model trained to score higher',
       ],
+      example: {
+        label: 'One ranking, worked out (our own numbers)',
+        text: 'The reward model gives answer A a score of 1.2 and answer B a score of 0.2.\nThe gap is 1.0. It is turned into a chance that people prefer A: 1 ÷ (1 + e^-1.0) = 73%.\nIf the people did pick A, the model was mostly right, so the penalty is small: -ln(0.73) = 0.31.\nIf they picked B, the penalty is -ln(0.27) = 1.31, about four times larger, and the scores move more.\nRepeat this over many thousands of comparisons and the scores start to match what people like.',
+      },
     },
     {
       heading: 'Anthropic’s twist: Constitutional AI (RLAIF)',
@@ -258,6 +321,10 @@ export const lesson: Lesson = {
   ],
   faqs: [
     {
+      q: 'How many people does it take to train a chat model?',
+      a: 'It depends on the lab, and few publish it. OpenAI hired about 40 contractors to write and rank answers for InstructGPT, with about 13,000 training prompts for the writing stage and 33,000 for the ranking stage. Meta collected over 1.4 million comparisons for Llama 2. Labs say much less about their newest models.',
+    },
+    {
       q: 'What is RLHF in simple terms?',
       a: 'Reinforcement learning from human feedback. The model writes several answers, people rank them, a reward model learns what people prefer, and the model is trained to give answers that score higher. It is like a teacher grading practice answers until the student learns what a good answer looks like.',
     },
@@ -267,7 +334,7 @@ export const lesson: Lesson = {
     },
     {
       q: 'How much does it cost to train an LLM?',
-      a: 'It varies hugely with size. Karpathy estimates Meta’s Llama 2 70B took about 6,000 GPUs for about 12 days, roughly $2 million, just for pretraining. Labs rarely publish exact costs for their newest frontier models. Fine-tuning a small open model for your own task can cost far less.',
+      a: 'It varies hugely with size. Karpathy puts the pretraining of Meta’s Llama 2 70B at roughly $2 million. Labs rarely publish exact costs for their newest frontier models. Fine-tuning a small open model for your own task can cost far less.',
     },
   ],
   related: [

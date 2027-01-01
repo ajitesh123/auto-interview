@@ -118,7 +118,7 @@ If you are building a custom stack and need only Indian language TTS, integrate 
 For teams building advanced, custom voice agents in India, we recommend a specific architectural stack. Validate each component on your own calls before committing.
 
 ```text
-Telephony: Vobiz (7972/92-series) or Plivo
+Telephony: Plivo or Vobiz (140-series number for sales calls)
 Session mgmt: LiveKit or Vapi
 Voice engine: a native V2V model or a streaming cascade (measure latency on Indian SIP calls)
 Fallback TTS: Smallest.ai Lightning V3 (Indian languages)
@@ -151,7 +151,7 @@ ElevenLabs Conversational AI delivers excellent TTS quality through a cascade pi
 
 ## Building on Indian Voice AI: A Technical Architecture Guide
 
-A production architecture for Indian voice AI requires specific, localized components. Your SIP trunk setup should use the Vobiz 7972-series for the highest pickup rates. You must also complete DLT registration for standard 140-series commercial numbers.
+A production architecture for Indian voice AI requires specific, localized components. Sales and promotional calls must go out from a registered 140-series number, so complete DLT registration before you call. See [our guide to the 140 series](/blog/trai-140-series-dlt-regulations-ai-calling-india-2026).
 
 Session management requires LiveKit for massive scale or Vapi for simplicity. For voice processing, choose between a native V2V model and a cascade such as Ringg AI, based on latency you measure on your own calls. Language detection and routing should use the langdetect library to route Hindi or Hinglish to Smallest.ai.
 
@@ -253,7 +253,7 @@ Evaluating an Indian voice AI vendor requires a highly localized, technically pr
 
 **7.** What is your exact pricing model billed in INR? The right answer should involve straightforward per-minute consumption billed locally in rupees.
 **8.** Do you possess active DLT integration for **140**-series commercial numbers? The right answer is yes, offering fully automated compliance and routing.
-**9.** Can your platform reliably match or exceed a **30** percent pickup rate on outbound calls? The right answer is yes, utilizing highly trusted **7972** or **92**-series telephone numbers.
+**9.** Which number series will my sales calls go out from? The right answer is a registered **140**-series number. Walk away from anyone who offers ordinary numbers for promotional calls.
 **10.** Do you have existing, verifiable BFSI deployments actively running in India? The right answer must provide named enterprise references, not simply a generic page of corporate logos.
 
 ## FAQ

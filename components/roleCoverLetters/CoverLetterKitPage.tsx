@@ -9,13 +9,19 @@ import { coverLetterPath, fillCounts, letterWords, wordCount } from '@/data/role
 import { KIT_PATHS } from '@/data/roleKits'
 import { ArrowRightIcon } from '@/components/roleHub/icons'
 import { CopyButton } from '@/components/roleKits/KitClient'
-import { Card, KitShell, Section, SITE, kitSchemas } from '@/components/roleKits/KitLayout'
+import {
+  Card,
+  GuideTable,
+  KitShell,
+  Section,
+  SITE,
+  kitSchemas,
+} from '@/components/roleKits/KitLayout'
 import {
   Figure,
   BarList,
   RangeList,
   SegmentBar,
-  CompareTable,
   StatRow,
   Flow,
   Insight,
@@ -133,7 +139,8 @@ export default function CoverLetterKitPage({
   }
   const url = `${SITE}${coverLetterPath(hub.slug)}`
   const checked = fmtDate(kit.checked)
-  const [y, m] = kit.checked.split('-').map(Number)
+  const updated = kit.updated ?? kit.checked
+  const [y, m] = updated.split('-').map(Number)
   const posts = kit.jobPosts
   const n = posts.length
   const count = (c: string) => posts.filter((p) => p.coverLetter === c).length
@@ -202,7 +209,7 @@ export default function CoverLetterKitPage({
         url,
         name: kit.metaTitle,
         description: kit.metaDescription,
-        dateModified: kit.checked,
+        dateModified: updated,
         hub,
         crumb: 'Cover letter',
         faqs: kit.faqs,
@@ -250,63 +257,25 @@ export default function CoverLetterKitPage({
             format={{ suffix: ' posts' }}
           />
         </Figure>
-        <ul className="space-y-3 md:hidden">
+        <ul className="space-y-3">
           {kit.decision.map((d) => (
             <li
               key={d.situation}
-              className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border"
+              className="grid gap-1.5 rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border md:grid-cols-[1fr_1.4fr_10rem] md:gap-6 md:p-5"
             >
-              <div className="text-small font-semibold text-fg">{d.situation}</div>
-              <p className="mt-1.5 text-small leading-relaxed text-fg-2">{d.doThis}</p>
-              <div className="mt-2 text-caption tabular-nums text-fg-3">
-                {d.length} · effort {d.effort.toLowerCase()}
-              </div>
+              <h3 className="text-small font-semibold text-fg">{d.situation}</h3>
+              <p className="text-small leading-relaxed text-fg-2">{d.doThis}</p>
+              <p className="text-caption tabular-nums text-fg-3">
+                {d.length}
+                <br />
+                Effort: {d.effort.toLowerCase()}
+              </p>
             </li>
           ))}
         </ul>
-        <div
-          className="hidden overflow-x-auto rounded-2xl bg-surface ring-1 ring-border md:block"
-          role="region"
-          aria-label="When to write a cover letter"
-        >
-          <table className="w-full min-w-[640px] text-left text-small">
-            <caption className="sr-only">
-              When to write a cover letter, how long, and the effort
-            </caption>
-            <thead className="bg-sun-soft text-fg">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-bold">
-                  If this is your situation
-                </th>
-                <th scope="col" className="px-4 py-3 font-bold">
-                  Do this
-                </th>
-                <th scope="col" className="px-4 py-3 font-bold">
-                  Length
-                </th>
-                <th scope="col" className="px-4 py-3 font-bold">
-                  Effort
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {kit.decision.map((d) => (
-                <tr key={d.situation} className="border-t border-border align-top">
-                  <th scope="row" className="px-4 py-3 font-semibold text-fg">
-                    {d.situation}
-                  </th>
-                  <td className="px-4 py-3 leading-relaxed text-fg-2">{d.doThis}</td>
-                  <td className="whitespace-nowrap px-4 py-3 tabular-nums text-fg-2">{d.length}</td>
-                  <td className="px-4 py-3 text-fg-2">{d.effort}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
         <p className="max-w-[68ch] text-caption leading-relaxed text-fg-3">
-          Read the numbers with care: ResumeGo sells writing services and does not print its raw
-          callback rates; Resume Genius’s figures are what hiring managers say, not what they do.
-          Our post count is small and a snapshot, so check each post you apply to.
+          ResumeGo does not print its raw callback rates, and Resume Genius’s figures are what
+          managers say they do. Our own count is small: check each post you apply to.
         </p>
       </Section>
 
@@ -402,63 +371,39 @@ export default function CoverLetterKitPage({
         <Card>
           <h3 className="text-h4 font-bold text-fg">Find your own numbers</h3>
           <p className="mt-1 text-small text-fg-2">
-            Most people say they have no numbers. Ask these five questions about your best piece of
-            work, and write down only what you could defend in the interview.
+            Answer these about your best piece of work. Keep only what you could defend in the
+            interview.
           </p>
-          <ul className="mt-4 space-y-3 md:hidden">
+          <ul className="mt-4 space-y-3">
             {kit.metricFinder.map((r) => (
-              <li key={r.kind} className="rounded-2xl bg-muted p-4">
-                <div className="text-small font-semibold text-fg">{r.kind}</div>
-                <p className="mt-1 text-small leading-relaxed text-fg-2">{r.ask}</p>
-                <p className="mt-2 text-caption leading-relaxed text-fg-2">
-                  <span className="font-semibold text-fg">Example (sample): </span>
+              <li
+                key={r.kind}
+                className="grid gap-2 rounded-2xl bg-muted p-4 md:grid-cols-[6rem_1.2fr_1fr_1fr] md:gap-5"
+              >
+                <h4 className="text-small font-semibold text-fg">{r.kind}</h4>
+                <p className="text-small leading-relaxed text-fg-2">{r.ask}</p>
+                <p className="text-small leading-relaxed text-fg-2">
+                  <span className="font-semibold text-fg">Sample: </span>
                   {r.example}
                 </p>
-                <p className="mt-1 text-caption leading-relaxed text-fg-2">
-                  <span className="font-semibold text-fg">No job yet? </span>
+                <p className="text-small leading-relaxed text-fg-2">
+                  <span className="font-semibold text-fg">No job yet: </span>
                   {r.noJob}
                 </p>
               </li>
             ))}
           </ul>
-          <div
-            className="mt-4 hidden overflow-x-auto md:block"
-            role="region"
-            aria-label="Questions to find your numbers"
-          >
-            <table className="w-full min-w-[720px] text-left text-small">
-              <thead className="bg-sun-soft text-fg">
-                <tr>
-                  <th scope="col" className="px-3 py-2.5 font-bold">
-                    Kind
-                  </th>
-                  <th scope="col" className="px-3 py-2.5 font-bold">
-                    Ask yourself
-                  </th>
-                  <th scope="col" className="px-3 py-2.5 font-bold">
-                    Example (sample)
-                  </th>
-                  <th scope="col" className="px-3 py-2.5 font-bold">
-                    No job yet?
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {kit.metricFinder.map((r) => (
-                  <tr key={r.kind} className="border-t border-border align-top">
-                    <th scope="row" className="px-3 py-2.5 font-semibold text-fg">
-                      {r.kind}
-                    </th>
-                    <td className="px-3 py-2.5 leading-relaxed text-fg-2">{r.ask}</td>
-                    <td className="px-3 py-2.5 leading-relaxed text-fg-2">{r.example}</td>
-                    <td className="px-3 py-2.5 leading-relaxed text-fg-2">{r.noJob}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </Card>
         <Insight title={copy.storyInsight.title}>{copy.storyInsight.body}</Insight>
+        {kit.guide && (
+          <div className="space-y-4 pt-4">
+            <div className="max-w-2xl">
+              <h3 className="text-h3 font-bold text-fg">{kit.guide.title}</h3>
+              <p className="mt-2 text-body text-fg-2">{kit.guide.sub}</p>
+            </div>
+            <GuideTable guide={kit.guide} />
+          </div>
+        )}
       </Section>
 
       {/* 4. Before and after */}
@@ -468,32 +413,24 @@ export default function CoverLetterKitPage({
         title="Before and after: the same person, two letters"
         sub={`The first draft is ${weakWords} words of claims. The rewrite is ${mainWords} words of proof.`}
       >
-        <ul className="space-y-3 md:hidden">
+        <ul className="space-y-3">
           {kit.rewrite.moves.map((mv) => (
             <li
               key={mv.label}
-              className="rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border"
+              className="grid gap-1.5 rounded-3xl bg-surface p-4 shadow-lift ring-1 ring-border md:grid-cols-[6rem_1fr_1.2fr] md:gap-6 md:p-5"
             >
-              <div className="text-small font-semibold text-fg">{mv.label}</div>
-              <p className="mt-1.5 text-caption leading-relaxed text-fg-3">
+              <h3 className="text-small font-semibold text-fg">{mv.label}</h3>
+              <p className="text-small leading-relaxed text-fg-3">
                 <span className="font-semibold">Before: </span>
                 {mv.weak}
               </p>
-              <p className="mt-1 text-small leading-relaxed text-fg">
+              <p className="text-small leading-relaxed text-fg">
                 <span className="font-semibold text-signal-strong">After: </span>
                 {mv.strong}
               </p>
             </li>
           ))}
         </ul>
-        <div className="hidden md:block">
-          <CompareTable
-            label="What changes from the weak letter to the strong one"
-            corner="Move"
-            columns={[{ name: 'Before' }, { name: 'After', featured: true }]}
-            rows={kit.rewrite.moves.map((mv) => ({ label: mv.label, cells: [mv.weak, mv.strong] }))}
-          />
-        </div>
         <details className="group rounded-3xl bg-surface ring-1 ring-border open:shadow-lift open:ring-sun/60">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-5 py-4 text-body font-medium text-fg hover:bg-sun-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal [&::-webkit-details-marker]:hidden">
             Read the “before” letter ({weakWords} words)
@@ -655,17 +592,25 @@ export default function CoverLetterKitPage({
         id="ai"
         n={9}
         title="Using ChatGPT or Claude for a cover letter"
-        sub="AI drafts are now everywhere, so a generic letter says less than it used to. Your own story is what still counts."
+        sub="Good for structure. Not for facts."
       >
         <p className="max-w-[68ch] text-body leading-relaxed text-fg-2">{kit.ai.finding}</p>
-        <PullQuote
-          name="Cui, Dias and Ye"
-          jobTitle="Yale Department of Economics"
-          href={kit.ai.src.url}
-          source="arXiv 2509.25054"
-        >
-          {kit.ai.quote}
-        </PullQuote>
+        {kit.ai.quote ? (
+          <PullQuote
+            name="Cui, Dias and Ye"
+            jobTitle="Yale Department of Economics"
+            href={kit.ai.src.url}
+            source="arXiv 2509.25054"
+          >
+            {kit.ai.quote}
+          </PullQuote>
+        ) : (
+          <p className="text-caption text-fg-3">
+            <a href={kit.ai.src.url} {...ext} className={linkCls}>
+              {kit.ai.src.label}
+            </a>
+          </p>
+        )}
         <ul className="grid gap-3 md:grid-cols-3">
           {kit.ai.whatToDo.map((w, i) => (
             <li

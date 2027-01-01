@@ -6,100 +6,140 @@ import type { RoleKits } from './types'
 
 export const PRODUCT_MANAGER_KITS: RoleKits = {
   resume: {
-    metaTitle: 'Product Manager Resume (CV): Examples & Bullets 2026',
+    metaTitle: 'Product Manager Resume (CV): How to Write Each Line',
     metaDescription:
-      'Product Manager resume and CV guide: what hiring PMs look for, 12 bullet examples, keywords from real PM job posts, a sample CV and a free Word template.',
-    h1: 'Product Manager resume (CV): examples, bullets and keywords',
+      'How to write a product manager resume line by line: which metric fits which product, 12 bullets to fill in, 3 rewrites and words from real PM job posts.',
+    h1: 'Product manager resume (CV): how to write each line',
+    updated: '2027-01-01',
     directAnswer:
-      'A PM resume should read like a list of decisions and launches: what you shipped, the metric it moved, and how you decided (user research, data, an A/B test). Put your strongest launch with a before-and-after number near the top, show the team you led without authority, and keep it to one page.',
+      'Write a PM resume as a short list of product decisions. For each one, say who had the problem, what you shipped or stopped, and what the metric was before and after. Someone who owned checkout leads with completed orders; someone who owned an admin console leads with how many paying accounts switched it on. One page is enough.',
     recruiterLens: [
-      'Something you shipped and the metric it moved, with a baseline: conversion, retention, activation, revenue or time saved.',
-      'How you decided: user interviews, SQL or a dashboard, an A/B test, a written spec. Hiring PMs look for judgement, not activity.',
-      'Leading without authority: the size of the squad (engineers, designers, analysts) and the stakeholders you aligned.',
-      'Fit with their product: consumer funnels and experiments for consumer apps; customers, specs and adoption for B2B SaaS.',
+      'The surface you owned, in plain words: “checkout on Android”, “seller onboarding”, “the reporting API”. “Various features” tells a hiring PM nothing.',
+      'A decision with a cost: a feature you killed, a launch you delayed, a request from sales you turned down, and what happened next.',
+      'Where the evidence came from. User calls, a funnel query, support tickets and an A/B test each say something different about how you work.',
+      'Who built it with you. Engineers, a designer, an analyst: give the count, because it shows the size of the bet you were trusted with.',
     ],
     format: {
       length:
-        'One page under 8 years of experience. Two pages only for senior PMs, and only if every bullet still shows a result.',
+        'One page up to about 8 years in product. A second page is for senior PMs whose older launches still earn their space.',
       sections: [
-        'Name and contact (city, email, LinkedIn, a link to a teardown, PRD or prototype)',
-        'Two-line summary with your best launch and its metric',
-        'Experience (most recent first; each bullet: what shipped, the metric, how you decided)',
-        'Product projects (essential for freshers and switchers: teardowns, prototypes, side products)',
-        'Skills (grouped: product, data, technical, AI tools)',
-        'Education (with marks for Indian campus and early-career roles)',
+        'Name, city, email, LinkedIn and one link a PM would click: a teardown, a spec or a prototype',
+        'Two lines: the product area you own and the launch you would talk about for 20 minutes',
+        'Experience, newest first. Open each job with one line on the product and its users, then 3 or 4 decisions',
+        'Product projects, if you have not held a PM title: a teardown tested with real users counts',
+        'Skills in one line each: research, data, prototyping, technical',
+        'Education; campus APM applicants in India move this to the top with marks',
       ],
       indiaNote:
-        'In India “CV” and “resume” mean the same document. For campus APM roles and early-career PM roles, the one-page table format with marks, positions of responsibility and extra-curriculars is the norm, so our Word template uses it. Leave out the photo, date of birth and marital status. Do not write CTC on the CV; recruiters collect current CTC and notice period separately.',
+        'Campus APM hiring runs through placement cells, and Flipkart’s programme often shortlists on a take-home deck, so give the deck or teardown link a place near your name. Use the cell’s one-page table with marks if it sets one. For startup PM posts, a plain layout is fine. Salary and notice period go in the form, not on the page.',
       usNote:
-        'US recruiters expect one page in a simple layout, no photo and no personal details. Lead with outcomes in US metric names (conversion, retention, ARR). Percentages travel better than rupee figures if your results come from India.',
+        'Name the metric the way US teams do: activation, retention, ARR, net revenue. If your results come from India, give percentages or user counts instead of rupee amounts, and add one clause on what the product is, since the brand may be unknown there.',
     },
     summaries: [
       {
-        level: 'Fresher or switcher (engineering, analytics, consulting)',
-        text: 'Software engineer moving into product. Acted as product owner for a payments SDK: wrote the specs for 3 releases, interviewed 12 merchant developers and cut integration time from 5 days to 2. Builds clickable prototypes with AI tools and writes SQL.',
+        level: 'Engineer, analyst or support lead moving to PM',
+        text: 'Backend engineer who has been writing the specs for a partner API for the last year. Called 9 partners, found that error messages caused most failed integrations, and shipped clearer ones; support threads per integration fell from 7 to 3. Applying for a first PM title.',
       },
       {
-        level: 'Product Manager (3–6 years)',
-        text: 'Product manager with 4 years in consumer commerce. Owns search and discovery: rebuilt filters and lifted search-to-cart conversion by 2.3 points in an A/B test. Leads a 6-person squad and decides with user interviews, SQL and experiments.',
+        level: 'PM with one product area (3 to 6 years)',
+        text: 'PM for the subscription and billing area of a learning app. Moved cancellation into the app, added a pause option, and saw 1 in 5 people who opened the cancel screen choose pause. Works from support tickets, SQL and weekly user calls.',
       },
       {
-        level: 'Senior PM / group PM',
-        text: 'Senior PM leading [N] PMs across [product area]. Grew [metric] from [X] to [Y] over [N] quarters and set up the quarterly planning and experiment review the org still uses. Hires and coaches APMs.',
+        level: 'Senior or group PM',
+        text: 'Group PM for [product area] with [N] PMs. Closed [product or market] after [evidence], moved the team to [new bet], and grew [metric] from [X] to [Y] in [N] quarters. Runs the monthly review where experiments are stopped as well as shipped.',
       },
     ],
     bulletBank: [
       {
-        area: 'Shipping and outcomes',
+        area: 'Launches and rollouts',
         bullets: [
-          'Led a [N]-person squad to rebuild [feature]; [metric] rose from [X]% to [Y]% in an A/B test over [N] weeks.',
-          'Launched [product] to [N] users in [N] weeks with a staged rollout; [adoption metric] reached [X]% by week [N] with no rise in [guardrail].',
-          'Cut [time or cost] from [X] to [Y] by redesigning [flow], saving [N] support tickets a month.',
+          'Shipped [feature] to [X]% of users first, held it for [N] days because [guardrail] slipped, fixed [cause], then released to everyone; [metric] went from [X] to [Y].',
+          'Took [product] from a paper prototype to [N] paying customers in [N] months with [N] engineers and [N] designer.',
+          'Retired [old feature] used by [X]% of accounts: moved [N] customers to [replacement] and freed [N] engineering days a month.',
         ],
       },
       {
-        area: 'Discovery and research',
+        area: 'Finding the problem',
         bullets: [
-          'Ran [N] user interviews with [segment]; found [insight], which reshaped the quarter’s roadmap.',
-          'Turned [N] support tickets a month into a ranked problem list; the top fix cut tickets by [X]%.',
-          'Tested [N] prototypes with [N] users before engineering started, dropping [N] ideas early.',
+          'Sat in on [N] support calls about [flow]; rewrote the problem from [first guess] to [real cause] before any design work began.',
+          'Watched [N] people try [task] on their own phones; [N] got stuck at [step], which became the next release.',
+          'Read [N] churn replies, grouped them into [N] reasons and took the top one to the roadmap review with its revenue at risk.',
         ],
       },
       {
-        area: 'Data and experiments',
+        area: 'Funnels and tests',
         bullets: [
-          'Root-caused a [X]% drop in [metric] to [cause] within [N] days using SQL and segment analysis; the fix recovered it in a week.',
-          'Defined the north-star metric and [N] input metrics for [product]; they became the weekly review.',
-          'Ran [N] A/B tests in [N] months with guardrails set before launch; [N] shipped and [N] were stopped and logged.',
+          'Split the [signup or checkout] funnel by device and city, found that [segment] lost [X] points at [step], and closed [Y] of them with [change].',
+          'Wrote the hypothesis, sample size and stop rule for a [N]-week test of [change]; it lost, and the write-up saved a second team from repeating it.',
+          'Replaced [vanity metric] with [behaviour metric] as the team’s goal; two planned features were dropped because they did not move it.',
         ],
       },
       {
-        area: 'Strategy and stakeholders',
+        area: 'Saying no and getting agreement',
         bullets: [
-          'Cut a [N]-item backlog to [N] bets for the quarter with impact and effort scores agreed with sales; [N] shipped on time.',
-          'Wrote the case for [new product or market] with sized demand and a staged plan; approved with [budget or team].',
-          'Aligned [N] teams on a shared launch plan, with go or no-go criteria and a rollback rule.',
+          'Turned down a [₹/$ amount] custom request from sales, showed the [N] accounts who needed [alternative], and shipped that in [N] weeks.',
+          'Wrote a one-page spec that legal, risk and engineering signed in one meeting; the previous version had gone through [N] rounds.',
+          'Moved the launch of [product] by [N] weeks after a [security or quality] review, and told [leader] before the date slipped.',
         ],
       },
     ],
+    guide: {
+      toc: 'Pick your metric',
+      title: 'Which number belongs on your PM resume',
+      sub: 'The right metric depends on what you managed. Find your product type, then copy the shape of the line.',
+      columns: ['Product you managed', 'Lead with', 'Pair it with', 'How the line reads'],
+      rows: [
+        [
+          'Consumer app',
+          'Share of new users who reach the first useful action, or who come back the next week',
+          'Uninstalls, complaints or notification opt-outs',
+          'New listeners who saved a show in their first session went from 24% to 31%; notification opt-outs did not move.',
+        ],
+        [
+          'Marketplace or commerce',
+          'Orders completed, search that ends in a purchase, seller listings that go live',
+          'Refunds, cancellations or late deliveries',
+          'Sellers with a live listing within 2 days of signup went from 46% to 64%; rejected listings stayed at 5%.',
+        ],
+        [
+          'B2B SaaS',
+          'Accounts that switched the feature on and still use it a month later',
+          'Support tickets per account',
+          '58 of 210 accounts turned on approval rules in the first quarter and 49 were still using them 30 days later.',
+        ],
+        [
+          'Payments or lending',
+          'Success rate of the payment, KYC or application step',
+          'Fraud, chargebacks or wrong approvals',
+          'Video KYC completion rose from 61% to 72% after we moved the PAN step earlier; manual review volume stayed flat.',
+        ],
+        [
+          'Platform, API or internal tool',
+          'Time for another team to get something live, or manual steps removed',
+          'Incidents or rollbacks',
+          'Time for a partner team to send its first event fell from 6 days to 1, with no extra production incidents.',
+        ],
+      ],
+      note: 'No access to the number any more? Say what you can defend, such as the size of the test or the share of accounts, and leave the rest out.',
+    },
     beforeAfter: [
       {
-        weak: 'Worked with engineering and design to launch new features.',
+        weak: 'Owned the onboarding experience for the mobile app.',
         strong:
-          'Led a 6-person squad (4 engineers, 1 designer, 1 analyst) to rebuild search filters; filter use rose from 11% to 19% of sessions and search-to-cart conversion rose 2.3 points in an A/B test.',
-        why: 'Names the team, what shipped, the metric, the baseline and how it was measured.',
+          'Cut onboarding from 9 screens to 4 after watching 11 first-time users; the share who finished it rose from 52% to 67%, and 7-day return stayed level, so we kept the shorter flow.',
+        why: 'The reader learns what changed, what prompted it and that you checked the shorter flow did no harm.',
       },
       {
-        weak: 'Responsible for the product roadmap.',
+        weak: 'Managed stakeholder expectations across sales and engineering.',
         strong:
-          'Cut a 40-item backlog to 6 bets for the quarter using impact and effort scores agreed with sales; 5 shipped on time and the top one lifted weekly active teams by 14%.',
-        why: '“Responsible for” describes a job. Showing the cut, the method and the result shows judgement.',
+          'Said no to a custom export for one large prospect, showed sales that 31 existing accounts were asking for scheduled reports, and shipped those in 5 weeks; the prospect signed anyway.',
+        why: 'A real disagreement, the evidence used and how it ended say more than the word “stakeholder”.',
       },
       {
-        weak: 'Did user research for the app.',
+        weak: 'Launched an AI assistant in the product.',
         strong:
-          'Ran 18 user interviews with tier-2 shoppers; found that cash-on-delivery anxiety, not price, blocked first orders, and shipped a pay-on-delivery badge that raised first-order conversion from 3.1% to 3.8%.',
-        why: 'Research matters only for what it changed. This links the insight to a launch and a number.',
+          'Released an AI reply draft to 40 support agents, scored 300 drafts by hand before widening access, and held the release until wrong answers fell from 14% to 4%.',
+        why: 'For an AI feature, how you judged quality is the product work. The launch itself is the easy part to claim.',
       },
     ],
     keywords: [
@@ -184,24 +224,24 @@ export const PRODUCT_MANAGER_KITS: RoleKits = {
     ],
     mistakes: [
       {
-        mistake: 'Tasks instead of outcomes (“gathered requirements”, “wrote PRDs”)',
-        fix: 'Rewrite each bullet as what shipped, the metric it moved and how you decided.',
+        mistake: 'A list of PRDs, roadmaps and stand-ups',
+        fix: 'Those are how you work, not what you achieved. Keep the document only if it changed a decision, and say which one.',
       },
       {
-        mistake: 'Claiming the whole company’s growth',
-        fix: 'Say what your squad owned: “filters lifted search-to-cart by 2.3 points”, not “grew GMV 3x”.',
+        mistake: 'Quoting the company’s growth as yours',
+        fix: 'Shrink the claim to your surface: “seller onboarding”, “refund flow”. A smaller number you can explain beats a large one you cannot.',
       },
       {
-        mistake: 'No sign of how you decided',
-        fix: 'Name the evidence: interviews, SQL, an A/B test, a spec reviewed with engineering.',
+        mistake: 'Only wins',
+        fix: 'Include one test that failed or one feature you removed. PM interviews ask about both, and the line sets up the story.',
       },
       {
-        mistake: 'Hiding the team',
-        fix: 'Give the squad size and the functions you aligned; PMs are hired to lead without authority.',
+        mistake: 'No product context',
+        fix: 'Add six words on what the product is and who uses it. An interviewer cannot judge a 3-point lift without knowing the funnel.',
       },
       {
-        mistake: 'Jargon walls (“synergised cross-functional roadmaps”)',
-        fix: 'Write plain sentences a hiring PM can read in 7 seconds.',
+        mistake: 'The same page for a growth role and a platform role',
+        fix: 'Reorder the bullets. Growth posts want funnels and tests first; platform posts want adoption by other teams and reliability.',
       },
     ],
     sample: {
@@ -261,23 +301,19 @@ export const PRODUCT_MANAGER_KITS: RoleKits = {
     faqs: [
       {
         q: 'Should my PM resume lean towards consumer or B2B?',
-        a: 'Match the post. Razorpay’s Senior PM post asks for “consumer tech or fintech products” and “product metrics and user behavior analysis”, so lead with funnel results. Atlassian’s Senior PM post asks for “B2B SaaS” and “inspiring and mobilizing teams”, so lead with customers and the teams you aligned.',
+        a: 'Follow the post. Razorpay’s Senior PM post asks for “consumer tech or fintech products” and “product metrics and user behavior analysis”, so funnel lines go first. Atlassian’s asks for “B2B SaaS” and “inspiring and mobilizing teams”, so put customer accounts and the teams you led at the top.',
       },
       {
-        q: 'I am a fresher. What do I put on a PM resume?',
-        a: 'Marks, projects and positions of responsibility, in the one-page table format Indian campus recruiters expect. Add one product project with a result: a teardown, a prototype tested with users, or a side product with real users.',
+        q: 'How do I write a PM resume without the PM title?',
+        a: 'Look for work where you chose what to build: a spec you wrote, a feature you argued against, users you spoke to. Write those as decisions and leave your official title as it was. Then add one product project that strangers have used or tested.',
       },
       {
-        q: 'Should a PM resume mention AI tools?',
-        a: 'Yes, with a use. Calendly’s Staff PM post says that wanting to “explore what’s possible with AI is a must”. Write “prototyped the reorder flow with Lovable and tested it with 6 users”, not just “ChatGPT” in a skills list.',
+        q: 'What if I cannot share my metrics?',
+        a: 'Give the change instead of the level (“up by a fifth”), the size of the test, or the number of accounts. Do not publish revenue or user totals that your employer has kept private; a hiring PM will notice.',
       },
       {
-        q: 'Engineer to PM: how do I rewrite my resume?',
-        a: 'Turn tasks into decisions. Instead of “built the payments API”, write what you decided about the product, who you spoke to and the metric that moved: “wrote the specs for 3 SDK releases after 12 developer interviews; integration time fell from 5 days to 2.”',
-      },
-      {
-        q: 'How long do recruiters spend on a resume?',
-        a: 'A 2018 eye-tracking study by Ladders found recruiters spend about 7.4 seconds on the first skim. Clear headings and bulleted results held attention best.',
+        q: 'Where do AI tools go on a product manager resume?',
+        a: 'Inside a line of work. Calendly’s Staff PM post says that wanting to “explore what’s possible with AI is a must”. “Built a clickable version of the reorder flow in Lovable and tested it with 6 people” answers that; a list of tool names does not.',
       },
     ],
   },

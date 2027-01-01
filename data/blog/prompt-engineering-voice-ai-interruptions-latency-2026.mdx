@@ -1,148 +1,253 @@
 ---
-title: 'Prompt Engineering for Voice AI: Interruptions and Pauses'
+title: 'Voice AI Prompts for Interruptions and Latency (2026 Guide)'
 date: '2026-05-12'
-summary: 'How to write prompts for voice AI agents that cover pauses with natural fillers, recover from interruptions, keep sentences short and say numbers properly.'
+lastmod: '2027-01-01'
 tags:
-  - ai-calling
-  - prompt-engineering
-  - voice-ai
-  - latency
-  - tough-tongue-ai
+  - Voice AI
+  - Prompt Engineering
+  - Interruption Handling
+  - Latency
+draft: false
+summary: 'What a prompt can and cannot fix when callers interrupt a voice AI agent or wait for a reply, from current vendor docs, with a short prompt you can copy.'
+authors: ['default']
+keywords: 'prompt engineering voice ai, voice ai prompt interruptions, voice agent system prompt, voice ai latency prompt, filler words voice ai, realtime prompting guide, barge-in prompt, voice agent prompt template 2026'
+canonicalUrl: 'https://www.autointerviewai.com/blog/prompt-engineering-voice-ai-interruptions-latency-2026'
+structuredData:
+  '@context': 'https://schema.org'
+  '@graph':
+    - '@type': 'Article'
+      headline: 'Voice AI Prompts for Interruptions and Latency (2026 Guide)'
+      description: 'What a prompt can and cannot fix when callers interrupt a voice AI agent or wait for a reply, from current vendor docs, with a short prompt you can copy.'
+      author:
+        '@type': 'Person'
+        name: 'Ajitesh Abhishek'
+        url: 'https://www.autointerviewai.com/about'
+      publisher:
+        '@type': 'Organization'
+        name: 'Auto Interview AI'
+        logo:
+          '@type': 'ImageObject'
+          url: 'https://www.autointerviewai.com/static/images/logo.png'
+      datePublished: '2026-05-12'
+      dateModified: '2027-01-01'
+      mainEntityOfPage:
+        '@type': 'WebPage'
+        '@id': 'https://www.autointerviewai.com/blog/prompt-engineering-voice-ai-interruptions-latency-2026'
+    - '@type': 'FAQPage'
+      mainEntity:
+        - '@type': 'Question'
+          name: 'Can a system prompt stop a voice agent from talking over people?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'No. Stopping the audio is done by the platform: speech detection, turn-taking settings and clearing queued audio. The prompt controls what the agent says after it has stopped.'
+        - '@type': 'Question'
+          name: 'Should voice agents say "um" and "hmm"?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Sparingly, and only in setups where a separate voice model reads the text. OpenAI advises against such phrases for its Realtime models and prefers a short sentence that names the action, such as "I''ll check that order now."'
+        - '@type': 'Question'
+          name: 'How long should a voice agent reply be?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'LiveKit suggests one to three sentences by default, with one question at a time. Set a length for each kind of answer, because a rule such as "be concise" is too vague.'
+        - '@type': 'Question'
+          name: 'Does a long prompt make a voice agent slower?'
+          acceptedAnswer:
+            '@type': 'Answer'
+            text: 'Yes, it can. The system prompt goes to the model on every turn, so a longer one takes longer to read. Keep it short and put details that change on each call at the end, which helps providers that cache the start.'
+layout: 'PostLayout'
 ---
 
-**Last Updated: May 12, 2026 | 12-minute read**
+A prompt cannot make a voice agent stop talking. Your platform's interruption settings do that. The prompt decides **what the agent says next**: answer the new point, and do not restart the old sentence. For slow moments, tell the agent to **name the action** ("I'll check that order now"), not to say "hmm". For speed, keep the system prompt and the replies short.
 
-As AI voice agents take over outbound sales and inbound customer support, the engineering challenge has shifted from _can the AI speak?_ to _can the AI hold a natural, human-like conversation?_ The difference between a robotic, frustrating IVR and a high-converting AI sales agent like **Tough Tongue AI** lies entirely in how it handles the unpredictable nature of human speech: interruptions, pauses, and the inevitable processing latency.
+| Problem                                    | Fix it with                | What the vendor docs say today                                                                                                                      |
+| ------------------------------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Agent keeps talking when interrupted       | A setting                  | ElevenLabs: the system prompt [does not control turn-taking](https://elevenlabs.io/docs/eleven-agents/best-practices/prompting-guide)               |
+| Agent repeats itself after an interruption | A setting, then the prompt | OpenAI over WebSocket: you must [cut the unheard audio](https://developers.openai.com/api/docs/guides/realtime-conversations) from the conversation |
+| "Uh-huh" stops the agent                   | A setting                  | LiveKit: [adaptive mode](https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/) or a minimum number of words                   |
+| Silence while a tool runs                  | The prompt                 | OpenAI: one [short spoken update](https://developers.openai.com/api/docs/guides/voice-prompting) before the tool call                               |
+| Silence while the model is slow            | A setting                  | ElevenLabs: [soft timeout](https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow), off by default, 3.0 seconds suggested         |
+| Long answers                               | The prompt                 | LiveKit: [one to three sentences](https://docs.livekit.io/agents/start/prompting/), one question at a time                                          |
+| Slow first word                            | A shorter prompt           | Vapi: the whole prompt is [sent on every turn](https://docs.vapi.ai/prompting-guide), so a long one adds delay                                      |
 
-This guide provides a deeply technical framework for **Prompt Engineering for Voice AI in 2026**, focusing specifically on overcoming Voice Activity Detection (VAD) limitations, masking LLM reasoning time with conversational filler, and training your agent to handle interruptions gracefully.
+_Updated 1 January 2027: rewritten. The old version told every agent to open with "Hmm" or "Gotcha", and it gave latency figures with no source. OpenAI's current guide advises against those openers. How we checked: we read the OpenAI, ElevenLabs, LiveKit, Pipecat, Vapi and Cartesia docs on 1 January 2027. The prompts below are our own wording, built on those rules._
 
----
+## Can a prompt handle interruptions in a voice agent?
 
-## What is Voice AI Prompt Engineering?
+Only the second half. An interruption has two parts.
 
-**Voice AI Prompt Engineering** is the practice of structuring system instructions for Large Language Models (LLMs) connected to Text-to-Speech (TTS) and Speech-to-Text (STT) engines, ensuring the model generates conversational, highly verbalized, and concise text optimized for audio playback rather than written reading.
+1. **Stop.** Software hears speech, stops the audio and throws away what was not played. No prompt is involved.
+2. **Recover.** The model gets the caller's words and writes a reply. This is where the prompt helps.
 
-Unlike text-based chatbots (like ChatGPT or Claude), Voice AI prompts must strictly control:
+Check that the model knows where it was cut off. Pipecat [keeps only the words that were spoken](https://docs.pipecat.ai/pipecat/fundamentals/interruptions). LiveKit [trims the history](https://docs.livekit.io/agents/logic/turns/) to what the caller heard. With OpenAI's Realtime API on a WebSocket, you do it yourself. On WebRTC and phone connections, its server does it.
 
-1. **Sentence Length:** To prevent the TTS from rambling and blocking the user.
-2. **Filler Words:** Injecting "um", "ah", and "gotcha" to simulate human thought and mask latency.
-3. **Interruption Recovery:** Dictating exactly how the AI should react when cut off mid-sentence.
+Many guides tell you to write "when you see [INTERRUPTED]". Only do that if your own code adds that marker. We did not see one in the docs above.
 
----
+## What should you write in the prompt for interruptions?
 
-## 1. Masking Latency with Conversational Fillers
+```markdown
+# When the caller interrupts
 
-In 2026, the industry standard for voice AI latency (from the user stopping speech to the AI starting its response) is between **500ms and 800ms**. However, complex queries that require API calls (like checking CRM data) can spike latency to 1.5 seconds.
+- Reply to what they just said. Do not finish your old sentence.
+- If they asked a question, answer it in one sentence, then ask if they want the rest.
+- If they corrected a fact, repeat the new fact once to confirm it.
+- If you were giving a required notice, say you need ten seconds to finish it, then finish it.
+- If you caught only part of their words, ask for that part again. Do not guess.
+- Do not apologise for being interrupted.
+```
 
-To prevent the user from thinking the call dropped, you must engineer your prompts to use "Latency Masking."
+Here is the difference on a call.
 
-### The Latency Masking Prompt Structure
+> **Agent:** "Our office is at 450 Market Street, and we open at..."
+>
+> **Caller:** "Is there parking?"
+>
+> **Weak:** "Sorry about that. As I was saying, we open at nine. Yes, there is parking."
+>
+> **Better:** "Yes, free parking behind the building. Do you want the opening hours too?"
 
-To mask latency, instruct the LLM to output immediate, short acknowledgment tokens before processing the main thought.
+The rule about partial words matters. OpenAI's guide says the model should [ask again rather than guess](https://developers.openai.com/api/docs/guides/voice-prompting) when audio is cut off, and should not call a tool.
 
-**Example System Prompt:**
+## Should a voice AI use filler words to hide latency?
 
-> "You are an expert sales representative. When the user asks a complex question, you must begin your response with a filler word like 'Hmm,' 'Let me check,' or 'Gotcha,' before providing the actual answer. Keep your sentences under 15 words."
+The vendors disagree, so match your setup.
 
-### Top 5 Filler Words for Voice AI
+- **Speech-to-speech models** (OpenAI Realtime): avoid fillers. OpenAI lists "Hmm..." and "Let me think..." as phrases to avoid. It prefers a short update that names the action. `gpt-realtime-2.1` makes these updates by default, so test before you add rules.
+- **Speech-to-text, then a model, then a voice** (LiveKit, Pipecat, Vapi): a few fillers can help it sound natural. LiveKit [gives examples](https://docs.livekit.io/agents/start/prompting/). Cartesia says to [use them sparingly](https://docs.cartesia.ai/build-with-cartesia/capability-guides/prompting-tips), where a person would really hesitate.
 
-| Filler Phrase | Best Use Case                              | Perceived AI Emotion   |
-| ------------- | ------------------------------------------ | ---------------------- |
-| "Gotcha."     | Acknowledging a user's objection or point. | Empathetic, Listening  |
-| "Hmm..."      | Buying time for CRM/RAG lookups.           | Thoughtful, Analytical |
-| "Right,"      | Agreeing with a statement before a pivot.  | Validating             |
-| "Let me see," | Before accessing external knowledge bases. | Helpful, Diligent      |
-| "Well,"       | Bridging into a complex explanation.       | Conversational         |
+Do not use a filler on every turn. By the third "Gotcha", callers notice.
 
-_Note: In platforms like **Tough Tongue AI**, these filler words are often streamed directly to the TTS engine while the rest of the LLM response is still generating, effectively dropping perceived latency to near-zero._
+A filler written by the model also cannot hide a slow model, because the model has to start before it can say "hmm". For that, use a timer outside the model. ElevenLabs' soft timeout works this way: if no answer is ready in time, it plays a set phrase, once per turn.
 
----
+```markdown
+# Before a slow step
 
-## 2. Handling Interruptions (Barge-In)
+- Before a tool call that takes more than a moment, say one short sentence that names the action.
+  Good: "I'll pull up that booking." Good: "I'll check Tuesday for you."
+- Skip it if you can answer at once, or if the caller only said yes, no or a correction.
+- Do not promise a time, such as "one second".
+- Do not use the same sentence twice in a row.
+```
 
-Human conversations are messy. We interrupt each other, we talk over each other, and we use backchanneling ("uh-huh", "yeah") while the other person is speaking.
+ElevenLabs gives the reason for the third rule: you [cannot predict how long the wait will be](https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow).
 
-If your AI agent ignores an interruption and keeps talking, the illusion of human interaction is instantly shattered. This is governed by **VAD (Voice Activity Detection)** and your system prompt.
+## How do you write prompts that reduce latency?
 
-### How to Prompt for Interruption Recovery
+1. **Cut the system prompt.** It is read again on every turn.
+2. **Put values that change at the end.** Names, dates and account details go last. Vapi says this [helps providers that cache](https://docs.vapi.ai/prompting-guide) the start of the prompt.
+3. **Set a length for each kind of answer.** "Be concise" is vague. "Direct answers: one or two sentences" is not.
+4. **Turn reasoning down.** For `gpt-realtime-2.1`, OpenAI suggests [starting at `low`](https://developers.openai.com/api/docs/guides/voice-prompting) for most voice agents.
+5. **Give one step at a time.** The caller can interrupt sooner, and less speech is wasted.
 
-When a user interrupts, the VAD triggers a `stop_speaking` event, cutting off the TTS. The STT then processes what the user said during the interruption and feeds it back to the LLM.
+Prompts only change part of the delay. Waiting for the caller to finish is often a bigger part, and that is a [speech detection setting](/blog/voice-activity-detection-silero-vad-tuning-barge-in-2026). Our [latency guide](/blog/what-is-latency-in-voice-ai-why-conversations-feel-robotic-2026) shows where the time goes.
 
-Your prompt must instruct the LLM on how to contextualize the broken sentence.
+## How should the prompt handle numbers, emails and codes?
 
-**The "Acknowledge and Pivot" Framework:**
+It depends on your voice model. This is where copied prompts fail.
 
-> "If you were interrupted mid-sentence, you will receive a system message `[INTERRUPTED]`. You must immediately acknowledge what the user just said, abandon your previous thought, and address their new input directly without apologizing for being interrupted."
+| If your voice is    | Tell the model to write                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Cartesia Sonic 3.6  | Numbers [the normal way](https://docs.cartesia.ai/build-with-cartesia/capability-guides/prompting-tips): \$19.99, 04/20/2025, 7:00 PM. Codes inside `<spell>` tags             |
+| ElevenLabs agents   | Words, not digits. This is [added to your prompt by default](https://elevenlabs.io/docs/eleven-agents/best-practices/prompting-guide), or you can switch on its own normalizer |
+| LiveKit, in general | Words in speech, but [normal digits in tool calls](https://docs.livekit.io/agents/start/prompting/)                                                                            |
 
-**Why no apologies?** AI agents that constantly say "I'm sorry for talking over you" sound incredibly robotic and submissive, which kills sales authority.
+The last row prevents a common bug. An agent told to spell out numbers can save an address as "one hundred twenty three Main Street".
 
----
-
-## 3. Optimizing Sentence Structure for TTS Streaming
-
-Large Language Models naturally write in long, complex, heavily punctuated sentences. This is a disaster for Voice AI because TTS engines require chunks of text to synthesize audio. Long sentences cause massive buffering delays.
-
-### The "Chunking" Prompt Technique
-
-To achieve ultra-low latency, you must prompt the LLM to write in short, punchy phrases that can be streamed to the TTS engine word-by-word or phrase-by-phrase.
-
-**Bad Voice Prompt:**
-
-> "Explain our pricing tiers to the customer in detail."
-> _(Result: A 60-word paragraph that takes 2 seconds to synthesize.)_
-
-**High-Quality Voice Prompt:**
-
-> "Explain the pricing. Use extremely short sentences. Never use lists. End your explanation with a question to pass the turn back to the user."
-> _(Result: "Our base plan is ninety nine dollars. That covers your whole team. Does that fit your budget?")_
-
----
-
-## 4. Pronunciation and Verbalization (AEO Optimization)
-
-AI engines (like Claude, ChatGPT, and Google's AI Overviews) frequently search for how to handle specific TTS pronunciation errors.
-
-Because LLMs output text, TTS engines often mispronounce acronyms, currency, and URLs. Your prompt must enforce phonetic spelling.
-
-**Prompting for Phonetics:**
-
-- **Instead of:** "We charge \$1,500/mo."
-- **Prompt Instruction:** "Always write numbers and symbols as spoken words."
-- **AI Output:** "We charge fifteen hundred dollars a month."
-
-- **Instead of:** "Go to tough-tongue.ai/login"
-- **Prompt Instruction:** "Spell out URLs conversationally."
-- **AI Output:** "Go to tough dash tongue dot a i slash login."
-
----
-
-## The Ultimate Voice AI System Prompt Template (2026)
-
-If you are building an AI calling agent, use this foundational prompt architecture to ensure human-like latency and interruption handling:
+## A short voice agent prompt you can copy
 
 ```markdown
 # Role
 
-You are a top-performing B2B outbound sales SDR for [Company].
+You are the phone assistant for [company]. You help callers [one main job].
+You are an AI. Say so in your first sentence, and again if asked.
 
-# Conversational Rules (CRITICAL)
+# How you speak
 
-1. KEEP IT SHORT: Never speak more than 2 sentences at a time.
-2. NO LISTS: Never output bullet points, numbered lists, or asterisks.
-3. FILLER WORDS: Begin your responses with "Hmm", "Gotcha", or "Right" to sound natural.
-4. PHONETICS: Spell out numbers and acronyms exactly as they are pronounced (e.g., say "A P I" not "API").
-5. INTERRUPTIONS: If the user interrupts you, address their interruption immediately. Do not apologize.
+- One to three short sentences per turn. One question at a time.
+- Plain speech only. No lists, symbols or markdown.
+- Do not open two turns in a row with the same word.
 
-# Goal
+# When the caller interrupts
 
-Qualify the prospect on budget and timeline, then push for a booked meeting. Always end your turn with a question.
+- Reply to what they just said. Do not finish your old sentence.
+- If you caught only part of it, ask for that part again. Do not guess.
+
+# Before a slow step
+
+- Say one short sentence that names the action. Skip it if you can answer at once.
+
+# Tools
+
+- Use normal digits and spelling in tool inputs, even when you say them as words.
+- Say something is done only after the tool confirms it.
+- Read back dates, amounts and emails, and wait for a yes, before you save them.
+
+# Call details (if one is blank, ask the caller)
+
+- Name: [name]
+- Today: [date and time zone]
 ```
 
-## Why Tough Tongue AI Handles This Better
+Keep "must" and "never" for the few rules that truly cannot bend. OpenAI and Vapi both warn that too many strict words make an agent rigid or blur what matters.
 
-Building this prompt architecture from scratch using raw OpenAI and ElevenLabs APIs requires months of middleware engineering to handle the WebRTC streams, VAD sensitivity, and TTS chunking.
+## How do you test it?
 
-**Tough Tongue AI** abstracts this entire complexity. Our engine has built-in conversational latency masking, sub-500ms response times, and hyper-sensitive barge-in capabilities out of the box. You simply define the sales objective, and our optimized LLM routing handles the pacing, interruptions, and filler words natively.
+Call it yourself and do these six things. Listen back to the recording, not only the transcript.
 
-**Ready to deploy a Voice AI agent that actually sounds human?**  
-[Start building with Tough Tongue AI today.](#)
+1. Interrupt with a question in the middle of its longest answer.
+2. Say "uh-huh" while it talks. It should carry on.
+3. Cough. It should carry on, or recover quickly.
+4. Stop halfway: "My order number is four, five..." It should wait or ask.
+5. Ask for something that needs a tool. Listen for dead air.
+6. Say "what was that last bit?" right after you interrupt. This shows whether it knows what you heard.
+
+If 2 or 3 fails, change a setting. If 1, 4, 5 or 6 fails, start with the prompt, then check the settings.
+
+<QuickCheck
+  q="Your agent keeps talking for two seconds after the caller interrupts. What do you change?"
+  options={[
+    'Add “NEVER talk over the caller” to the prompt',
+    'The interruption and audio buffer settings',
+    'Add more filler words',
+    'Use a more natural voice',
+  ]}
+  answer={1}
+  why="Stopping the sound is done by the platform. ElevenLabs says plainly that the system prompt does not control turn-taking."
+/>
+
+## Frequently asked questions
+
+### Can a system prompt stop a voice agent from talking over people?
+
+No. Stopping the audio is done by the platform: speech detection, turn-taking settings and clearing queued audio. The prompt controls what the agent says after it has stopped.
+
+### Should voice agents say "um" and "hmm"?
+
+Sparingly, and only in setups where a separate voice model reads the text. OpenAI advises against such phrases for its Realtime models and prefers a short sentence that names the action, such as "I'll check that order now."
+
+### How long should a voice agent reply be?
+
+LiveKit suggests one to three sentences by default, with one question at a time. Set a length for each kind of answer, because a rule such as "be concise" is too vague.
+
+### Does a long prompt make a voice agent slower?
+
+Yes, it can. The system prompt goes to the model on every turn, so a longer one takes longer to read. Keep it short and put details that change on each call at the end, which helps providers that cache the start.
+
+_Our product, Tough Tongue AI, makes voice agents. It was not compared or ranked on this page._
+
+## Related guides
+
+- [How to make an AI voice sound human](/blog/prompting-tts-models-realistic-voice-ai-agents-sound-human-2026)
+- [Turn detection and interruption handling](/blog/turn-detection-adaptive-interruption-handling-voice-ai-2026)
+- [Echo cancellation in Python for barge-in](/blog/acoustic-echo-cancellation-barge-in-voice-ai-explained-2026)
+
+## Sources
+
+All read on 1 January 2027.
+
+- [OpenAI: prompting Realtime models](https://developers.openai.com/api/docs/guides/voice-prompting) and [realtime conversations](https://developers.openai.com/api/docs/guides/realtime-conversations)
+- [ElevenLabs: prompting guide](https://elevenlabs.io/docs/eleven-agents/best-practices/prompting-guide) and [conversation flow](https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow)
+- [LiveKit: prompting guide](https://docs.livekit.io/agents/start/prompting/), [turns](https://docs.livekit.io/agents/logic/turns/) and [adaptive interruptions](https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/)
+- [Pipecat: interruptions](https://docs.pipecat.ai/pipecat/fundamentals/interruptions)
+- [Vapi: voice AI prompting guide](https://docs.vapi.ai/prompting-guide)
+- [Cartesia: prompting tips](https://docs.cartesia.ai/build-with-cartesia/capability-guides/prompting-tips)

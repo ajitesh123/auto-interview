@@ -6,100 +6,134 @@ import type { RoleKits } from './types'
 
 export const STRATEGY_AND_OPERATIONS_KITS: RoleKits = {
   resume: {
-    metaTitle: 'Strategy & Operations Resume (CV): Examples & Bullets',
+    metaTitle: 'Strategy & Operations Resume: Lines for BizOps Roles',
     metaDescription:
-      'Strategy & Operations (BizOps) resume and CV guide: what S&O leads screen for, 12 bullet examples, keywords from real job posts, a sample CV and a free Word template.',
-    h1: 'Strategy & Operations resume (CV): examples, bullets and keywords',
+      'Write a strategy and operations resume for the team you want: city ops, central BizOps, revenue or risk. Lead lines, 12 bullets, 3 rewrites and keywords.',
+    h1: 'Strategy and operations resume (CV): write it for the team you want',
+    updated: '2027-01-01',
     directAnswer:
-      'An S&O resume should read like a list of business problems you solved: the problem, how you analysed it, the change you drove across teams, and the number that moved. Lead with your strongest case and its before-and-after metric, show the teams you moved without authority, and keep it to one page.',
+      'Strategy and operations is several jobs under one title, so decide which one you are applying for before you write. A city team wants proof that you fixed supply or service. A central BizOps team wants planning and models. A revenue team wants pipeline and headcount maths. Lead with the line that matches, and show that you stayed until the fix was running.',
     recruiterLens: [
-      'A business metric you moved, with a baseline: delivery time, onboarding time, cost per order, repeat rate, revenue against plan.',
-      'Evidence of analysis: SQL, an Excel model, a pilot with a control group, a market sizing. S&O leads hire for structured thinking.',
-      'Driving change through other teams: operations, sales, finance, product. Name them and say what they did differently.',
-      'Fit with their business: supply, cities and unit economics for marketplaces; planning, funnels and process for SaaS and fintech.',
+      'That you finished. Many applicants can recommend; fewer can say what was still working three months after they left the project.',
+      'The cost side. “Faster” is half a result. Say what it cost, or that it cost nothing extra.',
+      'The people who had to change. Warehouse leads, account executives, risk reviewers: name the group and what they now do differently.',
+      'A model someone else used. A staffing sheet, a pricing calculator or a forecast that outlived the meeting it was built for.',
     ],
     format: {
       length:
-        'One page under 8 years of experience. Two pages only for senior S&O leaders, and only if every bullet still shows a result.',
+        'One page is the norm. If you have run a city or a region with its own P&L, a second page is fair.',
       sections: [
-        'Name and contact (city, email, LinkedIn, a link to a one-page analysis or model)',
-        'Two-line summary with your best solved case and its metric',
-        'Experience (most recent first; each bullet: problem, analysis, change, result)',
-        'Projects or cases (essential for freshers and switchers: practice take-homes, case competitions)',
-        'Skills (grouped: analysis, tools, operations, AI)',
-        'Education (with marks for Indian campus and early-career roles)',
+        'Name, city, email and LinkedIn; add a link to one model or memo if you can share it',
+        'Two lines: the kind of business you know and the problem you are best at',
+        'Experience: open each role with its scope (cities, orders, team, budget), then the problems you closed',
+        'Consulting or banking projects: client type and size, your finding, what the client did',
+        'Tools and methods in two lines: what you model in, what you query in, what you automate with',
+        'Education; short, unless you are on campus',
       ],
       indiaNote:
-        'In India “CV” and “resume” mean the same document. Campus strategy and S&O roles expect the one-page table format with marks, positions of responsibility and extra-curriculars, so our Word template uses it. Leave out the photo, date of birth and marital status. Do not put CTC on the CV; recruiters ask for current CTC and notice period separately.',
+        'Delivery, quick-commerce and fintech firms need both city and central roles, and the job title may not tell you which. Read the post for field travel, zones or shifts; if they are there, put ground work above decks. Campus applicants should follow the placement-cell table and use its work rows for live projects.',
       usNote:
-        'US recruiters expect one page in a simple layout with no photo or personal details. Ex-consultants should replace client names with industry and size, and say what the client did with the work.',
+        'The same job may be posted as BizOps, Business Operations or Strategy & Operations, so copy the title from the post into your headline. Stripe, Plaid and Ramp list business operations roles by area, such as payments or compensation; name your area too.',
     },
     summaries: [
       {
-        level: 'Fresher or switcher (consulting, banking, analytics)',
-        text: 'Analyst moving into Strategy & Operations. Built the cost model behind a 10-week retail-bank programme and ran 6 operations workshops; the client approved the savings in its next budget. Writes SQL, builds Excel models and presents answer-first decks.',
+        level: 'Leaving consulting, banking or analytics',
+        text: 'Consultant who keeps ending up in the operating part of the project. On the last one, stayed 10 weeks after the final deck to run daily stand-ups at a client’s returns centre, until the backlog fell from 9 days to 3. Wants to own that kind of work full time.',
       },
       {
-        level: 'S&O associate or manager (3–6 years)',
-        text: 'Strategy & Operations manager with 4 years in food delivery. Owns supply planning for 14 zones: on-time deliveries up from 82% to 88% with flat incentive spend. Root-causes metric moves with SQL and runs pilots with control zones.',
+        level: 'City, category or central ops (3 to 6 years)',
+        text: 'Runs weekend operations for a grocery app in two cities: 11 stores, 180 pickers, one shared staffing plan. Brought missed delivery slots down from 1 in 8 to 1 in 20 by moving breaks, not by adding people.',
       },
       {
-        level: 'Senior S&O or BizOps lead',
-        text: 'S&O lead for [business unit], running planning and the weekly business review for [N] teams. Grew [metric] from [X] to [Y] in [N] quarters and built the operating rhythm leadership still uses. Hires and coaches associates.',
+        level: 'S&O or BizOps lead',
+        text: 'Leads [N] people who plan and review [business line]. Owns the annual plan, the monthly forecast and the list of projects leadership has agreed to stop. Forecast error for [metric] is [X]%, down from [Y]% when the team started.',
       },
     ],
     bulletBank: [
       {
-        area: 'Metrics and root-cause',
+        area: 'Supply, cities and service',
         bullets: [
-          'Root-caused a [X]% drop in [metric] to [cause] within [N] days using SQL cohort analysis; the fix recovered it in [N] weeks.',
-          'Built the driver tree for [north-star metric] and the weekly dashboard leadership uses to run the business review.',
-          'Found that [segment] drove [X]% of [problem]; a targeted fix cut it by [Y]% in [N] weeks.',
+          'Redrew [N] delivery zones around [hospitals / colleges / traffic]; average trip fell from [X] km to [Y] and late orders from [A]% to [B]%.',
+          'Spent [N] shifts with [riders / pickers], listed [N] causes of delay, and fixed the [N] that needed no budget first.',
+          'Opened [city] with [N] partners in [N] weeks; reached [X] orders a day at [cost] each before asking for more staff.',
         ],
       },
       {
-        area: 'Operations and process',
+        area: 'Planning and forecasts',
         bullets: [
-          'Mapped [process] across [N] teams and removed [N] hand-offs; median [cycle time] fell from [X] days to [Y].',
-          'Designed a staffing model for [N] zones from hourly demand forecasts; [SLA metric] rose from [X]% to [Y]% at flat cost.',
-          'Set up the [weekly business review / OKR cadence] for [team]; actions closed on time rose from [X]% to [Y]%.',
+          'Built the [annual plan / headcount] model that [N] department heads fill in; the first full cycle closed [N] days earlier than the last one.',
+          'Compared forecast with actual for [N] months, found that [input] caused most of the miss, and replaced it with [better signal].',
+          'Put [N] running projects on one list with owner and cost; leadership stopped [N], which freed [N] people.',
         ],
       },
       {
-        area: 'Strategy and sizing',
+        area: 'Process repair',
         bullets: [
-          'Sized the [new market or category] opportunity at [range] with top-down and bottom-up models; leadership approved a [N]-city pilot.',
-          'Wrote the business case for [initiative] with payback in [N] months; approved with [budget or team].',
-          'Benchmarked [N] competitors on price, range and delivery promise across [N] cities; findings set the [pricing or launch] plan.',
+          'Followed [N] cases of [refund / onboarding / claim] from start to end; [X]% of the time was spent waiting for one approval, which was removed below [limit].',
+          'Wrote the one-page rule for [exception] that used to reach the founder; [N] such cases a week are now closed by the team.',
+          'Moved [manual check] into [form / script / tool] with a person reviewing the odd ones; errors went from [X] to [Y] per thousand.',
         ],
       },
       {
-        area: 'Pilots and economics',
+        area: 'Trials and unit economics',
         bullets: [
-          'Ran a [N]-week pilot of [change] in [N] zones against matched control zones; [metric] improved [X]% and it rolled out to [N] cities.',
-          'Cut [cost line] per order from [X] to [Y] by [change], saving [amount] a quarter.',
-          'Automated the [weekly report] with [SQL / n8n / scripts], saving [N] hours a week across [team].',
+          'Tried [incentive or price] in [N] areas and held [N] similar ones back; the gain was [X] orders for [cost], so it was kept only on [days].',
+          'Showed that [customer type] lost [amount] per order after returns; a minimum basket of [X] brought it to break-even.',
+          'Ended a pilot after [N] weeks when [stop rule] was met, and wrote up why for the next city.',
         ],
       },
     ],
+    guide: {
+      toc: 'Match the team',
+      title: 'Four S&O teams, four different first lines',
+      sub: 'The title is the same; the work is not. Read the post, find the row, and move the matching work to the top.',
+      columns: ['Team', 'Signs in the job post', 'Lead with', 'How the line reads'],
+      rows: [
+        [
+          'City or marketplace operations',
+          'Merchants, onboarding, SLA tracking, root cause (as in DoorDash’s associate post)',
+          'A service level you moved and what it cost',
+          'Cut restaurants’ average wait for a rider from 9 minutes to 6 in the evening peak by staggering shift starts; rider pay per hour did not change.',
+        ],
+        [
+          'Central BizOps',
+          'Annual plan, leadership reviews, special projects',
+          'A model or a rhythm that other teams use',
+          'Replaced 14 department budget files with one driver-based sheet; finance now reruns the plan in an afternoon.',
+        ],
+        [
+          'Revenue or sales strategy',
+          'Revenue, headcount and compensation planning (as in Sierra’s lead post)',
+          'Territory, quota or capacity maths',
+          'Worked out that new reps needed 5 months to reach quota, not 3, and moved hiring forward so the year’s target was covered.',
+        ],
+        [
+          'Payments, risk or support operations',
+          'Queues, vendors, error rates, automation',
+          'Volume handled and mistakes avoided',
+          'Split the dispute queue by amount; small cases are settled by rule, and reviewers clear the large ones in 2 days instead of 8.',
+        ],
+      ],
+      note: 'GoodScore’s post asks for spotting “automation opportunities”. If a post uses that phrase, name the task you removed and who checks the result.',
+    },
     beforeAfter: [
       {
-        weak: 'Worked on strategic projects with senior stakeholders.',
+        weak: 'Led cross-functional initiatives to drive efficiency.',
         strong:
-          'Built a city-level supply model for 14 zones and moved 9% of rider incentives from off-peak to peak hours; on-time deliveries rose from 82% to 88% with flat incentive spend.',
-        why: 'Names the problem, the analysis, the change and the result, with the cost held flat.',
+          'Got sales and support to share one handover form; new customers stopped being asked for the same documents twice, and the first support reply came in 4 hours instead of 19.',
+        why: 'The two teams, the object that changed and the customer’s view replace three abstract nouns.',
       },
       {
-        weak: 'Responsible for improving operational efficiency.',
+        weak: 'Developed a market entry strategy for a new city.',
         strong:
-          'Mapped merchant onboarding across sales, ops and risk, cut 3 hand-offs and moved document checks earlier; median time to go live fell from 11 days to 6.',
-        why: '“Responsible for” describes a job. This shows the teams involved, the change and the number.',
+          'Ranked 6 cities by order density and rent, chose the third largest because two rivals were already losing money in the first, and opened there with 2 stores and not the planned 5.',
+        why: 'Strategy shows in what you chose not to do. The smaller opening shows control of cost.',
       },
       {
-        weak: 'Did data analysis in Excel and SQL.',
+        weak: 'Managed vendor relationships.',
         strong:
-          'Root-caused a 7% drop in repeat orders to a delivery-fee change in two cities using SQL cohort analysis; the rollback recovered repeat rate within 3 weeks.',
-        why: 'Tools only matter for what they found. This links the analysis to a decision and a recovery.',
+          'Moved a third of packing volume to a second vendor before the festive season after the first missed 3 dispatch dates; no order waited for boxes in October.',
+        why: 'A risk seen early and a quiet month are a result, and operations readers know how rare that is.',
       },
     ],
     keywords: [
@@ -177,24 +211,24 @@ export const STRATEGY_AND_OPERATIONS_KITS: RoleKits = {
     ],
     mistakes: [
       {
-        mistake: 'Consulting jargon with no outcome (“drove strategic alignment”)',
-        fix: 'Write the problem, the analysis, the change and the number. Say what the client or team did with your work.',
+        mistake: 'Stopping at the recommendation',
+        fix: 'Add the next clause: who ran it, what went wrong in week one, and where the number settled.',
       },
       {
-        mistake: 'Claiming the whole company’s growth',
-        fix: 'Say what you owned: “on-time deliveries in 14 zones rose from 82% to 88%”, not “grew orders 3x”.',
+        mistake: 'The same CV for a city role and a planning role',
+        fix: 'Keep two versions. Field work and service levels lead one; models and forecasts lead the other.',
       },
       {
-        mistake: 'Tools listed with no use',
-        fix: 'Put tools inside bullets: “SQL cohort analysis found…”, “an Excel staffing model set…”.',
+        mistake: 'Savings with no trade-off',
+        fix: 'If cost fell, say what happened to speed or quality. A reader in operations will assume something broke unless you tell them.',
       },
       {
-        mistake: 'Hiding the teams you worked through',
-        fix: 'Name the functions you moved (ops, sales, finance, product); S&O is hired to lead without authority.',
+        mistake: '“Special projects” as a job description',
+        fix: 'Name two of them in six words each. The phrase alone suggests that nobody knew what you did.',
       },
       {
-        mistake: 'No sign of judgement on cost',
-        fix: 'Show the trade-off: “at flat incentive spend”, “payback in 5 months”. S&O leads think in unit economics.',
+        mistake: 'Client work described by the firm’s process',
+        fix: 'Skip “diagnostic phase” and “steering committee”. Say what the client sells, what hurt, and what they changed.',
       },
     ],
     sample: {
@@ -253,24 +287,20 @@ export const STRATEGY_AND_OPERATIONS_KITS: RoleKits = {
     },
     faqs: [
       {
-        q: 'Should my S&O resume lean towards marketplace or SaaS work?',
-        a: 'Match the post. DoorDash’s associate post centres on onboarding, SLA tracking and root cause, so lead with operations results. Sierra’s S&O lead post centres on revenue, headcount and compensation planning, so lead with planning and models.',
+        q: 'What is the difference between an S&O resume and a consulting resume?',
+        a: 'A consulting CV proves that you can analyse and lead, and gives space to marks and ranks. An S&O resume has to prove that you ran something: the week after launch, the people who pushed back, the number three months later. Keep the analysis to one clause and give the rest to the running.',
       },
       {
-        q: 'I am a consultant. How do I rewrite my CV for S&O?',
-        a: 'Turn each project into a solved case: the client’s problem (by industry and size), your analysis, what the client did, and the result. Add one bullet where you ran something yourself, because S&O hires people who implement.',
+        q: 'How do I move from consulting to an S&O role on paper?',
+        a: 'Pick the two projects where you stayed for implementation and give them most of the space. Name the client by type and size. If you have never run anything, take a small operation now, such as an office move, a hiring drive or a college event, and write up what broke.',
       },
       {
-        q: 'I am a fresher. What do I put on an S&O resume?',
-        a: 'Marks, projects and positions of responsibility in the one-page table format Indian campus recruiters expect. Add case competitions and one practice take-home with a clear recommendation.',
+        q: 'I am a fresher. What counts as operations work?',
+        a: 'Anything with a queue, a deadline and people: mess committee, fest logistics, a family shop, a delivery shift. Count how many people it served, what it cost and what you changed. Add one practice analysis of a company you would like to join.',
       },
       {
-        q: 'Should an S&O resume mention AI tools?',
-        a: 'Yes, with a use: “automated the weekly city report with n8n, saving 4 hours a week” beats “ChatGPT” in a skills list. GoodScore’s S&O post asks for spotting “automation opportunities”.',
-      },
-      {
-        q: 'How long do recruiters spend on a resume?',
-        a: 'A 2018 eye-tracking study by Ladders found recruiters spend about 7.4 seconds on the first skim. Clear headings and bulleted results held attention best.',
+        q: 'Which tools should an S&O resume name?',
+        a: 'Excel and SQL first, then one dashboard tool and, if you have used it, one automation tool. Put each inside a result. The four posts we read mention SQL, Excel, dashboards and Salesforce next to planning and process work, so write them that way.',
       },
     ],
   },

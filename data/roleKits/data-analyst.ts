@@ -6,100 +6,151 @@ import type { RoleKits } from './types'
 
 export const DATA_ANALYST_KITS: RoleKits = {
   resume: {
-    metaTitle: 'Data Analyst Resume (CV): Examples, Bullets, Keywords',
+    metaTitle: 'Data Analyst Resume (CV): Prove SQL, Scale and Results',
     metaDescription:
-      'Data analyst resume and CV guide: what hiring managers skim for, 12 bullet examples, keywords from real job posts, a sample CV and a free Word template.',
-    h1: 'Data analyst resume (CV): examples, bullets and keywords',
+      'Write a data analyst resume that proves each tool: lines for SQL, Excel, Power BI and Python, the question each one invites, 12 bullets and 3 rewrites.',
+    h1: 'Data analyst resume (CV): how to prove each tool you list',
+    updated: '2027-01-01',
     directAnswer:
-      'A data analyst resume should show three things in every bullet: the tool (SQL first), the scale of the data, and the decision or result your analysis led to. Lead with your strongest analysis and its outcome, name the tools exactly as the job post does, and keep it to one page with a link to a portfolio.',
+      'On a data analyst resume, every tool needs a line that proves it. Name the table you queried, how many rows or users it had, what you found, and what someone did about it. Put SQL first, because it is the tool every post we read asked for, and link one analysis that a stranger can open.',
     recruiterLens: [
-      'SQL, Python or R, and a BI tool: in five analyst posts we opened, all three were in every post (Tableau in four). Excel was in both Indian posts.',
-      'Scale: rows, users, regions, or how many people used your dashboard. “2.1M order rows for 40 managers” reads as real work.',
-      'A decision your analysis changed, with a number: a fix shipped, a cost found, hours of manual reporting removed.',
-      'Proof you can show: a GitHub repo of queries or a Tableau Public dashboard, especially for freshers.',
+      'The stack. Of the five analyst posts we opened, all asked for SQL, for Python or R, and for a BI tool; four named Tableau, and both Indian posts wanted Excel.',
+      'Size and source of the data. “Orders table, 2 years, 3 cities” lets a manager guess how hard the query was.',
+      'Who used the answer. A store team, a finance lead or a product manager is a better reader than “stakeholders”.',
+      'Whether you check your own numbers: a reconciliation, a second source, a note on what the data could not show.',
     ],
     format: {
       length:
-        'One page for freshers and anyone under 8 years of experience. Two pages only for senior analysts, and only if every bullet still shows a result.',
+        'One page until you lead other analysts. Senior analysts can use two if the second page is analyses, not tools.',
       sections: [
-        'Name and contact (city, email, LinkedIn, GitHub or Tableau Public link)',
-        'Two-line summary with your best analysis and its result',
-        'Experience (most recent first; each bullet: result, method, tool, scale)',
-        'Projects (essential for freshers and switchers: public-data analyses with links)',
-        'Skills (grouped: SQL and databases, Excel and BI, Python and statistics)',
-        'Education (with marks for Indian campus and early-career roles), certificates in one line',
+        'Name, city, email, and the link you most want opened: a GitHub repo of queries or a Tableau Public page',
+        'Two lines: the business area you report on and one finding you are known for',
+        'Experience: start each bullet with the finding, then the method and the size of the data',
+        'Projects with links; for freshers this sits above experience',
+        'Tools grouped by what you do with them: query, model, chart, test',
+        'Education and one line of certificates',
       ],
       indiaNote:
-        'In India “CV” and “resume” mean the same document. Campus drives and services firms (Deloitte, EY, ZS, Mu Sigma) expect the one-page table format with marks, co-curriculars and positions of responsibility, so our Word template uses it. Leave out the photo, date of birth, gender and marital status. Do not put CTC on the CV; recruiters ask for current CTC and notice period separately.',
+        'Services and analytics firms (Deloitte, EY, ZS, Mu Sigma) hire analysts in campus batches and screen with an aptitude test first, so marks matter and the placement-cell table is the safe format. Product companies care more about the SQL round: move the query work up. Write amounts in lakh and crore only if the reader is in India.',
       usNote:
-        'US recruiters expect one page in a simple layout with no photo or personal details. Lead with tools and outcomes; a link to a portfolio dashboard is common and welcome.',
+        'List the warehouse by name (Snowflake, BigQuery, Redshift) because it saves the reader a question. Skip marks unless you graduated in the last year or two. A portfolio link is welcome and is usually placed next to the email.',
     },
     summaries: [
       {
-        level: 'Fresher or switcher',
-        text: 'Final-year B.Com student moving into data analysis. Built a Power BI dashboard on 1.2M public delivery orders and a SQL analysis of repeat orders by wait time (GitHub linked). Comfortable with SQL window functions, Excel pivots and pandas.',
+        level: 'Fresher or career switcher',
+        text: 'Economics graduate who learned SQL by answering questions about city bus data: 11 months of trips, 3 tables, one public dashboard. Found that two routes caused most of the long waits. Comfortable with joins, window functions and pivot tables; learning pandas.',
       },
       {
-        level: 'Data analyst (2–5 years)',
-        text: 'Data analyst with 3 years in e-commerce. Owns the weekly business review numbers for 40 regional managers; replaced a 6-hour Excel pack with a Power BI dashboard on 2.1M rows. Found the delivery-delay effect behind a 9% fall in repeat orders.',
+        level: 'Working analyst (2 to 5 years)',
+        text: 'Analyst for the lending team of a fintech. Keeps the definition of “active borrower” that five teams report on, and built the early-warning report that flags a missed second instalment. Daily SQL, weekly Power BI, occasional Python for clean-up.',
       },
       {
         level: 'Senior analyst',
-        text: 'Senior data analyst for [business unit], running metric definitions and experiment readouts for [N] teams. Analyses led to [decision] worth [amount or metric change]. Mentors [N] analysts and owns the team’s SQL style guide.',
+        text: 'Senior analyst for [business area], covering [N] product and finance teams. Set the rules for how [metric] is counted, retired [N] duplicate dashboards, and reviews the queries of [N] analysts before they reach leadership.',
       },
     ],
     bulletBank: [
       {
-        area: 'SQL and root cause',
+        area: 'SQL that answered a question',
         bullets: [
-          'Found that [segment] drove [X]% of a drop in [metric] using SQL cohort analysis on [N] rows; the fix recovered it in [N] weeks.',
-          'Wrote the SQL behind [N] core metrics and documented their definitions; reporting disputes between teams stopped.',
-          'Cut a daily query from [X] minutes to [Y] by rewriting joins and adding a date filter on [table].',
+          'Joined [orders] to [refunds] across [N] months to show that [X]% of refunds came from [N] products; the category team delisted [N] of them.',
+          'Used LAG and a 30-day window to mark customers who had gone quiet; the list of [N] now feeds the weekly win-back call.',
+          'Found a double count in [metric] caused by a one-to-many join, corrected [N] months of history and wrote a test so it cannot return.',
         ],
       },
       {
-        area: 'Dashboards and reporting',
+        area: 'Dashboards people open',
         bullets: [
-          'Built a [Power BI / Tableau] dashboard on [N] rows for [N] users, replacing a weekly Excel pack; reporting time fell from [X] hours to [Y].',
-          'Set up row-level security so [N] regional managers see only their region in one shared report.',
-          'Automated [report] with [SQL / Python / Power Query], saving [N] hours a week for [team].',
+          'Merged [N] overlapping reports into one page that [team] opens before its Monday call; the other [N] were switched off.',
+          'Changed a [Power BI / Tableau] model from imported tables to [aggregated tables / DirectQuery]; refresh time went from [X] minutes to [Y].',
+          'Added a target line and a “what changed” note to [dashboard]; questions to the analytics inbox fell from [X] to [Y] a week.',
         ],
       },
       {
-        area: 'Experiments and statistics',
+        area: 'Excel and finance checks',
         bullets: [
-          'Analysed a [N]-week A/B test of [change] ([N] users per arm): [metric] rose [X] points with no change in [guardrail]; the team shipped it.',
-          'Designed the sample size and success metric for [N] experiments with the product team.',
-          'Built a [forecast / regression] for [metric] with [error] on held-out weeks, used for [planning decision].',
+          'Matched [N] bank entries to [ledger or gateway] with XLOOKUP and Power Query and traced a [amount] gap to [cause].',
+          'Turned a monthly file that [N] people edited into one template with locked formulas; version errors stopped.',
+          'Modelled [price or discount] at [N] levels so the category head could see margin before choosing one.',
         ],
       },
       {
-        area: 'Data quality and Python',
+        area: 'Tests, forecasts and Python',
         bullets: [
-          'Cleaned and reconciled [N] rows of [data] in pandas and SQL, found [amount] of [errors or duplicates], and set up a monthly check.',
-          'Merged [N] source systems into one customer table with a match rate of [X]%.',
-          'Drafted queries with [Copilot / Gemini / ChatGPT] and validated each against [trusted total] before publishing.',
+          'Told the team not to ship [change]: the test was [N] users short of the planned sample and the gain sat in one segment.',
+          'Forecast [demand or calls] by [day / store] with [method], missed by [X]% on the last [N] weeks, and planned staffing from it.',
+          'Wrote a pandas script that standardises [N] supplier files into one layout; a [N]-hour job now takes [N] minutes.',
         ],
       },
     ],
+    guide: {
+      toc: 'Prove each tool',
+      title: 'A proof line for every tool, and the question it invites',
+      sub: 'Interviewers pick a tool from your resume and dig. Write the line so that the follow-up is one you want.',
+      columns: [
+        'Tool',
+        'A line that only claims it',
+        'A line that proves it',
+        'What they will ask next',
+      ],
+      rows: [
+        [
+          'SQL',
+          'Advanced SQL',
+          'Ranked each customer’s orders with ROW_NUMBER to find the first purchase, then compared 90-day spend by first category across 14 months.',
+          'Why ROW_NUMBER and not RANK? What did you do with cancelled orders?',
+        ],
+        [
+          'Excel',
+          'Expert in Excel',
+          'Rebuilt the branch expense tracker with Power Query so 12 branch files load into one sheet; month-end close for the team moved up by 2 days.',
+          'What breaks if a branch adds a column?',
+        ],
+        [
+          'Power BI',
+          'Power BI dashboards',
+          'Wrote the margin measure with SUMX because discounts vary by line item; the old SUM version had overstated margin in 3 categories.',
+          'When would SUM have been fine? Import or DirectQuery?',
+        ],
+        [
+          'Tableau',
+          'Tableau, data storytelling',
+          'Redrew a 9-chart page as 3 charts titled with their findings; the regional head now forwards it without a covering note.',
+          'Which charts did you cut, and who complained?',
+        ],
+        [
+          'Python',
+          'Python, pandas, NumPy',
+          'Merged 6 survey files in pandas, found 4% of respondents twice under different emails, and removed them before scoring.',
+          'How did you decide that two rows were the same person?',
+        ],
+        [
+          'Statistics',
+          'A/B testing',
+          'Planned the sample for a delivery-fee test, ran it for 3 full weeks to cover pay day, and reported a result too small to act on.',
+          'What would you have needed to see to ship it?',
+        ],
+      ],
+      note: 'If you cannot answer the last column for a tool, move it off the page until you can.',
+    },
     beforeAfter: [
       {
-        weak: 'Created dashboards in Power BI.',
+        weak: 'Generated weekly and monthly reports for management.',
         strong:
-          'Built a Power BI sales dashboard on 2.1M order rows for 40 regional managers, replacing a weekly Excel pack; reporting time fell from 6 hours a week to 30 minutes.',
-        why: 'Adds the scale, the users and the time saved. “Created dashboards” could describe anyone.',
+          'Dropped 7 of 12 weekly reports after checking the view logs, and put the remaining 5 on one page; the sales head asked for one of them back, and it returned as a single chart.',
+        why: 'Counting who reads a report is analysis too, and the one that came back makes the line believable.',
       },
       {
-        weak: 'Good knowledge of SQL and Excel.',
+        weak: 'Performed data cleaning and validation.',
         strong:
-          'Wrote SQL cohort queries that showed repeat orders fell 9% for customers who waited over 45 minutes; the ops team added a delay coupon and repeat rate recovered in 4 weeks.',
-        why: 'Skills claims are cheap. This shows SQL in use and the decision it changed.',
+          'Traced a 6% gap between app orders and the finance ledger to orders placed after midnight and dated to the wrong day; fixed the timezone in the query and the gap closed.',
+        why: 'Names the mismatch, the cause and the fix. Any analyst reading it has met the same bug.',
       },
       {
-        weak: 'Did A/B testing analysis.',
+        weak: 'Provided insights to improve customer retention.',
         strong:
-          'Analysed a 2-week checkout A/B test (52K users per arm): conversion rose 1.8 points with no change in refunds, so the team shipped the new flow.',
-        why: 'Names the sample, the primary metric, the guardrail and the decision.',
+          'Showed that customers who used two payment methods stayed longer, then warned that the link could be tenure, not payment; the team ran a small test before spending on it.',
+        why: 'Separating correlation from cause, in writing, is what a hiring manager hopes to see.',
       },
     ],
     keywords: [
@@ -185,24 +236,24 @@ export const DATA_ANALYST_KITS: RoleKits = {
     ],
     mistakes: [
       {
-        mistake: 'A long skills list with no evidence',
-        fix: 'Put tools inside bullets: “SQL cohort analysis found…”, “a Power BI dashboard for 40 managers…”.',
+        mistake: 'Fourteen tools in one comma-separated line',
+        fix: 'Keep the five you could be tested on this week. Put each in a bullet with a table, a size and a finding.',
       },
       {
-        mistake: 'No scale',
-        fix: 'Add rows, users, regions or money: it is the quickest signal that the work was real.',
+        mistake: '“Insights” with nothing after it',
+        fix: 'Replace the word with the insight. If you cannot state it in one sentence, the bullet is about effort, not analysis.',
       },
       {
-        mistake: 'Results with no decision',
-        fix: 'Say what the team did with your analysis: shipped, rolled back, changed a price, stopped a report.',
+        mistake: 'The Titanic, Iris or Superstore project',
+        fix: 'Interviewers have seen them many times. Use data from your city, your college or a trade you know, and ask one question of it.',
       },
       {
-        mistake: 'A two-column graphic CV with charts of your skill levels',
-        fix: 'Use a plain one-page layout (the Indian table format for campus roles). Skill bars say nothing and can confuse parsers.',
+        mistake: 'Percentages with no base',
+        fix: '“Improved accuracy by 40%” needs a from and a to. Write “errors per file fell from 10 to 6”.',
       },
       {
-        mistake: 'Course certificates taking half the page',
-        fix: 'One line for certificates. Projects with links prove more than course names.',
+        mistake: 'Star ratings or bars beside each skill',
+        fix: 'Nobody can tell what 4 out of 5 in SQL means, and parsers may drop the graphic. A line of work says it better.',
       },
     ],
     sample: {
@@ -262,19 +313,19 @@ export const DATA_ANALYST_KITS: RoleKits = {
     faqs: [
       {
         q: 'What should a data analyst put on a resume with no experience?',
-        a: 'Two or three projects on real public data with links (a SQL repo, a dashboard), your marks, and any role where you owned a report. In India use the one-page table format; our free Word template follows it.',
+        a: 'Two projects where you asked a question and answered it with public data, each with a link to the queries or the dashboard, and any job or club role where you kept a tracker that others used. Write the finding first and the tool second.',
       },
       {
         q: 'Which skills should a data analyst resume list?',
-        a: 'In the five analyst posts we opened, SQL, Python or R, and a BI tool appeared in all five (Tableau in four), and Excel in both Indian posts. Lead with SQL, and name each tool inside a bullet as well as in the skills section.',
+        a: 'SQL first, then one BI tool, then Excel, then Python or R. In the five posts we opened, SQL, a BI tool and Python or R were in every one; Tableau was in four, and Excel was in both Indian posts. Use the product name from the post, such as “Power BI”, not “visualisation tools”.',
       },
       {
-        q: 'Should I put certificates like Google Data Analytics or PL-300 on my CV?',
-        a: 'Yes, on one line, if they match the post. PL-300 signals Power BI depth for services firms. A project with a link still counts for more than a certificate.',
+        q: 'Do certificates such as PL-300 or Google Data Analytics help?',
+        a: 'They can help you past a keyword filter when the post names them, and PL-300 suits Power BI roles at services firms. Give them one line. A linked analysis tells the interviewer more, because they can question it.',
       },
       {
-        q: 'Is a CV different from a resume for data analyst jobs?',
-        a: 'In India the two words mean the same one- to two-page document. In the US and Europe a CV can mean a longer academic record, but for analyst jobs both mean the short version.',
+        q: 'I have an MIS or reporting job. How do I present it as analyst work?',
+        a: 'Pick the reports that changed something. Say what the report showed, who acted on it and what you automated. “Prepared daily MIS” becomes “spotted that one depot caused most late dispatches; its loading slot was moved”.',
       },
     ],
   },

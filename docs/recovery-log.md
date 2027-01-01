@@ -757,3 +757,22 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
 
 - voice-ai-calling-comparison-blind-test-tough-tongue-vs-gnani-vs-bolna-2026 reports a blind test with 150 people that scores two named
   rivals low. No evidence in the repo. Did it happen? If not, the post should go.
+
+### 2027-01-01, second wave (same request)
+
+- **Posts that already get Bing clicks, rewritten with sources read today:** best-tts-stt-models-indian-languages-hinglish-trai-compliance-2026,
+  best-stt-models-indian-accents-hinglish-2026 (now local models under 2 GB), sarvam-ai-bulbul-saaras, best-tts-text-to-speech-models,
+  best-stt-speech-to-text-models, livekit-vs-pipecat, gemini-3-8-live-vs-openai-gpt-live, acoustic-echo-cancellation,
+  voice-activity-detection-silero, prompt-engineering-voice-ai-interruptions, prompting-tts-models, sales-follow-up-strategy,
+  trai-140-series, best-tts-models-indian-languages-hindi, gemini-3-8-live-review, gemini-3-8-live-pricing (still a draft),
+  top-5-llm-models-real-time-voice-agents, what-deepgram-daily-acquisition-means, deepgram-acquires-daily, plivo-vs-vobiz.
+- **Corrections shown to readers:** "13x cheaper than OpenAI" was wrong (it compared with GPT-4o audio prices); "38% cheaper" Vobiz claim could not be confirmed.
+- **Unsafe advice removed:** three posts told readers to place sales calls from Vobiz 92-series and 7972 numbers. Vobiz's rules forbid that
+  and promotional calls need a 140-series number. Advice on rotating numbers to avoid spam flags removed too.
+- **9 pages Bing holds back, rewritten** (4 role resume pages, 2 cover letters, customer success CV, 2 Learn AI lessons). Text shared with sister
+  pages fell (for example /product-manager/resume 33% to 14%). Overlap did not explain the hold: indexed pages had as much. All 11 role
+  resume pages lost repeated blocks.
+- **12 short /cv-templates/<role> pages:** each now has its own full sample; shared text 47 to 61% down to about 5%.
+- Sitemap dates for resume, cover letter and CV pages now follow each page's own date.
+- Blind test post (Tough Tongue AI, Gnani, Bolna): Rahul confirmed on 1 Jan that a team from IIM Calcutta ran it, so it stays. Needs the
+  report: date, how calls were placed, questions asked, raw scores, and the team's permission to be named.
