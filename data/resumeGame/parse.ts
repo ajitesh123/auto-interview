@@ -221,6 +221,8 @@ const dropLabel = (s: string) => labelOf(s)?.rest ?? s
 const trailYear = (s: string) =>
   s.replace(/\s+(?:19|20)\d{2}\s*(?:[-–]\s*(?:(?:19|20)?\d{2})?)?\s*$/, '').trim()
 
+const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+
 export type Parsed = { resume: FullResume; found: string[]; loose: string[] }
 
 export function parseResume(ex: Extracted): Parsed {
@@ -677,11 +679,12 @@ export function parseResume(ex: Extracted): Parsed {
   certs = [...certs, ...awards.filter(isCert)]
   awards = awards.filter((a) => !isCert(a))
   const activities = items('activities')
-  if (education.length) found.push(`${education.length} education`)
-  if (experience.length) found.push(`${experience.length} jobs`)
-  if (projects.length) found.push(`${projects.length} projects`)
-  if (leadership.length) found.push(`${leadership.length} positions`)
-  if (skills.technical.length) found.push(`${skills.technical.length} skills`)
+  if (education.length)
+    found.push(count(education.length, 'course or school', 'courses and schools'))
+  if (experience.length) found.push(count(experience.length, 'job', 'jobs'))
+  if (projects.length) found.push(count(projects.length, 'project', 'projects'))
+  if (leadership.length) found.push(count(leadership.length, 'position', 'positions'))
+  if (skills.technical.length) found.push(count(skills.technical.length, 'skill', 'skills'))
   if (!experience.length && !projects.length && !education.length)
     loose.push(...lines.slice(0, 60).map((l) => l.t))
 
