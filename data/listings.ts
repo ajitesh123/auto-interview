@@ -12,4 +12,11 @@ export interface Listing {
   checked: string
 }
 
-export const LISTINGS: Listing[] = []
+export const LISTINGS: Listing[] = [
+  {
+    name: 'AISO Tools',
+    url: 'https://aisotools.com/tool/auto-interview-ai',
+    kind: 'AI tools directory, Education & Research',
+    checked: '2027-01-01',
+  },
+]
