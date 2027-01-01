@@ -788,3 +788,5 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
 - Tested at 390 and 1280 px: fill, copy, Word, edit and undo, links to one letter, reload keeps details, no overflow, no page errors.
 - Listings on other sites: nothing submitted. SaaSHub asks that a person, not an AI agent, submits; FutureTools has a bot check;
   Product Hunt and AlternativeTo need a sign-in. Rahul has the list.
+- New page for badges, asked for by Rahul on 1 Jan: /listed-on (data/listings.ts). Sites that want a badge get it there and nowhere else.
+  noindex, not in the sitemap or menus, links are nofollow. An entry goes in only after the listing is live.
