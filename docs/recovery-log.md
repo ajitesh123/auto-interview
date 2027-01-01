@@ -795,3 +795,8 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
   Candidate list used: github.com/victor-studios/launch-directories (2,218 rows; 281 open forms, most off-topic for us).
 - New page for badges, asked for by Rahul on 1 Jan: /listed-on (data/listings.ts). Sites that want a badge get it there and nowhere else.
   noindex, not in the sitemap or menus, links are nofollow. An entry goes in only after the listing is live.
+- Listings, second round (Rahul, 1 Jan 16:02: go for more). Also sent and confirmed on screen: AI Tools Library (aitools.sh), AITools.ai,
+  AI Drips, Insidr.ai, HyzenPro (needs a click in its confirmation email). Checked more than 60 sites in total. Most of the rest want a payment, a sign-in, a bot check or a followed link back.
+  Product Hunt style sites (Uneed, PeerPush, Smol Launch, Tiny Startups, HUNT0, Peerlist, Microlaunch) all need an account or payment.
+  We do not pass as a person on sites that ask for one.
+- Home page description said 11 roles; the site has 19 guides. Corrected in app/page.tsx.
