@@ -10,6 +10,7 @@ import { gameScore, weakLeft } from '@/data/resumeGame/fix'
 import type { Parsed } from '@/data/resumeGame/parse'
 import { designOf, type DesignId, type FullResume } from '@/lib/resumeDoc/model'
 import { Card, Field, inputCls, linkBtn, primaryBtn, secondaryBtn, tile } from './bits'
+import { calm, hop, paper, play, setSound, useCount, useSound } from './fx'
 import Export from './Export'
 import FixRound from './FixRound'
 import Preview from './Preview'
@@ -43,6 +44,14 @@ const EMPTY: FullResume = {
   headline: '', awards: [], activities: [],
 } // prettier-ignore
 const NEW: G = { d: EMPTY, role: '', design: 'classic', step: 'you', skipped: [], imported: null }
+const MARKS = [50, 70, 85, 100]
+const levelOf = (score: number, lines: number) => {
+  if (!lines) return 'Blank page'
+  if (!score) return 'First lines'
+  if (score < 70) return 'Rough draft'
+  if (score < 85) return 'Taking shape'
+  return score < 100 ? 'Strong' : 'Top marks'
+}
 const LANGS = [
   'English',
   'Hindi',
@@ -166,8 +175,13 @@ function Start({
     if (!f) return
     setErr('')
     setBusy(`Reading ${f.name}…`)
+    play('tap')
     try {
-      const r = await readFile(f)
+      // long enough to see what is happening; most files take less
+      const [r] = await Promise.all([
+        readFile(f),
+        new Promise((ok) => window.setTimeout(ok, calm() ? 0 : 1100)),
+      ])
       if (r.ok) onFile(r.parsed)
       else setErr(r.why)
     } catch {
@@ -208,6 +222,21 @@ function Start({
             Drop it here, even if it is out of date. We fill everything in, then ask only about the
             weak lines.
           </p>
+          {busy && (
+            <div
+              className="lc-pop relative mt-4 h-32 w-24 self-center overflow-hidden rounded-lg bg-surface p-3 shadow-lift"
+              aria-hidden="true"
+            >
+              {[60, 90, 75, 95, 50, 85, 70].map((w, i) => (
+                <span
+                  key={i}
+                  className="mb-2 block h-1.5 rounded-full bg-muted"
+                  style={{ width: `${w}%` }}
+                />
+              ))}
+              <span className="rg-scan absolute inset-x-0 top-1 h-2 bg-sun" />
+            </div>
+          )}
           <div className="mt-auto pt-5">
             <input
               ref={input}
@@ -313,13 +342,33 @@ export default function ResumeGame() {
 
   const built = useMemo(() => (g ? scoreBuiltResume(g.d) : null), [g])
   const weak = useMemo(() => (g ? weakLeft(g.d, g.skipped).length : 0), [g])
-  const score = built ? gameScore(built.score, weak) : 0
   const lines = g
     ? [...g.d.experience, ...g.d.projects, ...g.d.leadership].reduce(
         (n, e) => n + e.bullets.length,
         0
       )
     : 0
+  const score = built ? gameScore(built.raw, lines, weak) : 0
+  const shown = useCount(score)
+  const sound = useSound()
+  const bar = useRef<HTMLDivElement>(null)
+  const last = useRef<number | null>(null)
+  const [plus, setPlus] = useState<{ n: number; id: number } | null>(null)
+  const playing = !!g
+  // points float up when the score rises; passing a mark gets a tune and some paper
+  useEffect(() => {
+    const was = last.current
+    last.current = playing ? score : null
+    if (was === null || !playing || score <= was) return
+    setPlus({ n: score - was, id: Date.now() })
+    if (!MARKS.some((m) => was < m && score >= m)) return
+    const t = window.setTimeout(() => {
+      play('level')
+      hop()
+      paper(bar.current, 18)
+    }, 350)
+    return () => window.clearTimeout(t)
+  }, [score, playing])
   const steps = useRef<HTMLElement>(null)
   const step = g?.step
   useEffect(() => {
@@ -356,6 +405,9 @@ export default function ResumeGame() {
   const c = g.d.contact
   const contact = (p: Partial<typeof c>) => setD({ ...g.d, contact: { ...c, ...p } })
   const go = (step: Step) => {
+    const won = step === 'finish' && score >= 70
+    play(won ? 'done' : 'tap')
+    if (won) window.setTimeout(() => paper(bar.current, 36), 300)
     set({ step })
     setPeek(false)
     window.requestAnimationFrame(() => top.current?.scrollIntoView({ block: 'start' }))
@@ -366,6 +418,7 @@ export default function ResumeGame() {
   const design = designOf(g.design)
   const have = new Set(g.d.skills.technical.map((x) => x.toLowerCase()))
   const toggle = (k: 'technical' | 'languages', v: string) => {
+    play('tap')
     const cur = g.d.skills[k]
     const on = cur.some((x) => x.toLowerCase() === v.toLowerCase())
     setD({
@@ -412,10 +465,14 @@ export default function ResumeGame() {
           <p className="text-small text-fg-2" aria-live="polite">
             {built ? (
               <>
-                Writing score <strong className="text-body font-bold text-fg">{score}</strong> of
-                100
+                <span className="hidden sm:inline">Writing score </span>
+                <span className="sm:hidden">Score </span>
+                <strong className="text-body font-bold text-fg" data-rg-score>
+                  {shown}
+                </strong>{' '}
+                of 100
                 {weak > 0 && g.step !== 'polish' && (
-                  <span>
+                  <span className="hidden sm:inline">
                     , {weak} {weak === 1 ? 'line' : 'lines'} to polish
                   </span>
                 )}
@@ -426,6 +483,46 @@ export default function ResumeGame() {
               'Your score starts once you add a story'
             )}
           </p>
+          {plus && (
+            <span
+              key={plus.id}
+              aria-hidden="true"
+              className="rg-plus pointer-events-none absolute left-36 top-4 rounded-full bg-sun px-2 text-small font-bold text-fg sm:left-80"
+            >
+              +{plus.n}
+            </span>
+          )}
+          <span className="ml-auto hidden rounded-full bg-sun-soft px-3 py-1 text-small font-semibold text-fg sm:inline">
+            {levelOf(score, lines)}
+          </span>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-fg-2 hover:bg-bg"
+            aria-label={sound ? 'Turn sound off' : 'Turn sound on'}
+            onClick={() => {
+              setSound(!sound)
+              if (!sound) play('add')
+            }}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 5 6 9H3v6h3l5 4z" />
+              {sound ? (
+                <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+              ) : (
+                <path d="m16 9 6 6m0-6-6 6" />
+              )}
+            </svg>
+          </button>
           <button
             type="button"
             className={`${linkBtn} shrink-0 whitespace-nowrap lg:hidden`}
@@ -435,7 +532,11 @@ export default function ResumeGame() {
             {peek ? 'Back to questions' : 'See my page'}
           </button>
         </div>
-        <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+        <div
+          ref={bar}
+          className="mt-1 h-2 overflow-hidden rounded-full bg-muted"
+          aria-hidden="true"
+        >
           <div
             className="h-full rounded-full bg-leaf transition-[width] duration-slow"
             style={{ width: `${built ? score : Math.min(30, 3 + lines * 10)}%` }}
@@ -485,9 +586,25 @@ export default function ResumeGame() {
                     </p>
                     <p className="mt-1 text-small text-fg-2">
                       {g.imported.length
-                        ? `Found: ${g.imported.join(', ')}. We can misread a layout, so glance at each step as you pass it.`
+                        ? 'We can misread a layout, so glance at each step as you pass it.'
                         : 'Fill in the steps below, or go back and paste the text instead.'}
                     </p>
+                    {g.imported.length > 0 && (
+                      <ul
+                        className="rg-tiles mt-3 flex flex-wrap gap-2"
+                        aria-label="Found in your CV"
+                      >
+                        {g.imported.map((x) => (
+                          <li
+                            key={x}
+                            className="rounded-full bg-surface px-3 py-1 text-small font-semibold text-leaf-ink"
+                          >
+                            <span aria-hidden="true">✓ </span>
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
                 <Card
@@ -564,14 +681,17 @@ export default function ResumeGame() {
                 title="Which job is this resume for?"
                 eg="Your questions and skills change with this. You can switch later and get a second version."
               >
-                <div className="flex flex-wrap gap-2">
+                <div className="rg-tiles flex flex-wrap gap-2">
                   {groups.common.map((r) => (
                     <button
                       key={r.id}
                       type="button"
                       aria-pressed={g.role === r.id}
                       className={tile(g.role === r.id)}
-                      onClick={() => set({ role: r.id })}
+                      onClick={() => {
+                        play('tap')
+                        set({ role: r.id })
+                      }}
                     >
                       {r.label}
                     </button>
@@ -830,7 +950,7 @@ export default function ResumeGame() {
                         ? 'Strong. This is ready to send.'
                         : score >= 85
                           ? 'Your lines are strong. Check the length below.'
-                          : built.thin
+                          : lines < 5
                             ? 'A good start. It needs a few more lines.'
                             : 'Good. One or two fixes will lift it.'
                   }
@@ -932,7 +1052,9 @@ export default function ResumeGame() {
           {g.step !== 'finish' && (
             <aside className="sticky top-60 hidden lg:block" aria-label="Your page so far">
               <p className="mb-2 text-small font-semibold text-fg-2">Your page so far</p>
-              <Preview data={g.d} design={design} educationFirst={student} />
+              <div data-rg-page>
+                <Preview data={g.d} design={design} educationFirst={student} />
+              </div>
             </aside>
           )}
         </div>

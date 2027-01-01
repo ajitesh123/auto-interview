@@ -4,6 +4,7 @@
  */
 import { blank } from '../data/atsFileCheck/extract'
 import { ROLES } from '../data/atsFileCheck/roles'
+import { scoreBuiltResume } from '../data/atsFileCheck/builderScore'
 import { coachBullet } from '../data/atsFileCheck/score'
 import {
   autoTidy,
@@ -96,6 +97,21 @@ POSITIONS OF RESPONSIBILITY
 Organiser - Ran exams across 3 cities 2017-
 TECHFEST - Hosted 100 guests 2018
 `
+const LOW = `Rohan Das
+rohan.das@example.com | 9876543210 | Kolkata, India
+WORK EXPERIENCE
+Metro Motors
+Sales Executive
+Jan 2022 - Present
+- Responsible for selling two wheelers
+- Handled 40 customers a day at the showroom
+- Trained 6 new staff on the billing software
+- Collected payments of 12 lakh every month
+- Closed 25 bookings in the festive week
+EDUCATION
+B.Com (Hons), University of Calcutta, 2021, 68%
+SKILLS
+Excel, Tally`
 const l = read(LINKEDIN)
 ok(
   'linkedin jobs',
@@ -215,7 +231,7 @@ ok(
 ok('tidy', autoTidy('succesfully managed various vendors'), 'Managed vendors')
 ok(
   'score waits for weak lines',
-  [gameScore(100, 0), gameScore(100, 2), gameScore(60, 9)],
+  [gameScore(100, 6, 0), gameScore(100, 6, 2), gameScore(100, 3, 9)],
   [100, 94, 45]
 )
 const w0 = weakLines(p)[0]
@@ -227,6 +243,33 @@ ok(
   ).length,
   weakLines(p).length - 1
 )
+// a good answer must never lower the score
+{
+  const r = read(LOW)
+  const scoreOf = (x: typeof r) =>
+    gameScore(scoreBuiltResume(x)?.raw ?? 0, x.experience[0].bullets.length, weakLeft(x, []).length)
+  const one = {
+    ...r,
+    experience: [
+      {
+        ...r.experience[0],
+        bullets: r.experience[0].bullets.map((b, i) => (i ? b : 'Sold two wheelers')),
+      },
+    ],
+  }
+  const two = {
+    ...r,
+    experience: [
+      {
+        ...r.experience[0],
+        bullets: r.experience[0].bullets.map((b, i) => (i ? b : 'Sold two wheelers at 12 a week')),
+      },
+    ],
+  }
+  ok('swapping the opener does not cost points', scoreOf(one) >= scoreOf(r), true)
+  ok('adding the number earns points', scoreOf(two) > scoreOf(one), true)
+  console.log('score path', scoreOf(r), scoreOf(one), scoreOf(two))
+}
 ok('weak count', weakLines(p).length > 2, true)
 console.log(bad ? `${bad} failed` : 'resume game: all checks pass')
 process.exit(bad ? 1 : 0)

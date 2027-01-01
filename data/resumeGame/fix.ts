@@ -256,9 +256,10 @@ export const weakLeft = (d: FullResume, skipped: string[]): Weak[] =>
   weakLines(d)
     .map((w) => ({ ...w, needs: w.needs.filter((n) => !skipped.includes(skipKeyOf(n, w))) }))
     .filter((w) => w.needs.length)
-/** The checker's score, held back 3 points for each line still to polish, so 100 means nothing is left. */
-export const gameScore = (score: number, left: number): number =>
-  Math.max(0, score - Math.min(15, left * 3))
+/** The checker's score, held back 3 points for each line still to polish, so 100 means nothing is left.
+ *  Counts every line on the page: cutting "Responsible for" makes a line short, and that must not cost points. */
+export const gameScore = (raw: number, lines: number, left: number): number =>
+  Math.max(0, (lines < 5 ? Math.min(60, raw) : raw) - Math.min(15, left * 3))
 
 /** Cut points for a long line: tap the parts to drop. */
 export const chunksOf = (line: string): string[] =>

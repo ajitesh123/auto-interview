@@ -122,10 +122,10 @@ const STEPS = [
   },
   {
     n: '2',
-    title: 'Fix your resume',
-    body: 'Paste a real job post and your resume. See which skills the post asks for that you never mention.',
-    href: '/resume-keyword-checker',
-    cta: 'Check my resume',
+    title: 'Build your resume',
+    body: 'Play the resume game: drop an old CV or tap what you did, fill the gaps, and watch the page write itself. PDF and Word.',
+    href: '/free-resume-builder',
+    cta: 'Play the resume game',
   },
   {
     n: '3',
@@ -144,6 +144,11 @@ const STEPS = [
 ]
 
 const TOOLS = [
+  {
+    href: '/free-resume-builder',
+    title: 'Resume game',
+    body: 'Small taps and gaps turn into strong lines, with a score. Six designs, PDF and Word, no sign-up.',
+  },
   {
     href: '/resume-keyword-checker',
     title: 'Resume keyword checker',

@@ -99,6 +99,8 @@ function scoreBuilt(d: ResumeData) {
   const noDatedSections = !(d.experience ?? []).length && !(d.leadership ?? []).length
   return {
     score: thin ? Math.min(60, impact) : impact,
+    /** the writing score before the cap for short resumes */
+    raw: impact,
     /** true when fewer than 5 full lines could be judged (the score is capped at 60) */
     thin,
     judgedLines,

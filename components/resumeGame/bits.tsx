@@ -1,12 +1,13 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { say, useVoice } from './fx'
 import { focusRing } from '@/features/build-resume/components/ui'
 
 export { inputCls, primaryBtn, secondaryBtn, MONTHS } from '@/features/build-resume/components/ui'
 
 export const tile = (on: boolean) =>
-  `min-h-11 rounded-2xl px-4 py-2.5 text-left text-small font-semibold text-fg transition-colors duration-fast ${focusRing} ${
+  `min-h-11 rounded-2xl px-4 py-2.5 text-left text-small font-semibold text-fg transition-[background-color,transform] duration-fast active:scale-95 ${focusRing} ${
     on
       ? 'bg-sun ring-2 ring-inset ring-fg'
       : 'bg-surface ring-1 ring-inset ring-border hover:bg-sun-soft'
@@ -28,12 +29,22 @@ export function Card({
   tone?: string
 }) {
   return (
-    <section className={`rounded-3xl p-5 sm:p-7 ${tone}`}>
+    <section className={`rg-card rounded-3xl p-5 sm:p-7 ${tone}`}>
       {label && <p className="text-caption font-semibold text-signal-strong">{label}</p>}
       <h3 className="mt-1 text-h3 font-bold leading-snug text-fg">{title}</h3>
       {eg && <p className="mt-1.5 text-small text-fg-2">{eg}</p>}
       <div className="mt-5">{children}</div>
     </section>
+  )
+}
+
+/** Read a line aloud with a voice that is on the device. Hidden where there is none. */
+export function HearIt({ line }: { line: string }) {
+  if (!useVoice()) return null
+  return (
+    <button type="button" className={linkBtn} onClick={() => say(line)}>
+      Hear how it sounds
+    </button>
   )
 }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   blocksOf,
   designOf,
@@ -11,6 +11,7 @@ import {
 } from '@/lib/resumeDoc/model'
 import { builtResumeText } from '@/data/atsFileCheck/builderScore'
 import Preview from './Preview'
+import { hop, paper, play } from './fx'
 import { primaryBtn, secondaryBtn, tile } from './bits'
 
 const fonts: Record<string, Promise<string>> = {}
@@ -60,6 +61,7 @@ export default function Export({
   const [fit, setFit] = useState<{ size: number; pages: number } | null>(null)
   const [busy, setBusy] = useState<'' | 'pdf' | 'word'>('')
   const [msg, setMsg] = useState('')
+  const page = useRef<HTMLDivElement>(null)
   const d = designOf(id)
   const blocks = useMemo(() => blocksOf(data, eduFirst), [data, eduFirst])
 
@@ -95,12 +97,18 @@ export default function Export({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [blocks, id])
 
+  const cheer = () => {
+    play('done')
+    hop()
+    paper(page.current, 36)
+  }
   const pdf = async () => {
     setBusy('pdf')
     setMsg('')
     try {
       const r = await draw()
       save(r.doc.output('blob') as Blob, fileNameOf(data, 'pdf'))
+      cheer()
       setMsg(
         r.bad
           ? `PDF saved, but our PDF font cannot print these characters: ${r.bad}. The Word file keeps them.`
@@ -119,6 +127,7 @@ export default function Export({
     try {
       const { wordBlob } = await import('@/lib/resumeDoc/word')
       save(await wordBlob(blocks, d, fit?.size ?? d.size), fileNameOf(data, 'docx'))
+      cheer()
       setMsg('Word file saved to your downloads.')
     } catch {
       setMsg('The Word file could not be made. Please try again.')
@@ -141,7 +150,11 @@ export default function Export({
         <p className="mt-1 text-small text-fg-2">
           All six are one column of real text, which hiring software reads best.
         </p>
-        <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label="Resume design">
+        <div
+          className="rg-tiles mt-4 grid grid-cols-2 gap-2"
+          role="group"
+          aria-label="Resume design"
+        >
           {DESIGNS.map((x) => (
             <button
               key={x.id}
@@ -150,6 +163,7 @@ export default function Export({
               className={tile(x.id === id)}
               onClick={() => {
                 setId(x.id)
+                play('swap')
                 onDesign?.(x.id)
               }}
             >
@@ -198,7 +212,7 @@ export default function Export({
             : 'Free, with no watermark and no sign-up. Made in your browser.'}
         </p>
       </div>
-      <div className="min-w-0">
+      <div ref={page} key={id} className="rg-flip min-w-0">
         <Preview data={data} design={d} educationFirst={eduFirst} size={fit?.size} />
       </div>
     </div>

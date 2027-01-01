@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react'
 import {
   autoTidy,
+  openerOf,
   chunksOf,
   NUMBERS,
   verbsFor,
@@ -15,7 +16,8 @@ import {
   type Weak,
 } from '@/data/resumeGame/fix'
 import type { FullResume } from '@/lib/resumeDoc/model'
-import { Card, inputCls, linkBtn, primaryBtn, secondaryBtn, tile } from './bits'
+import { calm, fly, hop, play } from './fx'
+import { Card, HearIt, inputCls, linkBtn, primaryBtn, secondaryBtn, tile } from './bits'
 
 function setLine(d: FullResume, w: Weak, line: string | null): FullResume {
   const edit = <T extends { bullets: string[] }>(list: T[]) =>
@@ -109,7 +111,12 @@ export default function FixRound({
     setOwn(null)
     window.requestAnimationFrame(() => top.current?.scrollIntoView({ block: 'start' }))
   }
+  const [swap, setSwap] = useState('')
   const save = (line: string | null) => {
+    if (line !== null) {
+      fly(line)
+      hop()
+    }
     onChange(setLine(d, w, line))
     setFixed((n) => n + 1)
     reset()
@@ -122,7 +129,7 @@ export default function FixRound({
           label="Polish"
           title={
             fixed
-              ? `Done. You fixed ${fixed} ${fixed === 1 ? 'line' : 'lines'}.`
+              ? `Done. ${fixed} ${fixed === 1 ? 'fix' : 'fixes'} made.`
               : all.length
                 ? 'Nothing left to fix'
                 : 'Your lines already look strong'
@@ -152,14 +159,30 @@ export default function FixRound({
       <div className="flex items-center justify-between gap-4 text-small text-fg-2">
         <span>
           {left.length} {left.length === 1 ? 'line' : 'lines'} to go
-          {fixed ? `, ${fixed} fixed` : ''}
+          {fixed ? `, ${fixed} ${fixed === 1 ? 'fix' : 'fixes'} made` : ''}
         </span>
         <button type="button" className={linkBtn} onClick={onNext}>
           Skip the rest
         </button>
       </div>
-      <Card label={`${TITLES[need][0]}${w.where ? ` · ${w.where}` : ''}`} title={TITLES[need][1]}>
-        <blockquote className="rounded-2xl bg-sun-soft p-4 text-body text-fg">{w.line}</blockquote>
+      <Card
+        key={skipKeyOf(need, w)}
+        label={`${TITLES[need][0]}${w.where ? ` · ${w.where}` : ''}`}
+        title={TITLES[need][1]}
+      >
+        <blockquote className="rounded-2xl bg-sun-soft p-4 text-body text-fg" data-rg-line>
+          {swap ? (
+            <>
+              {openerOf(w.line) && <span className="rg-strike mr-1">{openerOf(w.line)}</span>}
+              <span className="lc-pop inline-block rounded-md bg-sun px-1.5 font-semibold">
+                {swap}
+              </span>{' '}
+              {w.line.slice(openerOf(w.line).length)}
+            </>
+          ) : (
+            w.line
+          )}
+        </blockquote>
         {own !== null ? (
           <div className="mt-4">
             <textarea
@@ -183,11 +206,25 @@ export default function FixRound({
             </div>
           </div>
         ) : need === 'verb' ? (
-          <div className="mt-4 grid gap-2">
+          <div className="rg-tiles mt-4 grid gap-2">
             {verbsFor(w.line).map((v) => {
               const t = autoTidy(withVerb(w.line, v))
               return (
-                <button key={v} type="button" className={tile(false)} onClick={() => save(t)}>
+                <button
+                  key={v}
+                  type="button"
+                  className={tile(false)}
+                  disabled={!!swap}
+                  onClick={() => {
+                    play('swap')
+                    if (calm()) return save(t)
+                    setSwap(v)
+                    window.setTimeout(() => {
+                      setSwap('')
+                      save(t)
+                    }, 620)
+                  }}
+                >
                   <span className="rounded-md bg-sun px-1.5">{v}</span>
                   <span className="font-normal">{t.slice(v.length)}</span>
                 </button>
@@ -196,7 +233,11 @@ export default function FixRound({
           </div>
         ) : need === 'number' ? (
           <div className="mt-4">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="What can you count?">
+            <div
+              className="rg-tiles flex flex-wrap gap-2"
+              role="group"
+              aria-label="What can you count?"
+            >
               {NUMBERS.map((n) => (
                 <button
                   key={n.id}
@@ -204,6 +245,7 @@ export default function FixRound({
                   aria-pressed={kind === n.id}
                   className={tile(kind === n.id)}
                   onClick={() => {
+                    play('tap')
                     setKind(n.id)
                     setNum('')
                   }}
@@ -224,7 +266,10 @@ export default function FixRound({
                       value={num}
                       onChange={(e) => setNum(e.target.value)}
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter' && next) save(next)
+                        if (e.key === 'Enter' && next) {
+                          play('coin')
+                          save(next)
+                        }
                       }}
                     />
                     <span className="text-small text-fg-2">{nk.unit}</span>
@@ -249,9 +294,17 @@ export default function FixRound({
               <div className="mt-4 rounded-2xl bg-leaf-soft p-4" aria-live="polite">
                 <p className="text-caption font-semibold text-fg-2">Your line now</p>
                 <p className="mt-1 text-body font-medium text-fg">{next}</p>
-                <button type="button" className={`mt-3 ${primaryBtn}`} onClick={() => save(next)}>
+                <button
+                  type="button"
+                  className={`mt-3 ${primaryBtn}`}
+                  onClick={() => {
+                    play('coin')
+                    save(next)
+                  }}
+                >
                   Use this
                 </button>
+                <HearIt line={next} />
               </div>
             )}
           </div>
@@ -264,7 +317,10 @@ export default function FixRound({
                   type="button"
                   aria-pressed={cut.includes(i)}
                   className={`${tile(false)} ${cut.includes(i) ? 'line-through opacity-50' : ''}`}
-                  onClick={() => setCut(cut.includes(i) ? cut.filter((x) => x !== i) : [...cut, i])}
+                  onClick={() => {
+                    play('tap')
+                    setCut(cut.includes(i) ? cut.filter((x) => x !== i) : [...cut, i])
+                  }}
                 >
                   {c}
                 </button>
@@ -274,7 +330,10 @@ export default function FixRound({
               type="button"
               className={`mt-4 ${primaryBtn}`}
               disabled={!cut.length || kept.split(/\s+/).length < 4}
-              onClick={() => save(autoTidy(kept))}
+              onClick={() => {
+                play('swap')
+                save(autoTidy(kept))
+              }}
             >
               Keep the rest
             </button>

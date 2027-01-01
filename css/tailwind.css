@@ -1553,3 +1553,132 @@ html.lcm h2[data-lcm]:not(.lcm-in) {
 [hidden]:not([hidden='until-found']) {
   display: none !important;
 }
+
+/* Resume game (1 Jan 2027): cards deal in, tiles follow, new lines light up on the page. */
+@keyframes rg-card {
+  from {
+    opacity: 0;
+    transform: translateY(22px) rotate(0.8deg) scale(0.98);
+  }
+}
+@keyframes rg-tile {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+@keyframes rg-line {
+  from {
+    background-color: rgb(255 211 56 / 1);
+    clip-path: inset(0 100% 0 0);
+  }
+  45% {
+    background-color: rgb(255 211 56 / 1);
+    clip-path: inset(0);
+  }
+  to {
+    background-color: rgb(255 211 56 / 0);
+    clip-path: inset(0);
+  }
+}
+@keyframes rg-plus {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.15);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes rg-strike {
+  0% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+    text-decoration-color: currentColor;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px) rotate(6deg);
+  }
+}
+@keyframes rg-scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(112px);
+  }
+}
+@keyframes rg-flip {
+  from {
+    opacity: 0.3;
+    transform: perspective(900px) rotateY(-28deg) scale(0.96);
+  }
+}
+.rg-card {
+  animation: rg-card 420ms var(--ease-out) backwards;
+}
+.rg-tiles > * {
+  animation: rg-tile 300ms var(--ease-out) backwards;
+}
+.rg-tiles > :nth-child(2) {
+  animation-delay: 40ms;
+}
+.rg-tiles > :nth-child(3) {
+  animation-delay: 80ms;
+}
+.rg-tiles > :nth-child(4) {
+  animation-delay: 120ms;
+}
+.rg-tiles > :nth-child(5) {
+  animation-delay: 160ms;
+}
+.rg-tiles > :nth-child(6) {
+  animation-delay: 200ms;
+}
+.rg-tiles > :nth-child(n + 7) {
+  animation-delay: 240ms;
+}
+.rg-line {
+  animation: rg-line 1.9s var(--ease-out) 420ms backwards;
+}
+.rg-plus {
+  animation: rg-plus 1.3s var(--ease-out) both;
+}
+.rg-strike {
+  display: inline-block;
+  text-decoration: line-through;
+  animation: rg-strike 420ms ease-in both;
+}
+.rg-scan {
+  animation: rg-scan 700ms ease-in-out infinite alternate;
+}
+.rg-flip {
+  animation: rg-flip 460ms var(--ease-out) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rg-card,
+  .rg-tiles > *,
+  .rg-line,
+  .rg-plus,
+  .rg-strike,
+  .rg-scan,
+  .rg-flip {
+    animation: none !important;
+  }
+  .rg-plus {
+    display: none;
+  }
+}

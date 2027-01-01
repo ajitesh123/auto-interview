@@ -126,7 +126,7 @@ export default function MitraBuddy() {
     <div
       className={`pointer-events-none fixed right-3 z-40 transition-opacity duration-300 sm:right-5 sm:opacity-100 print:hidden ${bottom} ${scrolling ? 'opacity-30' : 'opacity-100'}`}
     >
-      <div className="pointer-events-auto">
+      <div className="pointer-events-auto" data-mitra>
         <MitraDeck
           label={null}
           compact

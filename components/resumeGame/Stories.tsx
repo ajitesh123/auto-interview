@@ -13,7 +13,18 @@ import {
 } from '@/data/resumeGame/stories'
 import type { FullResume } from '@/lib/resumeDoc/model'
 import { spanOf } from '@/lib/resumeDoc/model'
-import { Card, Field, inputCls, linkBtn, MONTHS, primaryBtn, secondaryBtn, tile } from './bits'
+import { fly, hop, play } from './fx'
+import {
+  Card,
+  Field,
+  HearIt,
+  inputCls,
+  linkBtn,
+  MONTHS,
+  primaryBtn,
+  secondaryBtn,
+  tile,
+} from './bits'
 
 export type Sec = 'experience' | 'projects' | 'leadership'
 const PLACES: { id: Place; name: string; sub: string; sec: Sec }[] = [
@@ -174,7 +185,11 @@ function Blanks({
           </div>
         </div>
       )}
-      <div className={`mt-4 rounded-2xl p-4 ${line ? 'bg-leaf-soft' : 'bg-bg'}`} aria-live="polite">
+      <div
+        className={`mt-4 rounded-2xl p-4 ${line ? 'bg-leaf-soft' : 'bg-bg'}`}
+        aria-live="polite"
+        data-rg-line={line ? '' : undefined}
+      >
         <p className="text-caption font-semibold text-fg-2">
           {line
             ? 'Your line'
@@ -186,6 +201,7 @@ function Blanks({
         <button type="button" className={primaryBtn} disabled={!line} onClick={() => onAdd(line)}>
           Add this line
         </button>
+        {line && <HearIt line={line} />}
         <button type="button" className={linkBtn} onClick={onBack}>
           Pick something else
         </button>
@@ -292,6 +308,9 @@ export default function Stories({
     const { e, sec, place } = open
     const set = (p: Partial<Entry>) => setOpen({ ...open, e: { ...e, ...p } })
     const add = (line: string) => {
+      fly(line)
+      play('add')
+      hop()
       const bullets =
         open.edit === undefined
           ? [...e.bullets, line]
@@ -420,6 +439,7 @@ export default function Stories({
     return (
       <div ref={top} className="scroll-mt-60">
         <Card
+          key={`${open.mode}${e.bullets.length}`}
           label={`Story, part 2 of 2: ${name}`}
           title={
             open.mode === 'blanks' && open.story
@@ -454,7 +474,10 @@ export default function Stories({
           ) : (
             <>
               {cheer && e.bullets.length > 0 && (
-                <p className="mb-3 text-small font-semibold text-leaf-ink" aria-live="polite">
+                <p
+                  className="lc-pop mb-3 text-small font-semibold text-leaf-ink"
+                  aria-live="polite"
+                >
                   {cheer}
                 </p>
               )}
@@ -492,13 +515,14 @@ export default function Stories({
                   ))}
                 </ul>
               )}
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="rg-tiles grid gap-2 sm:grid-cols-2">
                 {offer.map((s) => (
                   <button
                     key={s.id}
                     type="button"
                     className={tile(false)}
                     onClick={() => {
+                      play('tap')
                       setCheer('')
                       setOpen({ ...open, mode: 'blanks', story: s })
                     }}
@@ -634,13 +658,14 @@ export default function Stories({
             : 'No job yet? A project or a college event counts. Start with the one you are proudest of.'
         }
       >
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="rg-tiles grid gap-2 sm:grid-cols-2">
           {PLACES.map((p) => (
             <button
               key={p.id}
               type="button"
               className={tile(false)}
               onClick={() => {
+                play('tap')
                 setOpen({ sec: p.sec, place: p.id, e: { ...EMPTY, id: nid() }, mode: 'where' })
               }}
             >

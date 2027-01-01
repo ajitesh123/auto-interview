@@ -44,6 +44,17 @@ export default function Preview({
     return () => ro.disconnect()
   }, [])
   const blocks = useMemo(() => blocksOf(data, educationFirst), [data, educationFirst])
+  // a line that was not here a moment ago lights up as it lands
+  const seen = useRef<Set<string> | null>(null)
+  const textOf = (r: Run[]) => r.map((x) => x.t).join('')
+  const fresh = useMemo(() => {
+    const all = blocks.flatMap((b) => (b.k === 'bullet' ? [textOf(b.runs)] : []))
+    const old = seen.current
+    return new Set(old && all.length - old.size < 4 ? all.filter((t) => !old.has(t)) : [])
+  }, [blocks])
+  useEffect(() => {
+    seen.current = new Set(blocks.flatMap((b) => (b.k === 'bullet' ? [textOf(b.runs)] : [])))
+  }, [blocks])
   const s = size ?? design.size
   const mx = s < 9.5 ? 34 : 40
   const head = blocks.filter((b) => b.k === 'name' || b.k === 'headline' || b.k === 'contact')
@@ -146,7 +157,8 @@ export default function Preview({
             if (b.k === 'bullet')
               return (
                 <div
-                  key={i}
+                  key={`${i}${textOf(b.runs)}`}
+                  className={fresh.has(textOf(b.runs)) ? 'rg-line' : undefined}
                   style={{ paddingLeft: s * 1.15, position: 'relative', overflowWrap: 'anywhere' }}
                 >
                   <span style={{ position: 'absolute', left: s * 0.25 }}>•</span>

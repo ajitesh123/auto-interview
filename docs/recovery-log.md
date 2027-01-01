@@ -821,3 +821,10 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
 - Tests: scripts/test-resume-game.ts, scripts/test-speak-warmup.ts, and a browser walk of both ways in at 390 and 1280 px.
 - Posts for Rahul: docs/launch-kit-2027-01.md.
 - To do: try the speaking warm-up on a real Android phone and an iPhone.
+- Later the same evening (Rahul, 19:41: good animation, motion and sound): the resume game got movement and sound. Cards deal in, the
+  weak word is struck out and the new one pops in, the finished line flies to the page and lights up, points float up, Mitra hops, paper
+  bits at score marks and on download. Sounds are made in the browser, quiet, only after a tap, with a button to turn them off
+  (localStorage aia.resumeGame.sound). "Hear how it sounds" reads a line with a voice on the device only; hidden if there is none.
+  All movement is off for people who ask their device for less. Code: components/resumeGame/fx.ts, css/tailwind.css (rg-\*).
+- Fixed: swapping "Responsible for" could lower the score because the shorter line was no longer counted. Test added.
+- Home page: step 2 is now the resume game, and it is the first free tool. Menu: note "Play it like a game".
