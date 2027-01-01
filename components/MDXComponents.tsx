@@ -44,6 +44,7 @@ import AiCallingCostCalculator from './blog/AiCallingCostCalculator'
 import { AiCallingVendorTable, AiCallingWorkedTable } from './blog/AiCallingSalesTables'
 import IndiaSalesTrainerFinder from './blog/IndiaSalesTrainerFinder'
 import TrainingQuoteCompare from './blog/TrainingQuoteCompare'
+import CodingRoundScorecard from './blog/CodingRoundScorecard'
 import SalesRoleplayFinder from './blog/SalesRoleplayFinder'
 import RoleplayScenarioBuilder from './blog/RoleplayScenarioBuilder'
 import {
@@ -389,6 +390,7 @@ export const components: MDXComponents = {
   AiCallingWorkedTable,
   IndiaSalesTrainerFinder,
   TrainingQuoteCompare,
+  CodingRoundScorecard,
   SalesRoleplayFinder,
   RoleplayScenarioBuilder,
   HinglishRoleplayDrill,

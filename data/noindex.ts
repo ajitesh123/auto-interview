@@ -68,7 +68,6 @@ export const NOINDEX_LISTS: string[] = [
   'best-air-ai-alternatives-outbound-sales-2026',
   'best-bland-ai-alternatives-outbound-sales-2026',
   'best-bolna-ai-alternatives-sales-teams-2026',
-  'best-coding-interview-platforms',
   'best-corporate-training-companies-usa-2026',
   'best-employee-training-companies-us-2026',
   'best-free-ai-meeting-note-takers-2026-freemium-plans-ranked',
