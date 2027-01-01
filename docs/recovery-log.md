@@ -669,3 +669,60 @@ Summary for Rahul:
 1. Updated the sixth post in the queue (sales training companies in India, 4,358 impressions); we were not on Google page 1 for it.
 2. Our product is out of the company list and its sales section and tracking links are gone; it is now named once, in the note at the top that says we run the site.
 3. In their place: a quote comparer for a 20-rep team, a worked example, a quiz question and a 6-week practice plan; six companies' facts rechecked. Same address, nothing deleted.
+
+## 2027-01-01 (scheduled run, 10:41): rewrite queue #7, best-coding-interview-platforms
+
+- Which step: the daily rewrite (CLAUDE.md, Rahul 25 Dec). #1 to #6 ticked, so #7 (1 click, 3,608 impressions in 6
+  months, Google-hidden by data/noindex.ts). It is an interview page, so it also fits the plan's "useful to someone
+  cracking the interview" test directly.
+- Google check first (US results from the search tool): "best coding interview platforms". Page 1 is Scrimba,
+  freeCodeCamp, igotanoffer, Design Gurus, Tech Interview Handbook, AlgoMonster, dev.to lists. We are not on page 1
+  (and the post was hidden from Google), so a full rewrite was safe.
+- Removed: Tough Tongue AI ranked as "Best AI Simulation" in the TL;DR, the table, a full review, both "combinations",
+  the 90-day plan, a whole "Why AI-driven mock interviews change the game" section, three FAQ answers and the closing
+  link (now once in the body: the labelled disclosure note); the hidden `<script data-ai-summary>` JSON block written
+  for AI engines; "FAANG pass rates" in the summary (never shown); prices we could not find on the platforms' pages
+  (CoderPad $840-$4,500, Codility ~$1,200, AlgoExpert $99, Educative $199-$299, our own $12-$20); "Continuous review"
+  date line. Codility, HackerEarth and InterviewBit left the list (hiring tools for companies; InterviewBit's free track
+  not confirmable). Kept: address, canonical, the seven FAQ questions, the H2s "How to Choose the Right Coding Interview
+  Platform", "What Are the Best Platform Combinations?", "What Is the 21-Day Coding Interview Blueprint?", "How Do
+  Pricing Tiers Compare?". "Platform Rankings Snapshot" renamed "Platform Snapshot: What Each One Does" (it is no longer
+  a ranking). Title now "Best Coding Interview Platforms (2026): 10 Checked, by What You Need".
+- Added: 10 platforms in 4 groups by job (patterns / say it to a person / courses / the company's test tool),
+  alphabetical, each with one fact and the price from its own page, read 31 Dec and 1 Jan (LeetCode Premium list $39/mo
+  or $299/yr shown struck through in a sale; NeetCode Pro $95.20/yr or $207.90 lifetime; Pramp now run by Aced,
+  formerly Exponent, free monthly credits; interviewing.io free AI interviewer with 200+ problems; CoderPad public
+  sandbox; CodeSignal practice area; HackerRank kit 14 topics; Grind 75). The four-area grading rubric from Tech
+  Interview Handbook as a Flow. A new tool, components/blog/CodingRoundScorecard.tsx + data/codingRoundScore.ts: tick
+  12 behaviours after a practice round, see the score per area, the weakest area, the drill for each miss and where to
+  practise it (rules only, in the browser, fails safe on bad input). A worked Two Sum answer in four timed steps
+  (clarify, brute force then hash map, code while talking, trace and edge cases) in <details>, plus a QuickCheck on
+  why the lookup comes before the insert (traced by hand: [2,7,11,15]/9, [3,3]/6, [-1,4]/3, []). The 21-day plan
+  rewritten as pattern weeks tied to the scorecard and mocks.
+- Tested: scorer by script (empty, all 12, 10 ticked, unknown ids, duplicates, null input: no throw). In Chromium:
+  start 0 of 12 with all 12 drills listed; 9 ticked gives "Weakest area: Testing", 3 drills; all 12 gives the
+  "do it with a stranger" line and no drills; untick gives Communication; no console errors. Server-rendered the
+  compiled post with the real components: every section, the table, the code and all 12 drills are in the HTML,
+  "Tough Tongue" once. The local dev server would not start ("Catch-all must be the last part of the URL", not from
+  this change), so the render was done by script. Live page read after deploy: new title, all 9 H2s, the 12-box tool.
+- data/noindex.ts: removed 'best-coding-interview-platforms' (the queue rule: a hidden post leaves the list after its
+  rewrite). It is back in Google's index and the sitemap. No other slug changed.
+- Checks: prettier, eslint (touched code), contentlayer build (449 documents), tsc passed. Commit b30a077, Vercel
+  success. lastmod 1 Jan 2027 (real content change). No IndexNow kick. Queue item ticked.
+- Not done: nothing created (the new component is a tool inside the existing page), deleted, redirected or merged.
+
+### Proposals for Rahul
+
+- best-mock-interview-platforms (queue #23, Google-hidden, 1,151 impressions) overlaps this post and /free-mock-interview.
+  Fold its useful parts into /free-mock-interview or this post and redirect it. Needs your OK.
+- The dev server fails locally with "Catch-all must be the last part of the URL" (a route folder somewhere under app/).
+  Vercel builds fine, but it blocks testing in the browser pane; worth a look in a day run.
+- Still open from earlier runs: redirect top-5-sales-training-companies-india-2026 to the India post; merge
+  best-employee-training-companies-us-2026 into the US post; take the interview/PM queue items (#8, #13, #18, #20)
+  before voice AI ones; merge /resources and /free-resources; fold /resume-keyword-checker into /ats-resume-checker.
+
+Summary for Rahul:
+
+1. Rewrote the seventh post in the queue (best coding interview platforms, 3,608 impressions); we were not on Google page 1 and it was hidden from Google.
+2. Our product is no longer ranked second, and the made-up prices, "pass rates" and hidden AI text are gone; 10 platforms are now grouped by what they help with, each with facts and prices from its own page.
+3. New on the page: a scorecard to rate a practice coding round and get the drills to fix, a worked answer said out loud, and a 21-day plan. Same address, nothing deleted; the post is back in Google's index.
