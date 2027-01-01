@@ -774,5 +774,17 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
   resume pages lost repeated blocks.
 - **12 short /cv-templates/<role> pages:** each now has its own full sample; shared text 47 to 61% down to about 5%.
 - Sitemap dates for resume, cover letter and CV pages now follow each page's own date.
-- Blind test post (Tough Tongue AI, Gnani, Bolna): Rahul confirmed on 1 Jan that a team from IIM Calcutta ran it, so it stays. Needs the
+- Blind test post (Tough Tongue AI, Gnani, Bolna): Rahul confirmed on 1 Jan that a student team at a large Indian institution (not to be named) ran it, so it stays. Needs the
   report: date, how calls were placed, questions asked, raw scores, and the team's permission to be named.
+
+## 2027-01-01 (third wave): /letter-of-recommendation and the blind test post
+
+- New page, approved by Rahul on 1 Jan: /letter-of-recommendation. Seven letters and notes (job, student, internship, character,
+  LinkedIn, the email to ask, thank-you), copy or Word file, all samples in the page HTML. Runs in the browser; details stay on the
+  device. Why: Bing shows about 60,000 searches in 90 days for this family and we only had role-specific letters. Those link to it now.
+- Rewritten: the Tough Tongue AI / Gnani / Bolna blind test post. Rahul's facts: 4 to 6 students ran it on students, parents and
+  professors; do not name the institution. Removed the millisecond claims, persona counts and comments on rivals we cannot prove.
+  Added a visible correction note, the limits of the test, and how to run the same test.
+- Tested at 390 and 1280 px: fill, copy, Word, edit and undo, links to one letter, reload keeps details, no overflow, no page errors.
+- Listings on other sites: nothing submitted. SaaSHub asks that a person, not an AI agent, submits; FutureTools has a bot check;
+  Product Hunt and AlternativeTo need a sign-in. Rahul has the list.

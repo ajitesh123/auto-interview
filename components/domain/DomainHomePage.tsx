@@ -190,6 +190,11 @@ const TOOLS = [
     body: 'Build an estimate from your own assumptions, then check it against the number RBI, IDC or PIB published.',
   },
   {
+    href: '/letter-of-recommendation',
+    title: 'Letter of recommendation',
+    body: 'Samples for a job, a student, an intern and a character reference, plus the email to ask.',
+  },
+  {
     href: '/resignation-letter',
     title: 'Resignation letter maker',
     body: 'Seven letters and emails with your last working day worked out. Copy or download in Word.',

@@ -143,6 +143,8 @@ function toUrls(files) {
   each(/^data\/prepPlan\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/interview-prep-plan`, t))
   // Cover letter builder: data/coverLetterBuilder/* -> /cover-letter
   each(/^data\/coverLetterBuilder\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/cover-letter`, t))
+  // Recommendation letter maker: data/recommendation/* -> /letter-of-recommendation
+  each(/^data\/recommendation\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/letter-of-recommendation`, t))
   // Resignation letter maker: data/resignation/* -> /resignation-letter
   each(/^data\/resignation\/[a-z0-9-]+\.ts$/, (m, t) => add(`${ORIGIN}/resignation-letter`, t))
   // Notice period calculator: data/noticePeriod/* -> /notice-period-calculator

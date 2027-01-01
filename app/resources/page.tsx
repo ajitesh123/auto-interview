@@ -177,6 +177,12 @@ const STAGES: Stage[] = [
         tag: 'Switching jobs',
       },
       {
+        href: '/letter-of-recommendation',
+        title: 'Letter of recommendation maker',
+        body: 'Samples for a job, a student, an intern and a character reference, plus the email to ask for one.',
+        tag: 'Applying',
+      },
+      {
         href: '/resignation-letter',
         title: 'Resignation letter maker',
         body: 'Simple, email, immediate, personal reasons, early release, relieving letter and goodbye. Copy or Word.',

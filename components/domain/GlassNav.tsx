@@ -72,6 +72,7 @@ const GROUPS: Group[] = [
       { href: '/linkedin-headline-checker', label: 'LinkedIn headline' },
       { href: '/referral-message', label: 'Referral message' },
       { href: '/find-jobs', label: 'Find jobs' },
+      { href: '/letter-of-recommendation', label: 'Recommendation letter' },
       { href: '/resignation-letter', label: 'Resignation letter' },
     ],
   },

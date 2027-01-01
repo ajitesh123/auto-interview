@@ -135,6 +135,16 @@ export default function LorKitPage({ hub, kit }: { hub: RoleHub; kit: LorKit }) 
         title="How to ask, and what to send"
         sub="Make it easy to say yes: a short email plus a one-page brief."
       >
+        <p className="mb-4 max-w-prose text-small text-fg-2">
+          Need a letter for a student, an intern or a character reference instead? Use the{' '}
+          <Link
+            href="/letter-of-recommendation"
+            className="font-medium text-signal-strong underline underline-offset-2"
+          >
+            letter of recommendation maker
+          </Link>
+          .
+        </p>
         <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
           <Card>
             <div className="flex items-start justify-between gap-3">

@@ -19,6 +19,7 @@ export const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { href: '/star-method', label: 'STAR answer builder' },
       { href: '/referral-message', label: 'Referral message builder' },
       { href: '/salary-negotiation', label: 'Salary negotiation scripts' },
+      { href: '/letter-of-recommendation', label: 'Letter of recommendation' },
       { href: '/resignation-letter', label: 'Resignation letter maker' },
       { href: '/notice-period-calculator', label: 'Notice period calculator' },
       { href: '/gratuity-calculator', label: 'Gratuity calculator' },
