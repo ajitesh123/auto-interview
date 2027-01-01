@@ -152,7 +152,10 @@ export default function PrepPlanner() {
     }
     try {
       // ?role=<hub slug> from a role hub link preselects the role
-      const q = new URLSearchParams(window.location.search).get('role')
+      // Role guides link with #role=<slug> so crawlers see one address, not one per role (?role= still works).
+      const q =
+        new URLSearchParams(window.location.hash.slice(1)).get('role') ??
+        new URLSearchParams(window.location.search).get('role')
       if (q && ROLES.some((r) => r.id === q)) next = { ...next, role: q }
     } catch {
       /* ignore */
