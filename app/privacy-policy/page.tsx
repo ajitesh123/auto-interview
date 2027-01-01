@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.autointerviewai.com/privacy-policy',
   },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: 'Privacy Policy — Auto Interview AI',
     description: 'Understand how we collect, safeguard, and respect your personal career data.',
     url: 'https://www.autointerviewai.com/privacy-policy',

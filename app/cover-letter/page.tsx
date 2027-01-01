@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     'cover letter, cover letter format, cover letter builder, covering letter, cover letter for freshers, cover letter sample, cover letter template word',
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: TITLE,
     description: DESC,
     url: PAGE_URL,

@@ -392,7 +392,7 @@ export default function FreeMockInterviewPage() {
             <li className="flex flex-col justify-center rounded-3xl bg-sun-soft p-5">
               <h3 className="text-body font-semibold text-fg">Any role</h3>
               <Link
-                href="/interview-questions/behavioral"
+                href="/interview-questions"
                 className="mt-2 text-small font-semibold text-signal-strong hover:underline"
               >
                 Behavioural questions →

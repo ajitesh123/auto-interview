@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: TITLE,
     description: DESC,
     url: PAGE_URL,
@@ -773,7 +774,7 @@ export default function GratuityCalculatorPage() {
             <div className="grid gap-3 sm:grid-cols-3">
               {[
                 ['/notice-period-calculator', 'Before you resign', 'Find your last working day'],
-                ['/job-offer-comparison', 'Weighing an offer', 'Compare offers, gratuity included'],
+                ['/resignation-letter', 'Ready to resign', 'Resignation letter maker'],
                 ['/salary-negotiation', 'Before you accept', 'Script your salary ask'],
               ].map(([href, k, t]) => (
                 <Link

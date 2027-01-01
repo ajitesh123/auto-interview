@@ -72,6 +72,7 @@ const GROUPS: Group[] = [
       { href: '/linkedin-headline-checker', label: 'LinkedIn headline' },
       { href: '/referral-message', label: 'Referral message' },
       { href: '/find-jobs', label: 'Find jobs' },
+      { href: '/resignation-letter', label: 'Resignation letter' },
     ],
   },
   {
@@ -85,6 +86,8 @@ const GROUPS: Group[] = [
       { href: '/blog', label: 'Blog' },
       { href: '/salary-calculator', label: 'Salary calculator', note: 'CTC to in-hand' },
       { href: '/job-offer-comparison', label: 'Compare offers' },
+      { href: '/gratuity-calculator', label: 'Gratuity calculator' },
+      { href: '/notice-period-calculator', label: 'Notice period calculator' },
     ],
   },
   {

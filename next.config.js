@@ -929,38 +929,14 @@ module.exports = () => {
         },
       ]
     },
-    webpack: (config, { dev, isServer }) => {
+    webpack: (config) => {
       config.module.rules.push({
         test: /\.svg$/,
         use: ['@svgr/webpack'],
       })
 
-      if (!dev && !isServer) {
-        config.optimization.splitChunks = {
-          chunks: 'all',
-          cacheGroups: {
-            styles: {
-              name: 'styles',
-              test: /\.(css|scss)$/,
-              chunks: 'all',
-              enforce: true,
-            },
-            vendor: {
-              // JS only: CSS from node_modules (next/font, katex) must stay in CSS chunks,
-              // or the CSS file lands in rootMainFiles and is emitted as <script src=".css">
-              // ('Invalid or unexpected token' on every page).
-              test: (module) =>
-                !String(module.type || '').startsWith('css') &&
-                /[\\/]node_modules[\\/]/.test(
-                  (module.nameForCondition && module.nameForCondition()) || ''
-                ),
-              name: 'vendors',
-              chunks: 'all',
-            },
-          },
-        }
-      }
-
+      // No splitChunks override (1 Jan 2027): one shared "vendors" file put every library on every page
+      // (2.09 MB of script). Next's own splitting loads only what a page uses.
       return config
     },
   })

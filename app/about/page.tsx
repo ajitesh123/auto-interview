@@ -31,6 +31,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: 'https://www.autointerviewai.com/about' },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: 'About Auto Interview AI',
     description: DESCRIPTION,
     url: 'https://www.autointerviewai.com/about',

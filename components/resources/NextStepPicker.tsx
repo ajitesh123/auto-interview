@@ -159,6 +159,13 @@ function plan(sit: Situation, when: When, r?: PickerRole): Step[] {
         href: '/notice-period-calculator',
         cta: 'Calculate',
       },
+      {
+        title: 'Write your resignation letter',
+        why: 'Seven letters and emails, with your last working day filled in.',
+        mins: 5,
+        href: '/resignation-letter',
+        cta: 'Write it',
+      },
     ]
 
   // interview

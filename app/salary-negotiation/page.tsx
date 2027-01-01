@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: TITLE,
     description: DESC,
     url: PAGE_URL,

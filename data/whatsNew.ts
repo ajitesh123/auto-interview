@@ -31,6 +31,14 @@ export const FOR_LABEL: Record<UpdateFor, string> = {
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
+    date: '2027-01-01',
+    kind: 'tool',
+    for: 'jobs',
+    title: 'Resignation letter maker',
+    href: '/resignation-letter',
+    body: 'Seven letters and emails: simple, email, immediate, personal reasons, early release, relieving letter and final settlement, and goodbye. Works out your last working day; copy or download in Word.',
+  },
+  {
     date: '2026-12-23',
     kind: 'role',
     for: 'jobs',

@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     'free interview prep resources, consulting casebook pdf, case interview practice, resume template free, harvard resume template, blind 75, grind 75, tcs nqt pattern, data analyst interview, free statistics pdf',
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,

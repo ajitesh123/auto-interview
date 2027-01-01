@@ -12,7 +12,8 @@ import { PG_LESSONS } from '@/data/pgCourse'
 import { FREE_RESOURCE_SECTIONS, FREE_RESOURCE_COUNT, CHECKED_ON } from '@/data/freeResources'
 import { ROLE_KITS, KIT_PATHS } from '@/data/roleKits'
 import { CASE_GAMES } from '@/data/caseGames'
-import NextStepPicker, { type PickerRole } from '@/components/resources/NextStepPicker'
+import NextStepPicker from '@/components/resources/NextStepPicker'
+import { PICKER_ROLES } from '@/data/pickerRoles'
 import PrepChecklist from '@/components/resources/PrepChecklist'
 
 /* Every count on this page is computed from the site's own data files at build time. */
@@ -27,21 +28,6 @@ const TIPS_COUNT = Object.keys(ROLE_INTERVIEW_TIPS).length
 const CASE_COUNT = Object.values(CASE_GAMES).reduce((n, g) => n + g.length, 0)
 const CASE_ROLE_COUNT = Object.keys(CASE_GAMES).length
 
-/* Role-specific links for the picker, built from the pages that exist for each role. */
-const PICKER_ROLES: PickerRole[] = ROLE_HUB_LIST.map((h) => ({
-  slug: h.slug,
-  name: h.roleName,
-  guide: `/${h.slug}`,
-  questions: {
-    href: `/${h.slug}#questions`,
-    count: h.questionGroups.reduce((n, g) => n + g.questions.length, 0),
-  },
-  resume: ROLE_KITS[h.slug] ? KIT_PATHS.resume(h.slug) : undefined,
-  salary: ROLE_SALARIES[h.slug] ? `/${h.slug}/salary` : undefined,
-  cases: CASE_GAMES[h.slug]
-    ? { href: `/${h.slug}#play-a-case`, count: CASE_GAMES[h.slug].length }
-    : undefined,
-})).sort((a, b) => a.name.localeCompare(b.name))
 const CHECKED_LABEL = new Date(CHECKED_ON + 'T00:00:00Z').toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'short',
@@ -57,6 +43,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: 'https://www.autointerviewai.com/resources' },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: 'Free interview prep resources, step by step',
     description: DESCRIPTION,
     url: 'https://www.autointerviewai.com/resources',
@@ -187,6 +174,12 @@ const STAGES: Stage[] = [
         href: '/notice-period-calculator',
         title: 'Notice period calculator',
         body: 'Last working day, leave set-off, buyout cost for your joining date and when final wages are due.',
+        tag: 'Switching jobs',
+      },
+      {
+        href: '/resignation-letter',
+        title: 'Resignation letter maker',
+        body: 'Simple, email, immediate, personal reasons, early release, relieving letter and goodbye. Copy or Word.',
         tag: 'Switching jobs',
       },
       {

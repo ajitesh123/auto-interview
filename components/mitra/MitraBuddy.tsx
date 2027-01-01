@@ -116,7 +116,7 @@ export default function MitraBuddy() {
   // Blog posts have the floating nav pill in the corner: sit above it
   // The resume builder keeps Previous / Next in a bar across the bottom at every width
   const bottom =
-    isBlog || path.startsWith('/build-resume')
+    isBlog || path.startsWith('/free-resume-builder')
       ? 'bottom-24'
       : STICKY_BAR.some((p) => path.startsWith(p))
         ? 'bottom-20 lg:bottom-5'

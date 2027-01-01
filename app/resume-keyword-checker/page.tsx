@@ -10,6 +10,9 @@ import { analyse, PRIORITY_LABEL } from '@/data/keywordChecker/analyze'
 import { SAMPLES } from '@/data/keywordChecker/samples'
 import { SKILLS } from '@/data/keywordChecker/skills'
 
+import { KIT_PATHS, ROLE_KITS } from '@/data/roleKits'
+import { CV_ROLES } from '@/data/cvRolesData'
+
 const PAGE_URL = 'https://www.autointerviewai.com/resume-keyword-checker'
 const UPDATED = '2026-11-14'
 const TITLE = 'Free Resume Keyword Checker: Match Your Resume to a Job Post'
@@ -21,6 +24,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: TITLE,
     description: DESC,
     url: PAGE_URL,
@@ -185,8 +189,20 @@ function P({ children }: { children: ReactNode }) {
   return <p className="max-w-prose text-body text-fg-2 md:text-prose">{children}</p>
 }
 
+/** Each role's resume page: the full kit where one exists, else its CV template. Roles with neither are left out. */
+const CV_LINKS = ROLE_HUB_LIST.map((h) => ({
+  slug: h.slug,
+  shortName: h.shortName,
+  roleName: h.roleName,
+  href: ROLE_KITS[h.slug]
+    ? KIT_PATHS.resume(h.slug)
+    : CV_ROLES[h.slug === 'sales' ? 'sales-sdr' : h.slug]
+      ? `/cv-templates/${h.slug === 'sales' ? 'sales-sdr' : h.slug}`
+      : '',
+})).filter((l) => l.href)
+
 export default function ResumeKeywordCheckerPage() {
-  const kits = ROLE_HUB_LIST.map((h) => ({ name: h.shortName, href: `/${h.slug}/resume` }))
+  const kits = CV_LINKS.map((h) => ({ name: h.shortName, href: h.href }))
 
   const schema = [
     {
@@ -619,10 +635,10 @@ export default function ResumeKeywordCheckerPage() {
               </figcaption>
             </figure>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {ROLE_HUB_LIST.map((h) => (
+              {CV_LINKS.map((h) => (
                 <Link
                   key={h.slug}
-                  href={`/${h.slug}/resume`}
+                  href={h.href}
                   className="rounded-2xl bg-surface px-4 py-3 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
                   <span className={`block ${kicker} text-signal`}>Resume kit</span>

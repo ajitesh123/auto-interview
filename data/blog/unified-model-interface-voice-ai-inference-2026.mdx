@@ -216,20 +216,11 @@ Choose your STT engine based on:
 - **Latency** — Time from speech to transcript (affects turn speed)
 - **Cost** — Per-minute pricing varies 5-10x across providers
 
-| Provider        | Best For             | Latency | Relative Cost |
-| --------------- | -------------------- | ------- | ------------- |
-| Deepgram Nova-2 | English, low latency | ~200ms  |
-
-$$
-            |
-| Whisper Large V3 | Multilingual accuracy | ~500ms  |
-$$
-
-$ |
-| Google Speech V2 | Indian languages | ~300ms |
-
-$$
-            |
+| Provider         | Best for              |
+| ---------------- | --------------------- |
+| Deepgram Nova-2  | English, low latency  |
+| Whisper Large V3 | Multilingual accuracy |
+| Google Speech V2 | Indian languages      |
 
 ### LLM Configuration
 
@@ -240,19 +231,12 @@ Choose your LLM based on:
 - **Cost** - Per-token pricing varies 20x+
 - **Tool calling** - Reliability of function call generation
 
-| Model            | Best For                | TTFT   | Relative Cost |
-| ---------------- | ----------------------- | ------ | ------------- |
-| GPT-4.1-mini     | Most voice AI use cases | ~150ms | $             |
-| GPT-4.1          | Complex reasoning       | ~300ms |
-$$
-
-$$
-|
-| Claude 4 Sonnet  | Nuanced conversation    | ~200ms |
-$$
-
-$ |
-| Gemini 2.5 Flash | Cost-sensitive, fast | ~120ms | $ |
+| Model            | Best for                |
+| ---------------- | ----------------------- |
+| GPT-4.1-mini     | Most voice AI use cases |
+| GPT-4.1          | Complex reasoning       |
+| Claude 4 Sonnet  | Nuanced conversation    |
+| Gemini 2.5 Flash | Cost-sensitive, fast    |
 
 ### TTS Configuration
 
@@ -263,20 +247,11 @@ Choose your TTS based on:
 - **Language support** — Multilingual and accent fidelity
 - **Voice cloning** — Custom voice capabilities
 
-| Provider         | Best For       | Latency | Relative Cost |
-| ---------------- | -------------- | ------- | ------------- |
-| Cartesia Sonic-2 | Lowest latency | ~50ms   |
-
-$$
-            |
-| ElevenLabs       | Most natural voices | ~150ms  |
-$$
-
-$ |
-| OpenAI TTS | Good all-around | ~200ms |
-
-$$
-            |
+| Provider         | Best for            |
+| ---------------- | ------------------- |
+| Cartesia Sonic-2 | Lowest latency      |
+| ElevenLabs       | Most natural voices |
+| OpenAI TTS       | Good all-around     |
 
 ---
 
@@ -370,4 +345,6 @@ For most voice AI use cases, GPT-4.1-mini offers the best balance of intelligenc
 ---
 
 _Disclaimer: Model capabilities and pricing change frequently. Information reflects July 2026 pricing and performance._
+
+$$
 $$

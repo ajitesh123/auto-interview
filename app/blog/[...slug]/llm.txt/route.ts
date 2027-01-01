@@ -1,10 +1,7 @@
 import { allBlogs } from 'contentlayer/generated'
 import { notFound } from 'next/navigation'
 
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ slug: string[] }> }
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ slug: string[] }> }) {
   const { slug: slugArray } = await params
   const slug = decodeURI(slugArray.join('/'))
 

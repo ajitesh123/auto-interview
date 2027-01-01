@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.autointerviewai.com/terms-conditions',
   },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: 'Terms & Conditions — Auto Interview AI',
     description: 'Terms and Conditions for accessing Auto Interview AI services.',
     url: 'https://www.autointerviewai.com/terms-conditions',

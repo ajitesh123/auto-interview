@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     openGraph: {
+      images: ['/static/images/og-interview-ready.png'],
       title,
       description,
       url: `${siteMetadata.siteUrl}/${domain.slug}`,

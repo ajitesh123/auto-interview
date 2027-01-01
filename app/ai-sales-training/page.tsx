@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     'Every AI sales roleplay tool, sales training platform and AI calling product we checked, with prices as written on each vendor’s own page, free starts and what each is for.',
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: 'AI Sales Training & AI Calling Tools Directory (2026)',
     description:
       'AI practice tools, training platforms and AI calling products, with prices from each vendor’s own page. Tough Tongue AI is our product and is marked.',

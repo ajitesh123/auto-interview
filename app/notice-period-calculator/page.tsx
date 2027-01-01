@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: { canonical: PAGE_URL },
   openGraph: {
+    images: ['/static/images/og-interview-ready.png'],
     title: TITLE,
     description: DESC,
     url: PAGE_URL,
@@ -841,8 +842,9 @@ export default function NoticePeriodCalculatorPage() {
                 </details>
               ))}
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
+                ['/resignation-letter', 'Ready to resign', 'Write your resignation letter'],
                 ['/gratuity-calculator', 'Before you resign', 'Work out your gratuity'],
                 ['/salary-negotiation', 'Before you accept', 'Ask for buyout in the offer'],
                 [

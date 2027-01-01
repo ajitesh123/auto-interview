@@ -32,7 +32,7 @@ structuredData:
 >   &gt; 2. **Large Language Model (LLM):** The cognitive reasoning layer evaluating multi-turn conversational history, executing live CRM database webhooks, and streaming response tokens in **&lt;200ms**.
 >   &gt; 3. **Text-to-Speech (TTS):** The vocal synthesis layer converting text into studio-grade 24kHz audio waveforms in **&lt;60ms** using State Space Models (SSMs) and HiFi-GAN vocoders.
 > - **The Orchestration Glue:** The pipeline is coordinated by **Voice Activity Detection (VAD)** and **Acoustic Echo Cancellation (AEC)**, enabling full-duplex conversational turn-taking and instant **barge-in interruptions**.
-> - **The Unit Economics:** While traditional cascaded multi-vendor stacks cost **$0.084 to $0.140 per minute**, unified platforms bundle the blocks into one per-minute price; compare all-in rates against your own volumes.
+> - **The Unit Economics:** While traditional cascaded multi-vendor stacks cost **\$0.084 to $0.140 per minute**, unified platforms bundle the blocks into one per-minute price; compare all-in rates against your own volumes.
 
 ---
 
@@ -463,19 +463,19 @@ Architectural Showdown:
 
 ## 8. 25-Point Comprehensive Component & Provider Matrix
 
-| Architecture Component         | Traditional IVR                 | Standard Cascade          | SOTA Optimized Cascade    | Native Voice-to-Voice             |
-| ------------------------------ | ------------------------------- | ------------------------- | ------------------------- | --------------------------------- |
-| **STT Engine**                 | VoiceXML Grammars               | Whisper (batch)           | Deepgram Nova-3 (stream)  | **Unified Audio Encoder**         |
-| **Cognitive Engine (LLM)**     | Finite State Machine            | GPT-4 8k                  | GPT-4o mini               | **Native Multimodal Transformer** |
-| **TTS Synthesis Engine**       | Concatenative Audio             | Diffusion TTS             | Cartesia SSM (streaming)  | **Direct Audio Latent Vocoder**   |
-| **TTS Audio Fidelity**         | 8kHz Robotic G.711              | 22kHz Synthetic Voice     | 24kHz State Space Audio   | **24kHz Studio Multimodal Audio** |
-| **Turnaround Latency**         | **Slow (menu driven)**          | **Slow (batch hops)**     | **Faster (streaming)**    | **Fewest hops**                   |
-| **Barge-In Cut-Off Speed**     | Keypress only                   | Unreliable / Echo loop    | **VAD-triggered cut-off** | **Frame-Level Gating**            |
-| **Paralinguistic Emotion**     | Flat Pre-recorded audio         | Flat Synthetic Pitch      | SSML Prosody Tagging      | **Native Empathy & Cadence**      |
-| **Code-Switching (Hinglish)**  | Fails completely                | High Phonetic Errors      | Partial Multilingual      | **Native Multilingual & Accents** |
-| **Real-Time CRM Tool Calling** | Rigid PBX queries               | Synchronous REST APIs     | Async Function Calling    | **Native Multi-Tool Webhooks**    |
-| **Carrier Telephony Protocol** | Copper T1 / PRI                 | SIP Trunking              | SIP & WebRTC Relay        | **Carrier SIP Trunking**          |
-| **All-In Cost per Minute**     | **$0.015 / min** (Telecom only) | **$0.250 - $0.500 / min** | **$0.084 - $0.140 / min** | Varies by provider                |
+| Architecture Component         | Traditional IVR                 | Standard Cascade           | SOTA Optimized Cascade     | Native Voice-to-Voice             |
+| ------------------------------ | ------------------------------- | -------------------------- | -------------------------- | --------------------------------- |
+| **STT Engine**                 | VoiceXML Grammars               | Whisper (batch)            | Deepgram Nova-3 (stream)   | **Unified Audio Encoder**         |
+| **Cognitive Engine (LLM)**     | Finite State Machine            | GPT-4 8k                   | GPT-4o mini                | **Native Multimodal Transformer** |
+| **TTS Synthesis Engine**       | Concatenative Audio             | Diffusion TTS              | Cartesia SSM (streaming)   | **Direct Audio Latent Vocoder**   |
+| **TTS Audio Fidelity**         | 8kHz Robotic G.711              | 22kHz Synthetic Voice      | 24kHz State Space Audio    | **24kHz Studio Multimodal Audio** |
+| **Turnaround Latency**         | **Slow (menu driven)**          | **Slow (batch hops)**      | **Faster (streaming)**     | **Fewest hops**                   |
+| **Barge-In Cut-Off Speed**     | Keypress only                   | Unreliable / Echo loop     | **VAD-triggered cut-off**  | **Frame-Level Gating**            |
+| **Paralinguistic Emotion**     | Flat Pre-recorded audio         | Flat Synthetic Pitch       | SSML Prosody Tagging       | **Native Empathy & Cadence**      |
+| **Code-Switching (Hinglish)**  | Fails completely                | High Phonetic Errors       | Partial Multilingual       | **Native Multilingual & Accents** |
+| **Real-Time CRM Tool Calling** | Rigid PBX queries               | Synchronous REST APIs      | Async Function Calling     | **Native Multi-Tool Webhooks**    |
+| **Carrier Telephony Protocol** | Copper T1 / PRI                 | SIP Trunking               | SIP & WebRTC Relay         | **Carrier SIP Trunking**          |
+| **All-In Cost per Minute**     | **$0.015 / min** (Telecom only) | **\$0.250 - $0.500 / min** | **\$0.084 - $0.140 / min** | Varies by provider                |
 
 ---
 
@@ -573,7 +573,7 @@ SLMs (like GPT-4o mini and Claude 3.5 Haiku) are optimized for high token throug
 A managed platform configured through a web dashboard is usually far faster to launch than a custom cascade you assemble and host yourself.
 
 **What is the cost difference between cascaded stacks and unified platforms?**
-Traditional multi-vendor cascaded stacks cost **$0.084 to $0.140 per minute** across fragmented API bills. Unified platforms charge a single per-minute rate; compare it against the sum of your cascade's components.
+Traditional multi-vendor cascaded stacks cost **\$0.084 to $0.140 per minute** across fragmented API bills. Unified platforms charge a single per-minute rate; compare it against the sum of your cascade's components.
 
 ---
 

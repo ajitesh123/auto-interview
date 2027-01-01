@@ -190,6 +190,11 @@ const TOOLS = [
     body: 'Build an estimate from your own assumptions, then check it against the number RBI, IDC or PIB published.',
   },
   {
+    href: '/resignation-letter',
+    title: 'Resignation letter maker',
+    body: 'Seven letters and emails with your last working day worked out. Copy or download in Word.',
+  },
+  {
     href: '/gratuity-calculator',
     title: 'Gratuity calculator',
     body: 'Your gratuity under the Labour Code wage rule vs basic + DA, with the tax-free part and a claim email.',

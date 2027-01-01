@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: describe(slug),
     alternates: { canonical: `https://www.autointerviewai.com/resources/mba/${spec.slug}` },
     openGraph: {
+      images: ['/static/images/og-interview-ready.png'],
       title,
       description: describe(slug),
       url: `https://www.autointerviewai.com/resources/mba/${spec.slug}`,

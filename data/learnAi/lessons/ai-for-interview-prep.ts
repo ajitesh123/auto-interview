@@ -252,7 +252,7 @@ After 6 exchanges, stop and tell me where I sounded unsure, where I gave away to
     { label: 'Next: AI for data analysis', href: '/learn-ai/ai-for-data-analysis' },
     { label: 'Free AI mock interview', href: '/free-mock-interview' },
     { label: 'Interview questions by role', href: '/interview-questions' },
-    { label: 'Behavioural interview questions', href: '/interview-questions/behavioral' },
+    { label: 'Behavioural interview questions', href: '/interview-questions' },
     { label: 'Free CV templates', href: '/cv-templates' },
     { label: 'Salary calculator', href: '/salary-calculator' },
     { label: 'AI product manager guide', href: '/aipm' },

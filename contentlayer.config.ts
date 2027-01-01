@@ -84,7 +84,17 @@ function createSearchIndex(allBlogs) {
   ) {
     writeFileSync(
       `public/${path.basename(siteMetadata.search.kbarConfig.searchDocumentsPath)}`,
-      JSON.stringify(allCoreContent(sortPosts(allBlogs)))
+      // Only what the search box shows and matches on. The full core content (table of contents,
+      // structured data) made this a 2.6 MB file.
+      JSON.stringify(
+        allCoreContent(sortPosts(allBlogs)).map(({ title, summary, date, path: p, tags }) => ({
+          title,
+          summary,
+          date,
+          path: p,
+          tags,
+        }))
+      )
     )
     console.log('Local search index generated...')
   }
