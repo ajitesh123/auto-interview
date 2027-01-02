@@ -864,6 +864,8 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
   script caught 13, and three worked-example lines with "=" were escaped by hand; 0 left.
 - Checks: prettier, eslint (touched code), contentlayer build (449 documents), tsc passed. lastmod 2 Jan 2027 (real content
   change). No IndexNow kick. data/noindex.ts unchanged (the post was indexed). Queue item ticked.
+  Commit 25def71, Vercel success. Live page read after deploy (web fetch; the shell cannot reach the site): 7 H2s in order,
+  the tool and $331 / 87.9% defaults present, no broken price formulas.
 - Not done: nothing created (the new component is a tool inside the existing page), deleted, redirected, noindexed or merged.
 
 ### Proposals for Rahul
