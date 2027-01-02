@@ -16,7 +16,7 @@ generated images, keep the URL. A noindexed post leaves data/noindex.ts only aft
 | 5   | top-employee-training-companies-us (done 30 Dec)                    | 3      | 4651        | noindex |
 | 6   | best-sales-training-companies-india (done 31 Dec)                   | 9      | 4358        | indexed |
 | 7   | best-coding-interview-platforms (done 1 Jan)                        | 1      | 3608        | noindex |
-| 8   | ai-product-management-complete-guide                                | 4      | 3260        | indexed |
+| 8   | ai-product-management-complete-guide (done 2 Jan)                   | 4      | 3260        | indexed |
 | 9   | ai-avatars-voice-agents-next-frontier-2026                          | 1      | 2491        | indexed |
 | 10  | livekit-vs-pipecat-voice-ai-framework-2026                          | 8      | 2331        | indexed |
 | 11  | top-5-sales-training-companies-india-2026                           | 18     | 2197        | indexed |

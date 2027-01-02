@@ -828,3 +828,54 @@ Rahul's explicit request (other engines first); the one-page-a-run rule for the 
   All movement is off for people who ask their device for less. Code: components/resumeGame/fx.ts, css/tailwind.css (rg-\*).
 - Fixed: swapping "Responsible for" could lower the score because the shorter line was no longer counted. Test added.
 - Home page: step 2 is now the resume game, and it is the first free tool. Menu: note "Play it like a game".
+
+## 2027-01-02 (scheduled run, 10:41): rewrite queue #8, ai-product-management-complete-guide
+
+- Which step: the daily rewrite (CLAUDE.md, Rahul 25 Dec). #1 to #7 ticked, so #8 (4 clicks, 3,260 impressions in 6 months,
+  indexed). An interview/career page, so it also meets the "take the interview/PM items first" proposal.
+- Google check first (US results from the search tool): "AI product management guide career salary". Page 1 is Atlassian,
+  Product School, MentorCruise, Teal, CareerFoundry, Simplilearn, Toptal. We are not on page 1, so a full rewrite was safe.
+- Removed (11,900 words down to about 4,500 with the FAQ schema): unsourced claims (an "87% success rate", "300%
+  year-over-year demand", "82% success rate" per path, a share of people on each path, "73% of enterprises" credited to
+  Forrester without a link), pay tables for 15 named companies and 7 cities, percentage premiums for degrees, domains and
+  schools, a "Google L6" package, time-split percentages for the job, a "Microsoft AI Product Manager" certificate link we did
+  not check, a 6-week bootcamp, tool price lists, "Based on 150+ expert sources", "TL;DR for AI Assistants", a link to
+  auto-interview.ai (not this site's address), "Share This Guide", community member counts. No self-promotion left in the body (the
+  template's one demo card after the article is unchanged).
+- Kept: address, canonical, title, the H2s "What is an AI Product Manager?", "AI PM vs Traditional PM: 10 Key Differences",
+  "AI Product Manager Salary & Compensation", "How to Become an AI Product Manager", "FAQs: AI Product Management", the
+  H3 "Essential Skills Checklist", and all 10 FAQ questions (answers rewritten short and sourced; FAQ schema rebuilt from the
+  visible answers). The Netflix example stays, now quoted from the 2015 ACM TMIS paper (80% of hours, "more than $1B per
+  year").
+- Added: a new tool, components/blog/AiThresholdTradeoff.tsx + data/aiThreshold.ts. The reader sets the confidence cutoff for
+  a made-up support bot (1,000 tickets a week) and the cost of a wrong answer ($5 / $25 / $100) and sees tickets handled,
+  precision, recall and net value a week; the best cutoff moves 0.4 / 0.7 / 0.9 as mistakes get dearer. Rules only, in the
+  browser, fails safe (NaN, negative cost return nothing). A worked example at three cutoffs in <details>, a QuickCheck, the
+  answer to "explain precision vs recall to a non-technical stakeholder", a 10-row differences table, pay from Levels.fyi
+  (PM title, 4 countries, 2 Nov 2026, same figures as /aipm) with one chart, Glassdoor's AI PM title check (35 salaries),
+  Aakash Gupta's October 2026 read of lab vs Big Tech medians, four ways in with the proof to show for each, a weekend project,
+  free courses and the IBM certificate (10 courses, about 3 months at 10 h/week, Coursera page), NIST AI RMF, People + AI
+  Guidebook, four interview questions with what a strong answer includes, links to /aipm, /aipm/case-studies,
+  /free-mock-interview and /salary-negotiation. A Sources list at the end.
+- Tested: tool numbers by script (all 27 cutoff and cost pairs; NaN, negative cost, out-of-range cutoff). In Chromium at 390 px:
+  default 670 answered / 87.9% / 80.2% / $331; 0.7 gives $999 and "this is the best"; $100 at 0.7 gives −$1,176; 0.9 gives $304;
+  $5 at 0.4 gives $1,987 (best); the table marks the best row; no page errors, no overflow. Server-rendered the compiled post with
+  the real components: all 7 H2s, the tool's default numbers and its full table are in the HTML. Prices read as maths: the fix
+  script caught 13, and three worked-example lines with "=" were escaped by hand; 0 left.
+- Checks: prettier, eslint (touched code), contentlayer build (449 documents), tsc passed. lastmod 2 Jan 2027 (real content
+  change). No IndexNow kick. data/noindex.ts unchanged (the post was indexed). Queue item ticked.
+- Not done: nothing created (the new component is a tool inside the existing page), deleted, redirected, noindexed or merged.
+
+### Proposals for Rahul
+
+- The post and /aipm now share the same pay figures. That is deliberate (one source), but if Google treats them as overlapping,
+  the post's salary section could shrink to two lines and a link to /aipm. No action in this run.
+- Still open from earlier runs: redirect top-5-sales-training-companies-india-2026 to the India post; fold
+  best-mock-interview-platforms into /free-mock-interview; merge best-employee-training-companies-us-2026 into the US post;
+  merge /resources and /free-resources; fold /resume-keyword-checker into /ats-resume-checker; the local dev server error.
+
+Summary for Rahul:
+
+1. Rewrote the eighth post in the queue (the AI product management guide, 3,260 impressions); we were not on Google page 1.
+2. The made-up numbers are gone ("87% success rate", "300% growth", company and city pay tables); it went from 11,900 words to about 4,500, and every number left has a source and a date.
+3. New on the page: a tool where you set an AI bot's confidence cutoff and see how the best choice changes with the cost of a mistake, plus a worked example, a quiz and four ways into the job. Same address, nothing deleted.
